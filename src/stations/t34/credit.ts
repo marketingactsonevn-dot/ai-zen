@@ -152,9 +152,10 @@ function compose(W: number, H: number): Comp {
       tips: [1.5, 1.3, -0.9],
     }
   }
-  const S = Math.min(H * 0.34, W * 0.46)
+  // phone: the bench a little lower and smaller, so the still life sits mid-frame with the rack and hourglasses inside it
+  const S = Math.min(H * 0.32, W * 0.43)
   return {
-    wide, S, jx: W * 0.52, jy: H * 0.6, S1: S * 2.2, jy1: H * 0.34 + S * 2.2 * Math.cos(E1),
+    wide, S, jx: W * 0.52, jy: H * 0.68, S1: S * 2.2, jy1: H * 0.42 + S * 2.2 * Math.cos(E1),
     bench: [-1.05, 1.05, -0.45, 0.62], ZW: 0.8, win: [0.42, 0.88, 1.16, 1.52],
     rack: [-0.76, 0, 0.12], rings: [[-0.4, 0, 0.5], [0.12, 0, 0.52]], glass: [0.72, 0, -0.08], bowl: [0.62, 0, 0.42], bowlR: 0.17,
     tips: [-0.95, 1.5, -0.8],
@@ -348,10 +349,9 @@ export function creditScene(ctx: SceneCtx) {
     dots = []
     if (pair) return
     const goal = seen.has(N_LIGHT) ? 1 : 0
-    const want = [hits[goal]]
-    if (pick[1] !== goal) want.push(hits[2 + goal])
-    if (pick[2] !== goal) want.push(hits[4 + goal])
-    dots = want.map((el) => G.dot(el, { dir: el === hits[goal] ? [1, -0.6] : [0, -1] }))
+    // one vermilion mark at a time: the hoop, then the hourglass, then the ladle to drag
+    const el = pick[1] !== goal ? hits[2 + goal] : pick[2] !== goal ? hits[4 + goal] : hits[goal]
+    dots = [G.dot(el, { dir: el === hits[goal] ? [1, -0.6] : [0, -1] })]
   }
   aim()
 

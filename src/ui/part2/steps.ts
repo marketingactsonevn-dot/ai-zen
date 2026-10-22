@@ -175,7 +175,13 @@ export function stepPath(data: StepPath, o: StepOpts): SceneDef {
           st.el.dataset.dragged = '1' // swallow the click that follows this drag
           setTimeout(() => delete st.el.dataset.dragged)
           const px = ev.clientX - rootX, py = ev.clientY - rootY
-          const slot = slotXY.findIndex(([x, y]) => px >= x - 8 && px <= x + size[0] + 8 && py >= y - 8 && py <= y + size[1] + 8)
+          // the boxes may overlap (far hollows drawn smaller): of those under the point, the nearest empty one by centre
+          let slot = -1, bd = Infinity
+          slotXY.forEach(([x, y], i) => {
+            if (px < x - 8 || px > x + size[0] + 8 || py < y - 8 || py > y + size[1] + 8) return
+            const d = Math.hypot(px - x - size[0] / 2, py - y - size[1] / 2) + (placed[i] ? 1e6 : 0)
+            if (d < bd) (slot = i), (bd = d)
+          })
           tryPlace(st, slot)
         }
         st.el.addEventListener('pointermove', move)

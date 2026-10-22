@@ -526,8 +526,9 @@ export function mirrorScene(ctx: SceneCtx) {
     // the whole basin (rim, its outer side and cast shadow) fits the frame with ground all round it; on a wide frame it
     // sits right of centre: the spout on its left, stepping stones coming in from the lower left, the insight's quiet
     // moss in the upper left
-    const R = land ? Math.min(H * 0.285, W * 0.2) : Math.min(W * 0.3, H * 0.27)
-    const cx = W * (land ? 0.58 : 0.5), cy = H * (land ? 0.46 : 0.47)
+    // phone: the basin a little bigger and lower, the stones you come in by filling the foot (no empty band)
+    const R = land ? Math.min(H * 0.285, W * 0.2) : Math.min(W * 0.33, H * 0.29)
+    const cx = W * (land ? 0.58 : 0.5), cy = H * (land ? 0.46 : 0.45)
     // the user's line rises from the near lip; its box (width, top) keeps the five words off it
     const userTop = cy + R * TILT * (land ? 0.7 : 0.64)
     const uw = R * (land ? 1.5 : 1.85)
@@ -582,13 +583,14 @@ export function mirrorScene(ctx: SceneCtx) {
       ...flatStone(foot[0] + R * 0.04, foot[1] + R * 0.02, R * (land ? 0.3 : 0.26), R * (land ? 0.13 : 0.11), 2551, R * 0.05),
       ...(land
         ? flatStone(cx - R * 0.1, H + R * 0.06, R * 1.05, R * 0.3, 2552, R * 0.07)
-        : flatStone(cx - R * 0.12, cy + ROy + R * 0.95, R * 0.95, R * 0.32, 2552, R * 0.08)),
+        : flatStone(cx - R * 0.1, cy + ROy + R * 0.62, R * 0.8, R * 0.27, 2552, R * 0.07)),
       ...(land
         ? flatStone(cx + RO * 1.22, cy + ROy * 0.78, R * 0.34, R * 0.15, 2553, R * 0.06)
         : flatStone(cx + RO * 0.8, cy + ROy + R * 0.42, R * 0.24, R * 0.1, 2553, R * 0.05)),
       // the way in: stepping stones over the moss from the lower left to the front stone
       ...(land ? ([[0.05, 0.6, 0.3], [0.15, 0.71, 0.33], [0.26, 0.81, 0.36], [0.38, 0.9, 0.38]] as const).flatMap(([u, v, k], i) =>
-        flatStone(W * u, H * v, R * k, R * k * 0.42, 2556 + i, R * 0.05)) : []),
+        flatStone(W * u, H * v, R * k, R * k * 0.42, 2556 + i, R * 0.05)) : ([[0.2, 0.9, 0.34], [0.5, 0.99, 0.4]] as const).flatMap(([u, v, k], i) =>
+        flatStone(W * u, H * v, R * k, R * k * 0.42, 2556 + i, R * 0.05))),
     ]
     art.replaceChildren(
       s('path', { class: 't25m-outer-sh', d: blob(cx - RO * 0.08, cy + side + ROy * 0.09, RO * 1.03, ROy * 1.03, 2538, 0.035, 28), filter: 'url(#ink-wash)' }),

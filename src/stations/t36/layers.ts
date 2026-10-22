@@ -27,7 +27,7 @@ const RZ = -24
  * middle lies (projector coords, in units of d), how small the sheets are on it, and how each lower sheet lies a little
  * further back and to the right, so its edge and its name show. Layer 1 lies on top: the first to take.
  */
-const PILE = { wide: { x: 0.84, y: -0.26, sc: 0.34, step: [0.024, -0.105] }, tall: { x: 0.16, y: 1.3, sc: 0.34, step: [0.016, -0.11] } }
+const PILE = { wide: { x: 0.84, y: -0.26, sc: 0.34, step: [0.024, -0.105] }, tall: { x: 0.1, y: 1.43, sc: 0.34, step: [0.016, -0.11] } } // tall: clear of the basin's rim and its count
 const STONE = 0.05 // the flat stone's height (× d)
 interface Item { on: boolean; x: number; y: number; v: number; leaf: boolean }
 interface Ring { on: boolean; x: number; y: number; t: number }
@@ -258,7 +258,8 @@ export function layersScene(ctx: SceneCtx) {
     root.style.setProperty('--gap', `${f1(gap)}px`)
     // the rim's centre sits at (cx, cy) of the art (wide: the left third, the moon's water to the right); the scene box
     // is d × d round the world's centre
-    const cx = (CX = wide ? AW * 0.31 : AW * 0.36), cy = wide ? SH * 0.66 : SH * 0.6
+    // (tall: the basin a little right and up, its rim inside the frame and clear of the pile in front)
+    const cx = (CX = wide ? AW * 0.31 : AW * 0.42), cy = wide ? SH * 0.66 : SH * 0.55
     const pr = projector(D)
     const [, rimY] = pr(0, 0, RH * D)
     const sx = cx - D / 2, sy = cy - rimY

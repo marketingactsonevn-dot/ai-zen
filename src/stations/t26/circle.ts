@@ -79,10 +79,10 @@ const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] +
  *  running edge to edge with the night sky and the moon above them. */
 function camera(w: number, hh: number): Cam {
   const land = w / hh > 1.1
-  const T = ((land ? 69 : 50) * Math.PI) / 180 // from the zenith toward the far side
+  const T = ((land ? 69 : 42) * Math.PI) / 180 // from the zenith toward the far side
   return land
     ? { f: hh * 1.12, cx: w / 2, cy: hh * 0.42, e: [0, -4.4, 0.55], st: Math.sin(T), ct: Math.cos(T) }
-    : { f: w * 0.6, cx: w / 2, cy: hh * 0.45, e: [0, -3.0, 0.3], st: Math.sin(T), ct: Math.cos(T) }
+    : { f: w * 0.68, cx: w / 2, cy: hh * 0.36, e: [0, -3.0, 0.3], st: Math.sin(T), ct: Math.cos(T) } // tall: closer and higher, the roof fills the top
 }
 
 /** A paper lantern (chōchin) seen a little from below: a knot and lacquered top cap, the paper body on bamboo hoops (each
@@ -338,11 +338,20 @@ export const circleScene: SceneDef = {
       const words = S.question
       // the board fits between the front posts: one line if it reads at 13 px or more, else two, split at the dash
       const room = (proj(c, [A - PW * 2, -A, BEAM[0]])[0] - proj(c, [-A + PW * 2, -A, BEAM[0]])[0]) * 0.8
-      const fitAt = (ls: string[]) => room / (Math.max(...ls.map((l) => [...l].length)) * 0.52 + 2.4)
+      // 0.56 em a letter: the serif with Vietnamese marks runs wider than 0.52 (the board clipped its first word on phones)
+      const CH = 0.56
+      const fitAt = (ls: string[]) => room / (Math.max(...ls.map((l) => [...l].length)) * CH + 2.4)
       const split = (() => { const cut = words.includes('—') ? words.indexOf('—') + 1 : words.lastIndexOf(' ', Math.floor(words.length / 2)); return [words.slice(0, cut).trim(), words.slice(cut).trim()] })()
-      const lines = fitAt([words]) >= 13 ? [words] : split
+      // still too wide at 11 px (narrow phones, EN): wrap word by word to what fits at 11 px
+      const wrap = () => {
+        const max = Math.max(12, Math.floor((room / 11 - 2.4) / CH))
+        const out: string[] = []
+        for (const w of words.split(' ')) out.length && (out[out.length - 1] + ' ' + w).length <= max ? (out[out.length - 1] += ' ' + w) : out.push(w)
+        return out
+      }
+      const lines = fitAt([words]) >= 13 ? [words] : fitAt(split) >= 11 ? split : wrap()
       const fs = clamp(Math.min(bScale * 0.075, fitAt(lines)), 10.5, 17)
-      const bw = Math.max(...lines.map((l) => [...l].length)) * fs * 0.52 + fs * 2.4
+      const bw = Math.max(...lines.map((l) => [...l].length)) * fs * CH + fs * 2.4
       const bh = lines.length * fs * 1.35 + fs * 1.3
       const by = bc[1] + bScale * 0.06
       const board = s('g', { class: 't26c-board' },
@@ -403,7 +412,8 @@ export const circleScene: SceneDef = {
     ctx.onCleanup(onSize(ctx.art, paint))
 
     // ── guidance: a dot on each lantern not yet heard, the count on a tag under the beam's binding, a nudge when idle
-    const dots = lamps.map((b) => g.dot(b, { dir: [0, -1] }))
+    // one vermilion dot at a time (art direction): on the first lantern not heard, moving on
+    let dot: ReturnType<typeof g.dot> | null = g.dot(lamps[0], { dir: [0, -1] })
     const count = g.count(S.count, n, () => [pivot[0], pivot[1] + Math.max(26, lampR * 1.7)])
     count.el.classList.add('t26c-count')
     const onIdle = () => {
@@ -424,7 +434,9 @@ export const circleScene: SceneDef = {
       lamps.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)))
       lamps[i].setAttribute('aria-label', fill(S.lampHeard, { n: i + 1, who: st.who }))
       lamps[i].classList.add('lit', 'speaking')
-      dots[i].done()
+      const nx = lamps.findIndex((_, j) => !heard.has(j))
+      if (nx < 0) dot?.done(), (dot = null)
+      else dot?.at(lamps[nx])
       // the strip unrolls under it: who, and their reason
       strip.replaceChildren(h('p', { class: 't26c-who' }, st.who), ctx.fact(F(st.view), 'p', 't26c-view'))
       const firstFill = strip.hidden

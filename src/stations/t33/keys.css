@@ -77,7 +77,7 @@
 .t33y-ofudap { fill: color-mix(in srgb, #f8f0dc 88%, var(--lantern)); }
 :root[data-theme='dark'] .t33y-ofudap { fill: color-mix(in srgb, #e6dcc4 80%, var(--rock-mid)); }
 .t33y-ofink { fill: #1a1410; opacity: 0.75; }
-.t33y-stamp { fill: var(--vermilion); opacity: 0.92; }
+.t33y-stamp { fill: color-mix(in srgb, var(--vermilion) 38%, #3a2a22); opacity: 0.92; } /* muted: several doors may be sealed at once */
 .t33y-stampin { fill: #fff3e6; opacity: 0.85; }
 .t33y-locked { opacity: 0; transition: opacity 0.6s var(--ease); }
 .t33y.too-few.m-0 .t33y-d0 .t33y-locked, .t33y.too-few.m-3 .t33y-d3 .t33y-locked { opacity: 1; }
@@ -87,12 +87,12 @@
 /* the risk written under each door once its key is given */
 .t33y-risks { position: absolute; inset: 0; }
 .t33y-risk { position: absolute; margin: 0; transform: translateX(-50%); font: 400 0.84rem/1.4 var(--serif); text-align: center; color: var(--ink-2); opacity: 0; transition: opacity 0.8s var(--ease) 0.3s; }
-/* only the newest key's risk is written out; the older ones fold to a vermilion dot under their door */
+/* only the newest key's risk is written out; the older ones fold to an ink dot under their door */
 .t33y-risk.on { opacity: 1; }
 /* once the job is handed over, the verdict alone speaks */
 .t33y.right .t33y-risk { opacity: 0 !important; }
 .t33y-risk.old { opacity: 1; font-size: 0; transition: none; }
-.t33y-risk.old::before { content: ''; position: absolute; left: calc(50% + var(--o, 0) * 12px); top: 4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--vermilion); opacity: 0.8; }
+.t33y-risk.old::before { content: ''; position: absolute; left: calc(50% + var(--o, 0) * 12px); top: 4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--ink-2); opacity: 0.8; }
 
 /* foreground: the stone lantern's roof, its fire, the cord */
 .t33y-firehalo { fill: url(#t33-warm); opacity: 0.9; }
@@ -156,7 +156,8 @@
 /* the tags hang from the bit on strings of two lengths (--row), so neighbours sit at different heights */
 .t33y-tag { --sl: calc(10px + var(--row, 0) * 58px + var(--lift, 0px)); position: absolute; left: 50%; top: calc(var(--kw) * 2.9); width: 0; height: 0; transform-origin: 0 0; }
 .t33y-key[aria-pressed='true'] .t33y-tag { --sl: 6px; }
-.t33y-string { position: absolute; left: -0.75px; top: 0; width: 1.5px; height: var(--sl); background: var(--vermilion); opacity: 0.85; }
+/* hemp cords and ink eyelets: one vermilion focus at a time (the guide dot), so the six tags carry none */
+.t33y-string { position: absolute; left: -0.75px; top: 0; width: 1.5px; height: var(--sl); background: color-mix(in srgb, var(--ink-2) 45%, #9a7a50); opacity: 0.85; }
 .t33y-tagp {
   position: absolute;
   top: var(--sl);
@@ -179,7 +180,7 @@
 }
 :root[data-theme='dark'] .t33y-tagp { background: var(--t33-fibre), radial-gradient(120% 80% at 70% 10%, color-mix(in srgb, var(--moon) 30%, transparent), transparent 70%), linear-gradient(175deg, #d8d0bb, #b9b09a); }
 /* the thread's knot through the slip */
-.t33y-tagp::before { content: ''; position: absolute; left: 50%; top: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--vermilion); box-shadow: 0 0 0 1.5px rgba(255, 246, 230, 0.5); }
+.t33y-tagp::before { content: ''; position: absolute; left: 50%; top: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3b3128; box-shadow: 0 0 0 1.5px rgba(255, 246, 230, 0.5); }
 .t33y-key[aria-pressed='true'] .t33y-tagp { box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--lantern) 16%, transparent); }
 
 /* the open hand: placed by JS inside the frame; the sleeve melts into the night toward the corner */
@@ -271,7 +272,9 @@
   .t33y-tag { --sl: calc(6px + var(--row, 0) * 48px + var(--lift, 0px)); }
   .t33y-key[aria-pressed='true'] .t33y-tag { --sl: 4px; }
   /* once the job is handed over, the keys left on the ring step back so the sealed doors behind them show */
-  .t33y.right .t33y-key[aria-pressed='false'] .t33y-tag { opacity: 0.22; transition: opacity 0.6s var(--ease); }
+  .t33y.right .t33y-key[aria-pressed='false'] .t33y-tag { opacity: 0; transition: opacity 0.6s var(--ease); }
+  /* one block of words at a time: the job line steps back once the verdict speaks */
+  .t33y.right .t33y-task { opacity: 0; transition: opacity 0.6s var(--ease); }
   .t33y .t33-take { left: 50%; right: auto; bottom: auto; translate: -50% 0; }
   .t33y.right ~ .p2g .p2g-count { opacity: 0; transition: opacity 0.4s; }
 }

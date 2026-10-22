@@ -132,7 +132,9 @@ export const circleScene: SceneDef = {
         if (t0[k] < 0) t0[k] = now
         else t0[k] = now - 0.01 // struck again: the swing restarts (its train stays)
         swing[k] = now
-        dots[k]?.done()
+        const nx = t0.findIndex((v) => v < 0)
+        if (nx < 0) dot.done()
+        else dot.at(ropes[nx])
         hangStrip()
         if (t0.every((v) => v >= 0) && allAt < 0) allAt = now + 0.9
         loop.start()
@@ -148,9 +150,9 @@ export const circleScene: SceneDef = {
     const card = root.querySelector<HTMLElement>('.p2c-card')!
     const count = root.querySelector<HTMLElement>('.p2c-count-out')!
     let stageLeft = 0
-    // H1: a dot on each chime's cord, gone once that chime has rung
+    // H1, one vermilion focus at a time: the dot on the cord of the next chime not rung yet (left to right)
     const gd = guide(ctx)
-    const dots = ropes.map((r) => gd.dot(r, { dir: [0, -1] }))
+    const dot = gd.dot(ropes[0], { dir: [0, -1] })
     // H7: standing still, the chimes not yet struck stir a little on their cords
     const idle = () => {
       if (still) return

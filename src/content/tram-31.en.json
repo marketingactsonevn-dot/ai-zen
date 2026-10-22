@@ -163,10 +163,10 @@
     "card": {
       "label": "Reading the well stone",
       "art": "On the mossy ground at the edge of the village stands a low stele, seen three-quarters under the moon, a stone lantern to its right. A damp sheet of washi is tied over its face, hiding six carved lines. Take the ink pad from the inkstone and dab the paper from the top down: ink takes only where the stone stands up, so each carved line comes out white on black. In front of the stele a puddle reflects it.",
-      "prompt": "Take the ink pad and dab the paper to read each carved line",
+      "prompt": "Tap or rub the ink pad over each carved line to read it",
       "task": "Your job: writing sales captions, on a 16 GB laptop",
       "count": "Read {n}/{total} lines",
-      "order": "One line at a time, from the top — dab line {n} first",
+      "order": "One line at a time, from the top — tap line {n} first",
       "aria": "A mock model card: six lines to read before you download a model",
       "mock": "A made-up model for learning, not a real one",
       "model": "lang-mau / vuon-trang-8B-instruct-GGUF",

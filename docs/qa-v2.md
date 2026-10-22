@@ -1,12 +1,14 @@
 # AI Zen v2 — QA checklist (spec D)
 
-Kiểm ngày 16/10/2026 trên commit sau `9823d06`. Số liệu hiệu năng: `docs/perf-after.md`, `docs/perf-data/part2/`.
+Kiểm ngày 16/10/2026 trên commit sau `9823d06`; Phần 2 kiểm lại 23/10/2026 sau vòng tự review (hai dòng "vòng tự review" bên dưới). Số liệu hiệu năng: `docs/perf-after.md`, `docs/perf-data/part2/`.
 
 | Mục | Kết quả | Bằng chứng |
 |---|---|---|
 | `npm run typecheck` + `npm run build` sạch | **Đạt** | tsc không lỗi; build VI + EN không lỗi, không cảnh báo |
 | Mọi fact Phần 2 có `asOf` + `source` | **Đạt** | `node scripts/check-content.mjs`: 770 fact (VI + EN, trạm 19–39, news, toolkit, exam-2), mọi nguồn tra được |
 | Tuyên bố của chính công ty có `claimBy` | **Đạt theo rà soát nội dung** | agent tra cứu gắn `claimBy` / `verifiedBy`; script chưa tự nhận ra được câu nào là vendor claim |
+| Phần 2 · chơi thật mọi scene tới insight (vòng tự review 23/10) | **Đạt** | 21 trạm × mọi scene, cử chỉ thật (chuột/kéo, chạm CDP, phím) ở desk-dark, desk-light, phone-light, phone-dark, EN, reduced motion, low; 12 lỗi chặn chơi tìm ra và đã sửa; dò nhanh 134 scene phone tối + reduced + low và EN desk: 0 lỗi console, 0 tràn ngang (`docs/part2-fix/REPORT-2026-10-23-review.md`) |
+| Phần 2 · A.10 sau vòng review | **Đạt** | `docs/perf-data/part2-review-final.json`: 0/226 lần chuyển > 50 ms, 0 long task, vào trạm trung vị 28 ms |
 | Đi hết 39 trạm ở high, low, reduced motion, sáng + tối, VI + EN | **Đạt một phần** | 21 trạm Phần 2 × mọi scene, 375×812: VI tối + reduced motion + low, EN sáng + high, 276 scene, 0 lỗi console, 0 tràn ngang. Phần 1: perf-walk 1 → 18 ở low không lỗi. Chưa chạy đủ mọi tổ hợp × 39 trạm |
 | Điện thoại dọc 375×812, ngang, iPad, desktop 1440 | **Đạt một phần** | dọc 375 + desktop 1440: ảnh chụp từng scene của agent dựng trạm + smoke test. Điện thoại ngang và iPad: **chưa kiểm** |
 | Người dùng cũ (tiến độ + chứng nhận Phần 1) vẫn đúng | **Đạt** | giả lập `aizen:exam` cũ: chứng nhận Phần 1 y như trước; thi Phần 2 lưu `aizen:exam2`, không đụng `aizen:exam` |
@@ -25,6 +27,7 @@ Kiểm ngày 16/10/2026 trên commit sau `9823d06`. Số liệu hiệu năng: `d
 - `progressTide` dùng nhãn aria của nó trong `site.json`, bỏ qua `sliderAria` trong file trạm.
 - `takeaway`: bộ hẹn giờ 2,4 s đặt lại nút sao chép không được huỷ khi rời scene (vô hại).
 - t19, t20, t21 đều có một scene dòng thời gian dùng chung `progressTide`, nên bố cục giống nhau.
+- Phần 2 phone: khung giữ sẵn ~56 px cho insight (`stableHeight`) nên vài cảnh có dải trống trên prompt; chờ chủ dự án chọn (báo cáo 23/10).
 - Mở thẳng `#/vuon-trang` khi tải trang lần đầu: 1 long task ~178 ms, ngang Phần 1.
 - Điện thoại rất hẹp (320px), bản EN: map Phần 2 hơi chật. Phần 1 xoay ngang 667×375: nhãn cầu chạm đá 17–18.
 

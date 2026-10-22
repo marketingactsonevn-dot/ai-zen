@@ -12,7 +12,7 @@ const station: StationModule = {
   scenes: [
     { label: S.faces.label, text: 'br', mount: facesScene },
     { ...lampScene, text: 'br' },
-    { label: S.flatter.label, text: 'bl', mount: flatterScene },
+    { label: S.flatter.label, mount: flatterScene }, // insight under the tray, never on the lacquer
     { ...pathScene, text: 'br' },
   ],
 }

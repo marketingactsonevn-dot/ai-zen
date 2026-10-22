@@ -243,6 +243,8 @@
 .t24t-k { display: none; font-size: 14px; color: color-mix(in srgb, currentColor 70%, transparent); }
 .t24.narrow .t24t-k { display: block; margin-bottom: 2px; }
 .t24.narrow .t24t-label { display: none; }
+/* a phone: the honest tag hangs low behind the ledge's lip, so it is wider and shorter there, its words above the lip */
+.t24.narrow .t24t-tag.real .t24t-plate, .t24.narrow .t24t-tag.real:is(:hover, :focus-visible, [aria-expanded='true']) .t24t-plate { width: 116px; padding: 14px 7px 9px; font-size: 12.5px; line-height: 1.3; }
 .t24t.cut .t24t-label.honest { color: var(--ink); }
 /* the viewer's words: a wooden tag hung by a cord from the bonsai stand, dangling over the ledge's lip */
 .t24t-qtag {
@@ -294,7 +296,9 @@
 .t24t .t24t-sh-edge { fill: none; stroke: var(--step-hi); stroke-width: 1.4; }
 :root[data-theme='dark'] .t24t .t24t-sh-edge { stroke: var(--moon); }
 .t24t .t24t-sh-pin { fill: var(--wash); }
-.t24t :is(.t24t-sh-grip, .t24t-sh-loop) { fill: var(--vermilion); }
+.t24t :is(.t24t-sh-grip, .t24t-sh-loop) { fill: color-mix(in srgb, var(--umbra) 60%, var(--rock-mid)); transition: fill 0.6s; }
+/* the shears' handles turn vermilion only when they are the thing to use (the dot moves onto them) */
+.t24t.prune :is(.t24t-sh-grip, .t24t-sh-loop) { fill: var(--vermilion); }
 .t24t .t24t-sh-hole { fill: var(--rock-lo); }
 .t24t .t24t-sh-gloss { fill: #fff; opacity: 0.6; }
 /* likes: gold fireflies that fly in from where the viewer stands and perch on the branch */
@@ -585,6 +589,18 @@
   background: color-mix(in srgb, var(--umbra) 50%, transparent);
 }
 .t24f-full { display: none; }
+/* once the scroll has taken the grader's place, the chosen strip folds back to hanging: one thing to read, the rules */
+.t24f.ruled .t24f-tan .t24f-strip:not(.same) { width: max-content; min-height: calc(var(--sw, 92px) * 2.05); text-align: center; translate: -50% 0; }
+.t24f.ruled .t24f-tan .t24f-strip:not(.same) .t24f-short { display: inline-block; }
+.t24f.ruled .t24f-tan .t24f-strip:not(.same) .t24f-full { display: none; }
+/* ready to take the grader's place, the furled scroll sits in front of the lamp hung beside it, so a tap reaches it */
+.t24f-scroll:not(:disabled) { z-index: 3; }
+/* hanging, a tanzaku reads like one: a tall narrow strip, its words running down in columns (it opens across to be read) */
+.t24f-strip { width: max-content; min-width: calc(var(--sw, 92px) * 0.5); min-height: calc(var(--sw, 92px) * 2.05); padding: 18px 7px 12px; }
+.t24f-short { display: inline-block; writing-mode: vertical-rl; max-height: calc(var(--sw, 92px) * 1.72); text-align: start; font-size: 13.5px; line-height: 1.45; }
+/* a desk: a little shorter, so the strips end above the insight's corner on the floor */
+.t24:not(.narrow) .t24f-strip, .t24f.ruled:not(.narrow) .t24f-tan .t24f-strip:not(.same) { min-height: calc(var(--sw, 92px) * 1.5); }
+.t24:not(.narrow) .t24f-short { max-height: calc(var(--sw, 92px) * 1.22); }
 .t24f-tan:is(:hover, :focus-visible, [aria-pressed='true']) .t24f-strip:not(.same) { width: var(--so, 200px); min-height: 0; text-align: left; text-wrap: pretty; translate: calc(-50% + var(--ox, 0px)) 0; }
 .t24f-tan:is(:hover, :focus-visible, [aria-pressed='true']) .t24f-strip:not(.same) .t24f-short { display: none; }
 .t24f-tan:is(:hover, :focus-visible, [aria-pressed='true']) .t24f-strip:not(.same) .t24f-full { display: block; }
@@ -957,9 +973,9 @@
 .t24i .t24i-sg2 { stop-color: var(--rock-lo); }
 .t24i .t24i-stele-sh { fill: var(--umbra); opacity: 0.35; }
 .t24i .t24i-stele-shade { opacity: 0.9; }
-.t24i .t24i-panel { fill: color-mix(in srgb, var(--rock-hi) 30%, transparent); }
+.t24i .t24i-panel { fill: color-mix(in srgb, var(--rock-hi) 12%, transparent); }
 .t24i .t24i-lichen { fill: color-mix(in srgb, var(--moss-c) 60%, var(--rock-hi)); opacity: 0.5; }
-:root[data-theme='dark'] .t24i .t24i-panel { fill: color-mix(in srgb, var(--rock-hi) 30%, transparent); }
+:root[data-theme='dark'] .t24i .t24i-panel { fill: color-mix(in srgb, var(--rock-hi) 12%, transparent); }
 .t24i .t24i-grain { fill: var(--umbra); opacity: 0.22; }
 .t24i .t24i-stele-lit { fill: var(--moon); opacity: 0.6; }
 :root[data-theme='light'] .t24i .t24i-stele-lit { fill: #fff; opacity: 0.8; }
@@ -1031,7 +1047,7 @@
 .t24d .t24d-slab-mirror { fill: var(--umbra); opacity: 0.35; }
 .t24d .t24d-ink { fill: var(--stone-text); opacity: 0.72; }
 /* the hint's seal as the water shows it; the reflection of the pages, broken by ripples */
-.t24d .t24d-seal { fill: var(--vermilion); opacity: 0.82; }
+.t24d .t24d-seal { fill: color-mix(in srgb, var(--vermilion) 45%, var(--water)); opacity: 0.6; } /* as the water shows it: muted, the dot stays the vermilion point */
 .t24d .t24d-seal-cut { fill: color-mix(in srgb, #fff 80%, var(--vermilion)); opacity: 0.9; }
 .t24d .t24d-mirror-paper { fill: color-mix(in srgb, var(--moon) 30%, var(--water)); opacity: 0.6; }
 :root[data-theme='dark'] .t24d .t24d-mirror-paper { fill: color-mix(in srgb, var(--moon) 30%, var(--water)); opacity: 0.6; }
@@ -1052,6 +1068,7 @@
 /* the pebble: a smooth stone lacquered vermilion */
 .t24d-pebble { position: absolute; z-index: 3; width: 58px; height: 42px; margin: -21px 0 0 -29px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; transition: left 0.7s var(--ease), top 0.7s var(--ease), opacity 0.7s; }
 .t24d-pebble.held { cursor: grabbing; transition: none; }
+.t24d-pebble.placed { opacity: 0.55; filter: saturate(0.45); } /* under the diary, seen through water */
 .t24d-pebble svg { width: 100%; height: 100%; overflow: visible; }
 .t24d .t24d-pb0 { stop-color: color-mix(in srgb, #fff 35%, var(--vermilion)); }
 .t24d .t24d-pb1 { stop-color: var(--vermilion); }
@@ -1097,7 +1114,7 @@
 .t24i-pa s { text-decoration: none; }
 .t24i[data-v='2'] .t24i-pa s { text-decoration: line-through; opacity: 0.6; }
 .t24i:is([data-v='3'], [data-v='4']) .t24i-pa s { display: none; }
-.t24i-pa b { display: none; font-weight: 500; color: var(--vermilion); }
+.t24i-pa b { display: none; font-weight: 600; color: var(--stone-text); text-shadow: 0 0 12px color-mix(in srgb, var(--lantern) 70%, transparent); } /* the right answer glows with the censer's light: the bundle's dot stays the one vermilion point */
 .t24i:is([data-v='3'], [data-v='4']) .t24i-pa b { display: inline; }
 .t24i-pnote { margin-top: 4px !important; font: 400 12px/1.4 var(--sans); color: var(--ink-3); }
 /* a phone keeps both tags short (the full sentences are in their labels): opened, they would hang over the slip */

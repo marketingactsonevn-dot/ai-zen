@@ -236,7 +236,7 @@ function valveArt(): SVGSVGElement {
 
 const TILT = 14 // the seesaw's lean at full tilt, degrees
 const A0 = 0.8 // it starts leaning to the Size end, as the industry did before 2022 (Gopher)
-const BAL = 0.12 // |lean| / TILT under this counts as level
+const BAL = 0.3 // |lean| / TILT under this counts as level (±4°: a finger on a phone can hold that; keys land on 0)
 
 /**
  * Lớn lên cần thêm xẻng (art direction §4 t28 `scaling`; audit v3 28-2, reworked): a sapling on a stone seesaw. The bamboo
@@ -426,7 +426,7 @@ export function scalingScene(ctx: SceneCtx) {
     wideNow = wide
     root.classList.toggle('tall', !wide)
     const r = wide ? Math.min(H * 0.4, W * 0.2) : Math.min(W * 0.33, H * 0.21)
-    const cx = W * (wide ? 0.5 : 0.52), cy = H * (wide ? 0.68 : 0.64)
+    const cx = W * (wide ? 0.5 : 0.52), cy = H * (wide ? 0.68 : 0.7) // (tall: lower, less empty grass under the seesaw)
     const bt = Math.max(10, r * 0.12), A = r * 1.28
     const hp = r * 0.5 // the fulcrum stone's height
     const groundY = cy + hp

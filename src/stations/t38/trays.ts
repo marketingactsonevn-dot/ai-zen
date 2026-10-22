@@ -32,9 +32,11 @@ function geo(W: number, H: number) {
         hz: H * 0.27,
       }
     : {
-        trays: [B(0.42, 0.635, 0.66, 0.105), B(0.62, 0.44, 0.54, 0.08), B(0.55, 0.29, 0.44, 0.058)],
+        // (deep enough for three rows of carved stones without one name lying on another)
+        trays: [B(0.42, 0.635, 0.7, 0.125), B(0.62, 0.44, 0.58, 0.096), B(0.55, 0.29, 0.48, 0.072)],
         basket: B(0.36, 0.92, 0.72, 0.2),
-        peb: [Math.min(W * 0.29, 108), 46],
+        // (a little smaller than the first cut: in the basket's heap no stone hides its neighbour's name)
+        peb: [Math.min(W * 0.265, 100), 40],
         tpeb: [Math.min(W * 0.27, 100), clamp(H * 0.05, 28, 32)],
         edge: [[-0.02, 0.255], [1.02, 0.215]] as Pt[],
         vp: [W * 1.05, H * 0.11] as Pt,
@@ -52,10 +54,11 @@ function traySlots(G: Geo, j: number, n: number): Pt[] {
   const t = G.trays[j]
   const sc = [1, 0.94, 0.88][j]
   const pw = G.tpeb[0] * sc, ph = G.tpeb[1] * sc
-  const iw = t.w * 0.8, ih = t.h * 0.62
+  const iw = t.w * 0.8, ih = t.h * (G.wide ? 0.62 : 0.82)
   const cols = Math.max(Math.min(n, 2), Math.min(n, Math.floor(iw / (pw * 0.92))))
   const rows = Math.ceil(n / cols)
-  const dx = Math.min(pw * 1.04, iw / cols), dy = Math.min(ph * 1.1, (ih - ph * 0.3) / Math.max(1, rows - 1 || 1))
+  // (a phone: two-line names, so the rows stand a little further apart)
+  const dx = Math.min(pw * 1.04, iw / cols), dy = Math.min(ph * (G.wide ? 1.1 : 1.34), (ih - ph * 0.3) / Math.max(1, rows - 1 || 1))
   return Array.from({ length: n }, (_, k) => {
     const c = k % cols, r = Math.floor(k / cols)
     const inRow = r === rows - 1 ? n - r * cols : cols
@@ -65,7 +68,7 @@ function traySlots(G: Geo, j: number, n: number): Pt[] {
 }
 /** The eight places in the basket: a loose heap in its mouth, stones leaning on each other (stable per layout). */
 const HEAP: Pt[] = [[-0.66, -0.56], [0.04, -0.64], [0.7, -0.5], [-0.42, 0.04], [0.3, 0.02], [0.92, 0.12], [-0.08, 0.62], [0.62, 0.68]]
-const HEAP_TALL: Pt[] = [[-1, -0.7], [0, -0.76], [1, -0.66], [-0.9, 0.02], [0.08, -0.02], [1.02, 0.06], [-0.48, 0.74], [0.52, 0.7]]
+const HEAP_TALL: Pt[] = [[-1.02, -0.8], [0, -0.86], [1.02, -0.76], [-0.52, 0.02], [0.6, 0.06], [-0.98, 0.84], [0.08, 0.86], [1.06, 0.8]]
 function basketSlots(G: Geo): Pt[] {
   const b = G.basket
   const mx = b.x + (G.wide ? b.w * 0.04 : 0), my = b.y - b.h * (G.wide ? 0.16 : 0.12)
@@ -798,7 +801,7 @@ export function traysScene(ctx: SceneCtx) {
     Object.assign(veil.style, { left: `${f1(ft.x - ft.w * 0.75)}px`, top: `${f1(ft.y - ft.h * 1.1)}px`, width: `${f1(ft.w * 1.5)}px`, height: `${f1(ft.h * 2.2)}px` })
     // the count on the basket's rim, in front
     const b = G.basket
-    Object.assign(countAt.style, { left: `${f1(b.x + (G.wide ? b.w * 0.05 : -b.w * 0.25))}px`, top: `${f1(b.y - b.h * 0.14 + b.h * 0.36 * 0.9 + (G.wide ? 18 : 14))}px` })
+    Object.assign(countAt.style, { left: `${f1(b.x + (G.wide ? b.w * 0.05 : -b.w * 0.25))}px`, top: `${f1(b.y - b.h * 0.14 + b.h * 0.36 * 0.9 + (G.wide ? 18 : 28))}px` })
     ids.forEach((id) => apply(id, target(id)))
     // expert hollows (shown once compared) and, for every pebble that was off, its dotted path
     K.tasks.forEach((t) => {
@@ -938,6 +941,8 @@ export function traysScene(ctx: SceneCtx) {
     drawPaths()
     // the light comes in through the slats, near tray first; the pebbles that were off roll along their dotted paths
     const wrong = ids.filter((id) => pebs.get(id)!.dataset.match === 'false')
+    // the cord is pulled: no stale "pull the cord" while the reasons play (up to ~15 s with many pebbles off)
+    if (wrong.length) ctx.prompt(K.why)
     ids.forEach((id) => {
       if (wrong.includes(id)) apply(id, from.get(id)!)
       else fly(id, from.get(id)!, 0, 600)

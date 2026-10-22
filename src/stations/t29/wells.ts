@@ -6,7 +6,7 @@ import { blob, clamp, curve, onSize, rng, stableHeight, stoneArt, stroke, type P
 import { grass, hills, mist, moon, reeds } from '../../ui/part2/paint'
 import { C } from './data'
 import { t29Defs } from './figures'
-import { f1, P } from './rig'
+import { afterReading, f1, P } from './rig'
 import { guide } from '../../ui/part2/guide'
 
 const G = C.scenes.wells
@@ -168,8 +168,12 @@ export function wellsScene(ctx: SceneCtx) {
       pull1.done()
       contracts.done()
       slab.disabled = true
-      ctx.insight(G.insight as Fact)
-      ctx.chime('ok')
+      // time to read the second contract, then the sky clears and the insight is the one text block
+      afterReading(ctx, () => {
+        notice.classList.add('gone')
+        ctx.insight(G.insight as Fact)
+        ctx.chime('ok')
+      })
     } else ctx.chime('soft')
   }
 

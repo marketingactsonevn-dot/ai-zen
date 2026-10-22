@@ -6,6 +6,7 @@ import { onPrefs } from '../../core/prefs'
 import { blob, clamp, curve, onDigit, onSize, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
 import type { SceneCtx } from '../types'
 import { guide } from '../../ui/part2/guide'
+import { tag } from '../../ui/fact'
 import C from '../../content/tram-26.json'
 
 /**
@@ -139,8 +140,9 @@ export function introspectScene(ctx: SceneCtx) {
   const concept = h('div', { class: 't26i-concept' }, h('p', { class: 't26i-seal' }, K.concept), h('p', { class: 't26i-cnote' }, K.conceptNote))
   const qline = h('p', { class: 't26i-q' }, K.question)
   const out = h('p', { class: 't26i-out' })
-  const note = h('div', { class: 't26i-note' }, ctx.fact(F(K.illustration), 'p', 't26i-ill'))
-  const said = h('div', { class: 't26i-said', hidden: true }, qline, out, note)
+  // the heron's words are AI Zen's illustration: a small in-place tag (site string kinds.illustration) right under them;
+  // the full sentence about it lives in the insight's details (owner: one text block at a time on the water)
+  const said = h('div', { class: 't26i-said', hidden: true }, qline, out, h('p', { class: 't26i-ilt' }, tag('illustration')))
   const flash = h('p', { class: 't26i-flash', 'aria-hidden': 'true' }, K.concept)
   // the score of the five nights, written under the pebbles once they are counted
   const tally = h('p', { class: 't26i-tally', hidden: true }, K.tally)
@@ -707,9 +709,9 @@ export function introspectScene(ctx: SceneCtx) {
     arm = clamp(land ? Math.min(W * 0.15, Hs * 0.34) : W * 0.34, 80, 220)
     // wide: the bank rises at the left into a ledge right under the brush, the inkstone on it (audit v3 26-2: hand → drop →
     // reflection → pebbles down the bank, one diagonal)
-    bank = land ? { x1: W * 0.5, y0: Hs * 0.6, y1: Hs * 0.96 } : { x1: W * 0.76, y0: Hs * 0.86, y1: Hs * 0.97 }
+    bank = land ? { x1: W * 0.5, y0: Hs * 0.6, y1: Hs * 0.96 } : { x1: W * 0.76, y0: Hs * 0.76, y1: Hs * 0.88 } // tall: clear of the prompt pill at the art's foot
     const bankTop = (x: number) => bank.y0 + (bank.y1 - bank.y0) * Math.max(0, x / bank.x1) ** 1.6
-    stone = land ? { x: W * 0.16, y: bankTop(W * 0.16) + Hs * 0.035, w: clamp(W * 0.13, 130, 200) } : { x: W * 0.25, y: Hs * 0.92, w: clamp(W * 0.36, 112, 150) }
+    stone = land ? { x: W * 0.16, y: bankTop(W * 0.16) + Hs * 0.035, w: clamp(W * 0.13, 130, 200) } : { x: W * 0.25, y: Hs * 0.82, w: clamp(W * 0.36, 112, 150) }
     // five pebbles on the bank beside the inkstone keep the score of the five nights
     const pr = Math.max(6, Math.min(W, H) * 0.012)
     const p0 = stone.x + stone.w * 0.62 + pr * 2, p1 = bank.x1 * (land ? 0.9 : 0.94)
@@ -830,8 +832,20 @@ export function introspectScene(ctx: SceneCtx) {
     lvBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === lv)))
   }
 
+  let queued = -1
+  const runQueued = () => {
+    if (queued < 0 || fall || night) return
+    const q = queued
+    queued = -1
+    drop(q)
+  }
   function drop(lv: number) {
-    if (fall || night) return
+    if (fall || night) {
+      // not dropped silently: the strength shows pressed, its drop falls as soon as the water is free
+      queued = lv
+      showLv(lv)
+      return
+    }
     showLv(lv)
     lastLv = lv
     said.hidden = true
@@ -853,6 +867,7 @@ export function introspectScene(ctx: SceneCtx) {
     else rings.push({ x: target[0] - 30, y: target[1] - 12, u: still ? 0.6 : 0.3, k: 0.35 })
     if (f.lv === 2) murkTo = 1
     if (f.auto) return
+    if (queued >= 0) return runQueued()
     egretBtn.setAttribute('aria-disabled', 'false')
     root.classList.add('dropped')
     dot.at(egretBtn)
@@ -863,12 +878,13 @@ export function introspectScene(ctx: SceneCtx) {
   // one text at a time: once the insight is written, the egret's answer fades from the water (read first, ~3 s)
   let fadeT = 0
   ctx.onCleanup(() => clearTimeout(fadeT))
-  const fadeSaid = () => void (fadeT = window.setTimeout(() => said.classList.add('faded'), 3200))
+  const fadeSaid = () => void (fadeT = window.setTimeout(() => (said.classList.add('faded'), root.classList.add('quiet')), 3200))
   function ask() {
     if (lastLv < 0 || fall || night) return
     const lv = lastLv
     said.hidden = false
     said.classList.remove('faded')
+    root.classList.remove('quiet')
     clearTimeout(fadeT)
     out.textContent = ''
     root.classList.remove('asked')
@@ -895,11 +911,11 @@ export function introspectScene(ctx: SceneCtx) {
     if (lv === 1) tally.hidden = false
     if (lv === 1 && !firstInsight) {
       firstInsight = true
-      ctx.insight(F(K.insights[0]), F(K.insights[0].detail))
+      ctx.insight(F(K.insights[0]), [F(K.insights[0].detail), F(K.illustration)])
       fadeSaid()
     } else if (asked.size === 3 && firstInsight && !secondInsight) {
       secondInsight = true
-      ctx.insight(F(K.insights[1]))
+      ctx.insight(F(K.insights[1]), F(K.illustration))
       fadeSaid()
     }
     // a too light or too dark drop is not a dead end: say which strength to try next
@@ -937,6 +953,7 @@ export function introspectScene(ctx: SceneCtx) {
       flash.classList.toggle('on', still)
       raise(still)
       answer(1)
+      runQueued()
     }
   }
 

@@ -12,7 +12,7 @@ export interface T38 extends StationContent {
       sliders: { id: 'speed' | 'share' | 'control'; label: string; low: string; high: string }[]
       note: Fact
       scenarios: { id: string; when: Partial<Record<'speed' | 'share' | 'control', Level>>; name: string; text: string }[]
-      mistsLabel: string; mistPrompt: string; mists: View[]; insight: Fact; detail: Fact
+      mistsLabel: string; mistPrompt: string; more: string; mists: View[]; insight: Fact; detail: Fact
     }
     trays: {
       label: string; art: string; prompt: string; pullPrompt: string; placed: string; why: string; keys: string; pickAria: string; compare: string; match: string

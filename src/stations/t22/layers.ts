@@ -70,8 +70,9 @@ export function layersScene(ctx: SceneCtx) {
     if (W < 60 || H < 60) return
     const wide = W > H
     // the block in the left third, 55 % of the height (whole in frame: the camera never draws back); the record column right
-    const Bh = Math.round(H * (wide ? 0.58 : 0.62))
-    const Bw = Math.round(wide ? Math.min(W * 0.3, Bh * 0.92, 470) : W * 0.46)
+    // (a desk: the block taller and wider, down to the frame's foot, so no empty band lies under it — CB, review g08)
+    const Bh = Math.round(H * (wide ? 0.68 : 0.62))
+    const Bw = Math.round(wide ? Math.min(W * 0.33, Bh * 0.92, 540) : W * 0.46)
     const Bd = Math.round(Bw * 0.62)
     // (the pond's bed a quarter above the cut's foot: earth below it, fading into the night)
     const surf = -Bh / 2, floor = Bh / 2 - Bh * 0.24
@@ -94,8 +95,8 @@ export function layersScene(ctx: SceneCtx) {
     put(dust, Bw * 1.1, Bh, `translateZ(${Bd / 2 + 36}px)`)
     // a veil of night mist round the block's foot, in front and behind
     put(veil, Bw * 2.4, Bh * 0.26, `translate3d(0, ${Bh * 0.6}px, ${Bd / 2 + 70}px)`)
-    world.style.left = `${f1(W * (wide ? 0.3 : 0.31))}px`
-    world.style.top = `${f1(H * (wide ? 0.6 : 0.565))}px`
+    world.style.left = `${f1(W * (wide ? 0.29 : 0.31))}px`
+    world.style.top = `${f1(H * (wide ? 0.68 : 0.565))}px` // a desk: the cut sinks to the frame's foot (its fade is the foot)
     // the marks on the cut edge: surface, the middle of each band, the bed
     const fy0 = G.floor + Bh / 2
     ;[0, ...K.stages.map((_, i) => G.band * (i + 0.5)), fy0].forEach((y, k) => Object.assign(marks[k].style, { left: `${Bw}px`, top: `${f1(y)}px` }))

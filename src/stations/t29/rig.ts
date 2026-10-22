@@ -174,3 +174,27 @@ export function project(yaw: number, pitch: number, cam: number, [x, y, z]: [num
   const s = cam / (cam - z2)
   return [x1 * s, y2 * s]
 }
+
+/** One text block at a time: give the last line ~2.8 s to be read, then `fn` (the insight). Any tap or key on the
+ *  way shows it at once; reduced motion: at once. */
+export function afterReading(ctx: SceneCtx, fn: () => void) {
+  if (ctx.reduced) return void fn()
+  let tm = 0
+  const go = () => {
+    if (!tm) return
+    clearTimeout(tm)
+    tm = 0
+    ctx.el.removeEventListener('pointerdown', go, true)
+    window.removeEventListener('keydown', go, true)
+    fn()
+  }
+  tm = window.setTimeout(go, 2800)
+  ctx.el.addEventListener('pointerdown', go, true)
+  window.addEventListener('keydown', go, true)
+  ctx.onCleanup(() => {
+    clearTimeout(tm)
+    tm = 0
+    ctx.el.removeEventListener('pointerdown', go, true)
+    window.removeEventListener('keydown', go, true)
+  })
+}

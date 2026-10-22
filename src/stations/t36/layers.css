@@ -418,6 +418,8 @@
   opacity: 0.5;
 }
 .t36g-label.lit {
+  /* the names sit ~17 px apart in 44 px boxes: the one to tap lies on top, or a tap on its words lands on the next */
+  z-index: 1;
   color: var(--ink);
   font-style: normal;
   font-weight: 600;

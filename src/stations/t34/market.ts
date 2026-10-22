@@ -184,13 +184,13 @@ export function marketScene(ctx: SceneCtx) {
     board = wide ? (() => {
       const [x, y] = gunAt(-1, 0.62)
       return [x, y - H * 0.05] as Pt
-    })() : [W * 0.86, H * 0.585]
+    })() : [W * 0.82, H * 0.585]
     root.style.setProperty('--t34m-h', `${H.toFixed(0)}px`)
     // the floating lanterns: a loose curve from beside the bow out across the water, near ones big, far ones small
     // (kept low on the water: the words that come under a stall must not land on a lantern still waiting)
     // (clear gaps between them: no lantern may hide another's words)
     if (wide) home = [[W * 0.2, H * 0.97], [W * 0.335, H * 0.885], [W * 0.6, H * 0.965], [W * 0.765, H * 0.93]]
-    else home = [[W * 0.1, H * 1.0], [W * 0.3, H * 0.94], [W * 0.7, H * 0.94], [W * 0.9, H * 1.0]]
+    else home = [[W * 0.1, H * 1.0], [W * 0.3, H * 0.94], [W * 0.7, H * 0.94], [W * 0.86, H * 1.0]] // inside the frame
     placeDom()
     const d = dprFor(ctx, 1.75)
     L.forEach((l) => l.size(W, HB, d))
@@ -202,7 +202,8 @@ export function marketScene(ctx: SceneCtx) {
 
   // ── guide (H1–H6): a dot on the next lantern, dashed rings at the stalls' feet while one is carried, a count on the bow
   const G = guide(ctx)
-  const dots = lans.map((b) => G.dot(b, { dir: [0, -1] }))
+  // one vermilion mark at a time: on the first lantern still afloat
+  let dot = G.dot(lans[0], { dir: [0, -1] })
   const rings = stalls.map((st) => G.drop(st.foot))
   rings.forEach((r) => r.el.classList.add('t34m-ring'))
   const lift = (on: boolean) => rings.forEach((r) => r.lift(on))
@@ -797,8 +798,9 @@ export function marketScene(ctx: SceneCtx) {
       void S.el.offsetWidth
       S.el.classList.add('flare', 'lit')
       const others = (t.also as string[]).filter((f) => f !== st.id)
-      const kids: HTMLElement[] = [h('p', null, h('strong', null, `${st.name}. ${K.right}`), ' ', t.why)]
-      if (others.length) kids.push(h('p', { class: 't34m-also' }, K.dim))
+      // phone: one short paragraph (≤ 3 lines) so it fits the water between the near stall and the lanterns
+      const kids: HTMLElement[] = wide ? [h('p', null, h('strong', null, `${st.name}. ${K.right}`), ' ', t.why)] : [h('p', null, h('strong', null, `${st.name}.`), ' ', t.why, others.length ? ` ${K.dim}` : '')]
+      if (wide && others.length) kids.push(h('p', { class: 't34m-also' }, K.dim))
       const fx = K.facts.filter((f) => f.source.startsWith(st.source))
       if (!factShown.has(si) && fx[0]) {
         factShown.add(si)
@@ -814,7 +816,8 @@ export function marketScene(ctx: SceneCtx) {
       // a ghost lantern drifts toward the hub, which could have done it too (dimly), and fades
       for (const f of others) ghost(ti, si, K.stalls.findIndex((x) => x.id === f))
       const nx = lans.findIndex((_, k) => !placed.has(k))
-      dots[ti].done()
+      dot.done()
+      if (nx >= 0) dot = G.dot(lans[nx], { dir: [0, -1] })
       if (nx >= 0) {
         ctx.prompt(fill(K.left, { n: lans.length - placed.size }))
         lans[nx].focus({ preventScroll: true })

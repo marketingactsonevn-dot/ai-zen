@@ -7,7 +7,7 @@ import { blob, clamp, curve, onDigit, onSize, p2Defs, rng, stableHeight, stroke,
 import { hills, mist, moon, paperLantern, pine, reeds, toro, wash } from '../../ui/part2/paint'
 import { C } from './data'
 import { guide } from '../../ui/part2/guide'
-import { arc, bamboo, blossom, f1, figure, house, P, sapling } from './kit'
+import { afterReading, arc, bamboo, blossom, f1, figure, house, P, sapling } from './kit'
 
 const G = C.scenes.gate
 const ELEV = 24 // camera elevation, degrees
@@ -78,7 +78,13 @@ export function gateScene(ctx: SceneCtx) {
   let rimAt: Pt = [0, 0]
   const rimDot = gd.dot(() => rimAt, { dir: [-1, 0] })
   const turnArrow = { done: () => root.classList.add('turned') }
-  const lampDots = lamps.map((b) => gd.dot(b))
+  // one vermilion dot at a time: the rim first, then (both faces seen) the next unlit lamp
+  const lampDots: ({ done(): void } | null)[] = lamps.map(() => null)
+  const nextLampDot = () => {
+    if (root.classList.contains('both') || lampDots.some((d) => d)) return
+    const j = lamps.findIndex((_, k) => !litOnce.has(k))
+    if (j >= 0) lampDots[j] = gd.dot(lamps[j])
+  }
   let lampCount: ReturnType<typeof gd.count> | null = null
   const litOnce = new Set<number>()
 
@@ -166,6 +172,7 @@ export function gateScene(ctx: SceneCtx) {
       rimDot.done()
       step(1)
       lampCount = gd.count(G.lampTpl, T.length, () => countAt, { n: litOnce.size })
+      nextLampDot()
     }
     done()
   }
@@ -174,10 +181,15 @@ export function gateScene(ctx: SceneCtx) {
     if (seen.size < 2 || litOnce.size < 2 || root.classList.contains('both')) return
     root.classList.add('both')
     carveFace()
-    lampDots.forEach((d) => d.done())
+    lampDots.forEach((d) => d?.done())
     lampCount?.done()
-    ctx.insight(G.insight as Fact, G.detail as Fact)
-    ctx.chime('ok')
+    // time to read the lamp's line, then it goes out of the text and the insight is the one text block
+    afterReading(ctx, () => {
+      root.classList.add('summed')
+      // a phone carves nothing on the base: its caveat steps back with the lamp's line and reads under "Chi tiết"
+      ctx.insight(G.insight as Fact, root.classList.contains('tall') ? [G.detail as Fact, G.caveat] : (G.detail as Fact))
+      ctx.chime('ok')
+    })
   }
   /** a lit lamp says both gardens side by side, walled then open, so nobody has to turn back to compare */
   function writeLine() {
@@ -195,8 +207,15 @@ export function gateScene(ctx: SceneCtx) {
     writeLine()
     if (lit >= 0 && !litOnce.has(lit)) {
       litOnce.add(lit)
-      lampDots[lit].done()
+      lampDots[lit]?.done()
+      lampDots[lit] = null
       lampCount?.set(litOnce.size)
+      if (lampCount) nextLampDot()
+    }
+    // a lamp lit after the insight: its line comes back to be read, then steps back again
+    if (root.classList.contains('summed')) {
+      root.classList.remove('summed')
+      if (!ctx.reduced) afterReading(ctx, () => root.classList.add('summed')) // reduced: it stays
     }
     done()
     ctx.chime('soft')
@@ -273,7 +292,7 @@ export function gateScene(ctx: SceneCtx) {
     const tall = W / H < 0.9
     root.classList.toggle('tall', tall)
     R = tall ? Math.min(W * 0.33, H * 0.2) : Math.min(W * 0.25, H * 0.4)
-    const cx = W / 2, cy = tall ? H * 0.31 : H * 0.395
+    const cx = W / 2, cy = tall ? H * 0.36 : H * 0.395 // (tall: lower, the lanterns and their reflections fill the near water)
     const thick = R * (tall ? 0.17 : 0.15)
     const Pd = Math.max(R * 5, 900) // perspective distance
     world.style.perspective = `${f1(Pd)}px`

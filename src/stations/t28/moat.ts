@@ -6,7 +6,7 @@ import type { SceneCtx } from '../types'
 import { blob, clamp, curve, onSize, p2Defs, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
 import { hills, mist, moon, pine, reeds } from '../../ui/part2/paint'
 import { C } from './data'
-import { figure } from './brush'
+import { figure, nearShore } from './brush'
 import { guide } from '../../ui/part2/guide'
 
 const G = C.scenes.moat
@@ -350,8 +350,10 @@ export function moatScene(ctx: SceneCtx) {
     sky.push(s('path', { class: 't28m-ripple', d: rip }), s('path', { class: 't28m-road', d: road }))
     // the near shore: reeds cut by the frame's bottom corners (the right one only on a wide frame: the words go left)
     const reedH = H * (wide ? 0.2 : 0.16)
-    const near = s('g', { class: 't28m-near' }, reeds(W * 0.97, H + 6, reedH, 2831, 9), reeds(W * 0.9, H + 10, reedH * 0.7, 2832, 6),
-      ...(wide ? [] : [reeds(W * 0.04, H + 6, reedH * 0.9, 2833, 8)]))
+    // (a phone: a moss bank rising into a cove at both sides, so the lake ends in a shoreline, not in the frame's edge)
+    const near = wide
+      ? s('g', { class: 't28m-near' }, reeds(W * 0.97, H + 6, reedH, 2831, 9), reeds(W * 0.9, H + 10, reedH * 0.7, 2832, 6))
+      : s('g', { class: 't28m-near' }, nearShore(W, H, H * 0.93, H * 0.45, 2834))
     stage.replaceChildren(...sky)
     yield
 

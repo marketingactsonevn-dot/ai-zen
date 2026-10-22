@@ -40,7 +40,7 @@ export function fenceScene(ctx: SceneCtx) {
   // then the guard just called, then why the fence; at the end only the insight stays (the open question is in its detail)
   const read = h('div', { class: 't30f-read', role: 'group', 'aria-label': G.group })
   const gate = h('button', { class: 't30f-gate', type: 'button', 'aria-label': G.gateAria }, h('span', { class: 't30f-gate-name' }, G.gate))
-  const guards = G.cases.map((c, i) => h('button', { class: 't30f-guard', type: 'button', 'aria-pressed': 'false', onClick: () => pick(i) },
+  const guards = G.cases.map((c, i) => h('button', { class: `t30f-guard ${i ? 'is-r' : 'is-l'}`, type: 'button', 'aria-pressed': 'false', onClick: () => pick(i) },
     guardArt(3040 + i, i ? -1 : 1), h('span', { class: 't30f-guard-name' }, c.name)))
   const lamp = h('div', { class: 't30f-lamp', role: 'slider', tabindex: '0', 'aria-label': G.lampAria, 'aria-valuemin': '0', 'aria-valuemax': '359', 'aria-valuenow': '90' })
   root.append(h('p', { class: 'visually-hidden' }, G.art), bg, cw, mid, ca, lampSvg, cb, lamp, gate, ...guards, read)
@@ -105,7 +105,7 @@ export function fenceScene(ctx: SceneCtx) {
     // the fence (radius 1) fills ~40 % of the width; the compound sits a little below the middle
     F = tall ? W * 1.75 : Math.min(W * 0.86, H * 1.8)
     cx = W * 0.5
-    cy = tall ? H * 0.4 : H * 0.56
+    cy = tall ? H * 0.47 : H * 0.56 // (tall: the compound nearer the middle, the near ground no longer an empty band)
     camD = 4.6
     wallH = 0.95
     ;[wallA, wallB] = tall ? [[-3.6, -3.0], [3.6, -3.0]] : [[-5.8, -3.4], [8.5, -9.5]]
@@ -269,14 +269,17 @@ export function fenceScene(ctx: SceneCtx) {
     x.setTransform(1, 0, 0, 1, 0, 0)
     x.clearRect(0, 0, litCv.width, litCv.height)
     x.setTransform(dpr, 0, 0, dpr, 0, 0)
+    let k = 0
     for (const i of revealed) {
       const d = crackPaths[i]
+      // one vermilion point at a time: the crack just found; the ones found before keep a lantern-warm lip
+      const lip = ++k === revealed.size ? col.verm : col.lantern
       if (!d) continue
       x.save()
-      x.shadowColor = col.verm
+      x.shadowColor = lip
       x.shadowBlur = 9 * dpr
       x.translate(1.6, 0.6)
-      x.fillStyle = col.verm
+      x.fillStyle = lip
       x.fill(d)
       x.fill(d)
       x.restore()

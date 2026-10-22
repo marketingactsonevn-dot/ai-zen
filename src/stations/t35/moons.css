@@ -237,22 +237,22 @@
 :root[data-theme='light'] .t35m-sheen {
   opacity: 0.8;
 }
-/* the moon's arc: a tick and a date under each stele's place */
-.t35m-tick {
+/* the moon's path: a small phase at each stele's place (the moon will be that full when it gets there) */
+.t35m-ph-ring {
+  fill: none;
+  stroke: var(--moon);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+.t35m-ph-lit {
   fill: var(--moon);
-  opacity: 0.5;
+  opacity: 0.55;
 }
-:root[data-theme='light'] .t35m-tick {
-  fill: var(--wash);
-  opacity: 0.4;
+:root[data-theme='light'] .t35m-ph-ring {
+  stroke: var(--ink-3);
 }
-.t35m-tick-l {
-  font: 400 13px var(--serif);
-  fill: var(--ink-2);
-  opacity: 0.85;
-}
-.t35m.port .t35m-tick-l {
-  font-size: 12px;
+:root[data-theme='light'] .t35m-ph-lit {
+  fill: color-mix(in srgb, var(--moon) 60%, var(--ink-3));
 }
 .t35m-hat {
   fill: var(--wash);
@@ -387,8 +387,9 @@
   transition: none !important;
   animation: none !important;
 }
-.t35m.rest .t35m-tick-l {
-  opacity: 0.25;
+/* the insight lies over the start of the path: the path and its phases fall quiet (no words over ink) */
+.t35m.rest :is(.t35m-track, .t35m-phase) {
+  opacity: 0.3;
   transition: opacity 0.9s;
 }
 

@@ -218,12 +218,17 @@ function planks(B: Pt[], k: (y: number) => number): SVGElement[] {
     // broken reflection under it (so the boards visibly stand in the marsh, not float on it)
     for (const u of i > 0 ? [0, 0.34, 0.67] : [0.34, 0.67]) {
       const cx = ax + (bx - ax) * u, cy = ay + (by - ay) * u, kk = ka + (kb - ka) * u, ww = wa + (wb - wa) * u
+      const pair: Pt[] = []
       for (const sd of [-1, 1]) {
         const px = cx + nx * ww * 0.98 * sd, py = cy + ny * ww * 0.98 * sd + th
-        posts += stroke([[px, py], [px + 0.3, py + 20 * kk]], 5.2 * kk, 0.05, 0.05, 0.8)
-        refl += stroke([[px, py + 21 * kk], [px + 0.6, py + 31 * kk], [px - 0.5, py + 44 * kk]], 3.8 * kk, 0.05, 0.75, 0.15)
-        rings += stroke([[px - 5 * kk, py + 20.5 * kk], [px + 5 * kk, py + 20.8 * kk]], 1.1 * kk, 0.2, 0.2, 0.2)
+        pair.push([px, py])
+        // stout posts (a bent of two piles carries the boards), a little wider at the water
+        posts += stroke([[px, py - 1], [px + 0.3, py + 22 * kk]], 8.4 * kk, 0.1, 0.05, 0.9)
+        refl += stroke([[px, py + 23 * kk], [px + 0.6, py + 33 * kk], [px - 0.5, py + 46 * kk]], 5.6 * kk, 0.05, 0.75, 0.15)
+        rings += stroke([[px - 7 * kk, py + 22.5 * kk], [px + 7 * kk, py + 22.8 * kk]], 1.3 * kk, 0.2, 0.2, 0.2)
       }
+      // the cross-beam under the boards, tying the two piles of the bent
+      posts += stroke([[pair[0][0], pair[0][1] + 4 * kk], [pair[1][0], pair[1][1] + 4 * kk]], 3.6 * kk, 0.05, 0.05, 0.5)
     }
   }
   return [s('path', { class: 't26r-bshade', d: shade }), s('path', { class: 't26r-brefl', d: refl }), s('path', { class: 't26r-pring', d: rings }), s('path', { class: 't26r-post', d: posts }), s('path', { class: 't26r-bside', d: side }), s('path', { class: 't26r-btop', d: top }), s('path', { class: 't26r-bhi', d: hi }), s('path', { class: 't26r-seam', d: seam })]

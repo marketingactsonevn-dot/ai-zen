@@ -68,7 +68,7 @@ export function renderMap(root: HTMLElement, { part, withIntro }: { part: number
     }, h('span', { class: 'pstone-num' }, ...(sub ? [h('small', null, `${no}·`), sub] : [no])), st.kind ? kindMark(st.kind) : null)
   })
   const list = h('nav', { class: 'garden-stones', 'aria-label': part === 1 ? SITE.hero.tagline : PARTS[1].tagline }, ...stones)
-  const note = h('p', { class: 'garden-note' }, SITE.footer.note, ' · ', h('a', { href: '#/logos' }, SITE.footer.logos))
+  const note = h('p', { class: 'garden-note' }, part === 1 ? SITE.footer.note : SITE.footer.note2, ' · ', h('a', { href: '#/logos' }, SITE.footer.logos))
   const hint = progress.visitedCount() ? null : h('p', { class: 'garden-hint' }, L.mapHint)
   const glossary = h('a', { class: 'gx', href: '#/tu-dien', title: L.glossaryHint }, icon('lantern'), h('span', null, L.glossary))
   const extras = part === 1

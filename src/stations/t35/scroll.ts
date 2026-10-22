@@ -305,7 +305,7 @@ export function scrollScene(ctx: SceneCtx) {
     const by = port ? H * 0.34 : H * 0.27
     rail.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     const step = (x1 - x0) / N
-    const tier = port ? H * 0.095 : H * 0.11
+    const tier = port ? H * 0.115 : H * 0.11 // phone: the three rows spread down the wall (its lower third was bare)
     // a peg in the rail over every scroll, the bamboo on two brackets at its ends
     let pegs = ''
     for (let k = 0; k < N; k++) pegs += blob(x0 + step * (k + 0.5), by + 1, 3.2, 4.2, 3703 + k, 0.1, 8)
@@ -319,7 +319,7 @@ export function scrollScene(ctx: SceneCtx) {
       sc.x = x
       // a makimono on a cord loop: the silk-wrapped roll lies across, its rod's turned knobs past both ends
       const d = clamp(step * (port ? 0.4 : 0.27), 13, 28) * sc.d
-      const len = step * (port ? 2.0 + sc.len * 0.45 : 1.35 + sc.len * 0.5)
+      const len = step * (port ? 1.8 + sc.len * 0.4 : 1.35 + sc.len * 0.5) // phone: the longest no longer runs off the right edge
       const drop = tier * (0.6 + sc.row) + (k * 7 % 5) * 2
       const z = [1, 0.93, 0.86][sc.depth]
       const w = len + d * 1.2, hh = drop + d * 1.9

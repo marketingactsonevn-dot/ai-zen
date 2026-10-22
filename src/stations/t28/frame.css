@@ -370,3 +370,21 @@
 :root[data-theme='dark'] .gb-plaster {
   fill: var(--rock-hi);
 }
+
+/* review g10 · round 3: a phone's near shore (brush.ts nearShore) */
+.t28-shore-bank {
+  fill: color-mix(in srgb, var(--rock-lo) 62%, var(--moss));
+}
+:root[data-theme='light'] .t28-shore-bank {
+  fill: color-mix(in srgb, var(--moss) 38%, var(--rock-mid));
+}
+.t28-shore-lip {
+  fill: none;
+  stroke: var(--moon-rim);
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+.t28-shore-moss {
+  fill: var(--moss);
+  opacity: 0.5;
+}

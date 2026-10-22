@@ -192,7 +192,7 @@ export function shortcutScene(ctx: SceneCtx) {
     G.mx = 0.55 * cam.ca - 0.83 * cam.sa
     G.mz = -0.55 * cam.sa - 0.83 * cam.ca
     // fit the bed and the gate's beam into the frame
-    const box = wide ? [W * 0.19, H * 0.11, W * 0.66, H * 0.92] : [W * 0.08, H * 0.13, W * 0.92, H * 0.72]
+    const box = wide ? [W * 0.22, H * 0.08, W * 0.71, H * 0.95] : [W * 0.08, H * 0.13, W * 0.92, H * 0.72] // wide: the maze a little bigger and to the right (the right half was bare dark), its right corner short of the insight in the lower right
     let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity
     for (const [x, y, z] of [[0, 0, 0], [cols, 0, 0], [cols, 0, rows], [0, 0, rows], [mid - 0.4, GH, 0], [mid + 1.4, GH, 0], [mid + 0.5, 0, rows + 0.6]]) {
       P(x, y, z)
@@ -700,7 +700,7 @@ export function shortcutScene(ctx: SceneCtx) {
       // (the note takes the claim's place at the top once found: the ema keeps its rack)
       Object.assign(reveal.style, { left: '', right: '12px', top: `${f1(H * 0.035)}px`, width: `${f1(Math.min(220, W * 0.6))}px` })
       at(longTag, W * 0.74, H * 0.9)
-      at(slip, 8, H - 58)
+      at(slip, 8, H - 47) // low in the corner: the EN task runs a line longer on its ema
       keep.push([0, H * 0.74, W, H])
     }
     G.keep = keep

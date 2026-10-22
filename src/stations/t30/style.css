@@ -51,8 +51,9 @@
   opacity: 0.07;
 }
 .t30-flower {
-  fill: var(--vermilion);
-  opacity: 0.9;
+  /* ripe persimmons, amber not vermilion: the scene keeps one son point (the dot that says what to touch) */
+  fill: color-mix(in srgb, var(--lantern) 75%, var(--vermilion));
+  opacity: 0.85;
 }
 .t30-leaf,
 .t30-leafy {
@@ -1071,14 +1072,15 @@
 }
 .t30f.tall .t30f-guard-name {
   max-width: 7.5rem;
+  margin-top: 30px; /* review g10: below the gate's own name, not beside it */
   font-size: 0.875rem;
 }
-.t30f.tall .t30f-guard:first-of-type .t30f-guard-name {
+.t30f.tall .t30f-guard.is-l .t30f-guard-name {
   left: 0;
   transform: none;
   text-align: left;
 }
-.t30f.tall .t30f-guard:last-of-type .t30f-guard-name {
+.t30f.tall .t30f-guard.is-r .t30f-guard-name {
   left: auto;
   right: 0;
   transform: none;
@@ -1106,7 +1108,8 @@
   opacity: 0.8;
 }
 .t30f-seal {
-  fill: var(--vermilion);
+  /* the maker's stamp in ink-brown, not son: the scene's one vermilion is the crack just found */
+  fill: color-mix(in srgb, var(--umbra) 78%, var(--vermilion));
   opacity: 0.55;
   transition: opacity 0.6s;
 }
@@ -1468,7 +1471,11 @@
   opacity: 0.75;
 }
 :root .t30l-date.new {
-  fill: var(--vermilion);
+  /* one vermilion at a time on this slide: Việt Nam's stamp (the board's subject); the new deadline in bold ink */
+  font-weight: 700;
+}
+.t30l-seal.is-ink {
+  fill: color-mix(in srgb, var(--umbra) 78%, var(--vermilion));
 }
 .t30l-pillar.on .t30l-date {
   opacity: 1;
@@ -1614,7 +1621,7 @@
   opacity: 1;
 }
 .t30l-cut.on .t30l-notch {
-  stroke: var(--vermilion);
+  stroke: color-mix(in srgb, var(--umbra) 78%, var(--vermilion));
 }
 .t30l-slide {
   transform: translateY(var(--from));
@@ -1685,10 +1692,11 @@
   font-size: 13px;
 }
 .t30l.tall .t30l-said {
-  width: 21vw;
-  font-size: 14px;
+  width: 20vw; /* columns are ~23 vw apart: at 22 vw neighbouring lines touched ("cao09/2025") */
+  font-size: 12.5px;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word; /* review g10: "anywhere" cut EN "governmen|t" mid-word */
+  hyphens: auto;
 }
 /* the moon's disc is smaller than its hit area (64 px) */
 .t30l .p2t-moon-disc {
@@ -2559,3 +2567,8 @@
   fill: var(--moss);
   opacity: 0.7;
 }
+
+/* review g10 · 30-1: once the insight speaks, the lamp's line (and the lamp count) steps back */
+.t30g-line { transition: opacity 0.6s ease, visibility 0s 0s; }
+.t30g.summed .t30g-line { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
+.t30g.tall.summed .t30g-caveat { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }

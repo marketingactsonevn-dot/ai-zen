@@ -4,7 +4,7 @@ import { findTakeaway, foldedTakeaway } from '../../ui/part2/takeaway'
 import { guide, type Mark, type Track } from '../../ui/part2/guide'
 import type { SceneCtx } from '../types'
 import C from '../../content/tram-27.json'
-import { F, f1, invite, lin, nudge, rad, wideZone } from './ink27'
+import { F, f1, invite, lin, nudge, rad } from './ink27'
 
 const K = C.scenes.flatter
 const LIE = -118 // a mirror lying face down toward you, hinged at its stand (degrees about its handle's end)
@@ -275,14 +275,16 @@ export function flatterScene(ctx: SceneCtx) {
       return [x + (j - 4.5) * 0.4, y - Math.cos(a) * R] as Pt
     })
   }
-  const dots: (Mark | null)[] = mirrors.map((m) => gd.dot(m.rimTab, { dir: [0, -1] }))
+  // one vermilion dot at a time (art direction): the gilded mirror first, then whichever is left
+  let dot: Mark | null = gd.dot(mirrors[0].rimTab, { dir: [0, -1] })
   const ways: (Track | null)[] = calm ? [null, null] : mirrors.map((_, i) => gd.track(() => arc(i), { ticks: 0 }))
   const stable = stableHeight(ctx, [F(K.insight)])
 
   function layout() {
     const W = root.clientWidth, Hr = root.clientHeight
     if (W < 60 || Hr < 60) return
-    const H = wideZone() ? Hr : stable(Hr)
+    // the tray stops above the insight on every screen: words never lie on the lacquer (owner's rule)
+    const H = stable(Hr)
     const g = (G = geo(W, H))
     scene.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     Object.assign(scene.style, { width: `${f1(W)}px`, height: `${f1(H)}px` })
@@ -369,8 +371,9 @@ export function flatterScene(ctx: SceneCtx) {
     if (!seen[0] && !seen[1]) root.dataset.first = i ? 'bronze' : 'gilded' // the viewer's own pick, kept
     seen[i] = true
     root.classList.add('noted')
-    dots[i]?.done()
-    dots[i] = null
+    const nx = seen.findIndex((v) => !v)
+    if (nx < 0) dot?.done(), (dot = null)
+    else dot?.at(mirrors[nx].rimTab)
     ways[i]?.done()
     ways[i] = null
     ups[i].classList.add('out')

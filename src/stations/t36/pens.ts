@@ -288,10 +288,10 @@ export function pensScene(ctx: SceneCtx) {
     frameBox = { fx, fy, fw, fh }
     frame.style.setProperty('--fb', `${f1(fb)}px`)
     // the pot: on the table, left (wide) or under the frame (tall); pens as tall as the room allows
-    const tableY = wide ? H * 0.8 : H * 0.98
+    const tableY = wide ? H * 0.8 : Math.max(H * 0.98, A * 0.95) // tall: down to the floor the art really has (no bare band under the pot)
     const pw = wide ? clamp(W * 0.12, 120, 176) : clamp(W * 0.3, 96, 130)
     const ph = pw * 1.02
-    const px = wide ? Math.max(W * 0.03, fx - pw - W * 0.24) : W * 0.1
+    const px = wide ? Math.max(W * 0.03, fx - pw - W * 0.24) : W * 0.2 // tall: room on the left for the pen that leans out (its name was cut by the frame)
     // the pens stand 38 % of the pot deep; what shows above the mouth fills the room up to the frame (tall)
     const penH = wide ? clamp(tableY - H * 0.22 - ph * 0.5, 160, 360) : clamp(tableY - ph * 0.62 - fy - fh - 16, 120, 260)
     Object.assign(pot.style, { left: `${f1(px)}px`, top: `${f1(tableY - ph)}px`, width: `${f1(pw)}px`, height: `${f1(ph)}px` })

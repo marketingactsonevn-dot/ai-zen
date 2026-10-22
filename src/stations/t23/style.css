@@ -532,8 +532,15 @@ button.t23s-slab:disabled { cursor: default; }
 .t23c-roll::before { left: -0.75em; }
 .t23c-roll::after { right: -0.75em; }
 /* the cord tied round it: two dark turns */
-.t23c-roll > i { position: absolute; left: 44%; top: -6%; bottom: -6%; width: 7px; border-left: 2px solid color-mix(in srgb, var(--umbra) 70%, var(--rock-lo)); border-right: 2px solid color-mix(in srgb, var(--umbra) 70%, var(--rock-lo)); }
+/* the furled strip is tied with a cord whose two tails hang over the table's edge (not a band across a bar) */
+.t23c-roll > i { position: absolute; left: 47%; top: -8%; height: 165%; width: 2px; background: color-mix(in srgb, var(--umbra) 75%, var(--rock-lo)); rotate: 8deg; transform-origin: 50% 0; }
+.t23c-roll > i + i { left: 50%; rotate: -10deg; height: 140%; }
 .t23c.unrolled .t23c-roll { opacity: 0; }
 /* the lotus and the pond keep their words near the foot of the frame: melt only the last few percent into the paper */
 .t23o .t23-edge, .t23b .t23-edge { background: linear-gradient(var(--paper), color-mix(in srgb, var(--paper) 0%, transparent) 7%, color-mix(in srgb, var(--paper) 0%, transparent) 96%, var(--paper)); }
 .t23b-note { text-align: inherit; }
+
+/* one vermilion at a time, no slider look: the lamp's rope shows its three words only (no drawn groove / filled run); the
+   speaker's name in the card is ink (the dot is the vermilion point) */
+.scene-art:has(.t23b-lamp) .p2g-track { display: none; }
+.scene-art:has(.t23c) .p2c-who-label { color: var(--ink-2); }

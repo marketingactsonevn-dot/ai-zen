@@ -551,6 +551,7 @@
   text-shadow: none;
 }
 .t35p-art .p2s-key {
+  display: none; /* as in 34-3: the number keys still work (aria says so); printed on the pebbles they read as the order, and misled */
   position: absolute;
   left: 50%;
   top: 30%;

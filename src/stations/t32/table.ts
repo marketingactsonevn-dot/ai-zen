@@ -1374,7 +1374,7 @@ export function tableScene(ctx: SceneCtx) {
     // the state tag is tied to the bundle's front cord and hangs over the table's edge
     if (sel >= 0 && !tag.hidden) {
       const [a, b] = tablePose(lenNow)
-      cam.p(clamp(a + (b - a) * (tall ? 0.6 : 0.72), xL() + 0.25, xTea() - 0.12), R.TY - 0.01, R.zF + 0.01)
+      cam.p(clamp(a + (b - a) * (tall ? 0.42 : 0.72), xL() + 0.25, xTea() - 0.12), R.TY - 0.01, R.zF + 0.01)
       tag.style.transform = str.style.transform = `translate(${px(cam.o[0])}, ${px(cam.o[1])})`
     }
     // the size burnt into the end plank's front face

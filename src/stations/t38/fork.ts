@@ -447,6 +447,8 @@ export function forkScene(ctx: SceneCtx) {
   function done() {
     if (!live) (words.setAttribute('aria-live', 'polite'), (live = true))
     made.add(scId)
+    // one garden so far (often the mist: a single lever seldom tips it): the next step is another lever
+    if (!told && made.size < 2) ctx.prompt(K.more)
     if (told || made.size < 2) return
     told = true
     insightEl = ctx.insight(K.insight, K.detail)

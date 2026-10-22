@@ -154,9 +154,15 @@
   opacity: 1;
   box-shadow: 0 0 10px 3px color-mix(in srgb, var(--lantern) 70%, transparent);
 }
+/* tall: the words stand left of the lantern, over the open sea of cloud, clear of the date / count / legend lines below */
 .t19p.tall .t19p-lamp.p2s3-label {
+  translate: calc(-100% - 22px) -95%;
   font-size: 0.875rem;
-  max-width: 10em;
+  max-width: 9em;
+}
+.t19p.tall .t19p-lamp-dot {
+  left: calc(100% + 30px);
+  top: 50%;
 }
 .t19p-none {
   font: 400 1.05rem/1.35 var(--serif);
@@ -544,6 +550,12 @@
   transform: rotate(-1.2deg);
   pointer-events: auto;
 }
+/* the tags speak: the board steps back (one block of words at a time) */
+.t19g.let.voiced .t19g-board {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
 .t19g-board-wood {
   position: absolute;
   inset: 0;
@@ -635,7 +647,10 @@
 .t19g-wicket-in { fill: var(--lantern); opacity: 0.18; transition: opacity 1s ease; }
 .t19g.let .t19g-wicket-in { opacity: 0.55; }
 .t19g-wicket-door { transform-box: fill-box; transform-origin: 0 50%; transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1); }
-.t19g.let .t19g-wicket-door { transform: scaleX(0.16); }
+/* swung in: the leaf stays in sight edge-on against the lit court, its inner face in shadow (the door does not vanish) */
+.t19g.let .t19g-wicket-door { transform: scaleX(0.34); }
+.t19g-wicket-board { transition: fill 1s ease; }
+.t19g.let .t19g-keeper .t19g-wicket-board { fill: color-mix(in srgb, var(--step-lo) 70%, var(--umbra)); }
 .t19g-wicket-board { fill: color-mix(in srgb, var(--step-mid) 70%, var(--wash)); }
 :root[data-theme='dark'] .t19g-wicket-board { fill: color-mix(in srgb, var(--step-lo) 80%, var(--wash)); }
 .t19g-wicket-plank { fill: var(--wash); opacity: 0.6; }
@@ -835,20 +850,21 @@
   width: 12px;
   height: 12px;
   border-radius: 2px;
-  background: var(--vermilion);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--vermilion) 60%, #fff);
+  /* found marks are pale dust in the cut, not vermilion: the scene keeps one vermilion point at a time */
+  background: color-mix(in srgb, var(--moon) 70%, var(--wash));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink-3) 50%, transparent);
   animation: t19s-stamp 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 @keyframes t19s-stamp {
   from { opacity: 0; transform: scale(1.8); }
 }
-/* the tally cut into the plinth: 正, a stroke per sign, each groove filled with vermilion as it is found */
+/* the tally cut into the plinth: 正, a stroke per sign, each groove filled with pale dust as it is found */
 .t19s-tally { position: absolute; overflow: visible; pointer-events: none; }
 .t19s-tally-lip { fill: var(--rock-hi); opacity: 0.55; }
 :root[data-theme='dark'] .t19s-tally-lip { fill: var(--moon); opacity: 0.2; }
 .t19s-tally-cut { fill: color-mix(in srgb, var(--wash) 70%, var(--rock-lo)); opacity: 0.55; transition: fill 0.5s ease, opacity 0.5s ease; }
 :root[data-theme='dark'] .t19s-tally-cut { fill: #000; opacity: 0.7; }
-.t19s-tally-cut.on { fill: var(--vermilion); opacity: 0.95; }
+.t19s-tally-cut.on { fill: color-mix(in srgb, var(--moon) 75%, var(--wash)); opacity: 0.95; }
 /* the questions: tanzaku strips of paper, each hung on a string from the beam (or from the strip above it) */
 .t19s-side {
   position: absolute;
@@ -904,6 +920,9 @@
   opacity: 0.85;
 }
 .t19s-strip + .t19s-strip { opacity: 0.8; }
+/* only the strip just found keeps its vermilion word and seal */
+.t19s-strip + .t19s-strip::after { display: none; }
+.t19s-strip + .t19s-strip .t19s-sign-big { color: var(--ink); }
 .t19s-strip + .t19s-strip .t19s-q { display: none; }
 .t19s-strip + .t19s-strip::before { height: 30px; }
 @keyframes t19s-hang {
@@ -1003,6 +1022,12 @@
   text-shadow: 0 0 10px var(--paper), 0 0 10px var(--paper);
 }
 .t19t-card .p2-eyebrow { color: var(--ink-2); }
+/* today, read: the fact steps back for the insight (one block of words at a time) */
+.t19t-card.yield {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
 .t19t-fact {
   margin: 4px 0 0;
   font: 400 1.04rem/1.5 var(--serif);
@@ -1059,3 +1084,16 @@
 }
 .t19t.tall .t19t-q { font-size: 0.8rem; }
 .t19t.tall .t19t-fact { font-size: 0.95rem; }
+/* phone: the gap between beam and stele holds one strip, the one just found (the tally on the plinth keeps the count) */
+.t19s.tall .t19s-strip + .t19s-strip { display: none; }
+.t19s.tall .t19s-strip { margin-top: 8px; padding: 9px 13px 12px; }
+.t19s.tall .t19s-q { font-size: 0.875rem; line-height: 1.38; }
+/* tall, lantern lit: the insight and the next step take the foot, so the lines under the cloud step back */
+.t19p.tall.lit .t19p-head { opacity: 0; }
+/* lit: the note lies on the open sea right of the crags that stay, clear of their "checked" lines; tall: the crags' names
+   step back so the note above them reads alone */
+.t19p:not(.tall) .t19p-none.p2s3-label { translate: 170px 80px; }
+.t19p.tall.only .t19p-tag.p2s3-label { opacity: 0 !important; }
+/* the stepping stones' thin front edge, darker than their tops */
+.t19g-step-edge { fill: color-mix(in srgb, var(--rock-lo) 80%, var(--umbra)); }
+.t19g-step-sh { opacity: 0.55; }

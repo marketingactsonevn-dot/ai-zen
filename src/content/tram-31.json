@@ -163,10 +163,10 @@
     "card": {
       "label": "Đọc bia giếng",
       "art": "Trên sân rêu đầu làng dựng một tấm bia đá thấp, nhìn chéo ba phần tư dưới trăng; bên phải có một cây đèn đá. Một tờ giấy dó ẩm buộc dây áp lên mặt bia, che kín sáu dòng chữ khắc. Cầm bông mực đặt trên nghiên, chấm lên giấy từ trên xuống: mực chỉ bám chỗ đá nổi, nên từng dòng khắc hiện trắng trên nền mực. Trước chân bia là một vũng nước soi bóng bia.",
-      "prompt": "Cầm bông mực, chấm lên tờ giấy để đọc từng dòng khắc",
+      "prompt": "Chạm hoặc xoa bông mực lên từng dòng khắc để đọc",
       "task": "Việc của bạn: viết caption bán hàng, trên laptop 16 GB",
       "count": "Đã đọc {n}/{total} dòng",
-      "order": "Từng dòng một, từ trên xuống — chấm dòng {n} trước",
+      "order": "Từng dòng một, từ trên xuống — chạm dòng {n} trước",
       "aria": "Model card giả lập: sáu dòng cần đọc trước khi tải một model",
       "mock": "Model giả lập để học, không có thật",
       "model": "lang-mau / vuon-trang-8B-instruct-GGUF",

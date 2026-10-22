@@ -2325,3 +2325,13 @@
 .t28w.high .t28w-notch {
   opacity: 1;
 }
+
+/* review g10 · 28-3 phone: the Data jar's name starts at the jar, clear of the bamboo post and the lantern at the edge */
+.t28s.tall .t28s-jar-data .t28s-jname {
+  left: 18%;
+  transform: none;
+  justify-items: start;
+  text-align: left;
+  width: 8em;
+  text-shadow: 0 0 4px var(--paper), 0 0 9px var(--paper); /* reads over the bamboo post that crosses the jar */
+}

@@ -2,9 +2,9 @@ import raw from '../../content/tram-19.json'
 import { fill, h, nextId, s } from '../../core/dom'
 import { L, type Fact } from '../../core/content'
 import type { Detail, SceneCtx } from '../types'
-import { blob, clamp, curve, onSize, p2Defs, rng, stoneArt, stroke, type Pt } from '../../ui/part2/ink'
+import { blob, clamp, curve, onSize, p2Defs, rng, stroke, type Pt } from '../../ui/part2/ink'
 import { grass, hills, mist, moon, paperLantern, toro, wash } from '../../ui/part2/paint'
-import { guide } from '../../ui/part2/guide'
+import { guide, type Mark } from '../../ui/part2/guide'
 
 const G = raw.scenes.gate
 const f1 = (n: number) => n.toFixed(1)
@@ -61,6 +61,37 @@ function mason(x: number, y: number, hh: number, dir: number, pose: 'reach' | 'b
   const rimSide = 1
   const rimD = stroke([[sh[0] + rimSide * 2.2 * u, sh[1] + u], [waist[0] + rimSide * 2.4 * u, waist[1]], [hip[0] + rimSide * 1.8 * u, hip[1]]], 0.7 * u, 0.2, 0.3, 0.3)
   return { body: body + tub, blade: bladeD, rim: rimD }
+}
+
+/** A flat stepping stone lying on the ground, seen at a low angle: an irregular rounded top (rx × ry) over a thin dark
+ *  edge, a contact shadow under its front, a pale rim on its far side. */
+function flagStone(cx: number, cy: number, rx: number, ry: number, edge: number, seed: number): SVGGElement {
+  const r = rng(seed)
+  const pts: Pt[] = []
+  const n = 14
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2
+    const q = 0.88 + r() * 0.18
+    pts.push([cx + Math.cos(a) * rx * q, cy + Math.sin(a) * ry * q])
+  }
+  // a closed curve through the midpoints (soft corners, no bumps)
+  const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+  const loop = (dy: number) => {
+    const P = pts.map(([x, y]) => [x, y + dy] as Pt)
+    let d = `M${f1(mid(P[n - 1], P[0])[0])} ${f1(mid(P[n - 1], P[0])[1])}`
+    for (let k = 0; k < n; k++) {
+      const m = mid(P[k], P[(k + 1) % n])
+      d += `Q${f1(P[k][0])} ${f1(P[k][1])} ${f1(m[0])} ${f1(m[1])}`
+    }
+    return d + 'Z'
+  }
+  const far = pts.slice(Math.round(n * 0.55), n).concat([pts[0]]) // the back half of the outline: where the moon catches it
+  return s('g', { class: 'p2-stone t19g-step' },
+    s('ellipse', { class: 'p2-stone-sh t19g-step-sh', cx: f1(cx + rx * 0.06), cy: f1(cy + edge + ry * 0.55), rx: f1(rx * 1.04), ry: f1(ry * 0.6 + edge * 0.5) }),
+    s('path', { class: 't19g-step-edge', d: loop(edge) }),
+    s('path', { class: 'p2-stone-face', d: loop(0), fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+    s('path', { class: 'p2-stone-flank', d: loop(0), fill: 'url(#p2-shade)' }),
+    s('path', { class: 'p2-stone-rim', d: stroke(far, Math.max(1.2, ry * 0.12), 0.3, 0.4, 0.15) }))
 }
 
 /**
@@ -195,7 +226,7 @@ export function gateScene(ctx: SceneCtx) {
   const g = guide(ctx)
   const boltDot = g.dot(boltGrip, { dir: [1, 0] })
   let keeperDot: { done(): void } | null = null
-  let tagDots: ({ done(): void } | null)[] = []
+  let tagDots: Mark[] = []
   let count: { set(n: number): void } | null = null
   let countPt: Pt = [0, 0]
 
@@ -355,19 +386,24 @@ export function gateScene(ctx: SceneCtx) {
     // warm light from the court leaking through the seam between the doors, fanning out over the forecourt
     const leak = s('g', { class: 't19g-leak' },
       s('path', { d: `M${f1(gx - 2)} ${f1(gy)}L${f1(gx + 2)} ${f1(gy)}L${f1(gx + GW * 0.16)} ${f1(H + 4)}L${f1(gx - GW * 0.22)} ${f1(H + 4)}Z`, fill: url('leak') }))
-    // the stepping stones up to the sill: dressed stones in three tones, moss on their tops
+    // the stepping stones up to the sill (tobi-ishi): flat slabs lying on the forecourt in perspective, far ones smaller
+    // and flatter, bare ground between them, each with a contact shadow; the near one ends above the frame's soft edge
     const steps = s('g', { class: 't19g-steps' })
-    const nSteps = tall ? 3 : 4
-    for (let i = 0; i < nSteps; i++) {
-      const t = i / (nSteps - 1)
-      const y = gy + H * 0.03 + (H - gy) * 0.95 * Math.pow(t, 1.15)
-      const x = gx + (r() - 0.5) * GW * 0.14 - t * GW * 0.04
-      const w = GW * (0.34 + t * 0.32) * (0.9 + r() * 0.2)
-      const hh = w * (0.2 + r() * 0.05)
-      const st = stoneArt(w, hh, 1951 + i * 7, 'p2-stone t19g-step')
-      st.setAttribute('transform', `translate(${f1(x)} ${f1(y)})`)
-      steps.append(st, wash(blob(x - w * (0.12 - r() * 0.1), y - hh * 0.72, w * 0.22, hh * 0.16, 1960 + i, 0.3), 0.6, 'p2p-wash t19g-moss'))
-    }
+    const court = H * 0.93 - gy // the forecourt between the sill and the frame's lower edge
+    // far → near: share of the band for the stone (h) and the gap before it (g), width in gate widths (w), sideways shift
+    const FLAGS = [{ g: 0.08, h: 0.12, w: 0.34, dx: 0.1 }, { g: 0.13, h: 0.2, w: 0.5, dx: -0.14 }, { g: 0.15, h: 0.3, w: 0.72, dx: 0.06 }]
+    let yy = gy
+    FLAGS.forEach((f, i) => {
+      yy += court * f.g
+      const hh = court * f.h // top face + edge, on screen
+      const edge = hh * 0.16
+      const ry = (hh - edge) / 2
+      const w = GW * f.w * (0.94 + r() * 0.12)
+      const cx = gx + GW * f.dx, cy = yy + ry
+      steps.append(flagStone(cx, cy, w / 2, ry, edge, 1951 + i * 7),
+        wash(blob(cx - w * 0.22, cy - ry * 0.2, w * 0.12, ry * 0.28, 1960 + i, 0.3), 0.6, 'p2p-wash t19g-moss'))
+      yy += hh
+    })
     fence.svg.replaceChildren(defs,
       mist(gx, gy - Ry * 0.9, W * 0.7, H * 0.06),
       s('path', { class: 't19g-ground', d: ground, fill: url('ground') }),
@@ -443,7 +479,8 @@ export function gateScene(ctx: SceneCtx) {
     const vx = tall ? 14 : tagPts[0][0] - tw, vy = gy + H * 0.03
     countPt = [vx + 64, vy + 10]
     Object.assign(voice.style, tall
-      ? { left: `${f1(vx)}px`, width: `${f1(W - 28)}px`, top: `${f1(vy + 26)}px` }
+      // tall: the forecourt holds the stepping stones, so the words take the board's place up top (it has gone by then)
+      ? { left: `${f1(vx)}px`, width: `${f1(W - 28)}px`, top: `${f1(H * 0.04 + 14)}px` }
       : { left: `${f1(vx)}px`, width: `${f1(Math.min(W * 0.97 - vx, 416))}px`, top: `${f1(vy + 26)}px` })
 
     // 1 · out of focus in front: two bamboo culms at the left edge, one at the right, a few leaves
@@ -741,7 +778,8 @@ export function gateScene(ctx: SceneCtx) {
     nextT = window.setTimeout(() => {
       ctx.prompt(G.steps[1])
       tags.forEach((b) => (b.disabled = false))
-      tagDots = tagDotAt.map((el) => g.dot(el, { dir: [0, 1] }))
+      // one vermilion focus at a time: on the first tag; it moves to the next one not heard yet
+      tagDots = [g.dot(tagDotAt[0], { dir: [0, 1] })]
       count = g.count(L.heard, V.length, () => countPt)
     }, ctx.reduced ? 0 : low ? 1400 : 2600)
   }
@@ -757,8 +795,11 @@ export function gateScene(ctx: SceneCtx) {
     tags.forEach((b, k) => b.classList.toggle('on', k === i))
     tags[i].classList.add('heard')
     tags[i].setAttribute('aria-pressed', 'true')
-    tagDots[i]?.done()
-    tagDots[i] = null
+    const nextTag = V.findIndex((_, k) => !heard.has(k))
+    if (nextTag < 0) tagDots[0]?.done()
+    else tagDots[0]?.at(tagDotAt[nextTag])
+    // the board has said its piece: one block of words at a time, so it fades as the tags start to speak
+    root.classList.add('voiced')
     voice.replaceChildren(h('p', { class: 't19g-who' }, V[i].who), ctx.fact(V[i].view as Fact, 'p', 't19g-view'))
     voice.classList.add('in')
     if (!ctx.reduced) voice.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 600, easing: 'ease-out' })

@@ -34,7 +34,8 @@ export function lineScene(ctx: SceneCtx) {
   const cord = s('svg', { class: 't35d-cord', 'aria-hidden': 'true' })
   const trail = s('path', { class: 't35d-trail' })
   cord.append(trail)
-  const boat = h('div', { class: 't35d-boat', 'aria-hidden': 'true' }, s('svg', { viewBox: '-20 -14 40 24' },
+  // the paper boat is its own button: it waits by the first lantern once the cord is whole (tap or Enter launches it)
+  const boat = h('button', { class: 't35d-boat', type: 'button', 'aria-label': K.release, onClick: () => launch() }, s('svg', { viewBox: '-20 -14 40 24', 'aria-hidden': 'true' },
     s('circle', { class: 't35d-boat-glow', r: 15, fill: 'url(#t35k-pool)' }),
     // an origami boat: hull folds (lit side, shaded side), two sails, the crease down the middle
     s('path', { class: 't35d-boat-paper', d: 'M-13 1L0 1L-1 7L-8 7Z M-1 -10L-1 1L-8 1Z' }),
@@ -74,35 +75,37 @@ export function lineScene(ctx: SceneCtx) {
     ...[[40, 22], [58, 20], [76, 23], [50, 26], [68, 26]].map(([x, y], k) => s('path', { class: 't35d-seal-body', d: blob(x, y, 9, 5, 3600 + k, 0.14, 10) }))))
   const ghost = h('div', { class: 't35d-ghost', 'aria-hidden': 'true' }, s('svg', { viewBox: '-20 -12 40 24' }, s('path', { class: 't35d-seal-body', d: blob(0, 0, 16, 9, 3610, 0.14, 12) })))
   const board = h('div', { class: 't35d-board', 'aria-hidden': 'true' }, K.task)
-  // what the bowl is for, written beside it; the boat's own button, by the first lantern once the cord is whole
+  // what the bowl is for, written beside it
   bowl.append(h('span', { class: 't35d-bowl-label' }, K.bowlLabel))
-  const release = h('button', { class: 't35d-release t35k-paper', type: 'button', onClick: () => launch() }, K.release)
   const note = h('div', { class: 't35d-note t35k-halo' })
   const doorFact = h('div', { class: 't35d-doorfact t35k-paper' })
   const said = h('p', { class: 'visually-hidden', 'aria-live': 'polite' })
   const root = h('div', { class: `t35 t35d${still ? ' still' : ''}` },
     h('p', { class: 'visually-hidden' }, K.art), hall, cord, board, table,
     h('ol', { class: 't35d-line', 'aria-label': K.lineAria }, ...lamps.map((l) => h('li', null, l.btn, l.spot))),
-    bowl, boat, release, ghost, doorFact, note, said)
+    bowl, boat, ghost, doorFact, note, said)
   ctx.art.append(root)
   ctx.art.classList.add('t35d-art')
   ctx.prompt(K.prompt)
 
   // ── guide: a dot on the next lantern (then the bowl, then the boat), a faint ink line to the next lantern, two counts
   const GD = guide(ctx)
-  const dot = GD.dot(lamps[0].btn, { dir: [1, 0] })
+  // on the lantern's paper, not the top of its box (the top of its cord, at the frame's edge on a phone)
+  const body = (i: number) => lamps[i].btn.querySelector<HTMLElement>('.t35d-on')!
+  const dot = GD.dot(body(0), { dir: [1, 0] })
   const way = GD.track(() => {
     const a = lamps[Math.max(0, lit.size - 1)], b = lamps[Math.min(N - 1, lit.size)]
     return [[a.x, a.y - a.r * 1.3], [b.x, b.y - b.r * 1.3]]
   })
   const lampN = GD.count(K.lampCount, N, () => [W * (port ? 0.82 : 0.88), H * 0.05])
-  const stoneN = GD.count(K.stoneCount, 0, () => [W * (port ? 0.82 : 0.88), H * 0.05 + 24])
+  // wide: on the beam beside the lantern count (one line lower it fell on the pale wall and could not be read by day)
+  const stoneN = GD.count(K.stoneCount, 0, () => (port ? [W * 0.82, H * 0.05 + 24] : [W * 0.75, H * 0.05]))
   /** the step after the cord: stones first, the boat once there is at least one */
   function nextStep() {
     if (lit.size < N || run || done) return
     root.classList.add('ready')
     if (stones.size) {
-      dot.at(release)
+      dot.at(boat)
       ctx.prompt(K.releasePrompt)
     } else {
       dot.at(bowl)
@@ -125,7 +128,15 @@ export function lineScene(ctx: SceneCtx) {
   let door: [number, number, number, number] = [0, 0, 0, 0]
 
   /** Which lanterns show their tanzaku: on a wide frame the ones too small for their name; on a phone only the next three. */
-  const tagShown = (i: number) => !port || (i >= lit.size && i < lit.size + 3)
+  // (once all are lit: the one just tapped or given a stone, so a phone can still tell which station is which)
+  let named = -1
+  const tagShown = (i: number) => !port || (lit.size < N ? i >= lit.size && i < lit.size + 3 : i === named)
+  const nameOne = (i: number) => {
+    if (!port || named === i) return
+    named = i
+    names()
+    stack()
+  }
   function names() {
     lamps.forEach((l, i) => l.btn.classList.toggle('tag', !l.btn.classList.contains('named') && tagShown(i)))
   }
@@ -138,7 +149,9 @@ export function lineScene(ctx: SceneCtx) {
       lamps.forEach((l, i) => {
         if (i % 2 !== side || !l.btn.classList.contains('tag')) return
         const base = l.y + l.r * 1.25 + 6
-        const top = Math.max(base, below + 6)
+        // phone: the tanzaku hang below the whole row of lanterns on their wall, so no name covers a far lantern
+        const clear = port ? Math.max(...lamps.filter((_, j) => j % 2 === side).map((x) => x.y + x.r * 1.15)) + 8 : base
+        const top = Math.max(base, clear, below + 6)
         tags[i].style.marginTop = `${f1(top - base + 6)}px`
         tags[i].style.setProperty('--drop', `${f1(top - base + 6)}px`)
         below = top + hs[i]
@@ -148,7 +161,7 @@ export function lineScene(ctx: SceneCtx) {
 
   // ── joining: tap in order, or draw: a pointer stroke from a lit lantern picks up each next lantern it passes over
   function join(i: number) {
-    if (lit.has(i)) return
+    if (lit.has(i)) return lit.size === N ? nameOne(i) : undefined
     if (i > 0 && !lit.has(i - 1)) {
       lamps[i].btn.classList.remove('nope')
       void lamps[i].btn.offsetWidth // restart the shake
@@ -165,7 +178,7 @@ export function lineScene(ctx: SceneCtx) {
     if (port) (names(), stack())
     lampN.set(lit.size)
     if (lit.size < N) {
-      dot.at(lamps[lit.size].btn)
+      dot.at(body(lit.size))
       GD.refresh()
     } else {
       way.done()
@@ -189,7 +202,7 @@ export function lineScene(ctx: SceneCtx) {
     if (best >= 0) join(best)
   }
   root.addEventListener('pointerdown', (e) => {
-    if (e.button || (e.target as Element).closest('.t35d-spot, .t35d-bowl, .t35d-release, .t35d-doorfact, .t35d-seal')) return
+    if (e.button || (e.target as Element).closest('.t35d-spot, .t35d-bowl, .t35d-boat, .t35d-doorfact, .t35d-seal')) return
     const r = root.getBoundingClientRect()
     ox = r.left
     oy = r.top
@@ -263,6 +276,7 @@ export function lineScene(ctx: SceneCtx) {
     const on = !stones.has(i)
     if (on) stones.add(i)
     else stones.delete(i)
+    nameOne(i)
     lamps[i].spot.classList.toggle('on', on)
     lamps[i].spot.setAttribute('aria-pressed', String(on))
     say(on ? (st.human ? st.why ?? '' : K.extraStone) : '')
@@ -293,6 +307,7 @@ export function lineScene(ctx: SceneCtx) {
     root.classList.add('running')
     lamps.forEach((l) => l.spot.classList.remove('missed'))
     dot.at(boat)
+    ctx.prompt(K.sailPrompt)
     loop.start()
   }
   function lose(i: number) {
@@ -310,7 +325,7 @@ export function lineScene(ctx: SceneCtx) {
     run.passed.add(run.wait)
     run.wait = -1
     dot.at(boat)
-    ctx.prompt(K.releasePrompt)
+    ctx.prompt(K.sailPrompt)
     ctx.chime('soft')
     loop.start()
   }
@@ -329,8 +344,9 @@ export function lineScene(ctx: SceneCtx) {
     // it slows near each lantern; a human station without a stone, it rushes past
     const hurry = run.leak ? 2.4 : 1
     run.s = Math.min(total, run.s + dt * W * 0.42 * hurry)
-    if (next >= 0 && run.s >= lens[next]) {
-      run.s = lens[next]
+    // (path[0] is where the boat waits; lantern i is path[i + 1])
+    if (next >= 0 && run.s >= lens[next + 1]) {
+      run.s = lens[next + 1]
       if (stones.has(next)) {
         run.wait = next
         lamps[next].spot.classList.add('waiting')
@@ -534,18 +550,19 @@ export function lineScene(ctx: SceneCtx) {
       l.btn.classList.toggle('right', side > 0)
       l.btn.classList.toggle('cool', d > 0.26)
       const tag = l.btn.querySelector<HTMLElement>('.t35d-name')!
-      const tw = port ? Math.min(W * 0.4, 150) : clamp(W * 0.085, 104, 124)
-      const cx = side < 0 ? clamp(x, tw / 2 + W * 0.05, vx - dW * 0.6 - tw / 2) : clamp(x, vx + dW * 0.6 + tw / 2, W * 0.95 - tw / 2)
+      const tw = port ? Math.min(W * 0.36, 130) : clamp(W * 0.085, 104, 124)
+      const cx = side < 0 ? clamp(x, tw / 2 + W * 0.05, vx - dW * 0.6 - tw / 2) : clamp(x, vx + dW * 0.6 + tw / 2, W * 0.92 - tw / 2)
       Object.assign(tag.style, { width: `${f1(tw)}px`, left: `${f1(cx - (x - bw / 2))}px` })
     })
     names()
     stack()
     // the run's way: each lantern, then the door
-    path = [...lamps.map((l) => [l.x, l.y - l.r * 1.3] as Pt), [vx, dy + dH * 0.18]]
+    // the boat waits just under the first lantern (above it, it sat on the frame's top edge; on a phone a little left,
+    // clear of lantern 3), then sails the cord
+    path = [port ? [lamps[0].x - lamps[0].r * 0.9, lamps[0].y + lamps[0].r * 2.7] : [lamps[0].x, lamps[0].y + lamps[0].r * 1.9], ...lamps.map((l) => [l.x, l.y - l.r * 1.3] as Pt), [vx, dy + dH * 0.18]]
     lens = [0]
     for (let i = 1; i < path.length; i++) lens.push(lens[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]))
     boat.style.transform = `translate3d(${f1(path[0][0])}px, ${f1(path[0][1])}px, 0)`
-    release.style.transform = `translate3d(${f1(path[0][0])}px, ${f1(lamps[0].y + lamps[0].r * 1.3)}px, 0)`
     cord.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     drawCord()
     // the near table, cut by the frame: the bowl of red stones, the inkstone with the brush across it
@@ -566,7 +583,7 @@ export function lineScene(ctx: SceneCtx) {
     // the task hangs on two cords from the ceiling beam over the middle of the hall
     void l0
     const beamY = pt(0, 1, 0.1)[1]
-    Object.assign(board.style, { left: `${f1(vx)}px`, top: `${f1(Math.max(4, beamY + (port ? 8 : 14)))}px`, maxWidth: `${f1(W * (port ? 0.62 : 0.3))}px` })
+    Object.assign(board.style, { left: `${f1(vx)}px`, top: `${f1(Math.max(4, beamY + (port ? 8 : 14)))}px`, maxWidth: `${f1(W * (port ? 0.36 : 0.3))}px` })
     Object.assign(note.style, port
       ? { left: `${f1(tw2 * 0.86)}px`, right: '3%', top: 'auto', bottom: `${f1(H * 0.02)}px` }
       : { left: `${f1(W * 0.34)}px`, right: '12%', top: 'auto', bottom: `${f1(H * 0.03)}px` })

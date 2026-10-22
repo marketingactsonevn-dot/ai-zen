@@ -379,7 +379,8 @@ function mount(ctx: SceneCtx) {
   ctx.onCleanup(onSize(root, layout))
 
   // ── the logic
-  const dots: (Mark | null)[] = filters.map((el) => gd.dot(el, { dir: [0.8, -0.6] }))
+  // one vermilion focus at a time: on the first basket not yet set in its basin
+  let dot: Mark | null = gd.dot(filters[0], { dir: [0.8, -0.6] })
   const remaining = () => done.filter((d) => !d).length
   function pick(k: number) {
     sel = sel === k ? -1 : k
@@ -416,8 +417,9 @@ function mount(ctx: SceneCtx) {
       return
     }
     done[i] = true
-    dots[k]?.done()
-    dots[k] = null
+    const nextK = K.filters.findIndex((f, j) => j !== k && !done[K.debris.findIndex((d) => d.id === f.blocks)])
+    if (nextK < 0) dot?.done(), (dot = null)
+    else dot?.at(filters[nextK])
     ctx.chime('tap')
     const b = G.basins[i], f = G.filters[k]
     const settle = () => {

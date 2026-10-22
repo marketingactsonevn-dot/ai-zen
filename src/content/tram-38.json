@@ -19,7 +19,7 @@
       "art": "Bốn vật đựng nước xếp dọc mép hiên gỗ lúc trăng sắp lặn: chén trà men ngọc, máng tre, chậu đồng, chậu đá tsukubai; trong mỗi vật, mặt nước giữ một bóng trăng tròn, trước mỗi vật một phiến đá khắc tên người định nghĩa. Chạm vật nào, nước được rót thêm, mặt nước gợn rồi lặng, và bóng trăng hiện thành hình của định nghĩa: đồng xu lỗ vuông, bậc thang, bánh xe mười nan, con dấu hội đồng; một dải giấy treo dưới vật ghi ai nói và nói gì, một lớp sương trong vườn tan đi. Đủ bốn, bốn sợi ánh trăng nối cùng một vầng trăng với bốn mặt nước.",
       "legend": "AGI: AI giỏi rộng như con người. Bốn nơi đo nó bằng bốn cây thước.",
       "prompt": "Chạm từng phiến đá tên để rót nước",
-      "next": "Chạm ba phiến còn lại ({n}/{total})",
+      "next": "Chạm phiến tên kế tiếp ({n}/{total})",
       "group": "Bốn định nghĩa AGI",
       "stoneAria": "Định nghĩa của {who}",
       "names": [
@@ -237,6 +237,7 @@
       ],
       "mistsLabel": "Ba mẩu giấy: người ta đang đoán gì",
       "mistPrompt": "Chạm dải sương trên lối: người ta đang đoán gì",
+      "more": "Kéo thêm cần khác, thử ra một khu vườn khác",
       "mists": [
         {
           "who": "AI 2027 · Kokotajlo & cộng sự, 04/2025",

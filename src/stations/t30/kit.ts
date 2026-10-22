@@ -1,5 +1,6 @@
 import { s } from '../../core/dom'
 import { blob, curve, rng, stroke, type Pt } from '../../ui/part2/ink'
+import type { SceneCtx } from '../types'
 
 /**
  * Station 30 brushes on top of the Part 2 kit (own copies, so other stations' rewrites never move this one): bamboo,
@@ -148,5 +149,29 @@ export function arc(cx: number, cy: number, rx: number, ry: number, a0: number, 
   return Array.from({ length: n + 1 }, (_, i) => {
     const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180
     return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry] as Pt
+  })
+}
+
+/** One text block at a time: give the last line ~2.8 s to be read, then `fn` (the insight). Any tap or key on the
+ *  way shows it at once; reduced motion: at once. */
+export function afterReading(ctx: SceneCtx, fn: () => void) {
+  if (ctx.reduced) return void fn()
+  let tm = 0
+  const go = () => {
+    if (!tm) return
+    clearTimeout(tm)
+    tm = 0
+    ctx.el.removeEventListener('pointerdown', go, true)
+    window.removeEventListener('keydown', go, true)
+    fn()
+  }
+  tm = window.setTimeout(go, 2800)
+  ctx.el.addEventListener('pointerdown', go, true)
+  window.addEventListener('keydown', go, true)
+  ctx.onCleanup(() => {
+    clearTimeout(tm)
+    tm = 0
+    ctx.el.removeEventListener('pointerdown', go, true)
+    window.removeEventListener('keydown', go, true)
   })
 }

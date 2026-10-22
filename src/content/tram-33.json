@@ -214,7 +214,7 @@
         "Kéo đèn ra sau lá thư"
       ],
       "gateAria": "Cổng thư của vườn: chạm để niêm lại",
-      "flew": "Agent đã làm theo: hạc mang file bay qua cổng. Chạm cổng để niêm lại — không trao agent quyền gửi ra ngoài.",
+      "flew": "Hạc mang file bay mất. Chạm cổng để niêm lại.",
       "stopped": "Cổng đã niêm: agent không có quyền gửi ra ngoài, lệnh ẩn hết đường.",
       "takeaway": "t33-agent-safety"
     },

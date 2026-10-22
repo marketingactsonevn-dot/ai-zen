@@ -227,7 +227,7 @@ export function realScene(): SceneDef {
       hear = (k) => {
         heard.add(k)
         p2c.classList.add('t34r-heard')
-        dots[k]?.done()
+        if (swiped) nextDot()
         if (heard.size < 4) ctx.prompt(fill(K.left, { n: 4 - heard.size }))
         else slip.hidden = false
         placeCard(k)
@@ -250,12 +250,19 @@ export function realScene(): SceneDef {
       const swipe = GD.gesture('swipe', () => (G ? [G.refl[0], G.refl[1] + G.figH * 0.4] : [0, 0]), { r: 46 })
       // H1: a vermilion ring breathing on the reflection (step 1); then one on each lantern not yet heard (step 2)
       const reflDot = GD.dot(() => (G ? [G.refl[0], G.refl[1] + G.figH * 0.62] : [0, 0]), { dir: [1, 0] })
-      let dots: ReturnType<typeof GD.dot>[] = []
+      // one vermilion mark at a time: on the next lantern not yet heard
+      let dot: ReturnType<typeof GD.dot> | null = null
+      const stones = () => [...ctx.art.querySelectorAll<HTMLElement>('.p2c-stone')]
+      const nextDot = () => {
+        dot?.done()
+        const b = stones().find((_, k) => !heard.has(k))
+        dot = b ? GD!.dot(b, { dir: [0, -1] }) : null
+      }
       let swiped = false
       // H7: after 6 s still, the next lantern not yet heard flickers warm
       const idle = () => {
         if (!swiped || all) return
-        const el = [...ctx.art.querySelectorAll<HTMLElement>('.p2c-stone')].find((b) => !b.hasAttribute('data-heard'))
+        const el = stones().find((_, k) => !heard.has(k))
         if (!el || still) return
         el.classList.remove('t34r-flick')
         void el.offsetWidth
@@ -321,7 +328,7 @@ export function realScene(): SceneDef {
           swiped = true
           swipe.done()
           reflDot.done()
-          dots = [...ctx.art.querySelectorAll<HTMLElement>('.p2c-stone')].map((b) => (b.hasAttribute('data-heard') ? null : GD!.dot(b, { dir: [0, -1] }))) as ReturnType<typeof GD.dot>[]
+          nextDot()
           decode.classList.add('on')
           if (heard.size < 4) ctx.prompt(heard.size ? fill(K.left, { n: 4 - heard.size }) : K.listen)
         }

@@ -95,15 +95,18 @@ export function progressTide(data: Tide, o: TideOpts): SceneDef {
         dates.forEach((d, k) => d.classList.toggle('on', k === i))
         if (i < n) {
           const m = ms[i]
+          read.hidden = false
           read.className = 'p2t-card'
           read.replaceChildren(h('p', { class: 'p2-eyebrow' }, `${viDate(m.date)} · ${m.label}`), ctx.fact(m.fact, 'p', 'p2t-fact'))
           if (m.compare) read.append(compareBars(m.compare))
         } else {
           read.className = 'p2t-card mist'
           read.replaceChildren(h('p', { class: 'p2-eyebrow' }, `${L.today} · ${today}  →  ${L.horizon}`), ctx.fact(data.horizon, 'p', 'p2t-fact'))
+          // one text block at a time: with an insight, the forecast steps aside into its "Chi tiết & nguồn"
+          read.hidden = !!o.insight
           if (!reached) {
             reached = true
-            if (o.insight) ctx.insight(o.insight, o.detail)
+            if (o.insight) ctx.insight(o.insight, [...(Array.isArray(o.detail) ? o.detail : o.detail ? [o.detail] : []), data.horizon])
             else ctx.complete()
           }
         }

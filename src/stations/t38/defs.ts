@@ -438,6 +438,7 @@ export const defsScene: SceneDef = {
         if (heard.size === n) (dot?.done(), (dot = null))
         counter.set(heard.size)
         if (heard.size < n) ctx.prompt(fill(D.next, { n: heard.size, total: n }))
+        else ctx.complete() // nothing left to touch: no stale "(3/4)" while the fourth view is read
         b.classList.add('heard')
         if (live) {
           b.classList.add('pouring')

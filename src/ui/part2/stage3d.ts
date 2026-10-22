@@ -652,6 +652,9 @@ function padGeo(seed: number, w: number, hh: number, d: number, low: boolean): T
 // ───────────────────────────── palette ─────────────────────────────
 /** Set a THREE colour from a CSS colour (hex, rgb(), rgba()); returns the alpha. */
 function setCss(c: THREE.Color, css: string): number {
+  // #rrggbbaa / #rgba (tokens with alpha): THREE.Color takes no alpha in hex, so split it off here
+  const hx = css.trim().match(/^#([0-9a-f]{6})([0-9a-f]{2})$|^#([0-9a-f]{3})([0-9a-f])$/i)
+  if (hx) return c.setStyle(`#${hx[1] ?? hx[3]}`, THREE.SRGBColorSpace), hx[2] ? parseInt(hx[2], 16) / 255 : parseInt(hx[4], 16) / 15
   const m = css.match(/rgba?\(([^)]+)\)/)
   if (!m) return c.setStyle(css || '#888', THREE.SRGBColorSpace), 1
   const [r, g, b, a = '1'] = m[1].split(/[\s,/]+/).filter(Boolean)
@@ -1146,7 +1149,16 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
     const hit = ray.intersectObjects(taps.map((t) => t.obj), true)[0]
     let o: THREE.Object3D | null = hit?.object ?? null
     while (o && !o.userData.p2tap) o = o.parent
-    return o
+    if (o) return o
+    // a miss by a finger's width (thin stalks, small stones): the nearest tappable whose proxy circle (≥ 44 px) holds the point
+    const px = x - rect.left, py = y - rect.top
+    let best: Tap | null = null, bd = Infinity
+    for (const t of taps) {
+      if (t.x < 0 || !t.obj.visible) continue
+      const d = Math.hypot(px - t.x, py - t.y)
+      if (d <= Math.max(22, t.z / 2) && d < bd) (best = t), (bd = d)
+    }
+    return best?.obj ?? null
   }
   let hover: THREE.Object3D | null = null
   function setHot() {

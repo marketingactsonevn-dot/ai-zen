@@ -330,3 +330,5 @@
   .t33h-note { text-align: center; font-size: 0.86rem; }
   .t33h-board small { display: none; }
 }
+/* the dark seat under each ridge log where it rests on the ridge */
+.t33h-seat { fill: var(--umbra); opacity: 0.55; }

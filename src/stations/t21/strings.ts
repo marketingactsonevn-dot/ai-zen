@@ -101,7 +101,7 @@ const ART_PER_M = 1 / 0.0185 // ≈ 54 art units per metre
  * threads tighten from the bar to the left robot's head, hands and knee and catch the moon; its pool of light now comes
  * from the controller's lamp. Drag sideways to walk ±35° round the line: seen edge-on the threads vanish, seen slant they
  * shine. The two times stand on the lane boards at the finish (the winner's sealed in vermilion); first reveal: the
- * controlled lane's board slides back by the ×1.2 rule, leaving a long smear; the three facts come up in the sky.
+ * controlled lane's board slides back by the ×1.2 rule, leaving a long smear; the race rule waits under the insight's details.
  */
 export function stringsScene(ctx: SceneCtx) {
   p2Defs()
@@ -120,13 +120,11 @@ export function stringsScene(ctx: SceneCtx) {
     h('div', { class: `t21s-board ${cls}` }, h('p', { class: 't21s-label' }, label), h('p', { class: 't21s-time' }, time, cls === 'auto' ? h('i', { class: 't21s-seal', 'aria-hidden': 'true' }) : null), h('p', { class: 't21s-note' }, note))
   const tagL = board(R.remoteLabel, R.remoteTime, R.remoteNote, 'remote')
   const tagR = board(R.autoLabel, R.autoTime, R.autoNote, 'auto')
-  const facts = h('ul', { class: 't21s-facts' }, ...R.facts.map((f) => ctx.fact(f as Fact, 'li')))
-  facts.setAttribute('aria-hidden', 'true')
   const stage = h('div', {
     class: 't21s-stage', role: 'slider', tabindex: '0', 'aria-label': R.turnAria,
     'aria-valuemin': '-35', 'aria-valuemax': '35', 'aria-valuenow': '0', 'aria-valuetext': fill(R.turnValue, { n: 0 }),
   })
-  const root = h('div', { class: 't21s' }, h('p', { class: 'visually-hidden' }, R.art), sky, cv, fade, stage, tagL, tagR, facts, toggle)
+  const root = h('div', { class: 't21s' }, h('p', { class: 'visually-hidden' }, R.art), sky, cv, fade, stage, tagL, tagR, toggle)
   if (still) root.classList.add('still')
   ctx.art.append(root)
   ctx.prompt(R.prompt)
@@ -136,8 +134,11 @@ export function stringsScene(ctx: SceneCtx) {
     const a = ctx.art.getBoundingClientRect(), r = root.getBoundingClientRect()
     return [r.left - a.left + SX(RX[0], ZP), r.top - a.top + SY(y, RX[0], ZP)]
   }
-  const dots: Mark[] = [gd.dot(at(1.25), { dir: [0, -1] }), gd.dot(toggle, { dir: [0, 1] })]
+  // one vermilion focus at a time: on the robot (a tap on it pulls the same strings as the bar)
+  const dots: Mark[] = [gd.dot(at(1.25), { dir: [0, -1] })]
   let turnArrow: Mark | null = null
+  let walked = false
+  let handCard: (() => void) | null = null
 
   let W = 0, H = 0, F = 1, cx = 0, hy = 0, port = false, dpr = 1, moonX = 0
   let BW = 0.8, BH = 0.62, BIN = 0 // board size (m) and how far it hangs inward of its post
@@ -424,7 +425,8 @@ export function stringsScene(ctx: SceneCtx) {
     g.lineWidth = Math.max(1, 0.016 * k)
     g.beginPath(); g.moveTo(px - 0.045 * k, y0 - 0.04 * k); g.lineTo(px - 0.045 * k, y1); g.stroke()
     // the plaque: its face, a lit top edge, a shadowed lower edge; hung inward of the post on narrow screens
-    const xc0 = x - dir * BIN, xa = xc0 - BW / 2, xb = xc0 + BW / 2, ya = 0.62 + BH, yb = 0.62
+    // the left board slides back toward the runners' depth: it keeps less inset then, so it never covers the left robot
+    const xc0 = x - dir * BIN * (dir < 0 ? 1 - back * 0.6 : 1), xa = xc0 - BW / 2, xb = xc0 + BW / 2, ya = 0.62 + BH, yb = 0.62
     const o = dir < 0 ? 0 : 6
     BQ[o] = SX(xa, z); BQ[o + 1] = SY(ya, xa, z); BQ[o + 2] = SX(xb, z); BQ[o + 3] = SY(ya, xb, z); BQ[o + 4] = SX(xa, z); BQ[o + 5] = SY(yb, xa, z)
     const xbr = SX(xb, z), ybr = SY(yb, xb, z)
@@ -474,8 +476,8 @@ export function stringsScene(ctx: SceneCtx) {
       g.moveTo(ax, ay)
       g.quadraticCurveTo(mx, my, jx, jy)
       g.stroke()
-      if (i === 1 && wired > 0.6) {
-        // its name, written small along the thread
+      if (i === (port ? 2 : 1) && wired > 0.6) {
+        // its name, written small along the thread (phone: the right-hand one, away from the board on the left)
         g.save()
         g.globalAlpha = (wired - 0.6) * 2.5 * (0.45 + 0.55 * shine)
         g.translate(ax + (jx - ax) * 0.42, ay + (jy - ay) * 0.42 + sag * 0.4)
@@ -551,12 +553,15 @@ export function stringsScene(ctx: SceneCtx) {
       first = false
       backT = 1
       root.classList.add('shown')
-      facts.removeAttribute('aria-hidden')
-      ctx.insight(R.insight as Fact, R.detail as Fact)
+      // one block of words at a time: the ×1.2 rule goes under the insight's details, not in a second block in the sky
+      ctx.insight(R.insight as Fact, [R.detail as Fact, ...(R.facts as Fact[])])
       dots.forEach((d) => d.done())
       // the station's card (audit v3 t21: it had none), handed here as a folded slip
       const card = findTakeaway(raw.takeaways[0])
-      if (card) root.append(h('div', { class: 't21s-card' }, foldedTakeaway([card], ctx.onCleanup)))
+      // phone: the next step's prompt sits where the slip lies, so the slip waits until the walk round is done
+      const hand = () => card && root.append(h('div', { class: 't21s-card' }, foldedTakeaway([card], ctx.onCleanup)))
+      if (port && !still) handCard = hand
+      else hand()
       if (!still) {
         // the hidden gesture: walk round the finish line to see the strings catch the moon from the side
         ctx.prompt(R.steps[0])
@@ -581,12 +586,21 @@ export function stringsScene(ctx: SceneCtx) {
     yawT = (d * Math.PI) / 180
     stage.setAttribute('aria-valuenow', String(d))
     stage.setAttribute('aria-valuetext', fill(R.turnValue, { n: d }))
+    // walked round far enough to see the strings from the side: the last step is done
+    if (!first && !walked && Math.abs(d) >= 14) {
+      walked = true
+      turnArrow?.done()
+      turnArrow = null
+      ctx.complete()
+      handCard?.()
+      handCard = null
+    }
     kick()
   }
   let drag: { id: number; x: number; y0: number } | null = null
   let tap: { x: number; y: number } | null = null
   root.addEventListener('pointerdown', (e) => {
-    if (e.button || (e.target as Element).closest('.t21s-toggle, .t21s-facts')) return
+    if (e.button || (e.target as Element).closest('.t21s-toggle')) return
     tap = { x: e.clientX, y: e.clientY }
     if (still) return
     drag = { id: e.pointerId, x: e.clientX, y0: (yawT * 180) / Math.PI }
@@ -757,13 +771,13 @@ export function stringsScene(ctx: SceneCtx) {
     H = hh
     port = H > aw * 1.05
     BAR[0] = port ? -1.5 : -2.05
-    // portrait: the scene rides up, the facts take the foot of the picture; the boards hang inward of their posts
+    // portrait: the scene rides up; the boards hang inward of their posts
     hy = Math.round(H * (port ? 0.42 : 0.55))
     F = port ? W * 0.95 : Math.min(W * 0.6, H * 1.25)
     cx = W * 0.5
     BW = port ? 1.25 : 0.72
     BH = port ? 1.12 : 0.56
-    BIN = port ? 0.72 : 0
+    BIN = port ? 0.82 : 0
     const r = fit(cv, W, H, low ? 1 : 1.75)
     c2 = r.c
     dpr = r.d

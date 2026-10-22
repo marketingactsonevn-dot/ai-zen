@@ -173,7 +173,6 @@
       "art": "Ink painting: a rolling moss field under the moon seen from above at a slant; a worn trail enters at the bottom-left corner, swings in an S past six carved stone posts and fades into the mist in the middle of the horizon. Drag the moon along its ink arc: it waxes, the posts’ long shadows swing with it, and at each milestone a post lights up, the trail paves itself stone by stone and the words appear on the moss; today, many walk it with lanterns.",
       "prompt": "Drag the moon past the milestones",
       "sliderAria": "Timeline, at milestone {n} of {total}: {label}",
-      "today": "Today",
       "count": "Milestone {n}/{total}",
       "left": "{n} more to go — keep dragging the moon",
       "tide": {
@@ -297,7 +296,6 @@
         "kind": "opinion"
       },
       "detail": "Spec = a description of the job, written to a file you and AI both read. Tool names are only examples; this works with any AI coding tool.",
-      "hookPrompt": "Tap the scroll on the hook to take the card",
       "count": "{n}/{total} steps placed"
     },
     "line": {
@@ -375,6 +373,7 @@
       "detail": "Sending, paying, deleting data: always have the agent stop and ask you (see station I·15).",
       "stonesPrompt": "Set red stones where you must approve",
       "releasePrompt": "Tap the boat at the first lantern to launch it",
+      "sailPrompt": "The boat is sailing — wait for the next red stone",
       "waitPrompt": "Tap the red stone to let the boat on",
       "release": "Launch the boat",
       "bowlLabel": "Red stone = you approve before it goes on",

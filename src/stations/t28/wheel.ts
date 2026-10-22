@@ -6,6 +6,7 @@ import { blob, clamp, curve, onSize, p2Defs, rng, stableHeight, stoneArt, stroke
 import { hills, mist, moon, pine, reeds, toro, wash, water } from '../../ui/part2/paint'
 import { C } from './data'
 import { guide } from '../../ui/part2/guide'
+import { nearShore } from './brush'
 
 const G = C.scenes.loop
 // step k carries the money to island TO[k]; the fact each step brings (facts[1] is the 22 → 51 one: the water rises)
@@ -124,7 +125,8 @@ export function wheelScene(ctx: SceneCtx) {
       const t = window.setTimeout(() => {
         ctx.prompt(G.tiltPrompt)
         tilts.forEach((b) => (b.disabled = false))
-        sideDots = [0, 1].map((k) => gd.dot(() => bankPt[k], { dir: [k ? 1 : -1, 0.5] }))
+        // one vermilion dot at a time: the left bank first, the right one once the left is seen
+        sideDots = [sideDot(0), null]
         sides = gd.count(G.tiltCount, 2, () => countPt)
       }, ctx.reduced ? 0 : 1800)
       ctx.onCleanup(() => clearTimeout(t))
@@ -139,6 +141,7 @@ export function wheelScene(ctx: SceneCtx) {
   const seen = new Set<number>()
   let boardAt: Partial<CSSStyleDeclaration>[] = []
   let lakeface: SVGGElement | null = null
+  const sideDot = (k: number) => gd.dot(() => bankPt[k], { dir: [k ? 1 : -1, 0.5] })
   function tilt(k: number) {
     if (!done) return
     side = k
@@ -158,12 +161,29 @@ export function wheelScene(ctx: SceneCtx) {
     sideDots[k]?.done()
     sideDots[k] = null
     sides?.set(seen.size)
-    if (seen.size < 2) return void ctx.prompt(G.tiltNext[k])
-    const t = window.setTimeout(() => {
+    if (seen.size < 2) {
+      if (!sideDots[1 - k]) sideDots[1 - k] = sideDot(1 - k)
+      return void ctx.prompt(G.tiltNext[k])
+    }
+    // time to read the second side's two voices, then the board steps out of the pond and the insight is the one text
+    // (~2.8 s; any tap or key shows it at once; reduced motion: at once)
+    let t = 0
+    const sum = () => {
+      if (!t) return
+      clearTimeout(t)
+      t = 0
+      unhook()
+      const out = () => side === k && board.classList.remove('in') // a tilt meanwhile brings it back: leave it
+      if (ctx.reduced) out()
+      else board.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-out' }).onfinish = out
       ctx.insight(G.insight as Fact, G.detail as Detail)
       ctx.chime('ok')
-    }, ctx.reduced ? 0 : 1200)
-    ctx.onCleanup(() => clearTimeout(t))
+    }
+    const unhook = () => (ctx.el.removeEventListener('pointerdown', sum, true), window.removeEventListener('keydown', sum, true))
+    t = window.setTimeout(sum, ctx.reduced ? 0 : 2800)
+    ctx.el.addEventListener('pointerdown', sum, true)
+    window.addEventListener('keydown', sum, true)
+    ctx.onCleanup(() => (clearTimeout(t), (t = 0), unhook()))
   }
 
   // ── one loop: the wheel eases to its target, then (after a round) turns by itself, faster each round, for a while
@@ -292,7 +312,7 @@ export function wheelScene(ctx: SceneCtx) {
     // a low camera under the axle: the wheel fills about 60 % of the height, against the moon; the far shore sits low
     // (a phone: the wheel near the middle, the mill pushed back to its right; the islands come forward onto the lower water)
     const R = wide ? H * 0.31 : Math.min(W * 0.3, H * 0.2)
-    const cx = wide ? W * 0.42 : W * 0.42, cy = wide ? H * 0.4 : H * 0.25
+    const cx = wide ? W * 0.42 : W * 0.42, cy = wide ? H * 0.4 : H * 0.4 // (tall: lower, so its race and reflection fill the water, no empty band)
     const sx = 0.86, dx = R * 0.17, dy = -R * 0.06
     geo = { cx, cy, R, sx, dx, dy }
     const hz = cy + R * 0.5 // the far shore, below the axle (we look up)
@@ -308,8 +328,8 @@ export function wheelScene(ctx: SceneCtx) {
       water(-W * 0.05, hz, W * 1.05, H, 2860, cx + R * 0.12),
       mist(W * 0.5, hz + 2, W * 0.8, H * 0.03))
     // ── the islands and the stone channel, in perspective (far = thin, pale)
-    const isleAI: Pt = wide ? [W * 0.12, hz + H * 0.035] : [W * 0.2, H * 0.49]
-    const isleDC: Pt = wide ? [W * 0.86, hz + H * 0.03] : [W * 0.76, H * 0.52]
+    const isleAI: Pt = wide ? [W * 0.12, hz + H * 0.035] : [W * 0.2, H * 0.66]
+    const isleDC: Pt = wide ? [W * 0.86, hz + H * 0.03] : [W * 0.76, H * 0.69]
     const millX = cx + R * sx * 1.04 + dx * 0.4, millW = wide ? R * 0.92 : R * 0.78, sideW = R * (wide ? 0.24 : 0.16)
     const tail: Pt = [cx - R * 0.45, wl + R * 0.04]
     const head: Pt = [cx + R * 0.3, cy - R * 1.06] // where the trough pours onto the wheel
@@ -534,6 +554,8 @@ export function wheelScene(ctx: SceneCtx) {
       reeds(W * 0.99, H * 1.01, H * (wide ? 0.16 : 0.12), 2858, 9),
       reeds(cx - R * 1.35, wl + R * 0.32, H * (wide ? 0.14 : 0.08), 2859, 6),
       ...(wide ? [reeds(W * 0.56, H * 1.02, H * 0.16, 2861, 7)] : []),
+      // (a phone: the near bank closes the pond into a cove, so the low water is held, not an empty band)
+      ...(wide ? [] : [nearShore(W, H, H * 0.97, H * 0.3, 2863)]),
       wash(blob(W * 0.5, H * 1.02, W * 0.7, H * 0.08, 2862, 0.2), 0.45, 'p2p-wash t28w-bank'))
     // labels on the far islands (inside the frame), the board by the water, the wheel's hit area
     // (a tall frame: the wheel hides the far shore, so the names float on the water below the race, clear of the wheel)
@@ -553,8 +575,9 @@ export function wheelScene(ctx: SceneCtx) {
       : [0, 1].map(() => ({ left: `${f1(W * 0.06)}px`, top: `${f1(H - 46)}px`, width: `${f1(W * 0.88)}px`, transform: 'translateY(-100%)' }))
     Object.assign(board.style, boardAt[side === 0 ? 0 : 1])
     // a dot on each bank's water edge, a wide touch area round it (never under the plank); the count on the water between
-    bankPt = [[Math.max(40, cx - R * 1.25), wl + R * 0.42], [Math.min(W - 40, cx + R * 1.5), wl + R * 0.42]]
-    const tw2 = wide ? R * 0.9 : Math.min(130, W * 0.34), th2 = wide ? R * 0.6 : 100
+    const by = wl + R * (wide ? 0.42 : 0.12) // (tall: just under the race, above the plank that fills the low water)
+    bankPt = [[Math.max(40, cx - R * 1.25), by], [Math.min(W - 40, cx + R * 1.5), by]]
+    const tw2 = wide ? R * 0.9 : Math.min(130, W * 0.34), th2 = wide ? R * 0.6 : 70
     bankPt.forEach(([x, y], k) => Object.assign(tilts[k].style, { left: `${f1(clamp(x - tw2 / 2, 0, W - tw2))}px`, top: `${f1(y - th2 / 2)}px`, width: `${f1(tw2)}px`, height: `${f1(th2)}px` }))
     // (tall: the plank fills the low water, so the count sits between its stakes)
     countPt = wide ? [cx + R * 0.6, wl + R * 0.66] : [W * 0.5, H - 20]

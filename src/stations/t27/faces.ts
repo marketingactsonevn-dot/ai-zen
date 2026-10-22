@@ -356,6 +356,9 @@ export function facesScene(ctx: SceneCtx) {
         if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) < 70) return
         hold = null
       }
+      // hovering a thing leans the eye straight into its face (a newcomer rests the mouse on the rock, not on a hidden spot)
+      const over = btns.indexOf((e.target as Element).closest?.('.t27f-hit') as HTMLButtonElement)
+      if (over >= 0) return set(SWEET[over][0], SWEET[over][1])
       rect ??= root.getBoundingClientRect()
       aim(((e.clientX - rect.left) / rect.width) * 2.3 - 1.15, ((e.clientY - rect.top) / rect.height) * 2.3 - 1.15)
     }

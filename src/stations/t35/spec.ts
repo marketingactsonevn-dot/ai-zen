@@ -482,9 +482,9 @@ export function specScene(ctx: SceneCtx) {
       if (sheet) sheet.hidden = true
     }
     hook.hidden = false
-    // nothing else says the hook can be opened: a dot on it, and the step said in words
+    // a dot on the hook says it can be opened (its words are in its aria label); no prompt pill here: the insight is
+    // already up and a second block of words under it overlapped it on phones
     guide(ctx).dot(hook, { dir: [0, 1] })
-    ctx.prompt(K.hookPrompt)
     setTimeout(() => hook.focus({ preventScroll: true }), still ? 0 : 1900)
   }
   function toggle(on: boolean = out.hidden === true) {

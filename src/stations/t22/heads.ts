@@ -436,6 +436,11 @@ export function headsScene(ctx: SceneCtx) {
     d.el.classList.add('g8h-dot')
     return d
   }
+  // one vermilion focus at a time: the dot rides only on the first lantern still unlit
+  const markNext = () => {
+    const k = on.findIndex((x) => !x)
+    dots.forEach((d, j) => d?.el.classList.toggle('g8h-off', j !== k))
+  }
   let decoded = false
   let painted = false // no WebGL: the painted view
 
@@ -502,7 +507,7 @@ export function headsScene(ctx: SceneCtx) {
     const hd = K.heads[i]
     live.textContent = on[i] ? `${hd.name}: ${hd.relation}` : ''
     if (!live.hasAttribute('aria-live')) live.setAttribute('aria-live', 'polite')
-    dots[i]?.el.classList.toggle('g8h-off', on[i])
+    markNext()
     const lit = on.filter(Boolean).length
     if (on.every(Boolean) && !done) {
       done = true
@@ -693,7 +698,7 @@ export function headsScene(ctx: SceneCtx) {
       const tag = k.label(g, h('div', { class: `g8h-tag h${i}` }, inner), [0, 0.16, 0])
       // the dot rides an anchor the kit keeps on the lantern's roof (the tap proxy itself is invisible)
       if (!done) dots[i] = g8dot(k.label(g, h('div', { class: 'g8h-anchor' }), [0, -0.06, 0]))
-      dots[i]?.el.classList.toggle('g8h-off', on[i])
+      markNext()
       const box = new THREE.Box3().setFromObject(g)
       // where the kit pins the tag (its box's top centre + the offset), and the lantern's own extent on screen
       const pin = new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y + 0.16, (box.min.z + box.max.z) / 2)
@@ -1082,7 +1087,7 @@ export function headsScene(ctx: SceneCtx) {
     painted = true
     btns.forEach((b, i) => {
       dots[i] = done ? null : g8dot(b)
-      dots[i]?.el.classList.toggle('g8h-off', on[i])
+      markNext()
     })
     if (!raft.length) planRafts(K.words.map((w) => w.length * 30), 64)
     const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100)

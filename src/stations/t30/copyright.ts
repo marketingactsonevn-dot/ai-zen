@@ -163,9 +163,9 @@ export function copyrightScene(ctx: SceneCtx) {
     stone: (k, g, i) => {
       names[k] = WHO[i] ?? ''
       const sc = spots(k).s
-      const fs = ((tall ? 14 : 14.5) * 120) / (stoneBox(g) * sc)
+      const fs = ((tall ? 13 : 14.5) * 120) / (stoneBox(g) * sc)
       const words = names[k].split(' ')
-      const two = names[k].length > 10 && words.length > 1
+      const two = names[k].length > (tall ? 9 : 10) && words.length > 1 // a phone: "Công ty AI" on two lines, inside its stone
       let cut = 1, best = Infinity
       for (let j = 1; j < words.length; j++) {
         const dd = Math.abs(words.slice(0, j).join(' ').length - words.slice(j).join(' ').length)
@@ -229,7 +229,7 @@ export function copyrightScene(ctx: SceneCtx) {
     const near = H * (tall ? 0.71 : 0.75) // the near bank's lip
     // the sweep: a heavy beam on a forked post on the near left, its low end weighted, its tip high over the water
     const pivot: Pt = tall ? [W * 0.12, H * 0.56] : [W * 0.155, H * 0.46]
-    const tip: Pt = tall ? [W * 0.84, H * 0.33] : [W * 0.7, H * 0.075]
+    const tip: Pt = tall ? [W * 0.86, H * 0.24] : [W * 0.7, H * 0.075] // tall: the arm reaches up into the empty sky
     const tail: Pt = [pivot[0] - (tip[0] - pivot[0]) * 0.2, pivot[1] + (pivot[1] - tip[1]) * 0.2]
     const post: Pt = tall ? [W * 0.11, H * 0.8] : [W * 0.15, H * 0.965]
     const bw = clamp(W * (tall ? 0.17 : 0.085), 34, 124) // the bucket: big, in the right third

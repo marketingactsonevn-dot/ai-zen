@@ -45,7 +45,7 @@ function slots(g: SlotGeo): Pt[] {
   G.unit = w
   G.boxH = bh
   // the camera low: a big lantern at the lower third, the steps' stone behind it to the left, the house far off on the other side
-  G.S = row ? 1.45 : 1.05
+  G.S = row ? 1.75 : 1.05 // a desk: the built lantern stands ~45 % of the frame's height, the hero
   G.hz = g.top + H * (row ? 0.42 : 0.22)
   const x = row ? g.w * 0.5 : g.w * 0.68
   const ground = g.top + H * (row ? 0.78 : 0.58)
@@ -75,7 +75,7 @@ function pile(g: SlotGeo): Pt[] {
   const u = G.unit
   const [fx, fy] = G.foot
   const H = g.h - g.top
-  if (g.row) return [[fx - u * 2.45, fy - u * 0.12], [fx + u * 2.45, fy - u * 0.14], [fx - u * 1.32, fy + u * 0.42], [fx + u * 1.36, fy + u * 0.4]]
+  if (g.row) return [[fx - u * 2.75, fy - u * 0.12], [fx + u * 2.75, fy - u * 0.14], [fx - u * 1.5, fy + u * 0.42], [fx + u * 1.55, fy + u * 0.4]]
   return [[g.w * 0.26, g.top + H * 0.68], [g.w * 0.75, g.top + H * 0.69], [g.w * 0.27, g.top + H * 0.885], [g.w * 0.74, g.top + H * 0.885]]
 }
 

@@ -81,7 +81,7 @@ export function lawsScene(ctx: SceneCtx) {
   // the beach runs straight across the frame (the pillars stand at one distance) and deep toward us: at today the tide has
   // bared it almost to the frame's foot, where the board stands; depth D toward us
   const beach = () => {
-    const hz = H * (tall ? 0.3 : 0.42)
+    const hz = H * (tall ? 0.36 : 0.42) // tall: the beach a little lower, under taller pillars
     const B = (u: number): Pt => [W * (-0.05 + 1.1 * u), hz + 3 + Math.sin(u * Math.PI) * H * 0.012]
     const D = H * (tall ? 0.63 : 0.52)
     return { hz, B, D }
@@ -128,8 +128,8 @@ export function lawsScene(ctx: SceneCtx) {
         return d
       }
       // ── the four pillars, equal, at one distance
-      const ph = tall ? clamp(H * 0.17, 104, 150) : clamp(H * 0.3, 170, 250)
-      const pw = tall ? Math.min(W * 0.14, ph / 2.5) : ph / 2.9
+      const ph = tall ? clamp(H * 0.24, 120, 185) : clamp(H * 0.3, 170, 250) // tall: the four pillars are the hero (they sat small under the moon's path)
+      const pw = tall ? Math.min(W * 0.15, ph / 2.6) : ph / 2.9
       pillars = []
       refls = []
       notches = []
@@ -374,7 +374,7 @@ export function lawsScene(ctx: SceneCtx) {
         kids.push(s('path', { class: 't30l-crack', d: stroke(pts, Math.max(1.6, pw * 0.06), 0.2, 0.05, 0.3) }),
           s('path', { class: 't30l-crack-lip', d: stroke(pts.map(([x, yy]) => [x + Math.max(1.2, pw * 0.035), yy] as Pt), Math.max(0.8, pw * 0.018), 0.2, 0.1, 0.3) }))
       }
-      if ((kd === 'cn' && RANK[i] === 0) || (kd === 'vn' && RANK[i] === 1)) kids.push(s('rect', { class: 't30l-seal', x: f1(-pw * 0.14), y: f1(-ph * 0.9), width: f1(pw * 0.28), height: f1(pw * 0.32), rx: 1 }))
+      if ((kd === 'cn' && RANK[i] === 0) || (kd === 'vn' && RANK[i] === 1)) kids.push(s('rect', { class: kd === 'vn' ? 't30l-seal' : 't30l-seal is-ink', x: f1(-pw * 0.14), y: f1(-ph * 0.9), width: f1(pw * 0.28), height: f1(pw * 0.32), rx: 1 }))
       const gN = s('g', { class: 't30l-cut' }, ...kids)
       notches[i] = gN
       return gN

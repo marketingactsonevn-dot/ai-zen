@@ -389,9 +389,9 @@ export function fenceScene(ctx: SceneCtx) {
     lampGlow && (lampGlow.visible = !!nb)
     lamp?.set(nb ? 0.95 : 0)
     if (rakeBtn) rakeBtn.hidden = built === 0
-    if (nextAt && nb) (nextAt.position.set(nb.at[0], 0.42, nb.at[2]), nextAt.updateWorldMatrix(true, false))
+    if (nextAt && nb) (nextAt.position.set(nb.at[0], 0.18, nb.at[2]), nextAt.updateWorldMatrix(true, false))
     // a tall frame: closer on the sapling while the garden is bare, stepping back ring by ring until all six fill it
-    if (tall) kit?.dolly([0.72, 0.76, 0.82, 0.87, 0.92, 0.97, 1][built])
+    if (tall) kit?.dolly([0.6, 0.7, 0.78, 0.85, 0.91, 0.96, 1][built])
     nextDot?.classList.toggle('off', !nb)
     if (countTag) countTag.querySelector('span')!.textContent = fill(K.count, { n: built })
     if (leakTag) leakTag.querySelector('.n')!.textContent = fill(K.leak, { n: LEAK[built] })
@@ -551,6 +551,8 @@ export function fenceScene(ctx: SceneCtx) {
     k.rock({ at: [-4.7, 1.0], w: 0.95, h: 0.62, seed: 3713, moss: 0.6 })
     k.rock({ at: [-5.2, 0.2], w: 0.5, h: 0.32, seed: 3714, moss: 0.4 })
     k.rock({ at: [0, 0], w: 1.25, h: 0.3, d: 1.1, seed: 3711, moss: 0.95, rotY: 0.4 })
+    // a tall frame: a mossy stone in the near sand, outside the sixth ring, so the bare garden has a foreground
+    if (tall) k.rock({ at: [Math.sin(YAW0 + 0.08) * 4.85, Math.cos(YAW0 + 0.08) * 4.85], w: 0.95, h: 0.7, seed: 3716, moss: 0.7, rotY: 1.1 })
     const sap = new THREE.Group()
     // the hero: about twice the size it was (audit 37-3), crown well above the first ring's rails
     const SAP = tall ? 2.35 : 1.9

@@ -23,9 +23,15 @@ type Geo = { W: number; H: number; T0: number; Ha: number; wide: boolean; d: num
 const ARC: Record<'w6' | 'w3' | 't6' | 't3', Pt[]> = {
   w6: [[1.95, -1.1], [3.2, -0.5], [1.95, 0.22], [3.25, 0.82], [1.45, 1.5], [2.65, 1.86]],
   w3: [[2.0, -0.62], [3.05, 0.42], [1.78, 1.2]],
-  t6: [[-1.18, -1.2], [0, -1.5], [1.18, -1.2], [-1.18, 1.2], [0, 1.5], [1.18, 1.2]],
+  t6: [[-1.22, -1.08], [0.04, -1.56], [1.2, -1.22], [-1.14, 1.3], [0.06, 1.46], [1.24, 1.08]],
   // round the stone, clear of the next stone (up right) and the answered one (down left)
   t3: [[-1.01, -1.08], [1.01, 0.95], [-0.27, 1.35]],
+}
+/** bare leaves of the same patch (no words, not buttons) round the answers, so they read as a lotus clump on the pond
+ *  and not as a ring of menu buttons: [x, y, size] in leaf widths from the stone, outside the answers' ring */
+const DECO: Record<'w' | 't', [number, number, number][]> = {
+  w: [[4.15, -0.35, 0.62], [3.95, 1.55, 0.44], [0.75, 2.45, 0.5], [2.15, 2.95, 0.38], [2.7, -1.75, 0.46]],
+  t: [[-1.78, 0.08, 0.6], [1.8, -0.02, 0.52], [-1.5, 2.35, 0.46], [0.55, 2.55, 0.36]],
 }
 
 /**
@@ -145,21 +151,29 @@ export function askScene(ctx: SceneCtx) {
     pads = it.options.map((o, k) => {
       const [ox, oy] = offs[k]
       // jitter: leaves never sit on a ruler
-      const jx = (r() - 0.5) * pd * 0.12, jy = (r() - 0.5) * pd * 0.1
+      const jx = (r() - 0.5) * pd * 0.18, jy = (r() - 0.5) * pd * 0.16
       const rot = Math.round((r() - 0.5) * 140)
+      // leaves of a real clump differ in size (a long answer gets a full one)
+      const w = Math.round(pd * (o.label.length > 20 ? 1.04 : 0.86 + r() * 0.2))
       const b = h('button', {
         class: `t39a-pad${k === near0 ? ' t39a-hint' : ''}`, type: 'button', 'aria-label': fill(K.optionAria, { q: it.q, label: o.label }),
         'aria-pressed': ans[it.id] === o.id ? 'true' : 'false',
-        style: `left:${f1(sx + ox + jx)}px;top:${f1(sy + oy + jy)}px;width:${pd}px;height:${pd}px;margin:${f1(-pd / 2)}px 0 0 ${f1(-pd / 2)}px;--r:${rot}deg;--i:${k}`,
+        style: `left:${f1(sx + ox + jx)}px;top:${f1(sy + oy + jy)}px;width:${w}px;height:${w}px;margin:${f1(-w / 2)}px 0 0 ${f1(-w / 2)}px;--r:${rot}deg;--i:${k}`,
         onClick: () => choose(i, o.id, b),
       }, padArt(3910 + i * 7 + k), h('span', { class: `t39a-pad-label${o.label.length > 20 ? ' long' : ''}` }, o.label))
       return b
     })
     // each leaf's soft shadow on the bottom, a hand's depth below, long toward the lower left
     shadows = pads.map((p, k) => h('i', { class: 't39a-padsh', style: `left:${f1(parseFloat(p.style.left) - pd * 0.42)}px;top:${f1(parseFloat(p.style.top) + pd * 0.3)}px;width:${f1(pd * 1.25)}px;height:${f1(pd * 0.92)}px;margin:${f1(-pd / 2)}px 0 0 ${f1(-pd * 0.62)}px;--i:${k}` }))
+    const deco = DECO[G.wide ? 'w' : 't'].map(([x, y, sc], k) => {
+      const w = Math.round(pd * sc)
+      return h('i', { class: 't39a-deco', style: `left:${f1(sx + x * pd)}px;top:${f1(sy + y * pd)}px;width:${w}px;height:${w}px;margin:${f1(-w / 2)}px 0 0 ${f1(-w / 2)}px;--r:${Math.round((r() - 0.5) * 300)}deg;--i:${k + pads.length}` }, padArt(3980 + i * 11 + k))
+    })
     shades.replaceChildren(...shadows)
+    shadows.push(...deco) // (sunk and removed with the answers)
     group.setAttribute('aria-label', it.q)
-    group.replaceChildren(...pads)
+    // the bare leaves float on the water film with the answers (under it they read as sunk), behind them in the clump
+    group.replaceChildren(...deco, ...pads)
     // H5 per question, H1 one dot (beside the words cut into the first leaf)
     ctx.prompt(fill(K.prompt, { n: i + 1 }))
     if (pads[0]) gd.dot(pads[0], { dir: [0, -1] })

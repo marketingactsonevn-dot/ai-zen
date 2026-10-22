@@ -113,7 +113,7 @@ function room(W: number, H: number, A: number): Room {
     const back = H * 0.48, FW = clamp(H * 0.235, 110, 190)
     return { W, H, A, wide, back, near: H * 0.93, edge: Math.min(A, H * 0.985), corner: W * 0.1, lx: W * 0.5, baseY: H * 0.79, FW, tw: Math.min(W * 0.62, back * 2.9) }
   }
-  const FW = clamp(W * 0.22, 60, 92)
+  const FW = clamp(W * 0.27, 60, 104) // tall: the lamp is the hero (it was ~8 % of the frame)
   const back = H * 0.31
   return { W, H, A, wide, back, near: H * 0.95, edge: Math.min(A, H * 0.985), corner: W * 0.08, lx: W * 0.5, baseY: back + FW * 1.95, FW, tw: W * 1.08 }
 }
@@ -173,7 +173,8 @@ export function blueprintScene(ctx: SceneCtx) {
   let hintAt: Pt = [0, 0]
   let turnMark: Mark | null = low ? null : GD.gesture('drag-h', () => hintAt, { r: 70 })
   // H1: a dot on each of the two strips waiting under the front face
-  let stripDots: Mark[] = strips.map((b) => GD.dot(b, { dir: [0, 1] }))
+  // one vermilion mark at a time: on the pair of strips (either is a fair choice), not one on each
+  let stripDots: Mark[] = [GD.dot(stripBox, { dir: [0, 1] })]
   // idle 6 s: the strips sway on their strings
   const sway = () => {
     if (ctx.reduced || chosen.every((c) => c >= 0)) return
@@ -342,7 +343,7 @@ export function blueprintScene(ctx: SceneCtx) {
         spec.classList.add('open')
         slip.setAttribute('aria-expanded', 'true')
       }
-      extraDots = extra.map((x) => GD.dot(x.querySelector('button')!, { dir: [1, 0] }))
+      extraDots = [GD.dot(extra[0].querySelector('button')!, { dir: [1, 0] })]
       ctx.prompt(K.extraPrompt)
       extra[0].querySelector('button')!.focus({ preventScroll: true })
     }
@@ -356,7 +357,10 @@ export function blueprintScene(ctx: SceneCtx) {
     b.disabled = true
     li.querySelector('.t36b-val')!.textContent = K.extra[k][1]
     li.classList.add('on')
-    extraDots[k]?.done()
+    extraDots.forEach((d) => d.done())
+    // the mark moves on to the line still blank
+    const left = extra.find((x) => !x.querySelector('button')!.disabled)
+    extraDots = left ? [GD.dot(left.querySelector('button')!, { dir: [1, 0] })] : []
     ctx.chime('tap')
     if (!extra.every((x) => x.querySelector('button')!.disabled)) return
     tent.hidden = false

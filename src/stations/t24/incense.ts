@@ -78,7 +78,7 @@ export function incenseScene(ctx: SceneCtx) {
   ctx.prompt(K.prompt)
   const g = guide(ctx)
   let dot: Mark | null = g.dot(bundle, { dir: [0, -1] })
-  const way = g.track(() => (G.notch.length ? G.notch.map((y) => [G.gx, y] as Pt) : [[0, 0], [0, 1]]), { ticks: N })
+  // (no drawn track over the post: its own four cut notches are the marks, so it reads as timber, not a slider)
 
   const G = { W: 0, H: 0, dpr: 1, wide: true, hz: 0, sy: 0, ix: 0, iy: 0, u: 0, stick: 0, gx: 0, mx: 0, my: 0, moon: [] as Pt[], notch: [] as number[], st: { x0: 0, sw: 0, sh: 0, base: 0 } }
   let col = { paper: '', paper2: '', wash: '', water: '', mist: '', moon: '', lantern: '', rockHi: '', rockMid: '', rockLo: '', moss: '', mossC: '', umbra: '', dark: false }
@@ -107,8 +107,8 @@ export function incenseScene(ctx: SceneCtx) {
   function* draw(W: number, H: number) {
     const wide = W / H >= 1.05
     const dpr = Math.min(devicePixelRatio || 1, ctx.quality === 'low' ? 1 : 1.5)
-    const u = wide ? Math.min(H * 0.3, W * 0.19) : Math.min(H * 0.21, W * 0.3)
-    const ix = W * (wide ? 0.5 : 0.46), iy = H * (wide ? 0.86 : 0.85)
+    const u = wide ? Math.min(H * 0.3, W * 0.19) : Math.min(H * 0.24, W * 0.33) // tall: the censer, rail and stele a size larger (they sat small under the words)
+    const ix = W * (wide ? 0.5 : 0.44), iy = H * (wide ? 0.86 : 0.85)
     Object.assign(G, { W, H, dpr, wide, u, ix, iy, hz: H * (wide ? 0.43 : 0.36), sy: H * (wide ? 0.67 : 0.62), stick: u * 0.42, gx: ix + u * (wide ? 0.5 : 0.5) })
     // the groove's four notches, 60 px apart, the first at the bundle's resting place
     const g0 = iy - u * 0.12
@@ -324,8 +324,8 @@ export function incenseScene(ctx: SceneCtx) {
         s('linearGradient', { id: 't24i-wood', x1: 0, y1: 0, x2: 1, y2: 0 }, s('stop', { offset: 0, class: 't24i-wd0' }), s('stop', { offset: 0.4, class: 't24i-wd1' }), s('stop', { offset: 1, class: 't24i-wd2' }))),
       reeds(W * (wide ? 0.93 : 0.04), G.sy + u * 0.08, u * (wide ? 0.6 : 0.5), 2441, 9),
       ...stele(),
-      ...seat(ix - u * (wide ? 1.28 : 0.98), iy + u * 0.03),
-      ...monk(ix - u * (wide ? 1.28 : 0.98), iy - u * 0.02),
+      ...seat(ix - u * (wide ? 1.28 : 0.9), iy + u * 0.03),
+      ...monk(ix - u * (wide ? 1.28 : 0.9), iy - u * 0.02),
       ...slab(),
       ...post(),
       ...censerArt())
@@ -553,7 +553,7 @@ export function incenseScene(ctx: SceneCtx) {
       const t = 0.08 + rnd() * (0.3 + n * 0.08), y = S.y0 - t * (S.y0 - S.top)
       const x = cx(y, 0) + (rnd() - 0.5) * u * (0.12 + t * 0.3)
       const len = u * (0.08 + n * 0.03) * (0.6 + rnd()) * (1 + t * 0.6)
-      g.globalAlpha = (col.dark ? 0.55 : 0.5) * Math.pow(1 - t, 1.4) * (0.6 + rnd() * 0.4)
+      g.globalAlpha = (col.dark ? 0.22 : 0.2) * Math.pow(1 - t, 1.8) * (0.6 + rnd() * 0.4) // faint: drafts dissolving in the smoke, not springs
       squiggle(g, x, y, len, Math.max(0.6, (1 - t) * (1.6 + rnd() * 2.8)))
     }
     g.globalAlpha = 1
@@ -590,7 +590,6 @@ export function incenseScene(ctx: SceneCtx) {
     Object.assign(bundle.style, { left: `${f1(G.gx - bw / 2)}px`, top: `${f1(G.notch[v - 1] - bh * 0.86)}px`, width: `${f1(bw)}px`, height: `${f1(bh)}px` })
     bundle.setAttribute('aria-valuenow', String(v))
     bundle.setAttribute('aria-valuetext', fill(K.valueText, { n: v, total: N }))
-    way.set((v - 1) / (N - 1))
     // the groove's two ends, written by the post: right of it on a desk, above and below it on a phone
     const lo = G.notch[0], hi = G.notch[N - 1]
     if (wide) {

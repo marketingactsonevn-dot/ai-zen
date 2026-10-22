@@ -725,6 +725,7 @@ export function cardScene(ctx: SceneCtx) {
     root.classList.add('t31c2-inking')
     warned = false
     down = null
+    tap = { id: e.pointerId, x: e.clientX, y: e.clientY, fy: e.offsetY * sx() }
     padAt(e.clientX, e.clientY)
     inkAt(e)
   })
@@ -737,7 +738,15 @@ export function cardScene(ctx: SceneCtx) {
   paperCv.addEventListener('pointerleave', (e) => {
     if (e.pointerId === carry) down = null // carried off the paper: the next touch down is a fresh dab
   })
+  // a tap (no rub) on a line reads it at once, as the keyboard does: the pad sweeps the line by itself
+  let tap: { id: number; x: number; y: number; fy: number } | null = null
   const up = (e: PointerEvent) => {
+    const t = tap
+    tap = null
+    if (t && t.id === e.pointerId && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 10) {
+      const n = rowsG.findIndex((r) => t.fy >= r.y - r.h * 0.15 && t.fy <= r.y + r.h * 1.15)
+      if (n >= 0) auto(n)
+    }
     if (e.pointerId !== down?.id && e.pointerId !== carry) return
     down = null
     carry = null

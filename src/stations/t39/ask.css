@@ -183,6 +183,24 @@
 .t39a-padsh.gone {
   opacity: 0;
 }
+/* the bare leaves of the clump: lying a little lower and dimmer than the answers, never a target */
+.t39a-deco {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.85;
+  animation: t39a-in 0.9s ease both;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+  transition: opacity 0.8s;
+}
+.t39a-deco > .t39a-pad-art {
+  filter: drop-shadow(-4px 4px 2px color-mix(in srgb, var(--umbra) 45%, transparent));
+}
+:root[data-quality='low'] .t39a-deco > .t39a-pad-art {
+  filter: none;
+}
+.t39a-deco.gone {
+  opacity: 0;
+}
 
 /* the water film and the banks */
 .t39a-water {

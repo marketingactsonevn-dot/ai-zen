@@ -171,7 +171,7 @@
       },
       "prompts": ["Pick up the lantern", "Drag the lantern behind the letter"],
       "gateAria": "The garden's mail gate: touch to seal it",
-      "flew": "The agent obeyed: a paper crane carries the file out through the gate. Touch the gate to seal it — don't give the agent the right to send things out.",
+      "flew": "The crane flew off with the file. Touch the gate to seal it.",
       "stopped": "The gate is sealed: the agent has no right to send anything out, so the hidden instruction goes nowhere.",
       "takeaway": "t33-agent-safety"
     },

@@ -285,7 +285,7 @@ export function goldrushScene(ctx: SceneCtx) {
     const row = (k: number) => sy + fs * (1.9 + k * 2.4)
     const cx0 = wide ? W * 0.2 : W * 0.3, cy0 = crest(cx0) + (foot - crest(cx0)) * (wide ? 0.45 : 0.8)
     const words = s('g', { class: 't28r-words' },
-      ...cut(cx0, cy0, G.crowd, 'middle', 't28r-who'),
+      ...(wide ? cut(cx0, cy0, G.crowd, 'middle', 't28r-who') : cut(W * 0.07, cy0, G.crowd, 'start', 't28r-who')), // (tall: from the left edge in, never cut by it)
       ...(wide ? cut(tx, row(1.15), G.seller, 'middle', 't28r-who') : cut(W - 10, row(2.5), G.seller, 'end', 't28r-who')),
       s('g', { class: 't28r-amt-big' }, ...amt(wide ? bx : bx - wb * 0.1, row(0), CMP.compare!.after, CMP.compare!.afterLabel, 'middle')),
       s('g', { class: 't28r-amt-small' }, ...amt(wide ? smx : W - 10, row(wide ? 0 : 1), CMP.compare!.before, CMP.compare!.beforeLabel, wide ? 'middle' : 'end')))

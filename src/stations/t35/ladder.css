@@ -361,6 +361,11 @@
 /* ── the little scene: the subject while the camera is there; out of the way once passed */
 .t35l-vig {
   transition: opacity 0.7s var(--ease-soft);
+  /* the little scene is a picture: on a phone it spreads over the terrace above, and took the tap meant for its stone */
+  pointer-events: none;
+}
+.t35l-vig .t35l-seal {
+  pointer-events: auto;
 }
 .t35l-vig-art {
   position: absolute;
@@ -472,11 +477,6 @@
   fill: #000;
   opacity: 0.45;
 }
-/* too high on the Agent terrace: the thread to the hand snaps */
-.t35l-thread.snap {
-  clip-path: inset(0 0 55% 0);
-  opacity: 0.6;
-}
 .t35l.port .t35l-tag {
   left: 50%;
   bottom: 130%;
@@ -561,22 +561,6 @@
   stroke: var(--ink);
   stroke-width: 1;
   opacity: 0.55;
-}
-.t35l-thread {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-.t35l-thread.in {
-  opacity: 1;
-}
-.t35l-red {
-  fill: var(--vermilion);
-  opacity: 0.92;
 }
 
 /* ── things in the little scenes */
@@ -980,7 +964,7 @@
 }
 
 /* all three placed: the side notes fall quiet, the insight takes the moss */
-.t35l.all :is(.t35l-slip, .t35l-cordsvg, .t35l-thread) {
+.t35l.all :is(.t35l-slip, .t35l-cordsvg) {
   opacity: 0 !important;
   transition: opacity 0.9s var(--ease-soft);
 }

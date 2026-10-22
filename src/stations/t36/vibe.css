@@ -400,6 +400,11 @@
   stroke-width: 1;
   opacity: 0.5;
 }
+.t36v-snode {
+  stroke: color-mix(in srgb, var(--umbra) 70%, var(--rock-mid));
+  stroke-width: 1.6;
+  opacity: 0.8;
+}
 .t36v-snotch {
   stroke: var(--umbra);
   stroke-width: 1.4;

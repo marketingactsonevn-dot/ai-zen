@@ -100,7 +100,7 @@
 
 /* the skin: leaves in two tones with veins; their soft shadows lie on the bottom (floor layer: they part as you move) */
 .t25m-maple { fill: color-mix(in srgb, var(--lantern) 62%, var(--vermilion)); opacity: 0.92; }
-.t25m-maple.red { fill: var(--vermilion); opacity: 0.9; }
+.t25m-maple.red { fill: color-mix(in srgb, var(--lantern) 45%, var(--vermilion)); opacity: 0.9; }
 :root[data-theme='dark'] .t25m-maple { fill: color-mix(in srgb, var(--lantern) 55%, var(--vermilion)); opacity: 0.85; }
 .t25m-maple-dk { fill: var(--umbra); opacity: 0.18; }
 :root[data-theme='dark'] .t25m-maple-dk { opacity: 0.3; }

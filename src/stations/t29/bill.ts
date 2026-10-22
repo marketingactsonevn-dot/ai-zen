@@ -71,7 +71,7 @@ function geo(W: number, H: number): Geo {
   return make({
     hz: H * 0.2, vx: W * 0.42, G: H * 0.78, far: W * 0.28, near: W * 0.36, nearW: W * 0.62,
     stops: [5.6, 3.5, 2.45, 1.72], before: 0.12, page: 1.5, fold: 0.6,
-    stall: { x0: W * 0.565, x1: W * 0.975, yg: H * 0.665, ye: H * 0.29, yc: H * 0.5, k: 0.92 },
+    stall: { x0: W * 0.55, x1: W * 0.935, yg: H * 0.665, ye: H * 0.29, yc: H * 0.5, k: 0.92 }, // (inside the frame: its eave was cut)
     moon: [W * 0.3, H * 0.075, W * 0.05],
     lake: { cx: W * 0.36, cy: H * 0.215, rx: W * 0.42, ry: H * 0.022 },
   })
@@ -232,7 +232,7 @@ export function billScene(): SceneDef {
             target.hit()
             step(1)
             ctx.chime('ok')
-            const tm = window.setTimeout(() => ctx.insight(S.insight as Fact, S.detail as Fact[]), ctx.reduced ? 0 : 1600)
+            const tm = window.setTimeout(() => ctx.insight(S.insight as Fact, [...(S.detail as Fact[]), TIDE.horizon as Fact]), ctx.reduced ? 0 : 1600)
             ctx.onCleanup(() => clearTimeout(tm))
           }
         }

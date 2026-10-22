@@ -151,7 +151,7 @@ export function flowersScene(ctx: SceneCtx) {
     tans.forEach((b, i) => {
       b.style.setProperty('--sw', `${f1(G.sw[0])}px`)
       b.style.setProperty('--so', `${f1(G.sw[1])}px`)
-      b.style.setProperty('--th', `${f1(u * (i ? 0.12 : 0.1))}px`)
+      b.style.setProperty('--th', `${f1(u * (i ? 0.12 : G.wide ? 0.012 : 0.1))}px`) // a desk: the left strip on a short thread, clear of the insight's corner below
     })
     const [sx, sy] = [X(TOP(G.top)[3][0]), Y(G.top)]
     const sw = wide ? 156 : 110
@@ -659,11 +659,11 @@ export function flowersScene(ctx: SceneCtx) {
         passes.cancel()
         scroll.disabled = false
         dot?.done()
-        // a phone has no room for the pill beside the insight in its foot: there the step is said by the scroll itself
-        dot = g.dot(scroll.querySelector('.t24f-roll') as HTMLElement, { dir: [0, 1], label: G.wide ? undefined : K.prompt2 })
+        dot = g.dot(scroll.querySelector('.t24f-roll') as HTMLElement, { dir: [0, 1] })
+        // the insight first, then the next step's prompt (the pill rises above the foot's insight on a phone)
         if (!again) {
           ctx.insight(K.insight, K.detail)
-          if (G.wide) ctx.prompt(K.prompt2)
+          ctx.prompt(K.prompt2)
         }
       })
     })

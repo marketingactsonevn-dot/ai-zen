@@ -541,30 +541,21 @@
 .t35d.lost .t35d-boat {
   opacity: 1;
 }
-/* the boat never sets off by itself: its button waits by the first lantern once the cord is whole */
-.t35d-release {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 22;
-  min-height: 44px;
-  padding: 0.4em 0.9em;
+/* the boat never sets off by itself: it is the button, waiting by the first lantern once the cord is whole */
+.t35d-boat {
+  padding: 0;
   border: 0;
-  translate: -50% 0;
-  font: 500 14px/1.2 var(--serif);
-  color: var(--ink);
+  background: none;
   cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s var(--ease-soft);
 }
-.t35d.ready:not(.running) .t35d-release {
-  opacity: 1;
+.t35d.ready:not(.running) .t35d-boat {
+  z-index: 22;
   pointer-events: auto;
 }
-.t35d-release:focus-visible {
+.t35d-boat:focus-visible {
   outline: 2px solid var(--vermilion);
-  outline-offset: 2px;
+  outline-offset: -8px;
+  border-radius: 50%;
 }
 .t35d-bowl-label {
   position: absolute;
@@ -665,4 +656,23 @@
   z-index: 25;
   background: radial-gradient(125% 120% at 50% 50%, transparent 64%, var(--paper) 100%);
   pointer-events: none;
+}
+/* phone: the hall's words lie over the pale floor boards, where light ink on a dark glow could not be read
+   (light theme): written on a slip of washi instead; the example board shrinks to sit between the first two lanterns */
+.t35d.port .t35d-note p {
+  padding: 0.35em 0.6em 0.45em;
+  border-radius: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  text-shadow: none;
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  box-shadow: 0 6px 10px -6px var(--umbra);
+}
+.t35d.port .t35d-note .miss {
+  color: color-mix(in srgb, var(--vermilion) 80%, var(--ink));
+}
+.t35d.port .t35d-board {
+  font-size: 12.5px;
+  padding: 0.3em 0.6em 0.35em;
 }

@@ -11,7 +11,7 @@
  * Slide mode (before/after of the Part 2 fix, same frames as docs/part2-audit/all/): every scene of some stations,
  * desk-dark 1440×900 (-d) and phone-light 375×812 @2x (-p), named like the audit shots.
  *   node scripts/part2-shots.mjs --slides 19-21 [--scenes 1,3] [--label after]   # → docs/part2-shots/slides/after/tNN-K-{d,p}.jpg
- *   --quiz also shoots the quiz and ensō scenes (K = n+1, n+2)
+ *   --quiz also shoots the quiz and ensō scenes (K = n+1, n+2) · --swap shoots desk-light (-dl) and phone-dark (-pd)
  */
 import { chromium } from 'playwright'
 import fs from 'node:fs'
@@ -78,7 +78,10 @@ async function slides() {
   const [a, b = a] = String(SLIDES).split('-').map(Number)
   const only = opt('scenes', '') ? String(opt('scenes')).split(',').map(Number) : null
   const quiz = argv.includes('--quiz')
-  const frames = [['d', { ...VIEWS.landscape, colorScheme: 'dark' }], ['p', { ...VIEWS.portrait, colorScheme: 'light' }]]
+  // --swap: the other two themes (desk-light -dl, phone-dark -pd) the audit did not shoot
+  const frames = argv.includes('--swap')
+    ? [['dl', { ...VIEWS.landscape, colorScheme: 'light' }], ['pd', { ...VIEWS.portrait, colorScheme: 'dark' }]]
+    : [['d', { ...VIEWS.landscape, colorScheme: 'dark' }], ['p', { ...VIEWS.portrait, colorScheme: 'light' }]]
   await Promise.all(frames.map(async ([tag, device]) => {
     const context = await browser.newContext({ ...device, reducedMotion: 'no-preference' })
     await seed(context)

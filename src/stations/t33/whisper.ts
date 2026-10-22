@@ -20,7 +20,8 @@ const L = K.letter
 function stepArt(W: number, H: number, top: number, mobile: boolean, seed: number, moonX: number) {
   const r = rng(seed)
   const near = H * (mobile ? 0.93 : 0.85), thick = H * 0.05
-  const l0 = W * 0.13, r0 = W * 0.87, l1 = -W * 0.12, r1 = W * 1.12
+  // the slab is a step in a garden, not the floor: gravel and moss show either side of it (audit: it filled 60 % of the frame)
+  const l0 = W * (mobile ? 0.08 : 0.2), r0 = W * (mobile ? 0.92 : 0.8), l1 = W * (mobile ? -0.03 : 0.05), r1 = W * (mobile ? 1.03 : 0.95)
   const v = (y: number) => (y - top) / (near - top)
   const xL = (y: number) => l0 + (l1 - l0) * v(y), xR = (y: number) => r0 + (r1 - r0) * v(y)
   // a hewn granite slab: its edges wander a little (chipped, worn), the back edge bowed
@@ -29,10 +30,16 @@ function stepArt(W: number, H: number, top: number, mobile: boolean, seed: numbe
     const t = i / n
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * bow] as Pt
   })
+  // hewn by hand: now and then a chip bites into the edge (toward the stone's inside), the sides bow a little
+  const chip = (p: Pt[], k: number, dir: Pt, bulge = 0): Pt[] => p.map(([x, y], i) => {
+    if (!i || i === p.length - 1) return [x, y] as Pt
+    const t = i / (p.length - 1), c = r() < 0.3 ? (0.6 + r()) * k : 0, b = Math.sin(t * Math.PI) * bulge
+    return [x + (r() - 0.5) * k * 0.5 + dir[0] * (c - b), y + (r() - 0.5) * k * 0.5 + dir[1] * (c - b)] as Pt
+  })
   const back = wob(line([l0, top], [r0, top + 2], 14, 8), H * 0.008)
-  const right = wob(line([r0, top + 2], [r1, near], 8), W * 0.006)
-  const front = wob(line([r1, near], [l1, near], 16), H * 0.004)
-  const left = wob(line([l1, near], [l0, top], 8), W * 0.006)
+  const right = chip(line([r0, top + 2], [r1, near], 14), W * 0.014, [-1, 0], W * 0.018)
+  const front = chip(line([r1, near], [l1, near], 30, -H * 0.012), H * 0.014, [0, -1])
+  const left = chip(line([l1, near], [l0, top], 14), W * 0.014, [1, 0], W * 0.016)
   const slab = `M${[...back, ...right.slice(1), ...front.slice(1), ...left.slice(1)].map(P).join('L')}Z`
   // the near edge: the slab's thickness (chipped along its foot), then the dark ground below it
   const foot = wob(line([r1, near + thick], [l1, near + thick], 16, -4), H * 0.01)
@@ -89,9 +96,34 @@ function stepArt(W: number, H: number, top: number, mobile: boolean, seed: numbe
   // the flagstones' joints run on down the near face
   let fj = ''
   for (const j of [j1, j2]) fj += stroke([[j[8][0], near], [j[8][0] + 1, near + thick]], 2.4, 0.05, 0.05, 0.6)
+  // the garden bed the step lies in: raked gravel running across, moss gathering against the slab's two sides
+  let rake = ''
+  for (let y = top + 6; y < H + 10; y += 7 + (y - top) * 0.035) rake += stroke([[-10, y], [W * 0.35, y + 2], [W * 0.7, y - 1], [W + 10, y + 1]], 0.9 + (y - top) * 0.004, 0.1, 0.1, 0.3)
+  let bedMoss = ''
+  for (let i = 0; i < 6; i++) {
+    const y = top + (near - top) * (0.1 + i * 0.17)
+    bedMoss += blob(xL(y) - W * 0.012, y, W * (0.018 + r() * 0.02), H * (0.012 + r() * 0.01), seed + 120 + i, 0.4, 12) + blob(xR(y) + W * 0.012, y + 4, W * (0.016 + r() * 0.02), H * (0.011 + r() * 0.01), seed + 130 + i, 0.4, 12)
+  }
+  // the bed's gravel spills over the near edge and the sides, moss creeps up onto the stone: no hard line between them
+  let spill = '', spillSh = ''
+  for (let i = 0; i < 90; i++) {
+    const side = i < 50 ? 0 : i < 70 ? 1 : 2
+    const u = r()
+    const y = side === 0 ? near + (r() - 0.35) * H * 0.05 : top + (near - top) * (0.2 + u * 0.8)
+    const x = side === 0 ? l1 + (r1 - l1) * u : side === 1 ? xL(y) + (r() - 0.4) * W * 0.03 : xR(y) + (r() - 0.6) * W * 0.03
+    const k = (0.6 + ((y - top) / (near - top)) * 0.9) * (mobile ? 0.8 : 1)
+    const rx = k * (1.6 + r() * 2.4), ry = rx * (0.55 + r() * 0.25)
+    spillSh += blob(x + rx * 0.3, y + ry * 0.5, rx, ry * 0.7, seed + 300 + i, 0.15, 7)
+    spill += blob(x, y, rx, ry, seed + 400 + i, 0.2, 7)
+  }
+  let edgeMoss = ''
+  for (let i = 0; i < 5; i++) edgeMoss += blob(l1 + (r1 - l1) * (0.1 + i * 0.2 + (r() - 0.5) * 0.08), near - H * 0.004, W * (0.03 + r() * 0.03), H * (0.012 + r() * 0.01), seed + 140 + i, 0.45, 14)
   return {
     slab: slab + face + riser + lip,
     art: [
+      s('path', { class: 't33w-bed', d: `M-10 ${f1(top - 4)}H${f1(W + 10)}V${f1(H + 40)}H-10Z` }),
+      s('path', { class: 't33w-rake', d: rake }),
+      s('path', { class: 't33w-moss t33w-bedmoss', d: bedMoss, filter: 'url(#ink-wash)' }),
       s('path', { class: 't33w-lip', d: lip, filter: 'url(#ink-rough)' }),
       s('path', { class: 't33w-riser', d: riser, filter: 'url(#ink-rough)' }),
       s('path', { class: 't33w-risersh', d: riser }),
@@ -118,6 +150,9 @@ function stepArt(W: number, H: number, top: number, mobile: boolean, seed: numbe
         const v = i / 10, y = top + 8 + (near - top - 16) * v, len = W * (0.012 + v * 0.04)
         return stroke([[moonX - len / 2 + (r() - 0.5) * 6, y], [moonX + len / 2 + (r() - 0.5) * 6, y + 1]], 1 + v * 2.6, 0.3, 0.3, 0.1)
       }).join('') }),
+      s('path', { class: 't33w-moss t33w-edgemoss', d: edgeMoss, filter: 'url(#ink-wash)' }),
+      s('path', { class: 't33w-spillsh', d: spillSh }),
+      s('path', { class: 't33w-spill', d: spill }),
       s('path', { class: 't33w-dropsh', d: dsh }),
       s('path', { class: 't33w-drop', d: drops }),
       s('path', { class: 't33w-droplit', d: lit }),
@@ -435,8 +470,13 @@ export function whisperScene(ctx: SceneCtx) {
   function stopped() {
     say.say(h('p', { class: 'visually-hidden' }, L.hidden), h('p', null, K.stopped))
     ctx.chime('ok')
-    ctx.insight(K.insight as Fact, K.detail as Fact)
-    card.show()
+    // one block of words at a time: the line in the sky is read first, then it gives way to the insight
+    const id = setTimeout(() => {
+      say.say(h('p', { class: 'visually-hidden' }, L.hidden))
+      ctx.insight(K.insight as Fact, K.detail as Fact)
+      card.show()
+    }, 2600)
+    ctx.onCleanup(() => clearTimeout(id))
   }
   // sealing the gate takes the "send out" right away from the agent: the crane is sent again and stops there
   gate.addEventListener('click', () => {

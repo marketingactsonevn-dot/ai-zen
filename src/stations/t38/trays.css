@@ -41,6 +41,12 @@
   transition: translate 0.25s, opacity 0.6s;
   outline: none;
 }
+/* a phone: the names cut smaller and tighter so each stays on its own stone, even three rows deep in a tray */
+.t38t:not(.wide) .t38t-peb {
+  padding: 2px 9px 5px;
+  font-size: 0.75rem;
+  line-height: 1.05;
+}
 /* a touch target a little larger than the stone (phone: ≥ 44 px tall) */
 .t38t:not(.wide) .t38t-peb.in::after {
   content: '';
@@ -495,6 +501,12 @@
   max-width: 15rem;
   text-align: center;
   text-shadow: 0 0 6px var(--paper), 0 0 10px var(--paper), 0 0 14px var(--paper);
+}
+/* a phone: the prompt pill already says it; the words would hang over the far tray's pebbles */
+@media (max-width: 720px) {
+  .t38t-pull span {
+    display: none;
+  }
 }
 /* a ≥ 44 px target round the toggle and its words */
 .t38t-pull::after {

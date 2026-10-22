@@ -19,7 +19,8 @@
   inset: -11px;
 }
 .cmark-btn[data-mark='claim'] {
-  color: var(--vermilion);
+  /* a warm ink, not vermilion: the scene's one vermilion accent stays the guide dot (art direction); the ◇ shape carries the meaning */
+  color: color-mix(in srgb, var(--vermilion) 35%, var(--ink-2));
 }
 .cmark-btn[data-mark='aizen'] {
   color: var(--ink-3);

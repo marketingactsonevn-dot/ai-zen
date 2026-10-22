@@ -278,7 +278,7 @@ export function deskScene(ctx: SceneCtx) {
     ;[wmin, wmax] = wide ? [290, 780] : [280, 470]
     KURA = wide ? { x: -20, z: -1500 } : { x: -260, z: -1300 }
     yaw0 = wide ? -26 : -34
-    pitch0 = wide ? 19 : 34
+    pitch0 = wide ? 19 : 42 // phone: a higher eye, the moss bed and its sand fill the frame's height
     // frame what must be seen at home: the widest desk and its corner board, the rod and lantern, the scribe, the tower;
     // projected once in garden units, then scaled and centred into the frame (the board's own px width as a right margin)
     const pts: [number, number, number][] = [
@@ -294,7 +294,7 @@ export function deskScene(ctx: SceneCtx) {
     k = Math.min((W - mL - mR) / (x1 - x0), (H - mT - mB) / (y1 - y0), H / 330)
     Pd = CAM * k
     const fx = mL + (W - mL - mR - k * (x1 - x0)) / 2 - k * x0
-    const fy = mT + (H - mT - mB - k * (y1 - y0)) * (wide ? 0.9 : 0.72) - k * y0
+    const fy = mT + (H - mT - mB - k * (y1 - y0)) * (wide ? 0.9 : 0.97) - k * y0
     FX = fx
     FY = fy
     frameM = [mL, mR, mT, mB]

@@ -13,7 +13,6 @@ const K = C.scenes.ladder
 const N = K.rungs.length
 const T = K.tasks
 const P0 = -0.5 // the camera starts at the foot of the stairs, the task scrolls lying on the ground
-const W8 = [3.4, 2.8, 2.2, 1.6, 1.15, 0.8] // the red thread from the viewer's hand, thinner at each step up
 const side = (i: number) => (i % 2 ? 1 : -1) // terraces zig-zag: 0 left, 1 right, …
 
 type Geo = {
@@ -27,8 +26,7 @@ type Geo = {
  * Scene 1 (hero) — four dry-stone terraces zig-zag up a hillside to a lamp-lit workshop: Prompt, Skill, Workflow, Agent
  * (a workflow's laid-out route sits below an agent that picks its own). Three task scrolls lie at the foot; carry each up
  * to the lowest terrace that can do it (drag the scroll up — the camera cranes after it — or tap a terrace's stone).
- * Too low: the terrace says what it can't do and the scroll slides back; too high: the same, and on the Agent terrace the
- * red thread to the viewer's hand snaps. Just enough: the terrace's lantern lights and its little scene plays, the scroll
+ * Too low or too high: the terrace says what it can't do and the scroll slides back. Just enough: the terrace's lantern lights and its little scene plays, the scroll
  * stays. Dragging anywhere else (wheel, arrows) only looks up and down the stairs. Each terrace is its own painted plane
  * placed by a small perspective camera (farther = smaller, higher, mistier) while six layers slide at their own rates.
  * The hook / schedule is not a rung: it starts any rung by itself (the board at the foot). Reduced motion / low: cuts.
@@ -44,7 +42,6 @@ export function ladderScene(ctx: SceneCtx) {
   const woods = s('svg', { class: 't35l-flat t35l-woods', 'aria-hidden': 'true' })
   const haze = s('svg', { class: 't35l-flat t35l-haze', 'aria-hidden': 'true' })
   const front = s('svg', { class: 't35l-flat t35l-front', 'aria-hidden': 'true' })
-  const thread = s('svg', { class: 't35l-thread', 'aria-hidden': 'true' })
   const world = h('div', { class: 't35l-world' })
 
   // one group per terrace: its painting, a veil (mist / night), the carved inscription stone, its lamp's slip, its little scene
@@ -87,7 +84,7 @@ export function ladderScene(ctx: SceneCtx) {
   // on a phone the terrace's example and its lamp's slip sit in a strip along the bottom of the frame
   const footbar = h('div', { class: 't35l-footbar' })
   const root = h('div', { class: `t35 t35l${still ? ' still' : ''}`, role: 'group', 'aria-label': K.label },
-    h('p', { class: 'visually-hidden' }, K.art), h('p', { class: 'visually-hidden' }, K.task), rollSay, sky, far, woods, haze, world, front, thread, footbar)
+    h('p', { class: 'visually-hidden' }, K.art), h('p', { class: 'visually-hidden' }, K.task), rollSay, sky, far, woods, haze, world, front, footbar)
   ctx.art.append(root)
   ctx.prompt(K.prompt)
 
@@ -95,7 +92,7 @@ export function ladderScene(ctx: SceneCtx) {
   // stones show a dashed edge where it can go (CSS .carrying: they ride the camera, nothing to measure)
   const GD = guide(ctx)
   const next = GD.dot(rolls[0], { dir: [0, -1] })
-  const count = GD.count(K.count, T.length, () => (g ? [g.W * (g.port ? 0.5 : 0.13), g.H * 0.07] : [0, 0]))
+  const count = GD.count(K.count, T.length, () => (g ? [g.W * (g.port ? 0.5 : 0.13), g.H * (g.port ? 0.035 : 0.07)] : [0, 0])) // phone: above the terrace wall, not on it
   const arrow = GD.gesture('drag-v', () => (g ? [g.W * (g.port ? 0.88 : 0.8), g.H * 0.62] : [0, 0]), { r: 34 })
   const lift = (on: boolean) => root.classList.toggle('carrying', on)
 
@@ -176,7 +173,6 @@ export function ladderScene(ctx: SceneCtx) {
 
   /** Camera arrived: the terrace under it shows its words; a scroll just carried here gets its verdict. */
   function settle() {
-    drawThread()
     GD.refresh()
     if (at < 0) return
     const i = at
@@ -201,7 +197,6 @@ export function ladderScene(ctx: SceneCtx) {
     at = i
     root.dataset.at = String(i)
     root.classList.toggle('up', i >= 0)
-    thread.classList.remove('in')
     footbar.classList.remove('in')
     steps.forEach((x) => x.el.classList.remove('now', 'next'))
     veils()
@@ -252,10 +247,12 @@ export function ladderScene(ctx: SceneCtx) {
       if (cur < T.length) {
         next.at(rolls[cur])
         ctx.prompt(fill(K.left, { n: T.length - cur }))
+        // the next scroll waits at the foot, out of frame once the camera has climbed: a beat on the lit terrace, then back down
+        if (i > 0) later(() => (cur < T.length && !busy && !carry ? go(-1) : undefined), 2200)
         rollSay.textContent = fill(K.rollAria, { task: T[cur].text })
       } else {
         next.done()
-        // the lamp post's slip and the thread fall quiet: the insight lies on the moss below (one block of words)
+        // the lamp post's slip falls quiet: the insight lies on the moss below (one block of words)
         root.classList.add('all')
         ctx.insight(F(K.insight), [K.detail, F(K.facts[0]), F(K.facts[1])])
       }
@@ -264,16 +261,12 @@ export function ladderScene(ctx: SceneCtx) {
     const why = (i < t.need ? r.low : r.high) ?? ''
     steps[i].ex.textContent = why
     rollSay.textContent = why
-    // on the Agent terrace the thread to the viewer's hand snaps: the job runs and nobody checks it
-    if (i === N - 1) thread.classList.add('snap')
     GD.wrong(K.again, steps[i].btn)
     ctx.chime('low')
     later(() => {
-      thread.classList.remove('snap')
       where[cur] = -1
       busy = false
       seat()
-      drawThread()
     }, 1900)
   }
   const later = (fn: () => void, ms: number) => {
@@ -310,39 +303,14 @@ export function ladderScene(ctx: SceneCtx) {
     ctx.chime('soft')
   }
 
-  // the red thread: from the report along the terrace's front edge, down past the end of its wall, out of the bottom edge
-  function drawThread() {
-    if (!g) return
-    const G = g
-    if (carry) return
-    // the thread runs from the scroll in hand (all placed: the last one) back to the viewer's hand
-    const ci = where[Math.min(cur, T.length - 1)]
-    const i = Math.max(0, ci)
-    const v = view(i, p)
-    const S = (q: Pt): Pt => [v.x + q[0] * v.k, v.y + q[1] * v.k]
-    const [rx, ry] = rollAt(ci)
-    let pts: Pt[]
-    if (ci < 0) {
-      const a = S([rx + 20, ry + 4])
-      const dx = G.port ? G.W * 0.06 : -G.W * 0.06
-      pts = curve(a, [a[0] + dx * 0.2 + G.W * 0.03, (a[1] + G.H) / 2 + 20], [a[0] + dx, G.H + 8], 16)
-    } else {
-      const sd = side(ci)
-      const end = sd * (G.rw / 2 + 4)
-      const a = S([rx + sd * 24, ry + 6]), b = S([end - sd * 14, 3]), c = S([end + sd * 6, G.wallH * 0.55]), d = S([end + sd * 10, G.wallH + 6])
-      const e: Pt = [clamp(d[0] + sd * G.W * 0.03, G.W * 0.03, G.W * 0.97), G.H + 8]
-      pts = [...curve(a, [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 3], b, 8), ...curve(b, [b[0] + sd * 8, b[1] + 4], c, 6).slice(1), ...curve(c, [c[0] + sd * 2, (c[1] + d[1]) / 2], d, 6).slice(1), ...curve(d, [d[0] + sd * 18, (d[1] + e[1]) / 2], e, 10).slice(1)]
-    }
-    thread.setAttribute('viewBox', `0 0 ${f1(G.W)} ${f1(G.H)}`)
-    thread.replaceChildren(ink(stroke(pts, W8[ci + 1], 0.02, 0.02, 0.7), 't35l-red'))
-    thread.classList.add('in')
-  }
 
   // ── drag (finger or mouse) cranes the camera directly; release settles on a terrace. Dragging the scroll in hand carries
   // it up with the camera: let go and it is placed on the terrace under the camera (or back on the ground near the foot)
   let drag: { id: number; y: number; p0: number; box: DOMRect | null } | null = null
   root.addEventListener('pointerdown', (e) => {
     if (e.button || !g) return
+    // a mouse drag must not start a text selection that runs out into the top bar (buttons still get their click)
+    if (e.pointerType === 'mouse' && !(e.target as Element).closest('button')) e.preventDefault()
     const onRoll = cur < T.length && !busy && where[cur] < 0 && rolls[cur].contains(e.target as Node)
     drag = { id: e.pointerId, y: e.clientY, p0: p, box: onRoll ? root.getBoundingClientRect() : null }
     dragged = false
@@ -368,7 +336,6 @@ export function ladderScene(ctx: SceneCtx) {
       carry = { x: e.clientX - drag.box.left, y: e.clientY - drag.box.top, w }
       if (rolls[cur].parentElement !== root) root.append(rolls[cur])
       rolls[cur].style.transform = `translate3d(${f1(carry.x - w / 2)}px, ${f1(carry.y - w * 0.3)}px, 0)`
-      thread.classList.remove('in')
     }
     if (still) return
     u = 1
@@ -508,7 +475,6 @@ export function ladderScene(ctx: SceneCtx) {
     seat()
     if (!still) (p = to, u = 1)
     write()
-    drawThread()
     veils()
     GD.refresh()
   }
@@ -567,7 +533,7 @@ export function ladderScene(ctx: SceneCtx) {
     }
     if (i === 0) {
       const pw = port ? Math.min(W * 0.6, 230) : clamp(W * 0.18, 220, 270)
-      Object.assign(st.el.querySelector<HTMLElement>('.t35l-plank')!.style, { left: `${f1(port ? -W * 0.46 : rw * 0.3)}px`, top: `${f1(wallH + treadH * (port ? 0.98 : 0.7))}px`, width: `${f1(pw)}px` })
+      Object.assign(st.el.querySelector<HTMLElement>('.t35l-plank')!.style, { left: `${f1(port ? -W * 0.34 : rw * 0.3)}px`, top: `${f1(wallH + treadH * (port ? 0.98 : 0.7))}px`, width: `${f1(pw)}px` })
     }
   }
 

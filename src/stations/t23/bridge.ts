@@ -146,7 +146,7 @@ export function bridgeScene(ctx: SceneCtx) {
     const T = waterTones(p)
     const wide = W / H > 1.1
     // the pond is wider than the frame is tall: its bank bleeds off the edges and only the corners show the moss
-    const Rr = wide ? H * 0.6 : Math.max(H * 0.555, W * 0.7)
+    const Rr = wide ? H * 0.64 : Math.max(H * 0.58, W * 0.72)
     const pc: Pt = [W / 2, H * 0.5]
     // depths follow the perspective distance, so a phone and a desktop see the same lean
     const D = P * 0.14
@@ -670,8 +670,8 @@ export function bridgeScene(ctx: SceneCtx) {
     // what the lantern turns, carved along the pole a little way up from the lantern (layer px: scaled with the pole)
     {
       const sp = R.sc(g.zPole)
-      const len = wide ? 340 : 150
-      const t = (Rr * 0.13 + len / 2 + (wide ? 30 : 2)) / sp
+      const len = wide ? 340 : 126 // a phone: the pole leaves the frame soon after the lantern, the words must end before it
+      const t = (Rr * 0.13 + len / 2 + (wide ? 30 : -8)) / sp
       const at: Pt = [g.Lw[0] + poleDir[0] * t, g.Lw[1] + poleDir[1] * t]
       let deg = (Math.atan2(poleDir[1], poleDir[0]) * 180) / Math.PI
       if (deg > 90 || deg < -90) deg += 180 // keep the words upright
@@ -858,7 +858,8 @@ export function bridgeScene(ctx: SceneCtx) {
     const dy = e.clientY - dragS.y
     if (Math.abs(dy) > 4) dragS.moved = true
     if (!dragS.moved) return
-    progT = clamp(dragS.p0 + dy / (G.R * 0.6), 0, 1)
+    // the lamp follows the hand along its drawn rope (the track's screen length), not a fixed share of the pond
+    progT = clamp(dragS.p0 + dy / Math.max(40, lampAt(G.lz[1])[1] - lampAt(G.lz[0])[1]), 0, 1)
     if (Math.round(progT * N) !== lvl) turn(Math.round(progT * N))
     if (ctx.reduced) (prog = progT), paint()
     R.touch()

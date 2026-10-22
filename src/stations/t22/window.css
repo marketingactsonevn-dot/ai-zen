@@ -12,7 +12,7 @@
 /* the years under the rail's notches, on the transom's paper; today's date said once */
 .p2t.g8w3 .p2t-date { top: var(--g8w3-dy) !important; color: var(--ink-2); font-size: 0.74rem; text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper); }
 .p2t.g8w3 .p2t-date.on { color: var(--ink); }
-.p2t.g8w3 .p2t-date.today { color: var(--vermilion); }
+.p2t.g8w3 .p2t-date.today { color: var(--ink); font-weight: 600; }
 .p2t.g8w3 .p2t-date.today small { display: none; }
 :root[data-theme='dark'] .p2t.g8w3 .p2t-date { text-shadow: 0 0 6px #000, 0 0 2px #000; }
 /* the reading is ink on the mats (no placard): bottom-left on a wide screen, under the decoding line on a phone */
@@ -42,10 +42,10 @@
 .p2t.g8w3 .g8w3-d0 { stop-color: #fff; stop-opacity: 1; }
 .p2t.g8w3 .g8w3-d1 { stop-color: var(--moon); stop-opacity: 0.9; }
 .p2t.g8w3 .g8w3-d2 { stop-color: var(--moon); stop-opacity: 0; }
-.p2t.g8w3 .g8w3-groove { fill: var(--umbra); opacity: 0.55; }
-.p2t.g8w3 .g8w3-notch { fill: none; stroke: var(--umbra); stroke-width: 2; opacity: 0.7; }
-:root[data-theme='dark'] .p2t.g8w3 :is(.g8w3-groove, .g8w3-notch) { fill: #000; stroke: color-mix(in srgb, var(--moon) 45%, #000); opacity: 0.85; }
-:root[data-theme='dark'] .p2t.g8w3 .g8w3-groove { fill: color-mix(in srgb, var(--moon) 30%, #000); }
+.p2t.g8w3 .g8w3-hole { fill: color-mix(in srgb, var(--umbra) 55%, transparent); stroke: var(--umbra); stroke-width: 1.6; }
+.p2t.g8w3 .g8w3-phase { fill: color-mix(in srgb, var(--moon) 85%, #fff); }
+:root[data-theme='dark'] .p2t.g8w3 .g8w3-hole { fill: #05070d; stroke: color-mix(in srgb, var(--moon) 30%, #000); }
+:root[data-theme='dark'] .p2t.g8w3 .g8w3-phase { fill: color-mix(in srgb, var(--moon) 80%, #000); }
 
 /* the garden beyond */
 .p2t.g8w3 .g8w3-s0 { stop-color: color-mix(in srgb, var(--wash) 32%, var(--paper)); }
@@ -223,3 +223,6 @@
 /* the reading and the decoding line lie on a soft glow of paper, so no tatami border runs through the letters */
 .g8w3-decode, .p2t.g8w3 .p2t-card { background: color-mix(in srgb, var(--paper) 86%, transparent); box-shadow: 0 0 14px 12px color-mix(in srgb, var(--paper) 86%, transparent); border-radius: 14px; }
 .g8w3-decode[hidden] { display: none; }
+
+/* the seal's way along the scroll: the scroll itself is the track; only its three words stay (no drawn groove + ticks) */
+.scene-art:has(.p2t.g8w3) .p2g-track { display: none; }

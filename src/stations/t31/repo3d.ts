@@ -859,6 +859,13 @@ export function repoScene3d(ctx: SceneCtx) {
         return d
       })
     }
+    // one vermilion focus at a time: on the first unread signal of each side (the CSS shows only the side in view), at the
+    // left house; every other unread thing breathes a faint ink ring
+    const focusDot = () => {
+      const lead = [false, true].map((b) => K.signals.find((s) => sigDots[s.id as Sig].length && BACK.includes(s.id as Sig) === b)?.id)
+      for (const sg of K.signals) sigDots[sg.id as Sig].forEach((d, j) => d.classList.toggle('faint', j > 0 || !lead.includes(sg.id)))
+    }
+    focusDot()
     let lampDots: HTMLElement[] = []
     // H4: signals compared so far, cut small in the foreground
     const count = g.count(K.count, K.signals.length, () => {
@@ -885,7 +892,7 @@ export function repoScene3d(ctx: SceneCtx) {
       ready = true
       root.classList.add('t31r3-ready')
       lampDots = andon.map((a) => {
-        const d = mkDot('lamp')
+        const d = mkDot('lamp faint') // two lamps to choose from: neither gets the vermilion (it would point at the answer)
         k.label(a.g, d, [0, 0.12, 0])
         return d
       })
@@ -905,6 +912,8 @@ export function repoScene3d(ctx: SceneCtx) {
       lit = id
       sigGlow[id].forEach((q) => (q.visible = true))
       sigDots[id].forEach((d) => d.remove())
+      sigDots[id] = []
+      focusDot()
       const [t, yaw, pitch, z] = views[id]
       cap.replaceChildren(h('p', { class: 't31r3-sig-name' }, sg.label), h('p', { class: 't31r3-sig-what' }, sg.what), pair(id, yaw))
       say.say(`${sg.label}: ${sg.what} ${K.repos.map((x, j) => `${x.name}: ${values(j)[id]}`).join('. ')}.`)

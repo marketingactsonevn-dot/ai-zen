@@ -201,7 +201,7 @@ export function depthScene(): SceneDef {
         if (W < 60 || H < 60) return
         root.style.height = `${f1(H)}px`
         const cx = W / 2
-        const sw = tall ? W * 0.48 : clamp(W * 0.2, 190, 330)
+        const sw = tall ? W * 0.5 : clamp(W * 0.3, 220, 470) // the hero: ~30 % of a desk frame
         const ct = Math.max(7, sw * 0.075)
         const gy = H * (tall ? 0.31 : 0.25)
         const F = H * (tall ? 0.88 : 0.87)
@@ -437,7 +437,8 @@ export function depthScene(): SceneDef {
             s('linearGradient', { id: `${id}-c`, x1: 0, y1: 0, x2: 0, y2: 1 }, s('stop', { offset: 0, class: 't31d4-c0' }), s('stop', { offset: 0.55, class: 't31d4-c1' }), s('stop', { offset: 1, class: 't31d4-c2' })),
             s('linearGradient', { id: `${id}-e`, x1: 0, y1: 0, x2: 0, y2: 1 }, s('stop', { offset: 0, class: 't31d4-e0' }), s('stop', { offset: 0.82, class: 't31d4-e1' }), s('stop', { offset: 1, class: 't31d4-e2' })),
             // the earth dissolves into the paper at the frame's sides and under the foot of the picture (luminance masks)
-            s('linearGradient', { id: `${id}-gx`, x1: 0, y1: 0, x2: 1, y2: 0 }, s('stop', { offset: 0, 'stop-color': '#000' }), s('stop', { offset: 0.035, 'stop-color': '#fff' }), s('stop', { offset: 0.965, 'stop-color': '#fff' }), s('stop', { offset: 1, 'stop-color': '#000' })),
+            // wide frames: the cut earth melts away well before the edges, so the section reads as a cut round the well, not bands
+            s('linearGradient', { id: `${id}-gx`, x1: 0, y1: 0, x2: 1, y2: 0 }, s('stop', { offset: 0, 'stop-color': '#000' }), s('stop', { offset: tall ? 0.035 : 0.04, 'stop-color': '#000' }), s('stop', { offset: tall ? 0.04 : 0.24, 'stop-color': '#fff' }), s('stop', { offset: tall ? 0.96 : 0.76, 'stop-color': '#fff' }), s('stop', { offset: tall ? 0.965 : 0.96, 'stop-color': '#000' }), s('stop', { offset: 1, 'stop-color': '#000' })),
             s('linearGradient', { id: `${id}-gy`, x1: 0, y1: 0, x2: 0, y2: 1 }, s('stop', { offset: 0, 'stop-color': '#fff' }), s('stop', { offset: 0.92, 'stop-color': '#fff' }), s('stop', { offset: 1, 'stop-color': '#000' })),
             s('mask', { id: `${id}-mx`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: f1(W), height: f1(H) }, s('rect', { x: 0, y: 0, width: f1(W), height: f1(H), fill: `url(#${id}-gx)` })),
             s('mask', { id: `${id}-my`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: f1(W), height: f1(H) }, s('rect', { x: 0, y: 0, width: f1(W), height: f1(H), fill: `url(#${id}-gy)` })),
@@ -455,6 +456,8 @@ export function depthScene(): SceneDef {
           s('path', { class: 't31d4-boulder', d: boulders, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
           s('path', { class: 'g11-wash t31d4-root', d: roots }),
           s('path', { class: 't31d4-seep', d: seep }),
+          )),
+          // the ground's surface, the bank and the well itself stay whole to the frame's edges: only the buried earth melts
           ...bank,
           s('path', { class: 'g11-moonlit t31d4-cutedge', d: stroke([[-20, gy + 0.5], [a - ct, gy + 1]], 1.4, 0.05, 0.05, 0.4) + stroke([[b + ct, gy + 1], [W + 20, gy + 0.5]], 1.4, 0.05, 0.05, 0.4) }),
           s('path', { class: 'g11-wash t31d4-grass', d: grassD }),
@@ -484,7 +487,6 @@ export function depthScene(): SceneDef {
           s('path', { class: 't31d4-groove', d: stroke([[gx, levels[0] + 6], [gx + 0.4, (levels[0] + levels[2]) / 2], [gx, levels[2] - 6]], 3.4, 0.1, 0.1, 0.6) }),
           groove,
           ...ticks,
-          )),
         ]
       }
 

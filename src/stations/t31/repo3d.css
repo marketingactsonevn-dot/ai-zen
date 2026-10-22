@@ -69,3 +69,6 @@
 }
 /* without WebGL the 2D houses (repo.ts) carry their own note */
 .t31r3:has(.t31r) .t31r3-mock { display: none; }
+/* one vermilion focus at a time: the other things to look at breathe a faint ink ring */
+.t31r3-dot.faint > i { background: transparent; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
+.t31r3-dot.faint > i::after { border-color: color-mix(in srgb, var(--ink) 40%, transparent); }

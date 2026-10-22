@@ -31,8 +31,8 @@ const PHONE: Lay = {
  * Scene 5 — a wide moss field under the moon, seen from about 35°. A worn trail of single footprints comes in at the
  * bottom edge and swings in an S past three standing steles, each carved with an ink sign and its date — one scroll
  * (Skills launch), many scrolls on one rack (the open standard), a crowd of lanterns (today) — and fades into the mist
- * mid-horizon. The near stele is the hero, cut by the frame. The moon is the key light: drag it along its ink arc (three
- * ticks, one per stele) — it waxes from crescent to full, the steles' long shadows swing with it — and as it passes each
+ * mid-horizon. The near stele is the hero, cut by the frame. The moon is the key light: drag it along its ink path (a small
+ * phase at each stele) — it waxes from crescent to full, the steles' long shadows swing with it — and as it passes each
  * stele the stele lights, its fact is written on the moss at its foot, and the trail paves itself stone by stone up to
  * it; people with lanterns come to walk it. Today: the insight takes the sky, the moss falls quiet. Reduced motion / low:
  * the moon jumps from stele to stele, every change is instant.
@@ -238,29 +238,25 @@ export function moonsScene(ctx: SceneCtx) {
   const halfW = (v: number) => (port ? 0.17 : 0.13) * (1 - v * 0.3) // the way, in u: a little narrower far off (beyond perspective)
 
   function* paint() {
-    // sky: the moon's arc as a faint ink stroke with a tick and a date under each stele's place, far ridges, mist
+    // sky: the moon's path as a faint ink stroke with a small phase at each stele's place, far ridges, mist
     // keep the whole moon (92 / 74 px) and its count inside the frame: the arc never rises above m
     const m = port ? 50 : 60
     const A: Pt = [m + 6, Math.max(m + 10, hy - m * 0.5)], B: Pt = [W - m - 6, m + 2], Cc: Pt = [W * 0.42, m - 6]
     arc = curve(A, Cc, B, 96)
     const full = curve([A[0] - W * 0.08, A[1] + hy * 0.12], [Cc[0], Cc[1] - 10], [W + 20, B[1] - 6], 40)
-    let ticks = ''
-    const tickLabels: SVGElement[] = []
-    for (let i = 0; i < N; i++) {
-      const k = Math.round((i / (N - 1)) * 96)
-      const [x, y] = arc[k], [x2, y2] = arc[Math.min(96, k + 1)], [x0, y0] = arc[Math.max(0, k - 1)]
-      const dl = Math.hypot(x2 - x0, y2 - y0) || 1
-      const nx = -(y2 - y0) / dl, ny = (x2 - x0) / dl
-      ticks += stroke([[x - nx * 7, y - ny * 7], [x + nx * 9, y + ny * 9]], 2.4, 0.2, 0.2, 0.4)
-      const short = i === N - 1 ? K.today : viDate(MS[i].date.slice(0, 7))
-      // above the arc (the count rides under the moon)
-      tickLabels.push(s('text', { class: 't35m-tick-l', x: f1(clamp(x - nx * 68, 40, W - 40)), y: f1(Math.max(15, y - ny * 68 + 4)), 'text-anchor': 'middle' }, short))
-    }
+    // at each stele's place on the path, the moon's phase it will reach (waxing to full at today): no notches or dates,
+    // so the path reads as the moon's way across the sky, not a time slider (the dates are on the steles)
+    const phases = Array.from({ length: N }, (_, i) => {
+      const [x, y] = arc[Math.round((i / (N - 1)) * 96)]
+      const r = port ? 5 : 6, f = (i + 1) / N, rx = r * Math.abs(1 - 2 * f)
+      const lit = `M${f1(x)} ${f1(y - r)}A${r} ${r} 0 0 1 ${f1(x)} ${f1(y + r)}A${f1(rx)} ${r} 0 0 ${f < 0.5 ? 0 : 1} ${f1(x)} ${f1(y - r)}Z`
+      return s('g', { class: 't35m-phase' }, s('circle', { class: 't35m-ph-ring', cx: f1(x), cy: f1(y), r }), s('path', { class: 't35m-ph-lit', d: lit }))
+    })
     sky.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     sky.replaceChildren(
       mist(W * 0.5, hy * 0.62, W * 0.62, hy * 0.5),
       ink(stroke(full, port ? 2 : 2.6, 0.15, 0.15, 0.2), 't35m-track', 'rough'),
-      ink(ticks, 't35m-tick', 'rough'), ...tickLabels,
+      ...phases,
       hills(-W * 0.1, W * 1.1, hy + 2, H * 0.13, 357, 0.95, 7),
       hills(-W * 0.2, W * 0.4, hy + 6, H * 0.16, 358, 0.66, 2),
       hills(W * 0.6, W * 1.2, hy + 6, H * 0.12, 359, 0.7, 2),

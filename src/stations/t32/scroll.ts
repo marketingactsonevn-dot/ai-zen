@@ -382,7 +382,7 @@ export function scrollScene(ctx: SceneCtx) {
     root.classList.toggle('tall', tall)
     root.style.height = `${H}px`
     // a tall, narrow kakejiku: under half the width, its paper about 60 % of the height
-    const sw = tall ? Math.min(W - 48, 340) : clamp(W * 0.3, 360, 440)
+    const sw = tall ? Math.min(W - 48, 340) : clamp(W * 0.36, 380, 540)
     const sx = (W - sw) / 2 + (tall ? 4 : 0)
     const tenH = H * (tall ? 0.05 : 0.065)
     const top = H * 0.1 + tenH
@@ -406,7 +406,7 @@ export function scrollScene(ctx: SceneCtx) {
       ? { left: 'auto', right: '10px', top: `${floorY - 50}px`, height: '48px', width: '' }
       : { left: `${W * 0.885}px`, right: 'auto', top: `${floorY - H * 0.4}px`, height: `${H * 0.4 + bh * 0.3}px`, width: `${Math.max(48, W * 0.05)}px` })
     // the take-away slip lies on the floor board where the name slips were
-    Object.assign(fold.style, { left: `${tall ? W * 0.22 : W * 0.6}px`, right: 'auto', top: `${floorY + bh * 0.5 - 22}px` })
+    Object.assign(fold.style, { left: `${tall ? W * 0.22 : W * 0.6}px`, right: 'auto', top: `${floorY + bh * 0.5 - (tall ? 30 : 22)}px` })
     const c = fit(cv, W, H, ctx.quality === 'low')
     job?.cancel()
     job = sliced(paint(c, sx, sw, top), { sync: ctx.reduced || painted })

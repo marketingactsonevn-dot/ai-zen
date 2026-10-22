@@ -120,10 +120,10 @@ export function flatteryScene(ctx: SceneCtx) {
 
   function* draw(W: number, H: number) {
     const wide = W / H >= 1.05
-    const hz = H * (wide ? 0.78 : 0.68) // eye level: the far shore, low in the frame (we stand low and look up)
-    const ly = H * (wide ? 0.67 : 0.57) // the ledge's lip, above eye level: we see under it, not onto it
+    const hz = H * (wide ? 0.85 : 0.68) // eye level: the far shore, low in the frame (we stand low and look up)
+    const ly = H * (wide ? 0.74 : 0.57) // the ledge's lip, above eye level: we see under it, not onto it
     // a phone: a smaller tree to the left, the lake below for the flattering branch to reach down into
-    const u = wide ? Math.min(H * 0.6, W * 0.3) : Math.min(H * 0.44, W * 0.7)
+    const u = wide ? Math.min(H * 0.66, W * 0.33) : Math.min(H * 0.44, W * 0.7) // wide: the tree fills the frame down to a lower ledge (the bottom third was bare water)
     const tx = W * (wide ? 0.33 : 0.33)
     const standH = u * 0.11, potH = u * 0.09
     const soil = ly - standH - potH * 0.55 // the trunk rises from behind the pot's rim
@@ -175,13 +175,13 @@ export function flatteryScene(ctx: SceneCtx) {
     drawEdge(W, H)
     // DOM pieces in the scene: the honest tag under the low left pad, its label beside it
     const [ax, ay] = wide ? [X(-0.4), Y(0.4) + u * 0.07] : [X(-0.36), Y(0.4) + u * 0.06]
-    put(realTag, Math.max(ax, 52), ay)
+    put(realTag, Math.max(ax, wide ? 52 : 64), ay)
     realTag.style.setProperty('--cl', `${f1(u * 0.05)}px`)
     put(realLabel, ax - 10, ay - 6)
     realTag.style.setProperty('--ox', `${f1(clamp(ax, 120, W - 120) - ax)}px`) // opened, the plate is wider: keep it in the frame
     // the question's tag hangs from the stand's slab (its front edge is at the lip) down over the edge; the shears lie on the lip right of the stand
     const sw = wide ? clamp(W * 0.18, 230, 270) : Math.min(W * 0.5, 184)
-    const qa: Pt = [tx - u * (wide ? 0.25 : 0.22), ly - u * 0.11 * 0.76], qx = Math.max(qa[0], sw / 2 + 8), qy = qa[1] + (wide ? 22 : 18)
+    const qa: Pt = [tx - u * (wide ? 0.25 : 0.22), ly - u * 0.11 * 0.76], qx = Math.max(qa[0], sw / 2 + 8), qy = qa[1] + (wide ? 22 : 18 + u * 0.17) // a phone: on a longer cord, clear of the honest tag above
     put(slip, qx, qy, sw)
     slip.style.setProperty('--cl', `${f1(Math.hypot(qa[0] - qx, qa[1] - qy))}px`)
     slip.style.setProperty('--ca', `${Math.atan2(qa[0] - qx, qy - qa[1]).toFixed(3)}rad`)
@@ -449,6 +449,7 @@ export function flatteryScene(ctx: SceneCtx) {
   }
   /** beat 2: the dot moves to the shears, a dashed ring marks the joint where to cut */
   function toPrune() {
+    root.classList.add('prune')
     dot?.done()
     dot = g.dot(shears, { dir: [-0.7, -0.7] })
     ring = g.drop(() => [G.jx + G.u * 0.05, G.jy + G.u * 0.02] as Pt, { w: Math.max(56, G.u * 0.2), h: Math.max(56, G.u * 0.2) })

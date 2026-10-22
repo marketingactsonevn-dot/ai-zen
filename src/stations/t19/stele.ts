@@ -206,6 +206,8 @@ export function steleScene(ctx: SceneCtx) {
   function finish() {
     const card = findTakeaway(T.takeaway)
     ctx.insight(T.insight as Fact, T.detail as Fact)
+    // tall: the insight comes up right under the foot; the count's line goes (the 正 on the plinth still says 5/5)
+    if (root.classList.contains('tall')) count.hidden = true
     if (!card) return
     root.classList.add('carded')
     slot.append(h('div', { class: 't19s-card' }, foldedTakeaway([card], ctx.onCleanup))) // a slip in the plinth; opens on touch
@@ -225,10 +227,10 @@ export function steleScene(ctx: SceneCtx) {
     const soffit = clamp(H * 0.028, 10, 22), bt = clamp(H * 0.018, 8, 16)
     // the stele, a little left of centre on wide screens (the strips hang to its right); seven-tenths of a phone's width
     fw = tall ? Math.min(W * 0.7, 360) : clamp(Math.min(W * 0.34, H * 0.58), 300, 520)
-    fh = tall ? Math.min(H * 0.5, fw * 1.38) : Math.min(H * 0.62, fw * 1.22)
+    fh = tall ? Math.min(H * 0.42, fw * 1.3) : Math.min(H * 0.62, fw * 1.22)
     thick = clamp(fw * 0.028, 8, 14)
     fx = tall ? (W - fw) / 2 - thick / 2 : W * 0.5 - fw * 0.5 - Math.min(W * 0.13, 200)
-    fy = tall ? roofH + Math.min(H * 0.2, 150) : roofH + H * 0.07
+    fy = tall ? roofH + Math.min(H * 0.275, 175) : roofH + H * 0.07 // tall: room under the beam for one paper strip
     R = clamp(fw * 0.24, 70, 130)
     Object.assign(face.style, { left: `${f1(fx)}px`, top: `${f1(fy)}px`, width: `${f1(fw)}px`, height: `${f1(fh)}px` })
     // a chamfered head, cut by hand: not a rounded tablet
@@ -372,7 +374,7 @@ export function steleScene(ctx: SceneCtx) {
     void r
   }
 
-  /** the tally cut into the plinth's face: the five strokes of 正, each groove filled with vermilion as a sign is found */
+  /** the tally cut into the plinth's face: the five strokes of 正, each groove filled with pale dust as a sign is found */
   function paintTally() {
     const st: [Pt, Pt][] = [[[7, 7], [33, 7]], [[20, 7], [20, 34]], [[20, 20], [31, 20]], [[10, 17], [10, 34]], [[4, 34], [36, 34]]]
     tally.replaceChildren(...st.flatMap(([a, b], k) => [

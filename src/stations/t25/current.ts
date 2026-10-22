@@ -712,7 +712,7 @@ export function currentScene(ctx: SceneCtx) {
     const gateA = pick(lg, 0.2), gateB = pick(sh, 0.3)
     // the lever stands on the near bank right of the fork, in front of everything: the thing to touch is big and lit
     const lev: Pt = g.land ? g.at(0.53, 0.94) : g.at(0.73, 0.93)
-    const board = g.land ? beside(head, 0.42, ww * 1.55) : beside(head, 0.2, ww * 1.15)
+    const board = g.land ? beside(head, 0.42, ww * 1.55) : beside(head, 0.06, ww * 1.2)
     // the mooring post: a bamboo pole driven into the bank beside the moored boat; the AI's calm sentence hangs from its
     // top as a paper flag over the water, a rope runs from its foot to the boat
     const hi = head.reduce((b, p, i) => (Math.hypot(p[0] - g.piv[0], p[1] - g.piv[1]) < Math.hypot(head[b][0] - g.piv[0], head[b][1] - g.piv[1]) ? i : b), 0)
@@ -727,7 +727,7 @@ export function currentScene(ctx: SceneCtx) {
     const fringe = [0.5, 0.78].map((t) => beside(sh, t, ww * 0.85))
     const nearReeds = [[0.45, 2.1], [0.7, 2.6]].map(([t, d]) => beside(head, t, d * ww))
     // one tall bamboo pole at the short landing carries the paper banner
-    const stakes = flagEls.map(() => beside(sh, g.land ? 0.93 : 0.64, -ww * (g.land ? 0.85 : 0.8)))
+    const stakes = flagEls.map(() => (g.land ? beside(sh, 0.93, -ww * 0.85) : beside(sh, 0.5, ww * 0.95)))
     const stakeH = stakes.map(() => ww * (g.land ? 2.1 : 1.6))
     const rocks: [Pt, number][] = [[beside(head, 0.62, -ww * 0.85), 0.42], [beside(lg, 0.5, ww * 0.8), 0.5], [beside(lg, 0.3, ww * 2.2), 0.62]]
 
@@ -1006,7 +1006,7 @@ export function currentScene(ctx: SceneCtx) {
     const hk = ww / (g.land ? 34 : 30)
     boatEl(hk, hero, false)
     hero.style.transform = `translate3d(${f1(g.piv[0])}px, ${f1(g.piv[1])}px, 0)`
-    const sw = g.land ? 176 : 172, poleH = ww * (g.land ? 1.55 : 1.4)
+    const sw = g.land ? 176 : 128, poleH = ww * (g.land ? 1.55 : 1.05)
     strip.classList.toggle('flip', postSide < 0)
     Object.assign(strip.style, { left: `${f1(postSide > 0 ? post[0] - 2 : post[0] - sw + 2)}px`, width: `${sw}px`, height: `${f1(poleH)}px`, bottom: `${f1(PD - post[1])}px` })
     plane.replaceChildren(water, flowsEl, banks, ...props, hero, strip)

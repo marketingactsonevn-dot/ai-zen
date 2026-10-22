@@ -73,7 +73,7 @@ const WALLS: Record<number, [number, number][]> = {
   3: [[-16, 12.6], [0, 12.8], [10, 13.4], [18, 13.6], [26, 13.2]],
 }
 const WIDE: Lay = {
-  cam: { X: 32, Y: 9.5, Z: 7, pitch: 18, f: 2.5, cx: 0.5, cy: 0.43 },
+  cam: { X: 32, Y: 9.5, Z: 7, pitch: 18, f: 2.5, cx: 0.46, cy: 0.47 }, // the picture runs to the foot: the terraces sit lower, Austin clear of the right edge
   walls: WALLS,
   zEnd: { [-3]: 10.5, [-2]: 12, [-1]: 13.5, 0: 15.5, 1: 18, 2: 21, 3: 23 },
   ponds: {
@@ -170,7 +170,7 @@ export function streamScene(ctx: SceneCtx) {
     return [...back, ...front.reverse()]
   }
 
-  const R = rig(ctx, { cls: 't23s', art: K.art, copies: [K.insight], persp: 1000, swing: 0.03, bleed: true, build })
+  const R = rig(ctx, { cls: 't23s', art: K.art, copies: [K.insight], zoned: true, persp: 1000, swing: 0.03, bleed: true, build })
   const Lsky = R.layer(0, 't23s-sky')
   const Lland = R.layer(70, 't23s-land')
   const skyArt = h('div', { class: 't23-abs' })
@@ -288,7 +288,7 @@ export function streamScene(ctx: SceneCtx) {
         g.closePath()
         g.fill()
         // the moon behind it lights its skyline: a soft pale band just under the edge, fading in from the left
-        for (const [wd, al] of [[5, 0.06], [2, 0.14]] as [number, number][]) {
+        for (const [wd, al] of [[5, 0.05], [2, 0.08]] as [number, number][]) {
           for (let x = hx0; x < W + 6; x += 4) {
             g.strokeStyle = rgba(p.dark ? p.moon : p.card, (p.dark ? al : al * 3) * sm(hx0, hx0 + W * 0.08, x))
             g.lineWidth = wd
@@ -303,37 +303,47 @@ export function streamScene(ctx: SceneCtx) {
         const x = Math.max(hx0 + W * 0.03, W * cx0)
         const y0 = hillTop(x) + 1, y1 = y0 + H * len * 0.45
         const fw = Math.max(2.2, W * 0.0024)
-        // the notch it has worn in the skyline, and the dark ravine below it
-        g.fillStyle = rgba(p.dark ? mix(p.wash, p.umbra, 0.4) : mix(p.wash, p.paper, 0.5), 0.9)
+        // a gully worn down the slope: a dark ragged wedge, narrow at the notch, wider where it opens into the mist,
+        // its right lip catching the moon (the water then reads as falling down rock, not as a post on the skyline)
+        const steps = 3
+        const xs: number[] = [x]
+        for (let d = 1; d <= steps; d++) xs.push(xs[d - 1] + (r() - 0.5) * fw * 3.2)
+        const ys = xs.map((_, d) => lerp(y0, y1, d / steps))
+        const half = (d: number) => fw * (1.6 + d * 2.2)
+        g.fillStyle = rgba(p.dark ? mix(p.wash, p.umbra, 0.3) : mix(p.wash, p.paper, 0.45), p.dark ? 0.42 : 0.4)
         g.beginPath()
-        g.moveTo(x - fw * 3, y0 - 1)
-        g.lineTo(x, y0 + fw * 2)
-        g.lineTo(x + fw * 3, y0 - 1)
+        g.moveTo(xs[0] - half(0), ys[0] - 1)
+        // ragged lips: each ledge juts, the rock between bites in
+        for (let d = 1; d <= steps; d++) g.lineTo(xs[d - 1] - half(d) * 0.55, lerp(ys[d - 1], ys[d], 0.5)), g.lineTo(xs[d] - half(d) - r() * fw, ys[d])
+        for (let d = steps; d >= 1; d--) g.lineTo(xs[d] + half(d) + r() * fw, ys[d]), g.lineTo(xs[d - 1] + half(d) * 0.6, lerp(ys[d - 1], ys[d], 0.45))
+        g.lineTo(xs[0] + half(0), ys[0] - 1)
         g.closePath()
         g.fill()
-        softEllipse(g, x, lerp(y0, y1, 0.55), fw * 4, (y1 - y0) * 0.55, p.dark ? mix(p.wash, p.umbra, 0.3) : mix(p.wash, p.paper, 0.55), p.dark ? 0.45 : 0.35)
-        // the fall: one ribbon kinking over two ledges, a wide faint body and a bright core, foam where it strikes
-        const pts: Pt[] = [[x, y0]]
-        for (let d = 1; d <= 3; d++) pts.push([x + (r() - 0.5) * fw * 2.4, lerp(y0, y1, d / 3)])
-        const path = () => {
-          g.beginPath()
-          g.moveTo(pts[0][0], pts[0][1])
-          for (let i = 1; i < pts.length; i++) g.quadraticCurveTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * 0.1, (pts[i - 1][1] + pts[i][1]) / 2, pts[i][0], pts[i][1])
-        }
+        g.strokeStyle = rgba(p.dark ? p.moon : p.card, p.dark ? 0.08 : 0.4)
+        g.lineWidth = Math.max(1, fw * 0.4)
+        g.beginPath()
+        for (let d = 0; d <= steps; d++) g[d ? 'lineTo' : 'moveTo'](xs[d] + half(d) * 0.9, ys[d])
+        g.stroke()
+        // the water: each drop a few thin strands that fan a little as they fall, a puff of spray where each lands
         g.lineCap = 'round'
-        g.strokeStyle = rgba(p.dark ? mix(p.moon, p.mist, 0.4) : p.card, p.dark ? 0.16 : 0.45)
-        g.lineWidth = fw * 2.4
-        path()
-        g.stroke()
-        const fg = g.createLinearGradient(0, y0, 0, y1)
-        fg.addColorStop(0, rgba(p.dark ? p.moon : p.card, p.dark ? 0.6 : 0.95))
-        fg.addColorStop(1, rgba(p.dark ? mix(p.moon, p.mist, 0.4) : p.card, p.dark ? 0.2 : 0.6))
-        g.strokeStyle = fg
-        g.lineWidth = fw * 0.6
-        path()
-        g.stroke()
-        for (let i = 1; i < pts.length; i++) softEllipse(g, pts[i][0], pts[i][1], fw * (3 + i * 1.5), fw * 1.3, p.dark ? p.moon : p.card, p.dark ? 0.18 : 0.5)
-        softEllipse(g, x, y1 + H * 0.01, fw * 14, fw * 4, p.dark ? p.mist : p.card, p.dark ? 0.16 : 0.6)
+        for (let d = 0; d < steps; d++) {
+          const ya = ys[d] + (d ? fw * 1.2 : 0), yb = ys[d + 1]
+          const spread = fw * (0.5 + d * 0.5)
+          for (let k = -1; k <= 1; k++) {
+            const fg = g.createLinearGradient(0, ya, 0, yb)
+            fg.addColorStop(0, rgba(p.dark ? p.moon : p.card, p.dark ? 0.55 : 0.95))
+            fg.addColorStop(1, rgba(p.dark ? mix(p.moon, p.mist, 0.5) : p.card, p.dark ? 0.12 : 0.4))
+            g.strokeStyle = fg
+            g.lineWidth = fw * (k ? 0.35 : 0.6)
+            g.beginPath()
+            g.moveTo(xs[d] + k * fw * 0.4, ya)
+            g.quadraticCurveTo(xs[d] + k * spread * 0.6, (ya + yb) / 2, xs[d + 1] + k * spread, yb)
+            g.stroke()
+          }
+          softEllipse(g, xs[d + 1], yb - fw * 0.6, fw * (2.2 + d), fw * (1.8 + d * 0.6), p.dark ? p.mist : p.card, p.dark ? 0.2 : 0.55)
+        }
+        // where the last drop strikes: a rising plume of mist
+        softEllipse(g, xs[steps], y1 + H * 0.005, fw * 9, fw * 5, p.dark ? p.mist : p.card, p.dark ? 0.16 : 0.55)
       }
       ridge(H * (L.far + 0.1), H * 0.08, 11, p.dark ? mix(p.wash, p.mist, 0.09) : mix(p.wash, p.paper, 0.68), 0.97)
       const mist = g.createLinearGradient(0, H * L.far, 0, H)
@@ -903,7 +913,7 @@ export function streamScene(ctx: SceneCtx) {
     for (const [el, kids] of fresh) el.replaceChildren(...kids)
     // the notes: what the water stands for (top left), the limit beside the misty cascades (by the moon)
     Object.assign(decode.style, wide ? { left: `${f1(R.gut + 4)}px`, top: '6px', width: `${f1(Math.min(400, W * 0.3))}px` } : { left: `${f1(R.gut + 2)}px`, top: '2px', width: `${f1((W - R.gut * 2) * 0.62)}px` })
-    Object.assign(limit.style, wide ? { left: `${f1(W * 0.62)}px`, top: `${f1(H * 0.05)}px`, width: `${f1(W * 0.2)}px`, textAlign: 'right' } : { left: `${f1(R.gut + 2)}px`, top: `${f1(H * 0.115)}px`, width: `${f1(W * 0.8)}px`, textAlign: 'left' })
+    Object.assign(limit.style, wide ? { left: `${f1(W * 0.62)}px`, top: `${f1(H * 0.05)}px`, width: `${f1(W * 0.2)}px`, textAlign: 'right' } : { left: `${f1(R.gut + 2)}px`, top: '44px', width: `${f1(W * 0.8)}px`, textAlign: 'left' }) // a phone: right under the decoding line, clear of the question's slab
     flows.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     drawFlow(false)
   }

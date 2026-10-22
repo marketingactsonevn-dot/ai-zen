@@ -817,7 +817,10 @@ export const raceScene: SceneDef = {
         ctx.insight(S.insight as Fact, S.detail as Fact)
         if (i < N) ctx.prompt(S.next)
       }
-      if (i === N) way.done()
+      if (i === N) {
+        way.done()
+        if (reached) ctx.complete() // today reached: "drag on to today" is done
+      }
     }
     function crossfade() {
       // the new season cuts in over a fading copy of the last frame (one drawImage, then an opacity tween)
@@ -880,7 +883,8 @@ export const raceScene: SceneDef = {
     root.addEventListener('pointerup', end)
     root.addEventListener('pointercancel', end)
     moon.addEventListener('keydown', (e) => {
-      const k = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key]
+      // the moon crosses the sky leftward through the seasons, so ← goes forward in time (as the prompt says), → back
+      const k = ({ ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 } as Record<string, number>)[e.key]
       const to = k ? clamp(stop + k, 0, N) : e.key === 'Home' ? 0 : e.key === 'End' ? N : -1
       if (to < 0) return
       e.preventDefault()

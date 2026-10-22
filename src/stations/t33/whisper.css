@@ -5,8 +5,11 @@
 .t33w-letter, .t33w-lamp { pointer-events: auto; }
 /* the stone keeps its near edge: it melts into the page only at the sides and the very foot */
 .t33w .t33w-step, .t33w .t33w-tex {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 95%, transparent);
+  /* the foot of the frame fades softly into the raked gravel, so the stone's near edge is not a hard line across it */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 .t33w-step { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 /* the step runs a little on the diagonal */
@@ -213,7 +216,7 @@
   88% { opacity: 1; }
   100% { transform: translateX(310%); opacity: 0; }
 }
-/* the seal: "a made-up letter" stamped in vermilion */
+/* the seal: "a made-up letter" stamped in ink */
 .t33w-seal {
   position: absolute !important;
   right: 6%;
@@ -221,9 +224,11 @@
   margin: 0;
   max-width: 9em;
   padding: 3px 6px;
-  border: 1.6px solid var(--vermilion);
+  /* ink, not vermilion: the scene keeps its one vermilion for the lantern's dot, then the revealed line */
+  /* the paper is pale in both themes, so the stamp's ink is fixed dark */
+  border: 1.6px solid rgba(42, 47, 58, 0.7);
   border-radius: 2px;
-  color: var(--vermilion);
+  color: rgba(42, 47, 58, 0.85);
   font: 600 0.62rem/1.25 var(--sans);
   letter-spacing: 0.04em;
   text-align: center;
@@ -300,7 +305,7 @@
 .t33w-gseam { stroke: var(--t33-wood-lo); stroke-width: 1.4; }
 .t33w-gsh { fill: var(--umbra); opacity: 0.3; }
 .t33w-gseal { fill: color-mix(in srgb, #f8f0dc 88%, var(--lantern)); }
-.t33w-gstamp { fill: var(--vermilion); }
+.t33w-gstamp { fill: var(--t33-wood-lo); }
 .t33w-gshut { opacity: 0; transition: opacity 0.5s var(--ease); }
 .t33w-gate.sealed .t33w-gshut { opacity: 1; }
 .t33w-gate.sealed .t33w-gopen { opacity: 0; }
@@ -321,3 +326,13 @@
   .t33w-gate { z-index: 0; }
   .t33w-say { left: 22%; right: 4%; top: 2%; font-size: 0.95rem; }
 }
+/* the garden bed the step lies in: raked gravel, moss against the slab's sides */
+.t33w-bed { fill: color-mix(in srgb, var(--paper-2) 55%, var(--rock-mid)); }
+:root[data-theme='dark'] .t33w-bed { fill: color-mix(in srgb, var(--rock-lo) 45%, #05070d); }
+.t33w-rake { fill: var(--wash); opacity: 0.16; }
+:root[data-theme='dark'] .t33w-rake { fill: var(--moon); opacity: 0.1; }
+.t33w-bedmoss { opacity: 0.55; }
+.t33w-spill { fill: color-mix(in srgb, var(--paper-2) 50%, var(--rock-hi)); opacity: 0.75; }
+:root[data-theme='dark'] .t33w-spill { fill: color-mix(in srgb, var(--rock-mid) 60%, var(--moon)); opacity: 0.45; }
+.t33w-spillsh { fill: var(--umbra); opacity: 0.25; }
+.t33w-edgemoss { opacity: 0.8; }

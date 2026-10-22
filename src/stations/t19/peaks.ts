@@ -468,7 +468,6 @@ export function peaksScene(ctx: SceneCtx) {
 
   let kit: InkKit | null = null
   let open = -1
-  let turned = false
   let only = false
   let lit = false // the lantern has been lit once: the insight is out
   const groups: THREE.Group[] = []
@@ -573,15 +572,11 @@ export function peaksScene(ctx: SceneCtx) {
     taps[i]?.setAttribute('aria-expanded', 'true')
     back.focus({ preventScroll: true })
     ctx.chime('soft')
-    dots[i]?.done()
+    dots.forEach((d) => d.done())
     read.add(i)
     count.set(read.size)
-    if (!turned) {
-      turned = true
-      if (!lit) ctx.prompt(P.steps[0])
-      const at = lampTag?.querySelector<HTMLElement>('.t19p-lamp-dot')
-      if (at && !lit) lampDot = g.dot(at, { dir: [0, -1] })
-    }
+    // tall: the rubbing hangs where the count is carved — one block of words at a time
+    if (tall) count.el.style.visibility = 'hidden'
   }
   function close() {
     if (open < 0 || !kit) return
@@ -594,6 +589,13 @@ export function peaksScene(ctx: SceneCtx) {
     kit.dolly(1)
     kit.fly(T, 0, pitch0, 1.2)
     taps[i]?.focus({ preventScroll: true })
+    count.el.style.visibility = ''
+    // back home after the first stele: now the lantern is in view, so the next step (and the one vermilion dot) goes to it
+    const at = lampTag?.querySelector<HTMLElement>('.t19p-lamp-dot')
+    if (!lit && !lampDot && at) {
+      ctx.prompt(P.steps[0])
+      lampDot = g.dot(at, { dir: [0, -1] })
+    }
   }
   function setOnly(on: boolean) {
     only = on
@@ -615,7 +617,10 @@ export function peaksScene(ctx: SceneCtx) {
     ctx.chime(on ? 'soft' : 'tap')
     if (on && !lit) {
       lit = true
+      wrap.classList.add('lit')
+      if (tall) count.done() // tall: the insight takes the foot; the carved lines under the cloud step back
       lampDot?.done()
+      dots.forEach((d) => d.done())
       ctx.insight(P.insight as Fact, P.detail)
       ctx.prompt(P.steps[1])
     }
@@ -977,7 +982,8 @@ export function peaksScene(ctx: SceneCtx) {
       const b = k.tappable(groups[i].userData.tap, fill(P.stoneAria, { title: it.title, date: dd }), () => (open === i ? close() : show(i)))
       b.setAttribute('aria-expanded', 'false')
       taps.push(b)
-      dots.push(g.dot(dotAt, { dir: [0, -1] }))
+      // one vermilion focus at a time: only the first stele (by date) carries the dot; after it, the lantern does
+      if (i === 0) dots.push(g.dot(dotAt, { dir: [0, -1] }))
     })
     if (!tall) k.label(mid, h('p', { class: 't19p-order' }, P.order))
     lampBtn = k.tappable(lantern, P.verifiedOnlyAria, () => setOnly(!only))

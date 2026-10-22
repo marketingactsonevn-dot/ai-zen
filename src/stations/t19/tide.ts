@@ -112,6 +112,8 @@ export function tideScene(ctx: SceneCtx) {
   let tt = 0 // the moon: 0 first launch … 1 today
   let at = -1
   let reached = false
+  let insT = 0
+  ctx.onCleanup(() => clearTimeout(insT))
   let arc: (t: number) => [number, number] = () => [0, 0]
   let samples: [number, number][] = []
   let arcLen = 1
@@ -720,6 +722,8 @@ export function tideScene(ctx: SceneCtx) {
     moonEl.setAttribute('aria-valuetext', valueText(i))
     tickLabels.forEach((l, k) => l.classList.toggle('t19t-under-moon', k === i))
     const m = ms[i]
+    clearTimeout(insT)
+    read.classList.remove('yield')
     read.replaceChildren(h('p', { class: 'p2-eyebrow' }, `${viDate(m.date)} · ${m.label}`), ctx.fact(m.fact, 'p', 't19t-fact'))
     if (!read.hasAttribute('aria-live')) read.setAttribute('aria-live', 'polite')
     const c = ms.find((x) => x.compare)?.compare
@@ -732,13 +736,15 @@ export function tideScene(ctx: SceneCtx) {
     if (i === n) {
       fore.replaceChildren(ctx.fact(D.horizon, 'span', 't19t-fore-text'))
       root.classList.add('today')
-      if (!reached) {
+      // one block of words at a time: today's fact is read first, then it gives way to the insight
+      if (!reached) insT = window.setTimeout(() => {
+        read.classList.add('yield')
         reached = true
         moonDot.done()
         ctx.insight(S.insight as Fact, S.detail)
         // step 2 (desk): the prediction waits in the summit's cloud; on the phone the insight takes the prompt's place
         if (!tallF) ctx.prompt(S.promptToday)
-      }
+      }, 2600)
     }
   }
   function moveTo(t: number, snap: boolean) {

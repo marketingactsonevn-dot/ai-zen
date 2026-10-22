@@ -453,6 +453,9 @@ export interface RigOpts {
   cls: string
   art: string
   copies: (Fact | string | undefined)[]
+  /** the scene has a text zone (SceneDef.text): from 721 px wide the insight sits in the art, so no room is kept for it
+   *  under the picture — the picture runs down to the foot */
+  zoned?: boolean
   /** perspective distance as a share of max(W, H) */
   persp?: number
   /** camera lean: screen-y shift per px of height (tan of the tilt from vertical / horizontal) */
@@ -475,6 +478,7 @@ export interface RigOpts {
  */
 export function rig(ctx: SceneCtx, o: RigOpts): Rig {
   const stableH = stableHeight(ctx, o.copies)
+  const zones = o.zoned ? matchMedia('(min-width: 721px)') : null // the frame's ZONES_MQ
   const view = h('div', { class: 't23-view' })
   const root = h('div', { class: `t23 ${o.cls}${o.bleed ? ' bleed' : ''}` }, h('p', { class: 'visually-hidden' }, o.art), view, o.bleed ? h('i', { class: 't23-edge', 'aria-hidden': 'true' }) : null)
   ctx.art.append(root)
@@ -587,7 +591,7 @@ export function rig(ctx: SceneCtx, o: RigOpts): Rig {
   function layout() {
     const aw = ctx.art.clientWidth
     const W = o.bleed ? root.clientWidth : aw // one read: the root's width is set by CSS alone
-    const H = stableH(ctx.art.clientHeight)
+    const H = zones?.matches ? ctx.art.clientHeight : stableH(ctx.art.clientHeight)
     if (W < 40 || H < 40) return
     const key = `${W}x${H}|${R.pal.key}`
     if (key === built) return

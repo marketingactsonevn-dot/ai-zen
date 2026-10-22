@@ -45,7 +45,7 @@ export function lotusScene(ctx: SceneCtx) {
     spots: { x: number; y: number; s: number; haze: number }[]
   } | null = null
 
-  const R = rig(ctx, { cls: 't23o', art: K.art, copies: [K.insight], persp: 1000, swing: 0.045, bleed: true, build })
+  const R = rig(ctx, { cls: 't23o', art: K.art, copies: [K.insight], zoned: true, persp: 1000, swing: 0.045, bleed: true, build })
   const Lsky = R.layer(0, 't23o-sky')
   const Lwater = R.layer(70, 't23o-water')
   const Lbud = R.layer(150, 't23o-budl')
@@ -95,7 +95,7 @@ export function lotusScene(ctx: SceneCtx) {
     // the horizon is high (we look down at the water at our feet), the bud low in the frame: the moon's road runs from
     // the horizon down to it
     const hy = Math.round(H * (wide ? 0.38 : 0.36))
-    const Hb = wide ? Math.min(H * 0.38, W * 0.23) : Math.min(H * 0.3, W * 0.52)
+    const Hb = wide ? Math.min(H * 0.38, W * 0.23) : Math.min(H * 0.34, W * 0.6) // phone: the bud carries the frame
     const wy = H * (wide ? 0.9 : 0.86)
     const bx = W * 0.5, by = wy - Hb * 0.16
     const geo = { W, H, hy, wy, bx, by, Hb, wide, gut: R.gut, spots: (wide ? SPOTS_WIDE : SPOTS_TALL).map(([x, y, sc, haze]) => ({ x: W * x, y: H * y, s: sc, haze })) }

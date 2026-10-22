@@ -294,8 +294,15 @@ export const windowScene: SceneDef = {
       glow = s('g', { class: 'g8w3-moon' },
         s('circle', { class: 'g8w3-halo', r: f1(Math.min(110, rh * 1.6)), fill: 'url(#g8w3-mglow)' }),
         s('circle', { class: 'g8w3-disc', r: f1(Math.min(17, rh * 0.3)), fill: 'url(#g8w3-mdisc)' }))
-      let notches = ''
-      for (const x of xs) notches += `M${P(x, rail - 7)}L${P(x, rail + 7)}`
+      // each year a little round opening cut through the transom (sukashi), the moon in it waxing year by year — the
+      // marks the moon passes, carved in the wood, not a groove with notches (which read as a slider)
+      let holes = '', lit = ''
+      const mr = 6.5
+      xs.forEach((x, i) => {
+        const k = (i + 1) / xs.length, tx = mr * Math.abs(1 - 2 * k), [cx, cy] = [x, rail]
+        holes += `M${f1(cx + mr)} ${f1(cy)}A${mr} ${mr} 0 1 1 ${f1(cx - mr)} ${f1(cy)}A${mr} ${mr} 0 1 1 ${f1(cx + mr)} ${f1(cy)}Z`
+        lit += `M${f1(cx)} ${f1(cy - mr)}A${mr} ${mr} 0 0 1 ${f1(cx)} ${f1(cy + mr)}A${f1(Math.max(0.01, tx))} ${mr} 0 0 ${k < 0.5 ? 0 : 1} ${f1(cx)} ${f1(cy - mr)}Z`
+      })
       let posts = ''
       // (no posts between the openings: the panels run on one track; a post at each end of the wall)
       for (const x of [edges[0], w - roll - 2]) posts += stroke([[x, top], [x + (r() - 0.5) * 0.6, (rb + sill) / 2], [x, sill]], 5, 0.01, 0.02, 0.8)
@@ -312,8 +319,8 @@ export const windowScene: SceneDef = {
           s('rect', { class: 'g8w3-ranma', x: f1(rx0), y: top, width: f1(rx1 - rx0), height: f1(rh) }),
           glow,
           s('path', { class: 'g8w3-kumiko ranma', d: ranma })),
-        s('path', { class: 'g8w3-groove', d: stroke([[xs[0] - 14, rail], [xs[n] + 14, rail]], 2.6, 0.05, 0.05, 0.5) }),
-        s('path', { class: 'g8w3-notch', d: notches }),
+        s('path', { class: 'g8w3-hole', d: holes }),
+        s('path', { class: 'g8w3-phase', d: lit }),
         s('path', { class: 'g8w3-post', d: posts }),
         // the transom's rails and the sill (shikii): dark wood, their moonlit upper edges; the sill's two grooves
         s('path', { class: 'g8w3-wood', d: stroke([[roll, top + 2], [w / 2, top + 2.5], [w - roll, top + 2]], 6, 0.01, 0.01, 0.7) + stroke([[roll, rb], [w / 2, rb + 0.5], [w - roll, rb]], 6.5, 0.01, 0.01, 0.7) + `M${P(roll, sill)}L${P(w - roll, sill)}L${P(w - roll, sill + 8)}L${P(roll, sill + 8)}Z` }),
@@ -476,6 +483,7 @@ export const windowScene: SceneDef = {
     /** how well the reading lamp keeps what the seal marks at t (0 start … 1 end): bright at both ends, dim in the middle */
     const keep = (t: number) => 0.18 + 0.82 * Math.abs(2 * t - 1) ** 1.6
     function seat(t: number) {
+      const was = sc2.t
       sc2.t = clamp(t, 0, 1)
       const x = sc2.x0 + (sc2.x1 - sc2.x0) * sc2.t
       seal.style.transform = `translate(${f1(x)}px, ${f1(sc2.y)}px)`
@@ -485,7 +493,8 @@ export const windowScene: SceneDef = {
       seal.setAttribute('aria-valuenow', String(Math.round(sc2.t * 100)))
       way?.set(sc2.t)
       if (!sc2.on) return
-      if (sc2.t > 0.38 && sc2.t < 0.62) sc2.mid = true
+      // passing the middle counts even in one jump (End / Home, or a quick flick between two pointer samples)
+      if (Math.min(was, sc2.t) < 0.62 && Math.max(was, sc2.t) > 0.38) sc2.mid = true
       if (sc2.t < 0.12 || sc2.t > 0.88) sc2.end = true
       if (sc2.mid && sc2.end && !sc2.done) {
         sc2.done = true

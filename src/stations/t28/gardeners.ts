@@ -394,7 +394,7 @@ export function gardenersScene(ctx: SceneCtx) {
   const yaw0 = tall ? -0.08 : -0.2
   // a tall frame: 45° down (the stage adds 0.13 rad to a tall pitch), the whole tray inside the side gutters
   const VIEW: { pitch: number; fit: [number, number]; target: [number, number, number]; shift: number } = tall
-    ? { pitch: 0.62, fit: [14.5, 9.6], target: [0, 1.2, 1.2], shift: 0.06 }
+    ? { pitch: 0.62, fit: [13.2, 8.6], target: [0, 1.2, 1.6], shift: 0.06 } // (round 3: nearer, the tray and the gardener fill the frame)
     : { pitch: 0.46, fit: [13.6, 6.2], target: [-0.3, 1.3, -1.3], shift: 0.07 }
   // the foreground: where the gardener waits (left of the hill on a wide frame, in front of it on a tall one), the stele
   // (a phone: the gardener and the stele come nearer — larger in the lower third — under the hill in the upper third)
@@ -910,7 +910,7 @@ export function gardenersScene(ctx: SceneCtx) {
     // its name: right of the can on a wide frame (clear of the gardener), on the sand under its stone on a tall one
     const tagOne = h('p', { class: `t28g-tag t28g-hit ${tall ? 't28g-under' : 't28g-over'}` }, G.one)
     tagOne.addEventListener('click', () => go(false))
-    if (tall) k.label(canRock, tagOne, [0, -0.4, 0.42])
+    if (tall) k.label(canRock, tagOne, [0.95, -0.4, 0.5]) // right of the stepping stones, not on them
     else k.label(can, tagOne, [1.25, -0.25, 0])
     const stele = new THREE.Group()
     const slab = k.mesh(new THREE.BoxGeometry(tall ? 3.4 : 2.7, tall ? 2.1 : 1.25, 0.2), k.ink('rock', { moss: 0.3 }), { parent: stele })

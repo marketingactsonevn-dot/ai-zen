@@ -36,9 +36,10 @@ function geoOf(g: PondGeo): Geo {
   const ox = gx + st.offsetLeft, oy = gy + st.offsetTop
   const tall = aw / Math.max(1, ah) <= 1.15
   const k = lampPx(g)
-  // [x, foot y, height] as fractions of the bleed, then the anchor on the water
+  // [x, foot y, height] as fractions of the bleed, then the anchor on the water (tall: on open water beside the near
+  // posts, not behind them, so the leaf and its ring never sit on a stone post)
   const spec: [number, number, number, Pt][] = tall
-    ? [[0.21, 0.69, 0.37, [-0.62, 0.5]], [0.84, 0.64, 0.27, [0.74, 0.24]], [0.38, 0.355, 0.125, [-0.28, -0.64]]]
+    ? [[0.21, 0.69, 0.37, [-0.34, 0.6]], [0.84, 0.64, 0.27, [0.5, 0.36]], [0.38, 0.355, 0.125, [-0.28, -0.64]]]
     : [[0.16, 0.9, 0.62, [-0.64, 0.48]], [0.876, 0.73, 0.325, [0.78, 0.16]], [0.39, 0.482, 0.155, [-0.44, -0.6]]]
   const lamps = spec.map(([fx, fy, fh, a]) => ({ x: fx * BW - ox, y: fy * BH - oy, H: fh * BH, s: (fh * BH) / k, a }))
   const P = tall ? [0.5, 0.48, 0.44, 0.135] : [0.549, 0.625, 0.278, 0.17]

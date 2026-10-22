@@ -157,7 +157,9 @@ html[data-quality='low'] .t37g-rays {
   height: 0.5em;
   margin-right: 0.45em;
   border-radius: 50%;
-  background: var(--vermilion);
+  /* a hollow ink ring: the one vermilion dot of the frame is the dry branch's (rewind) */
+  border: 1.5px solid var(--ink-2);
+  box-sizing: border-box;
   vertical-align: 0.12em;
 }
 

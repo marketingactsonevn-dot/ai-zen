@@ -5,6 +5,7 @@ import type { Perspectives } from '../../ui/part2/types'
 import { perspectiveCircle, type PondGeo } from '../../ui/part2/perspectives'
 import { blob, rng, stroke, type Pt } from '../../ui/part2/ink'
 import { hills, mist, moon, reeds } from '../../ui/part2/paint'
+import { guide } from '../../ui/part2/guide'
 
 const C = raw.scenes.circle
 const f1 = (n: number) => n.toFixed(1)
@@ -119,7 +120,9 @@ function carving(view: number, hgt: number): string {
 export function circleScene(): SceneDef {
   let host: HTMLElement | null = null
   let back: SVGSVGElement | null = null
-  return perspectiveCircle(C.perspectives as Perspectives, {
+  let next: (() => void) | null = null
+  const def = perspectiveCircle(C.perspectives as Perspectives, {
+    onHear: () => next?.(),
     label: C.label,
     prompt: C.prompt, // the conclusion is the common line on screen (audit v3 21-4), no detail under it
     stage(el, api) {
@@ -218,6 +221,22 @@ export function circleScene(): SceneDef {
     },
     stone: (k, _g, i) => boulder(k, i),
   })
+  return {
+    ...def,
+    mount(ctx) {
+      const out = def.mount(ctx)
+      // H1, one vermilion focus at a time: the dot on the next stone not heard yet (left to right)
+      const stones = [...ctx.art.querySelectorAll<HTMLElement>('.p2c-stone')]
+      const dot = stones.length ? guide(ctx).dot(stones[0], { dir: [0, -1] }) : null
+      next = () => {
+        const k = stones.findIndex((b) => !('heard' in b.dataset))
+        if (k < 0) dot?.done()
+        else dot?.at(stones[k])
+      }
+      ctx.onCleanup(() => (next = null))
+      return out
+    },
+  }
 }
 
 /** A warm broken streak down the water from a stone's foot (the light of its open hollow). */

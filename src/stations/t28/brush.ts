@@ -1,6 +1,6 @@
 import { nextId, s } from '../../core/dom'
-import { blob, curve, rng, stroke, type Pt } from '../../ui/part2/ink'
-import { hills, mist, moon } from '../../ui/part2/paint'
+import { blob, curve, rng, stoneArt, stroke, type Pt } from '../../ui/part2/ink'
+import { hills, mist, moon, reeds } from '../../ui/part2/paint'
 import { f1 } from './frame'
 
 /**
@@ -125,4 +125,34 @@ export function arc(cx: number, cy: number, rx: number, ry: number, a0: number, 
     const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180
     return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry] as Pt
   })
+}
+
+/**
+ * A phone's near shore (review g10, round 3): an earth bank across the bottom of a tall frame whose edge rises at both
+ * sides into a cove, so the water ends in a shoreline, not in the frame's edge. Moss on its crown, a few stones half sunk
+ * where it meets the water, reeds at the corners. y0 = the bank's lowest edge (its middle), lift = how far the sides rise.
+ */
+export function nearShore(W: number, H: number, y0: number, lift: number, seed: number): SVGGElement {
+  const r = rng(seed)
+  const edge: Pt[] = Array.from({ length: 25 }, (_, i) => {
+    const x = (i / 24) * (W + 20) - 10, u = (x / W) * 2 - 1 // −1 … 1
+    return [x, y0 - lift * Math.pow(Math.abs(u), 2.2) + Math.sin(i * 1.7 + seed) * 2.5 + (r() - 0.5) * 3]
+  })
+  const top = edge.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')
+  const bank = `M-10 ${f1(H + 10)}L${top}L${f1(W + 10)} ${f1(H + 10)}Z`
+  let moss = ''
+  for (let i = 0; i < 9; i++) {
+    const [x, y] = edge[Math.round(1 + r() * 22)]
+    moss += blob(x, y + 5, 14 + r() * 26, 3 + r() * 3, seed + 40 + i, 0.3, 10)
+  }
+  const stones = [0.16, 0.34, 0.71, 0.86].map((t, k) => {
+    const [x, y] = edge[Math.round(t * 24)], w = 22 + r() * 22
+    return s('g', { transform: `translate(${f1(x)} ${f1(y + 6)})` }, stoneArt(w, w * 0.42, seed + 60 + k))
+  })
+  return s('g', { class: 't28-shore', 'aria-hidden': 'true' },
+    s('path', { class: 't28-shore-bank', d: bank }),
+    s('path', { class: 't28-shore-lip', d: `M${top}` }),
+    s('path', { class: 't28-shore-moss', d: moss }),
+    ...stones,
+    reeds(W * 0.05, H + 4, H * 0.12, seed + 80, 7), reeds(W * 0.95, H + 4, H * 0.1, seed + 81, 6))
 }

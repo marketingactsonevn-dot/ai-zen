@@ -26,11 +26,11 @@ function geo(g: SlotGeo): Geo {
   })
   // the loose slabs lie scattered on the boards at the threshold, nearer ones bigger (PILE_K)
   // the loose slabs lie where they were dropped on the boards: at different depths and sizes, one nudging another
-  const pile: Pt[] = (land ? [[0.33, 0.835], [0.47, 0.925], [0.66, 0.845], [0.83, 0.915]] : [[0.27, 0.72], [0.66, 0.765], [0.38, 0.895], [0.78, 0.875]])
+  const pile: Pt[] = (land ? [[0.33, 0.835], [0.47, 0.925], [0.66, 0.845], [0.83, 0.915]] : [[0.27, 0.775], [0.66, 0.8], [0.38, 0.915], [0.78, 0.905]])
     .map(([x, y]) => [w * x, H * y] as Pt)
   return {
     w, h: H, land, size, slots, pile,
-    door: land ? w * 0.22 : w * 0.13, lintel: land ? H * 0.07 : H * 0.05, sill: land ? H * 0.775 : H * 0.665,
+    door: land ? w * 0.22 : w * 0.13, lintel: land ? H * 0.07 : H * 0.05, sill: land ? H * 0.775 : H * 0.72, // phone: the garden takes more, the boards no empty band at the end
     house: land ? [w * 0.82, H * 0.33] : [w * 0.66, H * 0.16], hh: land ? H * 0.17 : H * 0.11, moon: land ? [w * 0.58, H * 0.14] : [w * 0.3, H * 0.09],
   }
 }
@@ -212,7 +212,20 @@ function deck(g: Geo): SVGElement[] {
     s('path', { class: 't27p-grain', d: grain }),
     s('path', { class: 't27p-wood', d: `M0 ${f1(sill)}H${f1(w)}v${f1(post * 0.7)}H0Z`, filter: 'url(#ink-rough)' }),
     s('path', { class: 't27p-woodhi', d: stroke([[0, sill + 1.5], [w, sill + 1.5]], 1.4, 0.1, 0.1, 0.2) }),
+    // phone: the laptop, shut, left lying on the near boards; it appears as the person leaves the screen (--p)
+    ...(g.land ? [] : laptop(w * 0.3, H * 0.955, w * 0.36)),
   ]
+}
+
+/** A shut laptop lying flat on the boards, seen from above the front edge: lid, a thin lit edge, its shadow. */
+function laptop(cx: number, cy: number, lw: number): SVGElement[] {
+  const d = lw * 0.2, sk = lw * 0.12 // depth on screen, the lean of its sides toward the vanishing point
+  const lid = `M${f1(cx - lw / 2)} ${f1(cy)}L${f1(cx + lw / 2)} ${f1(cy)}L${f1(cx + lw / 2 - sk)} ${f1(cy - d)}L${f1(cx - lw / 2 + sk * 0.6)} ${f1(cy - d)}Z`
+  return [s('g', { class: 't27p-laptop' },
+    s('path', { class: 't27p-laptop-sh', d: blob(cx + lw * 0.04, cy + 3, lw * 0.56, d * 0.45, 2799, 0.15, 14) }),
+    s('path', { class: 't27p-laptop-base', d: `M${f1(cx - lw / 2)} ${f1(cy)}L${f1(cx + lw / 2)} ${f1(cy)}v4H${f1(cx - lw / 2)}Z` }),
+    s('path', { class: 't27p-laptop-lid', d: lid }),
+    s('path', { class: 't27p-woodhi', d: stroke([[cx - lw / 2 + 2, cy - 0.5], [cx + lw / 2 - 2, cy - 0.5]], 1.2, 0.05, 0.05, 0.2) }))]
 }
 
 /**
@@ -394,6 +407,9 @@ export const pathScene = {
       },
       onPlace: (k) => {
         step(k)
+        // the dot rides on to the next loose slab (it rode inside the one just placed)
+        const loose = root?.querySelector<HTMLElement>('.p2s-stone:not(.placed)')
+        if (loose) dots[0]?.at(loose)
         root?.querySelectorAll<HTMLElement>('.p2s-stone.placed .p2g-dot').forEach((d) => d.remove())
         // a placed slab is drawn (not boxed) at its step's distance: its art and words shrink, its button stays put
         root?.querySelectorAll<HTMLElement>('.p2s-stone.placed').forEach((el) => el.style.setProperty('--k', String(SCALE[+(el.querySelector('.p2s-key')?.textContent ?? 1) - 1] ?? 1)))
@@ -423,7 +439,7 @@ export const pathScene = {
         if (sheet) Object.assign(sheet.style, { left: `${f1(g.house[0] + hw * 0.18)}px`, right: 'auto', top: `${f1(g.house[1] - wall * 0.9)}px`, bottom: 'auto', width: '1px', maxHeight: 'none' })
         // the hint line sits between the path and the stones at the sill
         const note = root.querySelector<HTMLElement>('.p2s-note')
-        if (note) Object.assign(note.style, g.land ? { top: `${f1(g.h * 0.71)}px`, left: `${f1(g.door + 12)}px`, width: `${f1(g.w - g.door - 24)}px`, textAlign: 'center' } : { top: `${f1(g.h * 0.585)}px`, left: '4px', width: `${f1(g.w - 8)}px`, textAlign: 'center' })
+        if (note) Object.assign(note.style, g.land ? { top: `${f1(g.h * 0.71)}px`, left: `${f1(g.door + 12)}px`, width: `${f1(g.w - g.door - 24)}px`, textAlign: 'center' } : { top: `${f1(g.h * 0.64)}px`, left: '4px', width: `${f1(g.w - 8)}px`, textAlign: 'center' })
         return slope(g, lamps)
       },
     })
@@ -436,9 +452,11 @@ export const pathScene = {
       // stands before until it slides away) but under the stones
       root.prepend(farL, houseL)
       root.querySelector('.p2s-line')?.after(...tags, deckL, hutL)
-      // H1 a dot on every loose slab, H3 the next hollow breathing
+      // H1 one vermilion dot at a time (art direction) on the first loose slab (pile order, not the answer), H3 the next
+      // hollow breathing
       gd = guide(ctx)
-      root.querySelectorAll<HTMLElement>('.p2s-stone').forEach((el) => dots.push(gd!.dot(el, { dir: [0.4, -1] })))
+      const first = root.querySelector<HTMLElement>('.p2s-stone')
+      if (first) dots.push(gd.dot(first, { dir: [0.4, -1] }))
     }
     // H7: standing still, the slab that belongs on the next step shifts toward it
     invite(ctx, () => {

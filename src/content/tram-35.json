@@ -169,7 +169,6 @@
       "art": "Tranh mực: đồng rêu nhấp nhô dưới trăng nhìn chéo từ trên, một lối mòn vào từ góc dưới trái, uốn chữ S qua sáu cột đá khắc hình rồi tan vào sương giữa chân trời. Kéo trăng theo cung mực trên trời: trăng tròn dần, bóng cột dài theo trăng, mỗi mốc trăng đi qua thì cột sáng lên, lối tự lát đá từng đoạn và chữ hiện trên rêu; tới hôm nay, nhiều người cầm đèn cùng đi.",
       "prompt": "Kéo trăng qua các mốc",
       "sliderAria": "Dòng thời gian, đang ở mốc {n} trên {total}: {label}",
-      "today": "Hôm nay",
       "count": "Mốc {n}/{total}",
       "left": "Còn {n} mốc nữa — kéo trăng tiếp",
       "tide": {
@@ -291,7 +290,6 @@
         "kind": "opinion"
       },
       "detail": "Spec = bản mô tả việc cần làm, viết ra một file để bạn và AI cùng đọc. Tên công cụ chỉ là ví dụ; cách này dùng được với bất kỳ công cụ AI viết code nào.",
-      "hookPrompt": "Chạm cuộn trên móc để lấy thẻ",
       "count": "Đã đặt {n}/{total} bước"
     },
     "line": {
@@ -369,6 +367,7 @@
       "detail": "Việc gửi đi, trả tiền, xoá dữ liệu: luôn để agent dừng lại hỏi bạn (xem trạm I·15).",
       "stonesPrompt": "Đặt đá đỏ dưới đèn cần bạn duyệt",
       "releasePrompt": "Chạm thuyền ở đèn đầu để thả",
+      "sailPrompt": "Thuyền đang chạy — chờ tới đá đỏ kế tiếp",
       "waitPrompt": "Chạm đá đỏ để duyệt cho thuyền đi tiếp",
       "release": "Thả thuyền",
       "bowlLabel": "Đá đỏ = bạn duyệt trước khi chạy tiếp",

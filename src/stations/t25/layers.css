@@ -74,7 +74,7 @@
 .t25l-dust { fill: var(--wash); opacity: 0.25; }
 :root[data-theme='dark'] .t25l-dust { fill: var(--mist); opacity: 0.35; }
 .t25l-leaf { fill: var(--moss-2); opacity: 0.9; }
-.t25l-leaf.red { fill: var(--vermilion); opacity: 0.8; }
+.t25l-leaf.red { fill: var(--moss); opacity: 0.7; }
 .t25l-rib { fill: var(--wash); opacity: 0.45; }
 .t25l-weedp { fill: var(--wash); opacity: 0.32; }
 .t25l-weedp.far { opacity: 0.15; }
@@ -238,7 +238,7 @@
 }
 .t25l-lab p::after { order: 3; }
 .t25l-lab.is-sunk .t25l-seal { opacity: 0.9; transform: rotate(-6deg); }
-.t25l-seal-b { fill: var(--vermilion); }
+.t25l-seal-b { fill: var(--ink-2); } /* ink, not son: the one vermilion mark stays on the next pebble */
 .t25l-seal-g { fill: var(--card); }
 .t25l:not(.land) .t25l-lab p { font-size: 15px; }
 .t25l:not(.land) .t25l-lab small { font-size: 12px; }

@@ -1287,9 +1287,10 @@ main.scroll-page {
 }
 .summary-text {
   position: relative;
-  max-width: 60%;
+  max-width: 58%;
   margin: 0;
-  font: 300 clamp(0.82rem, 6.2cqi, 1.75rem)/1.42 var(--serif);
+  /* 5.4cqi: on a phone-sized ring the five or six lines stay inside the brush (6.2 crossed it); big rings hit the cap either way */
+  font: 300 clamp(0.82rem, 5.4cqi, 1.75rem)/1.42 var(--serif);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -1413,6 +1414,10 @@ body:has(main.scroll-page) .topbar {
   max-width: min(36rem, calc(100vw - 2 * var(--gutter)));
   text-align: center;
   text-wrap: balance;
+}
+/* a step's insight already sits in the foot (the next step's prompt comes after it): the pill rises above it */
+:root[data-part='2'] .scene-foot:has(> .scene-insight) > .scene-prompt {
+  bottom: calc(100% + 10px);
 }
 :root[data-part='2'] .scene-prompt[data-tone='wrong'] {
   color: var(--ink);

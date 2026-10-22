@@ -1355,13 +1355,16 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: 6px;
 }
 .p2q-paint {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  /* the water and hills fade into the paper at the sides and the foot, as the content scenes do: no boxed panel.
+     The painting is static (drawn once per size), so a mask here costs one raster, not one per frame */
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 82%, transparent);
+  mask-composite: intersect;
 }
 .p2q-bank {
   fill: var(--wash);
@@ -1404,7 +1407,7 @@
   align-items: center;
   gap: 4px 12px;
   min-height: 78px;
-  padding: 22px 3.4em 26px 2.2em; /* em, not %: a % here would be of the whole field; wide right: the face narrows there */
+  padding: 30px 3.4em 32px 2.2em; /* em, not %: a % here would be of the whole field; wide right: the face narrows there; tall: words clear of the moonlit rim */
   border: 0;
   background: none;
   color: var(--stone-text);
@@ -1523,7 +1526,7 @@
   padding-inline: 4px;
 }
 .p2q.tall .p2q-stone {
-  padding: 14px 2em 18px 1.6em;
+  padding: 20px 2.9em 22px 1.6em; /* the face curves in at the right: the words stop before it */
   font-size: 0.92rem;
 }
 .p2q.tall .p2q-q {

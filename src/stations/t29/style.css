@@ -2647,9 +2647,71 @@
 .t29d-fore {
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: 6%; /* review g10: the stake stands in the sand, clear of the frame's fade (at 0 the board floated like a chip) */
   z-index: 2;
   width: min(66%, 270px);
   translate: -50% 0;
   pointer-events: none;
 }
+
+/* review g10: at today the board's advice and the insight speak; the forecast on the page moves into "Chi tiết" */
+.t29b-page.is-mist .t29b-read { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
+.t29w-say { transition: opacity 0.6s ease, visibility 0s 0s; }
+.t29w-say.gone { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
+.t29r-voice.gone { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
+
+/* review g10 · 29-4 (wide): the month's moons across the sky — "when will it be full again?"; a heard voice lights its moon */
+.t29r-ph-disc {
+  fill: color-mix(in srgb, var(--moon) 6%, transparent);
+  stroke: var(--moon-rim);
+  stroke-width: 0.8;
+  opacity: 0.4;
+}
+.t29r-ph-lit {
+  fill: var(--moon);
+  opacity: 0.42;
+  transition: opacity 1.4s var(--ease);
+}
+:root[data-theme='light'] .t29r-ph-disc {
+  fill: color-mix(in srgb, var(--paper) 60%, transparent);
+  stroke: color-mix(in srgb, var(--ink-3) 45%, transparent);
+}
+:root[data-theme='light'] .t29r-ph-lit {
+  fill: color-mix(in srgb, var(--moon) 70%, var(--ink-3));
+}
+.t29r-ph-full .t29r-ph-disc {
+  stroke-dasharray: 3 5;
+  opacity: 0.6;
+}
+.t29r-ph-full .t29r-ph-lit {
+  opacity: 0.05; /* not risen yet: only its rim */
+}
+.t29r-ph-0 .t29r-ph-disc,
+.t29r-ph-1 .t29r-ph-disc,
+.t29r-ph-1 .t29r-ph-lit,
+.t29r-ph-full .t29r-ph-disc {
+  transition: opacity 1.4s var(--ease);
+}
+.t29r.sky-0 .t29r-ph-0 .t29r-ph-disc { opacity: 0.95; }
+.t29r.sky-1 .t29r-ph-1 .t29r-ph-lit { opacity: 0.85; }
+.t29r.sky-2 .t29r-ph-full .t29r-ph-lit { opacity: 0.55; }
+.t29r.sky-2 .t29r-ph-full .t29r-ph-disc { opacity: 1; }
+/* 29-4 phone: the near field under the picture, in the strip the insight takes later; it fades into the paper below */
+.t29r-fore {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  --t29-field: color-mix(in srgb, var(--paper-2) 52%, var(--rock-mid));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, #000 40%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, #000 40%, transparent);
+  mask-composite: intersect;
+}
+:root[data-theme='dark'] .t29r-fore { --t29-field: color-mix(in srgb, var(--paper-2) 74%, var(--rock-lo)); }
+.t29r-fore .t29r-field { fill: var(--t29-field); }
+.t29r-pebble { fill: var(--rock-mid); opacity: 0.55; }
+.t29r-fore-shade { fill: var(--umbra); opacity: 0.36; }

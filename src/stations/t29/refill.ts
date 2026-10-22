@@ -9,7 +9,7 @@ import { C } from './data'
 import { guide } from '../../ui/part2/guide'
 import { findTakeaway, foldedTakeaway } from '../../ui/part2/takeaway'
 import { t29Defs } from './figures'
-import { f1, P } from './rig'
+import { afterReading, f1, P } from './rig'
 
 const S = C.scenes.refill
 const DATA = S.perspectives as Perspectives
@@ -33,6 +33,23 @@ interface Geo {
   zones: [number, number][]
 }
 
+/** The near field under the picture on a phone (px W × band, from the picture's foot): trodden earth, grass tufts, a few
+ *  pebbles; nothing on a wide frame (the insight sits in the art there). */
+function foreStrip(el: SVGElement, W: number, top: number, band: number, tall: boolean) {
+  el.style.top = `${f1(top)}px`
+  if (!tall || band < 8) return void el.replaceChildren()
+  const r = rng(2999)
+  const hb = band + 30
+  el.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(hb)}`)
+  let peb = ''
+  for (let i = 0; i < 9; i++) peb += blob(W * (0.08 + r() * 0.84), hb * (0.2 + r() * 0.6), 3 + r() * 5, 2 + r() * 2.5, 2999 + i, 0.25, 8)
+  el.replaceChildren(
+    s('rect', { class: 't29r-field', x: 0, y: 0, width: f1(W), height: f1(hb) }),
+    s('rect', { class: 't29r-fore-shade', x: 0, y: 0, width: f1(W), height: f1(hb) }), // the dusk's tone at the picture's foot
+    s('path', { class: 't29r-pebble', d: peb }),
+    grass(W * 0.12, hb * 0.55, hb * 0.5, 3031), grass(W * 0.47, hb * 0.4, hb * 0.38, 3032), grass(W * 0.86, hb * 0.6, hb * 0.55, 3033))
+}
+
 function geo(W: number, H: number): Geo {
   const wide = W / H > 1.15
   if (wide) {
@@ -45,7 +62,7 @@ function geo(W: number, H: number): Geo {
     const tw = clamp(W * 0.27, 300, 400)
     return {
       W, H, wide, hz: H * 0.6,
-      moon: [W * 0.085, H * 0.15, clamp(H * 0.045, 18, 34)],
+      moon: [W * 0.085, H * 0.15, clamp(H * 0.055, 22, 42)],
       well: { cx, cy, rx, ry: rx * 0.3, hc: H * 0.1 },
       stones,
       text: stones.map((st) => ({ x: clamp(st.x - tw / 2, W * 0.2, W * 0.985 - tw), y: H * 0.05, w: tw })),
@@ -95,14 +112,21 @@ export function refillScene(): SceneDef {
       const layers = [back, far, near].map((svg, i) => h('div', { class: `t29r-layer t29r-l${i}` }, svg))
       layers[2].append(ring)
       const root = h('div', { class: 't29r', role: 'group', 'aria-label': S.art }, ...layers, voice)
-      ctx.art.append(root)
+      // phone: the field runs on below the picture into the strip kept for the insight (it is covered once that rises)
+      const fore = s('svg', { class: 't29r-fore', 'aria-hidden': 'true', preserveAspectRatio: 'none' })
+      ctx.art.append(root, fore)
       ctx.prompt(S.prompt)
       const stableH = stableHeight(ctx, [DATA.common])
       const heard = new Set<number>()
       let g: Geo | null = null
       // guide: a dot on each stone not yet heard; "Đã nghe 0/3" carved on the curb from the start (audit v3 29-4)
       const gd = guide(ctx)
-      const dots = stones.map((b) => gd.dot(b, { dir: [0, -1] }))
+      // one vermilion dot at a time: on the nearest stone not heard yet
+      const dots: ({ done(): void } | null)[] = stones.map((b, k) => (k === 0 ? gd.dot(b, { dir: [0, -1] }) : null))
+      const nextDot = () => {
+        const j = stones.findIndex((_, i) => !heard.has(i))
+        if (j >= 0 && !dots.some((d) => d)) dots[j] = gd.dot(stones[j], { dir: [0, -1] })
+      }
       const count = gd.count(S.countTpl, n, () => (g ? [g.well.cx, g.well.cy + g.well.ry + g.well.hc * 0.52] : [0, 0]))
       count.el.classList.add('t29r-count')
       // H7: the next stone not yet heard breathes
@@ -125,21 +149,28 @@ export function refillScene(): SceneDef {
         stones[k].setAttribute('aria-pressed', 'true')
         stones[k].classList.remove('is-invite')
         heard.add(k)
-        dots[k].done()
+        dots[k]?.done()
+        dots[k] = null
+        nextDot()
         count.set(heard.size)
         root.classList.add(`sky-${k}`)
         root.dataset.now = String(k)
         placeVoice()
         voice.replaceChildren(ctx.fact(st.view, 'p', 't29r-view'), h('p', { class: 't29r-who' }, `— ${st.who}`))
+        voice.classList.remove('gone')
         if (!voice.hasAttribute('aria-live')) voice.setAttribute('aria-live', 'polite')
         if (heard.size === n && !root.classList.contains('is-all')) {
           root.classList.add('is-all')
           count.done()
-          ctx.insight(DATA.common, S.insight as Fact)
-          ctx.chime('ok')
-          // the station's take-away card, folded on the field at the foot right, at the end of the station
-          const cards = C.takeaways.map((id) => findTakeaway(id)).filter((c) => !!c)
-          if (cards.length) root.append(h('div', { class: 't29r-take' }, foldedTakeaway(cards, ctx.onCleanup)))
+          // time to read the last voice, then it lifts and the insight is the one text block
+          afterReading(ctx, () => {
+            voice.classList.add('gone')
+            ctx.insight(DATA.common, S.insight as Fact)
+            ctx.chime('ok')
+            // the station's take-away card, folded on the field at the foot right, at the end of the station
+            const cards = C.takeaways.map((id) => findTakeaway(id)).filter((c) => !!c)
+            if (cards.length) root.append(h('div', { class: 't29r-take' }, foldedTakeaway(cards, ctx.onCleanup)))
+          })
         } else ctx.chime('soft')
       }
       function placeVoice() {
@@ -172,6 +203,7 @@ export function refillScene(): SceneDef {
         if (W < 60 || H < 60) return
         root.style.height = `${f1(H)}px`
         g = geo(W, H)
+        foreStrip(fore, W, H, ctx.art.clientHeight - H, !(W / H > 1.15))
         root.classList.toggle('tall', !g.wide)
         for (const svg of [back, far, near]) svg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
         g.stones.forEach((p, k) => {
@@ -264,12 +296,42 @@ function skyArt(g: Geo): SVGElement[] {
     mist(W * 0.5, hz - H * 0.02, W * 0.9, H * 0.3),
     moon(mx, my, mr, 2989, true),
     s('path', { class: 't29r-streak', d: streaks }),
+    ...(wide ? [phases(g)] : []),
     // the cloud bank the moon sinks behind (garden 10: the moon half hidden)
     s('path', { class: 't29r-bank', d: blob(mx + mr * 2.2, my + mr * 0.95, mr * 4.4, mr * 0.5, 2988, 0.18, 18) + blob(mx - mr * 0.6, my + mr * 1.45, mr * 3, mr * 0.34, 2987, 0.2, 14) }),
     dry,
     forming,
     wet,
   ]
+}
+
+/** "Bao giờ đầy lại?" written in the sky (a wide frame; a phone's sky holds the voices): the month's moons on a long arc
+ *  from tonight's, waning to a dark new moon over the drought (J.P. Morgan), a crescent growing over the fab (SK hynix),
+ *  a full moon not yet risen, only its rim, over the rain (IDC). Each heard voice lights its own moon. */
+function phases(g: Geo): SVGElement {
+  const { W, H, zones } = g
+  const [mx, my, mr] = g.moon
+  // lit fraction (−: waning, lit on the left; +: waxing, lit on the right) and where each moon sits along the arc
+  const F = [-0.7, -0.35, -0.08, 0, 0.18, 0.5, 1]
+  const X = [mx + mr * 3.4, mx + mr * 6.4, (zones[0][0] + zones[0][1]) * 0.5 - W * 0.06, (zones[0][0] + zones[0][1]) * 0.5 + W * 0.02,
+    (zones[1][0] + zones[1][1]) * 0.5 - W * 0.04, (zones[1][0] + zones[1][1]) * 0.5 + W * 0.04, (zones[2][0] + zones[2][1]) * 0.5]
+  const kids = F.map((f, k) => {
+    const x = X[k], t = (x - mx) / (W - mx)
+    // the moon's road across a month: down into the dark over the drought, climbing again toward the rain
+    // (kept under the voices, which are written at the top of the sky)
+    const y = k === F.length - 1 ? my + H * 0.17 : my + Math.sin(Math.PI * Math.min(1, t * 1.15)) * H * 0.17 + (k % 2 ? H * 0.012 : 0)
+    const r = k === F.length - 1 ? mr * 1.3 : mr * (0.36 + 0.3 * t)
+    const a = Math.abs(f), side = f < 0 ? 0 : 1 // waxing: the right limb lit
+    const tx = r * Math.abs(1 - 2 * a)
+    // the lit limb (half circle), back along the terminator (an ellipse: bulging out for a crescent, in for gibbous)
+    const lit = a === 0 ? '' : a === 1 ? `M${f1(x)} ${f1(y - r)}A${f1(r)} ${f1(r)} 0 1 1 ${f1(x)} ${f1(y + r)}A${f1(r)} ${f1(r)} 0 1 1 ${f1(x)} ${f1(y - r)}Z`
+      : `M${f1(x)} ${f1(y - r)}A${f1(r)} ${f1(r)} 0 0 ${side} ${f1(x)} ${f1(y + r)}A${f1(tx)} ${f1(r)} 0 0 ${a < 0.5 ? 1 - side : side} ${f1(x)} ${f1(y - r)}Z`
+    const who = k === 3 ? 0 : k === 5 ? 1 : k === F.length - 1 ? 2 : -1
+    return s('g', { class: `t29r-ph${who >= 0 ? ` t29r-ph-${who}` : ''}${k === F.length - 1 ? ' t29r-ph-full' : ''}` },
+      s('circle', { class: 't29r-ph-disc', cx: f1(x), cy: f1(y), r: f1(r) }),
+      lit ? s('path', { class: 't29r-ph-lit', d: lit }) : null)
+  })
+  return s('g', { class: 't29r-phases' }, ...kids)
 }
 
 /** The far field: ink hills on the horizon (the middle one carries the fab, the left ones waver in the heat), the dry plain

@@ -86,7 +86,7 @@ export function sortScene(ctx: SceneCtx) {
   frame.append(inner)
   ctx.art.append(frame)
   const LIFT = 0.5 // how far the diorama is slid up, as a share of the frame's (stable) height
-  const bw = tall ? 0.14 : 0.31, bx = tall ? 0.17 : 0.17
+  const bw = tall ? 0.19 : 0.31, bx = tall ? 0.2 : 0.17 // tall: bigger baskets fill the near ground
   const re = (i: number) => queueMicrotask(() => d.props[i].append(bins[i], tags[i])) // the diorama redraws its props on resize
   const d = diorama(ctx, inner, {
     seed: 26,

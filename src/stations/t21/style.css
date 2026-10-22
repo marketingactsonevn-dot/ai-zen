@@ -190,31 +190,11 @@
   transform: rotate(-7deg);
   opacity: 0.92;
 }
-.t21s.port .t21s-board { width: 112px; height: 100px; padding: 8px 8px 0; }
+.t21s.port .t21s-board { width: 104px; height: 100px; padding: 8px 7px 0; overflow-wrap: anywhere; }
 .t21s.port .t21s-label,
-.t21s.port .t21s-note { font-size: 11px; }
+.t21s.port .t21s-note { font-size: 10.5px; }
 .t21s.port .t21s-time { font-size: 25px; }
 .t21s.port .t21s-seal { width: 16px; height: 18px; margin-left: 5px; }
-/* the three facts: in the sky band on wide screens (a breath of paper-mist behind them), in the foot band on phones */
-.t21s-facts {
-  position: absolute;
-  top: 0;
-  right: calc(var(--gutter) + 0.5%);
-  width: min(27rem, 33%);
-  margin: 0;
-  padding: 14px 20px 18px;
-  list-style: none;
-  opacity: 0;
-  visibility: hidden;
-  font: 300 clamp(0.95rem, 1.2vw, 1.06rem) / 1.45 var(--serif);
-  color: var(--ink);
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 78%, transparent) 62%, transparent);
-  text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper);
-  transition: opacity 1s var(--ease) 0.9s, visibility 0s 0.9s;
-}
-.t21s-facts li + li { margin-top: 0.55em; }
-.t21s.shown .t21s-facts { opacity: 1; visibility: visible; }
-.t21s.port .t21s-facts { top: auto; bottom: 0; left: var(--gutter); right: var(--gutter); width: auto; padding: 10px 0 4px; font-size: 0.9rem; background: none; }
 
 /* ── teacup (teacup.ts): macro at the stone tea table; the set is one scaled SVG that bleeds past the gutters, words and
    slips stay unscaled ── */

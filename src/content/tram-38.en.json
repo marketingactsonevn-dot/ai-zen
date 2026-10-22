@@ -19,7 +19,7 @@
       "art": "Four water vessels along the edge of a wooden veranda as the moon sets: a celadon tea bowl, a split-bamboo trough, a bronze basin and a stone tsukubai; each holds a round moon in its water, and before each lies a small stone carved with the name of who defines it. Touch a vessel and more water is poured in; the surface ripples, stills, and the moon in it takes the shape of that definition: a coin with a square hole, a ladder, a ten-spoke wheel, a council's seal. A paper strip hung below the vessel says who says what, and one veil of mist lifts from the garden. With all four, four threads of moonlight join the same moon to the four waters.",
       "legend": "AGI: AI as broadly capable as a person. Four groups measure it with four different rulers.",
       "prompt": "Touch each name stone to pour the water",
-      "next": "Touch the other stones ({n}/{total})",
+      "next": "Touch the next name stone ({n}/{total})",
       "group": "Four definitions of AGI",
       "stoneAria": "Definition by {who}",
       "names": [
@@ -237,6 +237,7 @@
       ],
       "mistsLabel": "Three slips: what people are guessing",
       "mistPrompt": "Touch the mist on the paths: what people are guessing",
+      "more": "Move another lever: find a different garden",
       "mists": [
         {
           "who": "AI 2027 · Kokotajlo et al., Apr 2025",

@@ -124,6 +124,9 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
     strip.setAttribute('transform', `translate(${f1(slide)} 0)`)
     reflG.setAttribute('transform', `translate(${f1(slide / G.kFar)} 0)`)
     back.style.transform = `translateY(${f1(-down * G.H * 0.5)}px)`
+    // one vermilion dot at a time (art direction): on the first stone not heard that stands well inside the frame
+    // (on a phone the near stone is cropped by the corner), else the first not heard
+    let dotK = -1, firstK = -1
     stones.forEach((b, k) => {
       const [x, y, sc] = project([Rb + Math.cos(theta(k)) * Rs, Rb + Math.sin(theta(k)) * Rs], o)
       const bw = parseFloat(b.style.width) || 92
@@ -138,7 +141,13 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
       const a = theta(k) + phi
       b.style.setProperty('--refl', clamp((-Math.sin(a) - 0.25) / 0.5, 0, 1).toFixed(2))
       b.classList.toggle('is-near', sc > 1.5)
+      if (!b.hasAttribute('data-heard')) {
+        if (firstK < 0) firstK = k
+        if (dotK < 0 && x > W * 0.12 && x < W * 0.88) dotK = k
+      }
     })
+    const on = dotK < 0 ? firstK : dotK
+    stones.forEach((b, k) => b.classList.toggle('t25o-dot-on', k === on))
   }
 
   // ── one loop: walking (eased toward the stop) and rising (once all are heard); asleep when there
@@ -204,9 +213,9 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
     if (W < 40 || H < 40) return
     const land = W / H > 1.05
     // a big pond, its near bank in front of us (the slab lies there), the stone we stand behind looms over it, the far one is small
-    const Rp = land ? Math.min(W * 0.27, H * 0.64) : Math.min(W * 0.42, H * 0.27)
+    const Rp = land ? Math.min(W * 0.27, H * 0.64) : Math.min(W * 0.45, H * 0.29) // phone: the pond fills more of the frame
     const Rs = Rp * 1.24, Rb = Rp * 1.75
-    const cx = W * (land ? 0.54 : 0.5), cy = H * (land ? 0.41 : 0.45)
+    const cx = W * (land ? 0.54 : 0.5), cy = H * (land ? 0.41 : 0.47)
     const P = Rs * 1.9, py = H * 0.26
     // from straight above the circle of stones must fit: pull the ground back by tz, and bring its centre down to the
     // middle of the frame under the question (lift, in pre-perspective px)

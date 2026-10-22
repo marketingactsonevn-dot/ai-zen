@@ -505,9 +505,11 @@ export function vibeScene(ctx: SceneCtx) {
         s('path', { class: 't36v-tie', d: ties })),
       // the depth stake: bamboo, its top above the water, its foot down on the bed (seen through the water)
       s('g', { class: 't36v-stake2' },
-        s('path', { class: 't36v-spole', d: `M${f1(cx + rx * 0.8 - 2.5)} ${f1(cy - ry * 0.3)}h5V${f1(cy - ry * 0.08)}h-5Z` }),
-        s('path', { class: 't36v-spole t36v-under', d: `M${f1(cx + rx * 0.8 - 2.2)} ${f1(cy - ry * 0.08)}h4.4V${f1(cy + ry * 0.36)}h-4.4Z` }),
-        s('ellipse', { class: 't36v-swl', cx: f1(cx + rx * 0.8), cy: f1(cy - ry * 0.08), rx: 9, ry: 2.4 }),
+        // (a thick culm with a slant-cut top and nodes, so it reads as a bamboo pole in the water, not a slider track)
+        s('path', { class: 't36v-spole', d: `M${f1(cx + rx * 0.8 - 4.5)} ${f1(cy - ry * 0.27)}L${f1(cx + rx * 0.8 + 4.5)} ${f1(cy - ry * 0.32)}V${f1(cy - ry * 0.08)}h-9Z` }),
+        s('path', { class: 't36v-spole t36v-under', d: `M${f1(cx + rx * 0.8 - 4)} ${f1(cy - ry * 0.08)}h8V${f1(cy + ry * 0.36)}h-8Z` }),
+        s('path', { class: 't36v-snode', d: [0.2, 0.13, 0.02, 0.14, 0.26].map((v, j) => `M${f1(cx + rx * 0.8 - 5)} ${f1(cy + (j < 2 ? -v : v) * ry)}h10`).join('') }),
+        s('ellipse', { class: 't36v-swl', cx: f1(cx + rx * 0.8), cy: f1(cy - ry * 0.08), rx: 14, ry: 3.4 }),
         s('path', { class: 't36v-snotch', d: `M${f1(cx + rx * 0.8 - 5)} ${f1(cy - ry * 0.08)}h10M${f1(cx + rx * 0.8 - 5)} ${f1(cy + ry * 0.36)}h10` })),
       s('g', { class: 't36v-lantern' },
         s('ellipse', { cx: f1(lx), cy: f1(ly), rx: f1(lr * 4), ry: f1(lr * 2.2), fill: 'url(#t36v-warm)' }),

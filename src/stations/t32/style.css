@@ -718,6 +718,10 @@
   opacity: 0.3;
   transition: opacity 0.8s var(--ease);
 }
+/* one block of words at a time: the last weight's reason folds to its name, the job slip fades back for the insight */
+.t32s.is-done .t32s-tag span { display: none; }
+.t32s.is-done .t32s-tag { padding-bottom: 6px; }
+.t32s.is-done .t32s-job { opacity: 0.35; transition: opacity 0.8s var(--ease) 0.4s; }
 
 /* ── Scene 3: three lamps on a shelf in the dark (canvas light map + DOM hit areas, plaques, the words on the lit wall) ── */
 .t32l-lamp {
@@ -1215,9 +1219,10 @@
   width: var(--lw, 150px);
   max-width: none;
   height: var(--lh, 40px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  /* block, not flex: the "Mái · " prefix (::before) must flow in the same line box as the step, not stand as a column */
+  display: block;
+  align-content: center;
+  text-align: center;
   color: color-mix(in srgb, var(--ink) 88%, var(--rock-lo));
   font-size: 0.8rem;
   line-height: 1.2;
@@ -1595,7 +1600,8 @@
 }
 .t32x-margin {
   margin: 0;
-  color: color-mix(in srgb, var(--vermilion) 85%, var(--umbra));
+  /* the teacher's note in sumi: the one vermilion point is the dot on the name slip to drag */
+  color: color-mix(in srgb, var(--x-ink) 80%, var(--x-washi));
   font: italic 400 0.86rem/1.4 var(--serif);
   rotate: -1deg;
 }
@@ -1616,7 +1622,7 @@
   display: inline-block;
   min-width: 6.5em;
   min-height: 1.4em;
-  border-bottom: 2px dashed color-mix(in srgb, var(--vermilion) 70%, transparent);
+  border-bottom: 2px dashed color-mix(in srgb, var(--x-ink) 60%, transparent);
 }
 .t32x-blank.filled {
   min-width: 0;
@@ -1689,7 +1695,7 @@
   /* a plank of pale wood lying on the board: grain, a darker edge toward us, its contact shadow */
   background:
     repeating-linear-gradient(176deg, color-mix(in srgb, var(--umbra) 9%, transparent) 0 1px, transparent 1px 6px),
-    linear-gradient(180deg, color-mix(in srgb, var(--step-hi) 85%, var(--lantern)), color-mix(in srgb, var(--step-mid) 80%, var(--lantern)));
+    var(--t32-grain), var(--t32-wood); /* the house wood (as the shelf's tags), not a grey chip */
   box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--step-lo) 85%, var(--umbra)), 0 5px 7px -3px color-mix(in srgb, var(--umbra) 70%, transparent);
   color: color-mix(in srgb, var(--umbra) 85%, var(--wash));
   text-align: left;
@@ -1804,3 +1810,11 @@
   writing-mode: horizontal-tb;
   clip-path: none;
 }
+/* a phone: once a bundle lies on the table its tag says the size; the apron's words would run into the "16 GB" plank */
+.t32t.tall[data-fit] .t32t-apron { opacity: 0; transition: opacity 0.5s var(--ease); }
+
+/* a desk: the line is the hero of the scroll — written big enough to fill the sheet, not a footnote in its middle */
+.t32x:not(.tall) .t32x-sheet { gap: 26px; padding-left: 26px; padding-right: 26px; }
+.t32x:not(.tall) .t32x-margin { font-size: 1.08rem; }
+.t32x:not(.tall) .t32x-cmd { font-size: 1.75rem; }
+.t32x:not(.tall) .t32x-chat { font-size: 1.1rem; }

@@ -76,7 +76,12 @@ export function lanternScene(ctx: SceneCtx) {
   function* draw(W: number, H: number) {
     box = { W, H }
     root.style.height = `${f1(H)}px`
-    for (const L of [sky, far, river, fore]) L.svg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
+    for (const L of [sky, far, river]) L.svg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
+    // the bridge plane runs on down through the strip kept for the insight (to the art's foot): the deck fills it until
+    // the insight comes, then fades (a phone's insight sits there)
+    const below = Math.max(0, Math.round(ctx.art.clientHeight - H))
+    fore.svg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H + below)}`)
+    fore.svg.style.height = `${f1(H + below)}px`
     const wide = W > H
     const r = rng(2201)
     const yh = H * (wide ? 0.22 : 0.22) // the horizon: high on a wide screen, so the river's far reach fills the top third
@@ -340,7 +345,7 @@ export function lanternScene(ctx: SceneCtx) {
       s('path', { class: 'g8l2-rail', d: `M-20 ${f1(ry0)}L${f1(W + 20)} ${f1(ry0)}L${f1(W + 20)} ${f1(ry0 + bt)}L-20 ${f1(ry0 + bt)}Z`, fill: 'url(#g8l2-wood)' }),
       s('path', { class: 'g8l2-rail-under', d: `M-20 ${f1(ry0 + bt)}L${f1(W + 20)} ${f1(ry0 + bt)}L${f1(W + 20)} ${f1(ry0 + bt * 1.25)}L-20 ${f1(ry0 + bt * 1.25)}Z` }),
       // the lower rail (nuki) and the deck's edge below it, the river glimpsed between them
-      s('path', { class: 'g8l2-rail', d: `M-20 ${f1(ry0 + bt * 1.9)}L${f1(W + 20)} ${f1(ry0 + bt * 1.9)}L${f1(W + 20)} ${f1(ry0 + bt * 2.4)}L-20 ${f1(ry0 + bt * 2.4)}ZM-20 ${f1(ry0 + bt * 3.1)}L${f1(W + 20)} ${f1(ry0 + bt * 3.1)}L${f1(W + 20)} ${f1(foot)}L-20 ${f1(foot)}Z`, fill: 'url(#g8l2-wood)' }),
+      s('path', { class: 'g8l2-rail g8l2-deck', d: `M-20 ${f1(ry0 + bt * 1.9)}L${f1(W + 20)} ${f1(ry0 + bt * 1.9)}L${f1(W + 20)} ${f1(ry0 + bt * 2.4)}L-20 ${f1(ry0 + bt * 2.4)}ZM-20 ${f1(ry0 + bt * 3.1)}L${f1(W + 20)} ${f1(ry0 + bt * 3.1)}L${f1(W + 20)} ${f1(foot)}L-20 ${f1(foot)}Z`, fill: 'url(#g8l2-wood)' }),
       s('path', { class: 'g8l2-rail-hi', d: stroke([[-20, ry0 + bt * 1.9 + 1], [W + 20, ry0 + bt * 1.9 + 1]], 1.4, 0.02, 0.02, 0.4) + stroke([[-20, ry0 + bt * 3.1 + 1], [W + 20, ry0 + bt * 3.1 + 1]], 1.6, 0.02, 0.02, 0.4) }),
       s('path', { class: 'g8l2-grain', d: grain }),
       s('path', { class: 'g8l2-grain hi', d: grainHi }),

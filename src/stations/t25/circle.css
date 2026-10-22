@@ -172,6 +172,10 @@
 .t25o.is-heard-2 .p2c-stone:nth-child(3) .t25o-vdot,
 .t25o.is-heard-3 .p2c-stone:nth-child(4) .t25o-vdot,
 .t25o.is-all .t25o-vdot { opacity: 0; }
+/* one vermilion dot at a time (art direction): only the stone the walk picks (t25o-dot-on, circle.ts) carries it */
+.t25o .p2c-stone:not(.t25o-dot-on) .t25o-vdot { opacity: 0; }
+/* far stones are small on a phone: the touch area reaches ~10 screen px past the stone whatever its scale */
+.t25o .p2c-stone::before { content: ''; position: absolute; inset: calc(-10px * var(--inv, 1)); }
 :root[data-theme='dark'] .t25o-stance { fill: var(--moon); stroke: color-mix(in srgb, #000 55%, transparent); }
 .t25o.is-all .t25o-stance { opacity: calc(1 - var(--down, 0)); }
 .t25o-mossdot { fill: var(--moss-a); opacity: 0; transition: opacity 1s; }

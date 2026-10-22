@@ -314,15 +314,26 @@ function rafters(w: number, L: number, B: number, onBeam: number) {
     s('path', { class: 't33h-moonlit', d: lit }))
 }
 
-/** Crossed ridge sticks (karasu-odori) standing along the ridge (px w × hh, feet at the bottom). */
+/** What rides the ridge (px w × hh, the ridge's top at the bottom): katsuogi, short round logs laid across it at even
+ *  spacing, each resting on the ridge with a dark seat; at the two gable ends the bargeboards run on past the ridge
+ *  and cross (chigi), rising from the ridge's ends — nothing stands free above the roof. */
 function chigi(w: number, hh: number, B: number) {
-  let d = '', lit = ''
-  const lw = Math.max(3, B * 0.055)
-  for (let x = B * 0.5; x < w - B * 0.3; x += B * 0.8) {
-    d += stroke([[x - hh * 0.42, hh], [x + hh * 0.36, hh * 0.1]], lw, 0.02, 0.15, 0.7) + stroke([[x + hh * 0.42, hh], [x - hh * 0.36, hh * 0.1]], lw, 0.02, 0.15, 0.7)
-    lit += stroke([[x - hh * 0.42 - lw * 0.3, hh - 1], [x + hh * 0.36 - lw * 0.3, hh * 0.1]], lw * 0.25, 0.1, 0.3, 0.2)
+  let d = '', lit = '', seat = ''
+  const lw = Math.max(3, B * 0.05)
+  const lr = Math.max(3, hh * 0.24), lh = lr * 1.5 // log radius (end on) and its length seen from the front
+  const ends = [B * 0.16, w - B * 0.16]
+  for (const x of ends) {
+    // the crossed boards: their feet sit on the ridge's end, the tips part above it
+    d += stroke([[x - hh * 0.1, hh], [x + hh * 0.42, hh * 0.05]], lw, 0.02, 0.15, 0.7) + stroke([[x + hh * 0.1, hh], [x - hh * 0.42, hh * 0.05]], lw, 0.02, 0.15, 0.7)
   }
-  return svg(w, hh, s('path', { class: 't33h-chigi', d, filter: 'url(#ink-rough)' }), s('path', { class: 't33h-moonlit', d: lit }))
+  const n = Math.max(3, Math.round((w - B * 0.9) / (B * 0.7)))
+  for (let i = 0; i < n; i++) {
+    const x = B * 0.45 + ((w - B * 0.9) * (i + 0.5)) / n
+    d += `M${f1(x - lh)} ${f1(hh)}V${f1(hh - lr)}Q${f1(x - lh)} ${f1(hh - 2 * lr)} ${f1(x - lh + lr)} ${f1(hh - 2 * lr)}H${f1(x + lh - lr)}Q${f1(x + lh)} ${f1(hh - 2 * lr)} ${f1(x + lh)} ${f1(hh - lr)}V${f1(hh)}Z`
+    seat += rect(x - lh - 1, hh - 2, lh * 2 + 2, 2)
+    lit += stroke([[x - lh + lr * 0.6, hh - 2 * lr + 1.2], [x + lh - lr * 0.6, hh - 2 * lr + 1.2]], Math.max(1, lr * 0.3), 0.2, 0.3, 0.2)
+  }
+  return svg(w, hh, s('path', { class: 't33h-chigi', d, filter: 'url(#ink-rough)' }), s('path', { class: 't33h-seat', d: seat }), s('path', { class: 't33h-moonlit', d: lit }))
 }
 
 /** The thatch cut through (front view, px w × th): the section of the near half — cut straw ends in layers, a dark core, the underside. */
@@ -460,8 +471,6 @@ export function houseScene(ctx: SceneCtx) {
   const low = ctx.quality === 'low'
   const lit = new Set<number>()
   const reading = live('t33h-read')
-  const note = ctx.fact(K.note as Fact, 'p', 't33h-note t33-ink')
-  note.hidden = true
   const short = (k: number) => K.rooms[k].name.split(/\s*=\s*/)
   const night = s('svg', { class: 't33-night t33h-night', 'aria-hidden': 'true' })
   const cam = h('div', { class: 't33h-cam' })
@@ -472,7 +481,7 @@ export function houseScene(ctx: SceneCtx) {
     night, stage, fog,
     h('p', { class: 'visually-hidden' }, K.art),
     h('p', { class: 'visually-hidden', id: turnId }, K.turnAria),
-    h('div', { class: 't33h-foot' }, reading, note))
+    h('div', { class: 't33h-foot' }, reading))
   ctx.art.append(root)
   ctx.prompt(K.prompt)
   // guide: a dot on the next bay's lantern, the count of lit bays, a curved ink arrow under the plinth (turn me) until the first turn
@@ -515,7 +524,7 @@ export function houseScene(ctx: SceneCtx) {
     const mobile = W0 < 640
     const side = mobile ? 0.3 : 1.1
     // the house fills ~58% of a desk's width (audit 33-4: it was 30%), the whole width of a phone
-    const B = Math.round(Math.min((W0 * (mobile ? 0.84 : 0.54)) / 5, H0 * (mobile ? 0.16 : 0.175)))
+    const B = Math.round(Math.min((W0 * (mobile ? 0.84 : 0.62)) / 5, H0 * (mobile ? 0.16 : 0.19)))
     if (first && mobile) {
       // a phone looks from higher and turned a little more square-on: the house stands taller in the frame, margins at the sides
       view.yaw = tgt.yaw = 10
@@ -530,13 +539,14 @@ export function houseScene(ctx: SceneCtx) {
     const gb = Hr - (D / 2) * (dy / dz) // = 0: no gap between the roof and the back wall
     const camX = W0 * (mobile ? 0.5 : 0.42)
     // a phone sets the house lower, its garden running on below it, and writes the bay's line in the sky above
-    geo = { B, cy: H0 * (mobile ? 0.5 : 0.47), lift: B * 0.62, countAt: [0, 0], turnAt: [0, 0] }
+    geo = { B, cy: H0 * (mobile ? 0.5 : 0.48), lift: B * 0.62, countAt: [0, 0], turnAt: [0, 0] }
     root.style.setProperty('--camx', `${f1(camX)}px`)
     /** under the plinth's front edge (measured once the model is built, at the home view): the count, then the bay's line */
     const foot = (bottom: number) => {
-      geo.countAt = mobile ? [camX, H0 * 0.05] : [camX, bottom + 12]
+      // desk: the count is carved in the sand along the plinth's front edge, the bay's line just under it — both clear of the foot
+      geo.countAt = mobile ? [camX, H0 * 0.05] : [camX, bottom - 22]
       geo.turnAt = [camX + W * (mobile ? 0.36 : 0.52), bottom - B * (mobile ? 0.1 : 0.3)]
-      root.style.setProperty('--foot', `${f1(mobile ? H0 * 0.05 + 20 : bottom + 30)}px`)
+      root.style.setProperty('--foot', `${f1(mobile ? H0 * 0.05 + 20 : bottom + 4)}px`)
       g.refresh()
     }
     root.style.setProperty('--B', `${B}px`)
@@ -680,7 +690,7 @@ export function houseScene(ctx: SceneCtx) {
           s('path', { class: 't33h-seam', d: Array.from({ length: Math.round(rlen / (B * 0.3)) }, (_, i) => stroke([[(i + 0.5) * B * 0.3, rh * 0.3], [(i + 0.5) * B * 0.3, rh]], Math.max(1.6, B * 0.025), 0.1, 0.1, 0.6)).join('') }),
           s('path', { class: 't33h-moonlit', d: stroke([[B * 0.1, 1.5], [rlen * 0.55, 1.5]], Math.max(1.4, B * 0.022), 0.1, 0.4, 0.2) }))]),
         plane('t33h-ridge', rlen, th + 0.1 * B, [0, yR - th + 2, zc - (th + 0.1 * B) / 2 + 0.04 * B], FLAT, UP, [svg(rlen, th + 0.1 * B, s('rect', { class: 't33h-ridgef', width: f1(rlen), height: f1(th + 0.1 * B) }))]),
-        plane('t33h-chigiw', rlen, 0.2 * B, [0, yR - th - rh - 0.1 * B + 4, zc], '', null, [chigi(rlen, 0.2 * B, B)]))
+        plane('t33h-chigiw', rlen, 0.2 * B, [0, yR - th - rh - 0.1 * B + 3, zc + 0.04 * B], '', null, [chigi(rlen, 0.2 * B, B)]))
       yield
       // what each bay holds
       const hookH = Hw + 0.3 * B
@@ -830,7 +840,6 @@ export function houseScene(ctx: SceneCtx) {
     root.classList.add(`on-${i}`)
     root.dataset.cur = String(i)
     const st = (r as { station?: number }).station
-    note.hidden = true
     reading.say(h('p', { class: 't33h-slip t33-ink' },
       h('b', { class: 't33h-name' }, r.name), ' — ', h('span', { class: 't33h-what' }, r.what),
       st ? h('a', { class: 't33h-link', href: `#/tram/${st}` }, fill(K.seeStation, { n: st })) : null))
@@ -841,9 +850,12 @@ export function houseScene(ctx: SceneCtx) {
     pointNext()
     if (lit.size === K.rooms.length) {
       root.classList.add('all')
-      ctx.insight(K.insight as Fact, K.detail as Fact)
-      // after the thread has run: the moth settles on the notebooks, then the recipes; its warning takes the bay's line
-      const steps: [number, () => void][] = [[low || ctx.reduced ? 0 : 2600, () => root.classList.add('moth1')], [low || ctx.reduced ? 0 : 2200, () => root.classList.add('moth2')], [low || ctx.reduced ? 0 : 1600, () => (reading.say(''), (note.hidden = false))]]
+      // one block of words at a time: the bay's line gives way to the insight; the moth's warning (Koi Security's count)
+      // waits under the insight's details instead of a second block under the plinth
+      reading.say('')
+      ctx.insight(K.insight as Fact, [K.detail as Fact, K.note as Fact])
+      // after the thread has run: the moth settles on the notebooks, then the recipes
+      const steps: [number, () => void][] = [[low || ctx.reduced ? 0 : 2600, () => root.classList.add('moth1')], [low || ctx.reduced ? 0 : 2200, () => root.classList.add('moth2')]]
       let t = 0
       for (const [dt, fn] of steps) {
         t += dt

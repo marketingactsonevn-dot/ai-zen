@@ -258,8 +258,10 @@
   text-align: right;
 }
 :root[data-theme='dark'] .t36c-count {
-  color: color-mix(in srgb, var(--umbra) 85%, var(--lantern));
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--lantern) 40%, transparent);
+  /* carved into the dark tray front: a pale groove lit by the lamp (it was dark on dark, unreadable) */
+  color: color-mix(in srgb, var(--lantern) 62%, var(--moon));
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.55);
+  opacity: 0.85;
 }
 /* the checkpoint pebbles: they drop into their hollow */
 .t36c-peb {

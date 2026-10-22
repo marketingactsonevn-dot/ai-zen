@@ -512,7 +512,7 @@
 /* portrait: smaller words; the caption under the count at the top of the sky */
 .t25c:not(.land) .t25c-cap { left: 22%; right: 22%; top: 7%; max-width: none; text-align: center; }
 .t25c:not(.land) .t25c-board p { max-width: 10.5em; font-size: 12.5px; }
-.t25c:not(.land) .t25c-strip p { font-size: 12px; padding-inline: 1.1em; }
+.t25c:not(.land) .t25c-strip p { font-size: 11px; line-height: 1.3; padding-inline: 0.7em; }
 .t25c:not(.land) .t25c-note { font-size: 11.5px; }
 .t25c:not(.land) .t25c-lantern > .t25c-post { height: 52px; width: 18px; }
 .t25c:not(.land) .t25c-lhead { width: 56px; height: 46px; }

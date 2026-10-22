@@ -52,12 +52,14 @@ export function diaryScene(ctx: SceneCtx) {
     const wide = W / H >= 1.05
     const Hp = wide ? H : H * 0.84 // on a phone the data line goes under the painting
     const hz = Hp * (wide ? 0.4 : 0.34)
-    // a desk keeps the bank at the lower left clear for the insight (text zone bl)
-    const cx = W * (wide ? 0.5 : 0.5), cy = Hp * (wide ? 0.6 : 0.6), rx = W * (wide ? 0.37 : 0.48), ry = Hp * (wide ? 0.15 : 0.13)
+    // a desk keeps the bank at the lower left clear for the insight (text zone bl); the pond and diary a size larger so
+    // the water reaches the lower fifth (the meadow under it was bare). The near bank runs to the frame's foot on a phone
+    // too, under the data line (a bare paper band before)
+    const cx = W * (wide ? 0.5 : 0.5), cy = Hp * (wide ? 0.62 : 0.6), rx = W * (wide ? 0.4 : 0.48), ry = Hp * (wide ? 0.18 : 0.13)
     Object.assign(G, {
       W, H, Hp, wide, cx, cy, rx, ry, hz,
       // the diary big in the middle of the water (its reflection right under it), the stele in the right third
-      bx: W * (wide ? 0.47 : 0.47), by: cy - ry * 0.12, pw: W * (wide ? 0.19 : 0.37), ph: Hp * (wide ? 0.31 : 0.25),
+      bx: W * (wide ? 0.47 : 0.47), by: cy - ry * 0.12, pw: W * (wide ? 0.21 : 0.37), ph: Hp * (wide ? 0.34 : 0.25),
       st: { x: W * (wide ? 0.84 : 0.83), y: Hp * (wide ? 0.93 : 0.92), h: Hp * (wide ? 0.42 : 0.31) },
       mx: W * (wide ? 0.66 : 0.88), home: [W * (wide ? 0.13 : 0.13), Hp * (wide ? 0.86 : 0.9)],
     })
@@ -76,7 +78,8 @@ export function diaryScene(ctx: SceneCtx) {
     const fs = Math.max(12.5, Math.min(17, pw * 0.07))
     Object.assign(text.style, { left: `${f1(bx + pw * 0.14)}px`, top: `${f1(by - ph * 0.86)}px`, width: `${f1(pw * 0.72)}px`, fontSize: `${f1(fs)}px` })
     Object.assign(flip.style, { left: `${f1(bx + pw * 0.9 - 30)}px`, top: `${f1(by - ph * 0.14 - 30)}px` })
-    Object.assign(stele.style, { left: `${f1(st.x - sw * 0.36)}px`, top: `${f1(st.y - st.h * 0.7)}px`, width: `${f1(sw * 0.72)}px` })
+    // a phone: lower and narrower, where the leaning stone's face is wide enough for the carved words
+    Object.assign(stele.style, { left: `${f1(st.x - sw * (wide ? 0.36 : 0.33))}px`, top: `${f1(st.y - st.h * (wide ? 0.7 : 0.58))}px`, width: `${f1(sw * (wide ? 0.72 : 0.64))}px` })
     const at = hinted ? bed() : G.home
     Object.assign(pebble.style, { left: `${f1(at[0])}px`, top: `${f1(at[1])}px`, translate: '' })
     if (wide) Object.assign(data.style, { left: '', right: '14px', top: '10px', width: `${f1(Math.min(360, W * 0.27))}px` })
@@ -87,7 +90,7 @@ export function diaryScene(ctx: SceneCtx) {
 
   /** Sky and moon, far ranges and bank, the pond with its glints and moon road, the near bank and its grasses, the stele. */
   function paint() {
-    const { W, Hp, cx, cy, rx, ry, hz, st, mx } = G
+    const { W, H, Hp, cx, cy, rx, ry, hz, st, mx } = G
     const r = rng(2552)
     let rip = ''
     for (let k = 0; k < 9; k++) {
@@ -100,7 +103,7 @@ export function diaryScene(ctx: SceneCtx) {
       }
     }
     const water = blob(cx, cy, rx, ry, 2553, 0.03, 36)
-    const nearBank = `M${f1(-W * 0.05)} ${f1(cy + ry * 0.4)}Q${f1(cx - rx * 0.7)} ${f1(cy + ry * 1.35)} ${f1(cx)} ${f1(cy + ry * 1.18)}Q${f1(cx + rx * 0.75)} ${f1(cy + ry * 1.1)} ${f1(W * 1.05)} ${f1(cy + ry * 0.3)}L${f1(W * 1.05)} ${f1(Hp * 1.05)}L${f1(-W * 0.05)} ${f1(Hp * 1.05)}Z`
+    const nearBank = `M${f1(-W * 0.05)} ${f1(cy + ry * 0.4)}Q${f1(cx - rx * 0.7)} ${f1(cy + ry * 1.35)} ${f1(cx)} ${f1(cy + ry * 1.18)}Q${f1(cx + rx * 0.75)} ${f1(cy + ry * 1.1)} ${f1(W * 1.05)} ${f1(cy + ry * 0.3)}L${f1(W * 1.05)} ${f1(H * 1.05)}L${f1(-W * 0.05)} ${f1(H * 1.05)}Z`
     // grass: a low fringe all along the pond's near edge, clumps at the bank's corners (no stray blades in mid air)
     let fringe = ''
     for (let i = 0; i < 70; i++) {
@@ -304,7 +307,10 @@ export function diaryScene(ctx: SceneCtx) {
     target.lift(false)
     const dx = e.clientX - x0, dy = e.clientY - y0
     const [tx, ty] = bed()
-    if (moved < 8 || Math.hypot(G.home[0] + dx - tx, G.home[1] + dy - ty) < Math.max(70, G.pw * 0.5)) return hint()
+    // generous: anywhere in an ellipse a little wider than the dashed ring (150 × 50) counts; the round 70 px refused the
+    // ring's own left and right ends
+    const ex = (G.home[0] + dx - tx) / Math.max(110, G.pw * 0.6), ey = (G.home[1] + dy - ty) / 70
+    if (moved < 8 || ex * ex + ey * ey < 1) return hint()
     pebble.style.translate = ''
     g.wrong(K.pebbleWrong, pebble)
   }

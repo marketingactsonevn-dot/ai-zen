@@ -57,6 +57,12 @@ export const circleScene: SceneDef = {
     const pools = Array.from({ length: n }, () => h('i', { class: 't23c-pool' }))
     const dots = Array.from({ length: 12 }, () => h('i', { class: 't23c-dot' }))
     const heard = new Set<number>()
+    // one vermilion focus at a time: only the first stone not heard yet shows its dot, moving on after each
+    const markNext = () => {
+      let next = -1
+      for (let k = 0; k < stones.length; k++) if (!heard.has(k)) { next = k; break }
+      stones.forEach((st, k) => st.el.querySelector('.t23c-mark')?.classList.toggle('out', k !== next))
+    }
     let pal = readPal()
 
     // ── the turn: angle of stone k on the top, its place, size, light; the buttons, the pools of light follow
@@ -130,17 +136,17 @@ export const circleScene: SceneDef = {
     // the hidden gesture made visible: a faint curved ink arrow along the front of the rim (gone after the first turn)
     const arrow = s('svg', { class: 't23c-arrow', 'aria-hidden': 'true' })
     // the washi still rolled up on the table where its words will lie, until the first stone speaks
-    const roll = h('i', { class: 't23c-roll', 'aria-hidden': 'true' }, h('i'))
+    const roll = h('i', { class: 't23c-roll', 'aria-hidden': 'true' }, h('i'), h('i'))
     function* bake(W: number, H: number, first: boolean): Generator<unknown, void> {
       if (!host) return
       const p = pal
       const wide = W / H > 1.05
       // low in the frame: the moon above, its reflection in the tray's water below it, one vertical axis
-      const Rt = wide ? Math.min(W * 0.21, H * 0.5) : Math.min(W * 0.46, H * 0.35)
+      const Rt = wide ? Math.min(W * 0.24, H * 0.52) : Math.min(W * 0.47, H * 0.35)
       const rx = Rt, ry = Rt * TILT
       const lip = Math.max(Rt * 0.09, 18) // the side of the tray seen under its top (the question is carved on it)
       const legH = Rt * 0.11
-      const cx = wide ? W * 0.6 : W / 2, cy = wide ? H * 0.7 : H * 0.42
+      const cx = wide ? W * 0.6 : W / 2, cy = wide ? H * 0.66 : H * 0.42
       SPEAK = wide ? Math.PI * 0.72 : Math.PI / 2
       geo = { cx, cy, rx, ry, Rt, w: W, h: H, wide }
       const kids: HTMLElement[] = []
@@ -518,6 +524,7 @@ export const circleScene: SceneDef = {
         yield
       }
       stones.splice(0, stones.length, ...els)
+      markNext()
       kids.push(water, top, ...els.map((e) => e.el))
       water.replaceChildren(reflect, rings)
       art.replaceChildren(...kids, carve as unknown as HTMLElement, arrow as unknown as HTMLElement)
@@ -613,7 +620,7 @@ export const circleScene: SceneDef = {
         front = k
         heard.add(k)
         root?.classList.add('unrolled')
-        stones[k]?.el.querySelector('.t23c-mark')?.classList.add('out')
+        markNext()
         pools[k].classList.add('on')
         root?.style.setProperty('--lean', '1')
         if (left() > 0) ctx.prompt(left() === 1 ? K.left1 : K.leftN.replace('{n}', String(left())))

@@ -605,7 +605,8 @@ export function lampsScene(ctx: SceneCtx) {
   const dotHosts = K.lamps.map(() => h('div', { class: 't26l-dothost', 'aria-hidden': 'true' }))
   const countEl = h('p', { class: 't26l-count' }, fill(K.count, { n: 0, total: n }))
   const gd = guide(ctx)
-  const dots = dotHosts.map((el) => gd.dot(el))
+  // one vermilion dot at a time (art direction): on the first unlit lantern, moving on as they are lit
+  let dot: ReturnType<typeof gd.dot> | null = gd.dot(dotHosts[0])
   const orbit = gd.gesture('rotate', () => [ctx.art.clientWidth * 0.5, ctx.art.clientHeight * (tall ? 0.9 : 0.88)], { r: 52 })
   let flyMat: THREE.ShaderMaterial | null = null
   let pineMat: THREE.ShaderMaterial | null = null
@@ -863,7 +864,9 @@ export function lampsScene(ctx: SceneCtx) {
     if (!k) return
     const first = !lit.has(i)
     lit.add(i)
-    dots[i].done()
+    const nx = dotHosts.findIndex((_, j) => !lit.has(j))
+    if (nx < 0) dot?.done(), (dot = null)
+    else dot?.at(dotHosts[nx])
     countEl.textContent = fill(K.count, { n: lit.size, total: n })
     if (!countEl.hasAttribute('aria-live')) countEl.setAttribute('aria-live', 'polite')
     if (lit.size >= 2) orbit.done()
