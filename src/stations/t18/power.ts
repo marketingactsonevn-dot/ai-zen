@@ -496,30 +496,27 @@ export function powerScene(ctx: SceneCtx) {
 
   // ───────── bars (brushed, sized to the chart) ─────────
   let barW = 0
-  const japanAt = 0.95
   function drawBars() {
     const w = bar24.getBoundingClientRect().width
     if (!w || Math.abs(w - barW) < 0.5) return
     barW = w
     for (const b of [bar24, bar30]) b.setAttribute('viewBox', `0 0 ${w} 24`)
     const L = w - 6
-    const l24 = (L * 415) / 945
+    const l24 = (L * 415) / 1000
     bar24.replaceChildren(
       s('path', { class: 'k', 'fill-opacity': 0.12, d: brush([[3, 13], [l24 * 0.5, 12.4], [l24, 12.8]], 15, { a: 0.04, b: 0.18, min: 0.4 }).d, filter: 'url(#ink-wash)' }),
       s('path', { class: 'k b-ink', 'fill-opacity': 0.82, d: brush([[3, 12], [l24 * 0.5, 11.6], [l24, 12.2]], 9, { a: 0.05, b: 0.3, min: 0.3, wob: 0.06 }).d, filter: 'url(#ink-rough)' }),
     )
-    const jx = L * japanAt
     bar30.replaceChildren(
       s('path', { class: 'k b-guide', d: brush([[3, 12], [L, 12]], 1, { straight: true, a: 0.01, b: 0.01, min: 1, wob: 0 }).d }),
       s('path', { class: 'k b-ink', 'fill-opacity': 0.42, d: brush([[3, 12], [L * 0.5, 11.4], [L, 12.4]], 11, { a: 0.03, b: 0.3, min: 0.25, wob: 0.08 }).d, filter: 'url(#ink-rough)' }),
-      s('path', { class: 'v b-jp', d: brush([[jx, 1], [jx + 0.5, 23]], 2.6, { straight: true, a: 0.15, b: 0.25, min: 0.4 }).d }),
     )
     syncBars(false)
   }
 
   function syncBars(anim: boolean) {
-    const inks = [bar24.querySelector('.b-ink'), bar30.querySelector('.b-ink'), bar30.querySelector('.b-jp')]
-    const on = [ran, year === 1 || shown30, year === 1 || shown30]
+    const inks = [bar24.querySelector('.b-ink'), bar30.querySelector('.b-ink')]
+    const on = [ran, year === 1 || shown30]
     inks.forEach((el, i) => {
       if (!el) return
       if (anim && on[i] && !ctx.reduced) gsap.fromTo(el, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, transformOrigin: '0% 50%', duration: i === 2 ? 0.8 : 1.6, delay: i === 2 ? 1.2 : 0.1, ease: 'power3.out' })

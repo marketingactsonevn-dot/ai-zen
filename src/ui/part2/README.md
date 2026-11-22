@@ -1,16 +1,16 @@
-# Thành phần dùng chung Phần 2 (spec B.7)
+# Thành phần dùng chung Phần 2
 
-Đọc file này và `types.ts` (hình dạng dữ liệu) là đủ để dựng trạm. Import **từng file**, không có barrel (giữ chunk trạm nhỏ).
+Xem `types.ts` để tra cấu trúc dữ liệu. Import trực tiếp thành phần cần dùng để giữ chunk trạm nhỏ.
 Mọi chữ cố định nằm trong `site.json` / `site.en.json` (`labels`); chữ của trạm do trạm truyền vào.
 
 Chung cho mọi thành phần:
-- Màu chỉ là token CSS (`html[data-part="2"]`), đổi theme không cần JS. Không canvas, không WebGL, **không vòng frame** (`createLoop`): chuyển động là CSS/WAAPI, tự tắt ở reduced motion (trạng thái tĩnh vẫn đẹp), `quality=low` không có animation lặp.
+- Dùng token CSS từ `html[data-part="2"]`. Tương tác DOM/SVG chủ yếu dùng CSS hoặc WAAPI. Các sân khấu 3D và diorama dùng vòng vẽ chung và dừng khi không cần. Giữ đường thao tác khi giảm chuyển động.
 - Bàn phím: Tab/Enter; phím số 1–9 khi có nói ở dưới; `aria-live` chỉ gắn sau lần điền đầu.
 - `insight` truyền vào sẽ hiện bằng `ctx.insight()` khi người xem làm xong tương tác; không truyền thì scene chỉ được đánh dấu đã xem.
 - Dùng được làm cả scene (`scenes: [perspectiveCircle(...)]`) lẫn bên trong scene tự viết (`perspectiveCircle(...).mount(ctx)`).
 - Thử tất cả với dữ liệu giả: `npm run dev` → `#/tram/99` (chỉ có ở dev, xem `demo.ts` + `demo-data.json`).
 
-## 1. `perspectiveCircle(data: Perspectives, opts)` → `SceneDef` · `perspectives.ts`
+## `perspectiveCircle(data: Perspectives, opts)` → `SceneDef` · `perspectives.ts`
 3–5 hòn đá bằng nhau quanh hồ trăng, thứ tự xáo ổn định theo dữ liệu. Chạm đá: đá sáng, bóng trăng nghiêng về phía đá, thẻ đọc hiện *Ai nói* + lập luận + dấu tin cậy + nguồn. Nghe hết: mặt nước lặng, `data.common` thành insight. Phím 1–5 = đá số 1–5.
 ```ts
 import { perspectiveCircle } from '../../ui/part2/perspectives'
@@ -34,7 +34,7 @@ perspectiveCircle(data, {
 // Có stage thì không vẽ hồ, bóng trăng nghiêng và gợn sóng (đó là việc của sân khấu riêng). Quầng sáng và vòng cào của nút vẫn còn: ẩn bằng CSS nếu không cần.
 ```
 
-## 2. `progressTide(data: Tide, opts)` → `SceneDef` · `tide.ts`
+## `progressTide(data: Tide, opts)` → `SceneDef` · `tide.ts`
 Cuộn cát dài; kéo trăng trái → phải (chuột, chạm, ← → Home End khi trăng được focus — trăng là `role="slider"`). Mốc nổi lên như đá; thẻ đọc hiện ngày · nhãn · fact, `compare` thành 2 thanh mực dài–ngắn (`ratio = after / before`; thiếu `ratio` thì chỉ hiện 2 con số). Điểm cuối luôn là "Hôm nay · `horizon.asOf`", rồi `horizon` mờ trong sương (kind `prediction`/`opinion`).
 ```ts
 import { progressTide } from '../../ui/part2/tide'
@@ -57,7 +57,7 @@ progressTide(data, {
 // Đá mốc mặc định vẫn đứng ở xs[i] trên cát; muốn vật khác thì art.mark, muốn bỏ hẳn thì CSS .p2t-ms { display: none } rồi vẽ trong art.back.
 ```
 
-## 3. Dấu độ tin cậy · `marks.ts` (tự động)
+## Dấu độ tin cậy · `marks.ts` (tự động)
 Ở Phần 2, **mọi** `ctx.fact()` / `ctx.insight()` tự gắn dấu mực sau câu (thay nhãn chữ kiểu Phần 1), chạm/rê để xem chú giải:
 ● `kind` `fact` hoặc không có `kind` · ◐ `opinion` · ○ `prediction` · ◇ có `claimBy` mà chưa có `verifiedBy`.
 Có `verifiedBy` thì thành ●, chú giải ghi "Công bố: … / Xác nhận độc lập: …". `illustration` và `verify: true` giữ nhãn Phần 1. Phần 1 không đổi gì.
@@ -67,7 +67,7 @@ Có `verifiedBy` thì thành ●, chú giải ghi "Công bố: … / Xác nhận
 el.append(markGlyph(markOf(fact)!))   // markOf trả null cho illustration / verify
 ```
 
-## 4. `newsStones(opts, file = NEWS)` → `SceneDef` · `news.ts`
+## `newsStones(opts, file = NEWS)` → `SceneDef` · `news.ts`
 Bia đá dọc lối, mới nhất trước: mục trong `src/content/news.json` có tag trùng `opts.tags` (= `newsTags` của trạm). Chạm bia → lật: chuyện gì · vì sao quan trọng · nguồn · ngày · ai xác nhận. Nút "Chỉ xem tin đã kiểm chứng" (ẩn opinion, prediction, ◇). Tin cũ hơn 6 tháng so với `news.json.asOf` phủ rêu. `sources` của news.json đã được đăng ký sẵn.
 ```ts
 import { newsStones } from '../../ui/part2/news'
@@ -76,17 +76,17 @@ scenes: [newsStones({ label: S.news.label, tags: C.newsTags, insight: S.news.ins
 // news.json: { asOf, items: NewsItem[], sources } — NewsItem: { id, date, title, what, why, kind, source, claimBy?, verifiedBy?, tags }
 ```
 
-## 5. `takeaway(card: Takeaway, extra?)` → `HTMLElement` · `takeaway.ts`
+## `takeaway(card: Takeaway, extra?)` → `HTMLElement` · `takeaway.ts`
 Thẻ giấy dó: tiêu đề, thân sao chép được (nút Sao chép: Clipboard API, không được thì chọn sẵn chữ để Ctrl+C), `[CHỮ IN HOA TRONG NGOẶC VUÔNG]` được tô màu, `note`, `source` ⓘ, `asOf`. Mọi thẻ nằm trong `src/content/toolkit.json` và hiện lại ở `#/do-nghe`.
 ```ts
 import { findTakeaway, takeaway } from '../../ui/part2/takeaway'
 const card = findTakeaway('t29-hoi-gia')!          // id trong toolkit.json
 ctx.art.append(h('div', { class: 'my-wrap' }, takeaway(card)))
 // toolkit.json: { cards: Takeaway[], sources? } — Takeaway: { id, station, title, type: prompt|checklist|command|table, body, note?, source?, topic?, asOf? }
-// topic = tên kệ ở #/do-nghe (C.2: "Đọc tin & kiểm chứng", "Tải & chạy model", "Agent an toàn", …); source phải có trong toolkit.json `sources` hoặc sources.json
+// topic = tên kệ ở #/do-nghe ("Đọc tin & kiểm chứng", "Tải & chạy model", "Agent an toàn", …); source phải có trong toolkit.json `sources` hoặc sources.json
 ```
 
-## 6. `stepPath(data: StepPath, opts)` → `SceneDef` · `steps.ts`
+## `stepPath(data: StepPath, opts)` → `SceneDef` · `steps.ts`
 Các viên đá nằm xáo trộn (ổn định) cạnh lối trống. Đặt theo thứ tự: chạm lần lượt, kéo thả vào chỗ, hoặc phím số (số in trên đá). Sai: đá trượt về + 1 dòng gợi ý (`why` của bước đúng ở chỗ đó). Đúng hết: lối sáng, thẻ mang về mở (`data.takeaway` = id trong toolkit.json, hoặc `opts.card`).
 ```ts
 import { stepPath } from '../../ui/part2/steps'
@@ -108,7 +108,7 @@ stepPath(data, {
 // dòng gợi ý và thẻ mang về nằm dưới chỗ trống thấp nhất. Cỡ viên đá vẫn do layout mặc định tính (size): đặt slots/pile theo nó.
 ```
 
-## 7. `codeScroll(data: CodeScroll, opts?)` → `HTMLElement` · `code.ts`
+## `codeScroll(data: CodeScroll, opts?)` → `HTMLElement` · `code.ts`
 Cuộn thư pháp cho đoạn mã ngắn: số dòng, tô màu nhẹ tự viết (js, html, css, bash, python, json, text), nút sao chép, chú thích tiếng Việt cạnh mỗi khối (khối = từ dòng của note tới trước note sau; màn hẹp thì note nằm dưới khối). Cao tối đa bằng chỗ chứa, cuộn bên trong.
 ```ts
 import { codeScroll } from '../../ui/part2/code'
@@ -116,13 +116,13 @@ ctx.art.append(h('div', { style: 'position:absolute;inset:0;display:flex' }, cod
 // data: { lang: 'js', code: '…\n…', notes: [{ line: 2, text: 'Tìm tấm canvas…' }] }
 ```
 
-## 10. Khung Phần 2 (`station.ts`, audit v3 G·F) — tự động, scene chỉ khai báo
+## Khung Phần 2 · `../station.ts`
 - **Prompt (H5):** `ctx.prompt(text)` không mất khi chạm hụt; chỉ ẩn khi `ctx.insight()` / `ctx.complete()`. Gọi lại cho từng bước: chữ đổi tại chỗ. `ctx.prompt(text, 'wrong')` = phản hồi sai, nói phải làm gì (H6); `'ok'` = bước đúng.
 - **Đứng yên 6 s (H7):** khung gắn `.is-idle` lên `.scene` (mọi dấu của `guide.ts` "mời": chấm son nghiêng theo `dir`, mũi tên cử chỉ thở), nhấc prompt lên hai lần, trả lại prompt của bước đang dở, và phát sự kiện `p2:idle` trên `ctx.el` cho lời mời riêng. Chạm / phím / cuộn đặt lại. Các hẹn giờ `alive()` trong trạm chỉ còn lo chuyển động sống (hiệu năng), không phải gợi ý.
 - **Vùng chữ:** `{ label, text: 'tr', mount }` (`'tl' | 'tr' | 'bl' | 'br'`) — trên màn rộng (≥ 721 px) insight nằm ở góc đó của tranh (dải trời / nước trống đối diện hero), trên một làn sương, không phải card; phone vẫn ở chân. Hero dời chỗ thì `ctx.textZone('bl')`.
 - "Thêm một chút" của Phần 2 là "Chi tiết & nguồn" (`L.moreP2`); Phần 1 giữ nguyên.
 
-## 11. Bộ dấu hướng dẫn H1–H7 · `guide.ts`
+## Bộ dấu hướng dẫn H1–H7 · `guide.ts`
 ```ts
 import { guide } from '../../ui/part2/guide'
 const g = guide(ctx)
@@ -138,15 +138,15 @@ const ring = g.gesture('hold', el); ring.fill(1)  // nhấn giữ: vòng nạp (
 ```
 Không vòng frame: CSS thở, `quality=low` không thở mãi, reduced motion đứng yên (vẫn thấy). Đo vị trí trong `onSize` + `refresh()`, đọc hết rồi mới ghi. Thử ở `#/tram/99/9`.
 
-## 12. Quiz Phần 2 · `quiz.ts` (khung tự dùng cho t19–39)
-Đá bước trên mặt nước dưới trăng, câu hỏi ở trời trên-trái; mỗi đáp án viết trên mặt một viên đá, đi từ gần (dưới-trái) ra xa (trên-phải), phone từ xa (trên) tới gần (dưới). **Thứ tự xáo theo câu hỏi** (ổn định), nên đáp án đúng không còn luôn là B. Đúng: ấn son đóng lên đá. Sai: đá chìm nhẹ, prompt "thử viên khác" (H6). Rê / focus: chấm son (H1); đứng yên 6 s: các đá thở (H7). Phần 1 giữ màn quiz cũ.
-`node scripts/check-content.mjs` in thêm ghi chú các trạm có đáp án đúng dài nhất (sửa câu chữ ở phase 3).
+## Câu hỏi nhỏ · `../quiz.ts`
 
-## 13. Thẻ mang về gấp · `foldedTakeaway(cards, ctx.onCleanup)` (`takeaway.ts`)
+Khung dùng cùng một trang cho cả hai phần. Thứ tự đáp án Phần 2 xáo ổn định theo câu hỏi. Chọn một đáp án sẽ hiện phản hồi và giữ tiêu điểm. Trả lời đúng thì nút xem Tóm lại và làm lại xuất hiện. Cả hai phần dùng tranh Canvas riêng cho từng trang thông qua `../lesson-page.ts`.
+
+## Thẻ mang về gấp · `foldedTakeaway(cards, ctx.onCleanup)` (`takeaway.ts`)
 Mảnh giấy gấp có ấn son + tên thẻ; chạm mới mở thẻ tại chỗ (×, Esc, chạm lại để gấp). `stepPath` và bia t19 đã dùng; trạm tự trao thẻ thì đặt nó vào chỗ trống của tranh thay vì `takeaway()` mở sẵn.
 
 ## Dấu tin cậy riêng của AI Zen
-`kind: "opinion"` + `source: "editorial"` (câu tóm của AI Zen) mang dấu ấn triện nhỏ "AI Zen tóm lại", không còn ◐ "Quan điểm"; ◐ chỉ dành cho lời của người / phe có tên (audit v2 A.8).
+`kind: "opinion"` + `source: "editorial"` (câu tóm của AI Zen) mang dấu ấn triện nhỏ "AI Zen tóm lại", không còn ◐ "Quan điểm"; ◐ chỉ dành cho lời của người / phe có tên.
 
 ## Tiện ích (`ink.ts`)
 `rng(seed)`, `seedOf(text)`, `shuffledIdx(n, seed)`, `blob()`, `rock()`, `stoneArt(w, h, seed)` (đá mực có bóng, sườn tối, viền trăng), `stroke(pts, w)` (nét cọ thon), `curve()`, `p2Defs()` (gradient `url(#p2-rock|p2-shade|p2-halo|p2-mist)`), `onSize(el, fn)` (ResizeObserver + fonts), `onDigit(fn)`, `stableHeight(ctx, [insight])`, `copyText(text, el)`.
@@ -162,7 +162,7 @@ Tranh mực dưới trăng cho mọi scene Phần 2: SVG tĩnh, màu là token (
 - `wash(d, opacity)` loang mực theo hình bất kỳ; `brush(pts, w)` một nét cọ; `brushFrame(x, y, w, h, seed)` khung bốn nét cọ; `thread(pts)` dây mảnh.
 Giấy: `.player` của Phần 2 đã có hạt giấy + viền loang (part2.css), scene không cần tự vẽ nền giấy. Bề mặt HTML giả đá/giấy: xem nền nhiễu data-URI của `.p2n-front` / `.p2s-stone`.
 
-## 8. Vườn 3D mực tàu · `stage3d.ts` (WebGL, một `createStage`)
+## Vườn 3D mực tàu · `stage3d.ts` (WebGL, một `createStage`)
 Tranh thuỷ mặc có khối thật: chất liệu mực loang (ba lớp loang, ranh sáng–tối lượn như nét cọ, nét khô trong bóng, rêu mọc mặt trên, viền trăng, hắt ấm từ đèn, hạt giấy, sương xa theo độ sâu), viền mực inverted hull (đậm hơn ở phía tối, đứt theo nhiễu). Màu là token Phần 2, đổi theme không dựng lại. Dựng trong `sliced()` (khung sườn → stage riêng một lát → shader biên dịch bất đồng bộ một lần), **không có vòng frame khi đứng yên** (chỉ chạy khi kéo/quán tính/hover/bay/hoạt cảnh, cộng chuyển động sống ở `quality=high` tới khi hết `idle`), dọn hết khi rời scene.
 ```ts
 import { inkStage } from '../../ui/part2/stage3d'
@@ -181,14 +181,14 @@ mount(ctx) {
 }
 // opts: { label, hint?, view?: { yaw, pitch, yawRange, pitchRange, fit: [nửa rộng, nửa cao], target, shift, home?, zoomRange? }, fov?, gyro?, sway?, dpr?, idle?, fallback? }
 ```
-**Tuỳ chọn mới (art direction §5.2)**
+**Tuỳ chọn sân khấu**
 - `dpr: [high, low]` — trần devicePixelRatio theo quality (vd `[1.5, 1]` cho t19 nhiều lớp mây). Mặc định của createStage: 2 / 1.25.
 - `idle` (giây, mặc định 10) — chuyển động sống (đung đưa camera, sương trôi, gợn nước, `uTime`) chạy ở `quality=high` tới khi đủ `idle` giây không có input (chuột rê, kéo, phím, bánh xe), rồi vòng frame **dừng hẳn**; input bật lại. `idle: 0` = không có chuyển động sống; `Infinity` = không bao giờ dừng (chỉ khi có lý do).
 - `view.home: true` — buông tay sau khi kéo thì camera trôi về góc mặc định (hoặc góc `k.fly` vừa bay tới). Phím mũi tên không bị kéo về.
 - `view.zoomRange: [gần, xa]` — giới hạn dolly theo phần của khoảng cách vừa khung (mặc định `[0.65, 1.35]`).
 - Lại gần / ra xa: `+`/`−`, **bánh xe chuột** (cả chụm trackpad), **chụm hai ngón** trên cảm ứng (chụm thì không xoay), `k.dolly(z)`.
 
-**Kit mới**
+**Công cụ dựng**
 ```ts
 const lamp = k.toro({ at: [1, -2], tint: '--vermilion', lit: 0 })   // tint: token / màu CSS / ['--water', '--mist', 0.5]; lit: true | false | 0…1
 lamp.lamp!.set(1)                                  // thắp: ô cửa, quầng và ánh ấm lên đá/cát/nước — chỉ đổi uniform, không biên dịch lại
@@ -202,7 +202,7 @@ k.onFrame((t, dt) => …)                            // mỗi frame stage vẽ, 
 const mat = new THREE.ShaderMaterial({ defines: { OCT: k.low ? 2 : 4 }, uniforms: { ...k.uniforms, … }, fragmentShader: `${inkGlsl.noise}${inkGlsl.haze}…` })
 // k.uniforms: uTime, uKey, uMoonDir, uMoonC, uInk, uFogC, uFog, uMist, uLampC (dùng chung, đổi theme tự cập nhật); import { inkGlsl } from stage3d
 ```
-- **Đèn:** tối đa **4** nguồn ấm (`k.toro` thắp + `k.lamp`) chiếu lên xung quanh, theo thứ tự tạo; nguồn thứ 5 trở đi chỉ có ô cửa + quầng. Không thêm `THREE.Light` (cấm, xem art direction §5.1).
+- **Đèn:** tối đa **4** nguồn ấm (`k.toro` thắp + `k.lamp`) chiếu lên xung quanh, theo thứ tự tạo; nguồn thứ 5 trở đi chỉ có ô cửa + quầng. Không thêm `THREE.Light`.
 - **Nhãn:** toạ độ chỉ tính lại khi camera đổi hoặc sau `k.render()`: dời vật bằng tay thì gọi `k.render()`. Nhãn ẩn khi vật ở sau camera, mờ dần trong sương xa (theo `uFog`). Kiểu mặc định `.p2s3-label`: serif 15px, `--ink`, quầng giấy; trạm tự đổi bằng CSS.
 - **Nước (`k.pond`):** nửa xa phản chiếu (Fresnel vẽ đậm hơn tự nhiên), nửa gần nhìn xuống lòng nước (cát ở chỗ nông, mực ở chỗ sâu); mọi vật `cast` (đá, đèn, thông, tre…) in bóng tối xuống nước theo hướng nhìn; đường trăng vỡ và vệt đèn (màu từng đèn) là chỗ sáng nhất; bờ mềm: nước nông trong, viền ướt, dải cát ẩm. Đặt hồ **trước** vật muốn soi bóng (vật đứng ở bờ xa).
 - **Thông (`k.pine`):** tán là nhiều lớp búi (đỉnh vòm + vòng búi rủ), mép tua kim, bụng phẳng tối, nét kim khô, viền trăng; ~9k tam giác ở high (~4k ở low) mỗi cây, chưa tính viền. `k.ink(tone, { ao: true })` dùng được cho hình tự dựng có attribute `color` (kênh r = độ che sáng).
@@ -214,7 +214,7 @@ const mat = new THREE.ShaderMaterial({ defines: { OCT: k.low ? 2 : 4 }, uniforms
 - Không WebGL: `ready` → `null`, tự vẽ `nightGarden()` của `depth.ts` (hoặc `opts.fallback(host)`). Reduced motion: dựng một lượt, xoay/phím nhảy thẳng tới chỗ, không quán tính, không đung đưa. `quality=low`: noise 2 octave, ít sương, không đung đưa (chỉ vẽ khi có tương tác).
 - Chữ (label, hint, tên vật) do trạm truyền vào từ JSON. Mỗi trạm chỉ một `inkStage` sống một lúc.
 
-## 9. Diorama giấy 2.5D · `depth.ts` (không WebGL)
+## Diorama giấy 2.5D · `depth.ts` (không WebGL)
 Các lớp tranh SVG (paint.ts) đặt ở độ sâu thật bằng CSS 3D: nền cát cào nằm trong phối cảnh thật (đá bước nhỏ dần về sương, có mặt trên, sườn, viền trăng, bóng đổ), vật cắt giấy đứng trên nền (to/nhỏ theo khoảng cách, bóng mềm đổ về phải–xa, vòng cào quanh chân), lớp xa nhạt + mềm hơn (blur nhẹ chỉ ở `high`). Thị sai theo chuột / kéo cảm ứng / nghiêng máy / `set()`. Chỉ transform (compositor), một `createLoop` chạy khi đang lắng; reduced motion = tĩnh. Màu là token, đổi theme không cần JS.
 ```ts
 import { diorama, nightGarden } from '../../ui/part2/depth'

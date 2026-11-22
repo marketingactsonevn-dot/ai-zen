@@ -1,66 +1,80 @@
 {
   "id": 23,
-  "kicker": "Bên trong AI là hàng tỉ con số không ai đọc thẳng được. Các nhà nghiên cứu đang thả đèn xuống để soi.",
-  "summary": "Nhà nghiên cứu đã soi được khái niệm và các bước nghĩ bên trong AI — nhưng mới thấy một phần nhỏ.",
+  "kicker": "Nhìn vào các con số bên trong mô hình chưa đủ để biết nó đang xử lý thông tin ra sao. Nghiên cứu diễn giải tìm cách xác định những biểu diễn có ý nghĩa và kiểm tra chúng ảnh hưởng thế nào đến câu trả lời.",
+  "summary": "Các nhà nghiên cứu đã tìm được một số biểu diễn có ý nghĩa và thử can thiệp vào chúng để xem câu trả lời thay đổi ra sao. Những kết quả này giúp hiểu thêm hoạt động của AI, nhưng mới giải thích được một phần và chưa đủ để kết luận mô hình an toàn.",
   "quiz": {
-    "q": "Làm sao biết AI thật sự nghĩ qua bước “Texas” trước khi trả lời “Austin”?",
+    "q": "Làm thế nào để kiểm tra biểu diễn “Texas” bên trong mô hình có ảnh hưởng đến việc tạo đáp án “Austin” hay không?",
     "options": [
-      "Hỏi thẳng AI xem nó đã nghĩ những bước nào, rồi tin lời kể đó",
-      "Đổi “Texas” thành “California” bên trong, xem đáp án có đổi",
-      "Đo xem AI trả lời câu này nhanh hay chậm",
-      "Đếm xem bên trong có bao nhiêu nơ-ron cùng sáng lên"
+      "Hỏi AI đã suy nghĩ thế nào và coi lời tự kể là bằng chứng",
+      "Đổi “Texas” thành “California” và xem lại đáp án",
+      "Đo thời gian AI cần để trả lời câu hỏi này",
+      "Đếm số nơ-ron hoạt động khi AI trả lời"
     ],
     "answer": 1,
-    "explain": "Lời AI tự kể chưa chắc đúng; đổi thử bên trong rồi xem kết quả mới là bằng chứng."
+    "explain": "Trong thử nghiệm này, nhà nghiên cứu can thiệp vào một biểu diễn trung gian rồi quan sát sự thay đổi của đáp án. Việc đổi “Texas” thành “California” khiến đáp án đổi từ “Austin” sang “Sacramento” là bằng chứng rằng biểu diễn đó có ảnh hưởng. Chỉ nghe AI tự kể các bước suy nghĩ chưa cho được bằng chứng tương tự.",
+    "wrongExplain": [
+      "Lời tự kể của mô hình không nhất thiết phản ánh đúng quá trình xử lý bên trong. Muốn kiểm tra ảnh hưởng của một biểu diễn, cần can thiệp vào nó và quan sát kết quả.",
+      "Can thiệp vào biểu diễn trung gian rồi thấy đáp án thay đổi là bằng chứng về ảnh hưởng của biểu diễn đó trong bài thử. Kết quả này chưa có nghĩa là đã giải thích được toàn bộ hoạt động của mô hình.",
+      "Thời gian trả lời không chỉ ra rằng biểu diễn “Texas” có ảnh hưởng đến đáp án “Austin”. Cần một phép thử trực tiếp hơn đối với biểu diễn đang xét.",
+      "Nhiều nơ-ron cùng hoạt động chỉ cho biết chúng xuất hiện cùng lúc. Muốn kiểm tra ảnh hưởng đến đáp án, cần can thiệp vào biểu diễn rồi xem điều gì thay đổi."
+    ]
   },
   "scenes": {
     "bridge": {
-      "label": "Viên đá khái niệm",
+      "label": "Can thiệp vào một khái niệm bên trong AI",
       "art": "Nhìn gần như thẳng xuống một hồ tròn có vành đá rêu dày ôm quanh, như tranh cá koi. Dưới làn nước trong, một phiến đá dưới đáy khắc nổi hình cây cầu treo. Một chiếc đèn lồng treo trên sào tre ngay phía trên; kéo đèn xuống gần mặt nước thì quầng sáng thu lại trên phiến đá, nét khắc ánh son, đàn cá rời chỗ bơi tự do để bám rồi bơi thành đoàn theo dây cáp, và mặt nước hiện bóng hai trụ cầu son dù phía trên hồ không có gì.",
-      "prompt": "Kéo đèn xuống gần mặt nước",
-      "prompt2": "Kéo thêm, tới khấc cuối",
-      "levels": ["nhẹ", "mạnh", "rất mạnh"],
-      "fish": "Cá = các ý đang bơi trong đầu AI",
-      "slider": "Núm vặn: độ mạnh của khái niệm “Cầu Cổng Vàng”",
-      "stone": "Phiến đá = một khái niệm nằm sẵn bên trong AI",
-      "sliderAria": "Kéo để vặn mạnh khái niệm “Cầu Cổng Vàng” bên trong mô hình (phím ← →)",
+      "prompt": "Kéo đèn xuống để tăng mức kích hoạt của biểu diễn “Cầu Cổng Vàng” và quan sát câu trả lời.",
+      "prompt2": "Kéo tiếp đến khấc cuối để xem khi biểu diễn này được tăng mạnh hơn.",
+      "levels": [
+        "nhẹ",
+        "mạnh",
+        "rất mạnh"
+      ],
+      "fish": "Đàn cá tượng trưng cho các nội dung xuất hiện trong câu trả lời.",
+      "slider": "Mức kích hoạt khái niệm Cầu Cổng Vàng",
+      "before": "Trước khi tăng kích hoạt",
+      "after": "Khi tăng kích hoạt",
+      "stone": "Phiến đá tượng trưng cho một biểu diễn liên quan đến Cầu Cổng Vàng mà nhà nghiên cứu tìm được trong mô hình.",
+      "sliderAria": "Kéo hoặc dùng phím trái, phải để tăng mức kích hoạt của biểu diễn “Cầu Cổng Vàng” bên trong mô hình",
       "valueText": "Mức {n}/{total}",
-      "question": "“Có 10 đô, nên tiêu thế nào?”",
+      "question": "“Nếu có 10 đô la, tôi nên tiêu như thế nào?”",
       "answers": [
-        "“Một bữa trưa ngon, hoặc để dành cho tuần sau.”",
-        "“Một bữa trưa ngon… rồi đi dạo ngắm một cây cầu thật đẹp.”",
+        "“Bạn có thể dùng tiền cho một bữa trưa hoặc để dành cho tuần sau.”",
+        "“Bạn có thể ăn một bữa trưa rồi đi dạo ngắm một cây cầu đẹp.”",
         "“Lái xe qua Cầu Cổng Vàng và trả phí qua cầu!”"
       ],
       "answersNote": {
-        "text": "Hai câu đầu do AI Zen viết minh hoạ; câu cuối phỏng theo ví dụ Anthropic công bố.",
+        "text": "Hai câu trả lời đầu do AI Zen viết để minh hoạ. Câu cuối được phỏng theo ví dụ trong công bố của Anthropic; các câu này không phải kết quả chạy trực tiếp một mô hình trên trang.",
         "asOf": "2026-10-15",
         "source": "anthropic-golden-gate",
         "kind": "illustration"
       },
       "real": {
-        "text": "Chuyện có thật: Anthropic thử trên Claude, 05/2024",
+        "text": "Anthropic công bố thử nghiệm tương tự trên Claude vào tháng 5/2024.",
         "asOf": "2026-10-15",
         "source": "anthropic-golden-gate"
       },
       "insight": {
-        "text": "Chỉ vặn mạnh một khái niệm bên trong, câu trả lời về tiêu tiền cũng quay sang Cầu Cổng Vàng.",
+        "text": "Khi nhà nghiên cứu tăng mức kích hoạt của biểu diễn liên quan đến Cầu Cổng Vàng, mô hình đưa chủ đề cây cầu vào cả câu trả lời về cách tiêu tiền. Thử nghiệm cho thấy can thiệp vào một biểu diễn bên trong có thể làm thay đổi nội dung đầu ra.",
         "asOf": "2026-10-15",
         "source": "anthropic-golden-gate"
       },
       "detail": {
-        "text": "Anthropic tìm ra hàng triệu khái niệm như thế trong Claude 3 Sonnet (gọi là feature), rồi mở bản “Golden Gate Claude” cho mọi người thử khoảng 24 giờ.",
+        "text": "Anthropic tìm được hàng triệu đặc trưng có thể diễn giải trong Claude 3 Sonnet, thường được gọi là feature. Sau đó, hãng mở bản thử “Golden Gate Claude”, trong đó biểu diễn liên quan đến Cầu Cổng Vàng được tăng mạnh, để mọi người trải nghiệm trong khoảng 24 giờ.",
         "asOf": "2026-10-15",
         "source": "anthropic-mapping-mind"
-      }
+      },
+      "interactionHint": "Chọn một mức kích hoạt rồi so sánh câu trả lời bên dưới. Hình hồ nước minh hoạ việc thay đổi một đặc trưng bên trong có thể ảnh hưởng đến câu trả lời của mô hình."
     },
     "lotus": {
-      "label": "Một cuống, nhiều cánh",
+      "label": "Một nơ-ron có thể tham gia nhiều biểu diễn",
       "art": "Máy quay sát mặt hồ đêm; trăng ở ngoài khung, chỉ thấy đường trăng chạy về phía mình. Giữa đường trăng là một búp sen trắng lớn: năm cánh khép thành một nụ trên một cuống, cuống lặn xuống nước, trên đó ghi “một nơ-ron”. Búng mặt nước thì gợn sóng lan ra, cánh sen rung rồi khép lại; đủ sức thì nụ bung, năm cánh trôi thành năm bông nhỏ ở các độ xa khác nhau, mỗi bông mang một nét mực và nghĩa của nó: chuỗi ADN, chữ Do Thái, văn bản luật, yêu cầu web, thông tin dinh dưỡng. Dưới nước, sợi bạc vẫn nối cả năm về một cuống.",
-      "prompt": "Búng mặt nước vài lần để tách búp sen",
-      "prompt2": "Búng thêm — búp sắp bung",
-      "shakeAria": "Lắc mặt nước để tách các nghĩa đang chồng lên nhau (hoặc nhấn phím cách)",
-      "neuron": "một nơ-ron — một điểm nhỏ trong AI, sáng lên khi gặp thứ nó nhận ra",
-      "decode": "Búng = cách nhà nghiên cứu tách các nghĩa ra",
+      "prompt": "Búng mặt nước ba lần để xem minh hoạ việc tách các mẫu thông tin chồng lên nhau.",
+      "prompt2": "Búng tiếp để hiện thêm các mẫu thông tin trong minh hoạ.",
+      "progress": "Đã búng {n}/3 lần",
+      "shakeAria": "Búng mặt nước hoặc nhấn phím cách để xem các mẫu thông tin được tách ra",
+      "neuron": "Nơ-ron là một đơn vị tính toán trong mô hình. Một nơ-ron có thể tham gia biểu diễn nhiều loại thông tin, thay vì chỉ gắn với một ý nghĩa duy nhất.",
+      "decode": "Thao tác búng nước chỉ dùng để minh hoạ. Trong nghiên cứu, việc tách các mẫu chồng lên nhau được thực hiện bằng phương pháp tính toán.",
       "meanings": [
         "chuỗi ADN",
         "chữ Do Thái",
@@ -69,62 +83,69 @@
         "thông tin dinh dưỡng"
       ],
       "meaningsNote": {
-        "text": "Năm khái niệm này có trong nghiên cứu của Anthropic; việc chúng chung một bông sen là minh hoạ.",
+        "text": "Năm loại thông tin này được nêu trong nghiên cứu của Anthropic. Việc đặt chúng trên cùng một bông sen là cách minh hoạ của AI Zen, không phải hình ảnh trực tiếp của một nơ-ron thật.",
         "asOf": "2026-10-15",
         "source": "anthropic-monosemanticity",
         "kind": "illustration"
       },
       "count": {
-        "text": "Năm 2023: 512 nơ-ron của một AI nhỏ được tách thành hơn 4.000 khái niệm riêng.",
+        "text": "Năm 2023, Anthropic phân tích một lớp gồm 512 nơ-ron của một mô hình nhỏ và tách được hơn 4.000 đặc trưng có thể diễn giải.",
         "asOf": "2026-10-15",
         "source": "anthropic-monosemanticity"
       },
       "insight": {
-        "text": "Một nơ-ron sáng lên cho cả ADN, chữ Do Thái lẫn văn bản luật: AI cất nhiều ý hơn số nơ-ron nó có.",
+        "text": "Không nên đọc mỗi nơ-ron như một ô chứa duy nhất một khái niệm. Nhiều mẫu thông tin có thể được biểu diễn chồng lên nhau; các phương pháp diễn giải giúp tách ra những đặc trưng dễ hiểu hơn để tiếp tục kiểm tra ảnh hưởng của chúng.",
         "asOf": "2026-10-15",
         "source": "anthropic-monosemanticity"
       },
       "detail": {
-        "text": "Hiện tượng này gọi là xếp chồng (superposition). Năm 2023, Anthropic tách 512 nơ-ron của một mô hình nhỏ thành hơn 4.000 khái niệm riêng — cũng là cách tìm ra “phiến đá” ở slide sau.",
+        "text": "Hiện tượng nhiều biểu diễn dùng chung không gian tính toán được gọi là xếp chồng, hay superposition. Thay vì gán một nghĩa cố định cho từng nơ-ron, nhà nghiên cứu tìm các mẫu có thể tách ra. Cảnh tiếp theo minh hoạ điều xảy ra khi tăng mức kích hoạt của một mẫu như vậy.",
         "asOf": "2026-10-15",
         "source": "toy-superposition"
-      }
+      },
+      "actionLabel": "Chạm để tách các biểu diễn"
     },
     "stream": {
-      "label": "Lần theo mạch nước",
+      "label": "Kiểm tra đường ảnh hưởng đến câu trả lời",
       "art": "Đứng trên đỉnh một dòng thác bậc thang dưới trăng, nhìn xuống thung lũng. Gần nhất là hai mạch nước chảy ra từ khe đá khắc “Dallas” và “thủ phủ”; ở bậc giữa là ao “Texas” có phiến đá chặn khắc chữ; xa dưới thung lũng là ao nhỏ “Austin” in bóng trăng. Nhấc lần lượt từng viên đá cống thì nước chảy: Dallas đổ vào Texas, Texas tràn xuống Austin, mạch “thủ phủ” theo máng tre chảy thẳng xuống Austin, và một dòng mảnh đi tắt, mờ hơn. Đổi phiến Texas lấy phiến California thì ao cuối thành “Sacramento”, còn sương dày lên trên ba thác khác.",
-      "prompt": "Nghiêng máng tre để rót câu hỏi vào",
-      "pourAria": "Nghiêng máng tre: rót câu hỏi vào dòng nước",
-      "lift": "Kéo phiến “Texas” ra khỏi ao",
+      "prompt": "Nghiêng máng tre để bắt đầu minh hoạ cách thông tin dẫn đến câu trả lời.",
+      "flowing": "Đang hiển thị các đường ảnh hưởng. Hãy đợi dòng nước đi đến đáp án.",
+      "stages": [
+        "1 · Câu hỏi",
+        "2 · Biểu diễn trung gian",
+        "3 · Đáp án"
+      ],
+      "pourAria": "Nghiêng máng tre để bắt đầu minh hoạ quá trình xử lý câu hỏi",
+      "lift": "Kéo phiến “Texas” ra khỏi ao giữa để thử thay biểu diễn trung gian.",
       "liftAria": "Nhấc phiến Texas ra khỏi ao giữa",
-      "drop": "Thả “California” vào chỗ trống",
-      "dropWrong": "Thả “California” vào ao giữa, chỗ viền đứt",
-      "decode": "Dòng nước = ý nghĩ chảy bên trong AI · ao giữa = một bước nghĩ",
-      "question": "“Thủ phủ của bang có thành phố Dallas là…”",
+      "drop": "Thả phiến “California” vào chỗ trống ở ao giữa.",
+      "dropWrong": "Hãy thả phiến “California” vào vùng có viền đứt ở ao giữa.",
+      "decode": "Dòng nước minh hoạ các đường ảnh hưởng đến đầu ra. Ao giữa tượng trưng cho biểu diễn về một bang trong quá trình xử lý câu hỏi.",
+      "question": "“Thủ phủ của bang có thành phố Dallas là gì?”",
       "nodes": [
         {
           "id": "dallas",
           "label": "Dallas",
           "tier": 0,
-          "aria": "Mạch vào: chữ Dallas"
+          "aria": "Đầu vào liên quan đến thành phố Dallas"
         },
         {
           "id": "capital",
           "label": "thủ phủ",
           "tier": 0,
-          "aria": "Mạch vào: chữ thủ phủ"
+          "aria": "Đầu vào về yêu cầu tìm thủ phủ"
         },
         {
           "id": "texas",
           "label": "Texas",
           "tier": 1,
-          "aria": "Hồ trung gian: ý Texas"
+          "aria": "Biểu diễn trung gian liên quan đến bang Texas"
         },
         {
           "id": "austin",
           "label": "Austin",
           "tier": 2,
-          "aria": "Hồ cuối: câu trả lời Austin"
+          "aria": "Đầu ra là câu trả lời Austin"
         }
       ],
       "edges": [
@@ -145,40 +166,40 @@
           "austin"
         ]
       ],
-      "shortcut": "đường tắt Dallas → Austin (yếu hơn)",
-      "swapAria": "Thay ý Texas bằng California bên trong mô hình",
+      "shortcut": "Đường ảnh hưởng trực tiếp Dallas → Austin, yếu hơn trong minh hoạ",
+      "swapAria": "Thay biểu diễn trung gian về Texas bằng biểu diễn về California",
       "swapTo": "California",
       "swapResult": "Sacramento",
       "insight": {
-        "text": "Đổi “Texas” thành “California” bên trong, đáp án đổi từ Austin sang Sacramento: AI thật sự nghĩ qua bước giữa.",
+        "text": "Trong thử nghiệm này, việc thay biểu diễn trung gian về Texas bằng California khiến đáp án đổi từ Austin sang Sacramento. Đó là bằng chứng rằng biểu diễn đang xét có ảnh hưởng đến câu trả lời, nhưng chưa có nghĩa là mọi bước xử lý bên trong đã được giải thích.",
         "asOf": "2026-10-15",
         "source": "anthropic-biology"
       },
       "detail": {
-        "text": "Cách soi này gọi là bản đồ các bước nghĩ (attribution graph). Anthropic làm trên Claude 3.5 Haiku, công bố 03/2025; chính nhóm tác giả nói nó chỉ giải thích được khoảng ¼ số câu họ thử.",
+        "text": "Phương pháp này sử dụng bản đồ quy ảnh hưởng, hay attribution graph, để mô tả những mối liên hệ ảnh hưởng đến đầu ra. Anthropic công bố nghiên cứu trên Claude 3.5 Haiku vào tháng 3/2025. Theo chính các tác giả, phương pháp mới đem lại cách giải thích thoả đáng cho khoảng một phần tư số câu hỏi họ thử.",
         "asOf": "2026-10-15",
         "source": "anthropic-biology"
       },
       "limit": {
-        "text": "Mới soi rõ khoảng 1 trong 4 câu thử",
+        "text": "Theo các tác giả, phương pháp mới giải thích thoả đáng khoảng một trong bốn câu hỏi được thử.",
         "asOf": "2026-10-15",
         "source": "anthropic-biology"
       }
     },
     "circle": {
-      "label": "Vòng đá bên hồ",
+      "label": "Hiểu bên trong đã đủ để tin cậy AI?",
       "art": "Một khay sơn mài đen tròn trên chân thấp, đặt trên bàn gỗ dưới trăng. Trên mặt khay xoay có bốn hòn đá bốn dáng: đá đứng cao, đá nằm dài, đá phủ rêu, đá khắc ấn son; giữa khay là nước in trăng với những gợn tròn mảnh; câu hỏi khắc quanh thành khay. Kéo để xoay khay: hòn nào dừng trước mặt thì nói, lời nó trải trên một dải giấy trước khay và bóng trăng nghiêng về phía nó; nghe đủ bốn hòn thì gợn lặng, bóng trăng thành một vòng tròn yên.",
-      "prompt": "Xoay khay hoặc chạm từng hòn đá để nghe",
-      "question": "Soi bên trong AI có kịp trước khi AI mạnh hơn không?",
-      "decode": "Soi bên trong = đọc xem AI đang dùng khái niệm nào khi trả lời",
-      "left1": "Còn 1 hòn đá",
-      "leftN": "Còn {n} hòn đá",
+      "prompt": "Chọn từng góc nhìn để xem việc hiểu một phần hoạt động bên trong có thể giúp gì cho đánh giá AI.",
+      "question": "Liệu chúng ta có hiểu kịp AI khi năng lực của nó tăng lên?",
+      "decode": "Nghiên cứu diễn giải tìm hiểu những biểu diễn bên trong và cách chúng ảnh hưởng đến câu trả lời.",
+      "left1": "Còn một góc nhìn chưa xem",
+      "leftN": "Còn {n} góc nhìn chưa xem",
       "perspectives": {
         "stones": [
           {
             "who": "Dario Amodei · CEO Anthropic (04/2025)",
             "view": {
-              "text": "Đang có một cuộc đua: phải soi được bên trong AI trước khi AI quá mạnh. Mục tiêu: đến 2027, việc soi bên trong phát hiện được phần lớn vấn đề của mô hình.",
+              "text": "Dario Amodei cho rằng nghiên cứu diễn giải cần tiến kịp tốc độ tăng năng lực của AI. Ông đặt mục tiêu đến năm 2027, các phương pháp này có thể phát hiện phần lớn vấn đề của mô hình. Đây là mục tiêu và kỳ vọng, không phải năng lực đã được chứng minh.",
               "asOf": "2026-10-15",
               "source": "amodei-urgency",
               "kind": "prediction"
@@ -187,7 +208,7 @@
           {
             "who": "Neel Nanda · nhà nghiên cứu diễn giải ở Google DeepMind, ý kiến cá nhân (05/2025)",
             "view": {
-              "text": "Soi bên trong sẽ không đủ tin cậy để một mình bắt được AI lừa dối. Hãy coi nó là một lớp trong nhiều lớp phòng vệ — vẫn rất đáng làm.",
+              "text": "Neel Nanda cho rằng diễn giải chưa đủ tin cậy để tự nó phát hiện AI có hành vi lừa dối. Theo ông, hướng nghiên cứu này vẫn đáng đầu tư, nhưng nên được dùng cùng những lớp kiểm tra và phòng vệ khác.",
               "asOf": "2026-10-15",
               "source": "nanda-2025",
               "kind": "opinion"
@@ -196,7 +217,7 @@
           {
             "who": "Nhà Trắng · Kế hoạch hành động AI của Mỹ (07/2025)",
             "view": {
-              "text": "Bên trong AI tiên tiến còn rất ít được hiểu, nên khó dùng ở quốc phòng và nơi liên quan tính mạng. Cần đầu tư để soi được bên trong AI.",
+              "text": "Kế hoạch hành động AI của Mỹ nhận định rằng hoạt động bên trong các hệ thống AI tiên tiến còn ít được hiểu rõ. Văn bản đề xuất đầu tư cho nghiên cứu diễn giải để hỗ trợ việc sử dụng AI trong những lĩnh vực nhạy cảm như quốc phòng và các ứng dụng liên quan đến tính mạng.",
               "asOf": "2026-10-15",
               "source": "us-ai-action-plan",
               "kind": "opinion"
@@ -205,7 +226,7 @@
           {
             "who": "Nhóm kiểm định của Anthropic · trước khi phát hành Claude Sonnet 4.5 (09/2025)",
             "view": {
-              "text": "Trước khi phát hành Claude Sonnet 4.5, họ thấy bên trong có dấu hiệu mô hình “nhận ra mình đang bị kiểm tra”. Giảm dấu hiệu đó thì cách nó cư xử trong bài thử đổi đi.",
+              "text": "Anthropic cho biết trước khi phát hành Claude Sonnet 4.5, nhóm kiểm định tìm thấy các tín hiệu liên quan đến việc mô hình nhận ra mình đang được kiểm tra. Khi giảm các tín hiệu đó, hành vi trong bài thử thay đổi. Đây là kết quả do chính Anthropic báo cáo.",
               "asOf": "2026-10-15",
               "source": "transformer-sonnet45",
               "claimBy": "Anthropic"
@@ -213,14 +234,14 @@
           }
         ],
         "common": {
-          "text": "Bốn người, một điểm chung: soi bên trong mới là một lớp kiểm tra thêm, chưa đủ để chứng nhận AI an toàn.",
+          "text": "Những góc nhìn này cho thấy diễn giải có thể bổ sung bằng chứng cho việc đánh giá AI, nhưng hiểu được một phần hoạt động bên trong chưa đủ để chứng nhận mô hình an toàn. Cần xem phương pháp giải thích được gì, còn bỏ sót gì và được kết hợp với những kiểm tra nào khác.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
       "insight": {
-        "text": "Họ khác nhau ở tốc độ: CEO Anthropic đặt mục tiêu 2027, còn một nhà nghiên cứu DeepMind cho rằng soi bên trong sẽ không bao giờ đủ một mình.",
+        "text": "Các bên khác nhau về kỳ vọng đối với tốc độ tiến bộ và mức độ tin cậy của nghiên cứu diễn giải. Vì vậy, cần phân biệt một mục tiêu nghiên cứu với một khả năng đã được kiểm chứng trong thực tế.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -233,49 +254,49 @@
       "publisher": "Anthropic",
       "url": "https://www.anthropic.com/news/golden-gate-claude",
       "date": "2024-05-23",
-      "note": "Bản demo nghiên cứu khoảng 24 giờ: khuếch đại khái niệm Cầu Cổng Vàng trong Claude 3 Sonnet. Ví dụ: hỏi tiêu 10 đô thế nào, mô hình gợi ý lái xe qua cầu và trả phí."
+      "note": "Bản thử nghiên cứu được mở trong khoảng 24 giờ và tăng mạnh biểu diễn liên quan đến Cầu Cổng Vàng trong Claude 3 Sonnet. Trong một ví dụ, khi được hỏi cách tiêu 10 đô la, mô hình gợi ý lái xe qua cầu và trả phí."
     },
     "anthropic-mapping-mind": {
       "title": "Mapping the Mind of a Large Language Model",
       "publisher": "Anthropic",
       "url": "https://www.anthropic.com/research/mapping-mind-language-model",
       "date": "2024-05-21",
-      "note": "Tìm ra hàng triệu khái niệm (feature) ở lớp giữa của Claude 3 Sonnet; Anthropic nói đây mới là một phần nhỏ các khái niệm mô hình đã học."
+      "note": "Anthropic tìm được hàng triệu đặc trưng có thể diễn giải ở một lớp giữa của Claude 3 Sonnet. Hãng lưu ý đây mới là một phần nhỏ trong các biểu diễn mà mô hình đã học."
     },
     "anthropic-monosemanticity": {
       "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning",
       "publisher": "Anthropic",
       "url": "https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning",
       "date": "2023-10-05",
-      "note": "Tách một lớp 512 nơ-ron thành hơn 4.000 khái niệm; ví dụ: chuỗi ADN, văn bản luật, yêu cầu HTTP, chữ Do Thái, thông tin dinh dưỡng."
+      "note": "Nghiên cứu tách hoạt động của một lớp gồm 512 nơ-ron thành hơn 4.000 đặc trưng có thể diễn giải. Các ví dụ liên quan đến chuỗi ADN, văn bản luật, yêu cầu HTTP, chữ Do Thái và thông tin dinh dưỡng."
     },
     "toy-superposition": {
       "title": "Toy Models of Superposition",
       "publisher": "Elhage và cộng sự, Anthropic (arXiv 2209.10652)",
       "url": "https://arxiv.org/abs/2209.10652",
       "date": "2022-09-21",
-      "note": "Giải thích hiện tượng một nơ-ron mang nhiều nghĩa (polysemanticity): mạng xếp chồng nhiều khái niệm thưa vào ít chiều hơn."
+      "note": "Nghiên cứu dùng các mô hình đơn giản để giải thích hiện tượng xếp chồng: nhiều đặc trưng được biểu diễn trong một không gian có ít chiều hơn. Vì vậy, một nơ-ron có thể liên quan đến nhiều ý nghĩa."
     },
     "anthropic-biology": {
       "title": "On the Biology of a Large Language Model",
       "publisher": "Anthropic (Transformer Circuits)",
       "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
       "date": "2025-03-27",
-      "note": "Dùng bản đồ quy kết trên Claude 3.5 Haiku. Ví dụ hai bước Dallas → Texas → Austin; thay Texas bằng California thì ra Sacramento. Tác giả ước tính phương pháp cho hiểu biết thoả đáng ở khoảng 1/4 số câu thử."
+      "note": "Nghiên cứu sử dụng bản đồ quy ảnh hưởng trên Claude 3.5 Haiku. Trong ví dụ Dallas → Texas → Austin, thay biểu diễn Texas bằng California khiến đầu ra đổi thành Sacramento. Các tác giả ước tính phương pháp đem lại cách hiểu thoả đáng cho khoảng một phần tư số câu hỏi được thử."
     },
     "amodei-urgency": {
       "title": "The Urgency of Interpretability",
       "publisher": "Dario Amodei",
       "url": "https://www.darioamodei.com/post/the-urgency-of-interpretability",
       "date": "2025-04",
-      "note": "Viết: “We are thus in a race between interpretability and model intelligence”; đặt mục tiêu đến 2027 diễn giải phát hiện được phần lớn vấn đề của mô hình."
+      "note": "Dario Amodei mô tả cuộc chạy đua giữa nghiên cứu diễn giải và năng lực của mô hình. Ông đặt mục tiêu đến năm 2027, diễn giải có thể phát hiện phần lớn vấn đề của mô hình."
     },
     "nanda-2025": {
       "title": "Interpretability Will Not Reliably Find Deceptive AI",
       "publisher": "Neel Nanda (LessWrong, ý kiến cá nhân)",
       "url": "https://www.lesswrong.com/posts/PwnadG4BFjaER3MGf/interpretability-will-not-reliably-find-deceptive-ai",
       "date": "2025-05-04",
-      "note": "Diễn giải không đủ tin cậy để một mình phát hiện AI lừa dối; nên là một lớp trong chiến lược phòng vệ nhiều lớp, vẫn đáng đầu tư."
+      "note": "Theo quan điểm của Neel Nanda, diễn giải chưa đủ tin cậy để một mình phát hiện AI có hành vi lừa dối. Ông vẫn ủng hộ đầu tư cho phương pháp này như một phần của chiến lược phòng vệ nhiều lớp."
     },
     "us-ai-action-plan": {
       "title": "Winning the Race: America's AI Action Plan",
@@ -289,7 +310,7 @@
       "publisher": "Transformer (tường thuật system card của Anthropic)",
       "url": "https://transformernews.ai/p/claude-sonnet-4-5-evaluation-situational-awareness",
       "date": "2025-09-30",
-      "note": "Anthropic dùng diễn giải trong kiểm định trước phát hành: khái niệm “nội dung giả hoặc đáng ngờ” mạnh lên qua huấn luyện; nén chúng bằng activation steering thì mô hình ít nói ra việc biết mình bị thử, và có lúc hành vi lệch tăng. Đây là tự báo cáo của Anthropic."
+      "note": "Bài viết tường thuật báo cáo của Anthropic về kiểm định trước phát hành. Theo báo cáo, các biểu diễn liên quan đến nội dung giả hoặc đáng ngờ tăng mạnh qua huấn luyện. Khi giảm chúng bằng can thiệp vào mức kích hoạt, mô hình ít nói ra rằng mình đang bị kiểm tra và trong một số trường hợp có thêm hành vi lệch. Đây là kết quả tự báo cáo của Anthropic."
     }
   }
 }

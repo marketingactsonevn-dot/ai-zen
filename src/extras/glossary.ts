@@ -2,7 +2,7 @@ import './glossary.css'
 import data from '../content/glossary.json'
 import { fill, h, s } from '../core/dom'
 import { ALL_STATIONS, GARDENS, displayNo, partOfStation, type Fact, type Garden } from '../core/content'
-import { cssVar, onPrefs, prefs } from '../core/prefs'
+import { cssVar, onMotionPreference, onPrefs, prefs } from '../core/prefs'
 import { gsap } from '../core/anim'
 import { createLoop } from '../core/loop'
 import { progress } from '../core/progress'
@@ -465,7 +465,6 @@ const blob = (cx: number, cy: number, w: number, hh: number): Blob => ({ cx, cy,
 export function render(root: HTMLElement): () => void {
   setCrumb(G.title)
   const total = G.terms.length
-  const reduced = prefs.reduced
   const stationOf = (id: number) => ALL_STATIONS.find((st) => st.id === id)
 
   // ───────── DOM ─────────
@@ -511,8 +510,7 @@ export function render(root: HTMLElement): () => void {
   const sandA = h('canvas', { class: 'gl-sand' })
   const sandB = h('canvas', { class: 'gl-sand' })
   const fx = h('canvas', { class: 'gl-fx' })
-  const sweep = h('div', { class: 'gl-sweep' }, sandA, sandB)
-  const sandWrap = h('div', { class: 'gl-sandwrap', 'aria-hidden': 'true' }, sweep, fx)
+  const sandWrap = h('div', { class: 'gl-sandwrap', 'aria-hidden': 'true' }, sandA, sandB, fx)
   const sr = rng(4242)
   const dots = (cls: string) =>
     Array.from({ length: 30 }, () => s('circle', { class: cls, cx: f1(sr() * 41), cy: f1(sr() * 37), r: f1(0.35 + sr() * 0.75), 'fill-opacity': f1(0.25 + sr() * 0.75) }))
@@ -652,7 +650,7 @@ export function render(root: HTMLElement): () => void {
   let alive = true
   let intro: gsap.core.Timeline | null = null
   const dpr = () => Math.min(devicePixelRatio || 1, prefs.quality === 'high' ? 2 : 1)
-  const to = (t: gsap.TweenTarget, v: gsap.TweenVars) => (reduced ? gsap.set(t, v) : gsap.to(t, { overwrite: 'auto', ...v }))
+  const to = (t: gsap.TweenTarget, v: gsap.TweenVars) => (prefs.reduced ? gsap.set(t, v) : gsap.to(t, { overwrite: 'auto', ...v }))
 
   // ───────── stone sizes: decoupled from the word — short words get tall domed stones, key words larger ones ─────────
   let prepKey = ''
@@ -1113,7 +1111,7 @@ export function render(root: HTMLElement): () => void {
 
   function drawSand(fade: boolean) {
     if (!W || !H) return
-    const target = fade && !reduced ? back : front
+    const target = fade && !prefs.reduced ? back : front
     const d = dpr()
     const pw = Math.round(W * d), ph = Math.round(H * d)
     if (target.width !== pw || target.height !== ph) (target.width = pw), (target.height = ph)
@@ -1286,7 +1284,7 @@ export function render(root: HTMLElement): () => void {
   })
   const kick = () => void (alive && loop.start())
   function ripple(x: number, y: number, hw: number, hh: number, ver: boolean, reach: number) {
-    if (reduced) return
+    if (prefs.reduced) return
     rips.push({ x, y, hw, hh, t: performance.now(), ver, reach })
     kick()
   }
@@ -1336,7 +1334,7 @@ export function render(root: HTMLElement): () => void {
     if (!cur.shown) setCur(ordered.find((st) => st.shown) ?? cur)
     syncGardens()
     clearTimeout(sandTimer)
-    sandTimer = window.setTimeout(() => drawSand(true), reduced ? 0 : 160)
+    sandTimer = window.setTimeout(() => drawSand(true), prefs.reduced ? 0 : 160)
   }
 
   // ───────── selection & the reading card ─────────
@@ -1453,7 +1451,7 @@ export function render(root: HTMLElement): () => void {
     placeCard(st, true)
     dressCard()
     live.textContent = `${st.t.term}. ${st.t.def}`
-    if (reduced) {
+    if (prefs.reduced) {
       gsap.set(card, { autoAlpha: 1, x: 0, y: 0, clipPath: 'none' })
       return
     }
@@ -1538,14 +1536,20 @@ export function render(root: HTMLElement): () => void {
 
   q.addEventListener('input', applyFilter)
   q.addEventListener('keydown', (e) => {
-    const first = visible()[0]
+    if (e.isComposing) return
+    const matches = visible()
+    const first = matches[0]
     if (e.key === 'ArrowDown' && first) {
       e.preventDefault()
       first.el.focus({ preventScroll: true })
     } else if (e.key === 'Enter' && first) {
       e.preventDefault()
-      first.el.focus({ preventScroll: true })
-      open(first)
+      const query = norm(q.value)
+      const best = matches.find(st => norm(st.t.term) === query)
+        ?? matches.find(st => st.alts.some(alias => norm(alias) === query))
+        ?? first
+      best.el.focus({ preventScroll: true })
+      open(best)
     } else if (e.key === 'Escape' && q.value) {
       e.preventDefault()
       e.stopPropagation()
@@ -1562,17 +1566,8 @@ export function render(root: HTMLElement): () => void {
     if (e.key !== 'Escape' || !sel) return
     const t = e.target as Element
     if (t.closest('.gl-stone')) return
-    // Escape on the source ⓘ first puts its note away; the next one closes the card
-    const src = t.closest('.src')
-    if (src && !src.classList.contains('gl-quiet')) {
-      src.classList.add('gl-quiet')
-      return
-    }
     close(true)
   })
-  const wake = (e: Event) => (e.target as Element).closest?.('.src')?.classList.remove('gl-quiet')
-  cardBody.addEventListener('focusout', wake)
-  cardBody.addEventListener('pointerdown', wake, true)
   // touching bare sand: a small ripple answers, and an open card settles away
   field.addEventListener('pointerdown', (e) => {
     if ((e.target as Element).closest('.gl-stone, .gl-card')) return
@@ -1595,6 +1590,9 @@ export function render(root: HTMLElement): () => void {
     ver = cssVar('--vermilion')
     if (W) drawSand(false)
   })
+  const offMotion = onMotionPreference(() => {
+    if (prefs.reduced) intro?.progress(1)
+  })
   const refit = () => {
     if (!alive) return
     cardCache.clear()
@@ -1604,19 +1602,14 @@ export function render(root: HTMLElement): () => void {
   document.fonts?.ready.then(refit)
   document.fonts?.addEventListener('loadingdone', refit)
 
-  if (!reduced) {
-    sweep.classList.add('sweeping')
+  if (!prefs.reduced) {
     const ord = ordered
     const bodies = ord.map((st) => st.body)
-    intro = gsap.timeline({ onComplete: () => sweep.classList.remove('sweeping') })
-    intro.fromTo(sweep, { '--sw': '-30%' }, { '--sw': '130%', duration: 2.6, ease: 'power2.inOut' }, 0)
-      .from(h1, { opacity: 0, y: 10, filter: 'blur(8px)', duration: 1.4, ease: 'power3.out' }, 0.1)
-      .from([kicker, search, count], { opacity: 0, y: 8, duration: 1.1, stagger: 0.1, ease: 'power3.out' }, 0.35)
-      .from(bodies, { y: (i: number) => -ord[i].h * 0.9, autoAlpha: 0, duration: 1.1, stagger: 0.045, ease: 'power3.out' }, 0.55)
-      .from(ord.map((st) => st.ground), { autoAlpha: 0, duration: 1.1, stagger: 0.045, ease: 'power3.out' }, 0.55)
-      .from(marks.children, { opacity: 0, duration: 1.4, stagger: 0.05 }, 0.9)
-      .from([lantern, mini], { opacity: 0, duration: 1.8, ease: 'power2.out' }, 0.6)
-    ord.forEach((st, i) => intro!.add(() => rippleStone(st, false, f * 2.6), 0.55 + i * 0.045 + 0.35))
+    intro = gsap.timeline()
+      .from([h1, kicker, search, count], { opacity: .65, y: 6, duration: .3, stagger: .025, ease: 'power3.out' }, 0)
+      .from(bodies, { y: -8, opacity: .42, duration: .42, stagger: { amount: .16 }, ease: 'power3.out' }, .04)
+      .from(ord.map((st) => st.ground), { opacity: .55, duration: .42, stagger: { amount: .16 } }, .04)
+      .from([marks, lantern, mini], { opacity: .48, duration: .35, ease: 'power2.out' }, .04)
   }
   h1.focus({ preventScroll: true })
 
@@ -1625,6 +1618,7 @@ export function render(root: HTMLElement): () => void {
     ro.disconnect()
     cro.disconnect()
     offPrefs()
+    offMotion()
     document.fonts?.removeEventListener('loadingdone', refit)
     loop.dispose()
     cancelAnimationFrame(relayout)

@@ -134,7 +134,7 @@ export const pose = (): Pose => ({ phase: 0, run: 0, tip: 0, arms: 0, bend: 0, l
 
 /** Robot tones, built once per theme. The robots are always backlit by the moon: an ink silhouette (`ol`, the far limbs a
  *  breath lighter in `shell`), a hairline moon rim, lantern eyes; `ghost*` paint the mist-white human runner. */
-export interface Tones { ol: string; shell: string; hi: string; lo: string; rim: string; joint: string; visor: string; eye: string; ghost: string; ghostEdge: string; shadow: string }
+export interface Tones { ol: string; shell: string; hi: string; lo: string; rim: string; joint: string; ceramic: string; nickel: string; seam: string; visor: string; eye: string; ghost: string; ghostEdge: string; shadow: string }
 export function tones(p: Pal, k = 0, _back = true): Tones {
   // fogged toward the far mist by k: the ink pales, the rim fades
   const ink = p.dark ? mix(p.paper, p.umbra, 0.62) : p.wash
@@ -143,6 +143,7 @@ export function tones(p: Pal, k = 0, _back = true): Tones {
   const rimC = p.dark ? p.moon : mix(p.moon, [255, 255, 255], 0.6)
   return {
     ol: col(f(ink)), shell: col(f(far)), hi: col(f(mix(ink, p.fog, 0.4))), lo: col(f(ink), 0.22),
+    ceramic: col(f(p.dark ? [155, 164, 157] : [167, 181, 178])), nickel: col(f(p.dark ? [100, 119, 120] : [105, 123, 124])), seam: col(f(p.dark ? [231, 199, 142] : [166, 98, 73])),
     rim: col(rimC, 0.95 * (1 - k * 0.75)), joint: col(f(mix(ink, p.fog, 0.1))), visor: col(f(mix(ink, p.fog, 0.32))), eye: col(p.lantern),
     ghost: p.dark ? col(mix(p.mist, p.moon, 0.4), 0.55) : 'rgba(255,255,255,0.86)', ghostEdge: p.dark ? col(p.moon, 0.45) : col(p.ink3, 0.5),
     shadow: col(p.umbra, p.dark ? 0.5 : 0.22),
@@ -167,100 +168,44 @@ export const JI = { HEAD: 26, HAND_L: 20, HAND_R: 22, KNEE_L: 4, KNEE_R: 6, NECK
 
 function skeleton(p: Pose, human: boolean) {
   const T = Math.PI * 2
-  const bob = p.run * 0.035 * Math.sin(T * 2 * p.phase) ** 2
-  const hipY = (human ? 0.98 : 0.92) - 0.28 * p.bend + bob
-  const sway = 0.018 * p.run * Math.sin(T * p.phase)
+  const sway = 0.025 * p.run * Math.sin(T * p.phase)
+  const hipY = (human ? 0.98 : 0.94) - 0.25 * p.bend + 0.035 * p.run * Math.cos(2 * T * p.phase)
+  const stride = p.run * (human ? 0.38 : 0.34)
   for (let k = 0; k < 2; k++) {
-    const s = k ? 1 : -1
-    const lift = p.run * Math.max(0, Math.sin(T * (p.phase + (k ? 0.5 : 0))))
+    const side = k ? 1 : -1
+    const ph = ((p.phase + k * 0.5) % 1 + 1) % 1
+    const flight = Math.max(0, Math.sin(Math.PI * (ph - 0.52) / 0.48))
+    const fore = Math.cos(T * ph)
+    const lift = p.run * flight ** 1.32
     LIFT[k] = lift
-    const hx = sway + s * (human ? 0.08 : 0.11), hy = hipY
-    const fx = s * (human ? 0.09 : 0.12) + s * 0.03 * lift + s * 0.1 * p.bend, fy = lift * (human ? 0.46 : 0.4)
-    const kx = (hx + fx) / 2 + s * (0.025 + 0.12 * p.bend), ky = (hy + fy) / 2 + 0.06 * lift
-    J[(k ? HIP_R : HIP_L)] = hx; J[(k ? HIP_R : HIP_L) + 1] = hy
-    J[(k ? KNEE_R : KNEE_L)] = kx; J[(k ? KNEE_R : KNEE_L) + 1] = ky
-    J[(k ? FOOT_R : FOOT_L)] = fx; J[(k ? FOOT_R : FOOT_L) + 1] = fy
-    // the arm on this side swings against the leg on this side
-    const sw = p.run * Math.sin(T * (p.phase + (k ? 0 : 0.5)))
-    SWING[k] = sw
-    const shx = sway * 0.6 + s * (human ? 0.17 : 0.25), shy = hipY + (human ? 0.5 : 0.47)
-    const ex = shx + s * (0.05 + 0.08 * p.arms + 0.03 * Math.max(0, sw)), ey = shy - 0.27 + 0.07 * Math.max(0, -sw) + 0.24 * p.arms
-    const fore = 0.25 * (1 - 0.55 * p.run * (1 - p.arms))
-    const hx2 = ex + s * (0.02 + 0.2 * p.arms) + s * 0.02 * Math.max(0, sw), hy2 = ey - fore + 0.12 * Math.max(0, -sw) + 0.2 * p.arms
-    J[(k ? SH_R : SH_L)] = shx; J[(k ? SH_R : SH_L) + 1] = shy
-    J[(k ? EL_R : EL_L)] = ex; J[(k ? EL_R : EL_L) + 1] = ey
-    J[(k ? HAND_R : HAND_L)] = hx2; J[(k ? HAND_R : HAND_L) + 1] = hy2
+    SWING[k] = -fore * p.run
+    const hip = k ? HIP_R : HIP_L, knee = k ? KNEE_R : KNEE_L, foot = k ? FOOT_R : FOOT_L
+    J[hip] = sway + side * 0.09
+    J[hip + 1] = hipY
+    // The forward direction recedes diagonally into the curve. The stance foot stays on the track
+    // from heel strike through toe-off while the other knee folds under the pelvis.
+    J[foot] = side * 0.087 - fore * stride + side * 0.1 * p.bend
+    J[foot + 1] = lift * 0.36
+    J[knee] = (J[hip] + J[foot]) * 0.5 - 0.035 - lift * 0.21 - p.bend * 0.11
+    J[knee + 1] = hipY * 0.53 + lift * 0.21
+    const sh = k ? SH_R : SH_L, elbow = k ? EL_R : EL_L, hand = k ? HAND_R : HAND_L
+    J[sh] = sway * 0.5 + side * (human ? 0.14 : 0.185) - 0.06 * p.run
+    J[sh + 1] = hipY + (human ? 0.5 : 0.47) + side * 0.018 * p.run * fore
+    J[elbow] = J[sh] + 0.19 * p.run * fore + side * (0.026 + 0.17 * p.arms)
+    J[elbow + 1] = J[sh+1] - 0.245 + 0.08 * p.run * fore + 0.19 * p.arms
+    J[hand] = J[elbow] - 0.18 * p.run * (1 - p.arms) + side * (0.012 + 0.17 * p.arms)
+    J[hand + 1] = J[elbow + 1] - 0.215 + 0.295 * p.run - 0.085 * p.run * fore + 0.14 * p.arms
   }
   J[WAIST] = sway; J[WAIST + 1] = hipY + 0.06
-  J[CHEST] = sway * 0.7; J[CHEST + 1] = hipY + (human ? 0.46 : 0.44)
-  J[NECK] = sway * 0.6; J[NECK + 1] = hipY + (human ? 0.56 : 0.53)
-  J[HEAD] = sway * 0.6; J[HEAD + 1] = hipY + (human ? 0.68 : 0.67)
+  J[CHEST] = sway * 0.7 - 0.055 * p.run; J[CHEST + 1] = hipY + (human ? 0.46 : 0.44)
+  J[NECK] = sway * 0.6 - 0.066 * p.run; J[NECK + 1] = hipY + (human ? 0.56 : 0.53)
+  J[HEAD] = sway * 0.6 - 0.088 * p.run; J[HEAD + 1] = hipY + (human ? 0.68 : 0.67)
 }
 
 export const FRONT = 1, BACK = 2, HUMAN = 4
 
-// the figure being drawn: set once per call, read by the helpers below (no closures, nothing allocated per frame)
-let C: CanvasRenderingContext2D
-let TN: Tones
-let FR = false, RIM = 1, OL = 0.01
-
-/** One tapered ink segment a → b (body metres), widths wa → wb, as a filled quad (the round joints are drawn apart). */
-function quad(a: number, b: number, wa: number, wb: number) {
-  const ax = J[a], ay = J[a + 1], bx = J[b], by = J[b + 1]
-  const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l
-  C.beginPath()
-  C.moveTo(ax + (nx * wa) / 2, ay + (ny * wa) / 2)
-  C.lineTo(bx + (nx * wb) / 2, by + (ny * wb) / 2)
-  C.lineTo(bx - (nx * wb) / 2, by - (ny * wb) / 2)
-  C.lineTo(ax - (nx * wa) / 2, ay - (ny * wa) / 2)
-  C.fill()
-}
-function dot(i: number, r: number) {
-  C.beginPath()
-  C.arc(J[i], J[i + 1], r, 0, Math.PI * 2)
-  C.fill()
-}
-/** The moon catches the edge of a segment on its side (and, faint, the far edge: the light is behind the figure). */
-function rimSeg(a: number, b: number, wa: number, wb: number, side: number) {
-  const ax = J[a], ay = J[a + 1], bx = J[b], by = J[b + 1]
-  const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy) || 1
-  let nx = -dy / l, ny = dx / l
-  // the lit side: toward the moon, or the top edge of a segment lying flat
-  if ((Math.abs(nx) > 0.3 ? nx * RIM : ny) < 0) (nx = -nx), (ny = -ny)
-  nx *= side
-  ny *= side
-  const ia = wa / 2 - OL * 0.45, ib = wb / 2 - OL * 0.45
-  C.moveTo(ax + nx * ia + dx * 0.08, ay + ny * ia + dy * 0.08)
-  C.lineTo(bx + nx * ib - dx * 0.08, by + ny * ib - dy * 0.08)
-}
-const W_TH = [0.19, 0.13, 0.085], W_AR = [0.11, 0.085, 0.06]
-// one limb: hip / shoulder, knee / elbow, foot / hand
-function inkLimb(a: number, b: number, d: number, w: number[], far: boolean) {
-  C.fillStyle = far ? TN.shell : TN.ol
-  quad(a, b, w[0], w[1])
-  quad(b, d, w[1], w[2])
-  dot(a, w[0] / 2)
-  dot(b, w[1] * 0.6) // the knee / elbow joint: a small bulge in the silhouette
-  dot(d, w[2] / 2)
-}
-function rimLimb(a: number, b: number, d: number, w: number[]) {
-  rimSeg(a, b, w[0], w[1], 1)
-  rimSeg(b, d, w[1], w[2], 1)
-}
-function inkFoot(i: number, lift: number, far: boolean) {
-  const fx = J[i], fy = J[i + 1]
-  C.fillStyle = far ? TN.shell : TN.ol
-  C.beginPath()
-  if (lift > 0.35 && !FR) C.ellipse(fx, fy + 0.01, 0.075, 0.06, 0, 0, Math.PI * 2) // the sole, kicked back
-  else {
-    // a flat boot: heel to toe, the sole on the ground
-    C.moveTo(fx - 0.075, fy + 0.07)
-    C.lineTo(fx + 0.075, fy + 0.07)
-    C.lineTo(fx + 0.09, fy - 0.005)
-    C.lineTo(fx - 0.09, fy - 0.005)
-  }
-  C.fill()
-}
+// The helpers run synchronously inside figure(); clear the context afterward so the module cannot retain a scene.
+let FR = false, OL = 0.01
 const nearArm = (k: number) => (FR ? SWING[k] < 0 : SWING[k] > 0)
 
 /**
@@ -270,104 +215,93 @@ const nearArm = (k: number) => (FR ? SWING[k] < 0 : SWING[k] > 0)
  * eyes: 0 dark … 1 lit (front only). A fallen pose (tip) rests on the ground instead of sinking into it.
  */
 export function figure(c: CanvasRenderingContext2D, x: number, y: number, k: number, p: Pose, t: Tones, flags: number, rim = 1, eyes = 0, alpha = 1) {
-  C = c
-  TN = t
   FR = (flags & FRONT) !== 0
-  RIM = rim
   const human = (flags & HUMAN) !== 0
   skeleton(p, human)
   c.save()
-  // lying down, the body's half-thickness lifts it off the ground line
-  c.translate(x, y - k * 0.13 * Math.abs(Math.sin(p.tip)))
-  c.rotate(p.tip + p.lean)
-  c.scale(k, -k) // metres, y up
-  c.globalAlpha = alpha
-  c.lineCap = 'round'
-  c.lineJoin = 'round'
-  OL = Math.max(1.3, k * 0.014) / k // a hairline: ~1.3 px or 1.4 cm
-  if (human) ghostRunner(c, t)
-  else robot(c, t, eyes)
-  c.restore()
+  try {
+    // lying down, the body's half-thickness lifts it off the ground line
+    c.translate(x, y - k * 0.13 * Math.abs(Math.sin(p.tip)))
+    c.rotate(p.tip + p.lean)
+    c.scale(k, -k) // metres, y up
+    c.globalAlpha = alpha
+    c.lineCap = 'round'
+    c.lineJoin = 'round'
+    OL = Math.max(1.3, k * 0.014) / k // a hairline: ~1.3 px or 1.4 cm
+    if (human) ghostRunner(c, t)
+    else robot(c, t, eyes, rim)
+  } finally {
+    c.restore()
+  }
 }
 
-function robot(c: CanvasRenderingContext2D, t: Tones, eyes: number) {
-  // the far arm and leg first, a breath paler (the only depth a backlit silhouette shows)
-  const farLeg = (LIFT[0] > LIFT[1]) !== FR ? 1 : 0
-  for (let n = 0; n < 2; n++) if (!nearArm(n)) inkLimb(n ? SH_R : SH_L, n ? EL_R : EL_L, n ? HAND_R : HAND_L, W_AR, true)
-  inkLimb(farLeg ? HIP_R : HIP_L, farLeg ? KNEE_R : KNEE_L, farLeg ? FOOT_R : FOOT_L, W_TH, true)
-  inkFoot(farLeg ? FOOT_R : FOOT_L, LIFT[farLeg], true)
-  const q = 1 - farLeg
-  inkLimb(q ? HIP_R : HIP_L, q ? KNEE_R : KNEE_L, q ? FOOT_R : FOOT_L, W_TH, false)
-  inkFoot(q ? FOOT_R : FOOT_L, LIFT[q], false)
-  // torso: broad shoulders, a pinched waist, a pelvis block; shoulder caps stand out in the silhouette
-  const wx = J[WAIST], wy = J[WAIST + 1], cx = J[CHEST], cy = J[CHEST + 1]
-  const sw = 0.26, ww = 0.14
+// Paths use a local chassis coordinate system. Reuse the tooling on both the race
+// and the front-view comparison, with joints and a counter-swing driven by the same rig.
+const spar = new Path2D('M.04 -.27 Q.11 -.53 .27 -.51 L.72 -.37 Q.89 -.33 .96 -.18 L.92 .2 .75 .32 .26 .5 Q.08 .51 .04 .27Z')
+const housing = new Path2D('M.12 -.3 Q.22 -.51 .38 -.47 L.73 -.31 .85 -.16 .74 -.02 .32 .19 .15 .11Z')
+const crest = new Path2D('M.15 -.28 Q.3 -.49 .43 -.43 L.72 -.29')
+const piston = new Path2D('M.3 .28 L.76 .15 .9 .16 .79 .26 .31 .38Z')
+const boot = new Path2D('M-.055 .09 L.04 .1 Q.085 .08 .087 .035 L.082 .013 .047 .003 -.074 .001 -.16 .014 Q-.165 .033 -.14 .052 L-.072 .073Z')
+const pelvis = new Path2D('M-.142 .04 Q-.102 .102 -.037 .078 L.117 .057 .15 .018 .113 -.07 .018 -.1 -.113 -.07Z')
+const spine = new Path2D('M-.12 .014 Q-.158 .14 -.184 .301 L-.166 .41 -.099 .47 .073 .495 .165 .452 .196 .402 .15 .235 .1 .051 .035 -.018Z')
+const farPanel = new Path2D('M-.17 .376 Q-.155 .445 -.105 .47 L-.035 .478 -.012 .331 -.062 .227 -.132 .235Z')
+const nearPanel = new Path2D('M.002 .478 L.073 .492 .155 .446 .178 .403 .146 .307 .079 .245 .023 .235 -.023 .313Z')
+const neckGuard = new Path2D('M-.116 .464 L-.067 .521 .048 .534 .108 .477 .071 .452 -.029 .467Z')
+const crown = new Path2D('M-.111 -.036 Q-.136 .03 -.119 .086 Q-.11 .156 -.023 .164 Q.057 .169 .096 .123 L.111 .053 .095 -.052 .059 -.104 -.019 -.116 -.079 -.084Z')
+const helmetPanel = new Path2D('M-.119 .057 Q-.106 .148 -.024 .153 Q.061 .162 .092 .105 L.078 .062 .016 .034 -.063 .017Z')
+const facePlate = new Path2D('M-.114 .027 L-.065 .049 .077 .063 .094 .037 .061 .004 -.068 -.011 -.104 -.006Z')
+function hub(c: CanvasRenderingContext2D, index: number, r: number, t: Tones, far: boolean) {
+  const x = J[index], y = J[index + 1]
   c.fillStyle = t.ol
-  c.beginPath()
-  c.moveTo(wx - ww * 1.15, wy - 0.1)
-  c.lineTo(wx + ww * 1.15, wy - 0.1)
-  c.lineTo(wx + ww, wy + 0.02)
-  c.quadraticCurveTo(cx + sw * 0.95, (wy + cy) / 2, cx + sw, cy + 0.02)
-  c.quadraticCurveTo(cx, cy + 0.1, cx - sw, cy + 0.02)
-  c.quadraticCurveTo(cx - sw * 0.95, (wy + cy) / 2, wx - ww, wy + 0.02)
-  c.closePath()
-  c.fill()
-  dot(SH_L, 0.1)
-  dot(SH_R, 0.1)
-  // neck and helmet
-  const hx = J[HEAD], hy = J[HEAD + 1]
-  c.fillRect(J[NECK] - 0.045, J[NECK + 1] - 0.06, 0.09, hy - J[NECK + 1])
-  const hw = 0.135, hh = 0.155
-  c.beginPath()
-  c.roundRect(hx - hw, hy - hh, hw * 2, hh * 2, [0.06, 0.06, 0.09, 0.09])
-  c.fill()
-  for (let n = 0; n < 2; n++) if (nearArm(n)) inkLimb(n ? SH_R : SH_L, n ? EL_R : EL_L, n ? HAND_R : HAND_L, W_AR, false)
-  if (FR) {
-    // the face is in shadow: a visor slit a shade paler, and (autonomous) two lantern eyes with their glow
-    c.fillStyle = t.visor
-    c.fillRect(hx - hw * 0.78, hy - 0.005, hw * 1.56, 0.05)
-    if (eyes > 0) {
-      c.globalAlpha *= eyes
-      c.fillStyle = t.eye
-      c.globalAlpha *= 0.28
-      c.beginPath()
-      c.ellipse(hx, hy + 0.02, hw * 1.3, 0.09, 0, 0, Math.PI * 2)
-      c.fill()
-      c.globalAlpha /= 0.28
-      c.fillRect(hx - hw * 0.62, hy + 0.006, hw * 0.42, 0.03)
-      c.fillRect(hx + hw * 0.2, hy + 0.006, hw * 0.42, 0.03)
-      c.globalAlpha /= eyes
-    }
-  }
-  // the moon rim: a hairline on the lit edges — limbs, shoulder line, flank, helmet
-  c.strokeStyle = t.rim
-  c.lineWidth = OL * 0.75
-  c.beginPath()
-  // only the limbs on the moon's side: an edge inside the silhouette would not catch the light
-  const ms = RIM > 0 ? 1 : 0
-  rimLimb(ms ? HIP_R : HIP_L, ms ? KNEE_R : KNEE_L, ms ? FOOT_R : FOOT_L, W_TH)
-  rimLimb(ms ? SH_R : SH_L, ms ? EL_R : EL_L, ms ? HAND_R : HAND_L, W_AR)
-  c.moveTo(cx - sw * 0.85, cy + 0.04)
-  c.quadraticCurveTo(cx, cy + 0.1 - OL, cx + sw * 0.85, cy + 0.04)
-  c.moveTo(cx + RIM * (sw - OL * 0.5), cy - 0.01)
-  c.quadraticCurveTo(cx + RIM * (sw * 0.95 - OL * 0.5), (wy + cy) / 2, wx + RIM * (ww - OL * 0.3), wy + 0.04)
-  c.moveTo(hx + RIM * (hw - OL * 0.5), hy - hh * 0.5)
-  c.lineTo(hx + RIM * (hw - OL * 0.5), hy + hh - 0.06)
-  c.quadraticCurveTo(hx + RIM * (hw - OL * 0.5), hy + hh - OL * 0.5, hx + RIM * (hw - 0.06), hy + hh - OL * 0.5)
-  c.lineTo(hx - RIM * hw * 0.4, hy + hh - OL * 0.5)
+  c.beginPath(); c.ellipse(x, y, r, r * .92, -.28, 0, Math.PI * 2); c.fill()
+  c.fillStyle = far ? t.hi : t.nickel
+  c.beginPath(); c.ellipse(x - .004, y + .003, r * .71, r * .69, -.28, 0, Math.PI * 2); c.fill()
+  c.fillStyle = t.ol
+  c.beginPath(); c.arc(x, y, r * .25, 0, Math.PI * 2); c.fill()
+}
+function casting(c: CanvasRenderingContext2D, a: number, b: number, width: number, t: Tones, far: boolean) {
+  const dx = J[b] - J[a], dy = J[b + 1] - J[a + 1]
+  c.save(); c.translate(J[a], J[a + 1]); c.rotate(Math.atan2(dy, dx)); c.scale(Math.hypot(dx,dy),width)
+  c.fillStyle = t.ol; c.fill(spar)
+  c.fillStyle = far ? t.hi : t.ceramic; c.fill(housing)
+  c.fillStyle = far ? t.joint : t.nickel; c.fill(piston)
+  c.strokeStyle = far ? t.nickel : t.rim; c.lineWidth = .022; c.stroke(crest)
+  c.restore()
+}
+function leg(c: CanvasRenderingContext2D, k: number, t: Tones, far: boolean) {
+  const hip=k?HIP_R:HIP_L, knee=k?KNEE_R:KNEE_L, ankle=k?FOOT_R:FOOT_L
+  casting(c,hip,knee,.172,t,far); casting(c,knee,ankle,.117,t,far)
+  hub(c,knee,.054,t,far); hub(c,ankle,.039,t,far)
+  c.save(); c.translate(J[ankle],J[ankle+1]); c.rotate(-.46 * LIFT[k]); c.fillStyle=t.ol; c.fill(boot)
+  c.beginPath(); c.moveTo(-.135,.03); c.quadraticCurveTo(-.074,.049,.017,.055); c.strokeStyle=far?t.nickel:t.ceramic; c.lineWidth=.019; c.stroke(); c.restore()
+}
+function runnerArm(c: CanvasRenderingContext2D, k: number, t: Tones, far: boolean) {
+  const sh=k?SH_R:SH_L, el=k?EL_R:EL_L, hand=k?HAND_R:HAND_L
+  casting(c,sh,el,.102,t,far); casting(c,el,hand,.084,t,far)
+  hub(c,sh,.059,t,far); hub(c,el,.038,t,far)
+  c.fillStyle=far?t.joint:t.nickel; c.beginPath(); c.ellipse(J[hand],J[hand+1],.04,.054,-.38,0,Math.PI*2); c.fill()
+}
+function robot(c: CanvasRenderingContext2D, t: Tones, eyes: number, rim: number) {
+  runnerArm(c,0,t,true); leg(c,0,t,true); leg(c,1,t,false)
+  const wx=J[WAIST], wy=J[WAIST+1]
+  c.save(); c.translate(wx,wy); c.rotate((J[WAIST]-J[CHEST])*.85)
+  c.fillStyle=t.ol; c.fill(pelvis); c.fill(spine)
+  c.fillStyle=t.nickel; c.fill(farPanel)
+  c.fillStyle=t.ceramic; c.fill(nearPanel); c.fill(neckGuard)
+  c.strokeStyle=t.nickel; c.lineWidth=.017; c.beginPath()
+  for(let i=0;i<3;i++){ const y=.066+i*.044; c.moveTo(-.062,y+.025); c.quadraticCurveTo(.036,y,.103,y+.033) }
   c.stroke()
-  // the far edge catches a fainter line: the moon is behind the figure
-  c.globalAlpha *= 0.32
-  c.beginPath()
-  RIM = -RIM
-  rimLimb(ms ? HIP_L : HIP_R, ms ? KNEE_L : KNEE_R, ms ? FOOT_L : FOOT_R, W_TH)
-  c.moveTo(cx + RIM * (sw - OL * 0.5), cy - 0.01)
-  c.quadraticCurveTo(cx + RIM * (sw * 0.95 - OL * 0.5), (wy + cy) / 2, wx + RIM * (ww - OL * 0.3), wy + 0.04)
-  c.moveTo(hx + RIM * (hw - OL * 0.5), hy - hh * 0.4)
-  c.lineTo(hx + RIM * (hw - OL * 0.5), hy + hh - 0.07)
-  RIM = -RIM
-  c.stroke()
-  c.globalAlpha /= 0.32
+  c.strokeStyle=t.rim; c.lineWidth=.009; c.beginPath(); c.moveTo(.009,.472); c.quadraticCurveTo(.09,.496,.165,.424); c.stroke()
+  c.strokeStyle=t.seam; c.lineWidth=.019; c.beginPath(); c.moveTo(.064,.33); c.lineTo(.119,.354); c.stroke()
+  c.restore()
+  c.save(); c.translate(J[HEAD],J[HEAD+1]); c.rotate(-.09)
+  c.fillStyle=t.ol; c.fill(crown); c.fillStyle=t.ceramic; c.fill(helmetPanel)
+  if(FR){c.fillStyle=t.visor;c.fill(facePlate);if(eyes>.02){c.globalAlpha*=eyes;c.strokeStyle=t.eye;c.lineWidth=.017;c.beginPath();c.moveTo(-.085,.021);c.lineTo(.049,.036);c.stroke()}}
+  else {c.strokeStyle=t.nickel;c.lineWidth=.014;c.beginPath();c.moveTo(-.052,-.023);c.quadraticCurveTo(.007,-.012,.07,.004);c.stroke();c.fillStyle=t.seam;c.fillRect(.049,-.045,.031,.014)}
+  c.strokeStyle=t.rim;c.lineWidth=.008;c.beginPath();c.moveTo(-.091,.105);c.quadraticCurveTo(-.014,.19,.077,.124);c.stroke()
+  c.restore()
+  runnerArm(c,1,t,false)
+  if(rim<0){c.fillStyle=t.rim;c.beginPath();c.ellipse(J[SH_L]-.019,J[SH_L+1]+.014,.013,.019,0,0,Math.PI*2);c.fill()}
 }
 
 // the human runner: a figure of mist, edged in moonlight

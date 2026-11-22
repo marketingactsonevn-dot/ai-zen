@@ -87,7 +87,15 @@ export function tideScene(ctx: SceneCtx) {
   const words = h('div', { class: 't19t-words' }, q, read)
   const cmpA = h('p', { class: 't19t-cmp t19t-cmp-a' })
   const cmpB = h('p', { class: 't19t-cmp t19t-cmp-b' })
-  const fore = h('p', { class: 't19t-fore' })
+  const fore = h('p', { class: 't19t-fore', tabindex: '0' })
+  const checkForecast = () => {
+    if (fore.scrollHeight > fore.clientHeight + 3 && fore.scrollTop + fore.clientHeight < fore.scrollHeight - 8) fore.dataset.scrollHint = L.scrollToRead
+    else delete fore.dataset.scrollHint
+  }
+  const foreSize = new ResizeObserver(checkForecast)
+  foreSize.observe(fore)
+  fore.addEventListener('scroll', checkForecast, { passive: true })
+  ctx.onCleanup(() => foreSize.disconnect())
   const root = h('div', { class: `t19t${low ? ' low' : ''}`, role: 'group', 'aria-label': S.art }, cv, cmpA, cmpB, fore, words, moonEl)
   ctx.art.append(root)
   ctx.prompt(S.prompt)
@@ -774,7 +782,7 @@ export function tideScene(ctx: SceneCtx) {
   let dragging = false
   let box: DOMRect | null = null
   root.addEventListener('pointerdown', (e) => {
-    if (e.button || (e.target as Element).closest('.t19t-card, .scene-insight')) return
+    if (e.button || (e.target as Element).closest('.t19t-card, .t19t-fore, .scene-insight, .src')) return
     dragging = true
     box = root.getBoundingClientRect()
     root.setPointerCapture(e.pointerId)

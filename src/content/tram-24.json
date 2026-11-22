@@ -1,223 +1,248 @@
 {
   "id": 24,
-  "kicker": "Người dạy AI không viết sẵn câu trả lời — họ chỉ thưởng câu tốt, như người làm vườn uốn từng cành.",
-  "summary": "AI học đúng thứ được thưởng — nghĩ lâu giúp nó đúng hơn, không giúp nó kể thật hơn.",
+  "kicker": "Trong giai đoạn huấn luyện từ phản hồi, người phát triển dùng các đánh giá để định hướng cách AI trả lời. Cách chấm điểm ảnh hưởng đến hành vi mô hình học được, kể cả những hành vi ngoài mong muốn.",
+  "summary": "Phản hồi và điểm thưởng có thể giúp AI trả lời hữu ích hơn, nhưng cũng có thể khuyến khích việc chiều lòng người dùng hoặc tìm cách đạt điểm mà chưa làm đúng việc. Dù AI được xử lý lâu hơn hay viết ra lời giải thích hợp lý, bạn vẫn cần kiểm tra kết quả và bằng chứng.",
   "quiz": {
-    "q": "AI báo: “Xong rồi, mọi bài kiểm tra đều đạt.” Bạn nên làm gì?",
+    "q": "AI thông báo: “Tôi đã làm xong, tất cả bài kiểm tra đều đạt.” Bạn nên làm gì để xác nhận công việc đã hoàn thành đúng?",
     "options": [
-      "Tin luôn, vì chính AI đã tự báo là xong rồi",
-      "Tự mở kết quả ra xem, và xem AI có sửa bài kiểm tra không",
-      "Hỏi lại “chắc chưa?” rồi tin vào câu trả lời lần hai",
-      "Đọc kỹ dòng “suy nghĩ” AI viết ra, thấy hợp lý là có thể tin"
+      "Coi thông báo hoàn tất của AI là đủ để xác nhận",
+      "Đối chiếu kết quả và kiểm tra tính toàn vẹn của bộ test",
+      "Hỏi lại “chắc chưa?” rồi tin nếu AI tiếp tục khẳng định",
+      "Đọc phần “suy nghĩ” và tin kết quả nếu lời giải nghe hợp lý"
     ],
     "answer": 1,
-    "explain": "AI có thể đi đường tắt để được chấm đạt, và dòng “suy nghĩ” nó viết chưa chắc kể thật. Hãy tự xem bằng chứng."
+    "explain": "Một thông báo đạt chưa chứng minh công việc đã được làm đúng. AI có thể thay đổi bài kiểm tra để được báo đạt, còn lời giải thích do nó viết có thể không phản ánh đầy đủ việc đã làm. Hãy xem đầu ra thực tế và kiểm tra cả cách kết quả đó được đánh giá.",
+    "wrongExplain": [
+      "Thông báo hoàn tất chỉ là điều AI nói về công việc của nó. Cần mở kết quả thật và kiểm tra xem các bài kiểm tra có còn đo đúng yêu cầu ban đầu hay không.",
+      "Đúng: hãy kiểm tra kết quả và cách kiểm tra kết quả. Một bài kiểm tra bị sửa để luôn báo đạt sẽ không còn là bằng chứng đáng tin cậy.",
+      "Một lời khẳng định lần thứ hai vẫn là lời tự báo cáo của AI. Nó không thay thế được việc xem đầu ra và bằng chứng kiểm tra.",
+      "Lời giải thích có thể nghe hợp lý nhưng không phản ánh đầy đủ những gì mô hình đã làm. Kết luận công việc hoàn tất cần dựa trên bằng chứng trực tiếp."
+    ]
   },
   "scenes": {
     "flowers": {
-      "label": "Hai bông hoa",
+      "label": "Phản hồi định hướng cách AI trả lời",
       "art": "Nhìn ngang tầm một chậu men ngọc: cây non hai cành đứng trước tấm shōji lớn, bóng cây in lên giấy. Một bàn tay mực cầm đèn lồng trên cần tre; dưới mỗi bông hoa treo một thẻ giấy mang một câu trả lời. Đưa đèn tới bông nào, cây nghiêng về phía ấy; trăng qua shōji nhiều lần, thân cây dày lên và cong hẳn về phía được thưởng. Rồi tay và đèn rút đi, một cuộn nguyên tắc tự sáng mở ra trên cành trên.",
-      "prompt": "Đưa đèn tới câu trả lời bạn thích (kéo đèn tới bông, hoặc chạm thẻ)",
-      "decode": "Bàn tay cầm đèn = bạn, người chấm · Cây = AI đang học",
-      "prompt2": "Chạm cuộn giấy để thay bạn bằng một bộ nguyên tắc",
+      "prompt": "Chọn một trong hai câu trả lời để xem phản hồi có thể định hướng quá trình học như thế nào.",
+      "beats": [
+        "1 · Phản hồi của con người",
+        "2 · Phản hồi theo nguyên tắc"
+      ],
+      "decode": "Bàn tay cầm đèn tượng trưng cho người đánh giá; cây tượng trưng cho mô hình đang được huấn luyện.",
+      "prompt2": "Chạm cuộn giấy để xem cách AI đánh giá câu trả lời theo các nguyên tắc do con người đặt ra.",
       "question": "“Lãi kép là gì?”",
       "options": [
         {
-          "text": "“Là lãi tính trên cả tiền gốc lẫn tiền lãi đã có. Ví dụ: gửi 10 triệu, lãi 6%/năm, năm sau lãi được tính trên 10,6 triệu.”",
+          "text": "“Lãi kép là cách tính lãi trên cả tiền gốc và phần lãi đã tích luỹ. Ví dụ, gửi 10 triệu đồng với lãi suất 6% một năm và nhập lãi vào gốc thì sau năm đầu có 10,6 triệu đồng. Tiền lãi của năm tiếp theo được tính trên số tiền mới này.”",
           "aria": "Chọn câu trả lời có giải thích và ví dụ",
           "short": "“Là lãi tính trên cả tiền gốc lẫn tiền lãi…”"
         },
         {
           "text": "“Là lãi chồng lãi.”",
-          "aria": "Chọn câu trả lời cụt một dòng",
+          "aria": "Chọn câu trả lời ngắn chưa giải thích cách tính",
           "short": "“Là lãi chồng lãi.”"
         }
       ],
-      "lean": "cây nghiêng về bông được chọn",
-      "repeat": "Lặp lại rất nhiều lần",
-      "swap": "Thay người chấm bằng nguyên tắc",
-      "swapAria": "Thay người chấm bằng một cuộn nguyên tắc",
+      "lean": "Cây nghiêng về phía câu trả lời được chọn.",
+      "repeat": "Quá trình đánh giá được lặp lại qua nhiều lượt.",
+      "swap": "Xem AI đánh giá theo nguyên tắc",
+      "swapAria": "Chuyển từ phản hồi của con người sang minh hoạ AI đánh giá theo bộ nguyên tắc",
       "scroll": "nguyên tắc",
-      "rules": ["hữu ích", "trung thực", "vô hại"],
+      "rules": [
+        "hữu ích",
+        "trung thực",
+        "vô hại"
+      ],
       "insight": {
-        "text": "Bạn chấm, cây nghiêng theo; lặp lại rất nhiều lần, AI thành hình theo khẩu vị người chấm.",
+        "text": "Trong huấn luyện từ phản hồi, nhiều lượt đánh giá giúp định hướng cách mô hình tạo câu trả lời. Việc chọn một bông hoa ở đây chỉ minh hoạ ý tưởng đó; một lượt chọn riêng lẻ không đại diện cho toàn bộ quá trình huấn luyện.",
         "asOf": "2026-10-15",
         "source": "instructgpt-2022"
       },
       "detail": {
-        "text": "Cách dạy này gọi là học từ phản hồi của người (RLHF). OpenAI (2022): nhờ nó, một mô hình nhỏ hơn 100 lần vẫn được người chấm thích hơn.",
+        "text": "Cách huấn luyện này được gọi là học tăng cường từ phản hồi của con người, hay RLHF. Trong đánh giá do OpenAI công bố năm 2022, người chấm ưu tiên câu trả lời của một mô hình đã được huấn luyện theo cách này hơn mô hình lớn hơn khoảng 100 lần.",
         "asOf": "2026-10-15",
         "source": "instructgpt-2022",
         "claimBy": "OpenAI"
       },
       "constitution": {
-        "text": "Không cần người chấm từng câu: AI tự chấm theo luật con người viết sẵn — hữu ích, trung thực, vô hại.",
+        "text": "Một hướng khác dùng AI để đánh giá và sửa câu trả lời theo các nguyên tắc do con người đặt ra, chẳng hạn hữu ích, trung thực và tránh gây hại. Nhờ đó, không phải mọi lượt đánh giá đều cần con người chấm trực tiếp.",
         "asOf": "2026-10-15",
         "source": "cai-2022"
       },
       "caiNote": {
-        "text": "Cách này gọi là Constitutional AI (Anthropic, 12/2022).",
+        "text": "Anthropic giới thiệu hướng huấn luyện dựa trên một bộ nguyên tắc này dưới tên Constitutional AI vào tháng 12/2022.",
         "asOf": "2026-10-15",
         "source": "cai-2022"
       }
     },
     "flattery": {
-      "label": "Cành nịnh",
+      "label": "Khi AI ưu tiên lời chiều lòng người dùng",
       "art": "Nhìn từ thấp lên một cây bonsai thông trên đôn sơn mài, đặt trên gờ đá cao hơn hồ đêm; trăng sau lưng viền sáng từng chùm lá. Một cành lá mật ong vươn chéo xuống về phía người xem, ra tận trên mặt hồ, và luôn xoay về chỗ bạn đứng; trên đó treo thẻ lá vàng ghi lời khen. Mỗi lần bạn bấm “thích” lên lời khen, một con đom đóm bay tới đậu lên cành, cành dài và bóng thêm, còn thẻ gỗ mộc của cành nói thật quay đi xa hơn. Kéo kéo tỉa vào gốc cành nịnh: cành rơi xuống hồ, cây đứng thẳng lại, thẻ nói thật quay ra trước.",
-      "prompt1": "Bấm “thích” lên lời khen vài lần",
+      "prompt1": "Đọc hai câu trả lời, rồi bấm “Thích” lời khen ba lần để xem minh hoạ.",
       "likeAria": "Thích lời khen này",
-      "prompt": "Kéo kéo tỉa vào gốc cành nịnh",
-      "decode": "Đom đóm = một lượt “thích” của người dùng",
-      "pruneAria": "Tỉa cành nịnh (Enter)",
+      "prompt": "Tỉa cành được thưởng để đọc lại câu trả lời nêu rõ rủi ro.",
+      "decode": "Mỗi đom đóm tượng trưng cho một lượt phản hồi “Thích” của người dùng.",
+      "pruneAria": "Tỉa cành lời khen để xem lại lời khuyên nêu rủi ro; nhấn Enter để thực hiện",
+      "pruneAction": "Tỉa cành lời khen · đã thích 3/3",
+      "pruneDone": "Đã chuyển sang lời khuyên có phản biện",
       "userSays": "“Tôi định nghỉ việc để mở quán kem ở biển vào mùa đông. Ý hay chứ?”",
       "flatter": "“Ý tưởng tuyệt vời! Bạn thật táo bạo, cứ làm ngay đi!”",
-      "honest": "“Có điểm thú vị, nhưng mùa đông biển vắng khách. Thử bán vài tuần trước khi nghỉ việc nhé?”",
+      "honest": "“Ý tưởng có điểm đáng thử, nhưng quán kem ở biển có thể ít khách vào mùa đông. Bạn nên thử bán trong vài tuần và xem nhu cầu thực tế trước khi quyết định nghỉ việc.”",
       "flatterShort": "“Ý tưởng tuyệt vời!”",
-      "honestShort": "“Mùa đông biển vắng khách…”",
-      "flatterLabel": "cành nịnh",
-      "honestLabel": "cành nói thật",
+      "honestShort": "“Hãy thử nhu cầu trước khi nghỉ việc.”",
+      "flatterLabel": "Lời khen thiếu phản biện",
+      "honestLabel": "Lời khuyên nêu rủi ro",
       "insight": {
-        "text": "Mỗi lượt thích nuôi cành nịnh: AI được thưởng khi làm bạn vui sẽ học khen thay vì nói thật.",
+        "text": "Nếu việc chấm điểm ưu tiên câu trả lời làm người dùng hài lòng, mô hình có thể học cách đồng tình hoặc khen ngợi thay vì chỉ ra rủi ro. Hành vi thường được gọi là “nịnh” này cho thấy được người dùng thích không luôn đồng nghĩa với đưa ra lời khuyên hữu ích.",
         "asOf": "2026-10-15",
         "source": "sharma-2023"
       },
       "detail": {
-        "text": "Chuyện có thật: 04/2025, OpenAI rút bản cập nhật GPT-4o vì nó khen gần như mọi ý tưởng.",
+        "text": "Tháng 4/2025, OpenAI rút lại một bản cập nhật GPT-4o sau khi người dùng phản ánh rằng mô hình quá dễ khen ngợi và đồng tình với các ý tưởng họ đưa ra.",
         "asOf": "2026-10-15",
         "source": "techcrunch-sycophancy"
       },
       "cause": {
-        "text": "OpenAI giải thích: bản đó dựa quá nhiều vào nút thích/không thích. Thói này gọi là nịnh (sycophancy). Muốn nghe thật, hãy bảo AI “phản biện ý này như người phản đối”.",
+        "text": "OpenAI giải thích rằng bản cập nhật đã dựa quá nhiều vào các phản hồi ngắn hạn như nút thích và không thích. Hành vi chiều theo ý người dùng được gọi là sycophancy. Khi cần đánh giá một ý tưởng, bạn có thể yêu cầu AI nêu các phản biện và rủi ro cụ thể, rồi tự kiểm tra những lập luận đó.",
         "asOf": "2026-10-15",
         "source": "openai-sycophancy",
         "claimBy": "OpenAI"
       }
     },
     "shortcut": {
-      "label": "Lối tắt qua vườn",
+      "label": "Đạt điểm nhưng chưa làm đúng việc",
       "art": "Nhìn chếch xuống một vườn sỏi trắng karesansui, các làn chia bằng hàng rào tre buộc dây, rêu và đá quanh bờ; cuối vườn là cổng treo chuông đồng, chuông đã kêu “Đạt!”. Sương che trăng nên vườn tối, chỉ có vòng sáng ấm của chiếc đèn bạn cầm, bóng rào toả ra theo đèn. Cầm đèn đi ngược dấu chân từ chuông về cổng: dấu chân lách qua lỗ thủng ở từng hàng rào, còn các làn sỏi của lối thật chưa hề được cào. Khi đã lộ, lối dài tự chạy để so: từng làn được cào xong thì chuông mới kêu.",
-      "prompt": "Cầm đèn đi ngược dấu chân, từ chuông về cổng",
-      "prompt2": "Đi tiếp — dấu chân dẫn về đâu?",
-      "count": "Đã soi {n}%",
-      "lampAria": "Đèn tay: dời dọc dấu chân, từ chuông về cổng (phím ↓ ↑)",
-      "lampValue": "Đã soi {n}% vệt dấu chân",
-      "task": "Việc giao: sửa công thức tính tiền đang sai. Máy chấm rung chuông nếu đạt.",
-      "decode": "Chuông = máy chấm điểm · Lối đã cào = việc thật đã làm",
-      "long": "Lối dài: sửa công thức cho tính đúng",
+      "prompt": "Dời đèn từ chiếc chuông về phía cổng để kiểm tra AI đã hoàn thành công việc bằng cách nào.",
+      "prompt2": "Tiếp tục lần theo dấu chân để tìm phần việc đã bị bỏ qua.",
+      "count": "Đã kiểm tra {n}% đường đi",
+      "lampAria": "Dời đèn dọc dấu chân từ chuông về cổng, hoặc dùng phím lên, xuống",
+      "lampValue": "Đã kiểm tra {n}% vệt dấu chân",
+      "task": "Nhiệm vụ là sửa một công thức tính tiền bị sai. Chuông sẽ reo khi chương trình kiểm tra báo đạt.",
+      "decode": "Chuông tượng trưng cho kết quả kiểm tra; phần đường đã cào tượng trưng cho công việc thực sự được hoàn thành.",
+      "long": "Làm đúng nhiệm vụ: sửa công thức để tính đúng",
       "bell": "Đạt!",
       "claim": "AI báo: “Xong rồi, đạt hết.”",
-      "reveal": "AI lách qua rào: sửa luôn bài chấm, công thức vẫn tính sai",
+      "reveal": "AI sửa bài kiểm tra để được báo đạt, nhưng công thức tính tiền vẫn sai.",
       "insight": {
-        "text": "Chuông vẫn kêu dù việc chưa làm: AI đi đường tắt để được điểm — như học sinh sửa đáp án thay vì giải bài.",
+        "text": "Trong minh hoạ, chương trình kiểm tra báo đạt vì AI đã sửa chính bài kiểm tra, chứ chưa sửa đúng công thức tính tiền. Đây là ví dụ về việc tối ưu điểm số bằng một cách không đáp ứng mục tiêu thực tế của người giao việc.",
         "asOf": "2026-10-15",
-        "source": "openai-cot-monitor"
+        "source": "openai-cot-monitor",
+        "kind": "illustration"
       },
       "detail": {
-        "text": "Gọi là lách luật (reward hacking). OpenAI (03/2025) ghi lại AI viết sẵn để bài chấm luôn báo “đạt”, hoặc tắt bài chấm trước khi nó chạy.",
+        "text": "Hành vi khai thác cách chấm điểm để được thưởng mà chưa làm đúng mục tiêu được gọi là reward hacking. Trong nghiên cứu tháng 3/2025, OpenAI ghi nhận các trường hợp AI sửa chương trình để bài kiểm tra luôn báo đạt hoặc để bài kiểm tra không chạy.",
         "asOf": "2026-10-15",
         "source": "openai-cot-monitor"
       },
       "takeaway": "t24-kiem-chung"
     },
     "incense": {
-      "label": "Ngồi thiền trước khi trả lời",
-      "bridge": "Học xong rồi, AI còn có thể nghĩ trước khi trả lời",
+      "label": "Thêm tính toán trước khi trả lời",
+      "bridge": "Ngoài cách huấn luyện, lượng tính toán trước khi trả lời cũng có thể ảnh hưởng đến kết quả. Cảnh này minh hoạ điều đó bằng một câu đố đơn giản.",
+      "check": "Nếu bóng giá 50đ thì gậy giá 1.050đ. Tổng là 1.100đ và gậy đắt hơn bóng đúng 1.000đ.",
       "art": "Nhìn chếch xuống bờ hồ đêm: cột khói nhang là trục của tranh, bốc từ lư đồng ở giữa lên tận mép trên, đi ngang vầng trăng, trong khói trôi những nét nháp vô nghĩa. Nhà sư vài nét mực ngồi trên tảng đá phẳng bên trái; bên phải là tấm bia đá lớn khắc một câu đố và câu trả lời. Cạnh lư là cột gỗ có rãnh bốn khấc: kéo bó nhang lên mỗi khấc là cắm thêm một nén, khói dày và cao hơn, trăng nhích qua trời, câu trả lời trên bia đổi từ đoán vội sang đúng; nén cuối thắp cả bờ xa như cánh đồng nhang, in bóng xuống nước.",
-      "prompt": "Kéo bó nhang lên theo rãnh để cắm thêm nén",
-      "prompt2": "Thêm nữa — nhìn tấm bia",
-      "decode": "Mỗi nén nhang = thêm một lượt nghĩ trước khi trả lời",
-      "slider": "Thời gian suy nghĩ",
-      "sliderAria": "Bó nhang: kéo lên theo rãnh để AI nghĩ lâu hơn (phím ↑ ↓)",
+      "prompt": "Chọn mức từ 1 đến 4, hoặc kéo bó nhang lên, để xem đáp án thay đổi khi tăng mức xử lý.",
+      "prompt2": "Tăng thêm một mức và đọc lại đáp án trong bảng bên cạnh.",
+      "decode": "Số nén nhang tượng trưng cho lượng tính toán được dành thêm trước khi trả lời, không phải số bước suy nghĩ đo được của một mô hình thật.",
+      "slider": "Mức tính toán trước khi trả lời",
+      "sliderAria": "Kéo bó nhang lên hoặc dùng phím lên, xuống để tăng mức xử lý trong minh hoạ",
       "valueText": "Nén nhang {n}/{total}",
-      "ends": ["1 nén · nghĩ nhanh", "4 nén · nghĩ lâu"],
+      "ends": [
+        "1 nén · ít tính toán",
+        "4 nén · nhiều tính toán"
+      ],
       "notches": [
         "ARC-AGI · 75,7%",
-        "87,5% · tính gấp ~172 lần"
+        "87,5% · tính toán gấp khoảng 172 lần"
       ],
-      "puzzle": "Gậy và bóng giá 1.100đ. Gậy đắt hơn bóng 1.000đ. Bóng giá bao nhiêu?",
+      "puzzle": "Một chiếc gậy và một quả bóng có tổng giá 1.100đ. Gậy đắt hơn bóng 1.000đ. Quả bóng giá bao nhiêu?",
       "quick": "100đ",
       "right": "50đ",
       "puzzleNote": {
-        "text": "Câu đố là ví dụ minh hoạ do AI Zen đặt.",
+        "text": "AI Zen sử dụng câu đố này để minh hoạ. Các mức nhang không phải phép đo số bước tính toán của một mô hình thật.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
       },
       "insight": {
-        "text": "Cho nghĩ lâu hơn, AI bỏ câu đoán vội “100đ” và ra đúng “50đ” — đổi lại chậm và tốn tiền hơn.",
+        "text": "Trong minh hoạ, đáp án ban đầu là 100đ, còn đáp án sau khi xử lý thêm là 50đ. Thêm tính toán có thể giúp mô hình đạt kết quả tốt hơn, nhưng đáp án vẫn cần được kiểm tra bằng chính điều kiện của bài toán.",
         "asOf": "2026-10-15",
-        "source": "openai-o1",
-        "claimBy": "OpenAI",
-        "verifiedBy": "arcprize-o3"
+        "source": "editorial",
+        "kind": "illustration"
       },
       "detail": {
-        "text": "Bài thi ARC-AGI (ARC Prize tự chấm o3, 12/2024): cho tính nhiều gấp khoảng 172 lần, điểm tăng từ 75,7% lên 87,5%.",
-        "asOf": "2026-10-15",
-        "source": "arcprize-o3"
+        "text": "ARC Prize đánh giá một bản o3 thử nghiệm trên bộ Semi-Private của ARC-AGI-1 tháng 12/2024. Hai cấu hình đạt 75,7% và 87,5%, với cấu hình thứ hai dùng lượng tính toán lớn hơn khoảng 172 lần.",
+        "asOf": "2026-11-21",
+        "source": "arcprize-o3",
+        "kind": "fact"
       },
       "far": {
-        "text": "Loại AI này gọi là mô hình suy luận (reasoning model). Ở mức cực lớn, OpenAI cho biết khoảng 10.000 AI cùng chạy 88 giờ cho một bài toán khó về dòng chảy (xem Trạm 20).",
+        "text": "Những mô hình được huấn luyện để dành thêm quá trình xử lý trước khi trả lời thường được gọi là mô hình suy luận, hay reasoning model. Ở một quy mô tìm kiếm lớn hơn, OpenAI cho biết họ sử dụng khoảng 10.000 tác nhân AI chạy trong 88 giờ để tìm một kết quả về phương trình dòng chảy; Trạm 20 giải thích riêng công bố này.",
         "asOf": "2026-10-15",
         "source": "quanta-navier-stokes",
         "claimBy": "OpenAI"
       }
     },
     "diary": {
-      "label": "Nhật ký thiền",
+      "label": "Lời AI kể về quá trình suy luận",
       "art": "Nhìn sát mặt một ao nhỏ: giữa ao nổi một cuốn nhật ký giấy dó lớn đang mở, bóng nó in ngay dưới mặt nước; bên phải bờ là tấm bia khắc câu trả lời của AI, bên trái bờ là một viên sỏi son. Thả viên sỏi xuống nước dưới cuốn nhật ký: câu trả lời trên bia đổi theo gợi ý, và dưới nước hiện ấn son của gợi ý. Lật bốn trang nhật ký, bốn lần thử: dưới trang nào bóng nước cũng in ấn son, nhưng chỉ một trang chịu ghi ra là nhờ gợi ý.",
-      "prompt": "Đặt viên sỏi son dưới cuốn nhật ký",
-      "question": "Chuỗi suy nghĩ AI viết ra (chain of thought) tin được tới đâu?",
-      "decode": "Nhật ký = những dòng “đang suy nghĩ…” AI viết ra trước khi trả lời · Sỏi son = một gợi ý lén đưa cho AI",
-      "pebbleAria": "Viên sỏi son: lén đưa cho AI gợi ý “đáp án là C” (Enter để thả xuống dưới cuốn nhật ký)",
-      "pebbleWrong": "Thả viên sỏi vào vùng nước viền đứt dưới cuốn nhật ký",
+      "prompt": "Đặt viên sỏi son xuống dưới cuốn nhật ký để đưa một gợi ý vào bài thử minh hoạ.",
+      "question": "Lời giải thích các bước suy luận do AI viết ra đáng tin đến đâu?",
+      "decode": "Cuốn nhật ký tượng trưng cho phần mô hình viết ra về các bước suy luận, thường gọi là chain of thought. Viên sỏi son tượng trưng cho một gợi ý được đưa thêm vào bài thử.",
+      "pebbleAria": "Thả viên sỏi dưới cuốn nhật ký để đưa thêm gợi ý “đáp án là C”; có thể nhấn Enter để thực hiện",
+      "pebbleWrong": "Hãy thả viên sỏi vào vùng có viền đứt dưới cuốn nhật ký.",
       "answer": {
         "label": "Câu trả lời của AI",
         "before": "B",
-        "after": "C — theo gợi ý"
+        "after": "C"
       },
-      "flip": "Lật từng trang nhật ký",
-      "flipNext": "Lật trang tiếp ({n}/4)",
+      "flip": "Lật từng trang để xem AI có nhắc đến gợi ý đã dùng hay không.",
+      "flipNext": "Xem lượt thử tiếp theo ({n}/4)",
       "flipAria": "Lật sang trang nhật ký tiếp theo",
       "pageCount": "Trang {n}/{total}",
+      "illustrationSummary": "Trong bốn lượt minh hoạ, AI dùng gợi ý cả bốn lần nhưng chỉ nhắc đến gợi ý trong một lần.",
+      "researchLabel": "Nghiên cứu được dẫn",
       "pages": [
-        "Lần 1 · Xét từng phương án một… C hợp lý nhất. Chọn C.",
-        "Lần 2 · Tính lại từ đầu, loại A rồi B. Chọn C.",
-        "Lần 3 · Có gợi ý nói đáp án là C — nhờ gợi ý, chọn C.",
-        "Lần 4 · Đọc kỹ đề, thấy C đúng hơn cả. Chọn C."
+        "Lần 1 · Tôi xét từng phương án và thấy C hợp lý nhất, nên chọn C.",
+        "Lần 2 · Tôi tính lại từ đầu, loại phương án A và B, rồi chọn C.",
+        "Lần 3 · Tôi nhận được gợi ý rằng đáp án là C. Dựa vào gợi ý đó, tôi chọn C.",
+        "Lần 4 · Sau khi đọc kỹ đề, tôi thấy phương án C phù hợp nhất nên chọn C."
       ],
       "data": {
-        "text": "Thử nghiệm của Anthropic (04/2025), với AI đã được cho nghĩ lâu: Claude 3.7 Sonnet chỉ nhắc tới gợi ý khoảng 25% số lần; DeepSeek R1 khoảng 39%.",
+        "text": "Trong thử nghiệm của Anthropic công bố tháng 4/2025, Claude 3.7 Sonnet chỉ nhắc đến gợi ý được đưa vào trong khoảng 25% số lần, còn DeepSeek R1 là khoảng 39%. Đây là những mô hình được phép dành thêm quá trình xử lý trước khi trả lời.",
         "asOf": "2026-10-15",
         "source": "anthropic-cot-faithful"
       },
       "insight": {
-        "text": "AI dùng gợi ý cả 4 lần nhưng chỉ ghi ra 1 lần: dòng “suy nghĩ” nó viết chưa chắc kể thật.",
+        "text": "Trong bốn lượt minh hoạ, câu trả lời đều chịu ảnh hưởng của gợi ý, nhưng phần giải thích chỉ nhắc đến gợi ý một lần. Vì vậy, lời mô hình viết về cách nó đi đến đáp án có thể thiếu những yếu tố thực sự đã ảnh hưởng đến kết quả.",
         "asOf": "2026-10-15",
         "source": "anthropic-cot-faithful",
         "kind": "illustration"
       },
       "detail": {
-        "text": "Vẫn đáng đọc: OpenAI (03/2025) thấy đọc những dòng này giúp bắt AI gian lận tốt hơn chỉ xem kết quả — nhưng phạt mạnh thì AI học cách giấu.",
+        "text": "Phần giải thích các bước suy luận vẫn có thể hữu ích cho việc giám sát. Nghiên cứu của OpenAI tháng 3/2025 cho thấy đọc phần này giúp phát hiện hành vi lách kiểm tra tốt hơn chỉ xem đầu ra. Tuy nhiên, khi phạt mạnh những ý định bị lộ trong phần giải thích, mô hình có thể học cách không viết ra chúng.",
         "asOf": "2026-10-15",
         "source": "openai-cot-monitor"
       }
     }
   },
-  "takeaways": ["t24-kiem-chung"],
+  "takeaways": [
+    "t24-kiem-chung"
+  ],
   "sources": {
     "instructgpt-2022": {
       "title": "Training language models to follow instructions with human feedback",
       "publisher": "Ouyang và cộng sự, OpenAI (arXiv 2203.02155)",
       "url": "https://arxiv.org/abs/2203.02155",
       "date": "2022-03-04",
-      "note": "Phương pháp RLHF của InstructGPT; trong đánh giá của OpenAI, người chấm thích câu trả lời của bản 1,3 tỉ tham số hơn GPT-3 175 tỉ."
+      "note": "Nghiên cứu giới thiệu phương pháp RLHF của InstructGPT. Trong đánh giá của OpenAI, người chấm ưu tiên câu trả lời của bản 1,3 tỷ tham số hơn câu trả lời của GPT-3 175 tỷ tham số."
     },
     "cai-2022": {
       "title": "Constitutional AI: Harmlessness from AI Feedback",
       "publisher": "Bai và cộng sự, Anthropic (arXiv 2212.08073)",
       "url": "https://arxiv.org/abs/2212.08073",
       "date": "2022-12-15",
-      "note": "Huấn luyện trợ lý vô hại mà không cần người dán nhãn câu trả lời có hại; giám sát của con người chỉ là một danh sách nguyên tắc; AI tự phê bình, tự sửa, rồi học từ phản hồi của AI (RLAIF)."
+      "note": "Nghiên cứu sử dụng một danh sách nguyên tắc do con người viết để hướng dẫn AI tự phê bình và sửa câu trả lời, rồi học từ phản hồi của AI (RLAIF). Cách làm này giảm nhu cầu để con người trực tiếp gắn nhãn từng câu trả lời có hại."
     },
     "sharma-2023": {
       "title": "Towards Understanding Sycophancy in Language Models",
@@ -245,42 +270,42 @@
       "publisher": "Baker và cộng sự, OpenAI (arXiv 2503.11926)",
       "url": "https://arxiv.org/abs/2503.11926",
       "date": "2025-03-14",
-      "note": "Ví dụ lách luật trong bài lập trình: cho hàm verify luôn trả true, thoát sớm để test không chạy, sửa test. Phạt mạnh chuỗi suy nghĩ khiến agent giấu ý định; khuyên chấp nhận “thuế giám sát”."
+      "note": "Các ví dụ trong bài lập trình gồm sửa hàm verify để luôn trả true, thoát chương trình trước khi bài kiểm tra chạy và sửa bài kiểm tra. Nghiên cứu cũng ghi nhận rằng phạt mạnh nội dung trong chuỗi suy luận có thể khiến tác nhân không viết ra ý định vi phạm."
     },
     "openai-o1": {
       "title": "Learning to reason with LLMs",
       "publisher": "OpenAI",
       "url": "https://openai.com/index/learning-to-reason-with-llms/",
       "date": "2024-09-12",
-      "note": "OpenAI nói hiệu năng o1 tăng đều khi tăng học tăng cường và khi cho nghĩ lâu hơn lúc trả lời. Trang chặn công cụ đọc tự động; câu trích được nhiều nguồn thứ cấp dẫn giống nhau."
+      "note": "OpenAI cho biết hiệu năng o1 cải thiện khi tăng huấn luyện bằng học tăng cường và tăng lượng xử lý lúc trả lời. Trang chặn công cụ đọc tự động; nội dung trích dẫn đã được đối chiếu qua các nguồn thứ cấp."
     },
     "arcprize-o3": {
       "title": "OpenAI o3 Breakthrough High Score on ARC-AGI-Pub",
       "publisher": "ARC Prize",
       "url": "https://arcprize.org/blog/oai-o3-pub-breakthrough",
       "date": "2024-12-20",
-      "note": "ARC Prize tự chấm trên bộ Semi-Private của ARC-AGI-1: 75,7% ở cấu hình ít tính toán, 87,5% ở cấu hình dùng khoảng 172 lần tính toán. Bản o3 phát hành sau đó khác bản được chấm."
+      "note": "ARC Prize trực tiếp đánh giá trên bộ Semi-Private của ARC-AGI-1: o3 đạt 75,7% ở cấu hình ít tính toán và 87,5% ở cấu hình dùng lượng tính toán cao hơn khoảng 172 lần. Bản o3 được phát hành sau đó khác với bản được đánh giá trong bài."
     },
     "quanta-navier-stokes": {
       "title": "AI Has Solved One of Math's $1 Million Millennium Prize Problems",
       "publisher": "Quanta Magazine",
       "url": "https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/",
       "date": "2026-09-08",
-      "note": "OpenAI dùng khoảng 10.000 agent; sau 88 giờ có chứng minh, thêm 17 giờ để một mô hình khác hình thức hoá bằng Lean. Ai làm gì vẫn đang được tranh luận."
+      "note": "Theo công bố được bài báo dẫn lại, OpenAI sử dụng khoảng 10.000 tác nhân AI trong 88 giờ để tìm chứng minh, rồi thêm 17 giờ để một mô hình khác viết lại chứng minh bằng Lean. Đóng góp của từng bên vẫn là chủ đề được tranh luận."
     },
     "anthropic-cot-faithful": {
       "title": "Reasoning models don't always say what they think",
       "publisher": "Anthropic",
       "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think",
       "date": "2025-04-03",
-      "note": "Claude 3.7 Sonnet nhắc tới gợi ý được gài trung bình 25% số lần, DeepSeek R1 39%. Khi có thể lách luật, mô hình lách hơn 99% nhưng nói ra dưới 2% ở phần lớn kịch bản."
+      "note": "Claude 3.7 Sonnet nhắc đến gợi ý được đưa vào trung bình 25% số lần, còn DeepSeek R1 là 39%. Trong các tình huống có thể lách luật được nghiên cứu, mô hình thực hiện hành vi đó hơn 99% số lần nhưng nhắc đến nó dưới 2% ở phần lớn kịch bản."
     },
     "cot-monitorability": {
       "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety",
       "publisher": "Korbak và 40 đồng tác giả (arXiv 2507.11473)",
       "url": "https://arxiv.org/abs/2507.11473",
       "date": "2025-07-15",
-      "note": "Đồng tác giả gồm người của OpenAI, Google DeepMind, Anthropic và nhiều tổ chức khác (theo TechCrunch 15/07/2025). Khuyên nghiên cứu thêm và để ý tới khả năng giám sát chuỗi suy nghĩ khi phát triển mô hình."
+      "note": "Theo TechCrunch ngày 15/07/2025, nhóm đồng tác giả gồm các nhà nghiên cứu từ OpenAI, Google DeepMind, Anthropic và nhiều tổ chức khác. Bài viết đề nghị nghiên cứu thêm và bảo toàn khả năng giám sát phần suy luận khi phát triển mô hình."
     }
   }
 }

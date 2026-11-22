@@ -2,8 +2,8 @@
 /* the painting runs past the gutters to the window's edges; the world is what the camera moves */
 .t38d {
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: 0;
   overflow: hidden;
   -webkit-user-select: none;

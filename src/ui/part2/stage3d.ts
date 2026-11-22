@@ -1373,9 +1373,15 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
   let askedGyro = false
   const onDown = (e: PointerEvent) => {
     if (e.button !== 0) return
+    // Projected labels may contain source links/buttons. Reading them must not
+    // also select the 3D object underneath or start the camera gesture.
+    if ((e.target as Element).closest('button, a, input, textarea, select, [contenteditable], [role="slider"]')) return
     wake()
     endFlight()
     homing = false
+    // Keep both pinch fingers (and a mouse released outside the canvas) in the
+    // same gesture. Waiting until the first move loses a stationary second finger.
+    el.setPointerCapture(e.pointerId)
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (pts.size >= 2) {
       // two fingers: pinch to dolly, no turning
@@ -1429,13 +1435,15 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
   }
   const onUp = (e: PointerEvent) => {
     pts.delete(e.pointerId)
+    if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId)
     if (pinch) {
       if (pts.size < 2) pinch = null // the finger left behind does nothing until it lifts
       return
     }
     if (!drag || e.pointerId !== drag.id) return
-    const tap = !drag.moved
-    if (performance.now() - drag.t > 90) vel.yaw = vel.pitch = 0 // held still before letting go: no throw
+    const cancelled = e.type !== 'pointerup'
+    const tap = !cancelled && !drag.moved
+    if (cancelled || performance.now() - drag.t > 90) vel.yaw = vel.pitch = 0 // held still before letting go: no throw
     drag = null
     el.classList.remove('grabbing')
     if (tap) {
@@ -1548,7 +1556,7 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
     }
     yield
     // the stage on its own slice (a WebGL context costs ~20–35 ms on a slow phone)
-    stage = createStage(el, { fov: opts.fov ?? 38, animate: false })
+    stage = createStage(el, { fov: opts.fov ?? 38, animate: false, dpr: opts.dpr })
     if (!stage) {
       el.removeAttribute('tabindex')
       el.removeAttribute('role')
@@ -1557,7 +1565,6 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
       return resolve(null)
     }
     const st = stage
-    if (opts.dpr) st.renderer.setPixelRatio(Math.min(devicePixelRatio, opts.dpr[low ? 1 : 0]))
     st.canvas.setAttribute('aria-hidden', 'true')
     el.insertBefore(st.canvas, tags)
     st.scene.add(root)
@@ -1582,6 +1589,7 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
     el.addEventListener('pointermove', onMove)
     el.addEventListener('pointerup', onUp)
     el.addEventListener('pointercancel', onUp)
+    el.addEventListener('lostpointercapture', onUp)
     el.addEventListener('pointerleave', onLeave)
     el.addEventListener('keydown', onKey)
     el.addEventListener('wheel', onWheel, { passive: false })

@@ -321,16 +321,13 @@
 .t24f-host {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(#000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(#000 90%, transparent);
-  mask-composite: intersect;
+  mask-image: linear-gradient(#000 90%, transparent 100%);
 }
 /* the paper: lit cool from behind by the moon (brightest round it), washi fibres; warm only where the lantern stands */
 .t24f {
-  --pp0: #f8fafd;
-  --pp1: #d0d8e4;
-  --pp2: #a3afc2;
+  --pp0: #faf7ec;
+  --pp1: #e6e7d8;
+  --pp2: #c9d1c4;
   --wood: color-mix(in srgb, var(--wash) 66%, var(--lantern));
 }
 :root[data-theme='dark'] .t24f {
@@ -386,9 +383,6 @@
 :root[data-theme='dark'] .t24f .t24f-sh { fill: var(--umbra); opacity: 0.62; }
 :root[data-theme='dark'] .t24f .t24f-sh.soft { opacity: 0.45; }
 /* the lattice and frame: dark wood against the glow, a warm edge where the lantern reaches */
-.t24f .t24f-lintel, .t24f .t24f-post { fill: color-mix(in srgb, var(--wood) 88%, var(--paper)); }
-.t24f .t24f-wallfoot { fill: color-mix(in srgb, var(--rock-lo) 55%, var(--wash)); }
-:root[data-theme='dark'] .t24f .t24f-wallfoot { fill: color-mix(in srgb, var(--rock-lo) 40%, var(--umbra)); }
 .t24f .t24f-kumiko { fill: var(--wood); opacity: 0.5; }
 :root[data-theme='dark'] .t24f .t24f-kumiko { opacity: 0.92; }
 .t24f-latlit {
@@ -416,22 +410,6 @@
 }
 :root[data-theme='dark'] .t24f-q { text-shadow: 0 0 10px var(--paper), 0 0 4px var(--paper); }
 .t24f.narrow .t24f-q { white-space: normal; width: calc(100% - 28px); max-width: 340px; text-align: center; }
-.t24f-lean {
-  position: absolute;
-  margin: 0;
-  translate: -50% 0;
-  width: max-content;
-  max-width: 132px;
-  text-align: center;
-  font: 400 14px/1.3 var(--serif);
-  color: var(--ink-2);
-  opacity: 0;
-  transition: opacity 1s 0.3s;
-}
-.t24f-lean span { text-shadow: 0 0 8px var(--pp1), 0 0 3px var(--pp1); }
-:root[data-theme='dark'] .t24f-lean span { text-shadow: 0 0 8px var(--paper), 0 0 3px var(--paper); }
-.t24f.leaned .t24f-lean { opacity: 1; }
-.t24f.ruled .t24f-lean { opacity: 0; }
 /* the floor */
 .t24f .t24f-fl0 { stop-color: color-mix(in srgb, var(--rock-lo) 62%, var(--paper)); }
 .t24f .t24f-fl1 { stop-color: color-mix(in srgb, var(--rock-lo) 80%, var(--wash)); }
@@ -589,21 +567,20 @@
   background: color-mix(in srgb, var(--umbra) 50%, transparent);
 }
 .t24f-full { display: none; }
-/* once the scroll has taken the grader's place, the chosen strip folds back to hanging: one thing to read, the rules */
-.t24f.ruled .t24f-tan .t24f-strip:not(.same) { width: max-content; min-height: calc(var(--sw, 92px) * 2.05); text-align: center; translate: -50% 0; }
-.t24f.ruled .t24f-tan .t24f-strip:not(.same) .t24f-short { display: inline-block; }
+/* Ink runs horizontally on the folded tanzaku so both answers can be compared at a glance. */
+.t24f-strip, .t24f.ruled .t24f-tan .t24f-strip:not(.same) {
+  width: var(--sw);
+  min-height: 48px;
+  padding: 16px 9px 10px;
+  text-wrap: pretty;
+}
+.t24f-short { display: inline; }
+.t24f.ruled .t24f-tan .t24f-strip:not(.same) .t24f-short { display: inline; }
 .t24f.ruled .t24f-tan .t24f-strip:not(.same) .t24f-full { display: none; }
-/* ready to take the grader's place, the furled scroll sits in front of the lamp hung beside it, so a tap reaches it */
 .t24f-scroll:not(:disabled) { z-index: 3; }
-/* hanging, a tanzaku reads like one: a tall narrow strip, its words running down in columns (it opens across to be read) */
-.t24f-strip { width: max-content; min-width: calc(var(--sw, 92px) * 0.5); min-height: calc(var(--sw, 92px) * 2.05); padding: 18px 7px 12px; }
-.t24f-short { display: inline-block; writing-mode: vertical-rl; max-height: calc(var(--sw, 92px) * 1.72); text-align: start; font-size: 13.5px; line-height: 1.45; }
-/* a desk: a little shorter, so the strips end above the insight's corner on the floor */
-.t24:not(.narrow) .t24f-strip, .t24f.ruled:not(.narrow) .t24f-tan .t24f-strip:not(.same) { min-height: calc(var(--sw, 92px) * 1.5); }
-.t24:not(.narrow) .t24f-short { max-height: calc(var(--sw, 92px) * 1.22); }
-.t24f-tan:is(:hover, :focus-visible, [aria-pressed='true']) .t24f-strip:not(.same) { width: var(--so, 200px); min-height: 0; text-align: left; text-wrap: pretty; translate: calc(-50% + var(--ox, 0px)) 0; }
-.t24f-tan:is(:hover, :focus-visible, [aria-pressed='true']) .t24f-strip:not(.same) .t24f-short { display: none; }
-.t24f-tan:is(:hover, :focus-visible, [aria-pressed='true']) .t24f-strip:not(.same) .t24f-full { display: block; }
+.t24f:not([data-pick]) .t24f-tan:focus-visible .t24f-strip:not(.same) { width: var(--so, 200px); min-height: 0; text-align: left; text-wrap: pretty; translate: calc(-50% + var(--ox, 0px)) 0; }
+.t24f:not([data-pick]) .t24f-tan:focus-visible .t24f-strip:not(.same) .t24f-short { display: none; }
+.t24f:not([data-pick]) .t24f-tan:focus-visible .t24f-strip:not(.same) .t24f-full { display: block; }
 /* lit by the lantern once chosen */
 .t24f-tan[aria-pressed='true'] .t24f-strip { color: var(--stone-text); --sp: color-mix(in srgb, var(--lantern) 34%, var(--card)); --sq: color-mix(in srgb, var(--lantern) 10%, var(--card)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(170deg, var(--sp), var(--sq) 70%); filter: drop-shadow(0 0 16px color-mix(in srgb, var(--lantern) 45%, transparent)); }
 :root[data-theme='dark'] .t24f-tan[aria-pressed='true'] .t24f-strip { --sp: color-mix(in srgb, var(--lantern) 62%, var(--moon)); --sq: color-mix(in srgb, var(--moon) 58%, var(--card)); }
@@ -1100,7 +1077,7 @@
 .t24t-real p { margin: 0; }
 .t24t-real[data-off] { opacity: 0; visibility: hidden; }
 .t24i-top { position: absolute; left: 14px; top: 8px; max-width: min(360px, 46%); z-index: 3; pointer-events: none; transition: opacity 0.8s; }
-.t24i.done:not(.narrow) .t24i-top { opacity: 0; }
+
 .t24i-pnote-box { position: absolute; z-index: 3; }
 .t24i-top .t24i-pnote-box { position: static; margin-top: 4px; }
 .t24i-end { position: absolute; z-index: 3; white-space: nowrap; font: 400 13px/1.2 var(--serif); color: var(--ink-2); text-shadow: 0 0 8px var(--paper), 0 0 3px var(--paper); pointer-events: none; }
@@ -1110,6 +1087,13 @@
 .t24i-puzzle { position: absolute; z-index: 2; pointer-events: none; color: var(--stone-text); font-family: var(--serif); text-shadow: 0 1px 0 color-mix(in srgb, #fff 40%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 35%, transparent); }
 .t24i-puzzle p { margin: 0; }
 .t24i-pq { font-size: 0.92em; line-height: 1.38; opacity: calc(0.45 + var(--t, 0) * 0.55); transition: opacity 1.2s; }
+
+
+/* Short scene labels and the flashlight's revealed engraving. */
+.t24c .t24c-print.seen { opacity: 1; stroke: var(--ink-2); stroke-width: .35; }
+:root[data-theme='dark'] .t24c .t24c-print.seen { fill: var(--moon); stroke: var(--umbra); stroke-width: .6; }
+.t24c-host { mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 93%, transparent); }
+.t24i-check { margin-top: 8px !important; color: var(--vermilion); }
 .t24i-pa { margin-top: 0.5em !important; font-size: 1.5em; line-height: 1.1; }
 .t24i-pa s { text-decoration: none; }
 .t24i[data-v='2'] .t24i-pa s { text-decoration: line-through; opacity: 0.6; }
@@ -1117,11 +1101,171 @@
 .t24i-pa b { display: none; font-weight: 600; color: var(--stone-text); text-shadow: 0 0 12px color-mix(in srgb, var(--lantern) 70%, transparent); } /* the right answer glows with the censer's light: the bundle's dot stays the one vermilion point */
 .t24i:is([data-v='3'], [data-v='4']) .t24i-pa b { display: inline; }
 .t24i-pnote { margin-top: 4px !important; font: 400 12px/1.4 var(--sans); color: var(--ink-3); }
-/* a phone keeps both tags short (the full sentences are in their labels): opened, they would hang over the slip */
-.t24.narrow .t24t-tag:is(:hover, :focus-visible, [aria-expanded='true']) .t24t-plate { width: 86px; text-align: center; text-wrap: balance; translate: -50% 0; }
-.t24.narrow .t24t-tag:is(:hover, :focus-visible, [aria-expanded='true']) .t24t-short { display: inline; }
-.t24.narrow .t24t-tag:is(:hover, :focus-visible, [aria-expanded='true']) .t24t-full { display: none; }
-/* the gold tag is a like button: it keeps its short praise under the pointer (the whole sentence is its label; keys still open it) */
-.t24t-tag.gold:hover:not(:focus-visible) .t24t-plate { width: 86px; text-align: center; text-wrap: balance; translate: -50% 0; }
-.t24t-tag.gold:hover:not(:focus-visible) .t24t-short { display: inline; }
-.t24t-tag.gold:hover:not(:focus-visible) .t24t-full { display: none; }
+/* Reading stays on the object: hanging paper, branch labels, carved stone and diary pages. */
+.t24f-tan[aria-pressed='true'] { z-index: 12; }
+.t24f-tan[aria-pressed='true'] .t24f-strip { max-height: min(34vh, 250px); overflow-y: auto; scrollbar-width: thin; }
+.t24t-tag[aria-expanded='true'] { z-index: 12; }
+.t24t-tag[aria-expanded='true'] .t24t-plate { width: min(250px, 64vw); max-height: min(32vh, 230px); overflow-y: auto; scrollbar-width: thin; text-align: left; }
+.t24t-tag[aria-expanded='true'] .t24t-short { display: none !important; }
+.t24t-tag[aria-expanded='true'] .t24t-full { display: block !important; white-space: normal; }
+.t24i-puzzle { max-height: 35%; overflow-y: auto; pointer-events: auto; scrollbar-width: thin; }
+.t24i-check { position: absolute; left: 5%; bottom: 5%; width: min(360px, 42%); font: 400 14px/1.5 var(--serif); }
+.t24d-text { overflow-y: auto; scrollbar-width: thin; touch-action: pan-y; }
+.t24c-note, .t24c-ema { max-height: 30%; overflow-y: auto; scrollbar-width: thin; }
+
+/* Notes unfold at the object; the painting keeps the whole stage. */
+.t24i-top { max-width: min(340px, 46%); max-height: 38%; overflow-y: auto; pointer-events: auto; font: 400 13px/1.5 var(--serif); }
+.t24i-top summary, .t24d-data summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.t24i-top[open], .t24d-data[open] { padding: 12px 14px; background: var(--card); box-shadow: 1px 5px 15px -8px var(--umbra); }
+.t24i-top[open] summary, .t24d-data[open] summary { margin-bottom: 10px; }
+.t24i-top .t24i-pnote-box { position: static; }
+.t24i-pq { display: block; font: 400 clamp(12px, 1.05vw, 15px)/1.4 var(--serif); opacity: 1; }
+.t24i-pa { font-size: 1em; padding-top: 8px; }
+.t24i-puzzle { max-height: 37%; }
+.t24i-check { z-index: 3; max-height: 22%; overflow: auto; }
+.t24t-like { display: block; margin-top: 7px; font: 500 10px/1.35 var(--sans); }
+.t24d-data { max-height: 30%; overflow: auto; scrollbar-width: thin; }
+.t24d-data p { margin-top: 8px; }
+.t24d-text { scrollbar-width: thin; }
+@media (max-width:720px) {
+  .t24i-top { max-width: 72%; max-height: 34%; font-size: 12px; }
+  .t24i-top[open] { z-index: 8; }
+  .t24i-check { left: 4%; bottom: 7%; width: 45%; max-height: 18%; font-size: 12px; background: color-mix(in srgb, var(--paper) 90%, transparent); }
+  .t24d-data { font-size: 12px; }
+  .t24d-data[open] { z-index: 8; }
+}
+
+.t24:not(.narrow) .t24t-qtag { font-size: 17px; }
+.t24d-text { cursor: auto; overflow-y: scroll; scrollbar-color: var(--stone-text) transparent; }
+
+.t24c .t24c-ema, .t24c .t24c-note { pointer-events: auto; touch-action: pan-y; }
+.t24c.narrow .t24c-slip:not(:has(.p2k-fold.open)) .p2k-slip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.t24c-slip:has(.p2k-fold.open) { left: 50% !important; top: auto !important; bottom: 20px; width: min(560px, calc(100% - 32px)) !important; max-height: calc(100% - 40px); transform: translateX(-50%); padding: 4px; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; }
+.t24c-slip .p2k-fold.open { display: block; max-height: none; }
+.t24c-slip .p2k-fold.open > .p2k-panel { width: 100%; max-height: none; overflow: visible; }
+.t24c-slip .p2k-fold.open > .p2k-slip { display: none; }
+
+.t24f-lattice, .t24f-latlit { mask-image: linear-gradient(180deg, transparent 0%, #0003 18%, #000 48%, #000 90%); }
+.t24f .t24f-stile, .t24f .t24f-kick, .t24f .t24f-sill { fill: color-mix(in srgb, var(--wood) 53%, var(--paper)); }
+.t24f .t24f-kumiko { opacity: .28; }
+.t24f .t24f-boards { opacity: .12; }
+.t24f .t24f-fl0 { stop-color: color-mix(in srgb, var(--paper) 68%, var(--rock-mid)); }
+.t24f .t24f-fl1 { stop-color: var(--paper); }
+.t24f-q, .t24f.narrow .t24f-q {
+  width: min(85%,34rem);
+  max-width: none;
+  text-align: center;
+  white-space: normal;
+  font-size: clamp(23px,3vw,42px);
+  line-height: 1.14;
+  text-shadow: none;
+  text-wrap: balance;
+}
+.t24f-q .t24f-decode { margin: .5em auto 0; max-width: 42ch; color: var(--ink); }
+.t24f .t24f-clock-t { top: 88%; left: -4%; right: -4%; color: var(--ink); text-shadow: none; }
+.t24f.narrow .t24f-clock-t { top: 84%; left: -1%; right: 0; font-size: 12px; }
+.t24f-tan {
+  top: var(--th,24px);
+  width: var(--sw);
+  min-height: 46px;
+  margin-left: calc(var(--sw) * -.5);
+}
+.t24f-sway { left: 50%; top: calc(-1 * var(--th,24px)); }
+@media (hover: hover) and (pointer: fine) {
+  .t24f:not([data-pick]) .t24f-tan:hover .t24f-strip:not(.same) {
+    width: var(--so); text-align: left; translate: calc(-50% + var(--ox, 0px)) 0;
+  }
+  .t24f:not([data-pick]) .t24f-tan:hover .t24f-strip:not(.same) .t24f-full { display: block; }
+  .t24f:not([data-pick]) .t24f-tan:hover .t24f-strip:not(.same) .t24f-short { display: none; }
+}
+.t24f-tan:focus-visible .t24f-strip { box-shadow: inset 0 0 0 2px var(--vermilion); }
+
+.t24f-q .t24f-beat {
+  position: static;
+  display: block;
+  margin: 0 auto .45em;
+  max-width: none;
+  font: 500 clamp(10px,.85vw,12px)/1.25 var(--sans);
+  color: var(--ink-2);
+  letter-spacing: .04em;
+}
+.t24f[data-pick] .t24f-q { font-size: clamp(19px,2.3vw,30px); }
+.t24f[data-pick] .t24f-q .t24f-decode { font-size: 12px; margin-top: 3px; }
+.t24f-q .t24f-decode[hidden] { display: none; }
+.t24f-scroll { min-height: 44px; }
+.t24f:not(.ruled) .t24f-sheet { display: none; }
+.t24f.ruled .t24f-tan { opacity: .34; pointer-events: none; }
+.t24f .t24f-clock-t, .t24f.narrow .t24f-clock-t { top: 100%; }
+.t24f-answer {
+  width: fit-content;
+  max-width: 62ch;
+  margin: 2px 0 12px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--vermilion);
+  color: var(--ink);
+  font: 400 clamp(.97rem,1.35vw,1.18rem)/1.5 var(--serif);
+}
+@media (max-height: 590px) {
+  .t24f[data-pick] .t24f-q { top: 4px !important; }
+  .t24f[data-pick] .t24f-q .t24f-beat { margin-bottom: 0; }
+}
+
+/* A short stage keeps the choices on a strip of paper along the sill. */
+.t24f-controls { display: none; }
+.t24f.compact .t24f-controls {
+  position: absolute;
+  z-index: 3;
+  bottom: 5px;
+  left: 5px;
+  right: 5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 5px;
+  pointer-events: none;
+}
+.t24f-controls .t24f-tan {
+  position: static;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+  transform: none !important;
+}
+.t24f-controls .t24f-sway { position: static; display: block; animation: none !important; }
+.t24f-controls .t24f-thread { display: none; }
+.t24f.compact .t24f-controls .t24f-strip {
+  position: static;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  min-height: 44px;
+  height: 100%;
+  font-size: 13px;
+  padding: 5px 7px;
+  translate: none;
+  box-shadow: inset 0 1px 0 color-mix(in srgb,var(--vermilion) 38%,transparent);
+}
+.t24f-controls .t24f-strip::before, .t24f-controls .t24f-strip::after { content: none; }
+.t24f-controls .t24f-scroll {
+  position: absolute;
+  inset: auto 0 calc(100% + 8px) auto !important;
+  width: min(108px,30%) !important;
+  transform: none !important;
+  align-content: center;
+  background: radial-gradient(ellipse closest-side,var(--paper),transparent);
+}
+.t24f.compact.ruled .t24f-controls .t24f-tan { visibility: hidden; }
+.t24f.compact.ruled .t24f-controls .t24f-scroll { bottom: 0 !important; }
+.t24f.compact .t24f-clock { visibility: hidden; }
+.t24f.compact[data-pick] .t24f-q .t24f-decode { display: none; }
+.t24f.compact:not(.narrow) .t24f-controls {
+  left: auto;
+  right: 4%;
+  width: min(39%,440px);
+  bottom: 12%;
+}
+.t24f.compact:not(.narrow) .t24f-q { left: 3% !important; translate: none; width: 25%; text-align: left; }
+.t24f.compact:not(.narrow) .t24f-q .t24f-beat { margin-left: 0; }
+.t24f.compact .t24f-tan .t24f-full { display: none !important; }
+.t24f.compact .t24f-tan .t24f-short { display: block !important; }

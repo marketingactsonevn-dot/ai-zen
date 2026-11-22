@@ -107,7 +107,9 @@ export function stringsScene(ctx: SceneCtx) {
   p2Defs()
   const stableH = stableHeight(ctx, [R.insight as Fact])
   const low = ctx.quality === 'low'
-  const still = low || ctx.reduced
+  const still = ctx.reduced
+  let paused = still
+  let drawElapsed = 0
 
   const sky = s('svg', { class: 't21s-sky', 'aria-hidden': 'true' })
   const cv = h('canvas', { class: 't21s-cv', 'aria-hidden': 'true' })
@@ -124,7 +126,17 @@ export function stringsScene(ctx: SceneCtx) {
     class: 't21s-stage', role: 'slider', tabindex: '0', 'aria-label': R.turnAria,
     'aria-valuemin': '-35', 'aria-valuemax': '35', 'aria-valuenow': '0', 'aria-valuetext': fill(R.turnValue, { n: 0 }),
   })
-  const root = h('div', { class: 't21s' }, h('p', { class: 'visually-hidden' }, R.art), sky, cv, fade, stage, tagL, tagR, toggle)
+  const pauseGlyph = s('path', { d: paused ? 'M9 5L20 12L9 19Z' : 'M8 5h3v14H8zM15 5h3v14h-3z' })
+  const pause = h('button', { class: 't21s-pause', type: 'button', 'aria-pressed': String(paused), 'aria-label': paused ? R.playLabel : R.pauseLabel, title: paused ? R.playLabel : R.pauseLabel, onClick: () => {
+    paused = !paused
+    pause.setAttribute('aria-pressed', String(paused))
+    pause.setAttribute('aria-label', paused ? R.playLabel : R.pauseLabel)
+    pause.title = paused ? R.playLabel : R.pauseLabel
+    pauseGlyph.setAttribute('d', paused ? 'M9 5L20 12L9 19Z' : 'M8 5h3v14H8zM15 5h3v14h-3z')
+    kick()
+  } }, s('svg', { viewBox: '0 0 26 24', 'aria-hidden': 'true' }, pauseGlyph))
+  pause.hidden = still
+  const root = h('div', { class: 't21s' }, h('p', { class: 'visually-hidden' }, R.art), sky, cv, fade, stage, tagL, tagR, toggle, pause)
   if (still) root.classList.add('still')
   ctx.art.append(root)
   ctx.prompt(R.prompt)
@@ -152,7 +164,7 @@ export function stringsScene(ctx: SceneCtx) {
 
   // state
   const P0 = pose(), P1 = pose()
-  P0.run = P1.run = 1
+  P0.run = P1.run = 1.2
   let yaw = 0, yawT = 0, wired = 0, wiredT = 0, streak = 2, back = 0, backT = 0, time = 0, alive = 0, ready = false, first = true
   let cosA = 1, sinA = 0
 
@@ -518,11 +530,16 @@ export function stringsScene(ctx: SceneCtx) {
 
   const loop = createLoop(root, (_t, dt) => {
     if (!ready) return false
-    time += dt
+    if (!paused) time += dt
+    drawElapsed += dt
+    if (low && dt > 0 && drawElapsed < 1 / 30) return true
+    const elapsed = drawElapsed
+    drawElapsed = 0
+    dt = elapsed
     alive = Math.max(0, alive - dt)
-    if (!still) {
-      P0.phase = time * 1.45
-      P1.phase = time * 1.45 + 0.5
+    if (!still && !paused) {
+      P0.phase = time * 1.85
+      P1.phase = time * 1.85 + 0.5
     }
     const f = dt > 0 ? 1 - Math.exp(-dt * 7) : 1
     yaw += (yawT - yaw) * f
@@ -530,7 +547,7 @@ export function stringsScene(ctx: SceneCtx) {
     back += (backT - back) * (dt > 0 ? 1 - Math.exp(-dt * 1.6) : 1)
     if (streak < 1.2) streak += dt / 0.9
     frame()
-    return alive > 0 || Math.abs(yawT - yaw) > 0.001 || Math.abs(wiredT - wired) > 0.004 || Math.abs(backT - back) > 0.004 || streak < 1.2
+    return (!still && !paused) || alive > 0 || Math.abs(yawT - yaw) > 0.001 || Math.abs(wiredT - wired) > 0.004 || Math.abs(backT - back) > 0.004 || streak < 1.2
   })
   ctx.onCleanup(() => loop.dispose())
   const kick = () => {
@@ -544,6 +561,7 @@ export function stringsScene(ctx: SceneCtx) {
   function flip() {
     const on = toggle.getAttribute('aria-pressed') !== 'true'
     toggle.setAttribute('aria-pressed', String(on))
+    toggle.title = on ? R.hideLabel : R.toggleLabel
     root.classList.toggle('wired', on)
     if (still && ready) crossfade()
     wiredT = on ? 1 : 0
@@ -600,9 +618,8 @@ export function stringsScene(ctx: SceneCtx) {
   let drag: { id: number; x: number; y0: number } | null = null
   let tap: { x: number; y: number } | null = null
   root.addEventListener('pointerdown', (e) => {
-    if (e.button || (e.target as Element).closest('.t21s-toggle')) return
+    if (e.button || (e.target as Element).closest('button, a, .t21s-card')) return
     tap = { x: e.clientX, y: e.clientY }
-    if (still) return
     drag = { id: e.pointerId, x: e.clientX, y0: (yawT * 180) / Math.PI }
     root.setPointerCapture(e.pointerId)
     root.classList.add('grab')
@@ -624,6 +641,7 @@ export function stringsScene(ctx: SceneCtx) {
   })
   const end = () => {
     drag = null
+    tap = null
     root.classList.remove('grab')
   }
   root.addEventListener('pointerup', end)
@@ -632,7 +650,7 @@ export function stringsScene(ctx: SceneCtx) {
     const k = ({ ArrowRight: 7, ArrowUp: 7, ArrowLeft: -7, ArrowDown: -7 } as Record<string, number>)[e.key]
     const deg = Math.round((yawT * 180) / Math.PI)
     const to = k ? deg + k : e.key === 'Home' ? -35 : e.key === 'End' ? 35 : NaN
-    if (Number.isNaN(to) || still) return
+    if (Number.isNaN(to)) return
     e.preventDefault()
     setYaw(to)
   })
@@ -767,6 +785,7 @@ export function stringsScene(ctx: SceneCtx) {
     bwPx = tagL.offsetWidth || bwPx
     bhPx = tagL.offsetHeight || bhPx
     root.style.height = `${hh.toFixed(1)}px`
+    root.style.setProperty('--t21s-card-room', `${Math.max(160, hh - 100)}px`)
     W = w
     H = hh
     port = H > aw * 1.05

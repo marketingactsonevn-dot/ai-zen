@@ -272,7 +272,12 @@ export function splatScene(ctx: SceneCtx) {
     stage.render()
   }
   tones()
-  const offPrefs = onPrefs(tones)
+  let renderedTheme = prefs.theme
+  const offPrefs = onPrefs(() => {
+    if (renderedTheme === prefs.theme) return
+    renderedTheme = prefs.theme
+    tones()
+  })
 
   // ── back-to-front order whenever the view turns (depth packed with the index into one sortable integer)
   const keys = new Uint32Array(NS)

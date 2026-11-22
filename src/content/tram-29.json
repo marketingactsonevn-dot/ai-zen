@@ -1,75 +1,85 @@
 {
   "id": 29,
-  "kicker": "Trung tâm dữ liệu AI như hồ lớn, hút cạn chip nhớ của những giếng nhỏ: điện thoại, laptop.",
-  "summary": "AI không sống trên mây — nó tranh từng con chip nhớ với chiếc điện thoại trong túi bạn.",
-  "newsTags": ["bo-nho"],
-  "takeaways": ["t29-ram-mua-may"],
+  "kicker": "AI và thiết bị cá nhân đều cần bộ nhớ. Khi nhà máy ưu tiên các đơn hàng phục vụ AI, nguồn cung cho điện thoại và laptop có thể chịu ảnh hưởng.",
+  "summary": "Nhu cầu bộ nhớ cho AI có thể làm năng lực sản xuất và nguồn cung cho thiết bị cá nhân căng hơn, từ đó góp phần đẩy giá máy lên. Đây là một yếu tố của giá bán, không phải lời giải thích cho mọi biến động.",
+  "newsTags": [
+    "bo-nho"
+  ],
+  "takeaways": [
+    "t29-ram-mua-may"
+  ],
   "quiz": {
-    "q": "Vì sao cơn sốt AI có thể làm điện thoại, laptop đắt hơn?",
+    "q": "Nhu cầu xây dựng hạ tầng AI có thể làm điện thoại và laptop đắt hơn qua cơ chế nào?",
     "options": [
       "Các hãng điện thoại phải trả phí bản quyền cho công ty AI",
-      "Nhà máy dồn chip nhớ cho AI, phần cho điện thoại ít đi",
+      "Nhà máy ưu tiên bộ nhớ cho AI, làm nguồn cung cho thiết bị cá nhân căng hơn",
       "Thuế nhập khẩu điện thoại tăng gấp đôi trong năm nay",
       "Điện thoại mới phải có màn hình lớn hơn để dùng AI"
     ],
     "answer": 1,
-    "explain": "Các hãng AI lớn ký hợp đồng mua bộ nhớ nhiều năm cho trung tâm dữ liệu. Phần còn lại cho điện thoại, laptop ít đi, nên giá tăng."
+    "explain": "Đơn hàng AI có thể chiếm thêm năng lực sản xuất bộ nhớ và gây áp lực lên nguồn cung cho điện thoại, laptop. Bộ nhớ đắt hơn có thể góp phần làm giá máy tăng; còn nhiều yếu tố khác cũng ảnh hưởng đến giá bán.",
+    "wrongExplain": [
+      "Phí bản quyền có thể tồn tại trong một số sản phẩm, nhưng không phải cơ chế nguồn cung bộ nhớ đang được minh hoạ.",
+      "Đơn hàng AI có thể chiếm thêm năng lực sản xuất bộ nhớ và gây áp lực lên nguồn cung cho điện thoại, laptop. Bộ nhớ đắt hơn có thể góp phần làm giá máy tăng; còn nhiều yếu tố khác cũng ảnh hưởng đến giá bán.",
+      "Bài không đưa dữ kiện thuế tăng gấp đôi; chuỗi đang xét là nhu cầu AI, nguồn cung bộ nhớ và giá thiết bị.",
+      "Dùng AI không đòi mọi điện thoại có màn hình lớn hơn; kích thước màn hình không giải thích chuỗi nguồn cung bộ nhớ."
+    ]
   },
   "scenes": {
     "desk": {
-      "label": "Bàn làm việc của AI",
+      "label": "RAM và bộ nhớ HBM của AI",
       "art": "Một chiếc bàn sơn mài đen thấp trên nền rêu, dưới đèn lồng giấy treo ở ngọn cần tre. Mặt bàn là RAM; con chip là phiến nghiên đá đen giữa bàn, người thư lại quỳ sau nghiên; cuộn giấy là dữ liệu. Sát mép nghiên là tháp mười đĩa sứ men ngọc: HBM, bộ nhớ riêng của chip AI. Phía sau, lối đá bước dẫn vào sương tới kho vách trắng, tức ổ lưu trữ. Bàn càng rộng, càng nhiều cuộn giấy mở cùng lúc, tay bút chạy càng nhanh.",
-      "towerAria": "Tháp đĩa sứ HBM sát mép nghiên: mở tung từng lớp",
-      "closePrompt": "Chạm lần nữa để xếp đĩa lại",
-      "slider": "RAM máy bạn (độ rộng mặt bàn)",
+      "towerAria": "Chạm tháp HBM cạnh nghiên mực để tách các lớp chip nhớ và xem cấu trúc xếp chồng",
+      "closePrompt": "Chạm tháp HBM lần nữa để ghép các lớp chip nhớ lại.",
+      "slider": "Dung lượng RAM của máy bạn",
       "valueText": "RAM máy bạn: {n} GB",
       "rail": "RAM máy bạn",
       "unit": "GB",
-      "small": "Bàn chật: phải cất dữ liệu vào kho (ổ lưu trữ) rồi lấy lại",
-      "large": "Bàn rộng: mọi dữ liệu trong tầm tay",
-      "stackLabel": "HBM · nhiều tầng chip nhớ chồng sát chip AI",
+      "small": "Thiếu RAM: máy có thể phải chuyển dữ liệu qua ổ lưu trữ rồi đọc lại.",
+      "large": "Nhiều RAM hơn: máy giữ được nhiều dữ liệu đang sử dụng cùng lúc.",
+      "stackLabel": "HBM: chip nhớ xếp chồng cạnh chip AI",
       "insights": [
         {
-          "text": "RAM là mặt bàn của model. Bàn chật, model phải liên tục cất dữ liệu vào ổ lưu trữ rồi lấy lại, nên chậm hẳn.",
+          "text": "RAM giữ dữ liệu mà máy đang xử lý, giống mặt bàn dành cho những thứ bạn đang làm. Khi thiếu RAM, hệ thống có thể phải chuyển một phần dữ liệu sang ổ lưu trữ rồi đọc lại, khiến công việc chậm hơn.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "illustration"
         },
         {
-          "text": "Chip AI có mặt bàn riêng: HBM, nhiều tầng chip nhớ chồng ngay sát chip, đưa dữ liệu nhanh hơn RAM thường nhiều lần.",
+          "text": "Nhiều chip AI dùng HBM, tức bộ nhớ băng thông cao. Các lớp chip nhớ được xếp chồng và đặt sát chip tính toán để chuyển lượng dữ liệu lớn giữa bộ nhớ và chip nhanh hơn.",
           "asOf": "2026-10-15",
           "source": "t29-samsung-hbm"
         }
       ],
       "detail": [
         {
-          "text": "Ví dụ: chip NVIDIA H200 có 141 GB HBM, chuyển 4,8 terabyte dữ liệu mỗi giây.",
+          "text": "Ví dụ trong thông số được dẫn: NVIDIA H200 có 141 GB HBM và băng thông bộ nhớ 4,8 terabyte mỗi giây. Dung lượng cho biết chứa được bao nhiêu dữ liệu; băng thông cho biết chuyển dữ liệu nhanh đến mức nào.",
           "asOf": "2026-10-15",
           "source": "t29-h200"
         },
         {
-          "text": "Làm HBM tốn nhiều công suất nhà máy hơn RAM thường; hệ quả nằm ở slide sau.",
+          "text": "Sản xuất HBM sử dụng nhiều năng lực nhà máy hơn bộ nhớ thông thường. Cảnh tiếp theo minh hoạ vì sao việc ưu tiên các đơn hàng này có thể ảnh hưởng đến những nhóm khách hàng khác.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       ],
       "prompts": [
-        "Kéo tấm ván để nới mặt bàn",
-        "Kéo tấm ván về cả hai đầu: bàn chật nhất và rộng nhất",
-        "Chạm tháp đĩa sứ cạnh nghiên",
-        "Chạm tháp lần nữa để xếp đĩa lại"
+        "Kéo tấm ván để thay đổi dung lượng RAM, rồi so sánh khi mặt bàn chật và rộng.",
+        "Đưa tấm ván về cả hai đầu để xem mức RAM ít nhất và nhiều nhất trong mô phỏng.",
+        "Chạm tháp HBM cạnh nghiên mực để xem các lớp bộ nhớ dùng cho chip AI.",
+        "Chạm tháp HBM lần nữa để ghép các lớp chip nhớ lại."
       ]
     },
     "wells": {
-      "label": "Hồ lớn hút giếng nhỏ",
+      "label": "AI đặt trước nguồn cung bộ nhớ",
       "art": "Từ đỉnh đồi nhìn xuống: ở chỗ trũng của sườn đồi là tấm cống đá của nhà máy chip nhớ, một nguồn chảy ra hai phía. Ống tre đưa nước về ba giếng đá nhỏ khắc chữ Điện thoại, Laptop, Card đồ hoạ; bên kia sườn, nước đổ xuống hồ trăng lớn dưới thung lũng, bờ hồ khắc chữ Trung tâm dữ liệu AI, có những dãy nhà đèn sáng. Mỗi lần kéo cống là một hợp đồng dài hạn: dòng về hồ to thêm, hồ dâng và sáng thêm một dãy đèn; dòng về giếng nhỏ lại, nước trong giếng tụt sâu vào lòng đá.",
-      "prompt": "Kéo tấm cống lên: một hợp đồng mới",
+      "prompt": "Kéo cống để thêm từng hợp đồng dài hạn, rồi quan sát phần năng lực sản xuất còn lại cho các nhóm thiết bị.",
       "lake": "Trung tâm dữ liệu AI",
       "source": "Nhà máy chip nhớ",
       "gate": "Hợp đồng dài hạn",
-      "gateAria": "Tấm cống Hợp đồng dài hạn: kéo lên, hoặc nhấn, để ký thêm một hợp đồng",
-      "countTpl": "Hợp đồng {n}/{total}",
+      "gateAria": "Kéo hoặc nhấn tấm cống để thêm một hợp đồng dài hạn đặt trước năng lực sản xuất bộ nhớ",
+      "countTpl": "Đã thêm {n}/{total} hợp đồng minh hoạ",
       "wells": [
         {
           "id": "phone",
@@ -84,38 +94,38 @@
           "name": "Card đồ hoạ"
         }
       ],
-      "wellAria": "Giếng {name}: mực nước còn {n} phần mười",
+      "wellAria": "Nguồn cung minh hoạ cho {name}: còn {n} phần mười mức ban đầu",
       "facts": [
         {
-          "text": "10/2025: SK hynix, một trong ba hãng chip nhớ lớn nhất, nói toàn bộ hàng năm 2026 đã có người mua.",
+          "text": "Tháng 10/2025, SK hynix, một trong ba hãng sản xuất chip nhớ lớn nhất, cho biết toàn bộ sản lượng năm 2026 đã có khách đặt mua.",
           "asOf": "2026-10-15",
           "source": "t29-skhynix-3q25",
           "claimBy": "SK hynix"
         },
         {
-          "text": "Các ông lớn điện toán đám mây giữ chỗ bộ nhớ bằng hợp đồng dài hạn, có hợp đồng từ năm năm trở lên.",
+          "text": "Các tập đoàn điện toán đám mây ký hợp đồng dài hạn để bảo đảm có bộ nhớ cho hạ tầng của mình; theo nguồn được dẫn, có hợp đồng kéo dài từ năm năm trở lên.",
           "asOf": "2026-10-15",
           "source": "t29-jpm"
         }
       ],
       "insight": {
-        "text": "Nhà máy chip nhớ dồn hàng cho trung tâm dữ liệu AI, nên phần chảy về điện thoại, laptop cạn dần.",
+        "text": "Khi một phần lớn năng lực sản xuất được dành cho bộ nhớ AI, nguồn cung cho thiết bị cá nhân có thể căng hơn. Dòng nước biểu thị năng lực nhà máy được phân bổ cho các nhóm khách hàng; không phải lấy chính chip HBM rồi lắp vào điện thoại.",
         "asOf": "2026-10-15",
         "source": "t29-jpm"
       }
     },
     "bill": {
-      "label": "Hoá đơn đến tay ai",
+      "label": "Bộ nhớ tác động tới giá máy",
       "art": "Một cuốn sổ gấp xếp chạy thẳng từ hồ lớn dưới trăng (trung tâm dữ liệu) về phía người xem, trên nền cát cào, tới sạp điện thoại ở cổng vườn. Trên quầy, chiếc điện thoại treo thẻ giá và thẻ RAM. Kéo đĩa đá chặn giấy dọc cuốn sổ: qua mốc nào, nếp giấy ấy dựng lên và một mảnh hoá đơn bay tới ghim vào thẻ giá; hai nếp giá DRAM nằm trên đất, nếp sau dài gấp năm nếp trước. Tới hôm nay, thẻ RAM co lại.",
       "prompts": [
-        "Kéo đĩa đá dọc cuốn sổ về phía sạp",
-        "Nhìn thẻ giá trên chiếc điện thoại"
+        "Kéo viên đá qua từng mốc để xem thay đổi nguồn cung và các dự báo về giá thiết bị.",
+        "Đọc thẻ giá trên điện thoại. Đây là giá bán trung bình được dự báo, không phải giá của mọi mẫu máy."
       ],
-      "sliderAria": "Kéo đĩa đá chặn giấy dọc cuốn sổ qua các mốc của cơn khát bộ nhớ",
-      "priceTag": "Giá",
+      "sliderAria": "Kéo viên đá dọc cuốn sổ để chọn các mốc về nguồn cung bộ nhớ và dự báo giá thiết bị",
+      "priceTag": "Giá trung bình dự báo",
       "ramTag": "RAM",
       "board": {
-        "text": "Mua máy lúc này: so cả giá lẫn số GB RAM.",
+        "text": "Khi so các mẫu máy, xem cả giá bán và dung lượng RAM; đừng chỉ nhìn tên model.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -124,18 +134,18 @@
         "milestones": [
           {
             "date": "2025-12-03",
-            "label": "Micron ngừng bán RAM lẻ",
+            "label": "Micron rút khỏi mảng Crucial tiêu dùng",
             "fact": {
-              "text": "Micron, một trong ba hãng chip nhớ lớn nhất, ngừng bán RAM và ổ SSD cho người dùng (thương hiệu Crucial); hàng chỉ giao tới hết 02/2026.",
+              "text": "Micron thông báo ngừng kinh doanh RAM và SSD cho người dùng dưới thương hiệu Crucial; việc giao hàng chỉ tiếp tục tới hết tháng 02/2026. Micron là một trong ba hãng chip nhớ lớn nhất.",
               "asOf": "2026-10-15",
               "source": "t29-micron-crucial"
             }
           },
           {
             "date": "2026-02-26",
-            "label": "IDC: điện thoại đắt hơn",
+            "label": "IDC dự báo giá điện thoại tăng",
             "fact": {
-              "text": "IDC, hãng nghiên cứu thị trường, dự báo giá điện thoại trung bình năm 2026 lên kỷ lục 523 USD.",
+              "text": "Hãng nghiên cứu thị trường IDC dự báo giá bán trung bình của điện thoại trong năm 2026 đạt mức kỷ lục 523 USD. Đây là số trung bình của thị trường, không phải giá của từng điện thoại.",
               "asOf": "2026-10-15",
               "source": "t29-idc",
               "kind": "prediction"
@@ -143,9 +153,9 @@
           },
           {
             "date": "2026-08-06",
-            "label": "J.P. Morgan: giá chip nhớ gấp 5",
+            "label": "J.P. Morgan dự báo giá DRAM tăng",
             "fact": {
-              "text": "J.P. Morgan ước giá DRAM (loại chip nhớ làm RAM) cuối 2026 gấp hơn 5 lần đầu 2024.",
+              "text": "J.P. Morgan ước tính giá DRAM vào cuối năm 2026 cao hơn 5 lần mức đầu năm 2024. DRAM là loại chip nhớ được sử dụng để làm RAM.",
               "asOf": "2026-10-15",
               "source": "t29-jpm",
               "kind": "prediction"
@@ -159,27 +169,27 @@
           }
         ],
         "horizon": {
-          "text": "IDC: điện thoại dưới 100 USD có thể không còn lãi.",
+          "text": "IDC dự báo việc bán điện thoại dưới 100 USD có thể không còn có lãi. Đây là nhận định về khả năng sinh lời của phân khúc, không phải khẳng định mọi máy giá thấp sẽ biến mất.",
           "asOf": "2026-10-15",
           "source": "t29-idc",
           "kind": "prediction"
         }
       },
       "insight": {
-        "text": "Bộ nhớ đắt lên, chiếc điện thoại ở sạp cũng đắt theo: IDC dự báo giá trung bình 2026 lên kỷ lục 523 USD.",
+        "text": "IDC dự báo giá bán trung bình điện thoại năm 2026 là 523 USD. Giá bộ nhớ tăng có thể góp phần làm thiết bị đắt hơn, nhưng không thể dùng riêng yếu tố này để giải thích giá của mọi sản phẩm.",
         "asOf": "2026-10-15",
         "source": "t29-idc",
         "kind": "prediction"
       },
       "detail": [
         {
-          "text": "Người ta gọi đây là “chipflation”, lạm phát vì chip. Như tiền điện ở trạm 18: cơn sốt AI đẩy hoá đơn sang cả người không dùng AI.",
-          "asOf": "2026-10-15",
-          "source": "editorial",
-          "kind": "opinion"
+          "text": "Trong kết quả quý III công bố ngày 28/10/2026, SK hynix nêu nhu cầu HBM và DDR5 máy chủ. Để kết luận giá RAM máy cá nhân thay đổi bao nhiêu, cần đối chiếu giá bán lẻ theo dung lượng, thị trường và cùng kỳ đo.",
+          "asOf": "2026-11-21",
+          "source": "t29-skhynix-q3",
+          "kind": "fact"
         },
         {
-          "text": "IDC cũng dự báo lượng điện thoại bán ra năm 2026 giảm 12,9%.",
+          "text": "IDC đồng thời dự báo số điện thoại bán ra trong năm 2026 giảm 12,9%. Dự báo này nói về lượng bán, khác với giá bán trung bình.",
           "asOf": "2026-10-15",
           "source": "t29-idc",
           "kind": "prediction"
@@ -187,9 +197,9 @@
       ]
     },
     "refill": {
-      "label": "Giếng bao giờ đầy lại?",
+      "label": "Khi nào nguồn cung có thể tăng?",
       "art": "Một giếng cạn ở góc gần, bầu trời lớn phía trên là sân khấu. Ba hòn đá đứng nối theo vành giếng, xa dần về chân trời, mỗi hòn mang một kiểu trời: hơi nóng gợn trên trời quang và thành giếng nứt; thợ đá dựng nhà máy trên đồi xa dưới một đám mây vừa thành hình; mây mưa kéo tới, bóng trăng hiện trong lòng giếng nhưng còn rung, chưa tròn.",
-      "prompt": "Chạm từng hòn đá quanh giếng cạn",
+      "prompt": "Chạm ba hòn đá để so sánh dự báo thị trường với kế hoạch mở rộng nhà máy.",
       "stoneNames": [
         "J.P. Morgan",
         "SK hynix",
@@ -198,27 +208,27 @@
       "perspectives": {
         "stones": [
           {
-            "who": "Nhà phân tích J.P. Morgan",
+            "who": "J.P. Morgan · dự báo",
             "view": {
-              "text": "Ngành bộ nhớ sẽ còn thiếu hàng nhiều năm; thị trường hay đánh giá thấp việc xây thêm nhà máy mất bao lâu.",
+              "text": "J.P. Morgan dự báo nguồn cung bộ nhớ còn thiếu trong nhiều năm. Theo góc nhìn này, thị trường thường đánh giá quá thấp thời gian cần để xây dựng thêm nhà máy.",
               "asOf": "2026-10-15",
               "source": "t29-jpm",
               "kind": "prediction"
             }
           },
           {
-            "who": "Nhà sản xuất SK hynix",
+            "who": "SK hynix · kế hoạch của hãng",
             "view": {
-              "text": "Hãng đang xây thêm nhà máy (M15X) và tăng đầu tư năm 2026 để làm thêm chip nhớ.",
+              "text": "SK hynix cho biết đang xây thêm nhà máy M15X và tăng đầu tư trong năm 2026 để mở rộng sản lượng chip nhớ. Đây là kế hoạch của hãng, chưa phải toàn bộ sản lượng đã sẵn có.",
               "asOf": "2026-10-15",
               "source": "t29-skhynix-3q25",
               "claimBy": "SK hynix"
             }
           },
           {
-            "who": "Hãng nghiên cứu IDC",
+            "who": "IDC · dự báo",
             "view": {
-              "text": "Giá bộ nhớ sẽ ổn định dần vào giữa 2027; thị trường điện thoại hồi nhẹ năm đó rồi bật lại năm 2028.",
+              "text": "IDC dự báo giá bộ nhớ dần ổn định vào giữa năm 2027; thị trường điện thoại phục hồi nhẹ trong năm đó và tăng trở lại vào năm 2028.",
               "asOf": "2026-10-15",
               "source": "t29-idc",
               "kind": "prediction"
@@ -226,19 +236,19 @@
           }
         ],
         "common": {
-          "text": "Chưa ai thấy giếng đầy lại trong năm nay. Câu hỏi là nhà máy mới xây xong trước, hay nhu cầu AI hạ nhiệt trước.",
+          "text": "Ba phát biểu nói về dự báo hoặc kế hoạch, không phải kết quả đã xảy ra. Khi đọc chúng, cần theo dõi cả tiến độ mở rộng nhà máy lẫn nhu cầu thực tế từ các công ty AI.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
       "insight": {
-        "text": "Nếu cần mua máy trong năm nay, đừng chờ giá RAM về như cũ: các dự báo đều cho thấy giá còn cao ít nhất tới giữa 2027.",
+        "text": "Quyết định mua máy nên dựa vào nhu cầu, ngân sách và giá đang có trên thị trường. Không nên coi mốc 2027 là lời hứa giá chắc chắn sẽ giảm; đó vẫn là dự báo cần được kiểm tra lại.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "countTpl": "Đã nghe {n}/{total}"
+      "countTpl": "Đã đọc {n}/{total} quan điểm"
     }
   },
   "sources": {
@@ -279,6 +289,12 @@
       "publisher": "IDC",
       "date": "2026-02-26",
       "url": "https://www.idc.com/resource-center/press-releases/wwsmartphoneforecast4q25/"
+    },
+    "t29-skhynix-q3": {
+      "title": "SK hynix announces Q3 2026 results",
+      "publisher": "SK hynix",
+      "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+      "date": "2026-10-28"
     }
   }
 }

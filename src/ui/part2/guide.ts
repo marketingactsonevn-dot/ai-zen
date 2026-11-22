@@ -69,6 +69,22 @@ export function guide(ctx: SceneCtx): Guide {
   ctx.art.append(layer)
   type Item = { el: HTMLElement; t: Target; place: (p: Pt, box: DOMRect | null) => void }
   const items = new Set<Item>()
+  const timers = new Set<number>()
+  let frame = 0
+  const schedule = () => {
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      layout()
+    })
+  }
+  const later = (fn: () => void, delay: number) => {
+    const timer = window.setTimeout(() => {
+      timers.delete(timer)
+      fn()
+    }, delay)
+    timers.add(timer)
+  }
 
   function layout() {
     if (!layer.isConnected) return
@@ -84,26 +100,29 @@ export function guide(ctx: SceneCtx): Guide {
     })
     for (const [it, p, box] of reads) it.place(p, box)
   }
-  ctx.onCleanup(onSize(ctx.art, layout))
+  const unwatch = onSize(ctx.art, schedule)
+  ctx.onCleanup(() => {
+    unwatch()
+    cancelAnimationFrame(frame)
+    timers.forEach(clearTimeout)
+  })
 
   function add(el: HTMLElement, t: Target, place: Item['place']): Mark & { item: Item } {
     const item: Item = { el, t, place }
     items.add(item)
     layer.append(el)
-    let raf = requestAnimationFrame(layout) // the scene has laid itself out by the next frame
-    ctx.onCleanup(() => cancelAnimationFrame(raf))
+    schedule()
     return {
       el,
       item,
       at(nt) {
         item.t = nt
-        cancelAnimationFrame(raf)
-        raf = requestAnimationFrame(layout)
+        schedule()
       },
       done() {
         if (!items.delete(item)) return
         el.classList.add('out')
-        setTimeout(() => el.remove(), ctx.reduced ? 0 : 450)
+        later(() => el.remove(), ctx.reduced ? 0 : 230)
       },
     }
   }
@@ -120,7 +139,7 @@ export function guide(ctx: SceneCtx): Guide {
         ;(t as HTMLElement).append(el)
         const done = () => {
           el.classList.add('out')
-          setTimeout(() => el.remove(), ctx.reduced ? 0 : 450)
+          later(() => el.remove(), ctx.reduced ? 0 : 230)
         }
         ctx.onCleanup(() => el.remove())
         return { el, at: (nt) => (ride(nt) ? (nt as HTMLElement).append(el) : null), done }
@@ -140,6 +159,7 @@ export function guide(ctx: SceneCtx): Guide {
       const m = add(el, [0, 0], () => {
         const W = ctx.art.clientWidth, H = ctx.art.clientHeight
         const pts = typeof path === 'function' ? path() : path
+        if (pts.length < 2) return
         svg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
         Object.assign(svg.style, { width: px(W), height: px(H) })
         const d = `M${pts.map((p) => `${f1(p[0])} ${f1(p[1])}`).join('L')}`
@@ -201,7 +221,7 @@ export function guide(ctx: SceneCtx): Guide {
         set(n) {
           el.textContent = fill(tpl, { n, total })
           if (!live) (live = true), el.setAttribute('aria-live', 'polite') // after the first change only
-          if (!ctx.reduced) el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 420 })
+          if (!ctx.reduced) el.animate([{ opacity: .62 }, { opacity: 1 }], { duration: 220 })
         },
       }
     },
@@ -218,7 +238,7 @@ export function guide(ctx: SceneCtx): Guide {
       if (!t) return
       const ring = h('div', { class: 'p2g-ok', 'aria-hidden': 'true' })
       const m = add(ring, t, centre(ring))
-      setTimeout(m.done, ctx.reduced ? 600 : 900)
+      later(m.done, ctx.reduced ? 460 : 520)
     },
 
     gesture(kind: Gesture, t: Target, o: { r?: number } = {}): Hold {
@@ -233,7 +253,7 @@ export function guide(ctx: SceneCtx): Guide {
       }
     },
 
-    refresh: () => requestAnimationFrame(layout),
+    refresh: schedule,
   }
   return g
 }

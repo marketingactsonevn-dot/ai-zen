@@ -231,19 +231,6 @@ export function wash(d: string, opacity = 0.2, cls = 'p2p-wash'): SVGPathElement
   return s('path', { class: cls, d, style: `opacity:${opacity}`, filter: 'url(#ink-wash)' })
 }
 
-/** A frame brushed in four strokes that overshoot at the corners (cards, panels, door frames). */
-export function brushFrame(x: number, y: number, w: number, h: number, seed: number, wgt = 2.2): SVGPathElement {
-  const r = rng(seed)
-  const j = () => (r() - 0.5) * wgt * 1.2
-  const o = () => wgt * (1.5 + r() * 2.5)
-  const d =
-    stroke([[x - o(), y + j()], [x + w / 2, y + j()], [x + w + o(), y + j()]], wgt, 0.08, 0.2, 0.25) +
-    stroke([[x + w + j(), y - o() * 0.5], [x + w + j(), y + h / 2], [x + w + j(), y + h + o()]], wgt * 0.9, 0.1, 0.25, 0.25) +
-    stroke([[x + w + o() * 0.5, y + h + j()], [x + w / 2, y + h + j()], [x - o(), y + h + j()]], wgt * 1.1, 0.1, 0.2, 0.25) +
-    stroke([[x + j(), y + h + o() * 0.4], [x + j(), y + h / 2], [x + j(), y - o()]], wgt * 0.85, 0.1, 0.3, 0.25)
-  return s('path', { class: 'p2p-frame', d, filter: 'url(#ink-rough)' })
-}
-
 /** A paper lantern (chōchin) hanging under (x, y): its halo, cord, ribbed glowing body, lacquered caps. */
 export function paperLantern(x: number, y: number, r: number, seed = 1, cord = r * 1.2): SVGGElement {
   defs()

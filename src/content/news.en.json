@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-10-15",
+  "asOf": "2026-11-21",
   "items": [
     {
       "id": "n-2026-04-glasswing",
@@ -59,7 +59,7 @@
     {
       "id": "n-2026-09-opus-5-5",
       "date": "2026-09-22",
-      "title": "Anthropic releases Claude Opus 5.5, then Sonnet 5.5",
+      "title": "Claude Opus 5.5 on September 22 and Sonnet 5.5 on September 28",
       "what": "Anthropic released Claude Opus 5.5 on Sept 22 and Sonnet 5.5 on Sept 28, 2026. It says Opus 5.5 costs about 40% less than Opus 5 on typical tasks.",
       "why": "Practice for reading the news: “40% cheaper” is the company’s own measurement at default settings — wait for users and outsiders to check it.",
       "kind": "fact",
@@ -371,6 +371,71 @@
       "claimBy": "Nous Research",
       "tags": [
         "agent-local"
+      ]
+    },
+    {
+      "id": "n-2026-11-fable",
+      "date": "2026-11-09",
+      "title": "Anthropic introduces Claude Fable 5.2 and Mythos 5.2",
+      "what": "Fable is provided through the announced Claude channels. Mythos access is restricted.",
+      "why": "Before choosing a model, check who can access it and for which tasks.",
+      "kind": "fact",
+      "source": "catalog-anthropic0",
+      "claimBy": "Anthropic",
+      "tags": [
+        "models-2026"
+      ]
+    },
+    {
+      "id": "n-2026-11-qwen",
+      "date": "2026-11-16",
+      "title": "Alibaba adds Qwen4-Max to Token Plan",
+      "what": "Both Personal and Team plans list Qwen4-Max after the preview period.",
+      "why": "The date a plan adds a model is a distribution milestone.",
+      "kind": "fact",
+      "source": "catalog-alibaba0",
+      "claimBy": "Alibaba Cloud",
+      "tags": [
+        "models-2026"
+      ]
+    },
+    {
+      "id": "n-2026-11-gpt62",
+      "date": "2026-11-17",
+      "title": "OpenAI introduces GPT-6.2 Astra and Sol",
+      "what": "OpenAI positions Astra for complex professional work and Sol for everyday tasks. Both are offered in the API.",
+      "why": "Compare the same task on both versions to evaluate accuracy, latency and cost.",
+      "kind": "fact",
+      "source": "catalog-openai0",
+      "claimBy": "OpenAI",
+      "tags": [
+        "models-2026"
+      ]
+    },
+    {
+      "id": "n-2026-11-mai",
+      "date": "2026-11-17",
+      "title": "Microsoft previews MAI Image 2.7 and 2.7 Flash",
+      "what": "Microsoft lists both image generation and editing variants in public preview on Foundry.",
+      "why": "When reading quality or price comparisons, record the version, settings and task.",
+      "kind": "fact",
+      "source": "catalog-microsoft0",
+      "claimBy": "Microsoft AI",
+      "tags": [
+        "models-2026"
+      ]
+    },
+    {
+      "id": "n-2026-11-neon",
+      "date": "2026-11-18",
+      "title": "Google introduces Gemini 4 Neon",
+      "what": "Google published the Gemini 4 Neon announcement and developer model documentation.",
+      "why": "Separate the vendor’s launch announcement from independent tests of a specific capability.",
+      "kind": "fact",
+      "source": "catalog-google-deepmind0",
+      "claimBy": "Google",
+      "tags": [
+        "models-2026"
       ]
     }
   ],

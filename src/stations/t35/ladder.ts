@@ -83,8 +83,12 @@ export function ladderScene(ctx: SceneCtx) {
   world.append(house, ...[...steps].reverse().map((x) => x.el))
   // on a phone the terrace's example and its lamp's slip sit in a strip along the bottom of the frame
   const footbar = h('div', { class: 't35l-footbar' })
+  // all four rungs read flat from the start (the camera only explores); a tap sends the scroll there, like the stone itself
+  const lgs = K.rungs.map((r, i) => h('button', { class: 't35l-lg', type: 'button', 'aria-label': fill(K.rungAria, { n: i + 1, name: r.name }), onClick: () => place(i) },
+    h('b', null, `${i + 1} · ${r.name}`), h('span', null, r.short)))
+  const legend = h('div', { class: 't35l-legend', role: 'group', 'aria-label': K.legendAria }, ...lgs)
   const root = h('div', { class: `t35 t35l${still ? ' still' : ''}`, role: 'group', 'aria-label': K.label },
-    h('p', { class: 'visually-hidden' }, K.art), h('p', { class: 'visually-hidden' }, K.task), rollSay, sky, far, woods, haze, world, front, footbar)
+    h('p', { class: 'visually-hidden' }, K.art), h('p', { class: 'visually-hidden' }, K.task), rollSay, sky, far, woods, haze, world, front, footbar, legend)
   ctx.art.append(root)
   ctx.prompt(K.prompt)
 
@@ -185,6 +189,7 @@ export function ladderScene(ctx: SceneCtx) {
       x.el.classList.toggle('next', k === i + 1)
       x.el.classList.toggle('past', k < i)
       x.btn.setAttribute('aria-pressed', String(cur < T.length && where[cur] === k))
+      lgs[k].classList.toggle('now', k === i)
     })
     if (busy && cur < T.length && where[cur] === i) judge(i)
     veils()
@@ -236,6 +241,7 @@ export function ladderScene(ctx: SceneCtx) {
     if (i === t.need) {
       seen.add(i)
       steps[i].el.classList.add('on')
+      lgs[i].classList.add('on')
       root.classList.add(`on-${i}`)
       ctx.chime('ok')
       GD.ok(steps[i].btn)

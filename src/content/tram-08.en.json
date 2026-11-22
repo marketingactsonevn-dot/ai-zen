@@ -26,7 +26,7 @@
       "play": "Stack into a video",
       "unplay": "Open the block again",
       "noWebgl": "This browser can’t show the 3D scene yet.",
-      "insight": "Video AI denoises a whole block of frames at once, so the frames line up into smooth motion.",
+      "insight": "In this simulation, the model denoises a group of frames together to keep motion consistent. Other video models generate frames sequentially.",
       "detail": {
         "text": "Like image AI, but with time added: every second holds dozens of frames, so making video usually takes far more computing than images or text.",
         "asOf": "2026-10-12",
@@ -197,21 +197,21 @@
         },
         {
           "company": "google-deepmind",
-          "model": "Gemini Omni Flash",
-          "name": "Gemini Omni Flash",
+          "model": "Gemini Omni 1.2 Flash",
+          "name": "Gemini Omni 1.2 Flash",
           "needs": [
             "chat"
           ]
         },
         {
           "company": "kuaishou",
-          "model": "Kling 3.0",
-          "name": "Kling 3.0 / 3.0 Turbo",
+          "model": "Kling 4.0",
+          "name": "Kling 4.0 / Flash",
           "needs": [
             "people"
           ],
-          "also": "Kling 3.0 Turbo",
-          "alsoLabel": "Turbo"
+          "also": "Kling 4.0 Flash",
+          "alsoLabel": "Flash"
         },
         {
           "company": "bytedance",
@@ -226,16 +226,17 @@
           "model": "Wan 3.0",
           "name": "Wan 3.0",
           "needs": [
-            "open",
             "sound"
           ]
         },
         {
           "company": "minimax",
-          "model": "Hailuo 3.0 (H3)",
-          "name": "Hailuo 3.0",
+          "model": "MiniMax H3",
+          "name": "MiniMax H3",
           "needs": [
-            "people"
+            "people",
+            "open",
+            "sound"
           ]
         },
         {
@@ -248,8 +249,8 @@
         },
         {
           "company": "luma",
-          "model": "Luma Ray3.14",
-          "name": "Luma Ray3.14",
+          "model": "Luma Ray3.2",
+          "name": "Luma Ray3.2",
           "needs": [
             "cinema"
           ]

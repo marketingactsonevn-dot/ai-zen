@@ -14,7 +14,7 @@ import { guide } from '../../ui/part2/guide'
 
 const P = raw.scenes.peaks
 const SHORT = P.short as Record<string, string>
-/** what someone outside has checked on a stele (Mozilla's fixes, open weights): lit, its peak keeps a crag above the cloud */
+/** Specific findings checked outside the maker; open weights alone are not verification. */
 const CHECKED = P.checked as Record<string, string>
 const SRGB = THREE.SRGBColorSpace
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
@@ -386,7 +386,7 @@ void main() {
  * a crag stays above it. The insight comes with the light. Guide: a dot on every unread stele, "read n/5", then the lantern.
  */
 export function peaksScene(ctx: SceneCtx) {
-  const items = NEWS.items.filter((it) => it.tags.some((t) => raw.newsTags.includes(t))).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5)
+  const items = NEWS.items.filter((it) => it.tags.some((t) => raw.newsTags.includes(t))).sort((a, b) => a.date.localeCompare(b.date)).slice(-5)
   const W0 = ctx.art.clientWidth || 1, H0 = ctx.art.clientHeight || 1
   const asp = W0 / H0
   const tall = asp < 1
@@ -450,7 +450,11 @@ export function peaksScene(ctx: SceneCtx) {
   const rub = h('div', { class: 't19p-rub', role: 'region', tabindex: '-1' })
   rub.hidden = true
   const wrap = h('div', { class: `t19p${tall ? ' tall' : ''}` }, head)
-  if (tall) wrap.append(rub)
+  const index = items.map((it, i) => h('button', { type: 'button', class: 't19p-index-item', onClick: () => show(i) }, `${SHORT[it.id] ?? it.title} · ${viDate(it.date)}`))
+  if (tall) wrap.append(h('div', { class: 't19p-index' }, ...index))
+  wrap.append(rub)
+  let sheetSize: ResizeObserver | null = null
+  ctx.onCleanup(() => sheetSize?.disconnect())
   ctx.art.append(wrap)
   ctx.prompt(P.prompt)
   // H1 a dot on every unread stele (riding its label), H4 "read n/5" carved under the date, the lantern's dot after the first
@@ -556,9 +560,19 @@ export function peaksScene(ctx: SceneCtx) {
         ctx.fact(toFact(it), 'p', 't19p-rub-what'),
         h('p', { class: 'p2-eyebrow' }, L.newsWhy),
         h('p', { class: 't19p-rub-why' }, it.why),
-        h('p', { class: 't19p-rub-meta' }, it.verifiedBy ? fill(L.independent, { who: it.verifiedBy }) : it.claimBy ? `${fill(L.vendorClaim, { who: it.claimBy })} · ${L.newsNotVerified}` : ''),
+        h('p', { class: 't19p-rub-meta' }, it.id in CHECKED ? `${CHECKED[it.id]}. ${P.partialNote}` : it.verifiedBy ? fill(L.independent, { who: it.verifiedBy }) : it.claimBy ? `${fill(L.vendorClaim, { who: it.claimBy })} · ${L.newsNotVerified}` : ''),
         old ? h('p', { class: 't19p-rub-old' }, L.newsOld) : '',
         h('span', { class: 't19p-rub-seal', 'aria-hidden': 'true' })))
+    const sheet = rub.firstElementChild as HTMLElement
+    sheet.tabIndex = 0
+    const readingHint = () => {
+      if (sheet.scrollHeight > sheet.clientHeight + 3 && sheet.scrollTop + sheet.clientHeight < sheet.scrollHeight - 8) sheet.dataset.scrollHint = L.scrollToRead
+      else delete sheet.dataset.scrollHint
+    }
+    sheetSize?.disconnect()
+    sheetSize = new ResizeObserver(readingHint)
+    sheetSize.observe(sheet)
+    sheet.addEventListener('scroll', readingHint, { passive: true })
     rub.classList.toggle('side-l', left)
     if (rubAt && !tall) {
       rubAt.position.set(top.x, top.y + 0.18, top.z)
@@ -611,6 +625,7 @@ export function peaksScene(ctx: SceneCtx) {
       sink[i].to = hide ? -(pkH[i] + 1.4) : crag ? -Math.max(0, pkH[i] - 3.1) : 0
       tags[i]?.classList.toggle('sunk', hide)
       if (taps[i]) taps[i].disabled = hide
+      index[i].hidden = hide
     })
     seaY.to = on ? 0.7 : 0
     none?.classList.toggle('on', on)
@@ -665,7 +680,7 @@ export function peaksScene(ctx: SceneCtx) {
     view: { yaw: 0, pitch: pitch0, yawRange: tall ? [-0.42, 0.42] : [-0.7, 0.7], pitchRange: [tall ? -0.12 : 0.06, 0.42 - tip], target: T, fit: [(D * th) / (tall ? 0.56 : 1), 0.01], shift: tall ? 0.02 : 0.03, home: true, zoomRange: [0.55, 1.15] },
     fallback: (host) => {
       // without WebGL: the stele path of Part 2's news board (flip, verified only), with this scene's words
-      newsStones({ label: P.label, tags: raw.newsTags, prompt: P.prompt, insight: P.insight as Fact, detail: P.detail }).mount({ ...ctx, art: host })
+      newsStones({ label: P.label, tags: raw.newsTags, prompt: P.prompt, insight: P.insight as Fact, detail: P.detail }, { ...NEWS, items }).mount({ ...ctx, art: host })
       host.querySelector('.p2n-path')?.setAttribute('aria-label', P.group)
       head.hidden = true
       count.done()
@@ -989,14 +1004,15 @@ export function peaksScene(ctx: SceneCtx) {
     lampBtn = k.tappable(lantern, P.verifiedOnlyAria, () => setOnly(!only))
     lampBtn.setAttribute('aria-pressed', 'false')
     lampTag = k.label(lantern, h('p', { class: 't19p-lamp' }, h('span', { class: 't19p-lamp-dot', 'aria-hidden': 'true' }), P.verifiedOnly), [0, -1.0, 0])
-    if (rubAt && !tall) k.label(rubAt, rub)
+    // News is read in a bounded panel; a projected label can leave the screen when the camera flies.
     const seaMark = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1))
     seaMark.visible = false
     seaMark.raycast = () => {}
     seaMark.position.set(0, tall ? 2.2 : 1.4, camZ - Rp)
     k.root.add(seaMark)
     k.root.updateMatrixWorld(true)
-    none = k.label(seaMark, h('p', { class: 't19p-none' }, P.litNote))
+    none = h('p', { class: 't19p-none t19p-note' }, P.litNote)
+    wrap.append(none)
   })
 
   // Esc, or a tap on the open sky / sea, closes the rubbing and flies home

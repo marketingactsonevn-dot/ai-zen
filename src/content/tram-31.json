@@ -1,121 +1,127 @@
 {
   "id": 31,
-  "kicker": "Hugging Face và GitHub là hai giếng chung của làng AI — ai cũng múc được, nhưng phải biết nước nào sạch.",
-  "summary": "Model lấy ở Hugging Face, mã lấy ở GitHub — đọc nguồn gốc, giấy phép và định dạng trước khi tải.",
+  "kicker": "Hugging Face và GitHub là hai nơi thường dùng để tìm mô hình, dữ liệu và mã nguồn AI. Biết nơi tải mới là bước đầu; bạn còn cần kiểm tra tác giả, giấy phép và loại tệp.",
+  "summary": "Tìm mô hình trên Hugging Face và mã công cụ trên GitHub, rồi kiểm tra nguồn gốc, giấy phép, yêu cầu máy và định dạng tệp. Lượt tải hoặc số sao cao không thay thế những bước kiểm tra này.",
   "takeaways": [
     "t31-model-card",
     "t31-ask-ai-repo",
     "t31-safe-download"
   ],
   "quiz": {
-    "q": "Bạn thấy hai bản của cùng một model: một của tác giả gốc, file .gguf, giấy phép rõ; một do người lạ đăng lại, file .pkl, nhiều lượt tải hơn. Chọn bản nào?",
+    "q": "Hai nơi cung cấp cùng một mô hình: tác giả gốc đăng tệp .gguf với giấy phép rõ ràng; một người lạ đăng lại tệp .pkl và có nhiều lượt tải hơn. Theo các thông tin đó, lựa chọn nào hợp lý hơn?",
     "options": [
-      "Bản nhiều lượt tải hơn",
-      "Bản của tác giả gốc, file .gguf",
-      "Bản người lạ, vì đã nén sẵn cho nhẹ",
-      "Tải cả hai, chạy thử bản nào nhanh hơn"
+      "Chọn bản nhiều lượt tải hơn mà không kiểm tra thêm",
+      "Kiểm giấy phép và dùng bản GGUF từ tác giả gốc",
+      "Chọn bản của người lạ chỉ vì họ nói đã nén cho nhẹ",
+      "Chạy thử cả hai bản rồi chọn bản nhanh hơn"
     ],
     "answer": 1,
-    "explain": "Lượt tải không chứng minh an toàn. File .pkl có thể chạy mã ngay khi mở; bản gốc có giấy phép rõ là lựa chọn an toàn hơn."
+    "explain": "Bản của tác giả gốc, có giấy phép rõ và định dạng phù hợp, là lựa chọn tốt hơn trong tình huống này. Tệp pickle (.pkl) có thể thực thi mã khi được nạp bằng cơ chế pickle; lượt tải cao không bảo đảm an toàn. Định dạng .gguf cũng không thay thế việc kiểm tra nguồn.",
+    "wrongExplain": [
+      "Nhiều lượt tải chỉ cho biết mức sử dụng. Nó không xác nhận danh tính người đăng, quyền sử dụng hay mức độ an toàn của tệp.",
+      "Bản của tác giả gốc, có giấy phép rõ và định dạng phù hợp, là lựa chọn tốt hơn trong tình huống này. Tệp pickle (.pkl) có thể thực thi mã khi được nạp bằng cơ chế pickle; lượt tải cao không bảo đảm an toàn. Định dạng .gguf cũng không thay thế việc kiểm tra nguồn.",
+      "Lời giới thiệu đã nén cho nhẹ không xác nhận nguồn gốc hoặc độ an toàn. Bạn vẫn cần biết ai đăng bản đó và tệp sẽ được nạp bằng cách nào.",
+      "Nếu tệp có khả năng thực thi mã khi nạp, việc chạy thử đã có thể tạo rủi ro. Hãy kiểm tra nguồn và định dạng trước khi thử tốc độ."
+    ]
   },
   "scenes": {
     "wells": {
-      "label": "Hai cái giếng",
+      "label": "Tìm mô hình, dữ liệu và mã nguồn",
       "art": "Đêm trăng ở đầu làng: hai miệng giếng đá phủ rêu đứng cạnh nhau trên sân đá, chung một xà ròng rọc bằng tre có đèn lồng treo ở hai đầu. Giếng trái là GitHub, nước lấp lánh những dòng chữ mã; giếng phải là Hugging Face, chứa những hũ sành dán nhãn — model và dữ liệu. Chiếc gàu tre treo ở giữa phía trước, buộc thẻ giấy ghi điều bạn cần.",
-      "prompt": "Kéo gàu thả vào giếng có thứ bạn cần",
-      "aria": "Hai cái giếng: GitHub và Hugging Face. Thả gàu vào giếng có thứ bạn cần",
+      "prompt": "Đọc nhu cầu trên gàu rồi thả vào nơi bạn thường tìm loại tài nguyên đó: GitHub hoặc Hugging Face.",
+      "aria": "Chọn GitHub hoặc Hugging Face cho từng nhu cầu tìm mã nguồn, mô hình, dữ liệu hoặc bản chạy thử",
       "wells": [
         {
           "id": "github",
           "name": "GitHub",
-          "holds": "giếng mã nguồn",
-          "aria": "Giếng GitHub: nơi chia sẻ mã nguồn"
+          "holds": "mã nguồn · mục Code",
+          "aria": "Chọn GitHub, nền tảng thường dùng để chia sẻ và quản lý mã nguồn"
         },
         {
           "id": "hf",
           "name": "Hugging Face",
-          "holds": "giếng model, dữ liệu, demo",
-          "aria": "Giếng Hugging Face: nơi chia sẻ model, bộ dữ liệu và bản chạy thử"
+          "holds": "model, dữ liệu, demo · Models, Datasets, Spaces",
+          "aria": "Chọn Hugging Face, nền tảng thường dùng để chia sẻ mô hình, bộ dữ liệu và bản chạy thử AI"
         }
       ],
       "items": [
         {
           "id": "app",
-          "label": "Tôi muốn xem mã của một app",
-          "tag": "mã app",
+          "label": "Tôi muốn đọc mã nguồn của một ứng dụng",
+          "tag": "Mã ứng dụng",
           "well": "github",
-          "aria": "Tôi muốn xem mã của một app"
+          "aria": "Tìm nơi thường dùng để xem mã nguồn của một ứng dụng"
         },
         {
           "id": "weights",
-          "label": "Tôi muốn tải một model về máy",
-          "tag": "file model",
+          "label": "Tôi muốn tải một mô hình AI về máy",
+          "tag": "Tệp mô hình",
           "well": "hf",
-          "aria": "Tôi muốn tải một model về máy"
+          "aria": "Tìm nơi thường dùng để tải một mô hình AI về máy"
         },
         {
           "id": "dataset",
-          "label": "Tôi cần bộ ảnh mẫu để thử",
-          "tag": "bộ dữ liệu",
+          "label": "Tôi cần một bộ dữ liệu ảnh để thử mô hình",
+          "tag": "Bộ dữ liệu",
           "well": "hf",
-          "aria": "Tôi cần bộ ảnh mẫu để thử"
+          "aria": "Tìm nơi thường dùng để tải bộ dữ liệu ảnh phục vụ thử nghiệm"
         },
         {
           "id": "space",
-          "label": "Tôi muốn thử model ngay trên web",
-          "tag": "bản chạy thử",
+          "label": "Tôi muốn dùng thử mô hình ngay trên web",
+          "tag": "Bản chạy thử",
           "well": "hf",
-          "aria": "Tôi muốn thử model ngay trên web"
+          "aria": "Tìm nơi thường dùng để thử một mô hình AI ngay trên web"
         },
         {
           "id": "cli",
-          "label": "Tôi muốn cài một công cụ dòng lệnh",
-          "tag": "công cụ",
+          "label": "Tôi muốn tìm cách cài một công cụ dòng lệnh",
+          "tag": "Công cụ dòng lệnh",
           "well": "github",
-          "aria": "Tôi muốn cài một công cụ dòng lệnh"
+          "aria": "Tìm nơi thường dùng để đọc hướng dẫn và lấy mã của một công cụ dòng lệnh"
         },
         {
           "id": "site",
-          "label": "Tôi muốn xem mã một trang web",
-          "tag": "mã trang web",
+          "label": "Tôi muốn đọc mã nguồn của một trang web",
+          "tag": "Mã trang web",
           "well": "github",
-          "aria": "Tôi muốn xem mã một trang web"
+          "aria": "Tìm nơi thường dùng để đọc mã nguồn của một trang web"
         }
       ],
-      "itemAria": "Thả gàu “{item}” vào giếng {well}",
-      "right": "Đúng giếng.",
-      "wrong": "Giếng này không có thứ bạn cần.",
-      "done": "Đủ cả sáu nhu cầu.",
+      "itemAria": "Chọn {well} để tìm tài nguyên cho nhu cầu: {item}",
+      "right": "Phù hợp với nơi thường tìm tài nguyên này.",
+      "wrong": "Trong bài này, nền tảng còn lại là điểm bắt đầu phù hợp hơn cho nhu cầu đó.",
+      "done": "Đã phân loại đủ sáu nhu cầu tìm tài nguyên.",
       "insight": {
-        "text": "GitHub giữ mã nguồn của app và công cụ; Hugging Face giữ model, dữ liệu và bản chạy thử.",
+        "text": "GitHub thường được dùng để chia sẻ và quản lý mã nguồn. Hugging Face tập trung vào mô hình, dữ liệu và bản chạy thử AI. Đây là cách chọn điểm bắt đầu tìm kiếm, không phải ranh giới tuyệt đối giữa hai nền tảng.",
         "asOf": "2026-10-15",
         "source": "t31-hf-hub"
       },
       "detail": {
-        "text": "Ranh giới không tuyệt đối: GitHub cũng có file tải về, Hugging Face cũng có code. Cần model thì vào Hugging Face trước.",
+        "text": "GitHub cũng có thể cung cấp tệp tải về; Hugging Face cũng chứa mã nguồn. Trong bài tập này, khi cần mô hình hoặc bộ dữ liệu AI, bạn bắt đầu ở Hugging Face; khi cần mã công cụ hay ứng dụng, bạn bắt đầu ở GitHub.",
         "asOf": "2026-10-15",
         "source": "t31-gh-repos"
       },
       "wrongIn": {
-        "github": "Giếng này chỉ có mã nguồn, không có file model hay dữ liệu.",
-        "hf": "Giếng này chứa model và dữ liệu, không chứa mã app."
+        "github": "GitHub có thể chứa loại tệp này, nhưng với nhu cầu tìm mô hình, dữ liệu hoặc bản thử AI trong bài tập, hãy bắt đầu ở Hugging Face.",
+        "hf": "Hugging Face cũng có mã nguồn, nhưng với nhu cầu tìm mã ứng dụng hoặc công cụ trong bài tập, hãy bắt đầu ở GitHub."
       },
-      "next": "Nhu cầu tiếp theo — kéo gàu tới giếng có thứ đó",
-      "count": "{n}/{total}"
+      "next": "Đọc nhu cầu tiếp theo, rồi kéo gàu tới nền tảng phù hợp.",
+      "count": "Đã phân loại {n}/{total} nhu cầu"
     },
     "depth": {
-      "label": "Giếng sâu dần",
+      "label": "Hugging Face có bao nhiêu mô hình?",
       "art": "Đêm trăng, một giếng cổ bổ đôi từ miệng xuống đáy: trăng treo trên miệng giếng, một nón ánh trăng có bụi sáng rơi xuống lòng giếng, các hàng đá cong theo vách và tối dần khi xuống sâu; ngoài vết cắt là các lớp đất, rễ thông và một mạch sỏi ướt rỉ nước vào giếng. Trên bờ có cây thông và đèn đá. Cột nước là số model công khai: kéo bóng trăng trên mặt nước lên, nước dâng qua ba mốc ngày khắc bên rãnh, hũ model nổi lên mỗi lúc một dày, tới hôm nay phủ kín mặt nước.",
-      "prompt": "Kéo bóng trăng trên mặt nước lên",
-      "next": "Kéo tiếp lên — nước dâng tới vạch hôm nay",
-      "aria": "Giếng sâu dần: số model công khai trên Hugging Face qua các năm. Kéo bóng trăng trên mặt nước lên, hoặc dùng phím mũi tên lên xuống",
+      "prompt": "Kéo hình mặt trăng lên để xem quy mô kho mô hình qua các mốc, rồi tìm hiểu vì sao cần chọn lọc.",
+      "next": "Tiếp tục kéo lên tới mốc cập nhật được ghi trong bài.",
+      "aria": "Xem số mô hình công khai trên Hugging Face qua các mốc thời gian bằng cách kéo mặt trăng hoặc dùng mũi tên lên, xuống",
       "tide": {
         "milestones": [
           {
             "date": "09/2024",
             "label": "1 triệu model",
             "fact": {
-              "text": "Tháng 9/2024, đồng sáng lập Hugging Face Clément Delangue công bố kho vượt 1 triệu model công khai.",
+              "text": "Tháng 09/2024, Clément Delangue, đồng sáng lập Hugging Face, công bố nền tảng đã vượt một triệu mô hình công khai.",
               "asOf": "2026-10-15",
               "source": "t31-decoder-1m",
               "claimBy": "Hugging Face"
@@ -123,92 +129,94 @@
           },
           {
             "date": "02/2026",
-            "label": "Lõi chạy AI trên máy về chung nhà",
+            "label": "Nhóm phát triển llama.cpp gia nhập",
             "fact": {
-              "text": "20/2/2026: nhóm làm ra lõi chạy AI ngay trên máy cá nhân (llama.cpp, gặp lại ở trạm sau) gia nhập Hugging Face; hai bên nói dự án vẫn mở.",
+              "text": "Ngày 20/02/2026, nhóm phát triển llama.cpp, công cụ dùng để chạy mô hình trên máy cá nhân, gia nhập Hugging Face. Hai bên cho biết dự án tiếp tục mở; trạm sau sẽ giới thiệu cách công cụ này được sử dụng.",
               "asOf": "2026-10-15",
               "source": "t31-hf-ggml",
               "claimBy": "Hugging Face"
             }
           },
           {
-            "date": "10/2026",
-            "label": "Hơn 3 triệu model",
+            "date": "2026-11-21",
+            "label": "Khoảng 3,26 triệu mục",
             "fact": {
-              "text": "Trang Models của Hugging Face ngày 15/10/2026 đếm hơn 3 triệu model công khai.",
-              "asOf": "2026-10-15",
-              "source": "t31-hf-models"
+              "text": "Ngày 21/11/2026, danh mục Models của Hugging Face hiển thị khoảng 3,26 triệu mục. Con số này thay đổi khi người dùng đăng hoặc gỡ model.",
+              "asOf": "2026-11-21",
+              "source": "t31-hf-models",
+              "kind": "fact"
             },
             "compare": {
               "before": "1 triệu",
-              "after": "hơn 3 triệu",
-              "ratio": 3.16,
+              "after": "≈ 3,26 triệu",
+              "ratio": 3.26,
               "beforeLabel": "09/2024",
-              "afterLabel": "10/2026"
+              "afterLabel": "11/2026"
             }
           }
         ]
       },
       "insight": {
-        "text": "Hơn 3 triệu model, không ai xem hết — điều cần học là cách lọc.",
+        "text": "Một kho có hàng triệu mô hình không có nghĩa mọi mô hình đều phù hợp với việc của bạn. Để thu hẹp lựa chọn, hãy đọc model card, tức trang giới thiệu cách dùng, điều kiện và giới hạn của từng mô hình.",
         "asOf": "2026-10-15",
         "source": "t31-hf-models"
       },
       "detail": {
-        "text": "Trang Models của Hugging Face ngày 15/10/2026 đếm 3.156.130 model công khai; con số đổi hằng ngày.",
-        "asOf": "2026-10-15",
-        "source": "t31-hf-models"
+        "text": "Bộ đếm là số mục trong danh mục, có thể gồm các biến thể hoặc bản tinh chỉnh của cùng một họ. Hãy mở model card để xem tác giả và model gốc.",
+        "asOf": "2026-11-21",
+        "source": "t31-hf-models",
+        "kind": "fact"
       }
     },
     "card": {
-      "label": "Đọc bia giếng",
+      "label": "Đọc thông tin trước khi tải model",
       "art": "Trên sân rêu đầu làng dựng một tấm bia đá thấp, nhìn chéo ba phần tư dưới trăng; bên phải có một cây đèn đá. Một tờ giấy dó ẩm buộc dây áp lên mặt bia, che kín sáu dòng chữ khắc. Cầm bông mực đặt trên nghiên, chấm lên giấy từ trên xuống: mực chỉ bám chỗ đá nổi, nên từng dòng khắc hiện trắng trên nền mực. Trước chân bia là một vũng nước soi bóng bia.",
-      "prompt": "Chạm hoặc xoa bông mực lên từng dòng khắc để đọc",
-      "task": "Việc của bạn: viết caption bán hàng, trên laptop 16 GB",
-      "count": "Đã đọc {n}/{total} dòng",
-      "order": "Từng dòng một, từ trên xuống — chạm dòng {n} trước",
-      "aria": "Model card giả lập: sáu dòng cần đọc trước khi tải một model",
-      "mock": "Model giả lập để học, không có thật",
+      "prompt": "Chạm hoặc kéo bông mực qua từng dòng để đọc sáu mục cần kiểm tra trong model card.",
+      "task": "Tình huống: viết caption bán hàng trên laptop có 16 GB RAM",
+      "count": "Đã xem {n}/{total} mục",
+      "order": "Đọc theo thứ tự từ trên xuống. Hãy mở mục {n} trước.",
+      "aria": "Model card giả lập với sáu mục để kiểm tra mức phù hợp trước khi tải một mô hình",
+      "mock": "Mô hình giả lập phục vụ bài học; không phải sản phẩm có thật",
       "model": "lang-mau / vuon-trang-8B-instruct-GGUF",
-      "lineAria": "Rập mực dòng {n}: {label}",
+      "lineAria": "Mở mục {n} của model card: {label}",
       "lines": [
         {
           "id": "name",
-          "label": "Tên & tác giả",
+          "label": "Tên và tác giả",
           "value": "lang-mau / vuon-trang-8B-instruct",
-          "read": "Tác giả là ai, có trang chính thức không? Đây là bản gốc hay bản người khác chép lại, nén lại?",
+          "read": "Kiểm tra người đăng có đúng tác giả hoặc tổ chức phát hành không. Một bản đăng lại hay bản nén có thể hữu ích, nhưng cần biết nó do ai chuyển đổi và được dẫn từ đâu.",
           "mark": "ok",
-          "verdict": "Tác giả gốc tự đăng"
+          "verdict": "Trong ví dụ: tác giả gốc đăng"
         },
         {
           "id": "params",
           "label": "Số tham số",
           "value": "8B — khoảng 8 tỷ tham số",
-          "read": "8B: 8 tỷ tham số — con số cho biết model to cỡ nào; càng to càng nặng máy.",
+          "read": "Chữ B viết tắt cho tỷ: 8B nghĩa là khoảng tám tỷ tham số. Số tham số cho biết quy mô mô hình, nhưng dung lượng cần dùng còn phụ thuộc cách lưu và mức nén.",
           "mark": "ok",
-          "verdict": "8B bản nén: vừa laptop 16 GB"
+          "verdict": "Bản 8B nén: có thể thử trên RAM 16 GB"
         },
         {
           "id": "license",
           "label": "Giấy phép (license)",
           "value": "license: other — xem điều khoản riêng",
-          "read": "Quyết định bạn được dùng thương mại, sửa, chia sẻ tới đâu. “other” nghĩa là phải mở điều khoản riêng ra đọc.",
+          "read": "Giấy phép quy định bạn được dùng thương mại, sửa đổi và chia sẻ trong phạm vi nào. Nhãn “other” chưa nói rõ các quyền đó; bạn phải mở điều khoản đi kèm để đọc.",
           "mark": "no",
-          "verdict": "Mở điều khoản trước khi dùng cho khách"
+          "verdict": "Cần đọc điều khoản trước khi làm cho khách"
         },
         {
           "id": "format",
           "label": "Định dạng file",
           "value": "GGUF · Q4_K_M",
-          "read": "GGUF, bản nén 4-bit: kiểu file gọn, chạy được trên laptop.",
+          "read": "GGUF là định dạng tệp mô hình được nhiều công cụ chạy cục bộ hỗ trợ. Ký hiệu Q4_K_M trong ví dụ là một kiểu lượng tử hoá 4-bit, giúp giảm dung lượng so với bản độ chính xác cao hơn.",
           "mark": "ok",
-          "verdict": "Chạy được trên laptop"
+          "verdict": "Định dạng phù hợp với công cụ hỗ trợ GGUF"
         },
         {
           "id": "downloads",
           "label": "Lượt tải",
           "value": "12.400 lượt tải tháng trước",
-          "read": "Cho biết model phổ biến, không phải giấy chứng nhận an toàn hay chất lượng.",
+          "read": "Lượt tải cho thấy mức độ được sử dụng, không chứng nhận mô hình an toàn, chính xác hay phù hợp với nhiệm vụ của bạn.",
           "mark": "warn",
           "verdict": "Phổ biến chưa chắc đã an toàn"
         },
@@ -216,63 +224,63 @@
           "id": "limits",
           "label": "Giới hạn & cảnh báo",
           "value": "Chưa kiểm thử kỹ với tiếng Việt; có thể sai số liệu",
-          "read": "Tác giả tử tế ghi rõ model làm kém ở đâu. Bia không ghi gì về giới hạn là tín hiệu cần dè chừng.",
+          "read": "Xem tác giả đã thử mô hình với ngôn ngữ và công việc nào, còn hạn chế gì. Nếu không có thông tin về giới hạn, bạn càng cần tự kiểm tra thay vì mặc định mô hình làm tốt.",
           "mark": "warn",
-          "verdict": "Caption tiếng Việt: tự thử trước đã"
+          "verdict": "Cần thử caption tiếng Việt trước"
         }
       ],
       "insight": {
-        "text": "Đọc xong 6 dòng là biết: ai làm, có vừa máy không, được dùng vào việc gì.",
+        "text": "Model card giúp kiểm tra người đăng, yêu cầu máy, quyền sử dụng và giới hạn của mô hình. Một mục chưa rõ cần được đọc thêm hoặc kiểm thử; đừng xem việc tệp tải được là đủ điều kiện để giao công việc thật.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "Giấy phép “other” nghĩa là tác giả tự đặt điều khoản; mở đường dẫn ra đọc trước khi dùng cho khách hàng.",
+        "text": "Với mục giấy phép ghi “other”, hãy mở điều khoản riêng được liên kết và kiểm tra quyền dùng cho công việc của bạn. Chưa đọc được điều khoản thì chưa nên suy ra mô hình được phép dùng cho khách hàng.",
         "asOf": "2026-10-15",
         "source": "t31-hf-modelcards"
       },
       "takeaway": "t31-model-card",
-      "next": "Chấm dòng tiếp theo",
-      "decode": "Tấm bia này là model card — trang giới thiệu đi kèm model trên Hugging Face."
+      "next": "Mở mục tiếp theo",
+      "decode": "Tấm bia minh hoạ model card: trang giới thiệu đi kèm một mô hình trên Hugging Face."
     },
     "repo": {
-      "label": "Hai mái nhà",
+      "label": "Phân biệt kho mã gốc và giả mạo",
       "art": "Một đảo sỏi cào tròn giữa nước đen dưới trăng, hai ngôi nhà gỗ mái cong nhìn từ trước giống hệt nhau — mỗi nhà là một repo (kho mã) trên GitHub. Quanh mỗi nhà có những vật kể chuyện: cuộn giấy giới thiệu, đèn mái, lối mòn, hòm thư, bảng tin, biển cổng. Đi vòng ra sau để so hai nhà, rồi thắp đèn cổng nhà bạn tin.",
-      "prompt": "Đi vòng ra sau hai ngôi nhà, rồi thắp đèn nhà thật",
-      "aria": "So sánh hai repo GitHub qua sáu tín hiệu, rồi chọn repo đáng tin",
-      "hint": "Kéo để đi vòng đảo, hoặc dùng phím mũi tên khi khung đang được chọn; bánh xe hoặc chụm hai ngón để lại gần. Chạm một vật để đọc tín hiệu ở cả hai nhà; thắp đèn cổng để chọn nhà.",
-      "signalAria": "Tín hiệu {label}: xem ở cả hai nhà",
+      "prompt": "Hai kho mã có tên gần giống nhau. So sánh người đăng, lịch sử hoạt động và giấy phép trước khi chọn nơi tải.",
+      "aria": "So sánh sáu tín hiệu ở hai kho mã GitHub giả lập, rồi chọn kho có nguồn gốc đáng tin hơn",
+      "hint": "Kéo hoặc dùng phím mũi tên khi khung được chọn để đổi góc nhìn; cuộn bánh xe hoặc chụm hai ngón để đổi khoảng cách. Chạm một vật để đọc cùng một tín hiệu ở hai kho mã. Sau khi so sánh, chọn đèn cổng của kho bạn tin hơn.",
+      "signalAria": "So sánh thông tin {label} của hai kho mã",
       "signals": [
         {
           "id": "readme",
           "label": "README",
-          "what": "Trang giới thiệu: làm gì, cài thế nào, ví dụ dùng."
+          "what": "README là trang giới thiệu dự án: công cụ làm gì, cài thế nào và có ví dụ sử dụng ra sao."
         },
         {
           "id": "stars",
           "label": "Stars",
-          "what": "Số người đánh dấu quan tâm: độ phổ biến, không phải bảo chứng an toàn."
+          "what": "Stars là số lượt người dùng đánh dấu quan tâm. Số sao thể hiện độ phổ biến, không bảo đảm kho mã an toàn."
         },
         {
           "id": "forks",
           "label": "Fork",
-          "what": "Bản sao người khác tạo ra để sửa riêng. Repo giả mạo thường là một bản sao đổi tên."
+          "what": "Fork là bản sao của kho mã để người khác có thể phát triển riêng. Việc sao chép tự nó không phải giả mạo; cần kiểm tra tác giả và cách bản sao được giới thiệu."
         },
         {
           "id": "issues",
           "label": "Issues",
-          "what": "Nơi báo lỗi, hỏi đáp. Có người trả lời gần đây là dấu hiệu dự án còn được chăm."
+          "what": "Issues là nơi báo lỗi và trao đổi về dự án. Phản hồi gần đây có thể cho thấy dự án đang được duy trì, nhưng không phải chứng nhận an toàn."
         },
         {
           "id": "releases",
           "label": "Releases",
-          "what": "Các bản phát hành có ghi chú. Tải từ đây chắc hơn lấy file trôi nổi."
+          "what": "Releases tập hợp các bản phát hành và ghi chú thay đổi. Kiểm tra đây có đúng kho chính thức trước khi tải, thay vì lấy một tệp được chia sẻ không rõ nguồn."
         },
         {
           "id": "license",
           "label": "License",
-          "what": "Không có license thì mặc định bạn không được sao chép, sửa, phân phối."
+          "what": "License nêu quyền và điều kiện sử dụng mã. Nếu không thấy giấy phép, đừng mặc định mã công khai được tự do sao chép, sửa hoặc phân phối."
         }
       ],
       "repos": [
@@ -281,12 +289,12 @@
           "name": "lang-mau/den-long",
           "trust": true,
           "values": {
-            "readme": "Đầy đủ, có ví dụ",
+            "readme": "Có hướng dẫn và ví dụ sử dụng",
             "stars": "8.200",
             "forks": "640",
-            "issues": "Trả lời 2 ngày trước",
+            "issues": "Có phản hồi cách đây 2 ngày",
             "releases": "v2.3 · 3 tuần trước",
-            "license": "MIT – giấy phép mở: được dùng, sửa, bán lại, chỉ cần ghi tên tác giả"
+            "license": "MIT: giấy phép mở; cần đọc và giữ các thông báo mà giấy phép yêu cầu khi sử dụng hoặc phân phối."
           }
         },
         {
@@ -294,101 +302,103 @@
           "name": "lang-rnau/den-long",
           "trust": false,
           "values": {
-            "readme": "Chép y bản gốc, thêm nút “tải bản cài nhanh”",
+            "readme": "Sao chép trang gốc, thêm nút “tải bản cài nhanh”",
             "stars": "8.150",
             "forks": "0",
             "issues": "Đã tắt",
-            "releases": "Một file .zip, không ghi chú",
-            "license": "Không có"
+            "releases": "Chỉ có tệp .zip, không có ghi chú phát hành",
+            "license": "Không thấy giấy phép"
           }
         }
       ],
-      "mock": "Hai repo giả lập để học — mỗi ngôi nhà là một repo (kho mã) trên GitHub",
-      "pick": "Chọn nhà này",
-      "pickAria": "Chọn repo {name} là đáng tin",
-      "right": "Đúng. Bản gốc có lịch sử, có người chăm, có giấy phép rõ ràng.",
-      "wrong": "Nhìn kỹ tên: “rn” đang giả làm “m”. Số sao gần bằng nhau, nhưng lịch sử và người chăm sóc thì khác hẳn.",
+      "mock": "Hai kho mã giả lập để học. Mỗi ngôi nhà đại diện cho một repository, thường gọi tắt là repo, trên GitHub.",
+      "pick": "Chọn kho mã này",
+      "pickAria": "Chọn {name} là kho mã có nguồn gốc đáng tin hơn trong bài tập",
+      "right": "Phù hợp. Kho gốc trong ví dụ có lịch sử hoạt động, hướng dẫn, người phản hồi và giấy phép rõ ràng.",
+      "wrong": "Hãy nhìn lại tên người đăng: hai chữ “rn” được dùng để trông giống chữ “m”. Số sao gần bằng nhau, nhưng kho này không có cùng lịch sử, phản hồi và giấy phép như kho gốc.",
       "insight": {
-        "text": "Kẻ gian chép repo nổi tiếng, cài mã độc rồi đăng lại dưới tên gần giống — số sao không giúp bạn phân biệt.",
+        "text": "Kho giả mạo có thể sao chép giao diện và tên gần giống dự án nổi tiếng, rồi dẫn người dùng tới tệp có mã độc. Số sao không đủ để phân biệt; cần kiểm tra chính xác người đăng, liên kết chính thức, hoạt động và giấy phép.",
         "asOf": "2026-10-15",
         "source": "t31-repo-confusion"
       },
       "detail": {
-        "text": "Repo không ghi giấy phép thì luật bản quyền mặc định áp dụng: tác giả giữ mọi quyền, bạn không được tự ý sao chép.",
+        "text": "Một kho mã hiển thị công khai không tự động trao quyền sử dụng lại. Nếu chưa thấy giấy phép hoặc sự cho phép phù hợp, không nên suy ra bạn được tự do sao chép, sửa và phân phối mã đó.",
         "asOf": "2026-10-15",
         "source": "t31-gh-license"
       },
       "takeaway": "t31-ask-ai-repo",
       "prompts": [
-        "Kéo để đi vòng ra sau hai ngôi nhà",
-        "Chạm cuộn giấy, đèn, hòm thư… để so hai nhà",
-        "Thắp đèn cổng nhà bạn tin"
+        "Kéo để đổi góc nhìn, hoặc chọn “Xem mặt sau”, rồi so sánh thông tin ở cả hai kho mã.",
+        "Chạm từng cuộn giấy, đèn hoặc hòm thư để đọc cùng một tín hiệu ở hai kho mã.",
+        "Sau khi đối chiếu, chọn đèn cổng của kho mã mà bạn tin hơn."
       ],
-      "readFirst": "So ít nhất hai vật ở hai nhà trước đã — chạm cuộn giấy, đèn, hòm thư…",
-      "count": "Đã so {n}/{total} tín hiệu",
-      "orbit": "kéo để đi vòng"
+      "readFirst": "Hãy xem ít nhất hai tín hiệu trước khi chọn. Chạm cuộn giấy, đèn hoặc hòm thư để so sánh hai kho mã.",
+      "count": "Đã so sánh {n}/{total} tín hiệu",
+      "orbit": "Kéo để đổi góc nhìn",
+      "backView": "Xem mặt sau",
+      "frontView": "Về mặt trước"
     },
     "clean": {
-      "label": "Lọc nước",
+      "label": "Ba bước kiểm tra trước khi tải",
       "art": "Nhìn thấp bên một chiếc bát men tối: ống tre phía sau rót nước đục xuống ba chậu đá đi chéo về phía người xem. Mỗi chậu giữ một thứ cặn: một cuộn mã đóng dấu đỏ “lang-rnau”, một hũ “.pkl” sủi bọt, một tờ giấy phép gạch chéo “cấm thương mại”. Trên bờ trái có ba tấm lọc tre đan: Đúng tác giả, Đúng định dạng, Đúng giấy phép. Đặt đúng tấm lọc vào chậu thì nước chậu đó trong lại; đủ ba, bát đầy nước trong và in trọn vầng trăng.",
-      "prompt": "Kéo mỗi tấm lọc tới chậu có thứ cần chặn",
-      "aria": "Ba lớp lọc trước khi tải một model hoặc một đoạn code. Kéo mỗi tấm lọc tới chậu có thứ nó chặn được; hoặc chọn tấm lọc rồi chọn chậu, hoặc bấm phím 1, 2, 3 khi đang ở tấm lọc",
-      "filterAria": "Tấm lọc “{label}”: kéo tới một chậu, hoặc bấm 1, 2, 3 để đặt vào chậu đó",
-      "basinAria": "Chậu {n}: {debris}",
+      "prompt": "Mỗi chậu biểu thị một rủi ro. Kéo tấm kiểm tra phù hợp tới chậu để chỉ ra cách nhận biết rủi ro đó.",
+      "aria": "Ghép ba cách kiểm tra nguồn gốc, định dạng và giấy phép với rủi ro tương ứng. Kéo tấm vào chậu, hoặc chọn tấm rồi chọn chậu; khi tấm đang được chọn, có thể dùng phím 1, 2, 3",
+      "filterAria": "Chọn cách kiểm tra {label}; kéo tới chậu phù hợp hoặc nhấn phím 1, 2, 3 để chọn chậu",
+      "basinAria": "Tình huống {n}: {debris}",
       "filters": [
         {
           "id": "author",
-          "label": "Đúng tác giả",
+          "label": "Kiểm tra tác giả",
           "blocks": "fake"
         },
         {
           "id": "format",
-          "label": "Đúng định dạng",
+          "label": "Kiểm tra định dạng",
           "blocks": "pkl"
         },
         {
           "id": "license",
-          "label": "Đúng giấy phép",
+          "label": "Đọc giấy phép",
           "blocks": "nc"
         }
       ],
       "debris": [
         {
           "id": "fake",
-          "label": "Bản chép mạo danh “lang-rnau”"
+          "label": "Bản đăng lại giả mạo tên tác giả “lang-rnau”"
         },
         {
           "id": "pkl",
-          "label": "File .pkl: mở ra là có thể chạy mã"
+          "label": "Tệp .pkl có thể thực thi mã khi được nạp"
         },
         {
           "id": "nc",
-          "label": "Giấy phép ghi “cấm thương mại”"
+          "label": "Giấy phép không cho phép dùng thương mại"
         }
       ],
-      "right": "Đã chặn — nước chậu này trong lại.",
-      "wrong": "Tấm lọc này không chặn được thứ đó.",
-      "pickFirst": "Kéo một tấm lọc tới chậu này — hoặc chọn tấm lọc trước",
-      "picked": "Giờ chạm chậu có thứ mà “{label}” chặn được",
+      "right": "Đúng cách kiểm tra rủi ro này.",
+      "wrong": "Cách kiểm tra này chưa giải quyết đúng rủi ro đang mô tả. Hãy xem lại thông tin của chậu.",
+      "pickFirst": "Chọn một tấm kiểm tra trước, rồi chọn chậu này; bạn cũng có thể kéo tấm trực tiếp vào chậu.",
+      "picked": "Chọn tình huống mà cách kiểm tra “{label}” giúp nhận biết.",
       "left": [
         "",
-        "Còn 1 chậu đục — kéo tấm lọc cuối",
-        "Còn 2 chậu đục — kéo tấm lọc tiếp theo"
+        "Còn một tình huống. Ghép tấm kiểm tra cuối cùng.",
+        "Còn hai tình huống. Chọn tấm kiểm tra tiếp theo."
       ],
-      "count": "{n}/{total} chậu trong",
-      "done": "Nước đã trong.",
+      "count": "Đã ghép đúng {n}/{total} cách kiểm tra",
+      "done": "Đã nhận biết đủ ba nhóm rủi ro trong bài tập.",
       "takeaway": "t31-safe-download",
       "insight": {
-        "text": "Ba lớp lọc trước khi tải: đúng tác giả, đúng giấy phép, file .safetensors hoặc .gguf thay vì .pkl.",
+        "text": "Trước khi tải, kiểm tra đúng tác giả, quyền sử dụng và định dạng tệp. Với trọng số mô hình, GGUF hoặc safetensors thường là lựa chọn an toàn hơn pickle, nhưng vẫn phải kiểm tra nguồn. Số lượt tải không thay thế ba bước này.",
         "asOf": "2026-10-15",
         "source": "t31-hf-pickle"
       },
       "detail": {
-        "text": "Năm 2024, hãng bảo mật JFrog tìm thấy model trên Hugging Face cài sẵn mã độc, tự chạy khi file pickle được mở.",
+        "text": "Năm 2024, JFrog công bố phát hiện mô hình trên Hugging Face chứa mã độc trong tệp pickle. Mã có thể chạy khi tệp được nạp, nên không thể coi “thử mở xem” là bước kiểm tra an toàn.",
         "asOf": "2026-10-15",
         "source": "t31-jfrog"
       },
-      "note": "GGUF và safetensors chỉ chứa dữ liệu nên an toàn hơn pickle, nhưng không có định dạng nào an toàn tuyệt đối: vẫn cần đúng nguồn."
+      "note": "GGUF và safetensors được thiết kế để chứa dữ liệu, nên giảm rủi ro thực thi mã vốn có ở pickle. Tuy vậy, định dạng không bảo đảm an toàn tuyệt đối; vẫn cần kiểm tra nguồn và phần mềm dùng để đọc tệp."
     }
   },
   "sources": {
@@ -403,11 +413,9 @@
       "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
     },
     "t31-hf-models": {
-      "title": "Models — danh sách model trên Hugging Face",
+      "title": "Models catalog",
       "publisher": "Hugging Face",
-      "url": "https://huggingface.co/models",
-      "date": "2026-10-15",
-      "note": "Bộ đếm trên trang hiện 3.156.130 model công khai khi kiểm tra ngày 15/10/2026; lọc thư viện GGUF hiện 211.773 model. Con số thay đổi hằng ngày."
+      "url": "https://huggingface.co/models"
     },
     "t31-decoder-1m": {
       "title": "Hugging Face is growing fast with users creating new AI repositories every 10 seconds",

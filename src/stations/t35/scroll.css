@@ -63,24 +63,12 @@
 :root[data-theme='dark'] .t35s-sill .t35k-wood-face {
   fill: color-mix(in srgb, #000 80%, var(--lantern));
 }
-.t35s-sill-top {
-  fill: color-mix(in srgb, var(--lantern) 45%, var(--card));
-  opacity: 0.6;
-}
-:root[data-theme='dark'] .t35s-sill-top {
-  fill: var(--lantern);
-  opacity: 0.22;
-}
-
 /* ── the moon window: a thin bamboo frame, the night beyond, a soft dusty shaft across the boards */
 .t35s-sky {
   fill: color-mix(in srgb, var(--mist) 70%, var(--paper));
 }
 :root[data-theme='dark'] .t35s-sky {
   fill: color-mix(in srgb, var(--paper) 78%, var(--mist));
-}
-.t35s-bough {
-  opacity: 0.65;
 }
 .t35s-bars {
   fill: color-mix(in srgb, var(--wash) 70%, var(--lantern));
@@ -461,6 +449,9 @@
 .t35s-inner .p2x-code {
   font-size: 0.8rem;
   line-height: 1.6;
+  /* the wall is drag-to-light (no selection); the opened SKILL.md is text to read and copy by hand */
+  user-select: text;
+  -webkit-user-select: text;
 }
 /* the notes are written in vermilion in the margin, not boxed */
 .t35s-inner .p2x-note {
@@ -532,7 +523,7 @@
 /* the copy seal at the tail */
 .t35s-seal {
   position: absolute;
-  left: 38px;
+  left: 30px;
   bottom: 26px;
 }
 .t35s-seal .p2x-copy {
@@ -548,6 +539,10 @@
   color: var(--vermilion);
   font: 400 12px/1.2 var(--serif);
   cursor: pointer;
+  /* "Sao chép" → "Đã sao chép" must not move the seal */
+  width: 74px;
+  min-height: 44px;
+  text-align: center;
 }
 .t35s-seal .p2x-copy svg {
   display: none;
@@ -587,9 +582,11 @@
   background: none;
   cursor: pointer;
   transform-origin: 50% 0;
-  animation: t35s-pouch 3s 1.6s var(--ease-soft) both;
+
 }
 .t35s-pouch svg {
+  transform-origin: 50% 0;
+  animation: t35s-pouch 2.1s .35s var(--ease-soft) both;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -651,7 +648,7 @@
   border: 0;
   border-left: 9px solid color-mix(in srgb, var(--lantern) 26%, var(--wash));
   border-right: 9px solid color-mix(in srgb, var(--lantern) 26%, var(--wash));
-  padding: 12px 12px 54px 14px;
+  padding: 12px 12px 10px 14px;
 }
 :root[data-theme='dark'] .t35s-maki.v .t35s-inner .p2x-paper {
   border-color: color-mix(in srgb, var(--lantern) 22%, var(--rock-lo));
@@ -705,17 +702,32 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+/* F13: on a phone the seal is a paper footer of its own under the reading area, so no line ever scrolls beneath it */
+.t35s-maki.v .t35s-inner {
+  flex-direction: column;
+}
 .t35s-maki.v .t35s-seal {
-  left: auto;
-  right: 14px;
-  bottom: 22px;
-  flex-direction: row;
+  position: static;
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 60px;
+  padding: 2px 12px 18px;
+  border-left: 9px solid color-mix(in srgb, var(--lantern) 26%, var(--wash));
+  border-right: 9px solid color-mix(in srgb, var(--lantern) 26%, var(--wash));
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--lantern) 7%, var(--card));
+}
+:root[data-theme='dark'] .t35s-maki.v .t35s-seal {
+  border-left-color: color-mix(in srgb, var(--lantern) 22%, var(--rock-lo));
+  border-right-color: color-mix(in srgb, var(--lantern) 22%, var(--rock-lo));
 }
 .t35s-maki.v .t35s-pouch {
   top: 14px;
   right: -26px;
 }
-.t35s.still .t35s-pouch,
+.t35s.still .t35s-pouch svg,
 .t35s.still .t35s-slip,
 .t35s.still .t35s-tag,
 .t35s.still .t35s-pouch-slip {
@@ -818,3 +830,92 @@
   background: radial-gradient(130% 120% at 50% 45%, transparent 64%, var(--paper) 100%);
   pointer-events: none;
 }
+/* The wall is a framed illustration; only the opened code panel scrolls. */
+.t35s { overflow: clip; }
+/* The reusable skill card is a reading surface above the illustrated shelf. */
+.t35s-ledge .p2k-fold { pointer-events: auto; }
+.t35s-ledge:has(.p2k-fold.open) { display: block; z-index: 30; inset: auto 4% 24px auto; left: auto !important; bottom: 24px !important; width: min(560px, 92%) !important; max-height: calc(100% - 48px); padding: 4px; border: 0; background: transparent; overflow-y: auto; touch-action: pan-y; user-select: text; }
+.t35s-ledge:has(.p2k-fold.open) .t35s-pouch-slip { display: none; }
+.t35s-ledge:has(.p2k-fold.open) .p2k-fold { width: 100%; min-height: 0; max-height: none; }
+
+/* A tokonoma lit through an open round window. Bleached cedar dissolves into
+   the paper ground. The hanging silk and its red cords carry the dark notes. */
+.t35s {
+  --alcove-ink: #655e48;
+  --alcove-cedar: #e1d3ae;
+  background:
+    radial-gradient(ellipse at 15% 31%, color-mix(in srgb, var(--moon) 50%, transparent), transparent 46%),
+    linear-gradient(117deg, var(--paper) 5%, color-mix(in srgb, var(--paper) 78%, var(--alcove-cedar)) 58%, var(--paper));
+}
+:root[data-theme='dark'] .t35s { --alcove-ink: #84785c; --alcove-cedar: #4b4438; }
+.t35s-wall:not(.t35s-win) { mask-image: radial-gradient(ellipse 77% 72% at 66% 51%, #000 18%, #000a 62%, transparent 100%); }
+.t35s .t35s-board.b0 { fill: var(--alcove-cedar); opacity: .30; }
+.t35s .t35s-board.b1 { fill: var(--alcove-cedar); opacity: .46; }
+.t35s .t35s-grain, .t35s .t35s-knot { fill: var(--alcove-ink); opacity: .12; }
+.t35s .t35s-seam { stroke: var(--alcove-ink); stroke-width: .9; opacity: .28; }
+.t35s .t35s-floor { fill: var(--alcove-cedar); opacity: .22; }
+.t35s .t35s-floorline { fill: var(--alcove-ink); opacity: .12; }
+.t35s .t35s-ledge-sh { opacity: .12; }
+.t35s .t35s-groove { stroke: var(--alcove-ink); stroke-width: 1.3; opacity: .65; }
+.t35s .t35s-notch { fill: var(--alcove-ink); opacity: .55; }
+.t35s::before { background: linear-gradient(0deg,var(--paper),transparent 7%,transparent 92%,color-mix(in srgb,var(--paper) 65%,transparent)); }
+.t35s .t35s-dark { background: radial-gradient(closest-side, transparent 10%, color-mix(in srgb,var(--alcove-ink) 6%,transparent) 28%, color-mix(in srgb,var(--alcove-ink) 13%,transparent) 42%); }
+:root[data-theme='dark'] .t35s .t35s-dark { background: radial-gradient(closest-side,transparent 9%,#05090e33 27%,#04090e63 42%); }
+.t35s .t35s-beam { opacity: .10; }
+.t35s .t35s-bars { opacity: .4; }
+.t35s .t35s-moonrim { opacity: .9; }
+.t35s .t35s-bamboo .t35k-wood-face { fill: color-mix(in srgb,var(--moss-a) 62%,var(--lantern)); }
+.t35s-depth, .t35s-shades, .t35s-roll-art { pointer-events: none; }
+.t35s-roll { pointer-events: auto; cursor: pointer; }
+.t35s-roll:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; border-radius: 5px; }
+.t35s-roll .t35s-tag.read {
+  border: 0;
+  border-top: 2px solid color-mix(in srgb,var(--vermilion) 68%,var(--wash));
+  padding: .7em .9em .8em;
+  background-color: var(--card);
+  box-shadow: 1px 3px 5px color-mix(in srgb,var(--umbra) 13%,transparent);
+}
+.t35s .t35s-desc { color: var(--ink); }
+.t35s .t35s-roll:not(.read) .t35s-tag { pointer-events: none; }
+
+.t35s .t35s-brocade {
+  fill: none;
+  stroke: color-mix(in srgb,var(--lantern) 40%,var(--moon));
+  stroke-width: .85;
+  stroke-linejoin: round;
+  opacity: .69;
+}
+.t35s .t35s-roll-art .t35s-knob { fill: color-mix(in srgb,var(--ink) 70%,var(--lantern)); }
+:root[data-theme='dark'] .t35s .t35s-roll-art .t35s-knob { fill: color-mix(in srgb,var(--rock-mid) 54%,var(--lantern)); }
+
+/* The debrief can leave a shallow stage. Unroll into all the height that is
+   available so the annotated lines can actually be read and scrolled. */
+.t35s.is-open { touch-action: pan-y; }
+.t35s.tight.is-open:not(.port) .t35s-maki {
+  left: 4% !important;
+  top: 4% !important;
+  width: 66% !important;
+  height: 85% !important;
+}
+.t35s.tight:not(.port) .t35s-inner .p2x-paper { padding: 4px 12px 5px 92px; border-block-width: 5px; }
+.t35s.tight:not(.port) .t35s-seal { left: 29px; bottom: 8px; }
+.t35s.tight:not(.port) .t35s-seal .p2x-copy { width: 50px; }
+.t35s.tight.is-open:not(.port) .t35s-ledge:not(:has(.p2k-fold.open)) {
+  bottom: 8% !important; left: 75% !important; width: 23% !important;
+}
+.t35s.tight.is-open:not(.port) .t35s-lamp { opacity: 0; pointer-events: none; }
+.t35s.tight:not(.port) .t35s-pouch { left: 100%; right: auto; top: 0; }
+.t35s.tight:not(.port) > .t35s-pouch-slip { inset: 8% 2% auto auto !important; max-width: 21%; overflow-wrap: anywhere; }
+.t35s.tight.port.is-open .t35s-maki {
+  left: 4% !important; top: 7px !important;
+  width: 84% !important; height: calc(100% - 64px) !important;
+}
+.t35s.tight.port .t35s-inner .p2x-paper { padding: 6px 8px; border-inline-width: 4px; }
+.t35s.tight.port .t35s-inner .p2x-head { padding-right: 58px; min-height: 40px; }
+.t35s.tight.port .t35s-inner .p2x-file { overflow-wrap: anywhere; font-size: 13px; }
+.t35s.tight.port .t35s-seal { position: absolute; top: 4px; right: 6px; bottom: auto; left: auto; min-height: 40px; padding: 0; border: 0; background: transparent; }
+.t35s.tight.port .t35s-seal .p2x-copy { width: 48px; gap: 1px; font-size: 10px; }
+.t35s.tight.port .t35s-seal .p2x-copy::before { width: 22px; height: 22px; }
+.t35s.tight.port.is-open .t35s-ledge:not(:has(.p2k-fold.open)) { bottom: 4px !important; left: 5% !important; }
+.t35s.tight.port .t35s-ledge:has(.t35s-pouch-slip:not([hidden])) .p2k-fold { display: none; }
+.t35s.tight.port .t35s-pouch { width: 36px; right: -35px; }

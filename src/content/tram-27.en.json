@@ -1,7 +1,7 @@
 {
   "id": 27,
   "kicker": "We see faces in stones, in clouds — and in chatbots.",
-  "summary": "AI can chat warmly. Use it as a tool — don’t let it take the place of the real people around you.",
+  "summary": "Use AI to think, ask it to challenge you, and stay connected to real people. Whose chips power those conversations?",
   "takeaways": [
     "t27-phan-bien",
     "t27-thoi-quen"
@@ -10,19 +10,25 @@
     "q": "You ask an AI “Is my business idea any good?” and it praises it to the skies. What should you do next?",
     "options": [
       "Believe it, since the AI has read so much on business",
-      "Ask the AI for the weak points, then ask people who know you",
+      "Ask for counterarguments and consult a knowledgeable person",
       "Ask it the same question again a few more times to be really sure",
       "Ask another AI as well, and trust whichever praises it more"
     ],
     "answer": 1,
-    "explain": "AI tends to side with its users. Ask it to find the weak spots, and for big decisions, also ask people who understand your situation."
+    "explain": "AI tends to side with its users. Ask it to find the weak spots, and for big decisions, also ask people who understand your situation.",
+    "wrongExplain": [
+      "Reading widely does not prevent over-agreement or missing your circumstances; praise has not tested the idea.",
+      "AI tends to side with its users. Ask it to find the weak spots, and for big decisions, also ask people who understand your situation.",
+      "Repeating the same question is not independent evidence and may only repeat agreement.",
+      "Choosing the AI that praises you most reinforces what you want to hear, without testing weaknesses."
+    ]
   },
   "scenes": {
     "faces": {
       "label": "A stone with a face",
       "art": "A corner of the night garden at eye level, in seven layers: dark grass and a pine bough right at your eye, a big moss rock with a crack, a lit stone lantern with a warm pool on the sand, a small stele sunk in shadow under a pine, a long cloud across the moon, mountains in mist, sky and moon. Each thing hides a face torn across several layers: two near seed heads and the crack in the rock, the lantern's two windows and a drooping pine twig, two dark seas on the moon and a strand of cloud. An ink eye with a vermilion dot marks where you stand; from the right place the pieces line up into a face, and the light tightens on them for a moment. Find all three and the stele lights a green screen like an old computer: ELIZA, 1966.",
       "view": "Move the mouse, drag or tilt the phone to change where you stand; each face only comes whole from one spot. Tab to each thing, Enter to step to the right spot.",
-      "prompt": "Drag the eye (or move the mouse) — find the hidden face",
+      "prompt": "Find faces in objects: drag the eye or move the pointer.",
       "left": "{n} faces still hidden",
       "things": [
         {
@@ -45,7 +51,7 @@
         "user": "“I feel sad.”",
         "bot": "“Why do you feel sad?”",
         "note": {
-          "text": "Dialogue in the style of ELIZA: it just turns your sentence around using a few rules.",
+          "text": "ELIZA illustration: rule-based replies do not show that the machine understands sadness.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "illustration"
@@ -67,20 +73,20 @@
           "asOf": "2026-10-15",
           "source": "weizenbaum-1976",
           "detail": {
-            "text": "Joseph Weizenbaum, ELIZA’s author, recalled his secretary asking him to leave the room so she could talk to it alone — the ELIZA effect.",
+            "text": "Joseph Weizenbaum recalled his secretary asking him to leave so she could speak privately to ELIZA. When feeling heard becomes compelling, consider how AI supports or displaces everyday life.",
             "asOf": "2026-10-15",
             "source": "weizenbaum-1976"
           }
         }
       ],
       "count": "Seen {n}/{total}",
-      "promptLow": "Tap the rock, the moon or the lantern — find the hidden face",
-      "promptTouch": "Drag the eye — find the hidden face"
+      "promptLow": "Tap the rock, moon and lamp: why do we see faces?",
+      "promptTouch": "Drag the eye to find faces in objects."
     },
     "lamp": {
       "label": "The lamp at your side",
       "art": "Night under an old pine: the trunk leans in from the lower left, one long branch reaches across the top. A round paper lantern with a question written on it hangs from the branch; its cord ring slides along it. At the pine's foot three real people sit round a tea tray on the moss: a friend, your mother, a colleague. In front, you sit alone at the other end of the branch. Pull the lantern toward you: your spot warms, and the three sink into the dark. Push it away: they are lit again.",
-      "prompt": "Pull the lantern close to you",
+      "prompt": "AI can make you feel heard. Pull the lamp closer.",
       "promptBack": "Now push the lantern away",
       "aria": "The paper lantern on the pine branch: right arrow pulls it close to you, left arrow pushes it toward the three people",
       "ticks": [
@@ -101,13 +107,13 @@
         "source": "fang-2025"
       },
       "insight": {
-        "text": "The lamp really does warm — but pull it too close and it hides the real people beside you.",
+        "text": "AI can help you feel heard. Notice when time with AI replaces real people or everyday activities.",
         "asOf": "2026-10-22",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "The bright side: 39% of teens who use AI companions say they took social skills practised with AI into real life. Common Sense Media still advises under-18s not to use them yet.",
+        "text": "39% of teens using AI companions said they applied practiced social skills in real life. Common Sense Media still advises against use under 18. Beyond warmth, praise can also make us trust AI too much.",
         "asOf": "2026-10-19",
         "source": "commonsense-2025"
       }
@@ -115,7 +121,7 @@
     "flatter": {
       "label": "The flattering mirror",
       "art": "A close look down at 55° onto a black-and-red lacquer tray with gold autumn grasses and a crescent, on tatami; moonlight through a lattice falls across it. Two hand mirrors with real thickness lie face down: a gilded back carved with a chrysanthemum, and plain bronze with green patina. A folded slip in the middle holds the question. Lift one and turn it over: its answer appears in the glass.",
-      "prompt": "Which mirror do you want to hear? Lift one up",
+      "prompt": "Are pleasing words reliable? Lift each mirror to compare.",
       "promptNext": "Now lift the other mirror",
       "question": "“I’m thinking of quitting my job to open a coffee shop. Is this a good idea?”",
       "gilded": {
@@ -126,7 +132,7 @@
       "bronze": {
         "label": "Plain bronze mirror",
         "aria": "Lift the plain bronze mirror to hear its answer",
-        "answer": "“There’s something good in this idea. But have you worked out the money, the location, and the first months with no profit? Try asking a few café owners first.”"
+        "answer": "“Have you budgeted for months without profit? Ask a few café owners first.”"
       },
       "note": {
         "text": "Both answers were written by AI Zen as illustrations.",
@@ -135,23 +141,23 @@
         "kind": "illustration"
       },
       "insight": {
-        "text": "The gold mirror is nicer to hear — and people in the experiment also liked and trusted the flattering AI more.",
+        "text": "Study participants preferred and trusted flattering AI more. Make challenge and cross-checking habits to stay clear-headed.",
         "asOf": "2026-10-19",
         "source": "cheng-2026"
       },
       "detail": {
         "text": "Science (2026), 11 AI models: AI endorsed what users did about 49% more often than real people did. After being flattered, people were less willing to admit their part in it.",
-        "asOf": "2026-10-19",
+        "asOf": "2026-11-21",
         "source": "cheng-2026"
       },
       "seeAlso": "Why AI tends to flatter: see station II·06",
       "takeaway": "t27-phan-bien",
-      "takeawayLabel": "Take away: a prompt that asks AI to argue back"
+      "takeawayLabel": "Take away: ask AI to challenge you"
     },
     "path": {
       "label": "Healthy habits",
       "art": "A frame within a frame: from inside a hillside hut, behind someone hunched at a cold blue screen, you look through an open sliding door down a steep stone stair across the moon garden to a house in the valley, its paper doors glowing yellow with a few people sitting round a meal. Four natural slabs of different shapes lie scattered at the threshold; beside each step stands a small unlit stone lantern hung with a wooden tag naming a moment: before you open it, while you chat, before a big decision, when you close it. Once the path is done, the take-away is a sheet of paper pasted on the house’s paper door.",
-      "prompt": "Put each stone on the step that suits it",
+      "prompt": "Four moments with AI: place each habit at the right time.",
       "keys": "Keys 1–4 set the stones in order",
       "stoneAria": "Place the stone “{label}”",
       "wrong": "Not quite — this stone is for another moment. Read the lamp.",
@@ -169,7 +175,7 @@
             "why": "Not quite — this step is for while you chat."
           },
           {
-            "label": "Ask real people on big things",
+            "label": "Big decisions: ask a person",
             "detail": "Before a big decision (health, money, relationships): ask someone you trust, or an expert.",
             "why": "Not quite — this step is for before a big decision."
           },
@@ -182,7 +188,7 @@
         "takeaway": "t27-thoi-quen"
       },
       "insight": {
-        "text": "Four small habits lead you from the screen back to the real people in your life.",
+        "text": "Four habits support clear-headed AI use. Try one: AI praises your business idea — what next?",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -194,7 +200,7 @@
         "when you close it"
       ],
       "prompts": [
-        "Drag a stone onto the nearest step",
+        "Step 1: before opening the app — choose a habit.",
         "Step 2: while you chat",
         "Step 3: before a big decision",
         "Last step: when you close it"
@@ -245,10 +251,9 @@
     },
     "cheng-2026": {
       "title": "Sycophantic AI decreases prosocial intentions and promotes dependence",
-      "publisher": "Myra Cheng, Cinoo Lee, Pranav Khadpe, Sunny Yu, Dyllan Han, Dan Jurafsky — Science 391 (6792)",
-      "url": "https://arxiv.org/abs/2510.01395",
-      "date": "2026",
-      "note": "The link is the preprint (October 2025, reporting 50%); the 2026 Science version reports 49% and 3 experiments with 2,405 people."
+      "publisher": "Cheng et al. · Science",
+      "url": "https://doi.org/10.1126/science.aec8352",
+      "date": "2026-03-26"
     }
   }
 }

@@ -857,6 +857,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  pointer-events: none;
 }
 .t7 .t7m-mist0 { stop-color: var(--card); stop-opacity: 0.5; }
 .t7 .t7m-mist1 { stop-color: var(--card); stop-opacity: 0; }

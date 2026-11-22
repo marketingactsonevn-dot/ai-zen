@@ -8,6 +8,7 @@ import { hills, mist, moon, pine, reeds, toro } from '../../ui/part2/paint'
 import { guide, type Mark } from '../../ui/part2/guide'
 import type { SceneCtx } from '../types'
 import './house.css'
+import { mountHousePrint } from './house-print'
 import { f1, lantern, live, P, t33Defs } from './kit'
 
 const K = raw.scenes.house
@@ -475,18 +476,22 @@ export function houseScene(ctx: SceneCtx) {
   const night = s('svg', { class: 't33-night t33h-night', 'aria-hidden': 'true' })
   const cam = h('div', { class: 't33h-cam' })
   const turnId = 't33h-turn'
-  const stage = h('div', { class: 't33h-stage', 'aria-describedby': turnId }, cam)
+  const stage = h('div', { class: 't33h-stage', 'aria-describedby': low ? null : turnId }, cam)
   const fog = s('svg', { class: 't33-night t33h-fog', 'aria-hidden': 'true' })
   const root = h('div', { class: `t33 t33h${low ? ' low' : ''}`, role: 'group', 'aria-label': K.aria },
     night, stage, fog,
     h('p', { class: 'visually-hidden' }, K.art),
-    h('p', { class: 'visually-hidden', id: turnId }, K.turnAria),
+    low ? null : h('p', { class: 'visually-hidden', id: turnId }, K.turnAria),
     h('div', { class: 't33h-foot' }, reading))
   ctx.art.append(root)
   ctx.prompt(K.prompt)
   // guide: a dot on the next bay's lantern, the count of lit bays, a curved ink arrow under the plinth (turn me) until the first turn
   const g = guide(ctx)
-  const count = g.count(K.count, K.rooms.length, () => geo.countAt)
+  const tally = h('p', { class: 't33h-print-count', role: 'status' }, fill(K.count, { n: 0, total: K.rooms.length }))
+  if (low) reading.before(tally)
+  const count = low
+    ? { set: (n: number) => { tally.textContent = fill(K.count, { n, total: K.rooms.length }) } }
+    : g.count(K.count, K.rooms.length, () => geo.countAt)
   let next: Mark | null = null
   let turnHint: Mark | null = low ? null : g.gesture('rotate', () => geo.turnAt, { r: 30 })
   const lamps: HTMLElement[] = []
@@ -518,9 +523,12 @@ export function houseScene(ctx: SceneCtx) {
   // ── build: every plane placed with translate3d + rotations about its own centre
   let job: { cancel(): void } | null = null
   let first = true
+  let lastWidth = 0, lastHeight = 0
   function layout() {
     const W0 = stage.clientWidth, H0 = stage.clientHeight
-    if (!W0 || !H0) return
+    if (!W0 || !H0 || (W0 === lastWidth && H0 === lastHeight)) return
+    lastWidth = W0
+    lastHeight = H0
     const mobile = W0 < 640
     const side = mobile ? 0.3 : 1.1
     // the house fills ~58% of a desk's width (audit 33-4: it was 30%), the whole width of a phone
@@ -655,8 +663,14 @@ export function houseScene(ctx: SceneCtx) {
           plane('t33h-post', p, Hw, [x - p / 2, -F - Hw / 2, z], SIDE, LEFT, [art(p)]),
           plane('t33h-post', p, Hw, [x + p / 2, -F - Hw / 2, z], 'rotateY(90deg)', RIGHT, [art(p)]))
       }
-      for (let k = 0; k <= 5; k++) post(-W / 2 + k * B + (k === 0 ? p / 2 : k === 5 ? -p / 2 : 0), zc + D / 2 - p / 2, k)
-      for (let k = 1; k < 5; k++) post(-W / 2 + k * B, zc - D / 2 + part, 10 + k)
+      for (let k = 0; k <= 5; k++) {
+        post(-W / 2 + k * B + (k === 0 ? p / 2 : k === 5 ? -p / 2 : 0), zc + D / 2 - p / 2, k)
+        yield
+      }
+      for (let k = 1; k < 5; k++) {
+        post(-W / 2 + k * B, zc - D / 2 + part, 10 + k)
+        yield
+      }
       // the front beam across the post tops (the near roof is cut away, the beam that carried it stays): the boards and lanterns hang from it
       const bh = 0.1 * B, bw = W + p
       const beamArt = (w: number, hh: number) => svg(w, hh, ...(wood(w, hh, 3378, 'x', 0, 't33h-woodlo').children as unknown as SVGElement[]), s('path', { class: 't33h-moonlit', d: stroke([[2, 1.2], [w * 0.6, 1.2]], Math.max(1, B * 0.012), 0.1, 0.3, 0.2) }))
@@ -765,8 +779,22 @@ export function houseScene(ctx: SceneCtx) {
     job = sliced(build(), { sync: ctx.reduced || !first })
     first = false
   }
-  ctx.onCleanup(onSize(stage, layout))
-  ctx.onCleanup(() => job?.cancel())
+  if (low) {
+    night.setAttribute('viewBox', '0 0 1000 550')
+    night.setAttribute('preserveAspectRatio', 'xMidYMid slice')
+    night.replaceChildren(
+      moon(165, 122, 22, 3317, false),
+      hills(-50, 1050, 282, 95, 3318, .85, 7),
+      hills(-60, 1060, 314, 61, 3319, .62, 6),
+      mist(505, 286, 600, 28),
+    )
+    fog.remove()
+    lamps.push(...mountHousePrint(stage, bays, K.rooms.map((_, i) => short(i)[0])))
+    pointNext()
+  } else {
+    ctx.onCleanup(onSize(stage, layout))
+    ctx.onCleanup(() => job?.cancel())
+  }
 
   // ── turning: drag (mouse / touch), arrows; damped toward the target in one loop that stops when settled
   const loop = createLoop(stage, (_t, dt) => {

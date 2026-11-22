@@ -1,7 +1,7 @@
 {
   "id": 20,
-  "kicker": "Có bài toán người ta bỏ ngỏ gần trăm năm. Năm 2026, AI góp tay đưa ra lời giải.",
-  "summary": "AI đã đưa ra lời giải cho những bài toán khó hàng chục năm. Đúng hay chưa: máy kiểm từng bước, người kiểm đề bài.",
+  "kicker": "AI đang tham gia giải những bài toán từng bỏ ngỏ hàng chục năm. Để hiểu ý nghĩa của một kết quả, cần biết AI đã làm phần nào và lời giải được kiểm chứng ra sao.",
+  "summary": "AI có thể hỗ trợ tìm lời giải toán, còn công cụ kiểm chứng có thể kiểm tra các bước suy luận đã được viết theo quy tắc. Con người vẫn cần đối chiếu đề bài, giả thiết và phạm vi kết luận trước khi coi đó là lời giải cho bài toán gốc.",
   "newsTags": [
     "ai-math"
   ],
@@ -9,21 +9,27 @@
     "t20-kiem-tuyen-bo-toan"
   ],
   "quiz": {
-    "q": "Một lời giải đã được máy kiểm từng bước. Vì sao vẫn cần người xem lại?",
+    "q": "Một lời giải đã được công cụ kiểm chứng kiểm tra từng bước. Vì sao con người vẫn cần xem lại kết quả?",
     "options": [
-      "Máy không biết đề cho máy có khớp đề thật",
-      "Máy hay kiểm sai những bước khó của lời giải",
-      "Máy chỉ kiểm được chính tả và dấu câu",
-      "Máy kiểm chậm hơn người rất nhiều lần"
+      "Đề bài trên máy có khớp bài toán gốc không?",
+      "Công cụ kiểm chứng thường bỏ qua các bước suy luận khó",
+      "Công cụ chỉ kiểm tra được chính tả và dấu câu",
+      "Công cụ luôn kiểm tra chậm hơn con người rất nhiều"
     ],
     "answer": 0,
-    "explain": "Máy kiểm từng bước rất chắc. Nhưng nếu đề cho máy lệch khỏi đề thật, máy vẫn gật đầu."
+    "explain": "Công cụ kiểm chứng kiểm tra các bước suy luận dựa trên đề bài và giả thiết đã được nhập. Nếu người dùng nhập một đề khác, lời giải có thể hợp lệ đối với đề đó nhưng vẫn chưa giải quyết bài toán gốc. Vì vậy, con người phải đối chiếu cả phần diễn đạt đề bài.",
+    "wrongExplain": [
+      "Đúng: cần đối chiếu đề bài và các giả thiết đã nhập với bản gốc. Kiểm tra các bước suy luận chưa đủ để bảo đảm rằng máy đang kiểm đúng bài toán cần giải.",
+      "Ví dụ này không nói rằng công cụ bỏ qua các bước khó. Vấn đề là một lời giải đúng cho đề đã nhập vẫn có thể không giải quyết đề bài ban đầu.",
+      "Công cụ kiểm chứng kiểm tra các bước suy luận được viết theo những quy tắc xác định. Công việc đó khác với kiểm tra chính tả hay dấu câu.",
+      "Tốc độ kiểm tra không giải quyết được sự khác biệt giữa đề đã nhập và đề gốc. Điều cần làm là đối chiếu nội dung hai đề."
+    ]
   },
   "scenes": {
     "well": {
-      "label": "Giếng sỏi",
+      "label": "Từ bài thi toán đến kết quả nghiên cứu",
       "art": "Nhìn từ trên xuống một giếng đá cổ có rêu và dương xỉ, xà gỗ treo gàu; trăng chạy cung ở mép trên, tia trăng rọi vào vách giếng. Kéo trăng qua từng viên sỏi trên vành: sỏi lật rơi, đậu trên gờ sâu dần, năm 2025 ở trên, 2026 ở dưới; Navier–Stokes chạm nước làm vỡ bóng trăng, 722 bản thảo rơi như mưa, hôm nay mặt nước lặng với một vòng khắc, và sương nằm dưới đáy.",
-      "prompt": "Kéo trăng: thả từng viên sỏi",
+      "prompt": "Kéo vầng trăng qua từng mốc để xem AI đã làm được gì và ai đã kiểm chứng kết quả.",
       "moonAria": "Kéo vầng trăng, hoặc dùng phím ← → để đi qua các mốc",
       "tide": {
         "milestones": [
@@ -31,163 +37,165 @@
             "date": "2025-07-19",
             "label": "IMO 2025 · OpenAI",
             "fact": {
-              "text": "OpenAI tự công bố một mô hình thử nghiệm đạt 35/42 điểm, mức huy chương vàng Olympic Toán quốc tế (IMO); bài do ba cựu huy chương IMO chấm.",
+              "text": "OpenAI tự công bố rằng một mô hình thử nghiệm đạt 35/42 điểm, tương đương mức huy chương vàng Olympic Toán quốc tế (IMO). Ba cựu huy chương IMO chấm các bài làm này; đây không phải kết quả chấm chính thức của ban tổ chức.",
               "asOf": "2026-10-15",
               "source": "willison-openai-imo",
               "claimBy": "OpenAI"
             },
-            "short": "IMO · OpenAI"
+            "short": "Đề thi · OpenAI"
           },
           {
             "date": "2025-07-21",
             "label": "IMO 2025 · Google DeepMind",
             "fact": {
-              "text": "Gemini Deep Think đạt 35/42 điểm, giải 5/6 bài; Chủ tịch IMO xác nhận đây là điểm huy chương vàng.",
+              "text": "Gemini Deep Think giải được năm trong sáu bài và đạt 35/42 điểm. Chủ tịch IMO xác nhận kết quả này đạt mức huy chương vàng.",
               "asOf": "2026-10-15",
               "source": "deepmind-imo-2025",
               "verifiedBy": "Ban tổ chức IMO"
             },
-            "short": "IMO · DeepMind"
+            "short": "Đề thi · DeepMind"
           },
           {
             "date": "2026-07-20",
             "label": "Giả thuyết Jacobian",
             "fact": {
-              "text": "Nhà toán học Levent Alpöge (Anthropic), có AI Claude trợ giúp, tìm ra một ví dụ cho thấy giả thuyết Jacobian (đặt từ 1939) là sai.",
-              "asOf": "2026-10-15",
+              "text": "Bản kiểm chứng bằng Isabelle trình bày một phản ví dụ tường minh cho giả thuyết Jacobian trong chiều từ 3 trở lên. Phạm vi chiều là một phần của kết quả.",
+              "asOf": "2026-11-21",
               "source": "afp-jacobian",
-              "verifiedBy": "Archive of Formal Proofs (kiểm bằng Isabelle)"
+              "kind": "fact"
             },
-            "short": "Jacobian"
+            "short": "Nghiên cứu · Jacobian"
           },
           {
             "date": "2026-09-08",
             "label": "Navier–Stokes",
             "fact": {
-              "text": "OpenAI nói AI của họ chứng minh được: dòng nước êm có thể tự “nổ”. Kèm bản viết lại để máy kiểm từng bước.",
+              "text": "OpenAI công bố rằng AI của hãng đã tìm được một chứng minh liên quan đến hiện tượng “nổ” trong phương trình Navier–Stokes. Ở đây, “nổ” nói về việc một đại lượng trong nghiệm của phương trình có thể tăng không giới hạn, không phải nước ngoài đời phát nổ. Hãng kèm bản viết theo quy tắc để máy kiểm chứng từng bước.",
               "asOf": "2026-10-15",
               "source": "quanta-ns",
               "claimBy": "OpenAI"
             },
-            "short": "Navier–Stokes"
+            "short": "Nghiên cứu · dòng chảy"
           },
           {
             "date": "2026-10-06",
             "label": "722 bản thảo",
             "fact": {
-              "text": "OpenAI đăng 722 bản thảo lời giải toán; chính hãng nói có bài còn lỗi.",
+              "text": "OpenAI công bố 722 bản thảo lời giải toán. Chính hãng lưu ý rằng một số bản thảo vẫn còn lỗi, nên số lượng bản thảo không đồng nghĩa với số bài toán đã được giải đúng.",
               "asOf": "2026-10-15",
               "source": "aa-openai-math",
               "claimBy": "OpenAI"
             },
-            "short": "722 bản thảo"
+            "short": "Bản thảo lời giải"
           },
           {
-            "date": "2026-10-15",
-            "label": "Hôm nay",
+            "date": "2026-11-21",
+            "label": "Kiểm tra kho bản thảo",
             "fact": {
-              "text": "Viện Clay chỉ xét giải khi lời giải đã đăng ở nơi đủ chuẩn, qua ít nhất hai năm và được giới toán học chấp nhận rộng rãi.",
-              "asOf": "2026-10-15",
-              "source": "clay-rules"
+              "text": "Đối chiếu ngày 21/11/2026, kho openai/math liệt kê 721 bản thảo, nhóm thành 373 họ kết quả. Mỗi bản có mức kiểm chứng riêng.",
+              "asOf": "2026-11-21",
+              "source": "t20-openai-math",
+              "kind": "fact"
             },
-            "short": "Hôm nay"
+            "short": "Kiểm chứng"
           }
         ],
         "horizon": {
-          "text": "Nhóm cố vấn ở Viện IAS (Princeton): tương lai toán học không thể chỉ là ngồi hiểu những kết quả do các hãng AI làm ra.",
+          "text": "Nhóm cố vấn về Toán và AI tại Viện IAS ở Princeton cho rằng vai trò tương lai của giới toán học không nên chỉ là tìm hiểu những kết quả do các hãng AI tạo ra.",
           "asOf": "2026-10-15",
           "source": "aa-openai-math",
           "kind": "opinion"
         }
       },
       "insight": {
-        "text": "Một năm: từ đề thi học sinh (07/2025) tới một giả thuyết bỏ ngỏ 87 năm (07/2026).",
+        "text": "Các mốc này cho thấy phạm vi tham gia của AI đã mở rộng: từ làm đề thi IMO vào tháng 7/2025 đến hỗ trợ nghiên cứu một giả thuyết 87 năm tuổi vào tháng 7/2026. Tuy nhiên, mỗi kết quả có cách kiểm chứng và mức độ xác nhận riêng.",
         "asOf": "2026-10-15",
         "source": "afp-jacobian"
       },
-      "legend": "◇ hãng tự công bố · ● đã có bên ngoài kiểm"
+      "legend": "◇ Do hãng tự công bố · ● Đã có bên ngoài kiểm chứng"
     },
     "vortex": {
-      "label": "Dòng nước nổ tung",
+      "label": "AI tìm lời giải về dòng chảy",
       "art": "Một hồ tròn dưới trăng nhìn chếch 3/4, vành đá rêu trên cát cào, bầy đom đóm bay quanh bờ — mỗi con là một bản AI chạy riêng (agent). Xoay mặt hồ rồi buông tay: nước tự êm lại. Thả bầy AI: chúng toả ra thử các kiểu xoáy, một kiểu tự siết lại thành phễu, máy quay hạ dần sát mặt nước cho núi xa hiện lên; tới đáy, lõi phễu bùng thành một điểm sáng, sóng xung kích lan ra và bầy agent xếp thành bậc thang ánh sáng leo ra khỏi hồ.",
-      "prompt": "Xoay mặt hồ rồi buông tay",
+      "prompt": "Xoay mặt hồ rồi buông tay để bắt đầu minh hoạ cách AI tìm một kết quả về dòng chảy.",
       "stirAria": "Xoay mặt hồ: kéo theo vòng tròn hoặc giữ phím mũi tên, rồi buông",
       "steps": [
-        "Thả bầy AI đi tìm"
+        "Chạm nút để cho các tác nhân AI bắt đầu tìm kiếm."
       ],
-      "release": "Thả bầy AI",
-      "releaseAria": "Thả bầy AI đi tìm một kiểu xoáy tự siết lại",
+      "release": "Cho các tác nhân AI tìm kiếm",
+      "releaseAria": "Bắt đầu minh hoạ các tác nhân AI tìm một kiểu xoáy tự siết lại",
       "stages": [
-        "Nước tự êm lại",
-        "Một xoáy tự siết",
-        "Một điểm “nổ”"
+        "Mặt nước trở lại êm",
+        "Xoáy nước tự siết",
+        "“Nổ” trong mô hình toán"
       ],
-      "fireflies": "Mỗi đom đóm: một bản AI chạy riêng (agent). Khoảng 10.000 bản, 88 giờ.",
+      "fireflies": "Mỗi đom đóm tượng trưng cho một tác nhân AI chạy riêng. Theo OpenAI, cuộc tìm kiếm sử dụng khoảng 10.000 tác nhân trong 88 giờ.",
       "insight": {
-        "text": "Nước êm có tự “nổ” được không? OpenAI nói 10.000 bản AI tìm suốt 88 giờ và tìm ra một kiểu có thể.",
+        "text": "Trong ngữ cảnh này, “nổ” chỉ việc một đại lượng trong nghiệm của phương trình có thể tăng không giới hạn; nó không có nghĩa là nước ngoài đời phát nổ. Theo công bố của OpenAI, khoảng 10.000 tác nhân AI đã tìm kiếm trong 88 giờ để đưa ra kết quả. Tìm được một chứng minh và kiểm chứng rằng chứng minh đó đúng với bài toán gốc là hai công việc khác nhau.",
         "asOf": "2026-10-15",
         "source": "quanta-ns",
         "claimBy": "OpenAI"
       },
       "detail": {
-        "text": "Một nhóm khác (Buckmaster, NYU và Alpöge, Anthropic) đăng kết quả gần giống sớm hơn khoảng 12 giờ. Cả hai dựa trên cách làm của Córdoba và Martínez-Zoroa (2023). Viện Clay chưa trao giải.",
-        "asOf": "2026-10-15",
-        "source": "quanta-ns"
+        "text": "Viện Clay ghi nhận các công bố tháng 9 là kết quả nghiên cứu cần cộng đồng toán học xem xét theo quy tắc Giải Thiên niên kỷ. Công bố của nhóm tác giả và quyết định trao giải là hai mốc riêng.",
+        "asOf": "2026-11-21",
+        "source": "t20-clay-news",
+        "kind": "fact"
       }
     },
     "mason": {
-      "label": "Người thợ đá kiểm từng bậc",
+      "label": "Kiểm từng bước và đối chiếu đề bài",
       "art": "Một cầu thang đá leo chéo lên sườn đồi dưới trăng, mỗi bậc khắc một bước của lời giải viết cho máy; gõ đúng thứ tự, người thợ đá già leo lên bậc đó và gõ búa. Trên chiếu nghỉ, dưới đèn lồng, tấm biển gỗ ghi đề bài viết cho máy; trên cành thông gần đó treo cuộn giấy đề gốc để kéo lên đối chiếu.",
-      "prompt": "Gõ bậc thứ nhất",
+      "prompt": "Chạm bậc đầu tiên để bắt đầu kiểm từng bước của lời giải minh hoạ.",
       "steps": [
-        "Gõ bậc tiếp theo ({n}/{total})",
-        "Kéo cuộn đề gốc lên tấm biển"
+        "Chạm bậc tiếp theo để kiểm tra lời giải ({n}/{total}).",
+        "Kéo cuộn đề gốc lên tấm biển để đối chiếu hai đề."
       ],
-      "early": "Gõ hết các bậc trước đã",
-      "count": "Đã gõ {n}/{total} bậc",
-      "stepAria": "Gõ bậc {n}",
-      "machineOk": "Máy: mọi bước đều khớp",
-      "compare": "So biển với đề gốc",
-      "compareAria": "So đề bài viết cho máy với đề bài gốc",
+      "early": "Hãy kiểm tra hết các bậc trước khi đối chiếu đề bài.",
+      "count": "Đã kiểm tra {n}/{total} bước",
+      "stepAria": "Kiểm tra bước {n} của lời giải",
+      "machineOk": "Máy xác nhận: các bước hợp lệ với đề đã nhập",
+      "compare": "Đối chiếu với đề gốc",
+      "compareAria": "Đối chiếu đề bài đã nhập vào máy với đề bài gốc",
       "lines": [
-        "Đề cho máy: a chẵn, b chẵn",
-        "Cần chứng minh: a + b chẵn",
-        "Bước: cộng hai số chẵn",
-        "Kết luận: a + b chẵn ✓"
+        "Đề nhập: a và b đều chẵn",
+        "Cần chứng minh: a + b là số chẵn",
+        "Suy luận: cộng hai số chẵn",
+        "Kết luận: a + b là số chẵn ✓"
       ],
       "signWord": "chẵn",
       "originalWord": "lẻ",
-      "original": "Đề gốc: tổng hai số lẻ là số chẵn",
-      "mismatch": "Đề gốc nói số lẻ, đề cho máy lại ghi số chẵn. Máy kiểm đúng — nhưng là một đề khác.",
+      "original": "Đề gốc: chứng minh tổng hai số lẻ là số chẵn",
+      "mismatch": "Đề gốc yêu cầu xét hai số lẻ, nhưng đề nhập vào máy lại xét hai số chẵn.",
       "codeNote": {
-        "text": "Các bậc là ví dụ nhỏ AI Zen viết để minh hoạ, không trích từ chứng minh thật.",
+        "text": "AI Zen tự viết ví dụ đơn giản này để minh hoạ sự khác biệt giữa kiểm chứng lời giải và đối chiếu đề bài. Các bước không được trích từ một chứng minh trong nghiên cứu.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
       },
       "insights": [
         {
-          "text": "Máy kiểm từng bước một. Bước nào sai, máy chặn lại ngay.",
+          "text": "Công cụ kiểm chứng xem từng bước suy luận có hợp lệ theo các quy tắc và giả thiết đã nhập hay không. Một bước không hợp lệ sẽ không được chấp nhận, nhưng quá trình này vẫn dựa trên đề bài mà máy đã nhận.",
           "asOf": "2026-10-15",
           "source": "lean-lang"
         },
         {
-          "text": "Máy kiểm được từng bước. Đề bài có đúng không thì phải là người kiểm.",
+          "text": "Trong ví dụ, máy kiểm đúng một lời giải cho hai số chẵn, trong khi đề gốc hỏi về hai số lẻ. Con người cần phát hiện sự khác biệt này; việc máy chấp nhận các bước chưa chứng minh rằng bài toán ban đầu đã được giải.",
           "asOf": "2026-10-15",
           "source": "quanta-ns"
         }
       ],
       "detail": {
-        "text": "Công cụ máy kiểm ở đây tên là Lean. Lời giải Jacobian được một nhóm khác kiểm lại bằng công cụ thứ hai, Isabelle.",
+        "text": "Lean là một công cụ dùng để viết và kiểm chứng các chứng minh theo quy tắc. Với kết quả về Jacobian được nêu ở trên, một nhóm độc lập kiểm chứng lại bằng công cụ khác là Isabelle.",
         "asOf": "2026-10-15",
         "source": "afp-jacobian"
       },
       "takeaway": "t20-kiem-tuyen-bo-toan"
     },
     "circle": {
-      "label": "Bốn tiếng khánh",
+      "label": "Bốn góc nhìn về AI giải toán",
       "art": "Một giếng đá có vành dày, nước in trăng; trên giếng là khung cột gỗ vuông, xà trước và xà sau treo bốn khánh đá đen bóng. Gõ khánh nào, khánh ấy đung đưa, ngân và gửi một chuỗi gợn sóng qua mặt giếng; lời người nói hiện dưới chân giếng. Khi cả bốn cùng ngân, các chuỗi gợn gặp nhau ở giữa và triệt tiêu, nước lặng và in trọn vầng trăng.",
-      "prompt": "Gõ từng khánh đá",
+      "prompt": "Chạm từng khánh đá để đọc bốn góc nhìn về kết quả, sai sót, chi phí và vai trò của con người.",
       "stoneAria": "Nghe góc nhìn của {who}",
       "perspectives": {
         "stones": [
@@ -203,7 +211,7 @@
           {
             "who": "Tristan Buckmaster · NYU",
             "view": {
-              "text": "Ông gọi một bài của chính nhóm mình là “rác AI” và xin lỗi.",
+              "text": "Tristan Buckmaster từng gọi một bài của chính nhóm mình là “rác AI” và đưa ra lời xin lỗi. Ý kiến này nhắc người đọc rằng các công bố có AI tham gia vẫn có thể có sai sót.",
               "asOf": "2026-10-15",
               "source": "quanta-ns",
               "kind": "opinion"
@@ -212,16 +220,16 @@
           {
             "who": "Sébastien Bubeck · OpenAI",
             "view": {
-              "text": "Cuộc tìm lời giải tốn vài triệu USD tiền máy.",
+              "text": "Theo Sébastien Bubeck của OpenAI, cuộc tìm lời giải sử dụng vài triệu USD chi phí tính toán. Đây là con số do phía OpenAI cung cấp.",
               "asOf": "2026-10-15",
               "source": "quanta-ns",
               "claimBy": "OpenAI"
             }
           },
           {
-            "who": "Nhóm cố vấn Toán & AI · Viện IAS, Princeton",
+            "who": "Nhóm cố vấn Toán và AI · Viện IAS, Princeton",
             "view": {
-              "text": "Đây là “một sự kiện quan trọng của toán học” — nhưng tương lai toán học không thể chỉ là ngồi hiểu kết quả do các hãng AI làm ra.",
+              "text": "Nhóm cố vấn xem đây là một sự kiện quan trọng đối với toán học. Tuy vậy, họ cho rằng tương lai của ngành không nên chỉ là tìm hiểu các kết quả do những hãng AI tạo ra.",
               "asOf": "2026-10-15",
               "source": "aa-openai-math",
               "kind": "opinion"
@@ -229,12 +237,18 @@
           }
         ],
         "common": {
-          "text": "Một lời giải do AI làm mở ba câu hỏi: có đúng không, công của ai, con người còn làm gì.",
+          "text": "Khi AI tham gia tạo ra một lời giải, cần xem xét đồng thời tính đúng đắn, đóng góp của từng bên và vai trò tiếp theo của con người. Những câu hỏi này không được giải quyết chỉ bằng một thông báo rằng bài toán đã có lời giải.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
-      }
+      },
+      "voiceLabels": [
+        "Kết quả",
+        "Sai sót",
+        "Chi phí",
+        "Vai trò con người"
+      ]
     }
   },
   "sources": {
@@ -243,41 +257,41 @@
       "publisher": "Quanta Magazine (Konstantin Kakaes)",
       "url": "https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/",
       "date": "2026-09-08",
-      "note": "Bài báo độc lập; các con số agent, giờ chạy, chi phí là OpenAI tự nêu. Bài nói rõ kết quả còn gây tranh cãi và con người vẫn phải kiểm đề bài trong Lean."
+      "note": "Đây là bài báo độc lập. Các con số về số tác nhân AI, thời gian chạy và chi phí do OpenAI cung cấp. Bài viết nêu rõ kết quả còn gây tranh luận và con người vẫn cần kiểm tra cách đề bài được diễn đạt trong Lean."
     },
     "datacamp-ns": {
       "title": "Did AI Solve Navier-Stokes? OpenAI's Claim, Explained",
       "publisher": "DataCamp (Vinod Chugani)",
       "url": "https://www.datacamp.com/blog/openai-navier-stokes-math-problem",
       "date": "2026-09-09",
-      "note": "Nguồn thứ cấp: OpenAI công khai bản thảo 166 trang và bản Lean ngày 08/09, nói không định nhận giải. Trang gốc openai.com/index/navier-stokes-solution/ chặn công cụ tra cứu nên chưa mở trực tiếp."
+      "note": "Đây là nguồn thứ cấp. Theo bài viết, OpenAI công bố bản thảo 166 trang cùng bản Lean ngày 08/09 và nói không có ý định nhận giải. Trang gốc openai.com/index/navier-stokes-solution/ chặn công cụ tra cứu nên AI Zen chưa đọc được trực tiếp."
     },
     "clay-rules": {
       "title": "Millennium Prize Problems — Rules",
       "publisher": "Clay Mathematics Institute",
       "url": "https://www.claymath.org/millennium-problems/rules/",
-      "note": "Điều kiện xét giải: đăng ở nơi đủ chuẩn, chờ ít nhất hai năm, được cộng đồng toán học chấp nhận rộng rãi."
+      "note": "Để được xét giải, lời giải phải được công bố ở nơi đáp ứng yêu cầu, đã qua ít nhất hai năm và được cộng đồng toán học chấp nhận rộng rãi."
     },
     "aa-openai-math": {
       "title": "OpenAI releases findings on hundreds of math problems",
       "publisher": "Anadolu Agency (đăng lại trên The Express Tribune)",
       "url": "https://tribune.com.pk/story/2633544/openai-releases-findings-on-hundreds-of-math-problems",
       "date": "2026-10-08",
-      "note": "OpenAI đăng 722 bản thảo / 372 nhóm kết quả trên GitHub ngày 06/10/2026. Nhóm cố vấn Toán & AI của Viện IAS nói vai trò cố vấn không phải là bảo chứng cho kết quả."
+      "note": "Ngày 06/10/2026, OpenAI đăng 722 bản thảo thuộc 372 nhóm kết quả trên GitHub. Nhóm cố vấn Toán và AI tại Viện IAS lưu ý rằng việc tham gia cố vấn không có nghĩa là bảo chứng cho tính đúng đắn của các kết quả."
     },
     "deepmind-imo-2025": {
       "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad",
       "publisher": "Google DeepMind",
       "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
       "date": "2025-07-21",
-      "note": "Có trích lời Chủ tịch IMO Gregor Dolinar xác nhận điểm huy chương vàng; bài làm bằng ngôn ngữ thường trong 4,5 giờ."
+      "note": "Bài viết trích xác nhận của Chủ tịch IMO Gregor Dolinar về mức điểm huy chương vàng. Mô hình trình bày lời giải bằng ngôn ngữ thông thường trong 4,5 giờ."
     },
     "afp-jacobian": {
       "title": "Formal Verification of an Explicit Counterexample to the Jacobian Conjecture",
       "publisher": "Archive of Formal Proofs (Ramos, Hulak, de Queiroz)",
       "url": "https://isa-afp.org/entries/Jacobian_Counterexample.html",
       "date": "2026-07-20",
-      "note": "Kiểm độc lập bằng Isabelle/HOL ánh xạ 3 chiều do Levent Alpöge công bố, ghi công Claude Fable và Akhil Mathew (người đặt câu hỏi). Trường hợp 2 chiều vẫn còn mở. Giả thuyết do Ott-Heinrich Keller nêu năm 1939."
+      "note": "Nhóm tác giả kiểm chứng độc lập bằng Isabelle/HOL một ánh xạ ba chiều do Levent Alpöge công bố. Công trình ghi nhận đóng góp của Claude Fable và Akhil Mathew, người đặt câu hỏi. Trường hợp hai chiều vẫn còn bỏ ngỏ. Ott-Heinrich Keller nêu giả thuyết năm 1939."
     },
     "lean-lang": {
       "title": "Lean — programming language and proof assistant",
@@ -290,7 +304,18 @@
       "publisher": "Simon Willison's Weblog",
       "url": "https://simonwillison.net/2025/Jul/19/openai-gold-medal-math-olympiad/",
       "date": "2025-07-19",
-      "note": "Tóm tắt công bố của Alexander Wei (OpenAI): mô hình thử nghiệm, 5/6 bài, chấm bởi ba cựu huy chương IMO; đây là OpenAI tự đánh giá, không qua chấm chính thức của IMO."
+      "note": "Bài viết tóm tắt công bố của Alexander Wei thuộc OpenAI: một mô hình thử nghiệm giải được năm trong sáu bài, do ba cựu huy chương IMO chấm. Đây là kết quả tự đánh giá của OpenAI, không phải kết quả chấm chính thức của IMO."
+    },
+    "t20-openai-math": {
+      "title": "Mathematics manuscript catalog",
+      "publisher": "OpenAI",
+      "url": "https://github.com/openai/math"
+    },
+    "t20-clay-news": {
+      "title": "Navier-Stokes Announcement",
+      "publisher": "Clay Mathematics Institute",
+      "url": "https://www.claymath.org/news/navier-stokes-announcement/",
+      "date": "2026-09-11"
     }
   }
 }

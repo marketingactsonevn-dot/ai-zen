@@ -123,7 +123,9 @@ export function copyrightScene(ctx: SceneCtx) {
       el.classList.add('t30c-stage')
       svg = s('svg', { class: 't30c-svg', 'aria-hidden': 'true' })
       front = s('svg', { class: 't30c-svg', 'aria-hidden': 'true' })
-      el.append(svg, deep, front, sweepBtn, boards)
+      el.append(svg, deep, front, sweepBtn)
+      // the board beside the stones, not inside the masked stage (its mask would keep the board under them); same box
+      ;(el.parentElement ?? el).append(boards)
       // pull the pole's tip down: drag from the bucket (or anywhere on the pole) toward the water
       let drag: { id: number; y: number; a: number } | null = null
       el.addEventListener('pointerdown', (e) => {

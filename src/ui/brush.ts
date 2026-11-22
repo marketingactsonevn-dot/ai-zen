@@ -1,5 +1,5 @@
 /** A hand-brushed ensō: a filled stroke that swells and thins, ends in dry-brush streaks (flying white). */
-export function ensoBrush(seed: number) {
+export function ensoBrush(seed: number, width = 16) {
   const N = 140
   const a0 = -2.05
   const sweep = Math.PI * 1.8
@@ -13,13 +13,13 @@ export function ensoBrush(seed: number) {
     const rr = 76 + Math.sin(t * 7 + seed) * 1.8 + Math.sin(t * 19 + seed * 2) * 0.7 + (t > 0.85 ? (t - 0.85) * 22 : 0)
     const swell = t < 0.05 ? 0.7 + (t / 0.05) * 0.5 : 1.2 - 0.3 * t
     const fade = t > 0.74 ? Math.max(0.08, 1 - ((t - 0.74) / 0.26) * 0.92) : 1
-    const w = 16 * swell * fade + Math.sin(t * 37 + seed) * 0.7
+    const w = width * swell * fade + Math.sin(t * 37 + seed) * 0.7
     const x = 100 + Math.cos(a) * rr
     const y = 100 + Math.sin(a) * rr
     outer.push([x + Math.cos(a) * w * 0.5, y + Math.sin(a) * w * 0.5])
     inner.push([x - Math.cos(a) * w * 0.5, y - Math.sin(a) * w * 0.5])
     spine.push([x, y])
-    if (t > 0.66) tail.push({ a, rr, w: 16 * swell })
+    if (t > 0.66) tail.push({ a, rr, w: width * swell })
   }
   const f = (p: [number, number]) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`
   const start = spine[0]

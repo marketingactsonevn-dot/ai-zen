@@ -1,5 +1,5 @@
 import { counters } from './perf'
-import { prefs } from './prefs'
+import { onMotionPreference, prefs } from './prefs'
 
 export interface Loop {
   /** Run every frame (while visible, tab shown, motion allowed). */
@@ -20,8 +20,6 @@ export interface Loop {
  * Inside fn: no getComputedStyle/cssVar, no getBoundingClientRect, no new arrays/objects — read colours on mount and
  * in onPrefs, sizes in a ResizeObserver.
  */
-const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)')
-
 export function createLoop(host: Element | null, fn: (t: number, dt: number) => void | boolean, opts: { essential?: boolean } = {}): Loop {
   let want = false
   let once = false
@@ -75,9 +73,9 @@ export function createLoop(host: Element | null, fn: (t: number, dt: number) => 
   if (host) io!.observe(host)
   const onVis = () => (document.hidden ? cancel() : schedule())
   document.addEventListener('visibilitychange', onVis)
-  // reduced motion switched in the OS while the loop exists: pause decorative loops, resume them when it is off again
+  // Pause decorative loops when either the app or the OS reduces motion.
   const onReduce = () => (canRun() ? schedule() : !once && !opts.essential && cancel())
-  reduceQuery.addEventListener('change', onReduce)
+  const unwatchMotion = onMotionPreference(onReduce)
 
   return {
     start() {
@@ -99,7 +97,7 @@ export function createLoop(host: Element | null, fn: (t: number, dt: number) => 
       cancel()
       io?.disconnect()
       document.removeEventListener('visibilitychange', onVis)
-      reduceQuery.removeEventListener('change', onReduce)
+      unwatchMotion()
       counters.loops--
     },
     get running() {

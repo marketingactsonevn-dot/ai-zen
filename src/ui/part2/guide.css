@@ -10,7 +10,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  transition: opacity 0.45s var(--ease);
+  transition: opacity .22s var(--ease);
 }
 .p2g > .out {
   opacity: 0;
@@ -38,7 +38,7 @@
   border-radius: 50%;
   border: 1.5px solid var(--vermilion);
   opacity: 0;
-  animation: p2g-breathe 2.4s var(--ease-soft, ease-out) infinite;
+  animation: p2g-breathe 2.7s var(--ease-soft, ease-out) 3;
 }
 .p2g-label {
   position: absolute;
@@ -64,7 +64,7 @@
   animation: p2g-invite 1.3s var(--ease) 2;
 }
 .scene.is-idle .p2g-dot > i::after {
-  animation-duration: 1.1s;
+  animation: p2g-breathe 1.2s var(--ease) 2;
 }
 @keyframes p2g-invite {
   0%,
@@ -91,7 +91,7 @@
   stroke: var(--ink-3);
   stroke-width: 3;
   stroke-dasharray: 0.004 0.012;
-  stroke-opacity: 0.55;
+  stroke-opacity: .64;
 }
 .p2g-run {
   stroke: var(--vermilion);
@@ -125,7 +125,7 @@
 }
 .p2g-drop.is-lift {
   border-color: var(--vermilion);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--moon) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--moon) 25%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--vermilion) 18%, transparent);
 }
 .p2g-drop.is-hit {
   border-style: solid;
@@ -150,15 +150,15 @@
   translate: -50% -50%;
   border-radius: 50%;
   border: 2px solid var(--moss);
-  animation: p2g-ok 0.9s var(--ease) both;
+  animation: p2g-ok .52s var(--ease) both;
 }
 @keyframes p2g-ok {
   from {
-    transform: scale(0.4);
-    opacity: 0.9;
+    transform: scale(.68);
+    opacity: .96;
   }
   to {
-    transform: scale(1.5);
+    transform: scale(1.24);
     opacity: 0;
   }
 }
@@ -219,6 +219,17 @@
     transform: scale(1.5);
   }
 }
+:root[data-motion='reduced'] :is(.p2g-dot > i, .scene.is-idle .p2g-g, .p2g-ok),
+:root[data-motion='reduced'] .p2g-dot > i::after {
+  animation: none !important;
+}
+:root[data-motion='reduced'] .p2g-dot > i::after {
+  opacity: .45;
+  transform: scale(1.2);
+}
+:root[data-motion='reduced'] .scene.is-idle .p2g-dot > i::after {
+  opacity: .75;
+}
 /* a dot riding inside its target element: on its top edge (clear of any words carved on it), above its art */
 .p2g-dot.ride {
   position: absolute;
@@ -226,7 +237,7 @@
   top: 4px;
   z-index: 3;
   pointer-events: none;
-  transition: opacity 0.45s var(--ease);
+  transition: opacity .22s var(--ease);
 }
 .p2g-dot.ride.out {
   opacity: 0;

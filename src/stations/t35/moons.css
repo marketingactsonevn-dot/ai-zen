@@ -369,7 +369,13 @@
 /* today: the insight takes the sky, the words on the moss fall quiet */
 .t35m.rest .t35m-card {
   opacity: 0;
-  transition: opacity 0.9s var(--ease-soft);
+  /* gone, not just transparent: its mark and source leave the tab order and stop taking taps */
+  visibility: hidden;
+  transition: opacity 0.9s var(--ease-soft), visibility 0s linear 0.9s;
+}
+/* the card lets drags through to the water, but its mark and source take a tap */
+.t35m-card .src {
+  pointer-events: auto;
 }
 .t35m-count {
   position: absolute;

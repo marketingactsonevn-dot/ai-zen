@@ -685,3 +685,42 @@
 .t10s.short .t10s-brand {
   gap: 8px;
 }
+
+.listen-layout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(225px, 1fr) auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.listen-art { position: relative; min-height: 0; }
+.listen-controls {
+  position: relative;
+  width: min(48rem, 100%);
+  justify-self: center;
+  align-self: end;
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  padding: .5rem .25rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+}
+.listen-play {
+  flex: none;
+  min-height: 44px;
+  border: 1px solid var(--ink-2);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: .45rem .9rem;
+  font: 500 .86rem/1.35 var(--sans);
+}
+.listen-caption { display: grid; gap: 2px; }
+.listen-status, .listen-credit { font: 400 .8rem/1.45 var(--sans); }
+.listen-status { font-weight: 600; }
+.listen-status:empty { display: none; }
+.listen-credit { color: var(--ink-2); }
+@media(max-width: 480px) { .listen-controls { gap: .6rem; } .listen-credit { font-size: .75rem; } }

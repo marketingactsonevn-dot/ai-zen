@@ -514,7 +514,12 @@ export function pipelineScene(ctx: SceneCtx) {
     stage.render()
   }
   applyTheme()
-  const offPrefs = onPrefs(applyTheme)
+  let renderedTheme = prefs.theme
+  const offPrefs = onPrefs(() => {
+    if (renderedTheme === prefs.theme) return
+    renderedTheme = prefs.theme
+    applyTheme()
+  })
 
   // ── backdrop: two pale ridges framing the work (open in the middle, where the work stands), mist at their feet
   const skyId = nextId('t9sky')

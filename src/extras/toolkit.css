@@ -1,71 +1,76 @@
 /* #/do-nghe — Túi đồ nghề: a workshop wall of wooden shelves, each card a paper sheet hung on two strings. */
 .tk-head {
-  padding: clamp(32px, 7vh, 84px) 0 clamp(22px, 4vh, 40px);
+  padding: clamp(16px,3.5vh,36px) 0 14px;
   border-bottom: 1px solid var(--line);
+}
+.tk-head.sand {
+  background:
+    radial-gradient(ellipse at 84% 15%, color-mix(in srgb, var(--moss) 13%, transparent), transparent 55%),
+    linear-gradient(var(--paper-2), var(--paper));
 }
 .tk-head h1 {
   margin-bottom: 0.3em;
 }
 .tk-lede {
   max-width: var(--measure);
-  margin: 0 0 1.4rem;
+  margin: 0 0 .65rem;
   font: 400 clamp(1.05rem, 1.7vw, 1.25rem) / 1.55 var(--serif);
   color: var(--ink-2);
 }
 .tk-tools {
   display: grid;
-  gap: 12px;
-  max-width: 52rem;
+  grid-template-columns: minmax(10rem, 1.4fr) repeat(2, minmax(9rem, 1fr));
+  gap: 6px 12px; align-items: end; max-width: 62rem;
 }
-.tk-search {
-  width: min(100%, 26rem);
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: var(--card);
-  color: var(--ink);
-}
-.tk-search:focus-visible {
-  outline-offset: 2px;
-}
-.tk-chips {
+.tk-query {
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  padding-inline: 12px 5px;
+  gap: 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 7px;
+  background: var(--card);
+  transition: border-color .18s var(--ease);
 }
-.tk-chips-label {
-  margin-right: 4px;
-  font: 500 0.74rem/1.3 var(--sans);
-  letter-spacing: 0.04em;
-  color: var(--ink-3);
-}
-.tk-chip {
-  min-height: 34px;
-  padding: 4px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
+.tk-query:focus-within { border-color: var(--moss); box-shadow: 0 0 0 1px var(--moss); }
+.tk-query .icon { color: var(--ink-3); }
+.tk-search {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
   background: transparent;
-  color: var(--ink-2);
-  font: 400 0.84rem/1.2 var(--sans);
-  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
 }
-.tk-chip:hover {
-  border-color: var(--ink-3);
-}
-.tk-chip[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--on-ink);
-}
+.tk-search:focus-visible { outline: none; }
+.tk-filter { display: grid; gap: 3px; min-width: 0; color: var(--ink-2); font: 500 .81rem/1.35 var(--sans); }
+.tk-select { width: 100%; min-height: 44px; padding: .4rem .7rem; background: var(--card); color: var(--ink); border: 1px solid var(--line-2); border-radius: 6px; }
 .tk-count {
   margin: 0;
   font: 400 0.84rem/1.3 var(--sans);
   color: var(--ink-3);
 }
+.tk-match {
+  grid-column: 1/-1;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tk-reset {
+  min-height: 38px;
+  padding: 3px 6px;
+  border: 0;
+  background: none;
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  font: 500 .82rem/1.3 var(--sans);
+}
 .tk-body {
-  padding-top: clamp(28px, 5vh, 56px);
+  padding-top: 18px;
   padding-bottom: 48px;
 }
 .tk-shelf {
@@ -82,11 +87,10 @@
 /* the wooden rod the sheets hang from */
 .tk-rod {
   display: block;
-  height: 10px;
-  margin: 0 -6px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--rock-hi) 35%, var(--rock-lo)), var(--rock-lo) 60%, var(--umbra));
-  box-shadow: 0 4px 8px -4px var(--umbra);
+  height: 5px;
+  border-radius: 80% 15% 75% 22%;
+  background: linear-gradient(180deg, var(--rock-hi), var(--rock-lo));
+  border-block-end: 1px solid var(--line-2);
 }
 .tk-grid {
   display: grid;
@@ -100,7 +104,11 @@
   position: relative;
   padding-top: 26px;
   margin-bottom: 18px;
-  animation: p2-rise 0.8s calc(var(--i) * 0.05s) var(--ease) both;
+  animation: toolkit-sheet-in .25s calc(var(--i) * .028s) var(--ease) both;
+}
+@keyframes toolkit-sheet-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
 }
 .tk-item[hidden] {
   display: none;
@@ -141,4 +149,22 @@
 }
 .tk-back {
   margin-top: 24px;
+}
+
+@media(max-width:650px){.tk-tools{grid-template-columns:1fr 1fr}.tk-query{grid-column:1/-1}.tk-head h1{margin-top:.1em}}
+
+/* Put the copy action before the long sample so it works on the first screen. */
+.tk-copy-row { display: flex; justify-content: flex-start; align-items: center; gap: 10px; }
+.tk-copy-row .p2k-copy { min-height: 44px; margin: 0; }
+.tk-copy-row .p2k-status { flex-basis: auto; font: 400 .84rem/1.45 var(--sans); }
+@media (min-width: 751px) {
+  .tk-head > .wrap {
+    display: grid;
+    grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr);
+    gap: 4px clamp(20px, 4vw, 55px);
+  }
+  .tk-head .eyebrow { grid-column: 1; margin: 0; }
+  .tk-head h1 { grid-column: 1; margin: 0; align-self: start; font-size: clamp(2.25rem, 3.8vw, 3.6rem); }
+  .tk-lede { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-width: 63ch; margin: 0; font-size: 1.03rem; }
+  .tk-tools { grid-column: 1/-1; margin-top: 8px; max-width: none; }
 }

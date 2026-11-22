@@ -182,7 +182,7 @@ export function creditScene(ctx: SceneCtx) {
   let pair = 0 // once both are made: the other one's cost, in the second cup
   const pick = [0, 0, 0]
   let lookU = 0, lookTo = 0 // crane: 0 eye level … 1 looking down the neck
-  const an = { t: -1, kind: 0, l0: 100, l1: 100, dry: false, n: 0 }
+  const an = { t: -1, kind: 0, l0: 100, l1: 100, dry: false, n: 0, pick: '' }
   const fillA = { t: -1, l0: 0, over: 0 }
   let slosh = 0, sloshT = 0
   let bowl = 0
@@ -197,7 +197,7 @@ export function creditScene(ctx: SceneCtx) {
   const back = layer('t34c-cv t34c-back'), mid = layer('t34c-cv t34c-mid'), fx = layer('t34c-cv t34c-fx')
   const jarLabel = h('div', { class: 't34c-jar', role: 'img', 'aria-label': fill(K.jarAria, { n: level }) })
   // the jar's mouth: where a ladle is dropped (the guide's dashed ring sits on it)
-  const look = h('div', { class: 't34c-mouth', 'aria-hidden': 'true' })
+  const look = h('button', { class: 't34c-hit t34c-mouth t34c-go', type: 'button', 'aria-label': K.generate, onClick: generate })
   // the tools themselves, each with its name written under it (pointer only; the cord under the bench is their keyboard twin)
   const hit = (cb: () => void, name: string) => h('button', { class: 't34c-hit', type: 'button', tabindex: '-1', 'aria-hidden': 'true', onClick: () => { setLook(0); cb() } }, h('span', { class: 't34c-name' }, name))
   const hits: HTMLButtonElement[] = [hit(() => tapLadle(0), K.models[0]), hit(() => tapLadle(1), K.models[1]), hit(() => choose(1, 0), K.resolutions[0]), hit(() => choose(1, 1), K.resolutions[1]), hit(() => choose(2, 0), K.lengths[0]), hit(() => choose(2, 1), K.lengths[1])]
@@ -210,8 +210,8 @@ export function creditScene(ctx: SceneCtx) {
     tags.push(row)
     return h('span', { class: 't34c-grp', role: 'group', 'aria-label': label }, ...row)
   })
-  const go = h('button', { class: 't34c-tag t34c-go', type: 'button', onClick: generate }, K.generate)
-  const cord = h('div', { class: 't34c-cord' }, ...groupEl, go)
+  const go = look
+  const cord = h('div', { class: 't34c-cord' }, ...groupEl)
   const refill = h('button', { class: 't34c-refill', type: 'button', hidden: true, onClick: fillUp }, K.refill)
   // the cost is written in ink on the tea cup; the whole sentence is read out
   const cost = h('p', { class: 't34c-cost', 'aria-hidden': 'true' })
@@ -228,7 +228,8 @@ export function creditScene(ctx: SceneCtx) {
   const scale = ctx.fact(F(K.scale), 'p', 't34c-scale')
   const stageEl = h('div', { class: 't34c-mid-wrap' }, mid.cv, fx.cv, jarLabel, scaleMarks, ...hits, look, cord, refill, cost, cost2, empty)
   const view = h('div', { class: 't34c-view' }, h('div', { class: 't34c-back-wrap' }, back.cv, tips), stageEl)
-  const root = h('div', { class: 't34 t34c' }, h('p', { class: 'visually-hidden' }, K.art), view, scale, costSay)
+  const root = h('div', { class: 't34 t34c' }, h('p', { class: 'visually-hidden' }, K.art), view, costSay)
+  ctx.el.querySelector('.scene-foot')?.prepend(scale)
   ctx.art.append(root)
   ctx.prompt(K.prompt)
 
@@ -1393,7 +1394,7 @@ export function creditScene(ctx: SceneCtx) {
       placeHoop(k)
       box(hits[4 + k], pt(c.glass[0] + (k ? 0.01 : -0.16), c.glass[1], c.glass[2]), pt(c.glass[0] + (k ? 0.16 : -0.01), c.glass[1] + 0.3, c.glass[2]))
     }
-    box(look, pt(-ro(1) * 1.25, 1.08, 0), pt(ro(1) * 1.25, 0.9, 0), 48)
+    box(look, pt(0, 1.08, 0), pt(ro(1) * 0.82, 0.9, 0), 44)
     box(jarLabel, pt(-0.5, 0.95, 0), pt(0.5, 0.05, 0), 10)
   }
 
@@ -1531,7 +1532,11 @@ export function creditScene(ctx: SceneCtx) {
     an.l1 = dry ? level : level - n
     an.dry = dry
     an.n = n
-    if (!dry) level -= n
+    an.pick = [K.models[pick[0]], K.resolutions[pick[1]], K.lengths[pick[2]]].join(' · ') // this scoop's settings, for the cost line
+    if (!dry) {
+      level -= n
+      updateAria()
+    }
     glassP[0] = 1
     glassP[1] = pick[2] ? 1 : 0
     glassRun[0] = 0
@@ -1566,7 +1571,7 @@ export function creditScene(ctx: SceneCtx) {
     const say = level === 0 ? K.empty : an.dry ? fill(K.short, { left: level, n: an.n }) : ''
     empty.textContent = say
     empty.classList.toggle('on', !!say)
-    costSay.textContent = an.dry ? say : `${fill(K.cost, { n: an.n })}${say ? ' ' + say : ''}`
+    costSay.textContent = an.dry ? say : `${fill(K.cost, { n: an.n, left: level, pick: an.pick })}${say ? ' ' + say : ''}`
     if (!costSay.hasAttribute('aria-live')) costSay.setAttribute('aria-live', 'polite')
     refill.hidden = level === 100
     made++
@@ -1582,6 +1587,7 @@ export function creditScene(ctx: SceneCtx) {
       facts.replaceChildren(ctx.fact(F(K.facts[0]), 'p'))
       tips.hidden = false
       root.classList.add('done')
+      scale.hidden = true
       ctx.insight(F(K.insight), K.detail)
     } else if (!pair) {
       aim()
@@ -1589,7 +1595,7 @@ export function creditScene(ctx: SceneCtx) {
         G.wrong(say)
         refillDot ??= G.dot(refill, { dir: [0, 1] })
       }
-      else ctx.prompt(`${fill(K.cost, { n: an.n })} ${seen.has(N_LIGHT) ? K.tryHeavy : K.tryLight}`)
+      else ctx.prompt(`${fill(K.cost, { n: an.n, left: level, pick: an.pick })} ${seen.has(N_LIGHT) ? K.tryHeavy : K.tryLight}`)
     }
     ctx.chime(say ? 'low' : 'soft')
   }

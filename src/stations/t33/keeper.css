@@ -313,3 +313,11 @@ ellipse.t33k-sand { fill: color-mix(in srgb, var(--paper-2) 74%, var(--card)); }
   .t33k-more { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
   .reading .t33k-reply { opacity: 0; }
 }
+
+/* Full explanations and examples stay inside one readable, scrollable area. */
+.t33k-skytext { max-height: 76%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+@media (max-width: 640px) {
+  .t33k-skytext { max-height: none; padding: 8px 10px; border-radius: 14px; background: color-mix(in srgb, var(--paper) 94%, transparent); text-align: left; }
+  .t33k-words { display: block; flex: none; }
+  .t33k-more { overflow: visible; mask-image: none; -webkit-mask-image: none; }
+}

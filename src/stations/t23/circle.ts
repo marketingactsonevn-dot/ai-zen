@@ -1,3 +1,4 @@
+import { L as UI } from '../../core/content'
 import { h, nextId, s } from '../../core/dom'
 import { onPrefs } from '../../core/prefs'
 import { createLoop } from '../../core/loop'
@@ -38,8 +39,8 @@ const LIGHT: [number, number, number] = (() => {
  */
 export const circleScene: SceneDef = {
   label: K.label,
-  text: 'tl',
   mount(ctx: SceneCtx) {
+    const compact = matchMedia('(max-width: 760px), (max-height: 560px)')
     let api: { pick(k: number): void } | null = null
     let phi = 0 // tray turn
     let phiT = 0
@@ -146,7 +147,7 @@ export const circleScene: SceneDef = {
       const rx = Rt, ry = Rt * TILT
       const lip = Math.max(Rt * 0.09, 18) // the side of the tray seen under its top (the question is carved on it)
       const legH = Rt * 0.11
-      const cx = wide ? W * 0.6 : W / 2, cy = wide ? H * 0.66 : H * 0.42
+      const cx = W * (wide ? 0.62 : 0.5), cy = H * (wide ? 0.54 : 0.36)
       SPEAK = wide ? Math.PI * 0.72 : Math.PI / 2
       geo = { cx, cy, rx, ry, Rt, w: W, h: H, wide }
       const kids: HTMLElement[] = []
@@ -444,7 +445,6 @@ export const circleScene: SceneDef = {
         arcLen += Math.hypot(rx * (Math.cos(t1) - Math.cos(t0)), ry * (Math.sin(t1) - Math.sin(t0)))
       }
       const need = K.question.length * fs * 0.52
-      let qBottom = cy + ry + lip + legH
       if (need <= arcLen * 0.96) {
         carve.replaceChildren(
           s('defs', null, s('path', { id, d: `M${f1(cx + Math.cos(a1) * rx)} ${f1(by + Math.sin(a1) * ry)}A${f1(rx)} ${f1(ry)} 0 0 0 ${f1(cx + Math.cos(a0) * rx)} ${f1(by + Math.sin(a0) * ry)}` })),
@@ -456,7 +456,6 @@ export const circleScene: SceneDef = {
         for (const w of words) (a.length + w.length < K.question.length / 2 + 2 ? (a += (a ? ' ' : '') + w) : (b += (b ? ' ' : '') + w))
         const qy = cy + ry + lip + legH + fs * 1.3
         carve.replaceChildren(s('text', { 'font-size': f1(fs), 'text-anchor': 'middle', class: 'flat' }, s('tspan', { x: f1(cx), y: f1(qy) }, a), s('tspan', { x: f1(cx), y: f1(qy + fs * 1.3) }, b)))
-        qBottom = qy + fs * 1.3 + fs * 0.4
       }
       // the faint ink arrow: an elliptic arc just outside the front of the rim, a head at its end (the way to turn)
       {
@@ -477,9 +476,9 @@ export const circleScene: SceneDef = {
       // the washi strip, unrolled on the table: in front of the tray to its left, beside the stone that speaks (wide);
       // under the tray and its carved question on a phone. The count of stones heard sits just above it.
       if (root) {
-        const sw = wide ? Math.min(W * 0.31, cx - rx - W * 0.05) : W - 16
+        const sw = wide ? Math.min(W * 0.32, 520) : W - 24
         const sx = wide ? W * 0.035 : 8
-        const sy = wide ? cy + ry * 0.05 : qBottom + fs * 1.9
+        const sy = wide ? H * 0.36 : H * 0.64
         root.style.setProperty('--sx', `${f1(sx)}px`)
         root.style.setProperty('--sy', `${f1(sy)}px`)
         root.style.setProperty('--sw', `${f1(sw)}px`)
@@ -539,27 +538,34 @@ export const circleScene: SceneDef = {
       root?.classList.add('t23c', 'rip')
       el.append(art)
       let first = true
-      const size = () => [el.clientWidth, el.clientHeight] as const
+      const size = () => {
+        const allW = ctx.art.clientWidth, allH = parseFloat(root?.style.height || '') || ctx.art.clientHeight
+        const W = allW, H = allH
+        ctx.art.style.setProperty('--t23-stage-h', `${H}px`)
+        ctx.art.style.setProperty('--t23-reader-h', `${allW > 760 ? H : allH - H - 12}px`)
+        return [W, H] as const
+      }
       a.onLayout(() => {
         const [W, H] = size()
         if (W < 40 || H < 40) return
         job?.cancel()
-        job = sliced(bake(W, H, first), { sync: ctx.reduced || !first })
+        if (compact.matches) return
+        job = sliced(bake(W, H, first), { sync: false })
         first = false
       })
       const offPrefs = onPrefs(() => {
         const p = readPal()
-        if (p.key === pal.key || !geo) return
+        if (p.key === pal.key || !geo || compact.matches) return
         pal = p
         job?.cancel()
-        job = sliced(bake(geo.w, geo.h, false), { sync: true })
+        job = sliced(bake(geo.w, geo.h, false), { sync: false })
       })
       // drag round the centre to turn the tray; release: the nearest stone settles at six o'clock and speaks
       const stageEl = el.parentElement!
       let drag: { id: number; a: number; moved: number; rect: DOMRect } | null = null
       const angleAt = (e: PointerEvent, r: DOMRect) => (geo ? Math.atan2((e.clientY - r.top - geo.cy) / TILT, e.clientX - r.left - geo.cx) : 0)
       const onDown = (e: PointerEvent) => {
-        if (!geo) return
+        if (!geo || compact.matches) return
         const r = stageEl.getBoundingClientRect()
         drag = { id: e.pointerId, a: angleAt(e, r), moved: 0, rect: r }
       }
@@ -605,6 +611,7 @@ export const circleScene: SceneDef = {
     const left = () => n - heard.size
     const def = perspectiveCircle(K.perspectives, {
       label: K.label,
+      name: (k, vi) => `${k + 1}. ${K.perspectives.stones[vi].who}`,
       prompt: K.prompt,
       detail: K.insight,
       countOut: true,
@@ -633,9 +640,25 @@ export const circleScene: SceneDef = {
       },
     })
     const off = def.mount(ctx)
-    ctx.art.querySelector('.p2c')?.prepend(h('p', { class: 'visually-hidden' }, K.art), h('p', { class: 'visually-hidden' }, K.question))
-    // what "looking inside" means, once, in the sky's corner opposite the insight
-    ctx.art.append(h('p', { class: 't23-note t23c-decode' }, K.decode))
+    const reading = ctx.art.querySelector<HTMLElement>('.p2c-card')!
+    reading.classList.add('t23c-reading')
+    const pond = ctx.art.querySelector<HTMLElement>('.p2c')!
+    for (const button of pond.querySelectorAll<HTMLButtonElement>('.p2c-stone')) {
+      const speaker = button.getAttribute('aria-label')!.split(' · ')[0]
+      button.append(h('span', { class: 't23c-choice-label', 'aria-hidden': 'true' }, speaker))
+    }
+    pond.prepend(h('p', { class: 't23c-question' }, K.question), h('p', { class: 'visually-hidden' }, K.art))
+    reading.tabIndex = 0
+    const readingHint = () => {
+      if (reading.scrollHeight > reading.clientHeight + 4 && reading.scrollTop + reading.clientHeight < reading.scrollHeight - 8) reading.dataset.scrollHint = UI.scrollToRead
+      else delete reading.dataset.scrollHint
+    }
+    const readSize = new ResizeObserver(readingHint)
+    const readContent = new MutationObserver(readingHint)
+    readSize.observe(reading)
+    readContent.observe(reading, { childList: true, subtree: true })
+    reading.addEventListener('scroll', readingHint, { passive: true })
+    ctx.onCleanup(() => { readSize.disconnect(); readContent.disconnect() })
     // six seconds of stillness: the tray turns itself 10° toward the next stone not yet heard (if the one in front is
     // that stone, it rocks 10° and back: the tray turns)
     const timers: number[] = []

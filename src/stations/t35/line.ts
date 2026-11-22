@@ -179,9 +179,12 @@ export function lineScene(ctx: SceneCtx) {
     lampN.set(lit.size)
     if (lit.size < N) {
       dot.at(body(lit.size))
+      // the step to join next, in plain words at reading size (the far lanterns' tanzaku are small or hidden)
+      say(fill(K.nextLamp, { n: lit.size + 1, name: stations[lit.size].name }))
       GD.refresh()
     } else {
       way.done()
+      say('')
       nextStep()
     }
   }
@@ -352,7 +355,9 @@ export function lineScene(ctx: SceneCtx) {
         lamps[next].spot.classList.add('waiting')
         dot.at(lamps[next].spot)
         ctx.prompt(K.waitPrompt)
-        if (!stations[next].human) say(K.extraStone)
+        // what is waiting for you, by name (and why a person checks it here)
+        const st = stations[next]
+        say(st.human ? `${fill(K.waitFor, { name: st.name })} ${st.why ?? ''}` : `${fill(K.waitFor, { name: st.name })} ${K.extraStone}`)
       } else {
         run.passed.add(next)
         if (stations[next].human) {

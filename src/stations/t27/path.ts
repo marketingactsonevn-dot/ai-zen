@@ -352,6 +352,8 @@ function slab(i: number, { w, h: hh, seed }: { w: number; h: number; seed: numbe
 export const pathScene = {
   label: S.label,
   mount(ctx: SceneCtx) {
+    ctx.el.classList.add('t27-path-scene')
+    ctx.textZone(null)
     const lamps = [0, 1, 2, 3].map(() => s('g', { class: 't27p-lamp' }))
     const farSvg = s('svg', { class: 't27p-svg', 'aria-hidden': 'true' })
     const houseSvg = s('svg', { class: 't27p-svg', 'aria-hidden': 'true' })
@@ -364,7 +366,7 @@ export const pathScene = {
     let G: Geo | null = null
     let root: HTMLElement | null = null
     // a wooden tag hung on each step's lantern names its moment, so the order can be read from the picture (audit v3 27-4)
-    const tags = S.marks.map((m, i) => h('p', { class: `t27p-tag t27p-tag${i}` }, m))
+    const tags = S.marks.map((m, i) => h('p', { class: `t27p-tag t27p-tag${i}` }, `${i + 1} · ${m}`))
     const placeTags = (g: Geo) => tags.forEach((el, i) => {
       const [lx, ly, lh] = lampAt(g, i)
       el.style.setProperty('--k', String(SCALE[i]))
@@ -437,9 +439,6 @@ export const pathScene = {
         const sheet = root.querySelector<HTMLElement>('.p2s-sheet')
         const hw = g.hh * 1.8, wall = g.hh * 0.5
         if (sheet) Object.assign(sheet.style, { left: `${f1(g.house[0] + hw * 0.18)}px`, right: 'auto', top: `${f1(g.house[1] - wall * 0.9)}px`, bottom: 'auto', width: '1px', maxHeight: 'none' })
-        // the hint line sits between the path and the stones at the sill
-        const note = root.querySelector<HTMLElement>('.p2s-note')
-        if (note) Object.assign(note.style, g.land ? { top: `${f1(g.h * 0.71)}px`, left: `${f1(g.door + 12)}px`, width: `${f1(g.w - g.door - 24)}px`, textAlign: 'center' } : { top: `${f1(g.h * 0.64)}px`, left: '4px', width: `${f1(g.w - 8)}px`, textAlign: 'center' })
         return slope(g, lamps)
       },
     })
@@ -447,6 +446,11 @@ export const pathScene = {
     root = ctx.art.querySelector<HTMLElement>('.p2s')
     if (root) {
       root.classList.add('t27p')
+      const note = root.querySelector<HTMLElement>('.p2s-note')
+      if (note) {
+        note.dataset.stepFeedback = 'true'
+        ctx.el.querySelector('.scene-foot')?.prepend(note)
+      }
       if (ctx.quality === 'low') root.classList.add('is-calm')
       // far + house behind the component's art; the lantern tags, then the hut in front of the path (it hides what it
       // stands before until it slides away) but under the stones

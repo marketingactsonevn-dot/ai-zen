@@ -5,7 +5,7 @@ import { prefs, setAutoLow, setQuality } from '../core/prefs'
 
 /**
  * Spec A.8: watch the first 4 s of a scene. If the device can't keep up (average < 40 fps, or 3 frames > 50 ms),
- * this session switches to the light version from the next scene on — the current scene is not re-mounted — and
+ * CSS effects and active canvas DPR switch to light immediately; lighter geometry starts next scene. No remount, and
  * a small note says so once, with a way back. The viewer's own quality choice always wins.
  */
 export function watchScene(el: HTMLElement): () => void {

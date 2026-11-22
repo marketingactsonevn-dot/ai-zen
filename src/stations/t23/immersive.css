@@ -1,0 +1,158 @@
+/* Readable ink belongs to each scene's own composition. No shared sidebar geometry. */
+.t23o-reading, .t23b-col, .t23s-reader { position: absolute; z-index: 12; color: var(--ink); }
+.t23o-reading { isolation: isolate; }
+.t23o-reading .t23o-note, .t23o-reading .t23o-count { position: static !important; width: auto !important; text-align: left !important; }
+.t23o-reading [data-off] { display: none; }
+.t23o-progress { color: var(--vermilion); }
+.t23b-col { overflow-y: auto; pointer-events: auto; text-align: left !important; box-sizing: border-box; }
+.t23b-col .t23b-ans { color: var(--ink); opacity: 1; font-size: 1em; }
+.t23b-ans small { display: block; margin-bottom: 3px; font: 600 .75rem/1.4 var(--sans); color: var(--ink-2); }
+.t23c-reading { position: absolute !important; z-index: 3000; box-sizing: border-box; }
+.t23c-reading .p2c-who { margin: 0 0 8px; color: var(--ink-2); font: 500 .75rem/1.4 var(--sans); }
+.t23c-reading .p2c-view { margin: 0; color: var(--ink); }
+.scene-art:has(.t23c-reading:not([hidden])) .t23c-decode { display: none; }
+.t23s-reader > p { margin: 0 0 6px; }
+/* Immersive scenes: no common sidebar. Each scene reserves a different part of its landscape for ink. */
+.scene-art :is(.t23b, .t23o, .t23s) { width: 100%; border-radius: 0; }
+.scene-art .t23o-reading { left: 5%; right: auto; top: 2%; width: min(43rem, 54%); max-height: 28%; padding: 0; border: 0; background: none; box-shadow: none; font: 400 clamp(1rem, 1.4vw, 1.4rem)/1.55 var(--serif); overflow-y: auto; }
+.scene-art .t23o-reading p { margin: 0 0 8px; }
+.scene-art .t23o-reading .t23-note { font: 400 .92rem/1.5 var(--sans); }
+.scene-art .t23o-reading.open .t23o-definition, .scene-art .t23o-reading.open .t23o-progress { display: none; }
+.scene-art .t23o-mean { display: flex; max-width: 13rem; color: var(--ink); font-family: var(--serif); text-shadow: 0 0 12px var(--paper), 0 0 3px var(--paper); }
+
+.scene-art .t23b-col { right: 5%; bottom: 4%; left: auto !important; top: auto !important; width: min(38rem, 42%) !important; max-height: 40%; padding: 18px 22px; border: 0; border-radius: 0; background: linear-gradient(96deg, color-mix(in srgb, var(--paper) 96%, transparent), color-mix(in srgb, var(--paper) 88%, transparent)); box-shadow: 0 12px 30px -24px var(--umbra); transform: rotate(-1deg); font: 400 clamp(1rem, 1.25vw, 1.3rem)/1.55 var(--serif) !important; }
+.scene-art .t23b-col .t23b-qi { display: block; margin: 0 0 12px; font: 400 clamp(1.1rem, 1.4vw, 1.5rem)/1.45 var(--serif); color: var(--ink); }
+.scene-art .t23b-col .t23b-ans.old { display: none; }
+.scene-art .t23b-col .t23b-ans { text-shadow: none; }
+.scene-art .t23b-note { top: 2% !important; left: auto !important; right: 3% !important; width: min(28rem, 32%) !important; text-align: right; max-height: 27%; overflow-y: auto; background: none; }
+.scene-art .t23b-note .t23-note { font: 400 .92rem/1.55 var(--serif); text-shadow: 0 0 10px var(--paper); }
+.scene-art .t23b-g { visibility: visible; }
+.scene-art .t23s-reader { top: 2%; left: 4%; right: auto; width: min(31rem, 34%); max-width: none; max-height: 34%; padding: 0; margin: 0; background: none; font: 400 clamp(1rem, 1.2vw, 1.25rem)/1.5 var(--serif); overflow-y: auto; scrollbar-width: thin; }
+.scene-art .t23s-reader-question { margin: 0 0 12px; font: 400 clamp(1.15rem, 1.7vw, 1.75rem)/1.4 var(--serif); }
+.scene-art .t23s-reader .t23s-decode { position: static; display: block; margin-top: 10px; font: 400 .9rem/1.5 var(--serif); }
+.scene-art .t23s-reader .t23s-lim p { font: 400 .88rem/1.5 var(--serif); }
+.scene-art .t23s-reader .t23s-answer { color: var(--vermilion); margin: 10px 0; }
+.scene-art .t23c-question { position: absolute; top: 4%; left: 5%; width: min(45rem, 56%); margin: 0; z-index: 2100; color: var(--ink); font: 400 clamp(1.2rem, 1.8vw, 1.9rem)/1.5 var(--serif); text-shadow: 0 0 16px var(--paper); pointer-events: none; }
+.scene-art .t23c .t23c-reading { left: var(--sx) !important; right: auto; top: var(--sy) !important; bottom: auto !important; width: var(--sw) !important; max-height: var(--sh); border: 0; border-radius: 0; padding: 18px 22px; background: linear-gradient(97deg, color-mix(in srgb, var(--paper) 98%, transparent), color-mix(in srgb, var(--paper) 90%, transparent)); box-shadow: 0 10px 24px -20px var(--umbra); transform: rotate(-1.2deg) !important; scrollbar-width: thin; }
+.scene-art .t23c .t23c-reading .p2c-view { font: 400 clamp(1rem, 1.25vw, 1.35rem)/1.6 var(--serif); }
+.scene-art .t23c .p2c-count-out { font: 400 .8rem/1.4 var(--sans); }
+.scene-art .t23c-carve { display: none; }
+.scene-art .t23c-roll { display: block; }
+@media (max-width: 760px) {
+ .scene-art .t23o-reading { left: 4%; right: 4%; width: auto; max-height: 29%; font-size: .96rem; }
+ .scene-art .t23o-reading .t23-note { font-size: .82rem; }
+ .scene-art .t23o-mean { flex-direction: column; width: 100px !important; font-size: 13px !important; line-height: 1.3; gap: 3px; }
+ .scene-art .t23b-col { right: 4%; left: 4% !important; width: auto !important; bottom: 1%; max-height: 33%; padding: 10px 16px; font-size: .93rem !important; }
+ .scene-art .t23b-col .t23b-qi { font-size: 1rem; margin-bottom: 8px; }
+ .scene-art .t23b-note { top: 1% !important; left: 4% !important; right: 4% !important; width: auto !important; max-height: 16%; text-align: left; }
+ .scene-art .t23b-note .t23-note { font-size: .8rem; }
+ .scene-art .t23s-reader { left: 4%; right: 4%; top: 1%; width: auto; max-height: 23%; font-size: .9rem; background: linear-gradient(var(--paper), transparent); }
+ .scene-art .t23s-reader-question { font-size: 1.05rem; margin-bottom: 6px; }
+ .scene-art .t23s-reader .t23s-decode { font-size: .82rem; }
+ .scene-art .t23c-question { top: 0; left: 4%; width: 92%; font-size: 1.05rem; }
+ .scene-art .t23c .t23c-reading { padding: 10px 14px; }
+ .scene-art .t23c .t23c-reading .p2c-view { font-size: .95rem; line-height: 1.5; }
+}
+.scene-art .t23o-mean { white-space: normal; }
+.scene-art .t23o-reading.open { max-height: 26%; }
+.scene-art .t23o-reading.open .t23o-count { margin-top: 0; }
+.scene-art .t23b-note[hidden], .scene-art .t23s-reader :is(.t23s-decode, .t23s-lim)[hidden] { display: none; }
+.scene-art .t23s-reader { left: auto; right: 4%; width: min(34rem, 37%); max-height: 25%; background: none; }
+.scene-art .t23c .t23c-reading { overflow-y: auto; overscroll-behavior: contain; }
+.scene-art .t23c .t23c-reading[data-scroll-hint]::before { content: attr(data-scroll-hint); display: block; position: sticky; top: -18px; z-index: 1; margin: -6px 0 8px; padding: 4px 0; color: var(--ink-2); background: inherit; text-align: right; font: 500 .72rem/1.4 var(--sans); }
+@media (max-width: 760px) {
+ .scene-art .t23o-mean { flex-direction: column !important; text-align: center; width: 96px !important; }
+ .scene-art .t23o-reading.open { max-height: 28%; }
+ .scene-art .t23s-reader { top: 0; left: 4%; right: 4%; width: auto; max-height: 20%; }
+ .scene-art .t23c .t23c-reading[data-scroll-hint]::before { top: -10px; }
+}
+
+/* The pond washes into the surrounding paper instead of ending as a rectangular illustration. */
+.scene-art .t23o .t23-view { mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, #000 94%, transparent); mask-composite: intersect; }
+
+/* A thin, irregular sheet catches the lamp light on the pond, including at night. */
+.scene-art .t23b-col { --ink: #252e43; --ink-2: #465169; --ink-3: #6a645b; --paper: #eee6d3; background: linear-gradient(100deg, #f2ead8, #e1d8bf); clip-path: polygon(0 2%, 5% 0, 22% 1%, 42% 0, 66% 1%, 91% 0, 100% 2%, 99.6% 50%, 100% 98%, 93% 100%, 70% 99%, 48% 100%, 26% 99%, 5% 100%, 0 98%, .5% 51%); }
+:root[data-theme='dark'] .scene-art .t23b-col { background: linear-gradient(100deg, #d7caa9, #b9ad90); }
+
+.t23c-choice-label { display: none; }
+
+/* On a short or narrow screen the projected stones meet. The same four buttons
+   form a reading list, so touch, number keys and the completion state stay in sync. */
+@media (max-width: 760px), (max-height: 560px) {
+  .scene-art .t23c {
+    height: 100% !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 4px 8px 12px;
+    touch-action: pan-y;
+  }
+  .scene-art .t23c > * { flex-shrink: 0; }
+  .scene-art .t23c .p2c-stage { display: contents; }
+  .scene-art .t23c :is(.p2c-own, .t23c-roll, .p2c-stone-art) { display: none; }
+  .scene-art .t23c .t23c-question {
+    position: static;
+    width: 100%;
+    margin: 0;
+    font-size: clamp(1rem, 3.3vw, 1.25rem);
+    line-height: 1.35;
+  }
+  .scene-art .t23c .p2c-stones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .scene-art .t23c .p2c-stone {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    min-height: 44px;
+    transform: none !important;
+    z-index: auto !important;
+    box-sizing: border-box;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    padding: 6px 9px;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: start;
+    font: 550 .84rem/1.35 var(--sans);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .scene-art .t23c .p2c-stone[data-heard] { box-shadow: inset 3px 0 var(--moss); }
+  .scene-art .t23c .p2c-stone[aria-pressed='true'] { border-color: var(--vermilion); }
+  .scene-art .t23c .p2c-stone:focus-visible { outline: 2px solid var(--vermilion); }
+  .scene-art .t23c .p2c-stone:focus-visible::before { display: none; }
+  .scene-art .t23c .t23c-choice-label { display: inline; }
+  .scene-art .t23c .p2c-count-out {
+    position: static;
+    order: 1;
+    margin: 0;
+    translate: none;
+    transform: none;
+    rotate: none;
+    text-align: start;
+  }
+  .scene-art .t23c .t23c-reading {
+    position: static !important;
+    order: 2;
+    box-sizing: border-box;
+    width: 100% !important;
+    height: auto;
+    max-height: none !important;
+    padding: 9px 12px;
+    transform: none !important;
+    clip-path: none;
+    overflow: visible;
+    opacity: 1;
+  }
+  .scene-art .t23c .t23c-reading[data-scroll-hint]::before { display: none; }
+}
+@media (min-width: 680px) and (max-height: 560px) {
+  .scene-art .t23c .p2c-stones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

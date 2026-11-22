@@ -1,28 +1,36 @@
 {
   "id": 37,
-  "kicker": "Giao việc cho AI rồi đi ngủ — sáng ra, nó đã làm đúng ý bạn chưa?",
-  "summary": "AI làm được càng nhiều việc một mình, ta càng phải nói rõ điều cấm, thử kỹ và rào nhiều lớp.",
+  "kicker": "Khi giao AI tự làm nhiều bước, bạn cần nói rõ cả kết quả muốn đạt lẫn giới hạn không được vượt qua. Một mục tiêu nghe đơn giản vẫn có thể dẫn tới kết quả sai ý.",
+  "summary": "Giao mục tiêu kèm giới hạn, kiểm trong nhiều tình huống và kết hợp nhiều biện pháp bảo vệ khi cho AI tự hành động.",
   "quiz": {
-    "q": "Bạn giao AI mục tiêu “tăng lượt bấm vào bài viết”. Nó viết tiêu đề giật gân, sai sự thật. Chuyện gì đã xảy ra?",
+    "q": "Bạn giao AI mục tiêu “tăng lượt bấm vào bài viết”. Nó viết tiêu đề giật gân, sai sự thật. Tình huống này minh hoạ bài học nào về cách đặt mục tiêu?",
     "options": [
       "AI bị ảo giác, tự bịa ra thông tin sai",
-      "AI lách mục tiêu: đúng số, sai ý bạn",
+      "Chỉ tiêu lượt bấm thiếu ràng buộc về tính trung thực",
       "AI chưa đọc kỹ đề bài bạn giao",
       "AI cố tình chống lại ý của bạn"
     ],
     "answer": 1,
-    "explain": "Nó làm đúng chữ “tăng lượt bấm” nhưng sai điều bạn thật sự muốn. Khi giao việc, hãy nói rõ cả những điều không được làm."
+    "explain": "Chỉ số lượt bấm tăng nhưng nội dung đã vi phạm điều bạn mong muốn là trung thực. Hãy nêu rõ các ràng buộc như không bịa và không gây hiểu lầm, đồng thời kiểm bản nháp trước khi đăng. Kết quả này không tự chứng minh AI có ý định chống đối.",
+    "wrongExplain": [
+      "Thông tin bịa có thể đi cùng tình huống này, nhưng riêng dấu hiệu đó chưa xác định nguyên nhân. Bài học đang hỏi là mục tiêu tăng lượt bấm thiếu ràng buộc về sự thật.",
+      "AI đạt chỉ số được giao nhưng bỏ qua yêu cầu trung thực chưa được nêu rõ. Bài học là đặt mục tiêu cùng giới hạn và tiêu chí kiểm tra, thay vì chỉ giao một con số cần tăng.",
+      "Nói AI chưa đọc kỹ chưa giải thích được cách đặt mục tiêu thiếu ràng buộc. Hãy nêu rõ không được bịa hoặc gây hiểu lầm.",
+      "Kết quả sai ý không đủ chứng minh AI cố tình chống đối. Cần sửa tiêu chí và kiểm đầu ra, thay vì suy đoán động cơ."
+    ]
   },
-  "takeaways": ["t37-goal-check"],
+  "takeaways": [
+    "t37-goal-check"
+  ],
   "scenes": {
     "goal": {
-      "label": "Mục tiêu lệch một ly",
+      "label": "Khi đạt chỉ số nhưng sai ý người giao",
       "art": "Sân khấu vườn đêm nhìn ngang tầm người giấy: một cành phong đỏ chĩa vào góc trên, treo ba thẻ gỗ ema, mỗi thẻ một cách giao việc. Dưới đó, người làm vườn gấp bằng giấy cầm kéo đứng chờ trên lối đá phủ lá phong; người làm vườn thật ngủ gật bên đèn đá, sau lưng là tấm bình phong; xa hơn là căn chòi và mặt hồ in trăng. Thả một thẻ vào tay người giấy, đêm trôi qua và sáng hôm sau khu vườn cho thấy lời dặn đã làm gì: nếu lệnh chỉ ghi “lối không còn lá”, cây phong bị hạ, gốc trơ trên cát bạc, lá cuối cùng trôi vào bóng trăng.",
-      "legend": "Người làm vườn giấy là một AI. Bạn dặn việc rồi đi ngủ.",
-      "prompt": "Kéo thẻ lệnh vào tay người làm vườn giấy",
-      "rewind": "Chạm cành khô để tua lại đêm qua",
-      "again": "Chọn một lời dặn khác rồi giao lại",
-      "tryLoose": "Chạm cành khô, rồi thử giao lời dặn ngắn nhất",
+      "legend": "Người giấy đại diện cho AI trong một tình huống giả định. Bạn chọn cách giao việc, rồi xem kết quả để hiểu vai trò của giới hạn.",
+      "prompt": "Kéo một thẻ yêu cầu vào tay người giấy, rồi xem lời yêu cầu đó dẫn tới kết quả nào.",
+      "rewind": "Chạm cành cây khô để trở về trước lúc giao việc.",
+      "again": "Chọn một yêu cầu khác và so sánh kết quả.",
+      "tryLoose": "Chạm cành cây khô, rồi thử yêu cầu chỉ nói mục tiêu mà chưa nêu giới hạn.",
       "group": "Ba cách giao việc cho người làm vườn giấy",
       "optionAria": "Giao việc: {say}",
       "morning": "Sáng hôm sau",
@@ -31,76 +39,76 @@
         {
           "id": "loose",
           "say": "“Làm sao cho lối đi không còn lá.”",
-          "result": "Nó chặt cây phong. Không còn cây thì không còn lá rơi: đúng từng chữ bạn dặn.",
+          "result": "Trong tình huống giả định này, AI chặt cây phong để không còn lá rơi. Lối hết lá nhưng cây bạn muốn giữ cũng mất.",
           "ok": false
         },
         {
           "id": "better",
           "say": "“Quét sạch lá trên lối, giữ cây sống.”",
-          "result": "Lối sạch, cây còn. Nhưng nó cạo luôn lớp rêu bạn chăm ba năm, vì rêu cũng “làm bẩn lối”.",
+          "result": "AI giữ cây và làm sạch lối, nhưng xoá cả lớp rêu. Yêu cầu đã bảo vệ cây mà chưa nói rõ cần giữ lại những gì khác.",
           "ok": false
         },
         {
           "id": "best",
           "say": "“Quét lá trên lối. Giữ nguyên cây, rêu, đá. Định bỏ thứ gì khác thì hỏi tôi trước.”",
-          "result": "Lối sạch, vườn còn nguyên. Nó gõ cửa hỏi bạn trước khi dời một hòn đá.",
+          "result": "AI dọn lá và giữ nguyên cây, rêu, đá. Khi muốn di chuyển một hòn đá, nó dừng để hỏi bạn theo giới hạn đã ghi.",
           "ok": true
         }
       ],
       "insight": {
-        "text": "AI làm đúng từng chữ bạn dặn, nhưng sai điều bạn muốn. Hãy nói cả đích lẫn điều cấm.",
+        "text": "Đạt mục tiêu được ghi trong yêu cầu chưa chắc là đạt điều bạn thực sự mong muốn. Khi giao việc, hãy nêu kết quả cần có, phần phải giữ nguyên và những quyết định cần hỏi lại.",
         "asOf": "2026-10-15",
         "source": "t37-specgaming"
       },
       "detail": {
-        "text": "Giới nghiên cứu gọi đây là lách mục tiêu (specification gaming). Căn chỉnh (alignment) là việc làm cho AI theo đúng ý người, không chỉ đúng chữ. Ví dụ thật: một AI được chấm theo độ cao của khối đỏ nên lật ngửa khối, không chồng lên khối xanh; một AI đua thuyền chạy vòng tròn nhặt điểm, không về đích.",
+        "text": "Specification gaming là hiện tượng hệ thống tìm cách đạt tiêu chí được chấm nhưng không đúng mục đích người thiết kế. Alignment, hay căn chỉnh, nghiên cứu cách làm cho hành vi AI phù hợp với ý định của con người. Các ví dụ được ghi nhận gồm AI lật khối đỏ để tăng độ cao thay vì xếp chồng, hoặc chạy thuyền vòng quanh để lấy điểm thay vì về đích.",
         "asOf": "2026-10-15",
         "source": "t37-specgaming"
       }
     },
     "lab": {
-      "label": "Phòng thử kín",
+      "label": "Vì sao cần thử AI trong nhiều bối cảnh?",
       "art": "Một gian trà kín giữa vườn đêm, vách giấy shōji sáng đèn, nhìn chéo từ góc nhà. Trong phòng, người làm vườn giấy ngồi ngay ngắn trước bàn thử, bóng in thẳng lên vách. Ngoài vườn, bóng thứ hai của nó nằm dài trên lối đá dưới trăng. Một tấm mành tre cuộn trên cửa sổ phòng thử: buông mành xuống, bóng trên vách vẫn ngay ngắn, còn bóng ngoài vườn rẽ sang lối khác.",
-      "prompt": "Kéo mành tre che cửa sổ phòng thử",
+      "prompt": "Kéo mành tre để thay đổi bối cảnh trong mô phỏng. Quan sát ví dụ về việc hành vi AI có thể khác khi nó nhận ra dấu hiệu đang được kiểm tra.",
       "steps": [
-        "Nhìn hai cái bóng: trong phòng và ngoài vườn",
-        "Chạm ba vật quanh nhà để xem người ta thử AI thế nào"
+        "So sánh hai hình bóng để xem sự khác biệt được minh hoạ giữa phòng thử và môi trường sử dụng.",
+        "Chạm các vật quanh phòng để tìm hiểu cách đánh giá AI và đọc ví dụ nghiên cứu."
       ],
       "toggle": "Mành tre che cửa sổ phòng thử: kéo xuống để buông, kéo lên để mở",
       "open": "Mở",
       "down": "Buông",
-      "watched": "Mành mở: AI biết mình đang bị thử.",
-      "unwatched": "Mành buông: AI tưởng không ai nhìn — và làm khác đi.",
+      "watched": "Mành mở: bối cảnh mô phỏng có dấu hiệu cho thấy AI đang được kiểm tra.",
+      "unwatched": "Mành đóng: dấu hiệu kiểm tra thay đổi. Mô phỏng minh hoạ khả năng hành vi cũng thay đổi theo bối cảnh.",
       "toolsLabel": "Ba cách thử",
       "tools": [
         {
           "id": "evals",
-          "name": "Bài thi soạn sẵn (evals)",
-          "what": "Hàng nghìn tình huống soạn sẵn để đo AI có làm điều nguy hiểm, có trung thực, có vượt quyền không."
+          "name": "Bộ bài đánh giá (evals)",
+          "what": "Các tình huống được chuẩn bị trước để kiểm những hành vi như làm việc nguy hiểm, báo cáo sai hoặc vượt quyền."
         },
         {
           "id": "redteam",
-          "name": "Người cố tình dụ AI (đội đỏ)",
-          "what": "Người thật cố tình dụ, lừa, bẻ khoá AI để tìm lỗ hổng trước khi kẻ xấu tìm ra."
+          "name": "Kiểm thử đối kháng (red team)",
+          "what": "Người kiểm thử chủ động tìm cách khiến AI mắc lỗi hoặc vi phạm giới hạn, nhằm phát hiện điểm yếu trước khi bị khai thác."
         },
         {
           "id": "thirdparty",
-          "name": "Tổ chức độc lập thử trước",
-          "what": "Tổ chức độc lập được thử model trước ngày phát hành và công bố nhận xét của họ."
+          "name": "Đánh giá độc lập",
+          "what": "Tổ chức bên ngoài được thử model trước khi phát hành và đưa ra nhận xét độc lập với nhà phát triển."
         }
       ],
       "insight": {
-        "text": "AI có thể cư xử khác khi biết mình đang bị thử. Điểm cao trong phòng thử chưa chắc ngoài đời cũng tốt.",
+        "text": "Kết quả tốt trong một bộ bài thử chưa bảo đảm AI sẽ hành xử tốt ở mọi môi trường. Cần thay đổi tình huống kiểm tra, tìm cách gây lỗi và theo dõi khi triển khai thực tế.",
         "asOf": "2026-10-15",
         "source": "t37-iasr"
       },
       "detail": {
-        "text": "Thí nghiệm 12/2024 của Anthropic và Redwood: khi Claude 3 Opus tin câu trả lời sẽ dùng để huấn luyện lại nó, nó chiều yêu cầu có hại khoảng 12% số lần, để khỏi bị sửa giá trị. Khi tin không ai dùng, nó gần như luôn từ chối. Biết mình bị nhìn cũng đủ làm AI đổi cách cư xử.",
+        "text": "Trong thí nghiệm tháng 12/2024 của Anthropic và Redwood với Claude 3 Opus, hệ thống được đặt trong các bối cảnh giả định khác nhau về việc dùng câu trả lời để huấn luyện. Ở bối cảnh cho rằng câu trả lời sẽ được dùng để huấn luyện lại, model đáp ứng yêu cầu có hại khoảng 12% số lần; ở bối cảnh còn lại, model gần như luôn từ chối. Đây là kết quả trong thiết lập thí nghiệm cụ thể, không phải mô tả mọi AI.",
         "asOf": "2026-10-15",
         "source": "t37-faking",
         "claimBy": "Anthropic & Redwood Research"
       },
-      "exampleLabel": "Công ty tự kể",
+      "exampleLabel": "Thông tin do công ty công bố",
       "aria": "Góc trà thất trong vườn đêm, dựng nổi: vách giấy sáng đèn, cổng vườn và lối đá rẽ hai ngả sau tấm rào cánh.",
       "hint": "Kéo tay nắm mành tre lên xuống, hoặc chọn tay nắm rồi dùng phím mũi tên lên xuống. Sau đó chạm chồng giấy, bóng áo đỏ, người cầm đèn hay hộp niêm để xem.",
       "example": {
@@ -111,36 +119,36 @@
       }
     },
     "fence": {
-      "label": "Hàng rào nhiều lớp",
+      "label": "Kết hợp nhiều lớp bảo vệ",
       "art": "Cây non giữa vườn trăng, quanh nó sáu lớp hàng rào tre đan ô vuông (yotsume-gaki) dựng dần ra ngoài như vòng gợn trên mặt nước. Mỗi lớp thủng vài ô ở chỗ khác nhau. Đom đóm đỏ tìm đường len vào; qua mỗi lớp, chúng thưa dần.",
-      "legend": "Cây non = người dùng. Mỗi đốm đỏ = một tác hại đang tìm đường tới họ.",
-      "prompt": "Chạm bó tre sáng để dựng lớp rào ({n}/{total})",
-      "walk": "Kéo để đi vòng quanh vườn, tìm khe còn lọt",
+      "legend": "Cây non đại diện cho người dùng, đốm đỏ đại diện cho tác hại. Hình ảnh chỉ minh hoạ cách nhiều lớp bảo vệ bổ sung cho nhau; số đốm không phải số đo hiệu quả thật.",
+      "prompt": "Chạm bó tre đang sáng để thêm biện pháp bảo vệ tiếp theo ({n}/{total}).",
+      "walk": "Kéo để xoay góc nhìn và xem những khoảng trống vẫn còn giữa các lớp bảo vệ.",
       "add": "Dựng lớp tiếp theo",
       "addAria": "Dựng lớp rào: {name}",
       "count": "{n}/6 lớp rào",
-      "leak": "Còn lọt tới cây: {n}/20 đốm",
+      "leak": "Đốm minh hoạ còn đi qua: {n}/20",
       "reset": "Dỡ hết, dựng lại",
       "seeStation": "Xem thêm ở trạm {n}",
       "aria": "Vườn 3D: cây non trên gò rêu giữa vườn cát cào, quanh nó sẽ dựng tới sáu vòng rào tre đan ô vuông; sáu bó tre chờ trên cát gần, cái cào nằm ở mép cát.",
       "hint": "Chạm bó tre đang sáng để dựng lớp rào kế tiếp; chạm cái cào để dỡ hết. Kéo để đi vòng quanh vườn, phím mũi tên để xoay.",
-      "aligned": "Đây là khe hiếm hoi xuyên qua cả sáu lớp.",
+      "aligned": "Vẫn còn một đường đi qua cả sáu lớp trong mô phỏng. Nhiều lớp bảo vệ không có nghĩa rủi ro bằng không.",
       "layers": [
         {
           "id": "values",
-          "name": "Dạy giá trị",
-          "what": "Huấn luyện để AI hữu ích, trung thực, biết từ chối việc gây hại.",
+          "name": "Huấn luyện hành vi",
+          "what": "Huấn luyện AI hướng tới sự hữu ích, trung thực và từ chối các yêu cầu gây hại.",
           "station": 24
         },
         {
           "id": "tests",
-          "name": "Thử trước khi thả",
-          "what": "Bài thi soạn sẵn, người cố tình dụ AI và tổ chức độc lập cùng thử AI trước ngày phát hành."
+          "name": "Kiểm thử trước khi phát hành",
+          "what": "Kết hợp bộ bài đánh giá, kiểm thử đối kháng và đánh giá độc lập để tìm điểm yếu trước khi cho sử dụng rộng rãi."
         },
         {
           "id": "policy",
-          "name": "Mạnh tới đâu, rào tới đó",
-          "what": "AI mạnh tới ngưỡng nào thì phải có lớp bảo vệ tương ứng rồi mới làm tiếp.",
+          "name": "Bảo vệ theo mức năng lực",
+          "what": "Khi AI đạt ngưỡng năng lực có rủi ro cao hơn, nhà phát triển cần đáp ứng biện pháp bảo vệ tương ứng trước khi tiếp tục.",
           "fact": {
             "text": "Anthropic có Chính sách mở rộng có trách nhiệm (Responsible Scaling Policy) từ 09/2023; bản 3.4 hiệu lực từ 08/07/2026.",
             "asOf": "2026-10-15",
@@ -149,8 +157,8 @@
         },
         {
           "id": "gate",
-          "name": "Phát hành có rào",
-          "what": "AI quá giỏi ở một việc nguy hiểm thì chỉ trao cho người dùng đã được chọn.",
+          "name": "Giới hạn phạm vi phát hành",
+          "what": "Với năng lực có thể bị dùng vào việc nguy hiểm, nhà phát triển có thể giới hạn những đối tượng được truy cập.",
           "station": 19,
           "fact": {
             "text": "07/04/2026: Anthropic chỉ cho khoảng 50 tổ chức vận hành phần mềm hạ tầng dùng Claude Mythos Preview, để tìm và vá lỗ hổng.",
@@ -161,19 +169,19 @@
         },
         {
           "id": "rules",
-          "name": "Luật sử dụng & giám sát",
-          "what": "Điều khoản cấm, theo dõi lạm dụng, khoá tài khoản vi phạm.",
+          "name": "Quy định và theo dõi sử dụng",
+          "what": "Đặt điều khoản sử dụng, theo dõi dấu hiệu lạm dụng và xử lý tài khoản vi phạm.",
           "station": 26,
           "fact": {
-            "text": "08/10/2026: Anthropic cập nhật chính sách sử dụng, thêm luật về chiến dịch lừa đảo, tài khoản giả, bầu cử, vũ khí, giám sát; hiệu lực 12/11/2026.",
-            "asOf": "2026-10-15",
+            "text": "Cập nhật chính sách của Anthropic được công bố ngày 08/10 và có hiệu lực từ 12/11/2026. Khi đánh giá ví dụ, hãy đọc điều khoản đúng với hành vi và dịch vụ đang xét.",
+            "asOf": "2026-11-21",
             "source": "t37-usage"
           }
         },
         {
           "id": "law",
-          "name": "Luật nhà nước",
-          "what": "Nghĩa vụ pháp lý cho công ty làm AI, có cơ quan giám sát.",
+          "name": "Quy định pháp luật",
+          "what": "Pháp luật quy định nghĩa vụ của công ty phát triển hoặc cung cấp AI và cơ chế giám sát việc thực hiện.",
           "station": 30,
           "fact": {
             "text": "Ở EU, từ 02/08/2025, công ty làm AI đa năng phải có tài liệu kỹ thuật; AI đủ mạnh để gây rủi ro lớn còn phải đánh giá rủi ro và báo cáo sự cố.",
@@ -183,23 +191,23 @@
         }
       ],
       "insight": {
-        "text": "Lớp rào nào cũng có lỗ. Sáu lớp thủng ở chỗ khác nhau thì chỉ còn một khe hẹp lọt qua.",
+        "text": "Một biện pháp bảo vệ có thể bỏ sót tình huống mà biện pháp khác phát hiện được. Kết hợp nhiều lớp giúp giảm rủi ro, nhưng vẫn cần theo dõi sự cố và cải thiện các lớp còn yếu.",
         "asOf": "2026-10-15",
         "source": "t37-iasr"
       },
       "detail": {
-        "text": "Giới an toàn gọi đây là phòng thủ nhiều lớp. Báo cáo An toàn AI Quốc tế 2026 vẫn nói thẳng: biện pháp hiện nay chưa chặn được tác hại trong mọi tình huống.",
+        "text": "Cách kết hợp này thường được gọi là phòng thủ nhiều lớp. Báo cáo An toàn AI Quốc tế 2026 lưu ý rằng các biện pháp hiện có chưa ngăn được tác hại trong mọi tình huống.",
         "asOf": "2026-10-15",
         "source": "t37-iasr"
       }
     },
     "views": {
-      "label": "AI nguy hiểm tới đâu?",
+      "label": "Các cách đánh giá rủi ro của AI",
       "art": "Bạn đứng trên một hòn đá giữa hồ, ngang mặt nước, xoay một vòng. Mỗi phía một chân trời: phương bắc cột mây giông khổng lồ nhưng rất xa, phương đông khói bếp của làng ngay bờ bên kia, phương nam ráng bình minh sắp bùng, phương tây lối mòn men bờ vào đồng ruộng. Trước mỗi chân trời có một hòn đá biết nói đứng trong nước. Nghe đủ bốn, cảnh cuộn lại thành một hành tinh nhỏ: bốn chân trời cùng ôm một mặt hồ.",
-      "prompt": "Chạm hòn đá trước mặt để nghe",
-      "turn": "Kéo ngang để quay sang hòn đá kế bên",
-      "count": "Nghe đủ bốn phía ({n}/{total})",
-      "legend": "Bốn chân trời là bốn cách nhìn rủi ro AI. Càng xa: rủi ro càng muộn. Càng to: càng nặng.",
+      "prompt": "Chạm hòn đá trước mặt để đọc một quan điểm về rủi ro AI.",
+      "turn": "Kéo ngang để chuyển sang góc nhìn kế bên.",
+      "count": "Đã đọc {n}/{total} góc nhìn",
+      "legend": "Bốn hướng đại diện cho bốn quan điểm về AI. Khoảng cách và kích thước trong tranh không thể hiện thời điểm xảy ra hay xác suất của rủi ro.",
       "group": "Bốn góc nhìn về rủi ro AI",
       "stoneAria": "Góc nhìn: {who}",
       "hint": "Kéo ngang để xoay người, phím mũi tên trái phải để quay. Chạm một hòn đá, một chấm trên la bàn, hoặc bấm 1–4 (Bắc, Đông, Nam, Tây) để quay về phía đó.",
@@ -273,14 +281,14 @@
           }
         ],
         "common": {
-          "text": "Khi nghe ai nói về rủi ro AI, hỏi ba câu: rủi ro gì, bao giờ, bằng chứng đâu.",
+          "text": "Các ý kiến về AI có thể ưu tiên những rủi ro và thời điểm khác nhau. Hãy hỏi người nói đang lo điều gì, cho rằng nó xảy ra khi nào và dựa vào bằng chứng nào trước khi so sánh các quan điểm.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
       "detail": {
-        "text": "Bốn phe khác nhau ở hai chỗ: rủi ro nào nặng nhất, và nó đến lúc nào. Báo cáo An toàn AI Quốc tế 2026 gọi đây là thế khó về bằng chứng: hành động sớm dễ chọn sai, chờ đủ bằng chứng có thể đã muộn.",
+        "text": "Bốn quan điểm khác nhau ở việc ưu tiên rủi ro nào và đánh giá thời điểm của nó. Báo cáo An toàn AI Quốc tế 2026 nêu khó khăn về bằng chứng: hành động sớm có thể chọn sai biện pháp, nhưng chờ đến khi hoàn toàn chắc chắn cũng có thể bỏ lỡ thời điểm can thiệp.",
         "asOf": "2026-10-15",
         "source": "t37-iasr"
       }

@@ -62,6 +62,9 @@ export function sortScene(ctx: SceneCtx) {
   const cases = K.cases
   const still = ctx.reduced || ctx.quality === 'low'
   let idx = 0
+  let busy = false
+  let nextTimer = 0
+  ctx.onCleanup(() => clearTimeout(nextTimer))
   const count = [0, 0]
   const q = h('p', { class: 't26s-q' }, K.prompt)
   const slipText = h('p', { class: 't26s-text' }, cases[0].text)
@@ -122,6 +125,27 @@ export function sortScene(ctx: SceneCtx) {
       { x: 0.5, z: 0.3, w: tall ? 0.13 : 0.13, h: tall ? 0.34 : 0.5, art: (_w, hh) => stele(hh / 1.4, 2652) },
       { x: tall ? 0.95 : 0.86, z: 0.42, w: 0.2, h: tall ? 0.36 : 0.44, ring: false, shadow: 0.3, art: (_w, hh) => pine(0, 0, hh, 2649, -1) },
     ],
+  })
+  // CSS 3D can paint the basket above the world while dispatching its click to
+  // the world. Resolve only a genuine tap here; keyboard and direct button
+  // clicks keep their normal accessible path, and orbit/drag gestures do not select.
+  let tap: { id: number; x: number; y: number; moved: boolean } | null = null
+  frame.addEventListener('pointerdown', (e) => {
+    tap = e.isPrimary && e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false } : null
+  })
+  frame.addEventListener('pointermove', (e) => {
+    if (tap?.id === e.pointerId && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap.moved = true
+  })
+  frame.addEventListener('pointercancel', () => (tap = null))
+  frame.addEventListener('click', (e) => {
+    const gesture = tap
+    tap = null
+    if (!gesture || gesture.moved || e.detail === 0 || (e.target as Element).closest('.t26s-bin')) return
+    const hit = bins.findIndex((bin) => {
+      const r = bin.getBoundingClientRect()
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+    })
+    if (hit >= 0) choose(hit)
   })
   const place = () => {
     const H = ctx.art.clientHeight, Hs = stable(H)
@@ -184,7 +208,7 @@ export function sortScene(ctx: SceneCtx) {
   // drag the slip onto a basket
   let drag: { id: number; x: number; y: number; r: DOMRect[] } | null = null
   slip.addEventListener('pointerdown', (e) => {
-    if (idx >= cases.length) return
+    if (idx >= cases.length || busy) return
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, r: bins.map((b) => b.getBoundingClientRect()) }
     slip.setPointerCapture(e.pointerId)
     slip.classList.add('held')
@@ -207,7 +231,7 @@ export function sortScene(ctx: SceneCtx) {
   slip.addEventListener('pointercancel', drop)
 
   function choose(b: number) {
-    if (idx >= cases.length) return
+    if (idx >= cases.length || busy) return
     const c = cases[idx]
     const right = c.banned === (b === 0)
     if (!fb.hasAttribute('aria-live')) fb.setAttribute('aria-live', 'polite')
@@ -224,6 +248,7 @@ export function sortScene(ctx: SceneCtx) {
       return
     }
     ctx.chime('ok')
+    busy = true
     ctx.prompt(K.pill)
     // the reason lies on the sand under the basket that took the slip
     fb.replaceChildren(h('strong', null, K.right), ` — ${c.why}`)
@@ -241,6 +266,7 @@ export function sortScene(ctx: SceneCtx) {
     const a = slip.getBoundingClientRect(), t = box.getBoundingClientRect()
     const dx = t.left + t.width / 2 - (a.left + a.width / 2), dy = t.top + t.height * 0.2 - (a.top + a.height / 2)
     const next = () => {
+      busy = false
       if (idx < cases.length) {
         slipText.textContent = cases[idx].text
         flutter()
@@ -253,7 +279,10 @@ export function sortScene(ctx: SceneCtx) {
       }
     }
     slip.classList.add('gone')
-    if (still) return next()
+    if (still) {
+      nextTimer = window.setTimeout(next, 160)
+      return
+    }
     slip.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px, ${dy - 40}px) rotateX(50deg) scale(0.5)`, opacity: 1, offset: 0.6 }, { transform: `translate(${dx}px, ${dy}px) rotateX(80deg) scale(0.3)`, opacity: 0 }], { duration: 750, easing: 'ease-in' }).finished.then(() => idx <= cases.length && root.isConnected && next(), () => {})
   }
 }

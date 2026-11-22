@@ -184,7 +184,7 @@ export function vortexScene(ctx: SceneCtx) {
     RL = R = wide ? Math.min(W * 0.26, Hf * 0.43) : Math.min(W * 0.44, Hf * 0.3)
     CX = wide ? W * 0.44 : W * 0.5
     CYa = Hf * (wide ? 0.6 : 0.5)
-    CYb = H * (wide ? 0.6 : 0.31)
+    CYb = H * (wide ? 0.6 : 0.46)
     CY = boom < 0 ? CYa : CYb
     g = fit(cv, W, Hf, dpr)
     colours()
@@ -355,7 +355,7 @@ export function vortexScene(ctx: SceneCtx) {
     const kk = boom < 0 ? k : 1 - ease(post) * 0.4 // the swirl's strength
     elev = (50 - 28 * ease(boom < 0 ? k : 1) + 3 * ease(post)) * DEG
     CY = boom < 0 ? CYa : CY0 + (CYb - CY0) * ease(post)
-    const Z = 1 - (wide ? 0.08 : 0.32) * ease(post) // the camera pulls back to show the shore
+    const Z = 1 - (wide ? 0.08 : 0.12) * ease(post) // preserve the pond's presence on a narrow screen
     R = RL * Z
     sinE = Math.sin(elev)
     cosE = Math.cos(elev)

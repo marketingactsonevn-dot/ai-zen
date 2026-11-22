@@ -13,8 +13,8 @@
   --hemp: color-mix(in srgb, var(--lantern) 45%, var(--rock-lo));
   --sunlit: color-mix(in srgb, var(--lantern) 34%, transparent);
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: calc(-1 * var(--top));
   height: calc(100% + var(--top) + 24px);
   overflow: hidden;

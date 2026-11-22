@@ -3,8 +3,8 @@
 .t34p-front {
   position: absolute;
   top: 0;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   pointer-events: none;
   --step: 0;
 }
@@ -126,6 +126,15 @@
   transform: perspective(260px) rotateX(38deg);
   -webkit-line-clamp: 2;
   transition: opacity 0.4s;
+}
+/* at night the ink sinks into the dark stone: the carving catches the moon instead */
+:root[data-theme='dark'] .t34p .p2s-label {
+  color: color-mix(in srgb, var(--moon) 90%, var(--rock-hi));
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--umbra) 85%, transparent), 0 0 6px color-mix(in srgb, var(--umbra) 60%, transparent);
+}
+:root[data-theme='dark'] .t34p .p2s-slot {
+  color: color-mix(in srgb, var(--moon) 60%, transparent);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--umbra) 70%, transparent);
 }
 .t34p .p2s-key {
   display: none; /* the number keys still work (aria says so); printed beside the hollows' numbers they misled */

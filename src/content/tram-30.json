@@ -1,88 +1,97 @@
 {
   "id": 30,
-  "kicker": "Vườn có cổng — ai giữ chìa khoá? Tức là: ai quyết định bạn được dùng AI thế nào.",
-  "summary": "Ai được dùng model, model học từ dữ liệu của ai, và bạn phải dán nhãn gì: hãng, toà án và luật mỗi nước đang cùng quyết định.",
-  "newsTags": ["luat-ai", "ban-quyen"],
+  "kicker": "Ai quyết định bạn được truy cập, sửa đổi và sử dụng một mô hình AI như thế nào? Hãy phân biệt quyền dùng dịch vụ, giấy phép mô hình, bản quyền dữ liệu và quy định pháp luật.",
+  "summary": "Trước khi dùng AI, cần tách ba câu hỏi: mình được sử dụng mô hình trong phạm vi nào, dữ liệu huấn luyện liên quan đến quyền của ai, và hoạt động của mình phải tuân theo quy định nào.",
+  "newsTags": [
+    "luat-ai",
+    "ban-quyen"
+  ],
   "quiz": {
-    "q": "Một model “mở trọng số” nghĩa là gì?",
+    "q": "Khi một mô hình được phát hành theo cách “mở trọng số”, người dùng được cung cấp điều gì?",
     "options": [
-      "Mọi thứ đều công khai, kể cả dữ liệu đã dùng để dạy model",
-      "Tải được phần model đã học về máy để tự chạy, tự dạy thêm",
-      "Ai cũng được sửa model ngay trên máy chủ của hãng làm ra nó",
-      "Dùng thế nào cũng được, không cần đọc hay theo giấy phép nào"
+      "Toàn bộ dữ liệu đã dùng để huấn luyện mô hình đều được công khai",
+      "Có thể tải các trọng số đã huấn luyện về tự chạy, theo điều kiện giấy phép",
+      "Có quyền sửa mô hình ngay trên máy chủ của nhà cung cấp",
+      "Có quyền sử dụng theo bất kỳ cách nào mà không cần đọc giấy phép"
     ],
     "answer": 1,
-    "explain": "Mở trọng số là cho tải “bộ não” đã học. Dữ liệu dạy model thường không kèm theo, và giấy phép vẫn quy định bạn được dùng ra sao."
+    "explain": "Trọng số là những giá trị số mô hình đã học trong quá trình huấn luyện. Mở trọng số cho phép tải phần này về để tự vận hành theo giấy phép; nó không đồng nghĩa toàn bộ dữ liệu huấn luyện được công khai hoặc mọi cách sử dụng đều được phép.",
+    "wrongExplain": [
+      "Trọng số và dữ liệu huấn luyện là hai thứ khác nhau. Công khai trọng số không tự động kéo theo việc công khai các dữ liệu đã dùng để tạo ra chúng.",
+      "Trọng số là những giá trị số mô hình đã học trong quá trình huấn luyện. Mở trọng số cho phép tải phần này về để tự vận hành theo giấy phép; nó không đồng nghĩa toàn bộ dữ liệu huấn luyện được công khai hoặc mọi cách sử dụng đều được phép.",
+      "Mở trọng số cho phép tải một bản về sử dụng theo điều kiện của nó, không trao quyền sửa trực tiếp hệ thống mà nhà cung cấp đang vận hành.",
+      "Giấy phép vẫn quy định các quyền và điều kiện sử dụng. Có thể tải công khai không có nghĩa được dùng theo mọi cách."
+    ]
   },
   "scenes": {
     "gate": {
-      "label": "Vườn có tường, vườn mở",
+      "label": "Dịch vụ đóng và mô hình mở trọng số",
       "art": "Một mâm sơn mài đen đứng giữa mặt nước dưới vầng trăng; trên mâm là đảo rêu tròn chia đôi. Nửa này là vườn sau bức tường vôi, chỉ có ô cửa sổ sáng đưa ra từng cành hoa: bạn chỉ dùng model qua app của hãng. Nửa kia là vườn cổng tre mở toang, cây non trong chậu mang đi được, đá bước băng qua nước tới những ngôi nhà ở bờ xa: bạn tải model về máy mình. Bốn đèn đá quanh vành mâm, mỗi đèn một điều được và mất.",
-      "closed": "Vườn có tường · model đóng (chỉ dùng qua app của hãng)",
-      "open": "Vườn mở · model mở (tải về máy được)",
-      "toggleAria": "Đổi giữa vườn có tường và vườn mở",
-      "tradeoffLabel": "Được gì, mất gì",
+      "closed": "Mô hình đóng: truy cập qua dịch vụ của nhà cung cấp",
+      "open": "Mở trọng số: tải về tự chạy trong phạm vi giấy phép",
+      "toggleAria": "Chuyển giữa mô hình đóng và mô hình mở trọng số để so sánh cách sử dụng",
+      "tradeoffLabel": "So sánh quyền sử dụng và trách nhiệm",
       "tradeoffs": [
         {
           "id": "freedom",
-          "name": "Tự do",
-          "closed": "Dùng theo luật của hãng; không chỉnh được bên trong.",
-          "open": "Tải về, dạy thêm, chạy ở đâu tuỳ bạn."
+          "name": "Quyền chủ động",
+          "closed": "Bạn sử dụng các chức năng nhà cung cấp cho phép; không tự sửa phần mô hình đang chạy bên trong dịch vụ.",
+          "open": "Bạn có thể tải về, tự chạy hoặc huấn luyện thêm trong phạm vi giấy phép của mô hình cho phép."
         },
         {
           "id": "cost",
           "name": "Chi phí",
-          "closed": "Trả theo lượt hoặc theo gói; không cần máy mạnh.",
-          "open": "Không trả theo lượt, nhưng tự lo máy, điện và công vận hành."
+          "closed": "Nhà cung cấp vận hành phần tính toán. Bạn thường trả theo gói hoặc mức sử dụng, thay vì phải tự trang bị máy đủ mạnh.",
+          "open": "Bạn tự lo phần cứng, điện và việc vận hành. Tải được mô hình không có nghĩa tổng chi phí sử dụng bằng không."
         },
         {
           "id": "privacy",
-          "name": "Riêng tư",
-          "closed": "Dữ liệu của bạn đi qua máy chủ của hãng.",
-          "open": "Chạy trên máy mình thì dữ liệu không rời khỏi máy."
+          "name": "Dữ liệu riêng tư",
+          "closed": "Nội dung gửi vào dịch vụ được xử lý qua hạ tầng của nhà cung cấp; cần xem chính sách lưu trữ và sử dụng dữ liệu.",
+          "open": "Nếu toàn bộ việc xử lý diễn ra trên máy của bạn, dữ liệu có thể được giữ tại đó. Cần phân biệt chạy cục bộ với các chức năng vẫn gọi dịch vụ bên ngoài."
         },
         {
           "id": "misuse",
           "name": "Rủi ro lạm dụng",
-          "closed": "Hãng có thể chặn yêu cầu xấu, khoá tài khoản vi phạm.",
-          "open": "Đã phát hành thì không thu hồi được; người khác có thể gỡ rào an toàn."
+          "closed": "Nhà cung cấp có thể kiểm soát truy cập, chặn yêu cầu và khoá tài khoản vi phạm điều kiện dịch vụ.",
+          "open": "Khi trọng số đã được sao chép ra ngoài, bên phát hành khó thu hồi toàn bộ các bản. Người khác cũng có thể chỉnh sửa hoặc gỡ các lớp hạn chế an toàn."
         }
       ],
       "insight": {
-        "text": "Vườn tường chỉ đưa cành qua cửa sổ: bạn dùng model qua app của hãng. Vườn mở cho mang cây về: tải model về máy.",
+        "text": "Mô hình đóng được dùng qua dịch vụ do nhà cung cấp kiểm soát. Mô hình mở trọng số có thể được tải về để tự vận hành theo giấy phép. Cả hai cách đều có điều kiện sử dụng; một dịch vụ còn có thể chỉ cho nhóm khách hàng đã được duyệt truy cập.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "“Mở trọng số” nghĩa là hãng cho tải phần model đã học. Ví dụ 08/2025, OpenAI phát hành gpt-oss, dùng được cả cho kinh doanh (giấy phép Apache 2.0); bản nhỏ chạy trên máy 16 GB.",
+        "text": "Trọng số là các giá trị số mô hình học được khi huấn luyện, không phải toàn bộ dữ liệu huấn luyện. Ví dụ được dẫn: tháng 08/2025, OpenAI phát hành gpt-oss theo giấy phép Apache 2.0, cho phép sử dụng thương mại; bản nhỏ có thể chạy trên máy có 16 GB bộ nhớ.",
         "asOf": "2026-10-15",
         "source": "t30-gpt-oss",
         "claimBy": "OpenAI"
       },
-      "caveat": "Dữ liệu đã dạy model thường vẫn giữ kín. Chỗ tải model: trạm 31.",
+      "caveat": "Dữ liệu huấn luyện thường không đi kèm trọng số được tải về. Trạm 31 giới thiệu cách tìm và đọc thông tin về một mô hình.",
       "prompts": [
-        "Kéo ngang để xoay mâm, xem vườn bên kia",
-        "Thắp đèn để so hai vườn"
+        "Kéo ngang để so sánh dùng mô hình qua dịch vụ với tải trọng số về tự chạy.",
+        "Chạm từng đèn để đọc sự khác nhau về quyền chủ động, chi phí, dữ liệu và khả năng kiểm soát lạm dụng."
       ],
-      "closedShort": "Vườn tường",
-      "openShort": "Vườn mở",
-      "lampTpl": "Đèn {n}/{total}"
+      "closedShort": "Mô hình đóng",
+      "openShort": "Mở trọng số",
+      "lampTpl": "Tiêu chí {n}/{total}"
     },
     "fence": {
-      "label": "Model có rào",
+      "label": "Vì sao có mô hình giới hạn truy cập?",
       "art": "Đêm, nhìn thấp ngang mặt đất: một ngọn đèn trắng lạnh, tức model, giữa khu rào cọc tre buộc dây gai; mỗi cọc đổ một bóng dài toả về phía người xem. Phía sau, bức tường thành dài, tức phần mềm, lùi vào sương; chỗ chùm sáng chạm tường lộ những vết nứt viền son: lỗ hổng. Hai người gác cầm đèn lồng đóng ấn đứng ở cổng.",
-      "gate": "Mở cổng",
-      "gateAria": "Thử mở cổng rào: xem ai được vào và vì sao",
-      "lampAria": "Xoay ngọn đèn (model) soi tường thành (phần mềm): mũi tên trái, phải",
-      "denied": "Cổng chỉ mở cho người vá lỗi phần mềm đã được thẩm định.",
-      "group": "Hai khu rào năm 2026",
+      "gate": "Xem điều kiện truy cập",
+      "gateAria": "Mở thông tin tại cổng để xem nhóm nào được phép truy cập mô hình và lý do giới hạn",
+      "lampAria": "Dùng mũi tên trái hoặc phải để xoay đèn, minh hoạ việc mô hình tìm lỗ hổng trong phần mềm",
+      "denied": "Trong ví dụ này, quyền truy cập chỉ dành cho các bên tìm và vá lỗi phần mềm đã được thẩm định.",
+      "group": "Hai chương trình giới hạn truy cập năm 2026",
       "cases": [
         {
           "id": "mythos",
           "name": "Anthropic · Mythos Preview",
           "fact": {
-            "text": "04/2026: Anthropic chỉ trao Mythos Preview cho các tổ chức tìm và vá lỗ hổng phần mềm, không định phát hành rộng.",
+            "text": "Tháng 04/2026, Anthropic giới thiệu Mythos Preview cho các tổ chức tìm và vá lỗ hổng phần mềm, đồng thời cho biết không có kế hoạch phát hành rộng rãi.",
             "asOf": "2026-10-15",
             "source": "t30-glasswing"
           }
@@ -91,43 +100,43 @@
           "id": "fairwind",
           "name": "Google · Fairwind",
           "fact": {
-            "text": "09/2026: Google lập chương trình Fairwind, chỉ trao model an ninh mạng mạnh nhất cho người vá lỗi đã được thẩm định.",
+            "text": "Tháng 09/2026, Google công bố chương trình Fairwind, giới hạn quyền dùng các mô hình an ninh mạng mạnh nhất cho những bên phòng vệ đã được thẩm định.",
             "asOf": "2026-10-15",
             "source": "t30-fairwind"
           }
         }
       ],
-      "whyLabel": "Vì sao rào?",
+      "whyLabel": "Lý do được công bố",
       "why": {
-        "text": "Model này tìm lỗ hổng phần mềm giỏi hơn hầu hết chuyên gia (Anthropic tự nói). Trao rộng thì kẻ tấn công cũng dùng được.",
+        "text": "Anthropic cho rằng mô hình của mình tìm lỗ hổng phần mềm tốt hơn hầu hết chuyên gia. Đây là đánh giá do công ty tự công bố. Một công cụ tìm lỗi mạnh cũng có thể bị kẻ tấn công sử dụng, nên quyền truy cập được giới hạn.",
         "asOf": "2026-10-15",
         "source": "t30-glasswing",
         "claimBy": "Anthropic"
       },
       "insight": {
-        "text": "Đèn là model, vết nứt là lỗ hổng phần mềm. Soi giỏi quá, nên hãng chỉ trao đèn cho người vá lỗi đã thẩm định.",
+        "text": "Khả năng tìm lỗ hổng có thể phục vụ cả người sửa lỗi lẫn người muốn tấn công. Các hãng trong ví dụ chọn giới hạn người được truy cập; cách làm đó không tự chứng minh mọi tuyên bố của hãng về năng lực mô hình là đúng.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "Năm 2026, Anthropic (Mythos Preview) và Google (Fairwind) đều làm vậy. Câu hỏi còn mở: ai chọn người được vào rào, và ai kiểm chứng điều hãng tự nói về model?",
+        "text": "Các thông báo năm 2026 về Mythos Preview và Fairwind đặt ra hai câu hỏi riêng: ai quyết định bên nào đủ điều kiện truy cập, và ai kiểm chứng năng lực mà nhà cung cấp công bố?",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "prompts": [
-        "Chạm cổng rào",
-        "Chạm đèn của hai người gác",
-        "Xoay đèn soi tường thành"
+        "Chạm cổng để đọc vì sao một số mô hình an ninh mạng chỉ dành cho nhóm đã được thẩm định.",
+        "Chạm đèn của từng người gác để đọc hai chương trình giới hạn truy cập.",
+        "Xoay đèn để tìm các vết nứt. Đèn đại diện cho mô hình, còn vết nứt đại diện cho lỗ hổng phần mềm."
       ],
-      "crackTpl": "Vết nứt {n}/{total}"
+      "crackTpl": "Đã tìm {n}/{total} lỗ hổng minh hoạ"
     },
     "laws": {
-      "label": "Thuỷ triều luật lệ",
+      "label": "Các mốc quy định về AI",
       "art": "Nhìn từ biển đêm vào bãi: bốn trụ đá to bằng nhau đứng ngang hàng, tên khắc phía trên: EU, Trung Quốc, Mỹ, Việt Nam; lúc đầu chân trụ còn ngập sóng. Kéo trăng theo cung chấm mực trên trời (có vạch năm 2024, 2025, 2026, Hôm nay): nước rút về phía người xem, luật nơi nào có hiệu lực thì trụ nơi ấy lộ thêm một khấc, chữ khắc ngay dưới chân trụ. Khấc rủi ro cao của EU trượt xuống hạn mới; trụ Mỹ nứt dọc; trụ Trung Quốc và Việt Nam có ấn nhãn; trụ Việt Nam còn ướt.",
-      "prompt": "Kéo trăng qua các năm, xem luật mỗi nơi trồi lên",
-      "sliderAria": "Kéo vầng trăng qua các năm, xem các mốc luật AI của từng nơi",
+      "prompt": "Kéo hình mặt trăng tới từng mốc để đọc nơi áp dụng, yêu cầu và thời điểm. Vị trí các vạch thể hiện thời gian, không xếp hạng mức độ nghiêm ngặt.",
+      "sliderAria": "Chọn mốc quy định về AI của từng nơi bằng cách kéo hình mặt trăng trên dòng thời gian; các vạch không biểu thị mức độ nghiêm ngặt",
       "places": [
         {
           "id": "eu",
@@ -157,12 +166,12 @@
       ],
       "notches": [
         "EU · 2024 có hiệu lực",
-        "EU · 2025 cấm chấm điểm công dân",
-        "Trung Quốc · 09/2025 buộc dán nhãn",
+        "EU · 2025 bắt đầu áp dụng một số lệnh cấm",
+        "Trung Quốc · 09/2025 yêu cầu nhãn nội dung AI",
         "Việt Nam · 12/2025 có luật AI",
-        "Mỹ · 12/2025 liên bang kiện luật bang",
-        "Việt Nam · 05/2026 buộc gắn dấu nội dung AI",
-        "EU · AI rủi ro cao lùi tới 12/2027"
+        "Mỹ · 12/2025 thách thức một số luật cấp bang",
+        "Việt Nam · 05/2026 quy định dấu nhận biết nội dung AI",
+        "EU · Hạn khác nhau theo nhóm hệ thống"
       ],
       "tide": {
         "milestones": [
@@ -170,7 +179,7 @@
             "date": "2024-08-01",
             "label": "EU: Đạo luật AI có hiệu lực",
             "fact": {
-              "text": "Đạo luật AI của EU (AI Act) có hiệu lực, áp dụng dần theo mức rủi ro của từng loại ứng dụng; ví dụ AI dùng để tuyển người hay xét cho vay thuộc nhóm rủi ro cao.",
+              "text": "Đạo luật AI của EU bắt đầu có hiệu lực, với các nghĩa vụ được áp dụng theo từng giai đoạn và mức rủi ro. Những ứng dụng như AI phục vụ tuyển dụng hoặc đánh giá cho vay được nêu trong nhóm rủi ro cao.",
               "asOf": "2026-10-15",
               "source": "t30-eu-aiact"
             }
@@ -179,7 +188,7 @@
             "date": "2025-02-02",
             "label": "EU: cấm một số ứng dụng",
             "fact": {
-              "text": "Lệnh cấm ở EU bắt đầu áp dụng cho các ứng dụng AI rủi ro không chấp nhận được, như chấm điểm hành vi công dân.",
+              "text": "Tại mốc này, EU bắt đầu áp dụng lệnh cấm với một số cách sử dụng AI được xem là có rủi ro không chấp nhận được, trong đó có các hình thức chấm điểm hành vi công dân thuộc phạm vi cấm.",
               "asOf": "2026-10-15",
               "source": "t30-eu-aiact"
             }
@@ -188,7 +197,7 @@
             "date": "2025-09-01",
             "label": "Trung Quốc: dán nhãn nội dung AI",
             "fact": {
-              "text": "Trung Quốc bắt buộc dán nhãn nội dung do AI tạo: nhãn nhìn thấy được và nhãn ẩn trong dữ liệu của tệp.",
+              "text": "Trung Quốc yêu cầu nhận diện nội dung do AI tạo bằng cả nhãn người dùng có thể thấy và thông tin nhận diện được lưu trong dữ liệu của tệp.",
               "asOf": "2026-10-15",
               "source": "t30-china-label"
             }
@@ -197,16 +206,17 @@
             "date": "2025-12-10",
             "label": "Việt Nam: Luật Trí tuệ nhân tạo",
             "fact": {
-              "text": "Quốc hội thông qua Luật Trí tuệ nhân tạo: 35 điều, quản lý theo mức rủi ro, có hiệu lực từ 01/03/2026.",
-              "asOf": "2026-10-15",
-              "source": "t30-vn-law"
+              "text": "Quốc hội thông qua Luật Trí tuệ nhân tạo số 134/2025/QH15 ngày 10/12/2025. Luật có hiệu lực từ 01/03/2026.",
+              "asOf": "2026-11-21",
+              "source": "t30-vn-law",
+              "kind": "fact"
             }
           },
           {
             "date": "2025-12-11",
             "label": "Mỹ: sắc lệnh về luật các bang",
             "fact": {
-              "text": "12/2025: Tổng thống Mỹ lập nhóm luật sư liên bang để thách thức những luật AI của các bang mà ông cho là cản trở doanh nghiệp.",
+              "text": "Tháng 12/2025, Tổng thống Mỹ ban hành sắc lệnh lập nhóm luật sư liên bang để thách thức các luật AI cấp bang mà chính quyền cho là cản trở doanh nghiệp.",
               "asOf": "2026-10-15",
               "source": "t30-us-eo"
             }
@@ -215,18 +225,20 @@
             "date": "2026-05-01",
             "label": "Việt Nam: nghị định hướng dẫn",
             "fact": {
-              "text": "Nghị định 142/2026 có hiệu lực: chia AI thành ba mức rủi ro, buộc gắn dấu nhận biết cho ảnh, âm thanh, video do AI tạo.",
-              "asOf": "2026-10-15",
-              "source": "t30-vn-decree"
+              "text": "Nghị định 142/2026/NĐ-CP quy định chi tiết việc thi hành Luật Trí tuệ nhân tạo. Chính phủ ban hành ngày 30/04, có hiệu lực từ 01/05/2026.",
+              "asOf": "2026-11-21",
+              "source": "t30-vn-decree",
+              "kind": "fact"
             }
           },
           {
             "date": "2026-07-27",
             "label": "EU: lùi hạn rủi ro cao",
             "fact": {
-              "text": "EU sửa luật (gói sửa đổi tên Omnibus): lùi quy định cho AI rủi ro cao tới 02/12/2027, riêng AI gắn trong sản phẩm tới 02/08/2028.",
-              "asOf": "2026-10-15",
-              "source": "t30-eu-omnibus"
+              "text": "Theo Điều 113 của văn bản hợp nhất EU, mốc áp dụng đối với nhóm Điều 6(2), Phụ lục III là 02/12/2027. Với Điều 6(1), Phụ lục I, mốc liên quan là 02/08/2028. Cần xác định nhóm hệ thống trước khi dùng mốc thời gian.",
+              "asOf": "2026-11-21",
+              "source": "t30-eu-omnibus",
+              "kind": "fact"
             },
             "compare": {
               "before": "02/08/2026",
@@ -237,39 +249,41 @@
           }
         ],
         "horizon": {
-          "text": "Luật AI sẽ còn được viết lại khi công nghệ đổi; hạn chót hôm nay chưa chắc là hạn chót ngày mai.",
+          "text": "Quy định và thời hạn áp dụng có thể tiếp tục thay đổi khi pháp luật được sửa đổi. Dòng thời gian này cần được đọc cùng ngày cập nhật và nguồn gốc, không được xem là bản tra cứu luôn đúng ở mọi thời điểm.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "prediction"
         }
       },
       "insight": {
-        "text": "EU xếp AI theo mức rủi ro, Trung Quốc và Việt Nam buộc dán nhãn, Mỹ còn giằng co giữa liên bang và bang.",
+        "text": "Mỗi nơi có cách quản lý và lịch áp dụng khác nhau: phân loại rủi ro, yêu cầu nhận diện nội dung, hoặc phân chia thẩm quyền giữa các cấp chính quyền. Khi áp dụng vào công việc, cần xác định đúng nơi, loại hoạt động và văn bản có hiệu lực; giấy phép của mô hình là một lớp điều kiện riêng.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "Theo phân tích của hãng luật Tilleke & Gibbins (06/2026), danh sách hệ thống AI rủi ro cao của Việt Nam vẫn đang chờ Thủ tướng ban hành.",
-        "asOf": "2026-10-15",
-        "source": "t30-vn-decree"
+        "text": "Quyết định 33/2026/QĐ-TTg ban hành Danh mục hệ thống trí tuệ nhân tạo có rủi ro cao của Việt Nam ngày 30/06/2026, có hiệu lực ngày 15/08/2026. Xem phụ lục để đối chiếu mục đích sử dụng cụ thể.",
+        "asOf": "2026-11-21",
+        "source": "t30-vn-list",
+        "kind": "fact"
       },
       "board": {
-        "text": "Làm nội dung ở Việt Nam: ảnh, âm thanh, video do AI tạo phải gắn dấu nhận biết (Nghị định 142/2026).",
-        "asOf": "2026-10-15",
-        "source": "t30-vn-decree"
+        "text": "Khi áp dụng tại Việt Nam, đối chiếu Luật 134/2025/QH15, Nghị định 142/2026/NĐ-CP và văn bản hướng dẫn cho loại hệ thống đang xét.",
+        "asOf": "2026-11-21",
+        "source": "t30-vn-decree",
+        "kind": "fact"
       }
     },
     "copyright": {
-      "label": "Dữ liệu dạy AI lấy của ai",
+      "label": "Bản quyền dữ liệu huấn luyện",
       "art": "Ngang mép một hồ trăng: chiếc cần múc nước vắt chéo khung, gàu treo ở đầu sào trên mặt hồ. Hồ không in bầu trời mà in cả một thư viện: trang sách, tranh cuộn, bản nhạc trôi dưới nước như cá, tức dữ liệu để dạy AI. Bốn hòn đá lớn đứng trên bờ gần, mỗi hòn nhìn chiếc gàu dữ liệu theo một cách.",
-      "sweepAria": "Kéo cần múc nước: nhúng gàu xuống hồ rồi nhấc lên",
+      "sweepAria": "Kéo cần để hạ gàu xuống hồ rồi nhấc lên, minh hoạ việc thu thập dữ liệu huấn luyện",
       "perspectives": {
         "stones": [
           {
             "who": "Người sáng tạo",
             "view": {
-              "text": "10/2024: hàng chục nghìn nghệ sĩ, nhà văn ký tuyên bố: lấy tác phẩm không xin phép để dạy AI là bất công.",
+              "text": "Tháng 10/2024, hàng chục nghìn nghệ sĩ và nhà văn ký tuyên bố phản đối việc dùng tác phẩm để huấn luyện AI mà không được cho phép. Đây là lập trường của những người ký tuyên bố.",
               "asOf": "2026-10-15",
               "source": "t30-statement",
               "kind": "opinion"
@@ -278,7 +292,7 @@
           {
             "who": "Công ty AI",
             "view": {
-              "text": "OpenAI (01/2024): dạy AI bằng tài liệu công khai trên mạng là “sử dụng hợp lý”, tức được dùng không cần xin phép theo luật Mỹ; ai không muốn thì có thể xin rút.",
+              "text": "Tháng 01/2024, OpenAI lập luận rằng dùng tài liệu công khai trên mạng để huấn luyện AI thuộc phạm vi “sử dụng hợp lý” theo luật Mỹ, và nêu cơ chế từ chối sử dụng dữ liệu. Đây là lập luận của công ty, không phải kết luận rằng mọi dữ liệu công khai đều được tự do sử dụng.",
               "asOf": "2026-10-15",
               "source": "t30-openai-journalism",
               "kind": "opinion",
@@ -288,7 +302,7 @@
           {
             "who": "Toà án Mỹ",
             "view": {
-              "text": "06/2025, một thẩm phán Mỹ: dạy AI bằng sách mua hợp pháp là sử dụng hợp lý; tải sách lậu để lập thư viện thì không.",
+              "text": "Trong phán quyết tháng 06/2025 được dẫn, một toà cấp quận ở Mỹ xem việc huấn luyện bằng sách mua hợp pháp là sử dụng hợp lý, nhưng không chấp nhận việc tải sách lậu để xây thư viện. Phán quyết cần được hiểu trong phạm vi vụ án đó.",
               "asOf": "2026-10-15",
               "source": "t30-bartz-ruling"
             }
@@ -296,35 +310,35 @@
           {
             "who": "Nhà làm luật",
             "view": {
-              "text": "EU buộc hãng làm model dùng chung cho nhiều việc phải tôn trọng bản quyền và công bố tóm tắt dữ liệu đã dùng.",
+              "text": "Theo quy định EU được dẫn, bên cung cấp mô hình AI dùng chung phải tôn trọng bản quyền và công bố bản tóm tắt về dữ liệu đã sử dụng để huấn luyện.",
               "asOf": "2026-10-15",
               "source": "t30-eu-aiact"
             }
           }
         ],
         "common": {
-          "text": "Dữ liệu trong gàu có giá. Chưa ngã ngũ: AI phải xin phép và trả tiền cho người làm ra nó tới đâu.",
+          "text": "Tranh chấp về dữ liệu huấn luyện vẫn được xem xét theo từng vụ việc và hệ thống pháp luật. Không thể lấy một lập luận của công ty hoặc một phán quyết để kết luận rằng mọi cách huấn luyện AI đều hợp pháp, hoặc đều bị cấm.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
-      "casesLabel": "Hồ sơ toà án",
+      "casesLabel": "Các vụ việc được dẫn tại Mỹ",
       "cases": [
         {
-          "text": "07/2026: Anthropic trả 1,5 tỷ USD, khoảng 3.000 USD mỗi cuốn, cho tác giả có sách bị tải lậu để dạy AI.",
+          "text": "Theo hồ sơ được dẫn, tháng 07/2026 toà án phê duyệt thoả thuận Anthropic trả 1,5 tỷ USD, tương đương khoảng 3.000 USD mỗi cuốn, cho các tác giả có sách bị tải lậu để huấn luyện AI.",
           "asOf": "2026-10-15",
           "source": "t30-bartz-settlement"
         }
       ],
       "insight": {
-        "text": "09/2026: toà phúc thẩm Mỹ phán: Ross, một công ty AI luật, chép ghi chú pháp lý của Westlaw để dạy AI là không được phép.",
+        "text": "Theo phán quyết phúc thẩm tại Mỹ được dẫn ở mốc 09/2026, việc công ty AI pháp lý Ross sao chép ghi chú pháp lý của Westlaw để huấn luyện AI không được chấp nhận. Kết luận này thuộc vụ việc cụ thể, không thay cho đánh giá mọi dữ liệu huấn luyện.",
         "asOf": "2026-10-15",
         "source": "t30-ross-appeal"
       },
       "prompts": [
-        "Kéo cần múc dữ liệu từ hồ lên",
-        "Chạm từng hòn đá: mỗi người nhìn gàu một kiểu"
+        "Kéo cần để múc nước, minh hoạ việc lấy dữ liệu cho huấn luyện AI.",
+        "Chạm từng hòn đá để đọc quan điểm của người sáng tạo, công ty AI, toà án và nhà làm luật."
       ]
     }
   },
@@ -355,11 +369,9 @@
       "note": "Mốc: hiệu lực 01/08/2024; lệnh cấm từ 02/02/2025; nghĩa vụ cho model đa dụng (gồm chính sách bản quyền, tóm tắt dữ liệu huấn luyện) từ 02/08/2025."
     },
     "t30-eu-omnibus": {
-      "title": "Digital Omnibus on AI has been published (Regulation (EU) 2026/1744)",
-      "publisher": "Cuatrecasas",
-      "date": "2026-07-24",
-      "url": "https://www.cuatrecasas.com/en/spain/intellectual-property/art/digital-omnibus-ai-has-been-published",
-      "note": "Công báo EU 24/07/2026, hiệu lực sau ba ngày."
+      "title": "Regulation (EU) 2024/1689 · consolidated text, Article 113",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng"
     },
     "t30-china-label": {
       "title": "China’s AI Labeling Measures and Mandatory National Standards Take Effect September 1",
@@ -368,18 +380,14 @@
       "url": "https://www.loeb.com/en/insights/publications/2025/03/chinas-ai-labeling-measures-and-mandatory-national-standards-take-effect-september-1"
     },
     "t30-vn-law": {
-      "title": "National Assembly approves Vietnam’s first AI law",
-      "publisher": "VnEconomy",
-      "date": "2025-12-11",
-      "url": "https://en.vneconomy.vn/national-assembly-approves-vietnams-first-ai-law.htm",
-      "note": "Luật số 134/2025/QH15, thông qua chiều 10/12/2025 với 429/434 đại biểu tán thành."
+      "title": "Luật 134/2025/QH15",
+      "publisher": "Quốc hội Việt Nam",
+      "url": "https://vanban.chinhphu.vn/?docid=216334&pageid=27160&typegroupid=3"
     },
     "t30-vn-decree": {
-      "title": "Vietnam Takes Major Step in AI Governance with New Guiding Decree (Nghị định 142/2026/NĐ-CP)",
-      "publisher": "Tilleke & Gibbins",
-      "date": "2026-06-05",
-      "url": "https://www.tilleke.com/insights/vietnam-takes-major-step-in-ai-governance-with-new-guiding-decree/",
-      "note": "Nghị định ban hành 30/04/2026, hiệu lực 01/05/2026. Tình trạng “còn chờ” là tại thời điểm bài viết."
+      "title": "Nghị định 142/2026/NĐ-CP",
+      "publisher": "Chính phủ Việt Nam",
+      "url": "https://vanban.chinhphu.vn/?docid=218029&orggroupid=2&pageid=27160"
     },
     "t30-us-eo": {
       "title": "Executive Order 14365 — Ensuring a National Policy Framework for Artificial Intelligence",
@@ -427,6 +435,11 @@
       "publisher": "U.S. Copyright Office",
       "date": "2025-01-29",
       "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf"
+    },
+    "t30-vn-list": {
+      "title": "Quyết định 33/2026/QĐ-TTg",
+      "publisher": "Thủ tướng Chính phủ Việt Nam",
+      "url": "https://vanban.chinhphu.vn/?docid=218658&pageid=27160"
     }
   }
 }

@@ -38,10 +38,9 @@ export function layersScene(ctx: SceneCtx) {
   // ── the record column on the right: the sentence, what the marks are, a rule with a notch per band (level with it on
   // the block), and each band's reading written beside its notch as the pebble passes it; they stay
   const reads = K.stages.map((st) => h('div', { class: 'g8y3-read' }, h('span', { class: 'g8y3-at' }, st.at), h('p', null, st.reads)))
-  const notches = K.stages.map(() => h('i', { class: 'g8y3-notch' }))
-  const rule = h('div', { class: 'g8y3-rule', 'aria-hidden': 'true' }, h('i', { class: 'g8y3-run' }), ...notches)
-  const col = h('div', { class: 'g8y3-col' }, rule, ...reads)
-  const head = h('div', { class: 'g8y3-head' }, h('p', { class: 'g8y3-sentence' }, K.sentence), h('p', { class: 'g8y3-cap' }, h('b', null, K.slider), ' · ', K.ruler))
+  const col = h('div', { class: 'g8y3-col', 'aria-live': 'polite' }, ...reads)
+  const intro = h('p', { class: 'g8y3-intro' }, K.prompt)
+  const head = h('div', { class: 'g8y3-head' }, h('p', { class: 'g8y3-sentence' }, K.sentence), h('p', { class: 'g8y3-cap' }, K.ruler))
   const ink = s('g', { class: 'g8y2-ink' })
   const pebble = h('div', {
     class: 'g8y2-pebble', role: 'slider', tabindex: '0', 'aria-label': K.sliderAria,
@@ -50,7 +49,7 @@ export function layersScene(ctx: SceneCtx) {
   const world = h('div', { class: 'g8y2-world' }, back, inner, earthL, earthR, front, groundL, groundR, top, pebble, dust, veil)
   const view = h('div', { class: 'g8y2-view' }, world)
   // the sentence of slide 2, so this slide reads on its own (whose “nó” is it?)
-  const root = h('div', { class: 'g8y2 g8y3' }, h('p', { class: 'visually-hidden' }, K.art), sky, view, col, head)
+  const root = h('div', { class: 'g8y2 g8y3' }, h('p', { class: 'visually-hidden' }, K.art), sky, view, h('section', { class: 'g8y3-reader', 'aria-label': K.slider }, head, intro, col))
   ctx.art.append(root)
   ctx.prompt(K.prompt)
   // H1 on the pebble (it leans down, the way to drag); H7: still for 6 s, it dips 8 px and floats back
@@ -66,18 +65,23 @@ export function layersScene(ctx: SceneCtx) {
   ctx.onCleanup(() => job?.cancel())
 
   function layout() {
-    const W = ctx.art.clientWidth, H = stableH(ctx.art.clientHeight)
-    if (W < 60 || H < 60) return
-    const wide = W > H
+    const fullW = ctx.art.clientWidth, fullH = stableH(ctx.art.clientHeight)
+    if (fullW < 60 || fullH < 60) return
+    const wide = fullW >= 780
+    const W = fullW, H = fullH
+    root.classList.toggle('compact', !wide)
+    root.style.setProperty('--g8y-art-h', `${H}px`)
+    Object.assign(view.style, { width: `${W}px`, height: `${H}px` })
+    Object.assign(sky.style, { width: `${W}px`, height: `${H}px` })
     // the block in the left third, 55 % of the height (whole in frame: the camera never draws back); the record column right
     // (a desk: the block taller and wider, down to the frame's foot, so no empty band lies under it — CB, review g08)
-    const Bh = Math.round(H * (wide ? 0.68 : 0.62))
-    const Bw = Math.round(wide ? Math.min(W * 0.33, Bh * 0.92, 540) : W * 0.46)
+    const Bh = Math.round(H * (wide ? 0.7 : 0.56))
+    const Bw = Math.round(wide ? Math.min(W * 0.32, Bh * 0.94, 620) : W * 0.52)
     const Bd = Math.round(Bw * 0.62)
     // (the pond's bed a quarter above the cut's foot: earth below it, fading into the night)
     const surf = -Bh / 2, floor = Bh / 2 - Bh * 0.24
     G = { W, H, Bw, Bh, Bd, surf, floor, band: (floor - surf) / N, wide }
-    root.style.height = `${f1(H)}px`
+    root.style.height = `${f1(fullH)}px`
     view.style.perspective = `${Math.round(Math.max(W, H) * 1.6)}px`
     view.style.perspectiveOrigin = `${wide ? 46 : 50}% 30%`
     // faces a pixel over their edges, so the seams of the box never open
@@ -95,34 +99,15 @@ export function layersScene(ctx: SceneCtx) {
     put(dust, Bw * 1.1, Bh, `translateZ(${Bd / 2 + 36}px)`)
     // a veil of night mist round the block's foot, in front and behind
     put(veil, Bw * 2.4, Bh * 0.26, `translate3d(0, ${Bh * 0.6}px, ${Bd / 2 + 70}px)`)
-    world.style.left = `${f1(W * (wide ? 0.29 : 0.31))}px`
-    world.style.top = `${f1(H * (wide ? 0.68 : 0.565))}px` // a desk: the cut sinks to the frame's foot (its fade is the foot)
+    world.style.left = `${f1(W * (wide ? 0.46 : 0.5))}px`
+    world.style.top = `${f1(H * (wide ? 0.55 : 0.55))}px` // a desk: the cut sinks to the frame's foot (its fade is the foot)
     // the marks on the cut edge: surface, the middle of each band, the bed
     const fy0 = G.floor + Bh / 2
     ;[0, ...K.stages.map((_, i) => G.band * (i + 0.5)), fy0].forEach((y, k) => Object.assign(marks[k].style, { left: `${Bw}px`, top: `${f1(y)}px` }))
     job?.cancel()
     job = sliced(paint(), { sync: ctx.reduced })
     move(false)
-    cancelAnimationFrame(colRaf)
-    colRaf = requestAnimationFrame(placeCol)
   }
-  /** the record column level with the block: read the marks' boxes once (after the block is placed), then write */
-  let colRaf = 0
-  ctx.onCleanup(() => cancelAnimationFrame(colRaf))
-  function placeCol() {
-    const a = root.getBoundingClientRect()
-    const ys = marks.map((m) => m.getBoundingClientRect()).map((r) => r.top - a.top)
-    const xr = Math.max(...marks.map((m) => m.getBoundingClientRect().left - a.left))
-    const { W, wide } = G
-    const x0 = Math.max(xr + (wide ? 70 : 14), W * (wide ? 0.56 : 0.6))
-    Object.assign(col.style, { left: `${f1(x0)}px`, width: `${f1(W - x0 - (wide ? 40 : 10))}px` })
-    Object.assign(rule.style, { top: `${f1(ys[0])}px`, height: `${f1(ys[4] - ys[0])}px` })
-    notches.forEach((el, i) => (el.style.top = `${f1(ys[i + 1] - ys[0])}px`))
-    reads.forEach((el, i) => (el.style.top = `${f1(ys[i + 1])}px`))
-    // the sentence and what the marks mean head the column (on a phone, across the top, clear of the moon)
-    Object.assign(head.style, wide ? { left: `${f1(x0)}px`, right: '40px', top: '', bottom: `${f1(a.height - ys[0] + 14)}px` } : { left: '14px', right: '64px', top: '6px', bottom: '' })
-  }
-
   function* paint() {
     const { W, H, Bw, Bh, floor, band, wide } = G
     const r = rng(2203)
@@ -392,8 +377,9 @@ export function layersScene(ctx: SceneCtx) {
     pebble.style.transform = `translate3d(${f1(x)}px,${f1(y)}px,${f1(Bd / 2 + 42)}px) rotateY(${ry}deg) rotateX(13deg) rotate(${f1(v * 5 - 4)}deg)`
     const n = Math.round(v)
     root.dataset.at = String(n)
-    reads.forEach((el, i) => el.classList.toggle('on', i < n))
-    notches.forEach((el, i) => (el.classList.toggle('on', i < n), el.classList.toggle('next', i === n)))
+    root.style.setProperty('--reading-y', `${Math.max(160, H * (0.24 + Math.min(n, 3) * 0.12))}px`)
+    intro.hidden = n > 0
+    reads.forEach((el, i) => { el.hidden = i !== n - 1; el.classList.toggle('on', i === n - 1) })
   }
 
   function set(t: number, animate: boolean) {
@@ -425,7 +411,9 @@ export function layersScene(ctx: SceneCtx) {
   // drag anywhere on the block (the pebble is small): down = deeper; let go and it settles on the nearest band
   let drag: { id: number; y: number; v: number } | null = null
   root.addEventListener('pointerdown', (e) => {
-    if (e.button) return
+    if (e.button || (e.target as Element).closest('.g8y3-reader')) return
+    const bounds = root.getBoundingClientRect()
+    if (e.clientX - bounds.left > G.W || e.clientY - bounds.top > G.H) return
     drag = { id: e.pointerId, y: e.clientY, v }
     root.setPointerCapture(e.pointerId)
     pebble.focus({ preventScroll: true })
@@ -442,7 +430,12 @@ export function layersScene(ctx: SceneCtx) {
     set(moved ? Math.round(v) : Math.round(v) + 1, true)
   }
   root.addEventListener('pointerup', end)
-  root.addEventListener('pointercancel', end)
+  root.addEventListener('pointercancel', () => {
+    if (!drag) return
+    const start = drag.v
+    drag = null
+    set(start, false)
+  })
 
   ctx.onCleanup(onSize(ctx.art, layout))
 }

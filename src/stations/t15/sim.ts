@@ -1,5 +1,6 @@
 import { fill, h, nextId, s } from '../../core/dom'
 import { gsap } from '../../core/anim'
+import { onMotionPreference } from '../../core/prefs'
 import type { SceneCtx } from '../types'
 import { arc, brush, ell, rng, type Pt } from './brush'
 import { C } from './data'
@@ -30,7 +31,8 @@ export function simScene(ctx: SceneCtx) {
   const panel = h('div', { class: 't15s-panel', role: 'region', 'aria-label': M.region, tabindex: '-1' }, inner)
   // screen readers hear each phase once (the letter-by-letter typing would be noise)
   const status = h('p', { class: 'visually-hidden', role: 'status' })
-  const root = h('div', { class: 't15 t15s' }, svg, list, panel, status)
+  const startLantern = h('button', { class: 't15s-lamp-start', type: 'button', 'aria-label': M.start, title: M.start, onClick: start })
+  const root = h('div', { class: 't15 t15s' }, svg, list, startLantern, panel, status)
   ctx.art.append(root)
   ctx.prompt(M.prompt)
 
@@ -163,6 +165,8 @@ export function simScene(ctx: SceneCtx) {
     const P = ([fx, fy]: Pt): Pt => [bx + fx * bw, by + fy * bh]
     const lx = Math.max(LH * 0.32, bw * 0.1)
     const ly = by + bh - (wide ? 8 : 6)
+    const lampWidth = Math.max(44, LH * 0.69)
+    Object.assign(startLantern.style, { left: `${lx-lampWidth/2}px`, top: `${ly-LH}px`, width: `${lampWidth}px`, height: `${LH}px` })
     const stones = SX.map((fx, k) => {
       const [x, y] = P([fx, SY[k]])
       return { x, y, rx: rx0 * [1, 0.93, 0.86, 0.8, 0.74][k] }
@@ -397,7 +401,7 @@ export function simScene(ctx: SceneCtx) {
   // ───────── the panel: what the agent is doing right now ─────────
   const eyebrow = (t: string) => ((status.textContent = t), h('p', { class: 't15s-eyebrow' }, t))
   const fadeIn = (els: Element | Element[], delay = 0) => {
-    if (!ctx.reduced) ctx.anim(() => gsap.fromTo(els, { opacity: 0, y: 8, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, stagger: 0.12, delay, ease: 'power3.out', clearProps: 'filter' }))
+    if (!ctx.reduced) ctx.anim(() => gsap.fromTo(els, { opacity: .65, y: 3 }, { opacity: 1, y: 0, duration: .2, stagger: .025, delay, ease: 'power2.out', clearProps: 'transform,opacity' }))
   }
   const btn = (cls: string, label: string, onClick: () => void) => h('button', { class: `btn t15s-btn ${cls}`, type: 'button', onClick }, label)
 
@@ -442,7 +446,7 @@ export function simScene(ctx: SceneCtx) {
     showHint(false)
     ctx.anim(() => gsap.to(mail!.note, { opacity: 0.45, duration: ctx.reduced ? 0 : 0.6 }))
     ctx.chime('ok')
-    if (!ctx.reduced) ctx.anim(() => gsap.fromTo(w, { opacity: 0.2, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power2.out', clearProps: 'filter' }))
+    if (!ctx.reduced) ctx.anim(() => gsap.fromTo(w, { opacity: .55 }, { opacity: 1, duration: .18, ease: 'power2.out', clearProps: 'opacity' }))
     panel.querySelector<HTMLButtonElement>('.t15s-ok')?.focus({ preventScroll: true })
   }
 
@@ -495,7 +499,6 @@ export function simScene(ctx: SceneCtx) {
 
   function start() {
     root.classList.add('running')
-    ctx.art.dispatchEvent(new PointerEvent('pointerdown'))
     ctx.chime('soft')
     panel.focus({ preventScroll: true })
     fixed = false
@@ -508,6 +511,8 @@ export function simScene(ctx: SceneCtx) {
   function go(ph: Phase) {
     timer?.kill()
     timer = null
+    // Carry the complete letter to the checkpoint when the visitor skips typing.
+    if (phase === 'draft') run?.progress(1)
     run?.kill()
     run = null
     phase = ph
@@ -517,11 +522,12 @@ export function simScene(ctx: SceneCtx) {
     if (ph === 'check') return checkpoint()
     const dur = render(ph)
     const next = SEQ[SEQ.indexOf(ph) + 1]
-    if (ctx.reduced) {
-      const b = btn('t15s-next', M.next, () => go(next))
-      inner.append(h('div', { class: 't15s-actions' }, b))
-      b.focus({ preventScroll: true })
-    } else ctx.anim(() => void (timer = gsap.delayedCall(dur, () => go(next))))
+    const advance = btn('t15s-next', M.next, () => go(next))
+    inner.append(h('div', { class: 't15s-actions' }, advance))
+    // A visitor can advance the demonstration while the agent works. Once
+    // motion is reduced the current step waits for that same button.
+    if (ctx.reduced || panel.contains(document.activeElement) || document.activeElement === document.body) advance.focus({ preventScroll: true })
+    if (!ctx.reduced) ctx.anim(() => void (timer = gsap.delayedCall(dur, () => { if (!ctx.reduced) go(next) })))
   }
 
   /** Draw one phase into the panel; returns how long it plays. */
@@ -530,7 +536,9 @@ export function simScene(ctx: SceneCtx) {
     if (ph === 'plan') {
       const items = M.plan.map((p, i) => h('li', null, h('span', { class: 't15s-n' }, String(i + 1)), h('span', null, p), i === 3 ? knot() : null))
       inner.replaceChildren(eyebrow(M.planTitle), h('ol', { class: 't15s-plan' }, ...items))
-      if (!R) ctx.anim(() => gsap.fromTo(items, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.45, ease: 'power3.out' }))
+      if (!R) ctx.anim(() => {
+        run = gsap.timeline().fromTo(items, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.45, ease: 'power3.out' })
+      })
       return 3
     }
     if (ph === 'cal') {
@@ -573,15 +581,17 @@ export function simScene(ctx: SceneCtx) {
     const per = 0.028
     const total = M.body.join('').length * per
     ctx.anim(() => {
-      gsap.fromTo(m.el.children, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.12, ease: 'power3.out' })
+      const writing = gsap.timeline()
+      run = writing
+      writing.fromTo(m.el.children, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.12, ease: 'power3.out' })
       // the body is written out, letter by letter
       m.body.forEach((p, i) => {
         const full = M.body[i]
         const o = { n: 0 }
         p.textContent = ''
-        gsap.to(o, { n: full.length, duration: full.length * per, delay: 0.5 + M.body.slice(0, i).join('').length * per, ease: 'none', onUpdate: () => void (p.textContent = full.slice(0, Math.round(o.n))) })
+        writing.to(o, { n: full.length, duration: full.length * per, ease: 'none', onUpdate: () => void (p.textContent = full.slice(0, Math.round(o.n))) }, 0.5 + M.body.slice(0, i).join('').length * per)
       })
-      gsap.fromTo(m.note, { opacity: 0 }, { opacity: 1, duration: 0.6, delay: 0.6 + total })
+      writing.fromTo(m.note, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6 + total)
     })
     return 0.8 + total + 1.2
   }
@@ -773,7 +783,20 @@ export function simScene(ctx: SceneCtx) {
   watchSize(ctx, layout, stable.reset)
   layout()
   idle()
+  const removeMotionListener = onMotionPreference(() => {
+    if (!ctx.reduced) return
+    timer?.kill()
+    move?.kill()
+    asking?.kill()
+    run?.progress(1)
+    if (A) {
+      setO(spot(phase))
+      gsap.set(A.asks, { opacity: 0 })
+      if (phase === 'sent') showOutcome()
+    }
+  })
   return () => {
+    removeMotionListener()
     run?.kill()
     move?.kill()
     timer?.kill()

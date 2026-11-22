@@ -242,6 +242,7 @@ export function pensScene(ctx: SceneCtx) {
     e.stopPropagation() // the flat sheet answers, not the 3D view under it
     sheet.classList.remove('settle')
     slide(d[0] * VW * 0.12, d[1] * VW * 0.12)
+    feel() // the keyboard way to try a flat brush (the bubbling listener below never hears these keys)
     clearTimeout(keyT)
     keyT = window.setTimeout(home, 380)
   }, true)

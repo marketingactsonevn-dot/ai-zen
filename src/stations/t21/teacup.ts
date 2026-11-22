@@ -17,13 +17,13 @@ const f1 = (n: number) => n.toFixed(1)
 // round the cup, and more of the sky above the table.
 const DW = 640, DH = 300
 const TOP = 196, EDGE = 278 // the table top's far and near edge (design y)
-type Lay = { tube: Pt; pot: Pt; cup: Pt; basket: Pt; head: Pt; sh: Pt; lamp: Pt }
-const WIDE: Lay = { tube: [92, 270], pot: [250, 246], cup: [380, 266], basket: [540, 272], head: [586, 92], sh: [700, -30], lamp: [150, 64] }
-const TALL: Lay = { tube: [270, 272], pot: [322, 244], cup: [394, 268], basket: [502, 276], head: [500, -40], sh: [604, -150], lamp: [262, -64] }
-const L1 = 262, L2 = 252 // the arm: upper arm, forearm (design units)
-const FAN = (open: number) => stroke([[0, 0], [24, -7 - 9 * open], [36, -3 - 11 * open]], 7, 0.05, 0.25, 0.45) + stroke([[0, 0], [26, 2], [38, 5]], 7, 0.05, 0.25, 0.45) + stroke([[0, 0], [24, 9 + 9 * open], [35, 7 + 11 * open]], 7, 0.05, 0.25, 0.45)
-const FINGERS_OPEN = FAN(1), FINGERS_SHUT = FAN(0)
-
+type Lay = { tube: Pt; pot: Pt; cup: Pt; basket: Pt; sh: Pt; lamp: Pt }
+const WIDE: Lay = { tube: [92, 270], pot: [250, 246], cup: [380, 266], basket: [540, 272], sh: [557, 190], lamp: [216, 46] }
+const SHORT: Lay = { ...WIDE, lamp: [-116, 3] }
+const TALL: Lay = { tube: [250, 272], pot: [310, 242], cup: [404, 267], basket: [494, 275], sh: [497, 201], lamp: [252, -24] }
+// End effector centre and spout relative to the teapot's pivot (x = 0, y = −30).
+const COMPACT: Lay = { ...TALL, tube: [222, 272] }
+const BAIL_X = -4, BAIL_Y = -56, JAW_REACH = 28
 /** Tiers of books piled into a mountain from x0…x1 on `base`, `hgt` tall: each book a slab with a pale top face, each
  *  tier a ledge of shadow under it (three paths: spines, tops, ledges). */
 function books(x0: number, x1: number, base: number, hgt: number, seed: number, rowH: number) {
@@ -58,36 +58,30 @@ function books(x0: number, x1: number, base: number, hgt: number, seed: number, 
   return [s('path', { class: 't21t-ledge', d: ledge }), s('path', { class: 't21t-spine', d: sp }), s('path', { class: 't21t-spine b', d: sp2 }), s('path', { class: 't21t-btop', d: top })]
 }
 
-/** One arm segment along +x from 0 to len, w thick, in ink wash: the body as a brushed stroke, its underside in shadow,
- *  a paler band on the side the lantern lights (no outline). */
-function inkSeg(len: number, w: number, seed: number) {
-  const r = rng(seed)
-  const body: Pt[] = [[-w * 0.35, 0], [len * 0.5, 0.6], [len + w * 0.35, 0]]
-  // dry-brush hairs along the stroke: where the ink ran thin, the paper shows through in streaks
-  let hair = ''
-  for (let i = 0; i < 5; i++) {
-    const y = (r() - 0.5) * w * 0.6, x0 = r() * len * 0.4, x1 = len * (0.55 + r() * 0.45)
-    hair += stroke([[x0, y], [(x0 + x1) / 2, y + (r() - 0.5) * 2], [x1, y + (r() - 0.5) * 2]], 0.8 + r() * 1.4, 0.3, 0.3, 0.1)
-  }
+// A tapered ceramic casting with a relief slot, an exposed tendon and two separated clevis plates.
+function casting(len: number, thick: number) {
+  const w = thick, a = len * .17, b = len * .76
   return [
-    s('path', { class: 't21t-arm', d: stroke(body, w, 0.04, 0.04, 0.8), fill: 'url(#t21t-armg)' }),
-    s('path', { class: 't21t-arm-hair', d: hair }),
-    s('path', { class: 't21t-arm-hi', d: stroke([[w * 0.1, -w * 0.34], [len * 0.55, -w * 0.36], [len - w * 0.1, -w * 0.32]], w * 0.1, 0.3, 0.3, 0.2) }),
+    s('path', { class:'t21t-actuator', d:`M5 ${w*.22}Q${len*.45} ${w*1.35} ${len-4} ${w*.19}`, fill:'none' }),
+    s('path', { class:'t21t-link-body', d:`M0 ${-w*.48}Q${a} ${-w*.66} ${len*.35} ${-w*.48}L${len-9} ${-w*.28}Q${len+1} ${-w*.12} ${len+1} 1Q${len} ${w*.35} ${len-10} ${w*.4}L${b} ${w*.41} ${a} ${w*.63}Q2 ${w*.59} -4 ${w*.26}Z` }),
+    s('path', { class:'t21t-link-ceramic', d:`M7 ${-w*.43}Q${a} ${-w*.55} ${len*.36} ${-w*.38}L${len-13} ${-w*.23} ${len-21} ${w*.01} ${a+4} ${w*.23}Q${a-8} ${w*.26} 9 ${w*.1}Z` }),
+    s('path', { class:'t21t-link-glint', d:`M12 ${-w*.35}Q${a+5} ${-w*.48} ${len*.46} ${-w*.3}L${len*.75} ${-w*.23}` }),
+    s('path', { class:'t21t-link-inlay', d:`M${len*.53} ${w*.005}l${len*.17} ${-w*.038} -2 ${w*.085} -${len*.17} ${w*.03}Z` }),
   ]
 }
-/** A joint: a dark ring round a pale hub, its small shadow on the arm below. */
 const joint = (r: number) => [
-  s('ellipse', { class: 't21t-joint-sh', cx: r * 0.35, cy: r * 0.5, rx: r * 1.05, ry: r * 0.9 }),
-  s('circle', { class: 't21t-joint', cx: 0, cy: 0, r }),
-  s('circle', { class: 't21t-hub', cx: -r * 0.12, cy: -r * 0.12, r: r * 0.36 }),
+  s('circle', { class:'t21t-socket', r:r+1.4 }),
+  s('circle', { class:'t21t-cheek', cx:-.5,cy:-.7,r:r*.84 }),
+  s('circle', { class:'t21t-bearing', r:r*.49 }),
+  s('circle', { class:'t21t-pin', cx:-.15,cy:-.3,r:r*.23 }),
 ]
-
+const jawShape = 'M8 -2.5L18 -3.2Q22 -3.6 24 -1.8L29.5 .1Q31 1.1 29.4 2.5L26.3 3.6 21 1.5 16 1.3 8 2Z'
 /**
  * Scene 3 · Bộ não cho tay chân — MACRO at a stone tea table, 2.5D. The camera sits at the table's edge: the chipped,
  * veined stone top fills the lower third; a celadon cup stands large in front, a clay teapot behind it, a little bamboo
  * basket of paper rolls ("hand data"), slips of bamboo in a tube. A paper lantern hanging up left is the warm key light:
  * it pools on the stone, lights the left of every object and throws their shadows right. A jointed robot arm in ink wash
- * reaches in from the robot at the right edge, whose head is a paper lantern; behind, out of focus, a mountain of book
+ * reaches in from the robot at the right edge, with its signal lamp on the shoulder; behind, out of focus, a mountain of book
  * tiers climbs into cloud. Pull a slip from the tube: the head lights at once and the command is written in one neat line;
  * then the hand trembles toward the cup, overshoots, tips it (a ghost cup shows the spill it predicts), slides, tries
  * again. Pull the lantern's cord down (or drag down, or ↓) to pull the camera back: the book mountain rises through four
@@ -96,7 +90,7 @@ const joint = (r: number) => [
 export function teacupScene(ctx: SceneCtx) {
   p2Defs()
   const stableH = stableHeight(ctx, [T.insight as Fact, T.insight2 as Fact])
-  const still = ctx.reduced || ctx.quality === 'low'
+  const still = ctx.reduced
 
   // ── the far book mountain: four layers that come down into view as the camera pulls back
   const layers = [0, 1, 2, 3].map((i) => s('svg', { class: `t21t-far l${i}`, 'aria-hidden': 'true' }))
@@ -109,18 +103,27 @@ export function teacupScene(ctx: SceneCtx) {
   const drops = s('path', { class: 't21t-drops' })
   const armShadow = s('ellipse', { class: 't21t-arm-sh', rx: 70, ry: 9, fill: 'url(#t21t-soft)' })
   const gUpper = s('g'), gFore = s('g'), gHand = s('g')
-  const fingers = s('path', { class: 't21t-finger' })
+  const upperJaw = s('g', null, s('path', { class: 't21t-jaw', d: jawShape }))
+  const lowerJaw = s('g', null, s('path', { class: 't21t-jaw far', d: jawShape, transform:'scale(1 -1)' }))
+  const potShade = s('g'), cupShade = s('g')
+  const gripMark = s('circle', { 'data-pot-grip':'', cx:0,cy:0,r:0,fill:'none' })
+  const tipMark = s('circle', { 'data-gripper-tip':'', cx:JAW_REACH,cy:0,r:0,fill:'none' })
   const arm = s('g', { class: 't21t-armg' }, gUpper)
-  const echo = s('g', { class: 't21t-echo', 'aria-hidden': 'true' }) // the tremor: a faint second arm, a beat behind
   const head = s('g', { class: 't21t-head' })
+  const lanternLayer = s('g')
+  let lampShift = 0
   const set = s('svg', { class: 't21t-set', viewBox: `0 0 ${DW} ${DH}`, 'aria-hidden': 'true' })
   const setBox = h('div', { class: 't21t-setbox' }, set)
 
   // ── DOM: slips in the tube (the command written down each), the lines the robot "says", the data, the lantern's cord
   const slips = T.commands.map((c, i) =>
     h('button', { class: 't21t-slip', type: 'button', style: `--i:${i}`, 'aria-label': c.aria, onClick: () => command(i) },
-      h('span', { class: 't21t-stick', 'aria-hidden': 'true' }, h('span', { class: 't21t-word' }, c.label))))
+      h('span', { class: 't21t-stick', 'aria-hidden': 'true' }, h('span', { class: 't21t-word' }, c.shortLabel))))
   const tube = h('div', { class: 't21t-tube', role: 'group', 'aria-label': T.prompt }, ...slips)
+  // Transparent hit surfaces follow the painted cup and teapot as the arm moves them.
+  const cupTouch = h('button', { class: 't21t-object cup', type: 'button', 'aria-label': T.commands[0].aria, onClick: () => command(0) })
+  const potTouch = h('button', { class: 't21t-object pot', type: 'button', 'aria-label': T.commands[1].aria, onClick: () => command(1) })
+  setBox.append(cupTouch, potTouch)
   const said = h('p', { class: 't21t-said' })
   const headLine = h('p', { class: 't21t-headline' }, T.head)
   const handLine = h('p', { class: 't21t-handline' }, T.hand)
@@ -131,12 +134,14 @@ export function teacupScene(ctx: SceneCtx) {
   const dataR = h('div', { class: 't21t-data right' }, h('p', { class: 'p2-eyebrow' }, T.robotLabel), ctx.fact(T.data[0] as Fact, 'p', 't21t-datum'), h('p', { class: 't21t-common' }, T.common))
   dataL.setAttribute('aria-hidden', 'true')
   dataR.setAttribute('aria-hidden', 'true')
+  const learning = h('div', { class: 't21t-learning', tabindex: '0', 'aria-label': T.compareLabel }, dataL, dataR)
+  const readHint = h('p', { class: 't21t-reading-hint', 'aria-hidden': 'true' }, T.readingHint)
   // the pull: the lantern's cord with a wooden bead; drawing it down steps the camera back (a slider for keys and AT)
   const pull = h('div', {
     class: 't21t-pull', role: 'slider', tabindex: '0', 'aria-label': T.scaleAria, 'aria-orientation': 'vertical',
     'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0', 'aria-valuetext': fill(T.pullValue, { n: 0 }),
   }, h('i', { class: 't21t-cord', 'aria-hidden': 'true' }), h('i', { class: 't21t-bead', 'aria-hidden': 'true' }))
-  const root = h('div', { class: 't21t' }, h('p', { class: 'visually-hidden' }, T.art), ...layers, setBox, tube, pull, status, dataL, dataR)
+  const root = h('div', { class: 't21t' }, h('p', { class: 'visually-hidden' }, T.art), ...layers, setBox, tube, pull, status, learning, readHint)
   if (still) root.classList.add('still')
   ctx.art.append(root)
   ctx.prompt(T.prompt)
@@ -145,14 +150,15 @@ export function teacupScene(ctx: SceneCtx) {
 
   let lay = WIDE
   let SH: Pt = lay.sh, REST: Pt = [0, 0]
+  let L1 = 165, L2 = 172
   // ── the set's static painting (one pass per orientation) and its moving groups
   function paintSet() {
     const r = rng(2130)
-    const { tube: tb, pot: pp, cup: cp, basket: bk, head: hd, lamp } = lay
+    const { tube: tb, pot: pp, cup: cp, basket: bk, lamp } = lay
     const [cx, cy] = cp, [px, py] = pp
     // the stone top: far edge soft, near edge chipped; veins and grit; it runs out of the box on both sides
     // the slab's ends lie outside the macro frame; they show when the camera pulls back (rounded, worn corners)
-    const XL = -70, XR = DW + 70
+    const XL = -230, XR = DW + 230
     const top = `M${XL + 30} ${TOP}L${XR - 24} ${TOP}Q${XR - 4} ${TOP + 2} ${XR} ${TOP + 30}L${XR + 6} ${EDGE - 6}Q${XR + 6} ${EDGE} ${XR - 10} ${EDGE}L${XL + 6} ${EDGE}Q${XL - 6} ${EDGE} ${XL - 4} ${EDGE - 8}L${XL + 12} ${TOP + 22}Q${XL + 16} ${TOP} ${XL + 30} ${TOP}Z`
     // the front face; its chips are darker bites painted on it (below), not holes through it
     const front = `M${XL + 4} ${EDGE}L${XR - 8} ${EDGE}Q${XR + 6} ${EDGE} ${XR + 4} ${EDGE + 8}L${XR} ${DH + 26}L${XL + 2} ${DH + 26}L${XL - 2} ${EDGE + 8}Q${XL - 4} ${EDGE} ${XL + 4} ${EDGE}Z`
@@ -170,9 +176,8 @@ export function teacupScene(ctx: SceneCtx) {
     for (let x = -50; x < DW + 50; x += 50 + r() * 80) chips += blob(x, EDGE + 3 + r() * 3, 4 + r() * 6, 1.6 + r() * 1.4, 2140 + Math.round(x), 0.3, 8)
     // the cup: celadon, lit warm on its left, a long highlight, tea that mirrors the lantern and the moon
     const body = `M${cx - 46} ${cy - 48}C${cx - 45} ${cy - 22} ${cx - 30} ${cy - 5} ${cx - 17} ${cy - 3}L${cx + 17} ${cy - 3}C${cx + 30} ${cy - 5} ${cx + 45} ${cy - 22} ${cx + 46} ${cy - 48}Z`
+    cupShade.replaceChildren(s('ellipse', {cx:cx+10, cy:cy+1,rx:45,ry:6.5,fill:'url(#t21t-soft)'}),s('ellipse',{cx,cy:cy+.4,rx:17,ry:2,fill:'var(--umbra)',opacity:.27}))
     cup.replaceChildren(
-      s('ellipse', { class: 't21t-sh', cx: cx + 62, cy: cy + 2, rx: 72, ry: 10, fill: 'url(#t21t-soft)' }),
-      s('ellipse', { class: 't21t-contact', cx, cy: cy + 0.5, rx: 22, ry: 3.4 }),
       s('path', { class: 't21t-porcelain', d: body, fill: 'url(#t21t-cel)' }),
       s('path', { class: 't21t-cel-shade', d: body, fill: 'url(#t21t-celsh)' }),
       s('path', { class: 't21t-spec', d: stroke(curve([cx - 36, cy - 42], [cx - 34, cy - 22], [cx - 22, cy - 10], 10), 4.2, 0.25, 0.4, 0.15) }),
@@ -182,62 +187,66 @@ export function teacupScene(ctx: SceneCtx) {
       s('ellipse', { class: 't21t-inside', cx, cy: cy - 47.2, rx: 42.5, ry: 9.3 }),
       tea,
       s('path', { class: 't21t-rimlit', d: stroke(curve([cx - 44, cy - 46], [cx - 30, cy - 38], [cx - 6, cy - 37.4], 10), 1.8, 0.2, 0.5, 0.15) }),
-      s('path', { class: 't21t-ink', d: stroke([[cx - 46, cy - 48], [cx - 42, cy - 26], [cx - 26, cy - 6], [cx, cy - 3], [cx + 26, cy - 6], [cx + 42, cy - 26], [cx + 46, cy - 48]], 1.6, 0.1, 0.1, 0.4) }))
+      s('path',{class:'t21t-glaze-line',d:`M${cx-41} ${cy-38}Q${cx-8} ${cy-22} ${cx+42} ${cy-38}M${cx-23} ${cy-11}Q${cx} ${cy-5} ${cx+22} ${cy-11}`}))
     tea.replaceChildren(
       s('ellipse', { class: 't21t-tea', cx, cy: cy - 46, rx: 39, ry: 8 }),
       s('ellipse', { class: 't21t-tea-lamp', cx: cx - 15, cy: cy - 47, rx: 8, ry: 2.2 }),
       s('ellipse', { class: 't21t-tea-lamp core', cx: cx - 15, cy: cy - 47, rx: 3.2, ry: 1 }),
       s('ellipse', { class: 't21t-tea-moon', cx: cx + 16, cy: cy - 45.4, rx: 3.6, ry: 1.2 }))
-    // the teapot: clay, warm-lit left, its shadow long to the right
-    const potBody = `M${px - 41} ${py - 26}C${px - 41} ${py - 50} ${px - 20} ${py - 58} ${px} ${py - 58}C${px + 20} ${py - 58} ${px + 41} ${py - 50} ${px + 41} ${py - 26}C${px + 41} ${py - 8} ${px + 24} ${py} ${px} ${py}C${px - 24} ${py} ${px - 41} ${py - 8} ${px - 41} ${py - 26}Z`
-    pot.replaceChildren(
-      s('ellipse', { class: 't21t-sh', cx: px + 74, cy: py + 1, rx: 84, ry: 9, fill: 'url(#t21t-soft)' }),
-      s('ellipse', { class: 't21t-contact', cx: px, cy: py, rx: 30, ry: 3 }),
-      s('path', { class: 't21t-clay', d: potBody, fill: 'url(#t21t-clay)' }),
-      s('path', { class: 't21t-clay', d: `M${px + 38} ${py - 34}C${px + 52} ${py - 36} ${px + 58} ${py - 50} ${px + 66} ${py - 64}L${px + 71} ${py - 61}C${px + 64} ${py - 44} ${px + 56} ${py - 28} ${px + 38} ${py - 20}Z`, fill: 'url(#t21t-clay)' }),
-      s('path', { class: 't21t-handle', d: `M${px - 39} ${py - 40}C${px - 64} ${py - 46} ${px - 66} ${py - 10} ${px - 39} ${py - 14}`, fill: 'none' }),
-      s('ellipse', { class: 't21t-lid', cx: px, cy: py - 56, rx: 21, ry: 5.4 }),
-      s('circle', { class: 't21t-knob', cx: px, cy: py - 63, r: 5 }),
-      s('path', { class: 't21t-spec warm', d: stroke(curve([px - 32, py - 40], [px - 27, py - 50], [px - 14, py - 54], 8), 3.4, 0.2, 0.4, 0.2) }),
-      s('path', { class: 't21t-ink', d: stroke([[px - 41, py - 26], [px - 36, py - 9], [px - 14, py - 0.5], [px + 14, py - 0.5], [px + 36, py - 9], [px + 41, py - 26]], 1.6, 0.1, 0.1, 0.4) }))
+    // The bail has two ceramic lugs. The gripper closes on its wrapped crown, clear of the removable lid.
+    const vessel = 'M-26 -51Q-24 -55 -16 -56L16 -56Q24 -55 26 -49C44 -42 45 -28 39 -16Q32 -2 12 -.5Q-12 2 -27 -4C-47 -9 -48 -39 -26 -51Z'
+    const bail = 'M-32 -41C-48 -65 -38 -87 -10 -87Q18 -88 28 -55L31 -44'
+    let fleck=''
+    for (let i=0;i<63;i++){const x=(r()-.5)*72,y=-47+r()*37;if((x/38)**2+((y+28)/21)**2<.9)fleck+=`M${f1(x)} ${f1(y)}l.7 -.2`}
+    gripMark.setAttribute('cx',String(BAIL_X));gripMark.setAttribute('cy',String(BAIL_Y-30))
+    potShade.replaceChildren(s('ellipse',{cx:px+12,cy:py+1,rx:55,ry:7,fill:'url(#t21t-soft)'}),s('ellipse',{cx:px,cy:py,rx:23,ry:2.8,fill:'var(--umbra)',opacity:.27}))
+    pot.replaceChildren(s('g',{transform:`translate(${px} ${py})`},
+      s('path',{class:'t21t-bail-outer',d:bail}),s('path',{class:'t21t-bail-core',d:bail}),
+      s('path',{class:'t21t-bail-wrap',d:'M-17 -86.5L-15.7 -89M-14 -86.6l1.3 -2.8M-11 -86.8l1.2 -2.9M-8 -86.8l1.1 -2.7M-5 -86.7l1.1 -2.7M-2 -86.3l1 -2.7M1 -85.8l1 -2.7'}),
+      s('path',{d:'M24 -35C43 -34 52 -41 63 -60Q66 -64 71 -61C67 -46 58 -26 36 -18L22 -20Z',fill:'url(#t21t-clay)'}),
+      s('ellipse',{cx:67.5,cy:-61,rx:4.4,ry:1.7,transform:'rotate(12 67.5 -61)',fill:'#3d3635'}),
+      s('path',{d:vessel,fill:'url(#t21t-clay)',class:'t21t-pot-body'}),
+      s('path',{d:fleck,class:'t21t-clay-tooth'}),
+      s('path',{d:'M-27 -46Q-13 -41 25 -46M-32 -12Q-15 -4 11 -5',class:'t21t-clay-lip'}),
+      s('path',{d:'M-25 -53Q-14 -56 -10 -60Q0 -65 11 -59Q17 -55 23 -54Q2 -49 -25 -53Z',class:'t21t-ceramic-lid'}),
+      s('path',{d:'M-20 -53Q1 -49 23 -54',class:'t21t-clay-lip'}),
+      s('ellipse',{cx:-1,cy:-61.8,rx:5.3,ry:3.1,class:'t21t-ceramic-lid'}),
+      s('ellipse',{cx:-32,cy:-42,rx:5.3,ry:3.8,class:'t21t-lug'}),s('ellipse',{cx:31,cy:-44,rx:4.9,ry:3.4,class:'t21t-lug'}),
+      s('path',{d:'M-17 -2Q1 1 19 -3L15 -.3Q0 2 -13 .3Z',fill:'#503f38'}),gripMark))
     ghost.replaceChildren(
       s('path', { class: 't21t-ghost-cup', d: body }),
       s('ellipse', { class: 't21t-ghost-cup', cx, cy: cy - 48, rx: 46, ry: 11 }),
       s('path', { class: 't21t-ghost-spill', d: blob(cx - 64, cy - 6, 40, 6, 7, 0.3) + blob(cx - 82, cy - 16, 4, 3, 2, 0.2) + blob(cx - 92, cy - 24, 2.6, 2, 3, 0.2) }))
     ghost.setAttribute('transform', `rotate(-48 ${cx - 46} ${cy})`)
-    // the arm: upper arm, forearm, a three-finger hand; joints are dark rings with a pale hub
-    fingers.setAttribute('d', FINGERS_OPEN)
-    wasClosed = false
-    gHand.replaceChildren(fingers, ...joint(9))
-    gFore.replaceChildren(...inkSeg(L2, 22, 2134), gHand, ...joint(12))
-    gUpper.replaceChildren(...inkSeg(L1, 28, 2135), gFore, ...joint(17))
-    // the robot at the right edge (its shoulder and a slice of its body) and its head: a ribbed paper lantern, a lens
-    const [hx, hy] = hd
-    const ribs = [-16, -6, 4, 14].map((dy) => {
-      const hw = 23 * Math.sqrt(1 - (dy / 29) ** 2)
-      return `M${f1(hx - hw)} ${f1(hy + dy)}Q${f1(hx)} ${f1(hy + dy + 3)} ${f1(hx + hw)} ${f1(hy + dy)}`
-    }).join('')
-    head.replaceChildren(
-      // the robot hangs from a gantry above the frame: a pole down to its shoulder, a bracket out to the head
-      s('path', { class: 't21t-body', d: stroke([[SH[0] + 40, SH[1] - 520], [SH[0] + 18, SH[1] - 200], [SH[0] + 6, SH[1] + 10]], 30, 0, 0.1, 0.8) }),
-      s('path', { class: 't21t-bracket', d: stroke([[SH[0] + 8, SH[1] + 36], [hx + 46, hy - 26], [hx + 22, hy - 8]], 11, 0.05, 0.1, 0.7) }),
-      s('circle', { class: 't21t-head-halo', cx: hx, cy: hy, r: 80, fill: 'url(#t21t-halo)' }),
-      s('ellipse', { class: 't21t-head-body', cx: hx, cy: hy, rx: 25, ry: 30 }),
-      s('ellipse', { class: 't21t-head-glow', cx: hx - 4, cy: hy - 2, rx: 17, ry: 22, fill: 'url(#t21t-inner)' }),
-      s('path', { class: 't21t-head-rib', d: ribs }),
-      s('path', { class: 't21t-head-cap', d: `M${hx - 13} ${hy - 33}h26l-2 5h-22zM${hx - 12} ${hy + 28}h24l2 5h-28z` }),
-      s('circle', { class: 't21t-lens', cx: hx + 10, cy: hy + 1, r: 3.6 }))
+    gHand.replaceChildren(lowerJaw,
+      s('path',{class:'t21t-link-body',d:'M-3 -4Q3 -7 8 -5L16 -3 17 3 9 6 1 5Z'}),
+      s('path',{class:'t21t-link-ceramic',d:'M0 -4L8 -3.7 13 -2 8 .3 1 1Z'}),
+      upperJaw,...joint(5.6),tipMark)
+    gFore.replaceChildren(...casting(L2,14),gHand,...joint(9))
+    gUpper.replaceChildren(...casting(L1,21),gFore,...joint(13))
+    // The arm is mounted to a weighted column on the table. The lamp at its shoulder lights when a command is understood.
+    const [sx,sy]=SH
+    head.replaceChildren(s('g',{transform:`translate(${sx} ${sy})`},
+      s('ellipse',{cx:4,cy:51,rx:36,ry:6,fill:'url(#t21t-soft)'}),
+      s('path',{class:'t21t-socket',d:'M-25 44Q-26 40 -17 38L14 37Q26 39 27 44L26 48Q0 55 -25 48Z'}),
+      s('path',{class:'t21t-column',d:'M-16 40L-12 21 -9 -2Q-4 -12 5 -10L13 -1 17 38Q4 45 -16 40Z'}),
+      s('path',{class:'t21t-link-glint',d:'M-12 37L-7 7'}),
+      s('circle',{class:'t21t-head-halo',cx:1,cy:12,r:29,fill:'url(#t21t-halo)'}),
+      s('path',{class:'t21t-statuslight',d:'M3 23l9 -1 .2 2.1 -9 1Z'})))
     // the key light: its pool on the stone (centred under the lantern, falling off toward the far edge)
     const poolX = lamp[0] + 70
     let weave = ''
+    lanternLayer.replaceChildren(
+      s('circle', { cx: lamp[0], cy: lamp[1] + 40, r: 150, fill: 'url(#t21t-key)' }),
+      paperLantern(lamp[0], lamp[1] - 420, 24, 2131, 420))
     const [bx, by] = bk
     for (let i = 0; i < 4; i++) weave += stroke([[bx - 22 + i * 0.6, by - 16 + i * 4.4], [bx + 18 - i * 0.6, by - 16 + i * 4.4]], 1.2, 0.1, 0.1, 0.4)
     for (let i = 0; i < 8; i++) weave += stroke([[bx - 20 + i * 5.4, by - 18], [bx - 19 + i * 4.8, by + 1]], 1, 0.1, 0.1, 0.4)
     const [tx0, ty0] = tb
     set.replaceChildren(
       s('defs', null,
-        grad('t21t-top', [0, 0, 0, 1], [[0, '--rock-mid', 1], [0.5, '--rock-hi', 1], [1, '--rock-mid', 1]]),
-        grad('t21t-front', [0, 0, 0, 1], [[0, '--rock-lo', 1], [0.6, '--umbra', 0.9]]),
+        grad('t21t-top', [0, 0, .2, 1], [[0, '--t21-stone-far', 1], [.72, '--t21-stone-lit', 1], [1, '--t21-stone-edge', 1]]),
+        grad('t21t-front', [0, 0, .18, 1], [[0, '--t21-stone-face', 1], [1, '--t21-stone-deep', 1]]),
         grad('t21t-cel', [0, 0, 1, 0.25], [[0, '--t21-cel-hi', 1], [0.42, '--t21-cel', 1], [1, '--t21-cel-lo', 1]]),
         grad('t21t-celsh', [0, 0, 1, 0], [[0, '--lantern', 0.28], [0.35, '--lantern', 0], [0.7, '--umbra', 0], [1, '--umbra', 0.38]]),
         grad('t21t-clay', [0, 0, 1, 0.5], [[0, '--t21-clay-hi', 1], [0.5, '--t21-clay', 1], [1, '--umbra', 1]]),
@@ -267,21 +276,15 @@ export function teacupScene(ctx: SceneCtx) {
       s('path', { class: 't21t-tubebody', d: `M${tx0 - 22} ${ty0 - 74}h44v72q-22 7 -44 0z`, fill: 'url(#t21t-bamboo)' }),
       s('ellipse', { class: 't21t-bamboo-top', cx: tx0, cy: ty0 - 74, rx: 22, ry: 6 }),
       s('path', { class: 't21t-ink', d: stroke([[tx0 - 22, ty0 - 40], [tx0, ty0 - 38], [tx0 + 22, ty0 - 40]], 1.8, 0.1, 0.1, 0.4) + stroke([[tx0 - 22, ty0 - 72], [tx0 - 22, ty0 - 2]], 1.4, 0.1, 0.1, 0.4) }),
+      potShade, cupShade, armShadow, head,
       pot,
       ghost,
       cup,
       streamP,
       drops,
-      armShadow,
-      head,
-      echo,
       arm,
-      // the key: a paper lantern on a long cord from above the frame, its glow lighting the air round it
-      s('circle', { cx: lamp[0], cy: lamp[1] + 40, r: 150, fill: 'url(#t21t-key)' }),
-      paperLantern(lamp[0], lamp[1] - 420, 24, 2131, 420))
-    echo.replaceChildren(s('use', { href: '#t21t-armref' }))
-    arm.setAttribute('id', 't21t-armref')
-    REST = [cx + 70, cy - 120]
+      lanternLayer)
+    REST = [cx + 36, cy - 83]
   }
   function stop(o: number, v: string, a = 1) {
     return s('stop', { offset: o, style: `stop-color:var(${v});stop-opacity:${a}` })
@@ -291,9 +294,9 @@ export function teacupScene(ctx: SceneCtx) {
   }
 
   // ── motion: one state, eased toward each command's keyframes (positions relative to the cup and the pot)
-  const st = { tx: 0, ty: 0, hand: 0.6, grip: 0, cx: 0, cy: 0, cs: 1, cr: 0, px: 0, py: 0, pr: 0, slosh: 0, pour: 0, ghost: 0, fill: 0, jx: 0, jy: 0 }
+  const st = { tx: 0, ty: 0, hand: 2.34, grip: 0, cx: 0, cy: 0, cs: 1, cr: 0, px: 0, py: 0, pr: 0, slosh: 0, pour: 0, ghost: 0, fill: 0, jx: 0, jy: 0 }
   const from = { ...st }
-  let cmd = -1, tau = 0, dur = 0, pullT = 0, pullV = 0, ready = false, time = 0, wasClosed = true
+  let cmd = -1, tau = 0, dur = 0, pullT = 0, pullV = 0, ready = false, time = 0
   const DUR = [4.6, 4.4, 3.8]
   const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x))
   const seg = (t: number, a: number, b: number) => ease((t - a) / (b - a))
@@ -302,7 +305,7 @@ export function teacupScene(ctx: SceneCtx) {
   const KEYS = Object.keys(st) as (keyof typeof st)[]
   function target(i: number, t: number, o: typeof st) {
     const [cx, cy] = lay.cup, [px, py] = lay.pot
-    o.tx = REST[0]; o.ty = REST[1]; o.hand = 0.6; o.grip = 0; o.cx = 0; o.cy = 0; o.cs = 1; o.cr = 0; o.px = 0; o.py = 0; o.pr = 0
+    o.tx = REST[0]; o.ty = REST[1]; o.hand = 2.34; o.grip = 0; o.cx = 0; o.cy = 0; o.cs = 1; o.cr = 0; o.px = 0; o.py = 0; o.pr = 0
     o.slosh = 0; o.pour = 0; o.ghost = 0; o.fill = 0; o.jx = 0; o.jy = 0
     if (i < 0) return
     if (i === 0) {
@@ -319,16 +322,24 @@ export function teacupScene(ctx: SceneCtx) {
       o.slosh = b * (1 - c) + 0.4 * Math.sin(t * 9) * Math.exp(-Math.max(0, t - 1.35) * 2) * (t > 1 ? 1 : 0)
       o.ghost = seg(t, 1.05, 1.3) * (1 - seg(t, 2.2, 2.9))
       o.grip = seg(t, 2.8, 3.0)
-      o.hand = L(0.6, 1.3, a)
+      o.hand = L(2.34, 2.88, a)
     } else if (i === 1) {
-      // to the teapot's knob, lift it over the cup, tip it: a trembling stream, a few drops missing the cup
-      const a = seg(t, 0, 1.0), b = seg(t, 1.0, 1.8), c = seg(t, 1.8, 2.4)
-      o.px = (cx - px - 92) * b; o.py = -70 * b; o.pr = 32 * c
-      o.tx = L(REST[0], px + o.px + 8, a); o.ty = L(REST[1], py - 66 + o.py - 10, a)
-      if (b > 0) (o.tx = px + o.px + 8), (o.ty = py - 76 + o.py)
-      o.jx = tremor(t, 6); o.jy = tremor(t, 4, 1.2)
-      o.grip = seg(t, 0.85, 1.0)
-      o.hand = L(0.6, 1.6, a)
+      const approach = seg(t,0,.95), raise = seg(t,1.12,2.05), tip = seg(t,1.95,2.72)
+      o.grip = seg(t,.88,1.12)
+      o.px = (cx - px - 83) * raise
+      o.py = -67 * raise
+      o.pr = 29 * tip
+      // Rotate the grasp around the exact same centre as the vessel and spout.
+      // Tremor belongs to the held object as well as the wrist once the jaws have closed.
+      const wobble = tremor(t,1.8 * raise)
+      o.px += wobble
+      o.py += tremor(t,1.15 * raise,.82)
+      const tilt = o.pr * Math.PI / 180
+      const gx = px + o.px + BAIL_X * Math.cos(tilt) - BAIL_Y * Math.sin(tilt)
+      const gy = py - 30 + o.py + BAIL_X * Math.sin(tilt) + BAIL_Y * Math.cos(tilt)
+      o.tx = L(REST[0],gx,approach); o.ty = L(REST[1],gy,approach)
+      o.jx = tremor(t,3 * approach * (1-o.grip)); o.jy = tremor(t,2 * approach * (1-o.grip),1.2)
+      o.hand = L(2.34,2.25,approach) + tilt
       o.pour = seg(t, 2.1, 2.5)
       o.fill = seg(t, 2.3, 4.2)
     } else {
@@ -340,7 +351,7 @@ export function teacupScene(ctx: SceneCtx) {
       o.jx = tremor(t, 5); o.jy = tremor(t, 3.6, 1.3)
       o.cy += tremor(t, 2.6 * b, 0.9)
       o.grip = seg(t, 0.8, 1.0)
-      o.hand = L(0.6, 1.3, a)
+      o.hand = L(2.34, 2.88, a)
     }
   }
   // the hand's tremor: two incommensurate sines (none when the scene is still)
@@ -356,36 +367,36 @@ export function teacupScene(ctx: SceneCtx) {
   // write the pose: three rotations, the cup / pot / tea transforms, the stream
   function apply() {
     const [cx0, cy0] = lay.cup, [px0, py0] = lay.pot
-    const hx = st.tx + st.jx, hy = st.ty + st.jy
-    // two-bone IK, elbow down and out (the arm comes down from the robot's shoulder above the frame's right edge)
+    const hx = st.tx + st.jx - JAW_REACH * Math.cos(st.hand), hy = st.ty + st.jy - JAW_REACH * Math.sin(st.hand)
+    // The elbow bends up from the table mounting, with the wrist positioned behind the closed jaws.
     const dx = hx - SH[0], dy = hy - SH[1]
     const d = clamp(Math.hypot(dx, dy), Math.abs(L1 - L2) + 1, L1 + L2 - 1)
     const th = Math.atan2(dy, dx)
     const al = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1))
-    const a1 = th - al
+    const a1 = th + al
     const ex = SH[0] + L1 * Math.cos(a1), ey = SH[1] + L1 * Math.sin(a1)
     const b = Math.atan2(hy - ey, hx - ex)
     const deg = 180 / Math.PI
     gUpper.setAttribute('transform', `translate(${SH[0]} ${SH[1]}) rotate(${f1(a1 * deg)})`)
     gFore.setAttribute('transform', `translate(${L1} 0) rotate(${f1((b - a1) * deg)})`)
-    gHand.setAttribute('transform', `translate(${L2} 0) rotate(${f1(st.hand * deg * 0.5)})`)
-    const closed = st.grip > 0.5
-    if (closed !== wasClosed) (wasClosed = closed), fingers.setAttribute('d', closed ? FINGERS_SHUT : FINGERS_OPEN)
+    gHand.setAttribute('transform', `translate(${L2} 0) rotate(${f1((st.hand-b)*deg)})`)
+    const jawGap = 10 - 5.9 * st.grip
+    upperJaw.setAttribute('transform',`translate(0 -${f1(jawGap)})`)
+    lowerJaw.setAttribute('transform',`translate(0 ${f1(jawGap)})`)
+    potShade.setAttribute('opacity',f1(1+st.py/125))
+    cupShade.setAttribute('opacity',f1(1-Math.min(1,Math.abs(st.cy)/85)))
     // the hand's shadow on the stone: right of it (the lantern is up left), softer and wider the higher the hand
     const lift = clamp((cy0 - hy) / 160, 0, 1)
     armShadow.setAttribute('cx', f1(hx + 50 + 40 * lift))
     armShadow.setAttribute('cy', f1(cy0 - 4))
     armShadow.setAttribute('rx', f1(46 + 50 * lift))
     armShadow.setAttribute('opacity', f1(0.85 - 0.55 * lift))
-    // the tremor seen: a faint second arm where the hand just was
-    if (!still) {
-      echo.setAttribute('transform', `translate(${f1(-st.jx * 1.4)} ${f1(-st.jy * 1.4)})`)
-      echo.style.opacity = f1(clamp(Math.hypot(st.jx, st.jy) / 9, 0, 0.32))
-    }
     cup.setAttribute('transform', `translate(${f1(st.cx)} ${f1(st.cy)}) rotate(${f1(st.cr)} ${cx0 - 46} ${cy0}) translate(${cx0} ${cy0 - 24}) scale(${st.cs.toFixed(3)}) translate(${-cx0} ${-(cy0 - 24)})`)
     tea.setAttribute('transform', `translate(${f1(-st.slosh * 3)} ${f1(-st.fill * 1.6)}) rotate(${f1(st.slosh * 8)} ${cx0} ${cy0 - 46}) translate(${cx0} ${cy0 - 46}) scale(${(1 + st.slosh * 0.08 + st.fill * 0.04).toFixed(3)} ${(1 + st.slosh * 0.5).toFixed(3)}) translate(${-cx0} ${-(cy0 - 46)})`)
     pot.setAttribute('transform', `translate(${f1(st.px)} ${f1(st.py)}) rotate(${f1(st.pr)} ${px0} ${py0 - 30})`)
     ghost.style.opacity = f1(st.ghost * 0.9)
+    Object.assign(cupTouch.style, { left: `${cx0 - 46}px`, top: `${cy0 - 55}px`, width: '92px', height: '58px', transformOrigin: '0 0', transform: `translate(${st.cx}px, ${st.cy}px) translate(0px, 55px) rotate(${st.cr}deg) translate(0px, -55px) translate(46px, 31px) scale(${st.cs}) translate(-46px, -31px)` })
+    Object.assign(potTouch.style, { left: `${px0 - 55}px`, top: `${py0 - 92}px`, width: '125px', height: '94px', transformOrigin: '55px 62px', transform: `translate(${st.px}px, ${st.py}px) rotate(${st.pr}deg)` })
     // the stream: from the spout tip (rotated with the pot) down into the cup, wavering
     if (st.pour > 0.02) {
       const a = (st.pr * Math.PI) / 180
@@ -420,11 +431,13 @@ export function teacupScene(ctx: SceneCtx) {
   let lineTimer = 0, promptTimer = 0
   ctx.onCleanup(() => (clearTimeout(lineTimer), clearTimeout(promptTimer)))
   function command(i: number) {
+    if (pullT > 0) setPull(0)
     Object.assign(from, st)
     cmd = i
     tau = 0
     dur = DUR[i]
     slips.forEach((b, k) => b.classList.toggle('out', k === i))
+    slips.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)))
     root.classList.add('lit')
     said.textContent = T.commands[i].label
     status.classList.remove('hand')
@@ -459,7 +472,7 @@ export function teacupScene(ctx: SceneCtx) {
     const sc = 1 - (port ? 0.5 : 0.58) * p
     // the cup drifts to a fixed place in the frame (low right on wide screens, low centre on phones) as the set shrinks
     const [ccx, ccy] = lay.cup
-    const tx = x0 + (W * (port ? 0.52 : 0.5) - ccx * k0 * sc - x0) * p, ty = y0 + (H * (port ? 0.66 : 0.8) - ccy * k0 * sc - y0) * p
+    const tx = x0 + (W * (port ? 0.52 : 0.5) - ccx * k0 * sc - x0) * p, ty = y0 + (H * (port ? 0.4 : 0.8) - ccy * k0 * sc - y0) * p
     setBox.style.transform = `translate(${f1(tx)}px, ${f1(ty)}px) scale(${(k0 * sc).toFixed(4)})`
     layers.forEach((l, i) => {
       l.style.transform = `translate3d(0, ${f1(-LAYER_UP[i] * H * (1 - p))}px, 0)`
@@ -467,10 +480,14 @@ export function teacupScene(ctx: SceneCtx) {
       l.style.opacity = String(i === 0 ? 0.8 + 0.2 * p : clamp((i < 3 ? 0.5 - i * 0.2 : 0) + p * 1.6 - i * 0.18, 0, 1))
     })
     // the cord hangs from the lantern, wherever the set has gone; drawing it down lengthens it
-    const ks = k0 * sc, lx = tx + lay.lamp[0] * ks, ly = ty + (lay.lamp[1] + 24 * 1.25 * 2 + 4) * ks
+    const ks = k0 * sc, lx = tx + (lay.lamp[0] + lampShift) * ks, ly = ty + (lay.lamp[1] + 24 * 1.25 * 2 + 4) * ks
     pull.style.transform = `translate(${f1(lx)}px, ${f1(Math.max(ly, 8))}px)`
     root.style.setProperty('--pull', p.toFixed(3))
     root.classList.toggle('back', p > 0.55)
+    learning.tabIndex = p > .55 ? 0 : -1
+    pull.title = pullT > 0.5 ? T.returnLabel : T.compareLabel
+    pull.setAttribute('aria-label', pullT > 0.5 ? T.returnLabel : T.scaleAria)
+    for (const button of [...slips, cupTouch, potTouch]) button.tabIndex = p > 0.55 ? -1 : 0
     if (p > 0.82 && !said2) {
       said2 = true
       weightDot?.done()
@@ -488,20 +505,32 @@ export function teacupScene(ctx: SceneCtx) {
     else loop.start()
   }
   let drag: { id: number; y: number; v: number } | null = null
-  root.addEventListener('pointerdown', (e) => {
-    if (e.button || (e.target as Element).closest('button, .t21t-data, .t21t-status')) return
+  let pullStartY = 0, pullMoved = false
+  pull.addEventListener('pointerdown', (e) => {
+    if (e.button) return
+    e.preventDefault()
     drag = { id: e.pointerId, y: e.clientY, v: pullT }
+    pullStartY = e.clientY
+    pullMoved = false
     root.setPointerCapture(e.pointerId)
     root.classList.add('grab')
   })
-  root.addEventListener('pointermove', (e) => drag && e.pointerId === drag.id && setPull(drag.v + (e.clientY - drag.y) / Math.max(160, H * 0.5)))
+  root.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    pullMoved ||= Math.abs(e.clientY - pullStartY) > 5
+    setPull(drag.v + (e.clientY - drag.y) / Math.max(160, H * 0.5))
+  })
   const end = () => {
     drag = null
     root.classList.remove('grab')
   }
-  root.addEventListener('pointerup', end)
+  root.addEventListener('pointerup', () => {
+    if (drag && !pullMoved) setPull(pullT > .5 ? 0 : 1)
+    end()
+  })
   root.addEventListener('pointercancel', end)
   pull.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPull(pullT > .5 ? 0 : 1); return }
     const k = ({ ArrowDown: 0.25, ArrowRight: 0.25, ArrowUp: -0.25, ArrowLeft: -0.25 } as Record<string, number>)[e.key]
     const to = k != null ? pullT + k : e.key === 'Home' ? 0 : e.key === 'End' ? 1 : NaN
     if (Number.isNaN(to)) return
@@ -537,19 +566,28 @@ export function teacupScene(ctx: SceneCtx) {
     W = w
     H = hh
     gut = (w - aw) / 2
-    port = H > aw * 1.05
+    port = W <= 520 || H > aw * 1.05
     root.classList.toggle('port', port)
-    lay = port ? TALL : WIDE
+    const compact = port && H < 350
+    lay = compact ? COMPACT : port ? TALL : H < 310 ? SHORT : WIDE
+    root.classList.toggle('compact', compact)
+    root.classList.toggle('short', lay === SHORT)
     SH = lay.sh
+    L1 = port ? 103 : 165
+    L2 = port ? 120 : 172
     // the set: wide screens see the whole box across the full width; phones a 380-wide window round the cup; the
     // table's front edge sits on the foot of the frame
-    k0 = port ? W / 320 : Math.max(W / DW, H / 290)
-    x0 = port ? W / 2 - 372 * k0 : (W - DW * k0) / 2
+    k0 = port ? Math.min(W / 320, H / (compact ? 345 : 298)) : Math.min(W / (DW - 15), H / 310)
+    x0 = port ? W / 2 - 364 * k0 : (W - DW * k0) / 2
     y0 = H - (port ? DH - 6 : DH) * k0
+    const lampX = x0 + lay.lamp[0] * k0
+    lampShift = (clamp(lampX, 32, W - 32) - lampX) / k0
+    lanternLayer.setAttribute('transform', `translate(${f1(lampShift)} 0)`)
     setBox.style.width = `${DW}px`
     setBox.style.height = `${DH}px`
-    if (painted !== (port ? 'p' : 'w')) {
-      painted = port ? 'p' : 'w'
+    const composition = compact ? 'c' : port ? 'p' : lay === SHORT ? 's' : 'w'
+    if (painted !== composition) {
+      painted = composition
       paintSet()
       if (cmd < 0) target(-1, 0, st)
       else target(cmd, tau, st)
@@ -561,9 +599,7 @@ export function teacupScene(ctx: SceneCtx) {
     const [tx, ty] = at(lay.tube[0], lay.tube[1] - 74)
     tube.style.transform = `translate(${f1(tx)}px, ${f1(ty)}px)`
     tube.style.setProperty('--k', clamp(k0 / 2.2, 0.62, 1).toFixed(3))
-    Object.assign(status.style, port
-      ? { left: `${f1(gut)}px`, right: `${f1(gut)}px`, top: '0px' }
-      : { left: 'auto', right: `${f1(W - at(lay.head[0] - 46, 0)[0])}px`, top: `${f1(Math.max(8, at(0, lay.head[1] - 30)[1]))}px` })
+
     root.style.setProperty('--gut', `${f1(gut)}px`)
     job?.cancel()
     job = sliced(paintFar(), { sync: ctx.reduced || !first })

@@ -54,7 +54,7 @@ export function scrollScene(ctx: SceneCtx) {
   const models = K.models.map((m) => h('button', { class: 't32x-model', type: 'button', 'aria-label': fill(K.modelAria, m) }, h('code', null, m.name), h('small', null, m.size)))
   const tray = h('div', { class: 't32x-tray' }, ...models)
   const door = h('button', { class: 't32x-door', type: 'button', 'aria-label': K.doorAria, 'aria-expanded': 'false' }, h('code', null, K.door))
-  const fold = h('div', { class: 't32x-fold' })
+  const fold = h('div', { class: 't32x-fold', hidden: true })
   const root = h('div', { class: `t32 t32x${still ? ' still' : ''}`, role: 'group', 'aria-label': K.aria },
     cv,
     h('div', { class: 't32-mist', 'aria-hidden': 'true' }),
@@ -67,7 +67,7 @@ export function scrollScene(ctx: SceneCtx) {
   let dot: Mark | null = g.dot(models[0], { dir: [-1, -0.4] })
   const target = g.drop(blank, { round: false })
 
-  let W = 0, H = 0, tall = false
+  let W = 0, H = 0, readingH = 0, tall = false
   let P: Pal = palette()
   let lamp: Pt = [0, 0] // the flame's foot, px
 
@@ -85,9 +85,13 @@ export function scrollScene(ctx: SceneCtx) {
     ctx.chime('soft')
     const id = setTimeout(() => {
       chat.hidden = false
+      sheetIn.scrollTop = sheetIn.scrollHeight
       ctx.insight(K.insight as Fact, [K.detail as Fact, K.modelNote as Fact])
       const card = findTakeaway(K.takeaway)
-      if (card) fold.append(foldedTakeaway([card as Takeaway], ctx.onCleanup))
+      if (card) {
+        fold.append(foldedTakeaway([card as Takeaway], ctx.onCleanup))
+        fold.hidden = false
+      }
       dot = g.dot(door, { dir: [0, 1] })
     }, ctx.reduced ? 0 : 900)
     ctx.onCleanup(() => clearTimeout(id))
@@ -375,9 +379,12 @@ export function scrollScene(ctx: SceneCtx) {
   function layout(force = false) {
     const [w, hh] = stageSize(ctx)
     if (w < 40 || hh < 40) return
-    if (!force && w === W && hh === H && painted) return
+    const available = ctx.art.clientHeight
+    if (!force && w === W && Math.min(hh, available) === H && available === readingH && painted) return
     W = w
-    H = hh
+    H = Math.min(hh, available)
+    readingH = available
+    root.style.setProperty('--t32-reading-height', `${available}px`)
     tall = W / H < 0.9
     root.classList.toggle('tall', tall)
     root.style.height = `${H}px`
@@ -405,8 +412,7 @@ export function scrollScene(ctx: SceneCtx) {
     Object.assign(door.style, tall
       ? { left: 'auto', right: '10px', top: `${floorY - 50}px`, height: '48px', width: '' }
       : { left: `${W * 0.885}px`, right: 'auto', top: `${floorY - H * 0.4}px`, height: `${H * 0.4 + bh * 0.3}px`, width: `${Math.max(48, W * 0.05)}px` })
-    // the take-away slip lies on the floor board where the name slips were
-    Object.assign(fold.style, { left: `${tall ? W * 0.22 : W * 0.6}px`, right: 'auto', top: `${floorY + bh * 0.5 - (tall ? 30 : 22)}px` })
+    Object.assign(fold.style, { left: `${tall ? W * .1 : W * .62}px`, top: `${Math.min(floorY + bh * .42 - 25, readingH - 64)}px`, width: `${tall ? W * .8 : W * .32}px` })
     const c = fit(cv, W, H, ctx.quality === 'low')
     job?.cancel()
     job = sliced(paint(c, sx, sw, top), { sync: ctx.reduced || painted })
@@ -414,9 +420,13 @@ export function scrollScene(ctx: SceneCtx) {
     g.refresh()
   }
   ctx.onCleanup(() => job?.cancel())
-  const ro = new ResizeObserver(() => requestAnimationFrame(() => layout()))
+  let resizeFrame = 0
+  const ro = new ResizeObserver(() => {
+    if (!resizeFrame) resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; layout() })
+  })
   ro.observe(ctx.el)
-  ctx.onCleanup(() => ro.disconnect())
+  ro.observe(ctx.art)
+  ctx.onCleanup(() => { ro.disconnect(); cancelAnimationFrame(resizeFrame) })
   ctx.onCleanup(onPrefs(() => {
     const next = palette()
     if (next.key === P.key || !W) return

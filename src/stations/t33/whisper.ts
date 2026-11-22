@@ -235,10 +235,9 @@ export function whisperScene(ctx: SceneCtx) {
   // ── layout: the night, the step, where the letter and the lantern rest
   const G = { W: 0, H: 0, home: [0, 0] as Pt }
   let job: { cancel(): void } | null = null
-  let first = true
   function layout() {
     const W = root.clientWidth, H = root.clientHeight
-    if (!W || !H) return
+    if (!W || !H || (W === G.W && H === G.H)) return
     const mobile = W < 640
     G.W = W
     G.H = H
@@ -256,6 +255,23 @@ export function whisperScene(ctx: SceneCtx) {
     Object.assign(gate.style, { left: `${f1(gx)}px`, top: `${f1(gy - gw * 1.22)}px`, width: `${f1(gw)}px`, height: `${f1(gw * 1.25)}px` })
     const moonX = mobile ? W * 0.84 : W * 0.88
     for (const g of [night, step]) g.setAttribute('viewBox', `0 0 ${W} ${H}`)
+    placeLamp()
+    job?.cancel()
+    if (low && mobile) {
+      night.replaceChildren(
+        moon(moonX, H * .08, 13, 3332, false),
+        hills(-W * .05, W * 1.05, hz, H * .13, 3333, .85, 5),
+        mist(W * .48, hz, W * .6, H * .045),
+      )
+      const ledge = `M${W * .08} ${top} Q${W * .45} ${top - 4} ${W * .92} ${top + 2} L${W} ${H * .91} Q${W * .48} ${H * .96} 0 ${H * .91}Z`
+      step.replaceChildren(
+        s('path', { class: 't33w-lip', d: `M${W * .13} ${top - 14} Q${W * .5} ${top - 21} ${W * .87} ${top - 13} L${W * .91} ${top + 5} H${W * .09}Z` }),
+        s('path', { class: 't33w-slab', d: ledge }),
+        s('path', { class: 't33w-face', d: `M0 ${H * .91} Q${W * .48} ${H * .96} ${W} ${H * .91} v8 Q${W * .47} ${H * .976} 0 ${H * .93}Z` }),
+      )
+      tex.style.clipPath = `path('${ledge}')`
+      return
+    }
     function* draw() {
       // a low bamboo fence along the far bank, the gate in it; a few stepping stones from the step up to the gate
       const fy = gy - 2, fx0 = gx + gw * 0.82, fx1 = mobile ? W * 0.5 : W * 0.6
@@ -268,29 +284,30 @@ export function whisperScene(ctx: SceneCtx) {
         const u = (i + 1) / 4
         path += blob(gx + gw * 0.5 + (lcx * 0.6 - gx) * u * 0.6, gy + (top - gy) * u, gw * (0.24 + u * 0.12), H * (0.008 + u * 0.004), 3335 + i, 0.15, 12)
       }
-      night.replaceChildren(
+      const garden = document.createDocumentFragment()
+      garden.append(
         mist(W * 0.5, hz - H * 0.06, W * 0.6, H * 0.1),
         moon(moonX, H * (mobile ? 0.07 : 0.09), mobile ? 12 : Math.max(14, Math.min(W, H) * 0.032), 3332, true),
         hills(-W * 0.05, W * 1.05, hz, H * 0.14, 3333, 0.92, 6),
         mist(W * 0.5, hz + H * 0.005, W * 0.62, H * 0.04),
         // the far bank: dark moss running from the horizon to the back of the step
-        s('path', { class: 't33w-bank', d: `M${f1(-10)} ${f1(hz)}L${f1(W + 10)} ${f1(hz)}L${f1(W + 10)} ${f1(top + 6)}L${f1(-10)} ${f1(top + 6)}Z` }),
-        pine(W * (mobile ? 0.3 : 0.26), hz + H * 0.07, H * (mobile ? 0.17 : 0.2), 3336, -1),
-        pine(W * (mobile ? 0.64 : 0.7), hz + H * 0.05, H * (mobile ? 0.12 : 0.15), 3337, 1),
+        s('path', { class: 't33w-bank', d: `M${f1(-10)} ${f1(hz)}L${f1(W + 10)} ${f1(hz)}L${f1(W + 10)} ${f1(top + 6)}L${f1(-10)} ${f1(top + 6)}Z` }))
+      yield
+      garden.append(pine(W * (mobile ? 0.3 : 0.26), hz + H * 0.07, H * (mobile ? 0.17 : 0.2), 3336, -1))
+      yield
+      garden.append(pine(W * (mobile ? 0.64 : 0.7), hz + H * 0.05, H * (mobile ? 0.12 : 0.15), 3337, 1),
         mist(W * 0.45, hz + H * 0.06, W * 0.5, H * 0.03),
         ...(mobile ? [] : [s('ellipse', { class: 't33w-toropool', cx: f1(W * 0.56), cy: f1(top - H * 0.035), rx: f1(H * 0.07), ry: f1(H * 0.014) }), toro(W * 0.56, top - H * 0.035, H * 0.13, true)]),
         s('path', { class: 't33w-fence', d: fence + rails, filter: 'url(#ink-rough)' }),
         s('path', { class: 't33w-pathst', d: path, filter: 'url(#ink-rough)' }),
         mist(W * 0.5, top - H * 0.005, W * 0.7, H * 0.025))
+      night.replaceChildren(garden)
       yield
       const st = stepArt(W, H, top, mobile, 3334, moonX)
       step.replaceChildren(...st.art)
       tex.style.clipPath = `path('${st.slab}')`
-      placeLamp()
     }
-    job?.cancel()
-    job = sliced(draw(), { sync: ctx.reduced || !first })
-    first = false
+    job = sliced(draw(), { budget: 5, sync: ctx.reduced })
   }
   ctx.onCleanup(onSize(root, layout))
   ctx.onCleanup(() => job?.cancel())
@@ -482,6 +499,7 @@ export function whisperScene(ctx: SceneCtx) {
   gate.addEventListener('click', () => {
     if (sealed) return
     sealed = true
+    ctx.complete()
     gate.disabled = true
     gate.classList.add('sealed')
     gateDot?.done()

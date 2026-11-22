@@ -1,14 +1,37 @@
 {
   "title": "AI Zen",
   "tagline": "Understand AI to use it well",
-  "asOf": "2026-10-12",
+  "asOf": "2026-11-21",
   "hero": {
     "tagline": "Understand AI to use it well",
     "enter": "Enter the garden"
   },
+  "settings": {
+    "title": "Preferences",
+    "dayGarden": "Day",
+    "moonGarden": "Moon",
+    "visited": "Visited {n}/{total} stations",
+    "appearance": "Appearance",
+    "night": "Night",
+    "day": "Day",
+    "sound": "Sound",
+    "on": "On",
+    "off": "Off",
+    "graphics": "Graphics",
+    "detailed": "Detailed",
+    "light": "Light",
+    "graphicsHint": "Light uses fewer graphics effects and less battery.",
+    "motion": "Motion",
+    "motionToggle": "Reduce motion in AI Zen",
+    "motionReduced": "Reduced",
+    "motionDevice": "Device setting",
+    "language": "Language",
+    "otherLanguage": "Tiếng Việt"
+  },
   "labels": {
     "garden": "Garden",
     "station": "Station",
+    "openStation": "Enter station",
     "map": "Map",
     "skip": "Skip to content",
     "prev": "Previous station",
@@ -24,7 +47,7 @@
     "quizRight": "Correct.",
     "quizWrong": "Not quite — try another stone",
     "quizPassed": "You answered this one correctly.",
-    "summaryEyebrow": "In one sentence",
+    "summaryEyebrow": "Takeaway",
     "source": "Source",
     "asOf": "Updated",
     "openSource": "View source",
@@ -92,7 +115,7 @@
     "progressTide": "Tide of progress",
     "tidePrompt": "Drag the moon past the milestones",
     "tideValue": "{date}: {label}",
-    "today": "Today",
+    "today": "Review date",
     "horizon": "Ahead, in the mist",
     "marks": {
       "title": "How sure",
@@ -138,6 +161,7 @@
     "codeLine": "Line {n}",
     "toolkitLede": "Prompt templates, checklists and commands from the Moon Garden's practice stations. Copy one, replace the tinted words, use it.",
     "toolkitSearch": "Search the toolkit",
+    "toolkitReset": "Clear filters",
     "toolkitAll": "All",
     "toolkitGardens": "By garden",
     "toolkitTopics": "By topic",
@@ -147,11 +171,13 @@
     "toolkitFrom": "Station {n} · {title}",
     "toolkitCaveat": "Tools, prices and features change often. Check the official page before you rely on one.",
     "stepWrongFirst": "Not there: slot 1 is what you do first",
-    "moreP2": "Details & sources"
+    "moreP2": "Details & sources",
+    "scrollToRead": "Scroll to read more",
+    "readFull": "Read the full explanation"
   },
   "footer": {
-    "note": "Data as of Oct 12, 2026 · Logos and trademarks belong to their respective owners; used for educational purposes.",
-    "note2": "Data as of Oct 15, 2026 · Logos and trademarks belong to their respective owners; used for educational purposes.",
+    "note": "Model catalog checked November 21, 2026. Lesson figures have individual dates and sources. Logos and trademarks belong to their respective owners.",
+    "note2": "Content reviewed November 21, 2026. Individual lessons date their historical events and measurements.",
     "logos": "Logo sources"
   }
 }

@@ -149,8 +149,10 @@ export function stepPath(data: StepPath, o: StepOpts): SceneDef {
 
       // drag: the stone follows the pointer; dropped on a slot it tries that slot, anywhere else it goes home
       let rootX = 0, rootY = 0
+      let cancelDrag: (() => void) | null = null
+      ctx.onCleanup(() => cancelDrag?.())
       function grab(st: Stone, e: PointerEvent) {
-        if (done || st.slot >= 0 || e.button) return
+        if (done || st.slot >= 0 || e.button || cancelDrag || !pileXY.length) return
         const r0 = root.getBoundingClientRect()
         rootX = r0.left
         rootY = r0.top
@@ -161,16 +163,27 @@ export function stepPath(data: StepPath, o: StepOpts): SceneDef {
         delete st.el.dataset.dragged
         st.el.setPointerCapture(e.pointerId)
         const move = (ev: PointerEvent) => {
+          if (ev.pointerId !== e.pointerId) return
           if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return
           moved = true
           st.el.classList.add('drag')
           st.el.style.transform = `translate(${f1(ev.clientX - rootX - ox)}px, ${f1(ev.clientY - rootY - oy)}px)`
         }
-        const up = (ev: PointerEvent) => {
+        const clear = () => {
           st.el.removeEventListener('pointermove', move)
           st.el.removeEventListener('pointerup', up)
           st.el.removeEventListener('pointercancel', up)
+          st.el.removeEventListener('lostpointercapture', up)
+          if (st.el.hasPointerCapture(e.pointerId)) st.el.releasePointerCapture(e.pointerId)
           st.el.classList.remove('drag')
+          cancelDrag = null
+        }
+        const up = (ev: PointerEvent) => {
+          if (ev.pointerId !== e.pointerId) return
+          clear()
+          // An interrupted touch is not a drop, even if its last coordinates
+          // happen to lie over the correct slot.
+          if (ev.type !== 'pointerup') return put(st)
           if (!moved) return // a tap: the click handler places it
           st.el.dataset.dragged = '1' // swallow the click that follows this drag
           setTimeout(() => delete st.el.dataset.dragged)
@@ -187,6 +200,8 @@ export function stepPath(data: StepPath, o: StepOpts): SceneDef {
         st.el.addEventListener('pointermove', move)
         st.el.addEventListener('pointerup', up)
         st.el.addEventListener('pointercancel', up)
+        st.el.addEventListener('lostpointercapture', up)
+        cancelDrag = () => { clear(); put(st) }
       }
 
       function layout() {

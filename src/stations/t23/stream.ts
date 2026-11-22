@@ -1,3 +1,4 @@
+import { L as UI } from '../../core/content'
 import { h, nextId, s } from '../../core/dom'
 import type { SceneCtx } from '../types'
 import { rng } from '../../ui/part2/ink'
@@ -139,14 +140,14 @@ export function streamScene(ctx: SceneCtx) {
   let W = 0, H = 0
   const wallFn: Record<number, (z: number) => number> = {}
   const wall = (k: number, z: number) => wallFn[k](z)
-  let cam = { F: [0, 0], U: [0, 0], fH: 1 }
+  let cam = { F: [0, 0], U: [0, 0], fH: 1, ox: 0, oy: 0 }
   /** world → screen [x, y, px per metre there] */
   const P = (X: number, Y: number, Z: number): [number, number, number] => {
     const c = L.cam
     const vx = X - c.X, vy = Y - c.Y
     const d = vx * cam.F[0] + vy * cam.F[1]
     const sc = cam.fH / d
-    return [W * c.cx + sc * (Z - c.Z), H * c.cy - sc * (vx * cam.U[0] + vy * cam.U[1]), sc]
+    return [cam.ox + sc * (Z - c.Z), cam.oy - sc * (vx * cam.U[0] + vy * cam.U[1]), sc]
   }
   const xy = (X: number, Y: number, Z: number): Pt => { const q = P(X, Y, Z); return [q[0], q[1]] }
   /** a pond's two edges at z (X), or null outside it */
@@ -170,7 +171,7 @@ export function streamScene(ctx: SceneCtx) {
     return [...back, ...front.reverse()]
   }
 
-  const R = rig(ctx, { cls: 't23s', art: K.art, copies: [K.insight], zoned: true, persp: 1000, swing: 0.03, bleed: true, build })
+  const R = rig(ctx, { cls: 't23s', art: K.art, copies: [K.insight], persp: 1000, swing: 0.03, bleed: false, build })
   const Lsky = R.layer(0, 't23s-sky')
   const Lland = R.layer(70, 't23s-land')
   const skyArt = h('div', { class: 't23-abs' })
@@ -206,8 +207,30 @@ export function streamScene(ctx: SceneCtx) {
   Lland.append(landArt, pools.src, pools.tex, pools.aus, rocksArt, flows, names.dallas, names.capital, ausName, cutLab, q, weir, cal, pour)
   // what the water stands for, from the start; the method's limit shows by the three misty cascades after the swap
   const decode = h('p', { class: 't23-note t23s-decode' }, K.decode)
-  const limit = h('div', { class: 't23s-lim', 'data-off': '' }, ctx.fact(K.limit, 'p', 't23-note'))
-  R.root.append(decode, limit)
+  const stages = h('ol', { class: 't23s-stages' }, ...K.stages.map((t) => h('li', null, t)))
+  const answer = h('p', { class: 't23s-answer', hidden: true, 'aria-live': 'polite' })
+  const reading = h('section', { class: 't23s-reader' }, h('h2', { class: 't23s-reader-question' }, K.question), answer)
+  q.hidden = true
+  stages.classList.add('visually-hidden')
+  reading.append(stages)
+  ctx.art.append(reading)
+  const limit = h('div', { class: 't23s-lim', 'data-off': '' }, h('p', { class: 't23-note' }, K.shortcut), ctx.fact(K.limit, 'p', 't23-note'))
+  cutLab.hidden = true
+  limit.hidden = true
+  decode.hidden = true
+  reading.append(limit, decode)
+  const readingHint = () => {
+    const scrollable = reading.scrollHeight > reading.clientHeight + 3
+    reading.tabIndex = scrollable ? 0 : -1
+    if (scrollable && reading.scrollTop + reading.clientHeight < reading.scrollHeight - 8) reading.dataset.scrollHint = UI.scrollToRead
+    else delete reading.dataset.scrollHint
+  }
+  const readingSize = new ResizeObserver(readingHint)
+  readingSize.observe(reading)
+  const readingContent = new MutationObserver(readingHint)
+  readingContent.observe(reading, { childList: true, subtree: true, characterData: true })
+  reading.addEventListener('scroll', readingHint, { passive: true })
+  ctx.onCleanup(() => { readingSize.disconnect(); readingContent.disconnect() })
   ctx.prompt(K.prompt)
   const gd = guide(ctx)
   let mark: Mark | null = gd.dot(handle, { dir: [0, 1] })
@@ -223,7 +246,18 @@ export function streamScene(ctx: SceneCtx) {
     for (const [k, pts] of Object.entries(L.walls)) wallFn[+k] = spline(pts)
     {
       const ph = (L.cam.pitch * Math.PI) / 180
-      cam = { F: [-Math.cos(ph), -Math.sin(ph)], U: [-Math.sin(ph), Math.cos(ph)], fH: L.cam.f * H }
+      cam = { F: [-Math.cos(ph), -Math.sin(ph)], U: [-Math.sin(ph), Math.cos(ph)], fH: L.cam.f * H, ox: W * L.cam.cx, oy: H * L.cam.cy }
+      // Fit every named stage into the smaller artwork pane, including the final answer.
+      const anchors: Stone5[] = [L.basin, L.dallas, L.capital, L.ausName, [L.cal[0], L.cal[1], L.cal[2], 2, 1]]
+      const bounds = () => {
+        const points = anchors.map(([k, dx, z, , hh]) => P(wall(k - 1, z) + dx, LV[k] + hh * .45, z))
+        return [Math.min(...points.map(q => q[0])), Math.max(...points.map(q => q[0])), Math.min(...points.map(q => q[1])), Math.max(...points.map(q => q[1]))]
+      }
+      const [x0, x1, y0, y1] = bounds()
+      cam.fH *= Math.min(1, (W - 128) / Math.max(1, x1 - x0), (H - 70) / Math.max(1, y1 - y0))
+      const [left, right, top, bottom] = bounds()
+      cam.ox += W * .5 - (left + right) / 2
+      cam.oy += H * .52 - (top + bottom) / 2
     }
     const fresh: [HTMLElement, Node[]][] = []
     const out = (el: HTMLElement, ...kids: Node[]) => (first ? el.replaceChildren(...kids) : fresh.push([el, kids]))
@@ -911,9 +945,6 @@ export function streamScene(ctx: SceneCtx) {
       home = [wb[0], wb[1] - fs * 1.1]
     }
     for (const [el, kids] of fresh) el.replaceChildren(...kids)
-    // the notes: what the water stands for (top left), the limit beside the misty cascades (by the moon)
-    Object.assign(decode.style, wide ? { left: `${f1(R.gut + 4)}px`, top: '6px', width: `${f1(Math.min(400, W * 0.3))}px` } : { left: `${f1(R.gut + 2)}px`, top: '2px', width: `${f1((W - R.gut * 2) * 0.62)}px` })
-    Object.assign(limit.style, wide ? { left: `${f1(W * 0.62)}px`, top: `${f1(H * 0.05)}px`, width: `${f1(W * 0.2)}px`, textAlign: 'right' } : { left: `${f1(R.gut + 2)}px`, top: '44px', width: `${f1(W * 0.8)}px`, textAlign: 'left' }) // a phone: right under the decoding line, clear of the question's slab
     flows.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     drawFlow(false)
   }
@@ -1032,6 +1063,7 @@ export function streamScene(ctx: SceneCtx) {
     pour.disabled = true
     pour.classList.remove('beckon')
     pour.classList.add('tilted')
+    ctx.prompt(K.flowing)
     mark?.done()
     mark = null
     ctx.chime('tap')
@@ -1045,9 +1077,12 @@ export function streamScene(ctx: SceneCtx) {
   pour.addEventListener('pointerdown', (e) => void (py = e.clientY))
   pour.addEventListener('pointermove', (e) => void (!Number.isNaN(py) && e.clientY - py > 12 && ((py = NaN), tilt())))
   pour.addEventListener('pointerup', () => void (py = NaN))
+  pour.addEventListener('pointercancel', () => void (py = NaN))
 
   // ── beat 2: drag "Texas" out of the weir's notch (or Enter on it), then "California" into the gap
   function ready() {
+    answer.hidden = false
+    answer.textContent = `${K.stages[2]}: ${K.nodes[3].label}`
     weir.classList.add('live')
     weir.setAttribute('role', 'button')
     weir.setAttribute('tabindex', '0')
@@ -1059,7 +1094,7 @@ export function streamScene(ctx: SceneCtx) {
   function draggable(el: HTMLElement, done: (moved: number, x: number, y: number) => void) {
     let id = -1, x0 = 0, y0 = 0, dx = 0, dy = 0
     el.addEventListener('pointerdown', (e) => {
-      if (!el.classList.contains('live')) return
+      if (!el.classList.contains('live') || id !== -1) return
       id = e.pointerId
       x0 = e.clientX
       y0 = e.clientY
@@ -1076,15 +1111,27 @@ export function streamScene(ctx: SceneCtx) {
     })
     const up = (e: PointerEvent) => {
       if (e.pointerId !== id) return
+      const pointer = id
       id = -1
+      if (el.hasPointerCapture(pointer)) el.releasePointerCapture(pointer)
       el.classList.remove('held')
       done(Math.hypot(dx, dy), e.clientX, e.clientY)
     }
     el.addEventListener('pointerup', up)
-    el.addEventListener('pointercancel', up)
+    const cancel = (e: PointerEvent) => {
+      if (e.pointerId !== id) return
+      const pointer = id
+      id = -1
+      if (el.hasPointerCapture(pointer)) el.releasePointerCapture(pointer)
+      el.classList.remove('held')
+      el.style.translate = ''
+    }
+    el.addEventListener('pointercancel', cancel)
+    el.addEventListener('lostpointercapture', cancel)
     el.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && el.classList.contains('live') && (e.preventDefault(), done(0, NaN, NaN)))
   }
-  draggable(weir, () => {
+  draggable(weir, liftWeir)
+  function liftWeir() {
     if (lifted || swapped) return
     lifted = true
     // set down on the bank beyond the pond; the notch it leaves is the place to drop the other one
@@ -1104,7 +1151,7 @@ export function streamScene(ctx: SceneCtx) {
     cal.classList.add('live')
     mark = gd.dot(cal, { dir: [0.8, 0.5] })
     cal.focus({ preventScroll: true })
-  })
+  }
   draggable(cal, (moved, x, y) => {
     if (swapped || !lifted) return
     if (moved > 8) {
@@ -1139,6 +1186,7 @@ export function streamScene(ctx: SceneCtx) {
   // (a tap or Enter on California, without dragging, sets it in too)
   function swap() {
     swapped = true
+    answer.textContent = `${K.stages[2]}: ${K.swapResult}`
     lifted = false
     R.root.classList.add('swapped')
     cal.classList.remove('live', 'beckon')
@@ -1157,7 +1205,7 @@ export function streamScene(ctx: SceneCtx) {
     delete limit.dataset.off
     ctx.chime('ok')
     drawFlow(true, 'swap')
-    ctx.insight(K.insight, K.detail)
+    ctx.insight(K.insight, [K.detail, K.limit, K.decode, K.shortcut])
   }
 }
 

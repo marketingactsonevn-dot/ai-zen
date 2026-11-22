@@ -2,7 +2,7 @@ import './exam.css'
 import data from '../content/exam.json'
 import data2 from '../content/exam-2.json'
 import { fill, h, s } from '../core/dom'
-import { cssVar, onPrefs, prefs } from '../core/prefs'
+import { cssVar, onMotionPreference, onPrefs, prefs } from '../core/prefs'
 import { gsap } from '../core/anim'
 import { createLoop } from '../core/loop'
 import { load, save } from '../core/store'
@@ -1156,7 +1156,6 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
   // Part 2 keeps its own result: Part 1's 'exam' key is never touched from here
   const KEY = part === 2 ? 'exam2' : 'exam'
   setCrumb(D.title)
-  const reduced = prefs.reduced
   const sand = h('canvas', { class: 'ex-sand', 'aria-hidden': 'true' })
   const fx = h('canvas', { class: 'ex-fx', 'aria-hidden': 'true' })
   const defs = s('svg', { class: 'ex-defs', width: 0, height: 0, 'aria-hidden': 'true' })
@@ -1288,7 +1287,7 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
     g.globalCompositeOperation = 'source-over'
   }
   function resandSoon(fade = true) {
-    if (reduced || !fade) return paintSand()
+    if (prefs.reduced || !fade) return paintSand()
     anim(() =>
       gsap.to(sand, {
         opacity: 0.15, duration: 0.35, ease: 'power1.in',
@@ -1344,10 +1343,10 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
     return ripples.length > 0 || !!motes
   })
   const kick = () => {
-    if (alive && !reduced) loop.start()
+    if (alive && !prefs.reduced) loop.start()
   }
   const ripple = (x: number, y: number, rx: number, ry: number, col: string, o: { k?: number; life?: number; reach?: number } = {}) => {
-    if (reduced) return
+    if (prefs.reduced) return
     ripples.push({ x, y, rx, ry, k: o.k ?? 0.7, t: performance.now(), col, life: o.life ?? 2.4, reach: o.reach ?? 110 })
     kick()
   }
@@ -1366,10 +1365,10 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
     app.append(next.el)
     if (old) {
       old.destroy?.()
-      if (reduced || !exit) old.el.remove()
+      if (prefs.reduced || !exit) old.el.remove()
       else {
         old.el.inert = true
-        anim(() => gsap.to(old.el, { opacity: 0, filter: 'blur(6px)', duration: 0.5, ease: 'power2.in', onComplete: () => old.el.remove() }))
+        anim(() => gsap.to(old.el, { opacity: 0, y: -6, duration: .22, ease: 'power2.in', onComplete: () => old.el.remove() }))
       }
     }
     next.layout?.()
@@ -1401,19 +1400,19 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
       const key = `${W}x${H}`
       if (key === built) return
       built = key
-      if (played || reduced) settled = true
-      art = gateArt(W, H, portrait(), played || reduced, box(copy).y - 14)
+      if (played || prefs.reduced) settled = true
+      art = gateArt(W, H, portrait(), played || prefs.reduced, box(copy).y - 14)
       artBox.replaceChildren(art.back, ...mists, art.svg)
       el.style.setProperty('--hz', `${art.horizon}px`)
       fly(art)
-      if (!played && !reduced) play()
+      if (!played && !prefs.reduced) play()
       played = true
     }
     let flight: gsap.core.Tween[] = []
     const fly = (a: GateArt) => {
       flight.forEach((tw) => tw.kill())
       flight = []
-      if (reduced) return
+      if (prefs.reduced) return
       anim(() => {
         flight.push(gsap.fromTo(a.birds, { x: -W * 0.3, y: 0 }, { x: W * 0.95, y: -H * 0.06, duration: 52, ease: 'none', repeat: -1, delay: played ? 0 : 2.5 }))
         a.birds.querySelectorAll('path').forEach((p, i) =>
@@ -1442,8 +1441,9 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
           settled = true
           resandSoon()
         }, [], 2.0 + (a.stones.length - 1) * 0.13 + 0.7)
-        tl.from([title, meta, line, actions], { opacity: 0, y: 14, filter: 'blur(8px)', stagger: 0.16, duration: 1.3, ease: 'power3.out', clearProps: 'filter' }, 0.7)
+        tl.from([title, meta, line, actions], { opacity: .6, y: 7, stagger: .055, duration: .34, ease: 'power3.out', clearProps: 'opacity,transform' }, 0)
           .add(() => {
+            if (prefs.reduced) return
             idle = gsap.delayedCall(4.4, function again() {
               const s0 = art?.stones[0]
               if (s0) ripple(s0.x, s0.y, s0.rx, s0.ry, cssVar('--vermilion'), { k: s0.ry / s0.rx, life: 2.6, reach: 60 })
@@ -1452,6 +1452,17 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
           })
       })
     }
+    const offMotion = onMotionPreference(() => {
+      if (!prefs.reduced) {
+        if (art) fly(art)
+        return
+      }
+      intro?.progress(1)
+      idle?.kill()
+      flight.forEach(tween => tween.kill())
+      flight = []
+      clearFx()
+    })
 
     let leaving = false
     const enter = (resumeIt: boolean) => {
@@ -1462,7 +1473,7 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
       gsap.set([title, meta, line, actions], { clearProps: 'opacity,transform,filter' })
       if (resumeIt) picks = saved.picks!.slice()
       const nextStage = () => (resumeIt ? certStage() : quizStage())
-      if (reduced || !art) {
+      if (prefs.reduced || !art) {
         clearFx()
         go(nextStage(), false)
         return
@@ -1470,10 +1481,9 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
       const [fxp, fyp] = art.focus
       anim(() => {
         gsap.timeline({ onComplete: () => void later(() => (clearFx(), go(nextStage(), false)), 0) })
-          .to(copy, { opacity: 0, x: -24, filter: 'blur(6px)', duration: 0.6, ease: 'power2.in' }, 0)
-          .to(artBox, { scale: 2.3, opacity: 0, filter: 'blur(3px)', transformOrigin: `${fxp}px ${fyp}px`, duration: 1.25, ease: 'power2.in' }, 0.05)
-          .to(mists, { scale: 1.7, opacity: 0, duration: 1.2, ease: 'power2.in' }, 0.05)
-          .to([sand, fx], { opacity: 0, duration: 0.8 }, 0.3)
+          .to(copy, { opacity: 0, x: -12, duration: .25, ease: 'power2.in' }, 0)
+          .to(artBox, { scale: 1.12, opacity: 0, transformOrigin: `${fxp}px ${fyp}px`, duration: .36, ease: 'power2.in' }, 0)
+          .to([sand, fx], { opacity: 0, duration: .28 }, .04)
       })
     }
     start.addEventListener('click', () => enter(false))
@@ -1490,6 +1500,7 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
         paintSand()
       },
       destroy: () => {
+        offMotion()
         idle?.kill()
         intro?.kill()
         flight.forEach((tw) => tw.kill())
@@ -1539,6 +1550,7 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
       const qbox = h('div', { class: 'ex-qbox' }, art,
         h('div', { class: 'ex-main' }, head, stones, feed, h('p', { class: 'visually-hidden', id: `${qid}-k` }, fill(D.quiz.keys, { n: q.options.length }))))
       const old = cur?.box
+      if (old) old.inert = true
       cur = { box: qbox, art, head, stones, feed, react: sc.react }
       body.append(qbox)
       anim(() => sc.init())
@@ -1546,22 +1558,17 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
       status.textContent = fill(D.quiz.status, { n: i + 1, total: N })
       h2.focus({ preventScroll: true })
       if (old) {
-        if (reduced) old.remove()
-        else anim(() => gsap.to(old, { opacity: 0, x: -40, filter: 'blur(6px)', duration: 0.45, ease: 'power2.in', onComplete: () => old.remove() }))
+        if (prefs.reduced) old.remove()
+        else anim(() => gsap.to(old, { opacity: 0, x: -12, duration: .18, ease: 'power2.in', onComplete: () => old.remove() }))
       }
       if (i > 0) resandSoon()
       else paintSand()
-      if (!reduced) {
+      if (!prefs.reduced) {
         anim(() => {
-          const tl = gsap.timeline({ delay: old ? 0.3 : 0.15 })
-          tl.fromTo(sc.svg, { clipPath: 'inset(-6% 100% -6% -6%)', opacity: 0.3 }, { clipPath: 'inset(-6% -6% -6% -6%)', opacity: 1, duration: 1.4, ease: 'power2.out', clearProps: 'clipPath' }, 0)
-            .from(head.children, { opacity: 0, y: 12, filter: 'blur(6px)', duration: 1, stagger: 0.12, ease: 'power3.out', clearProps: 'filter' }, 0.15)
-            .from(btns, { opacity: 0, y: 26, scale: 0.94, duration: 1, ease: 'power3.out', stagger: 0.09, clearProps: 'opacity,transform' }, 0.35)
-            .from(feed, { opacity: 0, duration: 1.2 }, 1.2)
-            .call(() => btns.forEach((b) => {
-              const bb = box(b)
-              ripple(bb.x + bb.w / 2, bb.y + bb.h * 0.55, bb.w * 0.42, bb.h * 0.36, cssVar('--ink'), { life: 1.6, reach: 26, k: 0.6 })
-            }), [], 0.75)
+          const tl = gsap.timeline()
+          tl.from(sc.svg, { opacity: .44, x: 7, duration: .4, ease: 'power2.out', clearProps: 'opacity,transform' }, 0)
+            .from(head.children, { opacity: .72, y: 7, duration: .26, stagger: .035, ease: 'power3.out', clearProps: 'opacity,transform' }, 0)
+            .from(btns, { opacity: .7, y: 5, duration: .24, ease: 'power3.out', stagger: .025, clearProps: 'opacity,transform' }, .06)
         })
       }
     }
@@ -1586,27 +1593,25 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
         chosen.classList.add('is-right')
         const [x, y, rx, ry] = at(chosen)
         ripple(x, y, rx, ry, cssVar('--moss'), { reach: 150, life: 2.8, k: 0.62 })
-        later(() => ripple(x, y, rx, ry, cssVar('--moss'), { reach: 120, life: 2.6, k: 0.62 }), 380)
       } else {
         chosen.classList.add('is-wrong')
         const [x, y, rx, ry] = at(chosen)
         ripple(x, y, rx * 0.9, ry * 0.8, cssVar('--ink-3'), { reach: 22, life: 1.2, k: 0.5 })
-        if (!reduced) anim(() => gsap.to(chosen, { y: 9, scale: 0.95, duration: 1.1, ease: 'power3.out' }))
+        if (!prefs.reduced) anim(() => gsap.fromTo(chosen, { scale: .97 }, { scale: 1, duration: .28, ease: 'power3.out', clearProps: 'transform' }))
         const reveal = () => {
           correct.classList.add('is-right', 'is-shown')
           const [cx, cy, crx, cry] = at(correct)
           ripple(cx, cy, crx, cry, cssVar('--moss'), { reach: 120, life: 2.6, k: 0.62 })
         }
-        if (reduced) reveal()
-        else later(reveal, 520)
+        reveal()
       }
       // the picture answers too: the knowledge lands in the image, then in one line of words
       const react = cur.react
       anim(() => {
         const tl = gsap.timeline({ paused: true })
         react(tl)
-        if (reduced) tl.progress(1)
-        else tl.delay(ok ? 0.15 : 0.6).play()
+        if (prefs.reduced) tl.progress(1)
+        else tl.delay(.06).play()
       })
       pstones[qi].classList.add(ok ? 'is-right' : 'is-wrong')
       chime(ok ? 'ok' : 'low')
@@ -1618,10 +1623,9 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
         ok ? null : h('span', { class: 'visually-hidden' }, fill(D.quiz.answerIs, { a: q.options[q.answer] }) + ' '),
         q.explain)
       cur.feed.replaceChildren(h('div', { class: 'ex-feed-in', role: 'status' }, text), next)
-      if (!reduced)
+      if (!prefs.reduced)
         anim(() => {
-          gsap.fromTo(text, { clipPath: 'inset(0 100% 0 0)', opacity: 0.2 }, { clipPath: 'inset(0 -2% 0 0)', opacity: 1, duration: 1.3, ease: 'power2.out', clearProps: 'clipPath', delay: ok ? 0.1 : 0.45 })
-          gsap.from(next, { opacity: 0, x: -10, duration: 0.8, ease: 'power3.out', delay: ok ? 0.6 : 0.9 })
+          gsap.from(text, { opacity: .78, y: 4, duration: .23, ease: 'power2.out', clearProps: 'opacity,transform' })
         })
       next.focus({ preventScroll: true })
     }
@@ -1704,7 +1708,7 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
       g.clearRect(0, 0, size, size)
       ensoOn(g, size / 2, size / 2, size * 0.385, seed, rgbOf(cssVar('--ink')), null)
     }
-    const num = h('span', { class: 'ex-res-n' }, reduced ? String(score) : '0')
+    const num = h('span', { class: 'ex-res-n' }, prefs.reduced ? String(score) : '0')
     const scoreEl = h('p', { class: 'ex-res-score', 'aria-hidden': 'true' }, num, h('span', { class: 'ex-res-of' }, `/${N}`), h('span', { class: 'ex-res-l' }, D.result.scoreLabel))
     const rr2 = rng(score * 9 + 3)
     const ring = right.map((ok, i) => {
@@ -1762,7 +1766,7 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
         if (played) return
         played = true
         h2.focus({ preventScroll: true })
-        if (reduced) return
+        if (prefs.reduced) return
         anim(() => {
           const tl = gsap.timeline({ delay: 0.35 })
           tl.from(sand, { opacity: 0, duration: 1.4 }, 0)
@@ -1872,7 +1876,7 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
       if (!alive) return
       bg = certBackground(score, right, date, whole ? D.cert.line1 : D.cert.line1Exam)
       redraw()
-      if (!reduced) anim(() => gsap.fromTo(canvas, { opacity: 0.35, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', duration: 1, ease: 'power2.out', clearProps: 'filter' }))
+      if (!prefs.reduced) anim(() => gsap.fromTo(canvas, { opacity: 0.35, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', duration: 1, ease: 'power2.out', clearProps: 'filter' }))
     })
     let played = false
 
@@ -1891,7 +1895,7 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
         played = true
         if (name) h2.focus({ preventScroll: true })
         else input.focus({ preventScroll: true })
-        if (reduced) return
+        if (prefs.reduced) return
         anim(() => {
           gsap.timeline({ delay: 0.3 })
             .from(sand, { opacity: 0, duration: 1.2 }, 0)

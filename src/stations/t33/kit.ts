@@ -121,7 +121,12 @@ export function cardSheet(root: HTMLElement, id: string, onCleanup?: (fn: () => 
   })
   sheet.addEventListener('keydown', (e) => e.key === 'Escape' && (e.stopPropagation(), close()))
   root.append(pill, sheet)
-  return { show: () => card && (pill.hidden = false), pill }
+  function hide() {
+    sheet.hidden = true
+    pill.hidden = true
+    pill.setAttribute('aria-expanded', 'false')
+  }
+  return { show: () => card && (pill.hidden = false), hide, pill }
 }
 
 /**

@@ -41,8 +41,8 @@
   --veil-1: #f3efe6;
   --veil-2: #e3e8ee;
   --moon: #fcf6e4;
-  --top: 64px;
-  --rail: 72px;
+  --top: calc(64px + env(safe-area-inset-top, 0px));
+  --rail: 96px;
 
   --gutter: clamp(16px, 4.2vw, 48px);
   --wrap: 1180px;

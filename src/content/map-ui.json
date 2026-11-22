@@ -1,0 +1,19 @@
+{
+  "resources": "Tài nguyên",
+  "stationList": "Danh sách trạm",
+  "chooseStation": "Chọn trạm khám phá",
+  "close": "Đóng",
+  "searchHint": "Tìm chủ đề hoặc số trạm…",
+  "searchLabel": "Tìm trạm",
+  "found": "Tìm thấy {n} trạm",
+  "visited": "{n}/{total} trạm đã ghé",
+  "start": "Bắt đầu",
+  "continue": "Khám phá tiếp",
+  "details": "Giới thiệu trạm {title}",
+  "stationCount": "{n} trạm",
+  "itinerary": "Lối trong vườn",
+  "revisit": "Xem lại",
+  "regionNumber": "Khu {n} / {total}",
+  "onward": "Lối sang",
+  "crossing": "Qua cầu"
+}

@@ -36,9 +36,9 @@
         "source": "ldm-2022"
       },
       "detail": {
-        "text": "Tên kỹ thuật: diffusion (khuếch tán). Khi học, AI xem rất nhiều ảnh bị rắc nhiễu và tập đoán phần nhiễu để gỡ ra.",
-        "asOf": "2026-10-12",
-        "source": "ddpm-2020"
+        "text": "Cảnh này minh họa họ mô hình khuếch tán, vốn học cách gỡ nhiễu. Một số hệ tạo ảnh khác, như mô hình tạo ảnh gốc của GPT‑4o, dùng cách sinh tự hồi quy.",
+        "asOf": "2026-11-21",
+        "source": "t07-native-image"
       }
     },
     "chat": {
@@ -194,7 +194,7 @@
       "gardenLabel": "Các mô hình tạo ảnh nổi bật",
       "by": "của {company}",
       "pickModel": "Xem {name}",
-      "asOf": "Cập nhật đến 12/10/2026",
+      "asOf": "21/11/2026",
       "needs": [
         {
           "id": "text",
@@ -242,18 +242,19 @@
           "id": "gpt",
           "company": "openai",
           "names": [
-            "GPT Image 2"
+            "GPT-Image-2.6 Sunburst",
+            "GPT-Image-2.6 Flare"
           ],
-          "label": "GPT Image 2"
+          "label": "GPT Image 2.6"
         },
         {
           "id": "nano",
           "company": "google-deepmind",
           "names": [
-            "Nano Banana 2",
+            "Nano Banana 2.1",
             "Nano Banana Pro"
           ],
-          "label": "Nano Banana 2 · Pro"
+          "label": "Nano Banana 2.1 · Pro"
         },
         {
           "id": "mj",
@@ -267,17 +268,18 @@
           "id": "flux",
           "company": "black-forest-labs",
           "names": [
-            "Flux 2"
+            "FLUX 3 Image",
+            "FLUX 3 Image Klein"
           ],
-          "label": "Flux 2"
+          "label": "FLUX 3 Image"
         },
         {
           "id": "seedream",
           "company": "bytedance",
           "names": [
-            "Seedream 5.0"
+            "Seedream 5.5"
           ],
-          "label": "Seedream 5.0"
+          "label": "Seedream 5.5"
         },
         {
           "id": "grok",
@@ -291,9 +293,9 @@
           "id": "mai",
           "company": "microsoft",
           "names": [
-            "MAI-Image-2.5"
+            "MAI Image 2.7"
           ],
-          "label": "MAI-Image-2.5"
+          "label": "MAI Image 2.7"
         }
       ],
       "newModel": {
@@ -309,9 +311,10 @@
         "kind": "opinion"
       },
       "detail": {
-        "text": "Điểm mạnh ghi ở đây là đánh giá chung, tính đến 12/10/2026; AI thay đổi theo tuần.",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Sunburst và Flare là hai lựa chọn API trong Images 2.6. Cùng một yêu cầu chỉnh chữ hoặc giữ bố cục có thể cho kết quả khác nhau.",
+        "asOf": "2026-11-21",
+        "source": "catalog-openai1",
+        "kind": "fact"
       }
     },
     "recipe": {
@@ -399,6 +402,11 @@
       "url": "https://arxiv.org/abs/2112.10752",
       "date": "2021-12",
       "note": "Nền tảng của Stable Diffusion: lời mô tả dẫn đường cho từng bước gỡ nhiễu. Hình trên trang này là mô phỏng để học."
+    },
+    "t07-native-image": {
+      "title": "Native Image Generation System Card",
+      "publisher": "OpenAI",
+      "url": "https://cdn.openai.com/11998be9-5319-4302-bfbf-1167e093f1fb/Native_Image_Generation_System_Card.pdf"
     }
   }
 }

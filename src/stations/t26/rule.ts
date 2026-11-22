@@ -419,7 +419,7 @@ export const ruleScene: SceneDef = {
     }
     const sc = progressTide(R.tide as Tide, {
       label: R.label, prompt: R.prompt, aria: R.sliderAria, insight: F(R.tideInsight), detail: [F(R.tide.horizon), F(R.tideDetail)], art: { back }, track, thumb, onStep,
-      band: (W, H) => ({ w: W, h: H, top: 0 }),
+      band: (W, H) => ({ w: W, h: W < 760 ? H * 0.58 : H, top: 0 }),
     }).mount(ctx)
     const moonEl = ctx.art.querySelector<HTMLElement>('.p2t-moon')
     if (moonEl) dot = g.dot(moonEl, { dir: [0.7, -0.7] })

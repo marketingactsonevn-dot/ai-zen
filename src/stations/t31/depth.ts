@@ -196,7 +196,7 @@ export function depthScene(): SceneDef {
 
       function layout() {
         const W = ctx.art.clientWidth
-        const tall = W < ctx.art.clientHeight * 0.8
+        const tall = W < 640 || W < ctx.art.clientHeight * 0.8
         const H = tall ? stableH(ctx.art.clientHeight) : ctx.art.clientHeight
         if (W < 60 || H < 60) return
         root.style.height = `${f1(H)}px`
@@ -214,7 +214,7 @@ export function depthScene(): SceneDef {
         const top = l3 - sw * 0.2
         Object.assign(hit.style, { left: `${f1(G.a)}px`, top: `${f1(top)}px`, width: `${f1(sw)}px`, height: `${f1(F - top)}px` })
         Object.assign(thumb.style, { width: `${f1(sw * 0.62)}px`, height: `${f1(Math.max(52, sw * 0.26))}px`, marginLeft: `${f1(-sw * 0.31)}px`, marginTop: `${f1(-Math.max(52, sw * 0.26) / 2)}px` })
-        if (tall) Object.assign(card.style, { left: '2px', top: `${f1(H * 0.015)}px`, width: `${f1(W * 0.64)}px` })
+        if (tall) Object.assign(card.style, { left: '12px', top: `${f1(H * 0.015)}px`, width: `${f1(W - 24)}px` })
         else {
           const right = G.a - ct - W * 0.035
           const left = Math.max(W * 0.035, right - 420)
@@ -387,11 +387,11 @@ export function depthScene(): SceneDef {
           s('path', { class: 't31d4-rope', d: `M${f1(lx)} ${f1(y0 - Math.sqrt(Math.max(0, 1 - ((lx - cx) / (sw / 2)) ** 2)) * bw0 - ct * 0.3)}L${f1(lx)} ${f1(ly)}` }),
           paperLantern(lx, ly, lr, seed + 50, lr * 0.6))
         const gx = b + ct + Math.max(14, sw * 0.08)
-        const fs = tall ? 10 : clamp(sw * 0.048, 11, 14)
+        const fs = tall ? 12 : clamp(sw * 0.048, 11, 14)
         const labels = [cmp ? `${viDate(ms[0].date)} · ${cmp.before}` : viDate(ms[0].date), viDate(ms[1].date), cmp ? `${viDate(ms[n - 1].date)} · ${cmp.after}` : viDate(ms[n - 1].date)]
         ticks = levels.map((y, k) => s('g', { class: 't31d4-tick' },
           s('path', { class: 't31d4-notch', d: stroke([[gx - 6, y], [gx + 7, y + 0.4]], 2, 0.05, 0.05, 0.5) }),
-          tall && k === 1 ? '' : s('text', { class: 't31d4-date', x: f1(gx + 11), y: f1(y + fs * 0.36), 'font-size': f1(fs) }, tall ? viDate(ms[k].date) : labels[k])))
+          tall && k === 1 ? '' : s('text', { class: 't31d4-date', x: f1(tall ? W - 6 : gx + 11), 'text-anchor': tall ? 'end' : 'start', y: f1(y + fs * 0.36), 'font-size': f1(fs) }, tall ? viDate(ms[k].date) : labels[k])))
         groove = s('path', { class: 't31d4-groove-fill', d: stroke([[gx, levels[0]], [gx + 0.4, (levels[0] + levels[2]) / 2], [gx, levels[2]]], 2.2, 0.05, 0.05, 0.6) })
         groove.style.transformOrigin = `${f1(gx)}px ${f1(levels[0])}px`
 

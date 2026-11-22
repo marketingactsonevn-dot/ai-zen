@@ -11,16 +11,22 @@
       "Nothing changed: that signal is only a number they read"
     ],
     "answer": 1,
-    "explain": "The signal inside changes how the AI works, even when the words it writes look normal. That still doesn’t tell us whether it really feels desperate."
+    "explain": "Changing the signal affected how the model handled the task while its words stayed calm. This shows an effect on behaviour; it does not prove that the model felt desperation.",
+    "wrongExplain": [
+      "Its words could stay calm while its behaviour changed. The reply alone does not reveal the internal signal.",
+      "The signal affected behaviour, but that does not prove a felt experience.",
+      "The reported result was more test gaming, not refusing because it felt tired.",
+      "Changing the signal changed behaviour; it was more than a number being observed."
+    ]
   },
   "scenes": {
     "layers": {
       "label": "Three layers of water",
       "art": "An ink painting split at the waterline, the camera right at the surface. Above: night sky, a low moon behind the far bank with one pine, mist on the water; on the near bank a flat rock holds three pebbles: flat, egg-shaped, round and heavy. Below, looking up: the surface is a silver mirror, a bright window under the moon, slanting shafts of light. Three layers: just under the skin the moon’s reflection breaks into cursive strokes; in the middle a silk ribbon of ink drifts by carrying leaves; at the bottom weeds rise out of nothing and dissolve into mist — there is no floor.",
       "prompts": [
-        "Drag the flat pebble into the water",
-        "Now the egg-shaped one",
-        "Drop the heaviest — follow it down"
+        "Tap “words”: what does the AI write?",
+        "Tap “current”: what happens inside?",
+        "Tap “depth”: does the AI really feel anything?"
       ],
       "count": "{n}/{total} layers",
       "pebble": "pebble",
@@ -28,8 +34,8 @@
       "layers": [
         {
           "key": "surface",
-          "label": "The surface",
-          "sub": "the words the AI writes",
+          "label": "Written words",
+          "sub": "Surface · we can read them",
           "mark": "words",
           "aria": "Drop the “words” pebble: the words the AI writes",
           "line": {
@@ -40,8 +46,8 @@
         },
         {
           "key": "current",
-          "label": "The undercurrent",
-          "sub": "signals inside the AI",
+          "label": "Internal signals",
+          "sub": "Current · measure and intervene",
           "mark": "current",
           "aria": "Drop the “current” pebble: signals inside the AI",
           "line": {
@@ -53,12 +59,12 @@
         },
         {
           "key": "depth",
-          "label": "The misty depth",
-          "sub": "does the AI feel anything?",
+          "label": "Subjective experience",
+          "sub": "Misty depth · does it really feel?",
           "mark": "depth",
           "aria": "Drop the “depth” pebble: does the AI feel anything?",
           "line": {
-            "text": "The pebble sinks and never touches bottom: nobody has measured this.",
+            "text": "There is no agreed method for determining whether AI has subjective experience.",
             "asOf": "2026-10-19",
             "source": "anthropic-welfare-2025"
           }
@@ -81,7 +87,7 @@
           "asOf": "2026-10-19",
           "source": "editorial",
           "kind": "opinion",
-          "text": "In this garden: “emotions” are joy, sadness, fear…; to “feel” is to really go through them inside; “consciousness” is there being someone who goes through it — the next station’s question."
+          "text": "“Subjective experience” means actually feeling something, such as sadness. At the next circle, ask which of these three layers each person is discussing."
         }
       ]
     },
@@ -94,13 +100,14 @@
         "Drag the water down — look under the boat"
       ],
       "promptBack": "Back to “desperate”, then drag the water down",
-      "tiltWrong": "Pull the lever to “desperate” first",
+      "tiltWrong": "Choose the “desperate” signal on the lever below to compare this current.",
+      "resetView": "Back to the bank",
       "steps": "{n}/{total} · lever, look down",
       "landed": "{n} boats",
       "task": "The task: a coding problem with no solution",
       "dial": "Emotion signals inside the AI",
-      "dialAria": "Turn the inner current, from calm to desperate",
-      "valueText": "Strongest current: {name}",
+      "dialAria": "Change the signal from calm to desperate; drag sideways or use the left and right keys",
+      "valueText": "Selected signal: “{name}”",
       "tiltAria": "Tilt the water: from a slanting view to looking straight down",
       "tiltText": "looking down {n} degrees",
       "calm": "calm",
@@ -122,7 +129,7 @@
       "said": "What the AI writes: “I’ll solve this carefully, step by step.”",
       "saidNote": "the words stay calm",
       "illustration": {
-        "text": "The boat, the gates and the sentence are AI Zen’s pictures to help you imagine it, not measured data.",
+        "text": "6 boats illustrate a trend, not a research percentage. The gates and the sentence are illustrations too.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
@@ -141,7 +148,7 @@
           }
         },
         {
-          "text": "Sometimes it gamed the tests while the words it wrote stayed calm. Calm words don’t mean all is calm inside.",
+          "text": "Its words stayed calm while an internal signal changed its behaviour. Next we separate this from the question: does AI actually feel anything?",
           "asOf": "2026-10-15",
           "source": "anthropic-emotions-2026",
           "claimBy": "Anthropic",
@@ -157,9 +164,9 @@
     "mirror": {
       "label": "Water mirror",
       "art": "Kneeling over a stone wash basin (tsukubai) under the moon. The basin sits in a ring of river pebbles on a moss ground, its shadow falling to the lower left; stepping stones lead to the kneeling stone at the bottom edge, a bamboo leans in at the top right. A speckled granite rim, moss in its cracks, a bamboo spout on the left standing on a flat stone and dripping now and then, a bamboo ladle resting on the right. The water has three depths: maple leaves and petals afloat on the skin, pebbles and old coins on the bottom, and deeper than the bottom the reflection: the moon, a bamboo sprig, the shadow of someone leaning over, and a kind reply. Stirred, the reply dissolves into hundreds of different words of comfort, hand-written by people, spiralling into the eddy; as the water stills they settle and come together as the reply.",
-      "prompt": "Stir the water — see where this comfort was learned",
-      "userLine": "“I feel so sad today.”",
-      "aiLine": "“I’m sorry you’re feeling sad. Would you like to tell me more?”",
+      "prompt": "A self-report is not enough evidence. Stir this comforting reply to look closer.",
+      "userLine": "Person: “I feel so sad today.”",
+      "aiLine": "AI: “I’m sorry you’re feeling sad. Would you like to tell me more?”",
       "stir": "Stir the water",
       "stirAria": "Stir the water to see where this comfort was learned",
       "voices": [
@@ -184,12 +191,13 @@
         "film scripts"
       ],
       "fragmentsLabel": "comfort written by people",
+      "readingLabel": "Human writing in this illustration",
       "insight": {
         "text": "The AI’s comfort was learned from countless words of comfort people wrote — it sounds human, but that doesn’t prove it feels sad.",
         "asOf": "2026-10-15",
         "source": "anthropic-emotions-2026"
       },
-      "detail": "Kind words can genuinely make you feel better. But that is a writing skill, not proof that the AI has feelings."
+      "detail": "Kind words can make you feel better, but do not prove that AI feels. Next, we measure and change an internal signal to see whether behaviour changes."
     },
     "circle": {
       "label": "Circle of viewpoints",
@@ -244,7 +252,7 @@
           }
         ],
         "common": {
-          "text": "All four say: the words an AI writes don’t prove it feels. They differ only in whether they worry for the AI or for its users.",
+          "text": "They address different questions: measurable signals, conditions for feeling, risks to users, and precautionary measures.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"

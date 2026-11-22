@@ -18,6 +18,13 @@
   position: absolute;
   inset: -11px;
 }
+/* a mark right before its source ⓘ (centres ~23px apart): the two touch pads meet halfway instead of covering each other */
+.src:has(> .cmark-btn) + .src > .src-btn::after {
+  left: -1px;
+}
+.src:has(> .cmark-btn):has(+ .src > .src-btn) > .cmark-btn::after {
+  right: -2px;
+}
 .cmark-btn[data-mark='claim'] {
   /* a warm ink, not vermilion: the scene's one vermilion accent stays the guide dot (art direction); the ◇ shape carries the meaning */
   color: color-mix(in srgb, var(--vermilion) 35%, var(--ink-2));
@@ -46,11 +53,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  opacity: 0.55;
+  opacity: 0.82;
 }
 .cmark-row[data-on] {
   opacity: 1;
-  font-weight: 500;
+  font-weight: 650;
 }
 .cmark-row .cmark-glyph {
   flex: none;

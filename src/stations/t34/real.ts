@@ -98,8 +98,8 @@ function compose(w: number, h: number): Geo {
         ]
       : [
           { x: w * 0.88, y: B[1] + 26, s: 0.8, z: 1 },
-          { x: w * 0.83, y: h * 0.76, s: 1.2, z: 9 },
-          { x: w * 0.15, y: h * 0.71, s: 0.95, z: 3 },
+          { x: w * 0.83, y: h * 0.57, s: 0.92, z: 9 },
+          { x: w * 0.15, y: h * 0.57, s: 0.85, z: 3 },
           { x: w * 0.09, y: A[1] + 30, s: 0.85, z: 2 },
         ],
     // wide: on the open water beside the ring, over the stones of that side; phone: the foot band under the lake
@@ -110,7 +110,7 @@ function compose(w: number, h: number): Geo {
           [w * 0.02, h * 0.4, Math.min(sw, w * 0.215)],
           [w * 0.02, h * 0.4, Math.min(sw, w * 0.215)],
         ]
-      : Array.from({ length: 4 }, () => [w * 0.02, h * 0.79, w * 0.96] as [number, number, number]),
+      : Array.from({ length: 4 }, () => [w * 0.02, h * 0.64, w * 0.96] as [number, number, number]),
   }
 }
 
@@ -217,7 +217,7 @@ export function realScene(): SceneDef {
             : { left: `${(G.w / 2).toFixed(1)}px`, top: `${G.says[0][1].toFixed(1)}px`, width: `${(G.w * 0.92).toFixed(0)}px` })
           // the count, written on the near water: at the left (phone: between the near stones, under the ring)
           const cnt = ctx.art.querySelector<HTMLElement>('.p2c-count-out')
-          if (cnt) Object.assign(cnt.style, G.wide ? { left: `${(G.w * 0.13).toFixed(1)}px`, top: `${(G.h * 0.9).toFixed(1)}px` } : { left: `${(G.w * 0.5).toFixed(1)}px`, top: `${(G.h * 0.715).toFixed(1)}px` })
+          if (cnt) Object.assign(cnt.style, G.wide ? { left: `${(G.w * 0.13).toFixed(1)}px`, top: `${(G.h * 0.9).toFixed(1)}px` } : { left: `${(G.w * 0.5).toFixed(1)}px`, top: `${(G.h * 0.605).toFixed(1)}px` })
           paint()
           GD?.refresh()
         })
@@ -233,13 +233,13 @@ export function realScene(): SceneDef {
         placeCard(k)
         const body = ctx.art.querySelector<HTMLElement>('.p2c-body-text')
         if (body) mirrorOf(body, mirror)
-        if (heard.size === 4 && !all) {
-          all = true
-          seal.classList.add('on')
-          if (!still) loop.start()
-          // one block of words at the end: the last side's words and the decoding line fade, the insight stays
-          const t = setTimeout(() => p2c.classList.add('t34r-quiet'), still ? 0 : 3200)
-          ctx.onCleanup(() => clearTimeout(t))
+        if (heard.size === 4) {
+          if (!all) {
+            all = true
+            seal.classList.add('on')
+            if (!still) loop.start()
+          }
+          // Keep every perspective available for reading and checking sources after completion.
         }
         drawFx()
       }
@@ -276,14 +276,17 @@ export function realScene(): SceneDef {
       const p2c = ctx.art.querySelector<HTMLElement>('.p2c')!
       p2c.classList.add('t34r')
       const card = p2c.querySelector<HTMLElement>('.p2c-card')!
-      card.append(mirror)
+      card.append(mirror, slip)
+      slip.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('.p2k-slip') && slip.querySelector('.p2k-fold.open')) card.scrollTop = 0
+      })
       let sayK = -1
       /** the words go on the water beside the stone just heard (phone: the foot band) */
       function placeCard(k: number) {
         if (!G) return
         if (k >= 0) sayK = k
         const [x, y, w] = G.says[Math.max(0, sayK)]
-        Object.assign(card.style, { left: `${x.toFixed(1)}px`, top: `${y.toFixed(1)}px`, width: `${w.toFixed(1)}px`, maxHeight: 'none', transform: 'none' })
+        Object.assign(card.style, { left: `${x.toFixed(1)}px`, top: `${y.toFixed(1)}px`, width: `${w.toFixed(1)}px`, maxHeight: `${Math.max(80, G.h - y - 8).toFixed(1)}px`, transform: 'none' })
         card.classList.toggle('t34r-right', G.wide && (sayK === 0 || sayK === 1))
       }
 

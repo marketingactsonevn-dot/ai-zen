@@ -14,7 +14,6 @@ type Side = 'local' | 'cloud'
 const f1 = (n: number) => n.toFixed(1)
 
 /** where each weight lies in the shallows: [x share, row (0 far … 1 near), size], by weight index (the sides mixed) */
-const SPOTS_W: [number, number, number][] = [[0.3, 0, 0.84], [0.15, 1, 1.04], [0.73, 0, 0.8], [0.51, 0, 0.88], [0.4, 1, 1.12], [0.68, 1, 1]]
 const SPOTS_T: [number, number, number][] = [[0.2, 0, 0.86], [0.24, 1, 1], [0.82, 0, 0.84], [0.51, 0, 0.9], [0.55, 1, 1.02], [0.85, 1, 0.98]]
 /** hammer marks on the copper (unit disc, deterministic) */
 const DENTS = (() => { const r = rng(3360); return Array.from({ length: 16 }, () => [r() * 1.7 - 0.85, 0.25 + r() * 0.65, 0.04 + r() * 0.05] as const) })()
@@ -1013,9 +1012,13 @@ export function scaleScene(ctx: SceneCtx) {
     // each river stone its own build: some low and broad, some high-domed
     const DOME = [0.46, 0.4, 0.52, 0.44, 0.38, 0.5]
     SG = K.weights.map((_, k) => {
-      const [fx, row, sc] = (tall ? SPOTS_T : SPOTS_W)[k]
-      const sw = base * sc
-      return { x: fx * W, y: G.yw + band * (row ? 0.66 : 0.24) + ((k * 7) % 3) * 3, w: sw, hd: sw * DOME[k] * (tall ? 1.05 : 1), hb: sw * 0.13 }
+      const sc = SPOTS_T[k][2]
+      const sw = tall ? Math.min(base * sc, W / 3 - 10) : Math.min(base, W / (K.weights.length + 1) - 8)
+      const hd = sw * DOME[k]
+      const hb = sw * 0.13
+      const x = tall ? ((k % 3) + 0.5) * W / 3 : (k + 1) * W / (K.weights.length + 1)
+      const y = tall ? artH - 12 - hb - (k < 3 ? Math.max(58, base * 0.68) : 0) : Math.min(artH - hb - 12, G.yw + band * 0.66)
+      return { x, y, w: sw, hd, hb }
     })
     stones.forEach((b, k) => {
       const g = SG[k]

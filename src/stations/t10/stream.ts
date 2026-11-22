@@ -1,12 +1,18 @@
+import { listeningDesk } from './listening'
+import labels from '../../content/audio-ui.json'
+import flute from '../../assets/audio/flute.mp3'
+import pluck from '../../assets/audio/pluck.mp3'
+import piano from '../../assets/audio/piano.mp3'
 import { h, s } from '../../core/dom'
 import { gsap } from '../../core/anim'
 import { createLoop } from '../../core/loop'
-import { cssVar, prefs } from '../../core/prefs'
+import { cssVar } from '../../core/prefs'
 import { logoStone } from '../../ui/logo'
 import type { SceneCtx } from '../types'
 import { brush, C, clamp, fitCanvas, palette, rgba, ribbon, rng, timers, watchTheme, type Pal, type Pt } from './ink'
 
 const S = C.scenes.stream
+const samples = [flute, pluck, piano]
 
 /** A description becomes a little composition: melody stones on the five lines, deeper harmony stones below. */
 interface Mood {
@@ -14,22 +20,18 @@ interface Mood {
   ppb: number
   melody: [number, number][]
   bass: [number, number][]
-  hz: number[]
-  wave: OscillatorType
-  attack: number
-  decay: number
   extra: 'none' | 'petals' | 'rain'
 }
 const MOODS: Mood[] = [
   // Thiền · sáo trúc · chậm rãi — D minor pentatonic, long breaths
   { bps: 0.85, ppb: 2.6, melody: [[5, 2], [7, 1], [6, 1], [5, 3], [3, 1], [4, 2], [2, 2], [5, 4]], bass: [[0, 0], [1, 8]],
-    hz: [293.66, 349.23, 392, 440, 523.25, 587.33, 698.46, 783.99, 880], wave: 'sine', attack: 0.09, decay: 2, extra: 'none' },
+    extra: 'none' },
   // Vui tươi · đàn tranh · nắng sớm — C major pentatonic, plucked and quick
   { bps: 1.7, ppb: 1.6, melody: [[4, 1], [5, 1], [6, 1], [8, 1], [7, 2], [6, 1], [5, 1], [4, 1], [5, 1], [6, 2], [5, 1], [3, 1], [4, 2]], bass: [[0, 0], [1, 4], [0, 8], [1, 12]],
-    hz: [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99], wave: 'triangle', attack: 0.006, decay: 1, extra: 'petals' },
+    extra: 'petals' },
   // Mưa đêm · dương cầm · buồn nhẹ — A minor pentatonic, falling
   { bps: 1.05, ppb: 2.1, melody: [[6, 2], [5, 1], [4, 1], [3, 2], [4, 1], [2, 3], [3, 1], [4, 1], [5, 2], [3, 2]], bass: [[1, 0], [0, 4], [1, 8], [0, 12]],
-    hz: [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25], wave: 'triangle', attack: 0.006, decay: 1.9, extra: 'rain' },
+    extra: 'rain' },
 ]
 const LOOP = 16 // beats per phrase
 const RAKE_RINGS = [0.32, 0.72]
@@ -307,7 +309,7 @@ export function streamScene(ctx: SceneCtx) {
   const harLab = h('div', { class: 't10s-lab' }, svgH, h('span', { class: 't10-cap' }, S.harmony))
   const brand = h('div', { class: 't10-brand t10s-brand' }, logoStone('suno', { size: 34, decorative: true }), ctx.fact(S.brand, 'p', 't10-cap'))
   const root = h('div', { class: 't10 t10s' }, cv, moodBox, melLab, harLab, brand)
-  ctx.art.append(root)
+  const listen = listeningDesk(ctx, root, labels.musicCredit, () => choose(0))
   ctx.prompt(S.prompt)
 
   const tm = timers()
@@ -354,7 +356,6 @@ export function streamScene(ctx: SceneCtx) {
   const petals: { x: number; y: number; a: number; s: number }[] = []
   let rainAt = 0
   let sunA = 0 // the morning sun of the second description, fading in and out
-  let ac: AudioContext | null = null
 
   const yc = (x: number) => cy + amp * Math.sin((x / Math.max(1, W)) * Math.PI * 1.15 + 0.5)
   const yPos = (x: number, pos: number) => yc(x) + (2 - pos / 2) * sp
@@ -486,6 +487,7 @@ export function streamScene(ctx: SceneCtx) {
   }
 
   function choose(i: number) {
+    listen(samples[i], S.moods[i].name)
     if (i === mood) return
     const now = performance.now()
     notes.forEach((n) => (n.dead ||= now))
@@ -499,7 +501,6 @@ export function streamScene(ctx: SceneCtx) {
       placeStatic()
       dirty = true
       draw(now)
-      ctx.chime('soft')
       if (!firstSong) revealAll()
       else if (rights) showRights()
       return
@@ -550,29 +551,6 @@ export function streamScene(ctx: SceneCtx) {
     if (rightsShown) return
     rightsShown = true
     ctx.insight(S.rightsInsight, S.rightsDetail)
-  }
-
-  function pluck(n: Note) {
-    if (!prefs.sound || mood < 0) return
-    try {
-      ac ??= new AudioContext()
-      if (ac.state === 'suspended') void ac.resume()
-      const m = MOODS[mood]
-      const t = ac.currentTime
-      const o = ac.createOscillator()
-      const gn = ac.createGain()
-      o.type = m.wave
-      o.frequency.value = m.hz[clamp(n.pos, 0, 8)] / (n.bass ? 2 : 1)
-      const peak = n.bass ? 0.028 : 0.045
-      gn.gain.setValueAtTime(0, t)
-      gn.gain.linearRampToValueAtTime(peak, t + m.attack)
-      gn.gain.exponentialRampToValueAtTime(0.0001, t + m.decay * (n.bass ? 1.4 : 1))
-      o.connect(gn).connect(ac.destination)
-      o.start(t)
-      o.stop(t + m.decay * 1.4 + 0.05)
-    } catch {
-      ac = null
-    }
   }
 
   const sz: [number, number] = [0, 0] // reused: callers destructure it at once
@@ -995,7 +973,6 @@ export function streamScene(ctx: SceneCtx) {
         if (n.x - off <= xp) {
           n.sung = now
           kick = 1
-          pluck(n)
           if (!n.bass) rings.push({ x: xp, y: yPos(xp, n.pos), at: now, v: true, r: sp * 0.5 })
           if (!firstSong) revealAll()
           else if (n.mark) showRights()
@@ -1034,6 +1011,5 @@ export function streamScene(ctx: SceneCtx) {
     cancelAnimationFrame(raf)
     unTheme()
     tm.clear()
-    void ac?.close().catch(() => {})
   }
 }

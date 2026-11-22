@@ -1,28 +1,44 @@
-import { prefs } from './prefs'
+import { prefs, onPrefs } from './prefs'
+import tap from '../assets/audio/touch.mp3'
+import soft from '../assets/audio/paper.mp3'
+import ok from '../assets/audio/right.mp3'
+import low from '../assets/audio/retry.mp3'
+import finish from '../assets/audio/end.mp3'
 
-let ac: AudioContext | null = null
-const NOTES = { soft: [528], ok: [528, 792], tap: [880], low: [264] } as const
+const cues = { tap, soft, ok, low, finish }
+let cue: HTMLAudioElement | undefined
+let lesson: HTMLAudioElement | undefined
 
-/** Very quiet bell. Silent unless the visitor turned sound on. */
-export function chime(kind: keyof typeof NOTES = 'soft') {
-  if (!prefs.sound) return
-  try {
-    ac ??= new AudioContext()
-    const t0 = ac.currentTime
-    NOTES[kind].forEach((f, i) => {
-      const o = ac!.createOscillator()
-      const g = ac!.createGain()
-      const t = t0 + i * 0.09
-      o.type = 'sine'
-      o.frequency.value = f
-      g.gain.setValueAtTime(0, t)
-      g.gain.linearRampToValueAtTime(0.045, t + 0.02)
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4)
-      o.connect(g).connect(ac!.destination)
-      o.start(t)
-      o.stop(t + 1.5)
-    })
-  } catch {
-    /* audio unavailable */
-  }
+export function stopCue() {
+  cue?.pause()
 }
+
+/** A single interface channel keeps repeated clicks from stacking up. */
+export function chime(kind: keyof typeof cues = 'soft') {
+  if (!prefs.sound) return
+  cue ??= new Audio()
+  stopCue()
+  cue.src = cues[kind]
+  cue.volume = lesson && !lesson.paused ? 0.12 : 0.40
+  void cue.play().catch(() => {})
+}
+
+export function playLesson(track: HTMLAudioElement) {
+  if (!prefs.sound) return Promise.resolve()
+  if (lesson !== track) lesson?.pause()
+  lesson = track
+  stopCue()
+  return track.play()
+}
+
+export function releaseLesson(track: HTMLAudioElement) {
+  track.pause()
+  if (lesson === track) lesson = undefined
+}
+
+onPrefs(() => {
+  if (!prefs.sound) {
+    stopCue()
+    lesson?.pause()
+  }
+})

@@ -49,7 +49,7 @@ export function bridgeScene(ctx: SceneCtx) {
   const NF = low ? 7 : 9
   const fish: Fish[] = []
 
-  const R = rig(ctx, { cls: 't23b', art: K.art, copies: [K.insight], persp: 1.1, lean: 0.25, swing: 0.07, bleed: true, build })
+  const R = rig(ctx, { cls: 't23b', art: K.art, copies: [K.insight], persp: 1.1, lean: 0.25, swing: 0.035, bleed: false, build })
   const zf = (k: keyof Geo) => () => (G ? (G[k] as number) : 0)
   const Lfloor = R.layer(() => (G ? -G.D : 0), 't23b-floor')
   const Lfish = R.layer(zf('zF'), 't23b-fishes')
@@ -82,10 +82,11 @@ export function bridgeScene(ctx: SceneCtx) {
   // the words in one column on the open water, lower right: the question, then each answer as ink laid on the water;
   // the older answers fade but stay, so the three can be compared
   const qInk = h('p', { class: 't23b-qi' }, K.question)
-  const ans = K.answers.map((a) => h('p', { class: 't23b-ans' }, a))
+  const ans = K.answers.map((a, i) => h('p', { class: 't23b-ans' }, h('small', null, i === 0 ? K.before : K.after), h('span', null, a)))
   ans.forEach((el, i) => i && (el.dataset.off = ''))
   const col = h('div', { class: 't23b-col' }, qInk, ...ans)
-  Lsurf.append(surfArt, ring, col)
+  Lsurf.append(surfArt, ring)
+  ctx.art.append(col)
   const rimArt = h('div', { class: 't23b-ra' })
   Lrim.append(rimArt)
   const wisps = [h('i', { class: 't23b-wisp w1' }), h('i', { class: 't23b-wisp w2' })]
@@ -93,6 +94,9 @@ export function bridgeScene(ctx: SceneCtx) {
   const poleArt = h('div', { class: 't23b-pa' })
   // what the lantern turns, carved along the bamboo pole
   const poleLab = h('div', { class: 't23b-carved t23-carve', 'aria-hidden': 'true' }, K.slider)
+  const dialLabel = h('div', { class: 't23b-dial-label' }, h('p', null, K.slider))
+  ctx.art.append(dialLabel)
+  poleLab.hidden = true
   Lpole.append(poleArt, poleLab)
   const brArt = h('div', { class: 't23b-ba' })
   Lbr.append(brArt)
@@ -110,7 +114,10 @@ export function bridgeScene(ctx: SceneCtx) {
   const fishSays = h('p', { class: 't23-note t23b-stone', 'data-off': '' }, K.fish)
   const real = h('div', { class: 't23b-real', 'data-off': '' }, ctx.fact(K.real, 'p', 't23-note'))
   const note = h('div', { class: 't23b-note' }, stoneSays, fishSays, real)
-  R.root.append(note)
+  qInk.hidden = false
+  note.hidden = true
+  ctx.art.append(note)
+  dialLabel.hidden = true
   ctx.prompt(K.prompt)
   // H1 the vermilion dot rides on the lantern; H2 its cord is a groove with three notches (light · strong · very strong)
   const gd = guide(ctx)
@@ -274,7 +281,7 @@ export function bridgeScene(ctx: SceneCtx) {
         gg.beginPath()
         gg.ellipse(x - rr * 0.35, y + rr * 0.45, rr * 1.15, rr * 0.8, -0.6, 0, TAU)
         gg.fill()
-        const st = yield* stone({ w: rr * 2, h: rr * 1.6, seed: (x * 7 + y) | 0, tone: pt, flat: 0.55, wob: 0.16, rim: p.moon, rimA: p.dark ? 0.35 : 0.25, grain: 0.05, inkA: 0.45 }, s.d)
+        const st = yield* stone({ w: rr * 2, h: rr * 1.6, seed: (x * 7 + y) | 0, tone: pt, flat: 0.55, wob: 0.16, rim: p.moon, rimA: p.dark ? 0.35 : 0.25, grain: 0.05, inkA: 0.45 }, Math.min(s.d, 1))
         gg.drawImage(st, x - rr, y - rr * 0.8, rr * 2, rr * 1.6)
       }
       // the slab: its shadow on the sand (it stands a hand above the floor), then the stone in raking light, the bridge in relief
@@ -286,9 +293,9 @@ export function bridgeScene(ctx: SceneCtx) {
         w: slab.w, h: slab.h, seed: 2302, tone: stt, light: RAKE, slab: 0.08, sq: 4.5, wob: 0.05, bump: 0.05, height: 0.3,
         rim: p.moon, rimA: p.dark ? 0.45 : 0.35, inkA: 0.55, amb: 0.2, dry: 0.12, moss: 0.3, mossTone: [mix(p.mossC, T.mid, 0.2), mix(p.mossA, T.mid, 0.25), mix(p.mossB, T.deep, 0.3)] as [RGB, RGB, RGB], up: 'z' as const,
       }
-      const sl = yield* stone(so, s.d)
+      const sl = yield* stone(so, Math.min(s.d, 1))
       gg.drawImage(sl, slab.x - slab.w / 2, slab.y - slab.h / 2, slab.w, slab.h)
-      const rel = yield* stone({ ...so, relief: (q, w, hh) => void relief(q, w, hh), reliefK: 0.42 }, s.d)
+      const rel = yield* stone({ ...so, relief: (q, w, hh) => void relief(q, w, hh), reliefK: 0.42 }, Math.min(s.d, 1))
       Object.assign(rel.style, { position: 'absolute', left: `${f1(slab.x - slab.w / 2)}px`, top: `${f1(slab.y - slab.h / 2)}px`, width: `${f1(slab.w)}px`, height: `${f1(slab.h)}px` })
       out(carved, rel)
       // the bank on the moon's side throws its shadow into the water: a soft crescent inside the upper-right edge
@@ -546,7 +553,7 @@ export function bridgeScene(ctx: SceneCtx) {
         // the stone sits in its moss: a cushion or two at its foot, the contact shadow toward the lower left
         if (r() < 0.75) cushion(x + (r() - 0.6) * w * 0.6, y + hh * (0.25 + r() * 0.2), w * (0.3 + r() * 0.2), hh * (0.2 + r() * 0.12))
         softEllipse(gg, x + SH[0] * hh * 0.9, y + SH[1] * hh * 0.9, w * 0.62, hh * 0.6, p.umbra, p.dark ? 0.75 : 0.4)
-        const st = yield* stone({ w, h: hh, seed, tone, rim: p.dark ? p.moon : p.wash, rimA: p.dark ? 0.7 : 0.45, moss, mossTone: mt, flat: 0.38 + (seed % 7) * 0.03, wob: 0.14 + (seed % 5) * 0.02, bump: 0.035, height: 1.2, grain: 0.05, inkA: 0.6, dry: 0.08, amb: 0.08 }, s.d)
+        const st = yield* stone({ w, h: hh, seed, tone, rim: p.dark ? p.moon : p.wash, rimA: p.dark ? 0.7 : 0.45, moss, mossTone: mt, flat: 0.38 + (seed % 7) * 0.03, wob: 0.14 + (seed % 5) * 0.02, bump: 0.035, height: 1.2, grain: 0.05, inkA: 0.6, dry: 0.08, amb: 0.08 }, Math.min(s.d, 1))
         gg.drawImage(st, x - w / 2, y - hh / 2, w, hh)
         if (Math.hypot(x - pc[0], y - pc[1]) < Rr * 1.35 && y < pc[1] + Rr * 0.2) {
           const [mx, my] = inv(g.zM, x, y + hh * 0.95)
@@ -691,6 +698,7 @@ export function bridgeScene(ctx: SceneCtx) {
     Object.assign(ring.style, { left: `${f1(g.Lw[0] - Rr * 0.5)}px`, top: `${f1(g.Lw[1] - Rr * 0.5)}px`, width: `${f1(Rr)}px`, height: `${f1(Rr)}px` })
     wisps.forEach((w, i) => Object.assign(w.style, { left: `${f1(pc[0] - Rr * (i ? -0.1 : 0.9))}px`, top: `${f1(pc[1] + Rr * (i ? -0.55 : 0.15))}px`, width: `${f1(Rr * 1.1)}px`, height: `${f1(Rr * 0.4)}px` }))
     ready = true
+    R.root.classList.add('is-ready')
     way.el.parentElement?.style.setProperty('--lab', `${f1(-(g.lr * 1.5 + 14))}px`)
     placeFish(false)
     paint()
@@ -872,7 +880,7 @@ export function bridgeScene(ctx: SceneCtx) {
     setLevel(tap ? (lvl < N ? lvl + 1 : 0) : Math.round(progT * N))
   }
   lamp.addEventListener('pointerup', end)
-  lamp.addEventListener('pointercancel', end)
+  lamp.addEventListener('pointercancel', () => { dragS = null; lamp.classList.remove('drag'); progT = lvl / N; R.touch() })
   lamp.addEventListener('keydown', (e) => {
     const k = e.key
     const v = k === 'ArrowRight' || k === 'ArrowDown' ? lvl + 1 : k === 'ArrowLeft' || k === 'ArrowUp' ? lvl - 1 : k === 'Home' ? 0 : k === 'End' ? N : k === 'Enter' || k === ' ' ? (lvl < N ? lvl + 1 : 0) : null
@@ -887,9 +895,9 @@ export function bridgeScene(ctx: SceneCtx) {
     lamp.setAttribute('aria-valuetext', fill(K.valueText, { n: v, total: N }))
     R.root.dataset.lvl = String(v)
     ans.forEach((el, i) => {
-      if (i <= v) delete el.dataset.off
+      if (i === 0 || i === v) delete el.dataset.off
       else el.dataset.off = ''
-      el.classList.toggle('old', i < v)
+      el.classList.toggle('old', i === 0 && v > 0)
     })
     if (!col.hasAttribute('aria-live')) col.setAttribute('aria-live', 'polite')
     ctx.prompt(v === 0 ? K.prompt : v < N ? K.prompt2 : K.prompt2)
@@ -906,7 +914,7 @@ export function bridgeScene(ctx: SceneCtx) {
     if (v === N) delete real.dataset.off
     if (v === N && !done) {
       done = true
-      ctx.insight(K.insight, [K.detail, K.answersNote])
+      ctx.insight(K.insight, [K.detail, K.answersNote, K.real, K.stone, K.fish])
     }
   }
 }

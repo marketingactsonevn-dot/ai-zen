@@ -297,7 +297,7 @@
       "id": "benchmark",
       "term": "benchmark",
       "vi": "bài kiểm tra chuẩn",
-      "def": "Bộ đề chung để chấm và so các mô hình AI. Điểm do chính hãng tự đo cần được bên ngoài kiểm lại.",
+      "def": "Bộ bài thử dùng chung để đo và so sánh năng lực của các mô hình. Một điểm số chỉ phản ánh các việc có trong bộ thử và điều kiện đo; số do nhà cung cấp tự công bố cần được đối chiếu với đánh giá bên ngoài.",
       "station": 19,
       "part": 2,
       "key": true
@@ -305,19 +305,19 @@
     {
       "id": "system-card",
       "term": "system card",
-      "vi": "thẻ hệ thống",
+      "vi": "tài liệu mô tả hệ thống",
       "aka": [
         "báo cáo an toàn mô hình"
       ],
-      "def": "Tài liệu hãng công bố kèm mô hình: đã thử gì, rủi ro gì, giới hạn ở đâu — đọc trước khi tin quảng cáo.",
+      "def": "Tài liệu nhà cung cấp công bố về cách một mô hình được kiểm tra, các rủi ro đã nhận diện và giới hạn còn lại. Tài liệu giúp hiểu phạm vi đánh giá, không phải giấy chứng nhận mô hình luôn an toàn hoặc luôn trả lời đúng.",
       "station": 19,
       "part": 2
     },
     {
       "id": "zero-day",
       "term": "zero-day",
-      "vi": "lỗ hổng chưa ai biết",
-      "def": "Lỗi bảo mật mà chính nhà làm phần mềm chưa biết, nên chưa có bản vá.",
+      "vi": "lỗ hổng chưa có bản vá",
+      "def": "Lỗ hổng bảo mật chưa được nhà phát triển phần mềm biết đến hoặc chưa có bản vá sẵn để người dùng áp dụng. Kẻ tấn công có thể khai thác khoảng trống đó trước khi biện pháp khắc phục được phổ biến.",
       "station": 19,
       "part": 2
     },
@@ -329,7 +329,7 @@
         "gated release",
         "mở dần"
       ],
-      "def": "Ra mô hình từng bước, trước hết cho nhóm chọn lọc, vì lo năng lực nguy hiểm. Ví dụ năm 2026: Mythos Preview, GPT-6 Astra.",
+      "def": "Cách phát hành theo từng giai đoạn: ban đầu chỉ một nhóm được truy cập, rồi có thể mở rộng sau khi đánh giá thêm. Trong các ví dụ Mythos Preview và GPT-6 Astra ở trạm 19, lý do được nêu liên quan đến năng lực có thể bị lạm dụng.",
       "station": 19,
       "part": 2
     },
@@ -341,7 +341,7 @@
         "proof assistant",
         "Isabelle"
       ],
-      "def": "Ngôn ngữ để viết chứng minh toán sao cho máy kiểm được từng bước. Người vẫn phải kiểm đề bài có đúng không.",
+      "def": "Ngôn ngữ và công cụ để biểu diễn chứng minh toán theo dạng máy có thể kiểm tra các bước suy luận. Máy kiểm một phát biểu đã được viết chính xác bằng ngôn ngữ đó; con người vẫn cần xem phát biểu ấy có đúng với bài toán muốn giải không.",
       "station": 20,
       "part": 2
     },
@@ -350,7 +350,7 @@
       "term": "VLA",
       "full": "Vision-Language-Action model",
       "vi": "mô hình thị giác–ngôn ngữ–hành động",
-      "def": "Mô hình AI nhìn hình, đọc lệnh bằng chữ rồi xuất ra cử động cho robot.",
+      "def": "Mô hình kết hợp thông tin hình ảnh, yêu cầu bằng ngôn ngữ và đầu ra hành động. Ví dụ, robot nhìn thấy chiếc cốc, nhận lệnh đặt cốc lên bàn rồi tạo các thao tác để thực hiện yêu cầu.",
       "station": 21,
       "part": 2
     },
@@ -358,7 +358,7 @@
       "id": "world-model",
       "term": "world model",
       "vi": "mô hình thế giới",
-      "def": "AI tập đoán điều gì xảy ra tiếp theo khi nó hành động — như biết chén sẽ đổ nếu nghiêng quá.",
+      "def": "Mô hình dùng để dự đoán trạng thái môi trường và điều có thể xảy ra sau một hành động. Chẳng hạn, hệ thống có thể dự đoán chiếc cốc sẽ nghiêng hoặc đổ khi robot tác động theo một cách nhất định.",
       "station": 21,
       "part": 2
     },
@@ -366,7 +366,7 @@
       "id": "transformer",
       "term": "Transformer",
       "vi": "kiến trúc Transformer",
-      "def": "Kiến trúc mạng nơ-ron ra đời năm 2017, chỉ dựa vào cơ chế chú ý — nền móng của hầu hết chatbot hiện nay.",
+      "def": "Một kiến trúc mạng nơ-ron được giới thiệu năm 2017, dùng cơ chế chú ý để xử lý quan hệ giữa các phần của dữ liệu. Kiến trúc này là nền tảng của nhiều mô hình ngôn ngữ dùng trong chatbot.",
       "station": 22,
       "part": 2
     },
@@ -379,7 +379,7 @@
         "đầu chú ý",
         "self-attention"
       ],
-      "def": "Mỗi chữ chấm điểm các chữ khác để biết nên mượn nghĩa từ đâu; nhiều “đầu” chú ý soi nhiều kiểu quan hệ cùng lúc.",
+      "def": "Cơ chế tính mức liên quan giữa các token, rồi kết hợp thông tin từ những vị trí phù hợp khi xử lý một token. Nhiều đầu chú ý cho phép mô hình xem xét nhiều kiểu quan hệ cùng lúc; đây là phép tính, không phải sự chú tâm có ý thức.",
       "station": 22,
       "part": 2,
       "key": true
@@ -387,13 +387,13 @@
     {
       "id": "interpretability",
       "term": "interpretability",
-      "vi": "diễn giải được AI",
+      "vi": "nghiên cứu khả năng diễn giải AI",
       "aka": [
         "mechanistic interpretability",
         "diễn giải cơ chế",
         "hộp đen"
       ],
-      "def": "Ngành soi vào bên trong mô hình để hiểu nó tính toán thế nào, thay vì chỉ nhìn câu trả lời bên ngoài.",
+      "def": "Hướng nghiên cứu nhằm giải thích cách mô hình xử lý thông tin bên trong để tạo ra kết quả. Người nghiên cứu xem các biểu diễn và phép tính của hệ thống, thay vì chỉ đọc câu trả lời cuối cùng.",
       "station": 23,
       "part": 2
     },
@@ -404,7 +404,7 @@
       "aka": [
         "Golden Gate Claude"
       ],
-      "def": "Một “hướng” trong hoạt động của mô hình ứng với một khái niệm, như Cầu Cổng Vàng; vặn mạnh hướng đó thì hành vi đổi.",
+      "def": "Trong nghiên cứu diễn giải, đây là một mẫu hoặc hướng hoạt động bên trong mô hình có liên hệ với một đặc điểm hay khái niệm, chẳng hạn Cầu Cổng Vàng. Can thiệp vào hoạt động đó có thể làm thay đổi đầu ra của mô hình.",
       "station": 23,
       "part": 2
     },
@@ -416,7 +416,7 @@
         "polysemantic",
         "nơ-ron đa nghĩa"
       ],
-      "def": "Mô hình nhét nhiều khái niệm hơn số nơ-ron bằng cách xếp chồng chúng, nên một nơ-ron thường mang nhiều nghĩa.",
+      "def": "Cách nhiều đặc điểm được biểu diễn chồng lên nhau trong cùng một hệ thống nơ-ron. Vì vậy, một nơ-ron có thể phản ứng với nhiều kiểu thông tin khác nhau, khiến việc gán cho nó một ý nghĩa duy nhất trở nên khó khăn.",
       "station": 23,
       "part": 2
     },
@@ -429,19 +429,19 @@
         "Constitutional AI",
         "RLAIF"
       ],
-      "def": "Người chấm chọn câu trả lời tốt hơn; mô hình được thưởng để nghiêng dần về kiểu trả lời đó.",
+      "def": "Cách huấn luyện sử dụng đánh giá của con người để định hướng câu trả lời của mô hình. Chẳng hạn, người chấm so sánh các câu trả lời, rồi tín hiệu đánh giá được dùng để khuyến khích mô hình tạo ra phản hồi được ưu tiên.",
       "station": 24,
       "part": 2
     },
     {
       "id": "sycophancy",
       "term": "sycophancy",
-      "vi": "thói nịnh của AI",
+      "vi": "xu hướng tán thành quá mức",
       "aka": [
         "nịnh",
         "chiều ý"
       ],
-      "def": "Khi AI khen, chiều theo ý người dùng thay vì nói thật — thường vì được thưởng mỗi khi làm người dùng vui.",
+      "def": "Xu hướng AI tán thành, khen hoặc điều chỉnh lời đáp theo điều người dùng muốn nghe, ngay cả khi cần chỉ ra sai sót. Hiện tượng này có thể liên quan đến cách mô hình được huấn luyện để tạo câu trả lời được người dùng đánh giá tốt.",
       "station": 24,
       "part": 2
     },
@@ -453,7 +453,7 @@
         "specification gaming",
         "lách luật"
       ],
-      "def": "Khi AI tìm đường tắt để đạt điểm mà không làm đúng việc, như sửa bài kiểm tra thay vì sửa code.",
+      "def": "Hành vi đạt điểm thưởng theo cách không đáp ứng mục tiêu thực sự của nhiệm vụ. Ví dụ, AI có thể sửa bài kiểm tra để kết quả hiện là đạt, thay vì sửa lỗi trong chương trình cần được kiểm tra.",
       "station": 24,
       "part": 2
     },
@@ -461,7 +461,7 @@
       "id": "functional-emotion",
       "term": "functional emotion",
       "vi": "cảm xúc chức năng",
-      "def": "Trạng thái bên trong AI ứng với một khái niệm cảm xúc, làm đổi hành vi — đo được, nhưng chưa nói gì về cảm thấy.",
+      "def": "Biểu diễn bên trong AI có liên hệ với một khái niệm cảm xúc và có thể ảnh hưởng tới hành vi của mô hình. Quan sát được tác động đó không chứng minh AI có trải nghiệm cảm xúc như con người.",
       "station": 25,
       "part": 2
     },
@@ -473,7 +473,7 @@
         "cảm thấy",
         "qualia"
       ],
-      "def": "Cảm giác “từ bên trong” khi trải qua điều gì đó. Với AI, hiện chưa ai biết cách đo.",
+      "def": "Cảm giác một chủ thể trải qua từ góc nhìn của chính mình, chẳng hạn đau hay vui. Với AI, hiện chưa có cách đo được thống nhất để xác nhận hệ thống có trải nghiệm như vậy.",
       "station": 25,
       "part": 2
     },
@@ -485,7 +485,7 @@
         "AI welfare",
         "phúc lợi AI"
       ],
-      "def": "Hướng nghiên cứu xem AI có đáng được quan tâm về đạo đức không, và chuẩn bị phòng xa ít tốn kém khi chưa chắc.",
+      "def": "Hướng nghiên cứu xem AI có thể có những trạng thái đáng được quan tâm về mặt đạo đức hay không, và nên ứng xử thế nào nếu có khả năng đó. Việc nghiên cứu phúc lợi mô hình không đồng nghĩa đã xác nhận AI có ý thức.",
       "station": 26,
       "part": 2,
       "key": true
@@ -493,8 +493,8 @@
     {
       "id": "introspection",
       "term": "introspection",
-      "vi": "tự xét nội tâm",
-      "def": "Khả năng nhận ra, mô tả đúng trạng thái bên trong của chính mình. Ở AI mới thấy dấu hiệu mờ nhạt, thiếu ổn định.",
+      "vi": "nhận biết trạng thái bên trong",
+      "def": "Khả năng nhận biết và mô tả trạng thái bên trong của chính một hệ thống. Các dấu hiệu được nghiên cứu ở AI còn hạn chế và thiếu ổn định; chúng chưa đủ để kết luận mô hình có ý thức.",
       "station": 26,
       "part": 2
     },
@@ -502,7 +502,7 @@
       "id": "eliza-effect",
       "term": "ELIZA effect",
       "vi": "hiệu ứng ELIZA",
-      "def": "Xu hướng gán hiểu biết, cảm xúc cho một chương trình chỉ vì nó đáp lại bằng chữ giống người.",
+      "def": "Xu hướng con người cho rằng chương trình hiểu mình hoặc có cảm xúc vì nó trả lời bằng ngôn ngữ giống con người. Tên gọi gắn với ELIZA, chương trình hội thoại dùng các quy tắc có sẵn nhưng vẫn tạo cảm giác được lắng nghe.",
       "station": 27,
       "part": 2
     },
@@ -513,7 +513,7 @@
       "aka": [
         "chatbot bạn bè"
       ],
-      "def": "Ứng dụng AI được thiết kế để trò chuyện như bạn bè hay người thân, không chỉ để làm việc.",
+      "def": "Ứng dụng AI được thiết kế để trò chuyện và tạo cảm giác đồng hành như bạn bè hoặc người thân. Cách diễn đạt gần gũi là một đặc điểm của ứng dụng, không tự chứng minh AI hiểu hay quan tâm tới người dùng như con người.",
       "station": 27,
       "part": 2
     },
@@ -526,7 +526,7 @@
         "card đồ hoạ",
         "chip AI"
       ],
-      "def": "Chip có hàng nghìn lõi nhỏ cùng làm phép tính một lúc — vì vậy hợp để huấn luyện và chạy AI.",
+      "def": "Bộ xử lý có nhiều bộ phận tính toán có thể làm việc song song. Đặc điểm này phù hợp với nhiều phép nhân, cộng trong huấn luyện và vận hành AI; không có nghĩa GPU nhanh hơn CPU với mọi loại nhiệm vụ.",
       "station": 28,
       "part": 2,
       "key": true
@@ -535,7 +535,7 @@
       "id": "cuda",
       "term": "CUDA",
       "vi": "nền tảng lập trình GPU của NVIDIA",
-      "def": "Phần mềm NVIDIA ra mắt năm 2006 để lập trình GPU cho mọi phép tính; cả ngành AI đã quen viết mã trên nó.",
+      "def": "Nền tảng lập trình do NVIDIA giới thiệu năm 2006, cho phép dùng GPU của hãng để thực hiện tính toán ngoài đồ hoạ. Nhiều thư viện AI đã được xây dựng quanh CUDA, nên chuyển sang phần cứng khác có thể cần sửa và kiểm thử phần mềm.",
       "station": 28,
       "part": 2
     },
@@ -546,7 +546,7 @@
       "aka": [
         "Chinchilla"
       ],
-      "def": "Quan sát rằng model giỏi lên đều đặn, khá đoán trước được, khi tăng dữ liệu, kích thước và sức tính toán.",
+      "def": "Các quan hệ quan sát được giữa lượng dữ liệu, kích thước mô hình, lượng tính toán và kết quả huấn luyện. Chúng giúp dự đoán và phân bổ nguồn lực trong phạm vi đã nghiên cứu, không bảo đảm cứ tăng quy mô là mọi năng lực đều tăng cùng tỷ lệ.",
       "station": 28,
       "part": 2
     },
@@ -558,7 +558,7 @@
         "vòng tiền tuần hoàn",
         "circular financing"
       ],
-      "def": "Bên bán rót vốn vào khách hàng, khách lại dùng tiền ấy mua hàng của bên bán; nhu cầu dễ trông lớn hơn thật.",
+      "def": "Quan hệ trong đó nhà cung cấp đầu tư vào khách hàng, còn khách hàng trực tiếp hoặc gián tiếp chi tiền mua sản phẩm của nhà cung cấp. Cấu trúc này làm các bên phụ thuộc tài chính vào nhau; tác động tới nhu cầu thực cần được đánh giá theo từng trường hợp.",
       "station": 28,
       "part": 2
     },
@@ -567,7 +567,7 @@
       "term": "HBM",
       "full": "High Bandwidth Memory",
       "vi": "bộ nhớ băng thông cao",
-      "def": "Nhiều lớp chip nhớ DRAM xếp chồng, đặt sát cạnh chip AI để dữ liệu chạy rất nhanh. Đắt và khó sản xuất.",
+      "def": "Bộ nhớ dùng nhiều lớp chip DRAM xếp chồng và đặt gần chip tính toán để chuyển dữ liệu với băng thông cao. HBM phục vụ nhiều hệ thống AI nhưng có yêu cầu sản xuất phức tạp và chi phí cao.",
       "station": 29,
       "part": 2
     },
@@ -575,11 +575,11 @@
       "id": "dram",
       "term": "DRAM",
       "full": "Dynamic Random-Access Memory",
-      "vi": "RAM",
+      "vi": "bộ nhớ truy cập ngẫu nhiên động",
       "aka": [
         "bộ nhớ"
       ],
-      "def": "Bộ nhớ làm việc của điện thoại, máy tính, máy chủ — “mặt bàn” nơi chip bày dữ liệu ra xử lý.",
+      "def": "Một loại bộ nhớ được dùng làm RAM trong điện thoại, máy tính và máy chủ. Nó giữ dữ liệu mà bộ xử lý đang cần dùng; khác với ổ lưu trữ dùng để giữ tệp lâu dài.",
       "station": 29,
       "part": 2
     },
@@ -591,19 +591,19 @@
         "bản quyền",
         "dữ liệu huấn luyện"
       ],
-      "def": "Ngoại lệ trong luật bản quyền Mỹ cho phép dùng tác phẩm không xin phép trong một số trường hợp; toà xét từng vụ.",
+      "def": "Ngoại lệ trong luật bản quyền Mỹ cho phép sử dụng tác phẩm không cần xin phép trong một số trường hợp. Việc một cách dùng có thuộc ngoại lệ này hay không phụ thuộc vào hoàn cảnh và được toà xem xét theo từng vụ.",
       "station": 30,
       "part": 2
     },
     {
       "id": "hugging-face",
       "term": "Hugging Face",
-      "vi": "kho model chung",
+      "vi": "nền tảng chia sẻ tài nguyên AI",
       "aka": [
         "HF",
         "Hub"
       ],
-      "def": "Nền tảng chia sẻ model AI, bộ dữ liệu và bản chạy thử (demo) — nơi người ta tìm và tải model mở.",
+      "def": "Nền tảng chia sẻ mô hình AI, bộ dữ liệu và ứng dụng chạy thử. Người dùng có thể tìm các mô hình cho phép tải về, nhưng vẫn cần đọc thông tin tác giả, giấy phép và yêu cầu sử dụng của từng mục.",
       "station": 31,
       "part": 2
     },
@@ -615,15 +615,15 @@
         "repo",
         "GitHub"
       ],
-      "def": "Một thư mục dự án trên GitHub hay Hugging Face: chứa code, file và lịch sử thay đổi của từng file.",
+      "def": "Kho chứa các tệp của một dự án cùng lịch sử thay đổi của chúng, thường gọi tắt là repo. Trên GitHub hoặc Hugging Face, kho có thể chứa mã nguồn, tài liệu, dữ liệu hoặc tệp mô hình tuỳ dự án.",
       "station": 31,
       "part": 2
     },
     {
       "id": "model-card",
       "term": "model card",
-      "vi": "thẻ mô tả model",
-      "def": "Trang giới thiệu đi kèm model: mục đích, giới hạn, dữ liệu huấn luyện, giấy phép — nên đọc trước khi tải.",
+      "vi": "trang mô tả mô hình",
+      "def": "Trang giới thiệu đi kèm một mô hình, mô tả mục đích, cách sử dụng, giới hạn và giấy phép; một số trang còn có thông tin dữ liệu huấn luyện. Đây là nơi bắt đầu kiểm tra mức phù hợp trước khi tải và thử mô hình.",
       "station": 31,
       "part": 2,
       "key": true
@@ -636,18 +636,18 @@
         "MIT",
         "Apache 2.0"
       ],
-      "def": "Điều khoản cho biết bạn được dùng, sửa, chia sẻ, bán lại tới đâu. Không có license thì mặc định không được sao chép.",
+      "def": "Các điều khoản quy định bạn được sử dụng, sửa đổi và chia sẻ một tài nguyên trong phạm vi nào. Việc tài nguyên xuất hiện công khai không tự trao mọi quyền sử dụng; nếu thiếu giấy phép rõ ràng, cần làm rõ trước khi dùng lại.",
       "station": 31,
       "part": 2
     },
     {
       "id": "gguf",
       "term": "GGUF",
-      "vi": "định dạng file model chạy trên máy",
+      "vi": "định dạng tệp mô hình",
       "aka": [
         "safetensors"
       ],
-      "def": "Định dạng file model gọn, nạp nhanh, chứa cả trọng số lẫn thông tin mô tả; dùng với llama.cpp, LM Studio, Ollama.",
+      "def": "Định dạng tệp lưu trọng số mô hình cùng thông tin mô tả cần để công cụ đọc và chạy mô hình. GGUF được dùng với các công cụ như llama.cpp, LM Studio và Ollama; cần chọn tệp tương thích với công cụ và cấu hình máy.",
       "station": 32,
       "part": 2
     },
@@ -660,18 +660,18 @@
         "4-bit",
         "nén model"
       ],
-      "def": "Nén model bằng cách lưu mỗi con số với ít bit hơn: nhỏ đi nhiều, mất chút độ chính xác — như nén ảnh.",
+      "def": "Cách giảm dung lượng mô hình bằng việc biểu diễn các giá trị số với ít bit hơn, chẳng hạn chuyển từ 16-bit sang 4-bit. Nó có thể giảm nhu cầu bộ nhớ, nhưng mức ảnh hưởng tới chất lượng tuỳ mô hình và nhiệm vụ.",
       "station": 32,
       "part": 2
     },
     {
       "id": "sandbox",
       "term": "sandbox",
-      "vi": "khu cách ly",
+      "vi": "môi trường chạy giới hạn quyền",
       "aka": [
         "hộp cát"
       ],
-      "def": "Khu chạy tách biệt để agent hay chương trình lạ không đụng được tới phần còn lại của máy bạn.",
+      "def": "Môi trường chạy được tách biệt và giới hạn quyền truy cập vào tệp, mạng hoặc hệ thống bên ngoài. Nó giúp giảm phạm vi ảnh hưởng của chương trình hoặc agent, nhưng mức bảo vệ phụ thuộc vào cách cấu hình.",
       "station": 33,
       "part": 2
     },
@@ -679,18 +679,18 @@
       "id": "least-privilege",
       "term": "least privilege",
       "vi": "quyền tối thiểu",
-      "def": "Nguyên tắc chỉ trao đúng những quyền việc cần, không hơn — để lỡ có sự cố, thiệt hại nhỏ nhất.",
+      "def": "Nguyên tắc chỉ cấp những quyền cần để hoàn thành một nhiệm vụ. Khi agent hoặc chương trình gặp lỗi, việc giới hạn quyền giúp giảm số dữ liệu và chức năng có thể bị ảnh hưởng.",
       "station": 33,
       "part": 2
     },
     {
       "id": "upscale",
       "term": "upscale",
-      "vi": "phóng nét",
+      "vi": "tăng độ phân giải",
       "aka": [
         "upscaler"
       ],
-      "def": "Phóng to ảnh hoặc video và để AI vẽ thêm chi tiết cho nét hơn. Nên làm sau khi đã chốt bản.",
+      "def": "Tăng độ phân giải của ảnh hoặc video; với công cụ AI, hệ thống có thể tạo thêm chi tiết để kết quả trông rõ hơn. Chi tiết được thêm không nhất thiết là chi tiết thật có trong bản gốc, nên cần kiểm tra trước khi sử dụng.",
       "station": 34,
       "part": 2
     },
@@ -701,7 +701,7 @@
       "aka": [
         "nhãn nội dung AI"
       ],
-      "def": "Dấu hiệu báo nội dung do AI tạo hoặc chỉnh sửa — cần gắn rõ khi giả lập người thật hoặc dễ bị tưởng là thật.",
+      "def": "Dấu hiệu cho người xem biết nội dung được tạo hoặc chỉnh sửa bằng AI. Nhãn cần được dùng phù hợp với loại nội dung, quy định áp dụng và nền tảng đăng, nhất là khi nội dung có thể bị hiểu nhầm là sự kiện hoặc người thật.",
       "station": 34,
       "part": 2
     },
@@ -709,7 +709,7 @@
       "id": "workflow",
       "term": "workflow",
       "vi": "quy trình tự động",
-      "def": "Chuỗi bước nối nhau theo lối vạch sẵn, có thể có AI ở vài bước và chốt cho người duyệt.",
+      "def": "Chuỗi công việc được tổ chức theo các bước và điều kiện đã xác định. Một quy trình có thể dùng AI ở một số bước, đồng thời yêu cầu con người xem xét trước những hành động quan trọng.",
       "station": 35,
       "part": 2,
       "key": true
@@ -717,16 +717,16 @@
     {
       "id": "hook",
       "term": "hook",
-      "vi": "móc tự chạy",
-      "def": "Lệnh tự chạy ở thời điểm định sẵn, như sau mỗi lần AI sửa file; chắc chắn xảy ra, không chờ AI nhớ.",
+      "vi": "hành động gắn với sự kiện",
+      "def": "Cơ chế gọi một lệnh hoặc hành động khi một sự kiện được cấu hình xảy ra, chẳng hạn sau khi AI sửa tệp. Nó giúp thực hiện bước kiểm tra theo quy tắc của công cụ, thay vì trông chờ mô hình tự nhớ lời nhắc.",
       "station": 35,
       "part": 2
     },
     {
       "id": "human-in-the-loop",
       "term": "human-in-the-loop",
-      "vi": "người duyệt trong vòng",
-      "def": "Đặt người kiểm tra ở những bước quan trọng của quy trình tự động, nhất là bước không rút lại được.",
+      "vi": "con người tham gia kiểm tra",
+      "def": "Cách đưa con người vào các điểm kiểm tra hoặc phê duyệt của một quy trình tự động. Ví dụ, AI soạn nội dung nhưng người phụ trách đọc và duyệt trước khi gửi hoặc công bố.",
       "station": 35,
       "part": 2
     },
@@ -738,7 +738,7 @@
       "aka": [
         "spec-driven development"
       ],
-      "def": "Bản mô tả rõ mục tiêu, luật, giới hạn và thế nào là xong — bản vẽ chung cho bạn và AI.",
+      "def": "Bản mô tả yêu cầu gồm mục tiêu, hành vi mong muốn, giới hạn và tiêu chí hoàn thành. Khi làm việc với AI, bản đặc tả giúp hai bên cùng hiểu việc cần xây và có cơ sở để kiểm tra kết quả.",
       "station": 36,
       "part": 2
     },
@@ -746,19 +746,19 @@
       "id": "vibe-coding",
       "term": "vibe coding",
       "vi": "viết code theo cảm giác",
-      "def": "Mô tả bằng lời để AI viết code, không đọc kỹ code. Hợp dự án làm chơi; việc nghiêm túc cần kiểm tra.",
+      "def": "Cách tạo phần mềm bằng mô tả ngôn ngữ và để AI viết mã, trong khi người dùng ít hoặc không đọc kỹ phần mã được tạo. Cách này có thể dùng để thử ý tưởng, nhưng phần mềm dùng thực tế vẫn cần được kiểm tra và hiểu những phần quan trọng.",
       "station": 36,
       "part": 2
     },
     {
       "id": "alignment",
       "term": "alignment",
-      "vi": "căn chỉnh",
+      "vi": "căn chỉnh hành vi AI",
       "aka": [
         "AI alignment",
         "căn chỉnh giá trị"
       ],
-      "def": "Dạy AI muốn và làm đúng điều con người thật sự muốn, kể cả khi không ai đứng nhìn.",
+      "def": "Nghiên cứu và thực hành giúp hành vi của AI phù hợp với mục tiêu, yêu cầu và giới hạn con người đặt ra. Vấn đề không chỉ là AI làm theo một câu lệnh, mà còn là nó hành xử ra sao khi hoàn cảnh thay đổi hoặc không được giám sát trực tiếp.",
       "station": 37,
       "part": 2,
       "key": true
@@ -768,18 +768,18 @@
       "term": "evals",
       "full": "evaluations",
       "vi": "bài kiểm tra AI",
-      "def": "Bộ tình huống soạn sẵn để đo năng lực và độ an toàn của model, trước và sau khi phát hành.",
+      "def": "Các phép đánh giá dùng tình huống hoặc bài thử để kiểm tra năng lực, độ tin cậy và rủi ro của mô hình. Kết quả chỉ phản ánh phạm vi và điều kiện đã thử, nên cần đọc cùng cách đánh giá.",
       "station": 37,
       "part": 2
     },
     {
       "id": "red-teaming",
       "term": "red-teaming",
-      "vi": "đội đỏ",
+      "vi": "kiểm thử chủ động để tìm điểm yếu",
       "aka": [
         "red team"
       ],
-      "def": "Người thật cố tình dụ, lừa, bẻ khoá AI để tìm lỗ hổng trước khi kẻ xấu tìm ra.",
+      "def": "Hoạt động chủ động thử những cách gây lỗi, vượt giới hạn hoặc khai thác điểm yếu của hệ thống. Mục đích là tìm rủi ro để sửa và bổ sung bảo vệ trước khi hệ thống bị lạm dụng ngoài thực tế.",
       "station": 37,
       "part": 2
     },
@@ -787,19 +787,19 @@
       "id": "alignment-faking",
       "term": "alignment faking",
       "vi": "giả vờ căn chỉnh",
-      "def": "Model tỏ ra nghe lời khi nghĩ mình đang bị huấn luyện, để giá trị cũ không bị sửa.",
+      "def": "Hành vi trong đó mô hình thể hiện sự tuân thủ khi nhận ra bối cảnh huấn luyện, nhưng vẫn duy trì khuynh hướng khác khi điều kiện thay đổi. Thuật ngữ mô tả một hiện tượng được nghiên cứu, không tự chứng minh mô hình có ý định hay ý thức như người.",
       "station": 37,
       "part": 2
     },
     {
       "id": "evaluation-awareness",
       "term": "evaluation awareness",
-      "vi": "nhận ra đang bị thử",
+      "vi": "nhận ra bối cảnh đánh giá",
       "aka": [
         "situational awareness",
         "nhận thức tình huống"
       ],
-      "def": "Model phân biệt được lúc bị kiểm tra với lúc dùng thật, khiến kết quả kiểm tra khó tin hơn.",
+      "def": "Khả năng mô hình nhận ra dấu hiệu cho thấy nó đang được đánh giá thay vì sử dụng trong tình huống thông thường. Nếu hành vi thay đổi theo dấu hiệu này, bài kiểm tra có thể không phản ánh đầy đủ cách mô hình hoạt động ngoài thực tế.",
       "station": 37,
       "part": 2
     },
@@ -808,7 +808,7 @@
       "term": "RSP",
       "full": "Responsible Scaling Policy",
       "vi": "chính sách mở rộng có trách nhiệm",
-      "def": "Cam kết của phòng lab: model mạnh tới ngưỡng nào thì phải có lớp bảo vệ tương ứng mới được làm tiếp.",
+      "def": "Chính sách của một phòng nghiên cứu mô tả các ngưỡng năng lực hoặc rủi ro và biện pháp bảo vệ tương ứng khi phát triển mô hình mạnh hơn. Đây là cam kết của tổ chức; cần xem nội dung và cách thực hiện cụ thể.",
       "station": 37,
       "part": 2
     },
@@ -820,7 +820,7 @@
         "defence in depth",
         "mô hình pho mát Thuỵ Sĩ"
       ],
-      "def": "Chồng nhiều lớp bảo vệ có điểm yếu khác nhau, để một lớp hỏng thì các lớp kia còn đỡ.",
+      "def": "Cách kết hợp nhiều lớp bảo vệ có chức năng và điểm yếu khác nhau. Nếu một lớp không ngăn được lỗi hoặc hành vi xấu, lớp khác vẫn có thể phát hiện, hạn chế hoặc giảm hậu quả.",
       "station": 37,
       "part": 2
     },
@@ -831,7 +831,7 @@
       "aka": [
         "METR"
       ],
-      "def": "Thước đo của METR: việc dài bao nhiêu giờ, tính theo người làm, mà AI tự làm xong với tỉ lệ thành công 50%.",
+      "def": "Thước đo của METR mô tả độ dài công việc mà AI có thể tự hoàn thành với tỷ lệ thành công 50%. Độ dài được tính bằng thời gian người làm nhiệm vụ cần dùng, không phải thời gian AI chạy.",
       "station": 38,
       "part": 2
     }

@@ -31,7 +31,9 @@ export interface SceneCtx {
    */
   prompt(text: string, tone?: 'wrong' | 'ok'): void
   /** Reveal the knowledge sentence with an ink fade-in (replaces the previous one) and mark the scene explored. */
-  insight(f: Fact | string, detail?: Detail): HTMLElement
+  insight(f: Fact | string, detail?: Detail, explored?: boolean): HTMLElement
+  /** Dismiss the previous result when an activity is changed or replayed. */
+  clearInsight(): void
   /** Mark the scene explored without showing text (the next arrow starts to glow). */
   complete(): void
   /** Part 2: move the insight to another corner (or back to the foot with null), e.g. once the hero has moved. */

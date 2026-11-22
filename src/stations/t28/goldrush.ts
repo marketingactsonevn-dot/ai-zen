@@ -112,6 +112,8 @@ export function goldrushScene(ctx: SceneCtx) {
 
   function onStep(i: number) {
     if (i === at) return
+    const reading = ctx.art.querySelector<HTMLElement>('.p2t-card')
+    if (reading) reading.scrollTop = 0
     at = i
     crowd.forEach((g, k) => g.classList.toggle('on', k < CROWD[Math.min(i, CROWD.length - 1)]))
     posts.forEach((g, k) => (g.classList.toggle('up', k <= i), g.classList.toggle('here', k === i)))
@@ -306,11 +308,20 @@ export function goldrushScene(ctx: SceneCtx) {
       mist(W * 0.22, foot, W * 0.34, H * 0.05), mist(W * 0.62, foot + H * 0.01, W * 0.4, H * 0.05),
       words)
 
-    // the milestone's words lie in the mist under the ridge: right of the insight's corner on a wide frame, full width on a tall one
+    // Center the date and its citation under the ridge. Long milestones can scroll
+    // inside this reading area without covering the instruction or navigation.
     const card = ctx.art.querySelector<HTMLElement>('.p2t-card')
     if (card) {
-      const cw = wide ? Math.min(560, W * 0.42) : W - 20
-      Object.assign(card.style, { left: `${f1(wide ? W * 0.955 - cw : 10)}px`, top: `${f1(foot + (wide ? H * 0.005 : H * 0.02))}px`, width: `${f1(cw)}px`, maxHeight: 'none' })
+      const inset = Math.min(24, W * .04)
+      const cw = Math.min(720, W - 2 * inset)
+      const top = foot + (wide ? 4 : 8)
+      card.tabIndex = 0
+      card.setAttribute('role', 'region')
+      card.setAttribute('aria-label', G.label)
+      Object.assign(card.style, {
+        left: `${f1((W - cw) / 2)}px`, top: `${f1(top)}px`, width: `${f1(cw)}px`,
+        maxHeight: `${Math.max(1, Math.floor(ctx.art.clientHeight - top))}px`,
+      })
     }
     ctx.art.style.setProperty('--t28-moon', `${f1(wide ? H * 0.5 : W * 0.5)}px`) // the disc is 0.8 of it
     if (at >= 0) {
@@ -324,7 +335,7 @@ export function goldrushScene(ctx: SceneCtx) {
   const done = progressTide(T, {
     label: G.label, prompt: G.prompt, insight: G.insight as Fact, detail: G.detail as Fact, aria: G.sliderAria,
     art: { back, mark: () => s('g') },
-    band: (W, H) => ({ w: W, h: H, top: 0 }), // the scroll is the whole picture
+    band: (W, H) => ({ w: W, h: W > H && H < 480 ? Math.max(90, H - 64) : H, top: 0 }),
     // the moon rises on a low arc from behind the ridge at the first post to behind the big mound at today
     track: (g) => {
       geo(g.w, g.h)

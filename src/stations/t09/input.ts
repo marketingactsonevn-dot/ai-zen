@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import content from '../../content/tram-09.json'
 import { createStage } from '../../core/three-stage'
-import { cssVar, onPrefs } from '../../core/prefs'
+import { cssVar, onPrefs, prefs } from '../../core/prefs'
 import { fill, h, s } from '../../core/dom'
 import { gsap } from '../../core/anim'
 import type { Fact } from '../../core/content'
@@ -128,6 +128,8 @@ export function inputScene(ctx: SceneCtx) {
     return () => root.remove()
   }
   const { renderer, canvas } = stage
+  let renderReady = false
+  let disposed = false
   canvas.setAttribute('aria-hidden', 'true')
   renderer.autoClear = false
 
@@ -183,9 +185,15 @@ export function inputScene(ctx: SceneCtx) {
     stage.render()
   }
   applyTheme()
-  const offPrefs = onPrefs(applyTheme)
+  let renderedTheme = prefs.theme
+  const offPrefs = onPrefs(() => {
+    if (renderedTheme === prefs.theme) return
+    renderedTheme = prefs.theme
+    applyTheme()
+  })
 
   const draw = (_t: number, dt: number) => {
+    if (!renderReady || disposed) return
     // photo: angle and crop are camera problems
     const a = F.angle, cr = F.crop
     dir.set(THREE.MathUtils.lerp(0.12, 0.62, a), THREE.MathUtils.lerp(0.25, 1.25, a), THREE.MathUtils.lerp(1, 0.55, a)).normalize()
@@ -242,7 +250,15 @@ export function inputScene(ctx: SceneCtx) {
   stage.onFrame(draw)
   stage.onResize(() => layout())
   layout()
-  stage.render()
+  // This lesson renders two scissored scenes, rather than stage.scene. Warm their actual shaders
+  // before draw() can call render(); compiling the empty stage scene cannot prepare either fish.
+  Promise.all([renderer.compileAsync(sPhoto, camP), renderer.compileAsync(sModel, camM)])
+    .catch(() => {})
+    .then(() => {
+      if (disposed) return
+      renderReady = true
+      stage.render()
+    })
 
   // ── fixing
   let said = false
@@ -295,6 +311,7 @@ export function inputScene(ctx: SceneCtx) {
   devHook({ F, toggle }, draw, () => {})
 
   return () => {
+    disposed = true
     offPrefs()
     ro.disconnect()
     result.removeEventListener('pointerdown', onDown)

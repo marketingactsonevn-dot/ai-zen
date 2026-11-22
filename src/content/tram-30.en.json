@@ -1,7 +1,7 @@
 {
   "id": 30,
   "kicker": "A garden with a gate — who holds the key? In other words: who decides how you get to use AI.",
-  "summary": "Who may use a model, whose data it learned from, and what you must label: companies, courts and each country’s laws are deciding together.",
+  "summary": "How may I use the model? Where did its data come from? What must I disclose when I use it?",
   "newsTags": [
     "luat-ai",
     "ban-quyen"
@@ -15,14 +15,20 @@
       "You may use it however you like, with no licence to follow"
     ],
     "answer": 1,
-    "explain": "Open weights means you can download the “brain” it learned. The data used to teach it usually is not included, and the licence still says how you may use it."
+    "explain": "Open weights means you can download the “brain” it learned. The data used to teach it usually is not included, and the licence still says how you may use it.",
+    "wrongExplain": [
+      "Open weights does not mean the training data is published too.",
+      "Open weights means you can download the “brain” it learned. The data used to teach it usually is not included, and the licence still says how you may use it.",
+      "Downloading the weights to run yourself is not the same as changing the model on its maker’s servers.",
+      "The licence still sets conditions of use, even when the weights are public."
+    ]
   },
   "scenes": {
     "gate": {
       "label": "Walled garden, open garden",
       "art": "A black lacquer tray stands in the water under the moon; on it, a round moss island split in two. One half is a garden behind a whitewashed wall, with only a lit window handing out sprigs of blossom: you use the model only through the company's app. The other half is a garden with its bamboo gate wide open, a sapling in a pot you can carry away, stepping stones across the water to houses on the far shore: you download the model to your own machine. Four stone lanterns round the rim, each a gain and a loss.",
-      "closed": "Walled garden · closed model (used only through the company's app)",
-      "open": "Open garden · open model (you can download it)",
+      "closed": "Walled garden · closed model: used only through the company’s service",
+      "open": "Open garden · open weights: download and run it, within the licence",
       "toggleAria": "Switch between the walled garden and the open garden",
       "tradeoffLabel": "What you gain, what you give up",
       "tradeoffs": [
@@ -30,7 +36,7 @@
           "id": "freedom",
           "name": "Freedom",
           "closed": "You play by the company's rules; you cannot change the inside.",
-          "open": "Download it, teach it more, run it wherever you like."
+          "open": "Download it, teach it more, run it wherever you like, within the licence."
         },
         {
           "id": "cost",
@@ -52,7 +58,7 @@
         }
       ],
       "insight": {
-        "text": "The walled garden only hands a sprig through the window: you use the model through the company's app. The open garden lets you take the tree home: you download the model.",
+        "text": "Walled garden: you use the model through the company’s service. Open garden: you download the weights and run them yourself, as far as the licence allows. Sometimes even the company’s service is open only to an approved group.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -65,7 +71,7 @@
       },
       "caveat": "The data the model learned from usually stays secret. Where to download models: station 31.",
       "prompts": [
-        "Drag sideways to turn the tray and see the other garden",
+        "Use the company’s service, or download a model to run yourself? Drag sideways to turn the tray",
         "Light the lanterns to compare the two gardens"
       ],
       "closedShort": "Walled",
@@ -108,7 +114,7 @@
         "claimBy": "Anthropic"
       },
       "insight": {
-        "text": "The lamp is the model, the cracks are software flaws. It finds them too well, so the company hands the lamp only to vetted flaw-fixers.",
+        "text": "The model finds flaws too well, so the company hands it only to vetted flaw-fixers. Who may use a model is one question; whose data it learned from is another.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -120,17 +126,17 @@
         "kind": "opinion"
       },
       "prompts": [
-        "Touch the fence gate",
+        "Some models go only to vetted groups. Touch the fence gate to see why",
         "Touch the two guards' lanterns",
-        "Turn the lamp to search the wall"
+        "The lamp is the model, the cracks are software flaws. Turn the lamp to search the wall"
       ],
       "crackTpl": "Cracks {n}/{total}"
     },
     "laws": {
       "label": "The tide of law",
       "art": "From the sea at night, looking at the shore: four equal stone pillars stand in a row, their names carved above them: EU, China, US, Vietnam; at first their feet are under the waves. Drag the moon along the dotted ink arc in the sky (marked 2024, 2025, 2026, Today): the tide draws back toward you, and when a place's law takes effect its pillar shows one more notch, the words carved right under its foot. The EU's high-risk notch slides down to its new deadline; the US pillar cracks down the middle; China's and Vietnam's carry a label seal; Vietnam's is still wet.",
-      "prompt": "Drag the moon through the years and watch each place's laws rise",
-      "sliderAria": "Drag the moon through the years to see each place's AI-law milestones",
+      "prompt": "Drag the moon to pick a milestone: what each place requires, and from when. The notches follow time, not strictness",
+      "sliderAria": "Drag the moon through the years to pick each place’s AI-law milestones. The notches follow time only, not how strict a law is",
       "places": [
         {
           "id": "eu",
@@ -165,7 +171,7 @@
         "Vietnam · Dec 2025 has an AI law",
         "US · Dec 2025 federal government takes on state laws",
         "Vietnam · May 2026 AI content must be marked",
-        "EU · high-risk AI pushed to Dec 2027"
+        "EU · Dates vary by system category"
       ],
       "tide": {
         "milestones": [
@@ -200,9 +206,10 @@
             "date": "2025-12-10",
             "label": "Vietnam: the Artificial Intelligence Law",
             "fact": {
-              "text": "The National Assembly passes the Artificial Intelligence Law: 35 articles, risk-based rules, in force from 1 March 2026.",
-              "asOf": "2026-10-15",
-              "source": "t30-vn-law"
+              "text": "Vietnam’s National Assembly adopted the AI Law, No. 134/2025/QH15, on December 10, 2025. It took effect on March 1, 2026.",
+              "asOf": "2026-11-21",
+              "source": "t30-vn-law",
+              "kind": "fact"
             }
           },
           {
@@ -218,18 +225,20 @@
             "date": "2026-05-01",
             "label": "Vietnam: the guiding decree",
             "fact": {
-              "text": "Decree 142/2026 takes effect: AI is split into three risk levels, and AI-made images, audio and video must carry an identifying mark.",
-              "asOf": "2026-10-15",
-              "source": "t30-vn-decree"
+              "text": "Decree 142/2026/ND-CP implements provisions of Vietnam’s AI Law. It was issued April 30 and took effect May 1, 2026.",
+              "asOf": "2026-11-21",
+              "source": "t30-vn-decree",
+              "kind": "fact"
             }
           },
           {
             "date": "2026-07-27",
             "label": "EU: high-risk deadline pushed back",
             "fact": {
-              "text": "The EU amends the law (an amending package called the Omnibus): high-risk AI rules move to 2 Dec 2027, and AI built into products to 2 Aug 2028.",
-              "asOf": "2026-10-15",
-              "source": "t30-eu-omnibus"
+              "text": "Under Article 113 of the consolidated EU regulation, the relevant application date is December 2, 2027 for Article 6(2)/Annex III and August 2, 2028 for Article 6(1)/Annex I. Identify the system category before applying a date.",
+              "asOf": "2026-11-21",
+              "source": "t30-eu-omnibus",
+              "kind": "fact"
             },
             "compare": {
               "before": "2 Aug 2026",
@@ -247,20 +256,22 @@
         }
       },
       "insight": {
-        "text": "The EU sorts AI by risk, China and Vietnam require labels, and the US is still torn between federal and state.",
+        "text": "The EU sorts AI by risk; China and Vietnam require labels on AI content; in the US, federal and state are still at odds. Before you use a specific model, read its licence.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "According to an analysis by the law firm Tilleke & Gibbins (June 2026), Vietnam's list of high-risk AI systems was still waiting for the Prime Minister to issue it.",
-        "asOf": "2026-10-15",
-        "source": "t30-vn-decree"
+        "text": "Vietnam’s Decision 33/2026/QD-TTg issued the list of high-risk AI systems on June 30, 2026. It took effect on August 15, 2026. Consult the annex for the applicable use.",
+        "asOf": "2026-11-21",
+        "source": "t30-vn-list",
+        "kind": "fact"
       },
       "board": {
-        "text": "Making content in Vietnam: AI-made images, audio and video must carry an identifying mark (Decree 142/2026).",
-        "asOf": "2026-10-15",
-        "source": "t30-vn-decree"
+        "text": "For Vietnam, consult Law 134/2025/QH15, Decree 142/2026/ND-CP and the implementing text for the relevant system.",
+        "asOf": "2026-11-21",
+        "source": "t30-vn-decree",
+        "kind": "fact"
       }
     },
     "copyright": {
@@ -291,7 +302,7 @@
           {
             "who": "US courts",
             "view": {
-              "text": "June 2025, a US judge: teaching AI with lawfully bought books is fair use; downloading pirated books to build a library is not.",
+              "text": "June 2025, a US district-court ruling: teaching AI with lawfully bought books is fair use; downloading pirated books to build a library is not.",
               "asOf": "2026-10-15",
               "source": "t30-bartz-ruling"
             }
@@ -306,22 +317,22 @@
           }
         ],
         "common": {
-          "text": "The data in the bucket has value. Still unsettled: how far AI must ask permission from, and pay, the people who made it.",
+          "text": "These cases show the data disputes are still going on; they do not mean every way of training AI is allowed, or that every way is banned. Courts decide case by case; what general duties do each place’s laws set?",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
-      "casesLabel": "Court files",
+      "casesLabel": "US court files",
       "cases": [
         {
-          "text": "Jul 2026: Anthropic pays $1.5 billion, about $3,000 a book, to authors whose books were pirated to teach AI.",
+          "text": "Jul 2026, court-approved settlement: Anthropic pays $1.5 billion, about $3,000 a book, to authors whose books were pirated to teach AI.",
           "asOf": "2026-10-15",
           "source": "t30-bartz-settlement"
         }
       ],
       "insight": {
-        "text": "Sep 2026: a US appeals court ruled that Ross, a legal-AI company, was not allowed to copy Westlaw's legal notes to teach its AI.",
+        "text": "Sep 2026, a US appeals ruling: Ross, a legal-AI company, was not allowed to copy Westlaw’s legal notes to teach its AI.",
         "asOf": "2026-10-15",
         "source": "t30-ross-appeal"
       },
@@ -358,11 +369,9 @@
       "note": "Milestones: in force 1 Aug 2024; bans from 2 Feb 2025; duties for general-purpose models (including a copyright policy and training-data summary) from 2 Aug 2025."
     },
     "t30-eu-omnibus": {
-      "title": "Digital Omnibus on AI has been published (Regulation (EU) 2026/1744)",
-      "publisher": "Cuatrecasas",
-      "date": "2026-07-24",
-      "url": "https://www.cuatrecasas.com/en/spain/intellectual-property/art/digital-omnibus-ai-has-been-published",
-      "note": "Published in the EU Official Journal on 24 Jul 2026, in force three days later."
+      "title": "Regulation (EU) 2024/1689 · consolidated text, Article 113",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng"
     },
     "t30-china-label": {
       "title": "China’s AI Labeling Measures and Mandatory National Standards Take Effect September 1",
@@ -371,18 +380,14 @@
       "url": "https://www.loeb.com/en/insights/publications/2025/03/chinas-ai-labeling-measures-and-mandatory-national-standards-take-effect-september-1"
     },
     "t30-vn-law": {
-      "title": "National Assembly approves Vietnam’s first AI law",
-      "publisher": "VnEconomy",
-      "date": "2025-12-11",
-      "url": "https://en.vneconomy.vn/national-assembly-approves-vietnams-first-ai-law.htm",
-      "note": "Law No. 134/2025/QH15, passed on the afternoon of 10 Dec 2025 with 429 of 434 deputies in favour."
+      "title": "Luật 134/2025/QH15",
+      "publisher": "Quốc hội Việt Nam",
+      "url": "https://vanban.chinhphu.vn/?docid=216334&pageid=27160&typegroupid=3"
     },
     "t30-vn-decree": {
-      "title": "Vietnam Takes Major Step in AI Governance with New Guiding Decree (Decree 142/2026/ND-CP)",
-      "publisher": "Tilleke & Gibbins",
-      "date": "2026-06-05",
-      "url": "https://www.tilleke.com/insights/vietnam-takes-major-step-in-ai-governance-with-new-guiding-decree/",
-      "note": "Decree issued 30 Apr 2026, in force 1 May 2026. The “still pending” status is as of the article's date."
+      "title": "Nghị định 142/2026/NĐ-CP",
+      "publisher": "Chính phủ Việt Nam",
+      "url": "https://vanban.chinhphu.vn/?docid=218029&orggroupid=2&pageid=27160"
     },
     "t30-us-eo": {
       "title": "Executive Order 14365 — Ensuring a National Policy Framework for Artificial Intelligence",
@@ -430,6 +435,11 @@
       "publisher": "U.S. Copyright Office",
       "date": "2025-01-29",
       "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf"
+    },
+    "t30-vn-list": {
+      "title": "Quyết định 33/2026/QĐ-TTg",
+      "publisher": "Thủ tướng Chính phủ Việt Nam",
+      "url": "https://vanban.chinhphu.vn/?docid=218658&pageid=27160"
     }
   }
 }

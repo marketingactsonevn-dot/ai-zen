@@ -1,4 +1,5 @@
 import './style.css'
+import './immersive.css'
 import type { StationModule } from '../types'
 import { C } from './data'
 import { lanternScene } from './lantern'
@@ -12,7 +13,7 @@ const station: StationModule = {
   scenes: [
     { label: S.lantern.label, text: 'tl', mount: lanternScene },
     { label: S.heads.label, mount: headsScene },
-    { label: S.layers.label, text: 'tl', mount: layersScene },
+    { label: S.layers.label, mount: layersScene },
     windowScene,
   ],
 }

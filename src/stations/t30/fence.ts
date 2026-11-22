@@ -39,6 +39,8 @@ export function fenceScene(ctx: SceneCtx) {
   // one reading at a time, low on the left of the ground (a phone: under the compound), never a card: the gate's refusal,
   // then the guard just called, then why the fence; at the end only the insight stays (the open question is in its detail)
   const read = h('div', { class: 't30f-read', role: 'group', 'aria-label': G.group })
+  read.tabIndex = 0
+  read.addEventListener('pointerdown', (e) => e.stopPropagation())
   const gate = h('button', { class: 't30f-gate', type: 'button', 'aria-label': G.gateAria }, h('span', { class: 't30f-gate-name' }, G.gate))
   const guards = G.cases.map((c, i) => h('button', { class: `t30f-guard ${i ? 'is-r' : 'is-l'}`, type: 'button', 'aria-pressed': 'false', onClick: () => pick(i) },
     guardArt(3040 + i, i ? -1 : 1), h('span', { class: 't30f-guard-name' }, c.name)))
@@ -434,8 +436,10 @@ export function fenceScene(ctx: SceneCtx) {
       b.style.setProperty('--in-s', (ko / k).toFixed(3))
       void dir
     })
-    if (tall) Object.assign(read.style, { left: '6%', width: '88%', top: `${f1(proj(0, 0, 1.6)[1] + 40)}px`, bottom: '' })
-    else Object.assign(read.style, { left: '3.4%', width: 'min(28rem, 30%)', top: '', bottom: '18px' })
+    if (tall) {
+      const top = Math.min(proj(0, 0, 1.6)[1] + 40, H * 0.7)
+      Object.assign(read.style, { left: '6%', width: '88%', top: `${f1(top)}px`, bottom: '', maxHeight: `${Math.max(80, H - top - 12)}px` })
+    } else Object.assign(read.style, { left: '3.4%', width: 'min(28rem, 30%)', top: '', bottom: '18px', maxHeight: `${H * 0.45}px` })
     countAt = [g[0], g[1] + 16]
     const [lx, fb] = proj(0, 0, 0), [, ft] = proj(0, HL / 0.63, 0)
     Object.assign(lamp.style, { left: `${f1(lx - 26)}px`, top: `${f1(ft - 6)}px`, width: '52px', height: `${f1(fb - ft + 6)}px` })

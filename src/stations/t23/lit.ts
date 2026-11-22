@@ -321,27 +321,6 @@ export function grain(g: CanvasRenderingContext2D, x: number, y: number, w: numb
   g.restore()
 }
 
-/** Melt a painted canvas into the paper at its edges (baked once: no CSS mask to recomposite every frame). Shares of w / h. */
-export function fadeEdges(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, l: number, r: number, t: number, b: number) {
-  g.save()
-  g.globalCompositeOperation = 'destination-in'
-  const hg = g.createLinearGradient(x, 0, x + w, 0)
-  hg.addColorStop(0, '#0000')
-  hg.addColorStop(Math.max(0.001, l), '#000')
-  hg.addColorStop(Math.min(0.999, 1 - r), '#000')
-  hg.addColorStop(1, '#0000')
-  g.fillStyle = hg
-  g.fillRect(x, y, w, h)
-  const vg = g.createLinearGradient(0, y, 0, y + h)
-  vg.addColorStop(0, '#0000')
-  vg.addColorStop(Math.max(0.001, t), '#000')
-  vg.addColorStop(Math.min(0.999, 1 - b), '#000')
-  vg.addColorStop(1, '#0000')
-  g.fillStyle = vg
-  g.fillRect(x, y, w, h)
-  g.restore()
-}
-
 /** A soft shadow (or glow) without a blur filter: an elliptical radial gradient, opaque at the centre. */
 export function softEllipse(g: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, c: RGB, a: number, rot = 0) {
   g.save()
@@ -604,8 +583,9 @@ export function rig(ctx: SceneCtx, o: RigOpts): Rig {
       (function* () {
         yield* run
         apply()
+        root.classList.add('is-ready')
       })(),
-      { sync: ctx.reduced },
+      { sync: false },
     )
     first = false
   }

@@ -1,8 +1,6 @@
 import copy from '../content/logo-credits.json'
 import { fill, h, viDate } from '../core/dom'
 import { L } from '../core/content'
-import { gsap, revealIn } from '../core/anim'
-import { prefs } from '../core/prefs'
 import { COMPANIES, loadLogos, logoStone, type Company, type LogoManifest } from './logo'
 
 /** #/logos — "Nguồn logo": every company's stone, where its file came from, and the trademark note. */
@@ -25,7 +23,7 @@ export function renderLogos(root: HTMLElement): () => void {
         h('h2', { id: 'lp-grid-title' }, copy.gridTitle),
         count,
         grid),
-      h('aside', { class: 'card lp-note', 'data-reveal': '' },
+      h('aside', { class: 'lp-note' },
         h('p', { class: 'lp-note-main' }, copy.note),
         generated,
         h('p', { class: 'lp-note-meta' }, copy.license)),
@@ -33,8 +31,6 @@ export function renderLogos(root: HTMLElement): () => void {
   )
   title.focus({ preventScroll: true })
 
-  const gctx = gsap.context(() => {})
-  let offReveal: (() => void) | null = null
   loadLogos().then((m) => {
     if (!alive) return
     grid.append(...COMPANIES.map((c) => card(c, m)))
@@ -42,25 +38,8 @@ export function renderLogos(root: HTMLElement): () => void {
     count.textContent = m ? fill(copy.count, { logos, names: COMPANIES.length - logos }) : copy.loadError
     if (m) generated.textContent = fill(copy.generated, { package: m.package, date: viDate(m.generatedAt.slice(0, 10)) })
     else generated.remove()
-    gctx.add(() => {
-      offReveal = revealIn(root) // registers ScrollTrigger (needed by the stagger below too)
-      if (!prefs.reduced)
-        gsap.from(grid.children, {
-          opacity: 0,
-          y: 18,
-          duration: 1,
-          stagger: 0.035,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: grid, start: 'top 92%', once: true },
-        })
-    })
   })
-
-  return () => {
-    alive = false
-    gctx.revert()
-    offReveal?.()
-  }
+  return () => { alive = false }
 }
 
 function card(c: Company, m: LogoManifest | null): HTMLElement {

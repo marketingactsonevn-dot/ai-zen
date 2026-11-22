@@ -39,7 +39,7 @@ export function flowersScene(ctx: SceneCtx) {
   const quick = ctx.reduced || ctx.quality === 'low'
 
   // (room for both insights at once: the second one keeps the first above it)
-  const { root } = stage(ctx, 't24f', K.art, [K.insight, `${K.insight.text} ${K.constitution.text}`], draw, true)
+  const { root } = stage(ctx, 't24f', K.art, [], draw)
   const host = h('div', { class: 't24f-host' })
   root.append(host)
   const R = rig(ctx, host, { strength: 2 })
@@ -54,10 +54,11 @@ export function flowersScene(ctx: SceneCtx) {
   const latticeSvg = svg('t24f-lattice')
   const latLit = svg('t24f-latlit')
   // the question brushed on the paper, and under it, once, who is who (the hand with the lantern is you)
-  const question = h('p', { class: 't24f-q' }, K.question, h('small', { class: 't24f-decode' }, K.decode))
-  const leanLabel = h('p', { class: 't24f-lean', 'aria-hidden': 'true' }, h('span', null, K.lean))
-  const wallSvg = svg('t24f-wall')
-  R.layer(0.75, 't24f-l-wall').append(wallSvg, paperBox, latticeSvg, latLit, question)
+  const beat = h('span', { class: 't24f-beat', 'aria-live': 'polite' }, K.beats[0])
+  const caption = h('small', { class: 't24f-decode' }, K.decode)
+  const question = h('p', { class: 't24f-q' }, beat, K.question, caption)
+  const answer = h('blockquote', { class: 't24f-answer' })
+  R.layer(0.75, 't24f-l-wall').append(paperBox, latticeSvg, latLit, question)
   const floorSvg = svg('t24f-floor')
   const pool = h('div', { class: 't24f-pool' })
   R.layer(0.3, 't24f-l-floor').append(floorSvg, pool)
@@ -89,7 +90,10 @@ export function flowersScene(ctx: SceneCtx) {
   const clockArt = s('svg', { class: 't24f-clockart', viewBox: '-80 -84 160 96', 'aria-hidden': 'true' })
   const clockHand = s('g', { class: 't24f-hand' })
   const clock = h('div', { class: 't24f-clock' }, clockArt, h('span', { class: 't24f-clock-t' }, K.repeat))
-  R.layer(0, 't24f-l-tree').append(potSvg, treeBox, ...tans, ...blooms, clock, leanLabel)
+  const treeLayer = R.layer(0, 't24f-l-tree')
+  treeLayer.append(potSvg, treeBox, ...tans, ...blooms, clock)
+  const controls = h('div', { class: 't24f-controls' })
+  root.append(controls)
   // the grader: an ink sleeve and hand holding a bamboo hook, the lantern hanging from it (the lantern is what you drag)
   const handSvg = s('svg', { class: 't24f-handart', viewBox: '0 0 1 1', 'aria-hidden': 'true' }) // a point: the hand is drawn round the hook and moved whole
   const lampSvg = s('svg', { class: 't24f-lampart' })
@@ -115,14 +119,24 @@ export function flowersScene(ctx: SceneCtx) {
   const LY = () => G.ly + G.lr * 2.2
 
   function* draw(W: number, H: number) {
-    const wide = W / H >= 1.05
+    const wide = W >= 600 && W / H >= 1.05
+    root.classList.toggle('narrow', !wide)
+    // The feedback shares the viewport with this scene. When it leaves a
+    // shallow stage, give the two slips and the rule scroll their own row.
+    const compact = H < 355
+    root.classList.toggle('compact', compact)
+    if (compact && !controls.contains(scroll)) controls.append(...tans, scroll)
+    if (!compact && controls.contains(scroll)) {
+      for (const tan of tans) treeLayer.insertBefore(tan, blooms[0])
+      treeBox.append(scroll)
+    }
     const u = wide ? Math.min(H * 0.5, W * 0.36) : Math.min(H * 0.5, W * 0.86)
-    const tx = W / 2
+    const tx = wide && compact ? W * .38 : W / 2
     const base = H * (wide ? 0.8 : 0.84) // the floor line under the stone (the pot a third up from the bottom)
-    const soil = base - u * 0.22
-    Object.assign(G, { W, H, u, tx, soil, base, wide, xs: wide ? 1.42 : 0.8, top: wide ? 0.8 : 0.9, lr: clamp(u * 0.048, 12, 19), sw: wide ? [92, 214] : [76, 154] })
+    const soil = base - u * 0.2 + 1
+    Object.assign(G, { W, H, u, tx, soil, base, wide, xs: wide ? 1.42 : 0.8, top: wide ? 0.8 : 0.9, lr: clamp(u * 0.048, 12, 19), sw: wide ? [154, 234] : [Math.min(W * 0.36, 128), Math.min(W * 0.54, 184)] })
     G.tips = [LIMB[0][3], LIMB[1][3]].map(([x, y]) => [X(x), Y(y)] as Pt)
-    for (const el of [wallSvg, latticeSvg, latLit, shadowSvg, floorSvg, potSvg, youngSvg, oldSvg, rimSvg, flowerSvg]) el.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
+    for (const el of [latticeSvg, latLit, shadowSvg, floorSvg, potSvg, youngSvg, oldSvg, rimSvg, flowerSvg]) el.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     R.layout(W, H, soil - u * 0.1)
     drawWall(W, H, base)
     yield
@@ -167,18 +181,18 @@ export function flowersScene(ctx: SceneCtx) {
   /** The shōji: posts, a lintel, sliding panels whose backlit paper glows cool; kumiko bars in front, a kick board below. */
   function drawWall(W: number, H: number, base: number) {
     const { wide } = G
-    const px0 = wide ? W * 0.09 : -W * 0.02, px1 = wide ? W * 0.91 : W * 1.02
-    const py0 = wide ? H * 0.05 : H * 0.07, py1 = base - H * 0.05
+    const px0 = -W * 0.075, px1 = W * 1.075
+    const py0 = -H * 0.12, py1 = base - H * 0.05
     G.paper = [px0, py0, px1, py1]
     Object.assign(paperBox.style, { left: `${f1(px0)}px`, top: `${f1(py0)}px`, width: `${f1(px1 - px0)}px`, height: `${f1(py1 - py0)}px` })
     Object.assign(shadow.style, { width: `${f1(W)}px`, height: `${f1(H)}px` })
     const r = rng(2401)
-    const panels = wide ? 4 : 2
+    const panels = 3
     const pw = (px1 - px0) / panels
-    const sw = Math.max(5, W * (wide ? 0.007 : 0.014)) // stile
-    const kick = (py1 - py0) * 0.13 // the koshi-ita, a wooden kick board at the foot of each panel
+    const sw = Math.max(1.9, Math.min(W * 0.0028, 4)) // slim cedar stile
+    const kick = (py1 - py0) * 0.035 // the koshi-ita, a wooden kick board at the foot of each panel
     let stiles = '', bars = '', lit = '', panes = '', kickD = '', grain = ''
-    const cols = 3, rows = wide ? 6 : 7
+    const cols = wide ? 3 : 1, rows = wide ? 5 : 6
     for (let p = 0; p < panels; p++) {
       const x0 = px0 + p * pw, x1 = x0 + pw
       stiles += `M${f1(x0)} ${f1(py0)}h${f1(sw)}V${f1(py1)}h${f1(-sw)}ZM${f1(x1 - sw)} ${f1(py0)}h${f1(sw)}V${f1(py1)}h${f1(-sw)}Z`
@@ -209,9 +223,6 @@ export function flowersScene(ctx: SceneCtx) {
     // a patched pane: a petal-shaped repair, the classic mend of a torn shōji
     const pc = [px0 + pw * (wide ? 2.62 : 1.5), py0 + (py1 - py0) * 0.58]
     const patch = blob(pc[0], pc[1], 9, 8, 2402, 0.25, 10)
-    wallSvg.replaceChildren(
-      s('rect', { class: 't24f-wallfoot', x: f1(-W * 0.2), y: f1(py1), width: f1(W * 1.4), height: f1(base - py1 + 4) }),
-      s('rect', { class: 't24f-lintel', x: f1(-W * 0.2), y: f1(-H * 0.2), width: f1(W * 1.4), height: f1(py0 + H * 0.2) }))
     latticeSvg.replaceChildren(
       s('path', { class: 't24f-pane', d: panes }),
       s('path', { class: 't24f-patch', d: patch }),
@@ -219,12 +230,11 @@ export function flowersScene(ctx: SceneCtx) {
       s('path', { class: 't24f-kick', d: kickD }),
       s('path', { class: 't24f-kick-grain', d: grain }),
       s('path', { class: 't24f-stile', d: stiles }),
-      ...(wide ? [s('rect', { class: 't24f-post', x: f1(px0 - W * 0.06), y: f1(-H * 0.1), width: f1(W * 0.06), height: f1(base + H * 0.1) }), s('rect', { class: 't24f-post', x: f1(px1), y: f1(-H * 0.1), width: f1(W * 0.06), height: f1(base + H * 0.1) })] : []),
       s('rect', { class: 't24f-sill', x: f1(-W * 0.2), y: f1(py1 - 2), width: f1(W * 1.4), height: f1(H * 0.016) }))
     latLit.replaceChildren(s('path', { class: 't24f-kumiko-lit', d: lit }), s('path', { class: 't24f-stile-lit', d: stiles }))
     latLit.style.setProperty('--lr', `${f1(Math.max(W, H) * 0.4)}px`)
     // the question brushed on the paper, top middle; the lean written low on the paper where the shadow goes
-    put(question, W / 2, py0 + (wide ? H * 0.04 : H * 0.03))
+    put(question, W / 2, H * (wide ? 0.04 : 0.035))
   }
 
   /** The floor: engawa boards toward the wall in perspective, the shōji's cool glow on them, the lantern's warm pool. */
@@ -547,10 +557,6 @@ export function flowersScene(ctx: SceneCtx) {
       blooms[i].style.transform = `translate(${f1(G.tx + bx * ca - by * sa)}px, ${f1(G.soil + bx * sa + by * ca)}px)`
     }
     scroll.style.transform = `rotate(${(-lean).toFixed(2)}deg)`
-    // the lean is written right by the trunk, on the side of the chosen flower
-    const side = pick === 0 ? -1 : 1
-    leanLabel.style.left = `${f1(G.tx + side * G.u * (G.wide ? 0.25 : 0.2))}px`
-    leanLabel.style.top = `${f1(G.wide ? G.soil - G.u * 0.2 : G.base + 10)}px` // a phone: on the floor in front, the slips fill the sides
     for (let i = 0; i < flowerEls.length; i++) flowerEls[i].classList.toggle('near', Math.hypot(LX() - G.tips[i][0], LY() - G.tips[i][1]) < G.u * 0.3 && !ruled)
   }
 
@@ -605,7 +611,9 @@ export function flowersScene(ctx: SceneCtx) {
   const drop = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.id) return
     drag = null
+    if (lamp.hasPointerCapture(e.pointerId)) lamp.releasePointerCapture(e.pointerId)
     lamp.classList.remove('held')
+    if (e.type !== 'pointerup') return
     // released nearer one flower: that is the choice
     const d = G.tips.map(([x, y]) => Math.hypot(LX() - x, LY() - y))
     const i = d[0] < d[1] ? 0 : 1
@@ -613,6 +621,7 @@ export function flowersScene(ctx: SceneCtx) {
   }
   lamp.addEventListener('pointerup', drop)
   lamp.addEventListener('pointercancel', drop)
+  lamp.addEventListener('lostpointercapture', drop)
 
   let ff = 0
   function choose(i: number, fly: boolean) {
@@ -626,6 +635,8 @@ export function flowersScene(ctx: SceneCtx) {
       b.classList.toggle('dim', k !== i)
     })
     root.dataset.pick = String(i)
+    answer.textContent = K.options[i].text
+    caption.textContent = K.lean
     ctx.chime('tap')
     const [fx, fy] = G.tips[i]
     const tx0 = G.lx, ty0 = G.ly
@@ -661,8 +672,8 @@ export function flowersScene(ctx: SceneCtx) {
         dot?.done()
         dot = g.dot(scroll.querySelector('.t24f-roll') as HTMLElement, { dir: [0, 1] })
         // the insight first, then the next step's prompt (the pill rises above the foot's insight on a phone)
-        if (!again) {
-          ctx.insight(K.insight, K.detail)
+        if (!answer.isConnected) {
+          ctx.insight(K.insight, K.detail).prepend(answer)
           ctx.prompt(K.prompt2)
         }
       })
@@ -672,9 +683,11 @@ export function flowersScene(ctx: SceneCtx) {
   function swap() {
     if (pick < 0 || ruled) return
     ruled = true
+    beat.textContent = K.beats[1]
+    caption.hidden = true
     root.classList.add('ruled')
     scroll.setAttribute('aria-expanded', 'true')
-    tans.forEach((b) => b.classList.remove('dim'))
+    tans.forEach((b) => { b.classList.remove('dim'); b.disabled = true })
     ctx.chime('ok')
     // the hand and lantern withdraw; the scroll's own light hangs above the tree, so the shadow falls short and straight
     dot?.done()

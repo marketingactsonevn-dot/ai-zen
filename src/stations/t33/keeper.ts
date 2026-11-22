@@ -199,9 +199,9 @@ export function keeperScene(ctx: SceneCtx) {
   function layout() {
     const W = root.clientWidth, H = root.clientHeight
     if (!W || !H) return
-    // a phone stacks the picture (house, pond, study) over the words: the picture keeps the top ~80%
+    // a phone stacks the picture (house, pond, study) over the words: the picture leaves room for the complete reading below
     const mobile = W < 640
-    const A = mobile ? H * 0.8 : H
+    const A = mobile ? H * 0.58 : H
     // a phone starts him at the front of the pond (the message strip hangs over its near left)
     Object.assign(G, { W, H, A, mobile, m0: Math.PI * (mobile ? 0.48 : 0.72) })
     root.style.setProperty('--art', `${f1(A)}px`)

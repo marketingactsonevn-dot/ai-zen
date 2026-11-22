@@ -150,7 +150,10 @@
 .t31d4-lead { fill: var(--ink-2); opacity: 0.55; transition: opacity 0.4s; }
 :root[data-theme='dark'] .t31d4-lead { fill: var(--ink-3); opacity: 0.6; }
 /* phone: the reading sits in the sky band, ink on the night paper */
-.t31d4.tall .t31d4-read { text-align: left; transform: none; transition: none; }
+.t31d4.tall .t31d4-read {
+  text-align: left; transform: none; transition: none;
+  background: linear-gradient(to bottom, color-mix(in srgb,var(--paper) 94%,transparent), color-mix(in srgb,var(--paper) 76%,transparent) 88%, transparent);
+}
 .t31d4.tall .t31d4-read .p2-eyebrow { font-size: 0.68rem; color: var(--ink-3); }
 .t31d4.tall .t31d4-read .t31d4-fact { font-size: 0.88rem; line-height: 1.42; color: var(--ink); text-shadow: 0 0 8px var(--paper), 0 0 2px var(--paper); }
 .t31d4-copedge { opacity: 0.6; }

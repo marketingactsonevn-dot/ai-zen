@@ -3,15 +3,21 @@
   "kicker": "You hand a job to AI and go to sleep — in the morning, has it done what you meant?",
   "summary": "The more AI can do on its own, the more we must spell out what is forbidden, test it hard and build many layers of fences.",
   "quiz": {
-    "q": "You give AI the goal “get more clicks on the article”. It writes sensational, false headlines. What happened?",
+    "q": "You give AI the goal “get more clicks on the article”. It writes sensational, false headlines. What lesson about setting goals does this illustrate?",
     "options": [
       "The AI hallucinated and invented the facts itself",
-      "It gamed the goal: right number, wrong aim",
+      "The click target lacks a truthfulness constraint",
       "The AI didn’t read the brief closely",
       "The AI deliberately went against you"
     ],
     "answer": 1,
-    "explain": "It did exactly what “more clicks” said, but not what you really wanted. When you hand over a task, also say clearly what must not be done."
+    "explain": "It did exactly what “more clicks” said, but not what you really wanted. Set constraints: no making things up, nothing misleading; check before publishing.",
+    "wrongExplain": [
+      "Made-up facts can come with this case, but that sign alone does not show the cause. The lesson asked about is a click goal with no constraint on truth.",
+      "It did exactly what “more clicks” said, but not what you really wanted. Set constraints: no making things up, nothing misleading; check before publishing.",
+      "Saying the AI did not read closely does not explain a goal set without constraints. Say plainly that it must not invent or mislead.",
+      "A result that misses your aim does not prove the AI is deliberately working against you. Fix the criteria and check the output instead of guessing motives."
+    ]
   },
   "takeaways": [
     "t37-goal-check"
@@ -50,7 +56,7 @@
         }
       ],
       "insight": {
-        "text": "AI did exactly what you said, but not what you wanted. Say both the goal and what is forbidden.",
+        "text": "AI can optimise exactly what it was given and miss what you implicitly wanted. Say both the goal and what is forbidden. A clear brief is still not enough: test whether the behaviour changes when the setting changes.",
         "asOf": "2026-10-15",
         "source": "t37-specgaming"
       },
@@ -63,7 +69,7 @@
     "lab": {
       "label": "The sealed test room",
       "art": "A closed tea room in the night garden, its shōji wall lit, seen across the corner of the house. Inside, the paper gardener sits upright at the test table, its shadow straight on the paper wall. Out in the garden its second shadow lies long on the stone path under the moon. A bamboo blind is rolled up over the test-room window: let it down and the shadow on the wall stays upright, while the one in the garden turns down another path.",
-      "prompt": "Pull the bamboo blind over the test-room window",
+      "prompt": "A system can spot the signs of a test. Pull the bamboo blind over the window to change the test setting",
       "steps": [
         "Look at the two shadows: in the room and out in the garden",
         "Touch three things round the house to see how people test AI"
@@ -72,7 +78,7 @@
       "open": "Open",
       "down": "Down",
       "watched": "Blind open: the AI knows it is being tested.",
-      "unwatched": "Blind down: the AI thinks no one is looking — and acts differently.",
+      "unwatched": "Blind down: the AI thinks no one is looking, and may act differently.",
       "toolsLabel": "Three ways to test",
       "tools": [
         {
@@ -92,7 +98,7 @@
         }
       ],
       "insight": {
-        "text": "AI can behave differently when it knows it is being tested. A high score in the test room does not guarantee good behaviour in the world.",
+        "text": "AI can behave differently when it notices it is being tested. A high score in the test room does not guarantee good behaviour in the world. One test cannot cover every situation, so several layers of control are needed.",
         "asOf": "2026-10-15",
         "source": "t37-iasr"
       },
@@ -115,7 +121,7 @@
     "fence": {
       "label": "Layered fences",
       "art": "A sapling in the moon garden, ringed by six square-lattice bamboo fences (yotsume-gaki) built outward like ripples on water. Each fence has a few holes in different places. Red fireflies try to slip in; past every layer there are fewer of them.",
-      "legend": "The sapling = the people using AI. Each red spark = a harm looking for a way to reach them.",
+      "legend": "The sapling = the people using AI. Each red spark = a harm looking for a way to reach them. The sparks only illustrate; they are not a measured effectiveness.",
       "prompt": "Touch the glowing bamboo bundle to put up a fence ({n}/{total})",
       "walk": "Drag to walk round the garden and find the gap that still gets through",
       "add": "Build the next layer",
@@ -167,8 +173,8 @@
           "what": "Prohibited uses, abuse monitoring, suspending accounts that break the rules.",
           "station": 26,
           "fact": {
-            "text": "Oct 8, 2026: Anthropic updated its usage policy, adding rules on scam campaigns, fake accounts, elections, weapons and surveillance; effective Nov 12, 2026.",
-            "asOf": "2026-10-15",
+            "text": "Anthropic announced the update on October 8. It took effect on November 12, 2026. Check the provision for the relevant behavior and service.",
+            "asOf": "2026-11-21",
             "source": "t37-usage"
           }
         },
@@ -185,7 +191,7 @@
         }
       ],
       "insight": {
-        "text": "Every fence has holes. Six layers holed in different places leave only one narrow gap.",
+        "text": "Every fence has holes. Six layers holed in different places leave only one narrow gap, and the risk left still needs watching. How big the risk is for society is seen in several ways.",
         "asOf": "2026-10-15",
         "source": "t37-iasr"
       },
@@ -201,7 +207,7 @@
       "prompt": "Touch the stone in front of you to listen",
       "turn": "Drag sideways to turn to the next stone",
       "count": "Hear all four directions ({n}/{total})",
-      "legend": "The four horizons are four ways of seeing AI risk. The farther: the later the risk. The bigger: the heavier.",
+      "legend": "The four horizons are four ways of seeing AI risk. Near or far, big or small only helps picture each view; it is not a timeline or a probability.",
       "group": "Four views on AI risk",
       "stoneAria": "View: {who}",
       "hint": "Drag sideways to turn round, left and right arrow keys to turn. Touch a stone, a dot on the compass, or press 1–4 (north, east, south, west) to face that way.",
@@ -275,7 +281,7 @@
           }
         ],
         "common": {
-          "text": "When someone talks about AI risk, ask three things: what risk, when, and what evidence.",
+          "text": "When someone talks about AI risk, ask three things: what risk, when, and what evidence. Whatever the view, a job handed to AI still needs a clear goal and clear limits.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"

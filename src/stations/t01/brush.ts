@@ -123,7 +123,7 @@ export function wrap(text: string, maxW: number, size: number, weight = 400): st
  * light falls, the pigment pooling on the shaded lower edge, and a contour pressed hard on the shaded lower right
  * that thins to a broken hairline on the lit upper left.
  */
-export function stoneArt(seed: number) {
+export function stoneArt(seed: number, classPrefix = 't1-ws') {
   const pts = blobPts(60, 31, 54, 24, seed, 0.1, 24)
   const n = pts.length
   // blobPts starts at the right and turns clockwise (down first): index → angle
@@ -132,13 +132,13 @@ export function stoneArt(seed: number) {
     for (let i = Math.round((a0 / (Math.PI * 2)) * n); i <= Math.round((a1 / (Math.PI * 2)) * n); i++) out.push(pts[((i % n) + n) % n])
     return out
   }
-  return s('svg', { class: 't1-ws-art', viewBox: '0 0 120 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
-    s('path', { class: 't1-ws-shadow', d: blob(65, 39, 54, 20, seed + 7, 0.1) }),
-    s('path', { class: 't1-ws-base', d: curve(pts) }),
-    s('path', { class: 't1-ws-hi', d: blob(46, 23, 30, 9, seed + 3, 0.2, 14), filter: 'url(#ink-wash)' }),
-    s('path', { class: 't1-ws-low', d: stroke(span(-0.15, Math.PI * 0.95), 9, { head: 0.3, tail: 0.5, min: 0.15 }), filter: 'url(#ink-wash)' }),
-    s('path', { class: 't1-ws-rim', d: curve(span(-0.3, Math.PI * 0.9), false), 'vector-effect': 'non-scaling-stroke', filter: 'url(#ink-dry)' }),
-    s('path', { class: 't1-ws-rim2', d: curve(span(Math.PI * 1.02, Math.PI * 1.62), false), 'vector-effect': 'non-scaling-stroke' }))
+  return s('svg', { class: `${classPrefix}-art`, viewBox: '0 0 120 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+    s('path', { class: `${classPrefix}-shadow`, d: blob(65, 39, 54, 20, seed + 7, 0.1) }),
+    s('path', { class: `${classPrefix}-base`, d: curve(pts) }),
+    s('path', { class: `${classPrefix}-hi`, d: blob(46, 23, 30, 9, seed + 3, 0.2, 14), filter: 'url(#ink-wash)' }),
+    s('path', { class: `${classPrefix}-low`, d: stroke(span(-0.15, Math.PI * 0.95), 9, { head: 0.3, tail: 0.5, min: 0.15 }), filter: 'url(#ink-wash)' }),
+    s('path', { class: `${classPrefix}-rim`, d: curve(span(-0.3, Math.PI * 0.9), false), 'vector-effect': 'non-scaling-stroke', filter: 'url(#ink-dry)' }),
+    s('path', { class: `${classPrefix}-rim2`, d: curve(span(Math.PI * 1.02, Math.PI * 1.62), false), 'vector-effect': 'non-scaling-stroke' }))
 }
 
 /** A dark ink pebble with a vermilion heart: the visitor's marker (scene 2's path, scene 1's sand ⟷ brain track). */

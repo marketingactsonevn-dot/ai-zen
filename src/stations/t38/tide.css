@@ -1,8 +1,8 @@
 /* ───── scene 2 · tide: the sand garden at moonset, the moon is the slider, the pole's shadow measures the cord ───── */
 .t38m {
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: 0;
   overflow: hidden;
   touch-action: none;
@@ -52,6 +52,10 @@
 }
 .t38m-tag.under {
   transform: translate(-50%, 0);
+}
+/* on the horizon the moon is near the right edge: its label reads leftward from it */
+.t38m.is-end .t38m-tag {
+  transform: translate(calc(-100% + 0.6rem), -100%);
 }
 /* the reading: written on the sand above its stake (wide, placed by the scene); on a phone in the sky left of the pole */
 .t38m-read {

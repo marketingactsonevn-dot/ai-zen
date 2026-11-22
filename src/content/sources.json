@@ -9,5 +9,287 @@
     "title": "Diễn giải của AI Zen",
     "publisher": "AI Zen",
     "note": "Ví dụ minh họa để học, không phải số liệu đo được."
+  },
+  "catalog-openai0": {
+    "title": "GPT-6.2 Astra · GPT-6.2 Sol",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-openai-rel": {
+    "title": "GPT-6.1 Terra",
+    "publisher": "OpenAI",
+    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-openai1": {
+    "title": "GPT-Image-2.6 Sunburst · GPT-Image-2.6 Flare",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-images-2-6/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-openai2": {
+    "title": "Sora",
+    "publisher": "OpenAI",
+    "url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-anthropic0": {
+    "title": "Claude Fable 5.2 · Claude Mythos 5.2",
+    "publisher": "Anthropic",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-anthropic-small": {
+    "title": "Claude Opus 5.5 · Claude Sonnet 5.5 · Claude Haiku 5.5",
+    "publisher": "Anthropic",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-google-deepmind0": {
+    "title": "Gemini 4 Neon",
+    "publisher": "Google DeepMind",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-cards": {
+    "title": "Gemini 4 Carbon · Gemini 4 Hydrogen",
+    "publisher": "Google DeepMind",
+    "url": "https://deepmind.google/models/model-cards/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-google-deepmind2": {
+    "title": "Gemini 4 Argon",
+    "publisher": "Google DeepMind",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-gemma": {
+    "title": "Gemma 4",
+    "publisher": "Google DeepMind",
+    "url": "https://deepmind.google/models/gemma/gemma-4/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-banana": {
+    "title": "Nano Banana 2.1",
+    "publisher": "Google DeepMind",
+    "url": "https://deepmind.google/models/model-cards/nano-banana-2-1/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-nano-pro": {
+    "title": "Nano Banana Pro",
+    "publisher": "Google DeepMind",
+    "url": "https://deepmind.google/models/gemini-image/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-veo": {
+    "title": "Veo 3.1",
+    "publisher": "Google DeepMind",
+    "url": "https://deepmind.google/models/veo/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-google-deepmind1": {
+    "title": "Gemini Omni 1.2 Flash",
+    "publisher": "Google DeepMind",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-xai0": {
+    "title": "Grok 4.7 · Grok Imagine Image 2.0 · Grok Imagine Video 1.5 Lite",
+    "publisher": "xAI",
+    "url": "https://docs.x.ai/developers/release-notes",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-xai1": {
+    "title": "Grok Imagine Video 1.5",
+    "publisher": "xAI",
+    "url": "https://docs.x.ai/developers/model-capabilities/imagine",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-meta0": {
+    "title": "Muse Spark 1.3",
+    "publisher": "Meta",
+    "url": "https://research.meta.ai/blog/introducing-muse-spark-1-3",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-meta1": {
+    "title": "Muse Wonder · Muse Wonder Full",
+    "publisher": "Meta",
+    "url": "https://research.meta.ai/blog/muse-wonder",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-meta2": {
+    "title": "Muse Image · Muse Video",
+    "publisher": "Meta",
+    "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-microsoft0": {
+    "title": "MAI Image 2.7 · MAI Image 2.7 Flash",
+    "publisher": "Microsoft",
+    "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-microsoft1": {
+    "title": "MAI Code 2 · MAI Code 2 Flash",
+    "publisher": "Microsoft",
+    "url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-trellis": {
+    "title": "TRELLIS.2",
+    "publisher": "Microsoft",
+    "url": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-deepseek0": {
+    "title": "DeepSeek V4 Pro · DeepSeek-V4.1-Flash-1017",
+    "publisher": "DeepSeek",
+    "url": "https://api-docs.deepseek.com/updates/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-alibaba0": {
+    "title": "Qwen4-Max",
+    "publisher": "Alibaba",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-product-updates",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-alibaba1": {
+    "title": "Wan 3.0",
+    "publisher": "Alibaba",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-wan22": {
+    "title": "Wan2.2-T2V-A14B",
+    "publisher": "Alibaba",
+    "url": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-moonshot0": {
+    "title": "Kimi K3.1 Pro · Kimi K3.1 Highspeed",
+    "publisher": "Moonshot",
+    "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-glm": {
+    "title": "GLM-5.3-Flash",
+    "publisher": "Zhipu / Z.ai",
+    "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-minimax0": {
+    "title": "MiniMax M3.1 Flash",
+    "publisher": "MiniMax",
+    "url": "https://www.minimax.io/blog/minimax-m31f",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-minimax1": {
+    "title": "MiniMax H3-Image",
+    "publisher": "MiniMax",
+    "url": "https://www.minimax.io/blog/minimax-h3-image",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-h3": {
+    "title": "MiniMax H3",
+    "publisher": "MiniMax",
+    "url": "https://www.minimax.io/news/minimax-h3-open-source",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-bytedance0": {
+    "title": "Seedream 5.5",
+    "publisher": "ByteDance",
+    "url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-bytedance1": {
+    "title": "Seedance 2.5 · Seedance 2.5 Flash",
+    "publisher": "ByteDance",
+    "url": "https://docs.dev.runwayml.com/guides/models/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-kuaishou0": {
+    "title": "Kling 4.0",
+    "publisher": "Kuaishou",
+    "url": "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-kuaishou1": {
+    "title": "Kling 4.0 Flash",
+    "publisher": "Kuaishou",
+    "url": "https://docs.dev.runwayml.com/guides/models/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-tencent0": {
+    "title": "Hunyuan 3D 3.1",
+    "publisher": "Tencent",
+    "url": "https://indonesia.tencentcloud.com/jp/document/product/1284/75540",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-tencent1": {
+    "title": "Pixal3D",
+    "publisher": "Tencent",
+    "url": "https://github.com/TencentARC/Pixal3D/blob/master/README.md",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-midjourney0": {
+    "title": "Midjourney V8.2",
+    "publisher": "Midjourney",
+    "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-black-forest-labs0": {
+    "title": "FLUX 3 Image · FLUX 3 Image Klein · FLUX 3 Video · FLUX 3 Max",
+    "publisher": "Black Forest Labs",
+    "url": "https://bfl.ai/models/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-runway0": {
+    "title": "Runway Gen-4.5 · Aleph 2.0",
+    "publisher": "Runway",
+    "url": "https://docs.dev.runwayml.com/guides/models/",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-luma0": {
+    "title": "Luma Ray3.2",
+    "publisher": "Luma",
+    "url": "https://lumalabs.ai/news/introducing-ray-3-2",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-meshy1": {
+    "title": "Meshy 7.1",
+    "publisher": "Meshy",
+    "url": "https://docs.meshy.ai/en/api/models",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-hyper3d1": {
+    "title": "Rodin Gen-2.5",
+    "publisher": "Hyper3D",
+    "url": "https://docs.hyper3d.ai/en/api-specification/rodin-gen2-5",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-tripo0": {
+    "title": "Tripo H3.1 · Tripo P2",
+    "publisher": "Tripo",
+    "url": "https://developers.tripo3d.ai/en/docs/models-and-versions",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-elevenlabs0": {
+    "title": "Eleven v4 · Eleven v4 Turbo",
+    "publisher": "ElevenLabs",
+    "url": "https://elevenlabs.io/blog/eleven-v4",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-elevenlabs1": {
+    "title": "Music v2.5",
+    "publisher": "ElevenLabs",
+    "url": "https://elevenlabs.io/blog/music-v2-5-model",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
+  },
+  "catalog-suno0": {
+    "title": "v6 · v6-wild · v6-mini",
+    "publisher": "Suno",
+    "url": "https://help.suno.com/en/articles/13924801",
+    "note": "Đối chiếu với nguồn của hãng hoặc tài liệu API của kênh phân phối ngày 21/11/2026."
   }
 }

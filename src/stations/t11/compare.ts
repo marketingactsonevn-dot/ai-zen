@@ -125,7 +125,7 @@ export function compareScene(ctx: SceneCtx) {
 
   const row = (label: string, value: HTMLElement | string) =>
     h('div', { class: 't11-row' }, h('dt', null, label), h('dd', null, value))
-  const src = (r: Resolved, text: string): Fact => ({ text, asOf: r.m?.asOf ?? P.detail.asOf, source: 'brief-2026-10-12' })
+  const src = (r: Resolved, text: string): Fact => ({ text, asOf: r.m?.asOf ?? P.detail.asOf, source: r.m?.source ?? P.detail.source })
   /** one value per model, "Kling 3.0: 05/02/2026 · Kling 3.0 Turbo: 17/06/2026", each with its own source */
   const perModel = (facts: Fact[]) =>
     facts.length === 1 ? ctx.fact(facts[0], 'span') : h('span', { class: 't11-multi' }, ...facts.map((f) => ctx.fact(f, 'span')))

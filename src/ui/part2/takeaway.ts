@@ -37,16 +37,22 @@ const glyph = (d: string) => s('svg', { class: 'p2k-ico', viewBox: '0 0 24 24', 
  * B.7.5 Thẻ mang về: a paper card whose body copies with one button (Clipboard API; else the text is selected for
  * Ctrl+C). Placeholders [IN HOA] are tinted. Plain DOM, no timers that outlive it: use it in a scene or on a page.
  */
-export function takeaway(card: Takeaway, extra?: Node | null, onCleanup?: (fn: () => void) => void): HTMLElement {
+export function takeaway(card: Takeaway, extra?: Node | null, onCleanup?: (fn: () => void) => void, copyPlacement: 'footer' | 'below-title' = 'footer'): HTMLElement {
   const body = h('pre', { class: 'p2k-body', tabindex: '0' }, ...bodyNodes(card.body))
   const hasPh = body.querySelector('.p2k-ph') != null
   const label = h('span', null, L.copy)
   const btn = h('button', { class: 'btn p2k-copy', type: 'button' }, glyph(COPY_ICON), label)
   const status = h('span', { class: 'p2k-status', role: 'status' })
   let timer = 0
-  onCleanup?.(() => clearTimeout(timer)) // the 2.4 s "copied" reset dies with the scene
+  let attempt = 0
+  onCleanup?.(() => {
+    attempt++
+    clearTimeout(timer)
+  })
   btn.addEventListener('click', async () => {
+    const current = ++attempt
     const how = await copyText(card.body, body)
+    if (current !== attempt || !body.isConnected) return
     clearTimeout(timer)
     btn.classList.toggle('done', how === 'copied')
     btn.replaceChildren(glyph(how === 'copied' ? DONE_ICON : COPY_ICON), label)
@@ -64,6 +70,7 @@ export function takeaway(card: Takeaway, extra?: Node | null, onCleanup?: (fn: (
     h('span', { class: 'p2k-seal', 'aria-hidden': 'true' }),
     h('p', { class: 'p2-eyebrow' }, `${L.takeaway} · ${L.takeawayTypes[card.type]}`),
     h('h3', { class: 'p2k-title' }, card.title),
+    copyPlacement === 'below-title' ? h('div', { class: 'tk-copy-row' }, btn, status) : null,
     body,
     card.note ? h('p', { class: 'p2k-note' }, card.note) : null,
     h('div', { class: 'p2k-foot' },
@@ -72,8 +79,8 @@ export function takeaway(card: Takeaway, extra?: Node | null, onCleanup?: (fn: (
         ? h('span', { class: 'p2k-meta' }, card.asOf ? `${L.asOf} ${viDate(card.asOf)}` : null, card.source ? sourceButton(card.source, card.asOf) : null)
         : null,
       extra ?? null,
-      btn,
-      status))
+      copyPlacement === 'footer' ? btn : null,
+      copyPlacement === 'footer' ? status : null))
 }
 
 /**
@@ -97,10 +104,12 @@ export function foldedTakeaway(cards: Takeaway[], onCleanup: (fn: () => void) =>
   addEventListener('keydown', onKey)
   onCleanup(() => removeEventListener('keydown', onKey))
   function toggle(open = !!panel.hidden) {
+    const hadFocus = panel.contains(document.activeElement)
     panel.hidden = !open
     root.classList.toggle('open', open)
     slip.setAttribute('aria-expanded', String(open))
     if (open) (panel.querySelector('.p2k-copy') as HTMLElement | null)?.focus({ preventScroll: true })
+    else if (hadFocus) slip.focus({ preventScroll: true })
   }
   slip.addEventListener('click', () => toggle())
   return root

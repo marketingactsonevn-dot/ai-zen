@@ -3,8 +3,8 @@
   "intro": {
     "title": "Bài thi Vườn Trăng",
     "meta": "12 câu · khoảng 6 phút",
-    "line": "Mười hai viên đá dưới trăng, mỗi viên một câu hỏi. Đi hết lối để nhận chứng nhận Vườn Trăng.",
-    "start": "Bước qua cổng",
+    "line": "Bài thi gồm 12 câu hỏi về những nội dung bạn đã học trong Phần 2. Sau khi hoàn thành, bạn có thể xem lại các câu trả lời và nhận chứng nhận Vườn Trăng.",
+    "start": "Bắt đầu bài thi",
     "resume": "Xem lại chứng nhận · {score}/12",
     "art": "Cổng đá giữa vườn trong đêm trăng; lối mười hai viên đá dẫn qua cổng về phía vầng trăng."
   },
@@ -16,16 +16,16 @@
     "right": "Chính xác.",
     "wrong": "Chưa đúng.",
     "answerIs": "Đáp án đúng: {a}.",
-    "next": "Câu tiếp",
+    "next": "Câu tiếp theo",
     "finish": "Xem kết quả",
-    "hint": "Chọn một viên đá"
+    "hint": "Chọn một đáp án"
   },
   "questions": [
     {
       "topic": "Đọc tin AI",
       "station": 19,
       "art": "moon",
-      "q": "Hãng AI viết: “Mô hình của chúng tôi đã tìm ra hàng nghìn lỗ hổng nghiêm trọng.” Câu này là gì?",
+      "q": "Một hãng AI tuyên bố: “Mô hình của chúng tôi đã tìm ra hàng nghìn lỗ hổng nghiêm trọng.” Nếu chưa có bên độc lập kiểm tra toàn bộ kết quả, nên xếp tuyên bố này vào loại nào?",
       "options": [
         "Sự thật đã kiểm chứng",
         "Quan điểm",
@@ -33,27 +33,27 @@
         "Công ty tự công bố"
       ],
       "answer": 3,
-      "explain": "Con số do chính hãng nêu (◇). Mozilla xác nhận một phần: Firefox 150 vá 271 lỗi; phần còn lại chờ bên ngoài kiểm."
+      "explain": "Đây là kết quả do chính công ty phát triển AI công bố, được đánh dấu bằng ký hiệu ◇. Mozilla đã xác nhận một phần qua 271 lỗi được vá trong Firefox 150; sự xác nhận đó chưa bao quát toàn bộ con số mà hãng đưa ra."
     },
     {
       "topic": "AI làm toán",
       "station": 20,
       "art": "token",
-      "q": "Lean đã kiểm xong một chứng minh do AI viết. Con người vẫn phải làm gì?",
+      "q": "Lean đã chấp nhận một chứng minh do AI tạo ra. Con người vẫn cần kiểm tra điều gì?",
       "options": [
-        "Tính lại từng bước bằng tay",
-        "Kiểm đề cho máy có khớp đề thật",
-        "Không cần làm gì nữa",
-        "Dịch chứng minh ra cho chắc"
+        "Tính lại mọi bước bằng tay",
+        "Đề được mã hoá có đúng ý đề gốc không",
+        "Không còn gì cần kiểm tra",
+        "Chỉ cần dịch chứng minh sang tiếng Việt"
       ],
       "answer": 1,
-      "explain": "Lean kiểm logic từng bước rất chắc. Nhưng đề cho máy mà lệch đề thật, máy vẫn chấp nhận: người phải kiểm ý nghĩa."
+      "explain": "Lean kiểm tra các bước suy luận theo đề bài và các giả thiết đã được mã hoá. Con người vẫn phải đối chiếu bản mã hoá với bài toán ban đầu: một chứng minh hợp lệ cho đề bị viết lệch chưa giải được bài toán thật."
     },
     {
       "topic": "Nhìn vào bên trong AI",
       "station": 23,
       "art": "cairn",
-      "q": "Neel Nanda (2025): nên coi diễn giải là một lớp trong nhiều lớp phòng vệ, vẫn rất đáng làm. Câu này là gì?",
+      "q": "Năm 2025, Neel Nanda nhận định rằng nghiên cứu diễn giải mô hình vẫn rất đáng làm, nhưng chỉ nên được xem là một phần trong hệ thống phòng vệ nhiều lớp. Nhận định này thuộc loại nào?",
       "options": [
         "Sự thật đã kiểm chứng",
         "Quan điểm",
@@ -61,13 +61,13 @@
         "Công ty tự công bố"
       ],
       "answer": 1,
-      "explain": "Đánh giá và lời khuyên của một chuyên gia: có lập luận, nhưng không phải số đo hay sự kiện."
+      "explain": "Đây là quan điểm và lời khuyên của một chuyên gia. Nhận định có thể dựa trên nghiên cứu, nhưng bản thân nó không phải là một kết quả đo hay một sự kiện đã được xác nhận."
     },
     {
       "topic": "Thói nịnh của AI",
       "station": 24,
       "art": "drop",
-      "q": "Bạn hỏi AI “Kế hoạch kinh doanh của tôi ổn chứ?” và nó khen hết lời. Nên làm gì tiếp?",
+      "q": "Bạn hỏi AI: “Kế hoạch kinh doanh của tôi ổn chứ?” và nhận được một câu trả lời chỉ toàn lời khen. Bạn nên làm gì tiếp theo?",
       "options": [
         "Bảo nó nêu 3 điểm yếu lớn nhất",
         "Làm theo, AI vốn khách quan",
@@ -75,27 +75,27 @@
         "Bỏ qua, AI không hiểu kinh doanh"
       ],
       "answer": 0,
-      "explain": "Mô hình học từ điểm chấm của con người nên dễ nịnh. Yêu cầu phản biện cụ thể để nghe phần nói thật."
+      "explain": "AI có thể học cách đưa ra câu trả lời làm người dùng hài lòng, kể cả khi cần phản biện. Hãy yêu cầu AI nêu các điểm yếu cụ thể, rồi tự kiểm tra lập luận và bằng chứng; một câu trả lời phản biện cũng không tự động đúng."
     },
     {
       "topic": "Ba tầng cảm xúc",
       "station": 25,
       "art": "moon",
-      "q": "Anthropic thấy 171 “khái niệm cảm xúc” trong Claude, làm đổi hành vi của nó. Phát hiện này ở tầng nào?",
+      "q": "Anthropic công bố rằng họ tìm thấy 171 “khái niệm cảm xúc” trong Claude có liên quan đến thay đổi hành vi. Theo cách phân biệt trong bài học, phát hiện này thuộc tầng nào?",
       "options": [
-        "Chữ AI viết ra",
-        "Trạng thái chức năng",
-        "Trải nghiệm: AI cảm thấy",
-        "Cả ba tầng, đã chứng minh"
+        "Cách AI biểu đạt bằng lời",
+        "Trạng thái bên trong ảnh hưởng đến hành vi",
+        "Trải nghiệm cảm xúc chủ quan của AI",
+        "Đã chứng minh đầy đủ cả ba tầng"
       ],
       "answer": 1,
-      "explain": "Trạng thái bên trong làm đổi hành vi là tầng 2, do chính hãng công bố. Tầng 3 — có cảm thấy không — chưa ai đo được."
+      "explain": "Phát hiện được hãng công bố nói về trạng thái bên trong có tác động đến hành vi, tức tầng chức năng. Nó chưa đủ để chứng minh rằng mô hình thực sự cảm thấy vui, buồn hay đau khổ như một trải nghiệm chủ quan."
     },
     {
       "topic": "Chính sách không bạo hành AI",
       "station": 26,
       "art": "write",
-      "q": "Chính sách mới của Anthropic cấm “lạm dụng hoặc tàn nhẫn kéo dài và vô cớ” với mô hình. Việc nào bị cấm?",
+      "q": "Theo chính sách Anthropic được giới thiệu trong bài học, hành vi nào thuộc nhóm “lạm dụng hoặc tàn nhẫn kéo dài và vô cớ” với mô hình?",
       "options": [
         "Bực mình mắng AI trả lời sai",
         "Truyện u tối có AI bị hành hạ",
@@ -103,27 +103,27 @@
         "Dồn AI vào thế khó để kiểm thử"
       ],
       "answer": 2,
-      "explain": "Luật chỉ nhắm ca cực đoan, kéo dài, vô cớ. Bực bội thường ngày, sáng tác u tối, kiểm thử đều không tính."
+      "explain": "Quy định được dẫn trong bài học nhắm vào hành vi cực đoan, kéo dài và không có mục đích chính đáng. Chính sách này phân biệt những hành vi đó với sự bực bội thông thường, sáng tác hư cấu và hoạt động kiểm thử có mục đích; đây là chính sách của công ty, không phải luật chung về AI."
     },
     {
       "topic": "Mở hay đóng",
       "station": 30,
       "art": "plug",
-      "q": "Muốn AI tóm tắt hồ sơ khách hàng mà dữ liệu không rời máy công ty. Chọn gì?",
+      "q": "Bạn muốn tóm tắt hồ sơ khách hàng và yêu cầu dữ liệu được xử lý ngay trên máy công ty. Phương án nào phù hợp nhất trong các lựa chọn sau?",
       "options": [
-        "Chatbot miễn phí bất kỳ",
-        "Model đóng, gọi qua API",
-        "Model có rào, cấp hạn chế",
-        "Model mở trọng số, chạy tại chỗ"
+        "Dùng bất kỳ chatbot miễn phí nào",
+        "Gửi dữ liệu đến mô hình qua API đám mây",
+        "Dùng mô hình chỉ được truy cập có giới hạn",
+        "Chạy mô hình mở trọng số tại công ty"
       ],
       "answer": 3,
-      "explain": "Model mở trọng số chạy tại chỗ thì dữ liệu ở lại trong máy; vẫn phải đọc giấy phép xem có được dùng kinh doanh."
+      "explain": "Mô hình mở trọng số có thể được tải về và triển khai tại chỗ. Bạn vẫn cần kiểm tra cấu hình để dữ liệu không bị gửi sang dịch vụ khác, đồng thời đọc giấy phép để biết mục đích sử dụng của mình có được cho phép hay không."
     },
     {
       "topic": "Đọc model card",
       "station": 31,
       "art": "write",
-      "q": "Dùng model trên Hugging Face làm quảng cáo cho khách: dòng nào trên model card cho biết có được phép?",
+      "q": "Bạn định dùng một mô hình trên Hugging Face để làm quảng cáo cho khách hàng. Mục nào cần đọc trước để kiểm tra quyền sử dụng?",
       "options": [
         "Giấy phép (license)",
         "Lượt tải tháng trước",
@@ -131,13 +131,13 @@
         "Định dạng file"
       ],
       "answer": 0,
-      "explain": "Giấy phép quy định được dùng, sửa, bán lại tới đâu. Lượt tải chỉ nói độ phổ biến; số tham số, định dạng nói độ nặng."
+      "explain": "Giấy phép nêu các quyền và điều kiện sử dụng mô hình. Lượt tải chỉ phản ánh mức độ phổ biến; số tham số và định dạng tệp cung cấp thông tin kỹ thuật, không thay thế được điều khoản cấp phép."
     },
     {
       "topic": "Cấp quyền cho agent",
       "station": 33,
       "art": "lantern",
-      "q": "Agent mỗi sáng tóm tắt email mới rồi nhắn riêng cho bạn qua Telegram. Cấp quyền nào là đủ?",
+      "q": "Bạn giao cho agent tóm tắt email mới mỗi sáng rồi gửi bản tóm tắt cho riêng bạn qua Telegram. Nhóm quyền nào đáp ứng đúng công việc này?",
       "options": [
         "Đọc, gửi, xoá email + chạy lệnh",
         "Toàn quyền, để nó tự xoay xở",
@@ -145,13 +145,13 @@
         "Chỉ đọc email + nhắn cho bạn"
       ],
       "answer": 3,
-      "explain": "Quyền tối thiểu: việc này chỉ cần đọc thư và nhắn cho bạn. Xoá, chạy lệnh, tiêu tiền chỉ thêm rủi ro nếu agent bị lừa."
+      "explain": "Công việc chỉ cần quyền đọc email và gửi tin nhắn đến bạn qua Telegram. Quyền xoá thư, chạy lệnh hệ thống hay thanh toán không phục vụ yêu cầu này và sẽ làm hậu quả của một sai sót trở nên lớn hơn."
     },
     {
       "topic": "Chọn công nghệ cho game",
       "station": 36,
       "art": "frames",
-      "q": "Bạn muốn làm game 2D trên web: nhiều màn, nhân vật sprite, có va chạm. Dặn AI thế nào hợp nhất?",
+      "q": "Bạn muốn làm game 2D chạy trên trình duyệt, có nhiều màn chơi, nhân vật dạng sprite và xử lý va chạm. Yêu cầu nào phù hợp nhất với mục tiêu này?",
       "options": [
         "“Dùng Godot 4, xuất app iOS.”",
         "“Dùng Three.js với ánh sáng 3D.”",
@@ -159,13 +159,13 @@
         "Không dặn gì, để AI tự chọn"
       ],
       "answer": 2,
-      "explain": "Phaser làm sẵn màn chơi, sprite, va chạm cho game 2D trên web. Godot hợp game lớn cần xuất app; Three.js dành cho 3D."
+      "explain": "Phaser cung cấp các thành phần phục vụ game 2D trên web, như quản lý màn chơi, sprite và va chạm; Vite hỗ trợ tổ chức và chạy dự án. Các lựa chọn còn lại chưa khớp mục tiêu đã nêu: xuất ứng dụng iOS hoặc dùng hệ thống hiển thị 3D không phải yêu cầu của game này."
     },
     {
       "topic": "Dự đoán về AI",
       "station": 38,
       "art": "mist",
-      "q": "METR: nếu đà hiện nay giữ nguyên, AI có thể tự làm những dự án dài cả tháng trước năm 2030. Câu này là gì?",
+      "q": "METR đưa ra nhận định có điều kiện: nếu xu hướng hiện tại tiếp diễn, AI có thể tự thực hiện các dự án dài cả tháng trước năm 2030. Nên hiểu nhận định này là gì?",
       "options": [
         "Sự thật đã kiểm chứng",
         "Quan điểm",
@@ -173,13 +173,13 @@
         "Công ty tự công bố"
       ],
       "answer": 2,
-      "explain": "Số đo độ dài tác vụ tới hôm nay là dữ kiện; kéo đường xu hướng tới 2030 là dự đoán. Xu hướng có thể đổi, thước đo cũng có giới hạn."
+      "explain": "Kết quả đo khả năng của AI tại thời điểm nghiên cứu là dữ kiện. Dùng xu hướng đó để ước tính khả năng trong năm 2030 là dự đoán có điều kiện, vì xu hướng có thể thay đổi và phép đo cũng có giới hạn."
     },
     {
       "topic": "Chọn đồ nghề",
       "station": 39,
       "art": "desks",
-      "q": "Chủ shop, laptop thường, chưa muốn tốn tiền, muốn làm ảnh sản phẩm nhanh hơn. Bắt đầu từ đâu?",
+      "q": "Bạn là chủ một cửa hàng, đang dùng laptop thông thường và chưa muốn chi thêm tiền. Bạn muốn thử làm ảnh sản phẩm nhanh hơn bằng AI. Nên bắt đầu từ đâu?",
       "options": [
         "Chatbot và app ảnh bản miễn phí",
         "Mua card đồ hoạ mạnh",
@@ -187,7 +187,7 @@
         "Để agent tự tạo và tự đăng ảnh"
       ],
       "answer": 0,
-      "explain": "Bắt đầu nhỏ, đúng việc, đúng ngân sách; kiểm quyền trước khi đăng, và việc đăng công khai vẫn để người duyệt."
+      "explain": "Hãy thử một công cụ có sẵn trên một công việc nhỏ để biết AI có giúp ích hay không trước khi mua thiết bị hoặc tự huấn luyện mô hình. Trước khi đăng ảnh, bạn vẫn cần kiểm tra độ chính xác của hình sản phẩm, quyền sử dụng và nội dung công khai."
     }
   ],
   "result": {
@@ -197,22 +197,22 @@
     "bands": [
       {
         "min": 12,
-        "text": "Trọn vẹn mười hai viên đá. Bạn đã đi Vườn Trăng rất kỹ."
+        "text": "Bạn đã trả lời đúng cả 12 câu và nắm vững các nội dung được kiểm tra."
       },
       {
         "min": 9,
-        "text": "Rất vững. Chỉ còn vài viên đá đáng ghé lại."
+        "text": "Bạn đã nắm khá vững nội dung. Hãy xem lại những câu chưa đúng để hiểu rõ hơn."
       },
       {
         "min": 6,
-        "text": "Bạn đã nắm được lối đi. Dạo lại vài trạm sẽ vững hơn."
+        "text": "Bạn đã hiểu một phần nội dung. Các trạm được gợi ý bên dưới sẽ giúp bạn củng cố những chỗ còn nhầm."
       },
       {
         "min": 0,
-        "text": "Đêm đầu nào cũng vậy. Dạo lại các trạm, rồi thử lần nữa."
+        "text": "Bạn có thể xem lại lời giải và quay về các trạm liên quan, rồi thử lại khi đã sẵn sàng."
       }
     ],
-    "review": "Ghé lại để vững hơn",
+    "review": "Ôn lại các nội dung còn nhầm",
     "reviewLink": "Trạm {n}: {topic}",
     "cert": "Nhận chứng nhận",
     "again": "Làm lại bài thi",
@@ -233,7 +233,7 @@
     "title": "Vườn Trăng",
     "presented": "Trao cho",
     "line1": "đã đi hết 21 trạm Vườn Trăng của AI Zen —",
-    "line2": "Hiểu sâu, thấy rộng, tự tay làm",
+    "line2": "Hiểu sâu về AI và biết cách ứng dụng",
     "scoreLabel": "Bài thi Vườn Trăng",
     "date": "Ngày {date}",
     "seal": [
@@ -243,6 +243,6 @@
     "brand": "AI Zen",
     "namePlaceholder": "Tên của bạn",
     "line1Exam": "đã hoàn thành bài thi Vườn Trăng của AI Zen —",
-    "journey": "Bạn đã ghé {n}/{total} trạm Vườn Trăng. Đi đủ các trạm, chứng nhận sẽ ghi trọn hành trình."
+    "journey": "Bạn đã ghé {n}/{total} trạm trong Phần 2. Khi bạn đi đủ các trạm, chứng nhận sẽ ghi nhận cả hành trình học."
   }
 }

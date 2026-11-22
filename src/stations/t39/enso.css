@@ -1,8 +1,8 @@
 /* ★ Scene 5 · ensō — a CSS 3D sand plane under a dawn sky; transforms and opacity only. Tokens only. */
 .t39e {
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: calc(-1 * var(--top));
   height: calc(100% + var(--top) + 24px);
   overflow: hidden;

@@ -4,7 +4,7 @@ import { L as UI } from '../../core/content'
 import { company, logoStone, type Company, type Model } from '../../ui/logo'
 import type { SceneCtx } from '../types'
 import { C, ladderOf, modelFact, scaleOf } from './data'
-import { brush, clamp, defs, hash, pebble, sand, vf } from './ink'
+import { brush, clamp, defs, hash, pebble, sand } from './ink'
 
 const L = C.scenes.ladder
 const VF = UI.kinds.verify
@@ -37,8 +37,7 @@ export function ladderScene(ctx: SceneCtx) {
   const say = h('div', { class: 't17l-say', 'aria-live': 'polite' })
   // a company whose tiers the brief does not state says so, beside its cairn
   const aside = h('div', { class: 't17l-aside' })
-  const legend = h('p', { class: 't17-legend t17l-legend', 'aria-hidden': 'true' }, h('span', { class: 't17-vf' }), VF)
-  const root = h('div', { class: 't17 t17l', role: 'group', 'aria-label': L.region }, sandL, svg, mist, hits, ...scale, aside, bar, say, legend)
+  const root = h('div', { class: 't17 t17l', role: 'group', 'aria-label': L.region }, sandL, svg, mist, hits, ...scale, aside, bar, say)
   ctx.art.append(root)
   ctx.prompt(L.prompt)
 
@@ -115,7 +114,7 @@ export function ladderScene(ctx: SceneCtx) {
       const m = tier[0]
       const v = tier.some((t) => t.verify)
       const btn = h('button', { class: 't17l-hit', type: 'button', 'aria-label': fill(L.stone, { name: tier.map((t) => t.name).join(', ') }) + (v ? ` (${VF})` : ''), onClick: () => tap(rock) },
-        h('span', { class: 't17l-name' }, h('span', null, m.name, m.verify ? vf(VF) : null), ...tier.slice(1).map((t) => h('span', { class: 't17l-name2' }, t.name, t.verify ? vf(VF) : null))))
+        h('span', { class: 't17l-name' }, h('span', null, m.name, m.verify ? h('small', { class: 't17l-status' }, VF) : null), ...tier.slice(1).map((t) => h('span', { class: 't17l-name2' }, t.name, t.verify ? h('small', { class: 't17l-status' }, VF) : null))))
       const t0 = Math.min(y - ry * 2, ly - 22)
       const t1 = Math.max(y, ly + 22)
       Object.assign(btn.style, { left: `${x - rx}px`, top: `${t0}px`, height: `${t1 - t0}px`, width: `${Math.min(W - (x - rx) - 4, labX - (x - rx) + 200)}px` })
@@ -149,7 +148,6 @@ export function ladderScene(ctx: SceneCtx) {
     const note = L.companies[i].note
     aside.replaceChildren(...(note ? [ctx.fact(note, 'p', 't17l-aside-t')] : []))
     Object.assign(aside.style, geo.wide ? { left: say.style.left, top: 'auto', bottom: '2px', width: say.style.width } : { left: '0px', top: `${base + R * 0.2}px`, bottom: 'auto', width: `${W}px` })
-    legend.classList.toggle('on', tiers.flat().some((t) => t.verify))
 
     if (!animate || ctx.reduced) {
       old[0]?.g.parentElement?.remove()

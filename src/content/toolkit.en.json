@@ -295,49 +295,49 @@
       "title": "Week 1 · Give clear tasks, check for yourself",
       "type": "prompt",
       "body": "You are [role, e.g. a marketing editor].\nThe task: [specific task].\nContext: [who will read it, what it’s for, the tone you want].\nOutput: [format, length].\nIf information is missing, ask me up to 3 questions before you start.\nAt the end of your answer, list the facts I should verify myself and the points you’re unsure of.",
-      "note": "Use it on one real task every day. Check at least one detail at its original source.",
+      "note": "Use it on one real task every day, seven times in all. Each time, check at least one detail at its original source and note what you checked.",
       "topic": "Healthy habits",
-      "asOf": "2026-10-15"
+      "asOf": "2026-10-24"
     },
     {
       "id": "t39-week2",
       "station": 39,
-      "title": "Week 2 · Finish one whole piece (image, video, post)",
+      "title": "Week 2 · Finish one useful piece of work",
       "type": "checklist",
-      "body": "[ ] Day 1: write a brief for [product or topic], to post on [platform]\n[ ] Days 2–3: make 4–6 drafts at low resolution to save credits\n[ ] Day 4: pick one, and write one sentence on why\n[ ] Day 5: refine, upscale, fix wrong details (hands, text, logo)\n[ ] Day 6: check copyright and add an AI label, then post or save the final version\n[ ] Day 7: note where AI helped most and where it needed your own hand",
-      "note": "Use with the cards “A one-page brief for an AI video” and “Checklist before publishing an AI asset” (station II·16).",
+      "body": "[ ] Day 1: pick one output: [a post / a short report / study notes / an image or video]; write down what “done” means\n[ ] Days 2–3: draft it with AI; for images or video, make a few light drafts to save credits\n[ ] Day 4: pick the best one and write one sentence on why\n[ ] Day 5: refine it, fix wrong details and re-check the facts\n[ ] Day 6: if you use images or music, or will publish it, check the usage rights and the rules of where you post\n[ ] Day 7: compare it with your Day 1 criteria, ask someone to read it if that fits, and note where AI helped most",
+      "note": "For images or video, use it with the cards “A one-page brief for an AI video” and “Checklist before publishing an AI asset” (station II·16).",
       "topic": "AI images & video",
-      "asOf": "2026-10-15"
+      "asOf": "2026-10-24"
     },
     {
       "id": "t39-week3",
       "station": 39,
-      "title": "Week 3 · Write your method down as instructions for AI (a skill)",
+      "title": "Week 3 · Save your method to reuse",
       "type": "checklist",
-      "body": "[ ] Day 1: pick a task you do every week: [repeated task]\n[ ] Day 2: do it with AI until the result is good; keep the conversation\n[ ] Day 3: have AI write a SKILL.md from that good run\n[ ] Days 4–6: test the skill on three new tasks; fix where the AI misunderstood\n[ ] Day 7: mark where a person must approve, and save the skill in [where you keep it]",
+      "body": "[ ] Day 1: pick a task you repeat: [repeated task]\n[ ] Day 2: do it with AI until the result is good; keep the conversation\n[ ] Day 3: write the steps and how you check them as a prompt template\n[ ] Day 4: if your tool supports skills, have AI package it as a SKILL.md\n[ ] Days 5–6: try it on three new inputs; fix where the AI misunderstood\n[ ] Day 7: note the cases that still need fixing or need to ask the user, then save it in [where you keep it]",
       "note": "Use with the cards “Prompt: have AI write a skill from one successful run” and “Checklist: turning a repeated task into a skill” (station II·17).",
       "topic": "Skills & workflows",
-      "asOf": "2026-10-15"
+      "asOf": "2026-10-24"
     },
     {
       "id": "t39-week4",
       "station": 39,
-      "title": "Week 4 · Build a small app with AI",
-      "type": "prompt",
-      "body": "I want to build a small tool called [app name]: [one-sentence idea].\nUsers: [who uses it, and when].\nThree main features: [feature 1], [feature 2], [feature 3].\nRuns on: [phone / laptop / both].\nData: stored only on the user’s device, no account needed.\nAsk me up to 5 questions to clarify, then write a short spec and split it into small steps; each step must be testable before moving on.",
-      "note": "For a game, use the card set at station II·18. Save a milestone (git commit) after every step that runs.",
+      "title": "Week 4 · Improve one real task",
+      "type": "checklist",
+      "body": "[ ] 1. Pick a task from the last three weeks and one step that still takes effort.\n[ ] 2. Write down what you want to improve and how you will compare before and after.\n[ ] 3. Ask AI to suggest one small change, then try it and check it yourself.\n[ ] 4. Save the new method together with the limits you saw.\n[ ] Optional: if you want to build a tool and have a suitable device, write a one-page spec for a small app; build it in parts and save milestones.",
+      "note": "For a game or an app, add the card set from station II·18.",
       "topic": "Coding games & apps",
-      "asOf": "2026-10-15"
+      "asOf": "2026-10-24"
     },
     {
       "id": "t39-30days",
       "station": 39,
-      "title": "A 30-day path with AI",
+      "title": "A four-week practice frame with AI",
       "type": "checklist",
-      "body": "[ ] Week 1 · Give clear tasks, check for yourself: one real task a day. Done when you have delegated clearly 7 times, checking one detail each time.\n[ ] Week 2 · Finish one whole piece. Done when you have one publishable piece, copyright checked and labelled as AI.\n[ ] Week 3 · Write one repeated task down as instructions for AI (a skill). Done when it works on 3 new tasks.\n[ ] Week 4 · Build a small app with AI. Done when it runs, milestones are saved, and one person has tried it.",
+      "body": "[ ] Week 1 · Give clear tasks, check for yourself. Done when you have delegated seven times and noted one thing you checked each time.\n[ ] Week 2 · Finish one useful piece of work. Done when you have a usable output, compared with your first criteria, and read by someone if that fits.\n[ ] Week 3 · Save your method to reuse. Done when the instructions can be reused and you know which cases still need fixing or asking the user.\n[ ] Week 4 · Improve one real task. Done when you have one useful change, compared before and after with the same criteria, and noted what you could not check.",
       "note": "Each week has its own card in the Toolkit. Going slower is fine; don’t skip the checking.",
       "topic": "Healthy habits",
-      "asOf": "2026-10-15"
+      "asOf": "2026-10-24"
     }
   ],
   "sources": {

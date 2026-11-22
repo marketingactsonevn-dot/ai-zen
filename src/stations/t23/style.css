@@ -15,8 +15,8 @@
 }
 /* a painting that runs past the gutters to the window's edges: only its top and its foot melt into the paper */
 .t23.bleed {
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
 }
 .t23-edge {
   position: absolute;
@@ -75,7 +75,6 @@
   color: color-mix(in srgb, var(--moon) 82%, var(--rock-hi));
   text-shadow: 0 1px 0 color-mix(in srgb, var(--umbra) 90%, transparent), 0 0 8px color-mix(in srgb, var(--umbra) 70%, transparent);
 }
-
 /* ── scene 1 ★ bridge: a pond seen from above */
 .t23b .t23b-floor { opacity: 1; }
 .t23b-fa, .t23b-ma, .t23b-sa, .t23b-ra, .t23b-pa, .t23b-ba { position: absolute; left: 0; top: 0; }
@@ -127,10 +126,7 @@
   /* ink just laid on water: a faint bleed of itself, a breath of the shallow water's light behind it */
   text-shadow: 0 0 1px color-mix(in srgb, var(--ink) 45%, transparent), 0 0 12px color-mix(in srgb, var(--card) 75%, transparent), 0 0 22px color-mix(in srgb, var(--card) 45%, transparent);
 }
-:root[data-theme='dark'] .t23b-ans {
-  color: color-mix(in srgb, var(--moon) 88%, var(--ink));
-  text-shadow: 0 0 1px color-mix(in srgb, var(--moon) 40%, transparent), 0 0 10px var(--paper), 0 0 22px var(--paper);
-}
+
 .t23b-wisp {
   position: absolute;
   border-radius: 50%;
@@ -544,3 +540,4 @@ button.t23s-slab:disabled { cursor: default; }
    speaker's name in the card is ink (the dot is the vermilion point) */
 .scene-art:has(.t23b-lamp) .p2g-track { display: none; }
 .scene-art:has(.t23c) .p2c-who-label { color: var(--ink-2); }
+.t23o-reading { isolation: isolate; }

@@ -1,6 +1,7 @@
-# AI Zen — quy tắc cho agent
+# Làm việc với AI Zen
 
-- Trước khi viết hoặc sửa một trạm/scene: đọc `README.md` mục **Quy ước hiệu năng** và làm đúng từ đầu. Phần 1 đã phải tối ưu lại cả loạt (nhóm A, `docs/perf-after.md`); Phần 2 không lặp lại.
-- Dùng sẵn, không tự viết lại: `createLoop` (`src/core/loop.ts`), `createStage` (`src/core/three-stage.ts`), `sliced` (`src/core/chunk.ts`).
-- Một trạm chỉ xong khi qua checklist "Trạm mới chỉ xong khi" trong README (perf-walk ở CPU 4×, `--passes 2`, perf-shots).
-- Chữ hiển thị chỉ nằm trong `src/content/*.json` (+ `*.en.json`), fact có `asOf` + `source`.
+- Bắt đầu từ [README](README.md) và [Cấu trúc và quy ước](docs/guides/PROJECT-STRUCTURE.md). Đọc phần mã hiện hành liên quan đến yêu cầu.
+- Giữ ID trạm, route và dữ liệu đã lưu. Mọi chữ nội dung hoặc nhãn mới cần bản VI/EN. Dữ kiện cần `asOf` và `source`.
+- Minh họa vườn và tranh trạm vẽ bằng code. Giữ cảnh tràn màn hình, vùng chữ rõ trên mobile và thao tác dùng được với bàn phím.
+- Dùng `createLoop`, `createStage` và `sliced` nếu cần xử lý theo frame, WebGL hoặc chia công việc nặng. Dọn listener, timer, observer và tài nguyên sau khi rời cảnh. Tôn trọng tuỳ chọn Giảm chuyển động.
+- Chạy kiểm nội dung, build và QA theo README. Khi sửa cảnh hoặc điều hướng, bấm thử luồng dùng thật và đo lại phần chuyển động bị ảnh hưởng.

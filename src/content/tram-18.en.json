@@ -24,15 +24,16 @@
         "source": "iea-energy-ai"
       },
       "v2030": {
-        "text": "≈ 945 TWh",
-        "asOf": "2026-10-12",
-        "source": "iea-energy-ai",
+        "text": "≈ 1,000 TWh",
+        "asOf": "2026-11-21",
+        "source": "t18-weo-26",
         "kind": "prediction"
       },
       "japan": {
-        "text": "≈ all of Japan’s electricity today",
-        "asOf": "2026-10-12",
-        "source": "iea-energy-ai"
+        "text": "Stated Policies Scenario (STEPS)",
+        "asOf": "2026-11-21",
+        "source": "t18-weo-26",
+        "kind": "fact"
       },
       "insight2024": {
         "text": "In 2024, data centers used about 415 TWh — roughly 1.5% of the world’s electricity.",
@@ -45,15 +46,16 @@
         "source": "iea-energy-ai"
       },
       "insight2030": {
-        "text": "By 2030, data centers may need about 945 TWh — more than double, a little more than all of Japan uses today.",
-        "asOf": "2026-10-12",
-        "source": "iea-energy-ai",
+        "text": "In World Energy Outlook 2026, the IEA projects global data center electricity consumption of about 1,000 TWh in 2030 under its Stated Policies Scenario.",
+        "asOf": "2026-11-21",
+        "source": "t18-weo-26",
         "kind": "prediction"
       },
       "detail2030": {
-        "text": "According to the IEA (International Energy Agency) forecast, AI is the main driver of this growth.",
-        "asOf": "2026-10-12",
-        "source": "iea-energy-ai"
+        "text": "The total includes all data centers. The IEA estimates AI-optimized capacity accounts for about three quarters of consumption growth to 2030 in this scenario.",
+        "asOf": "2026-11-21",
+        "source": "t18-weo-26",
+        "kind": "prediction"
       }
     },
     "drops": {
@@ -166,9 +168,10 @@
         }
       ],
       "insightOne": {
-        "text": "Per Google, one text prompt to Gemini uses about 0.24 Wh of electricity and 0.26 mL of water — about 5 drops.",
-        "asOf": "2026-10-12",
-        "source": "google-ai-inference"
+        "text": "In Google’s May 2025 measurement, the median text prompt in Gemini Apps used 0.24 Wh of electricity and 0.26 mL of water.",
+        "asOf": "2026-11-21",
+        "source": "google-ai-inference",
+        "kind": "fact"
       },
       "detailOne": {
         "text": "0.24 Wh is like watching TV for under 9 seconds — Google’s own comparison.",
@@ -325,15 +328,15 @@
     }
   },
   "quiz": {
-    "q": "Per Google, one text prompt to Gemini uses about 5 drops of water. What’s the best way to read that?",
+    "q": "Google estimated 0.26 mL of water per median Gemini Apps text prompt in May 2025. How should you interpret that figure?",
     "options": [
       "So AI costs almost nothing",
-      "Tiny, but huge times billions",
+      "It describes a particular product, prompt type and measurement period",
       "The figure includes training",
       "Making video costs about the same"
     ],
     "answer": 1,
-    "explain": "Each query is tiny, but multiplied by billions it gets big — and this figure doesn’t even include training."
+    "explain": "This is a measurement for a specific product, task and period. Scaling it by usage is an estimate that assumes comparable per-prompt consumption."
   },
   "summary": "Use AI concisely, think first and verify — because AI amplifies all of our habits.",
   "sources": {
@@ -371,6 +374,11 @@
       "url": "https://doi.org/10.1145/3706598.3713778",
       "date": "2025-04",
       "note": "A survey of 319 knowledge workers covering 936 real examples of AI use."
+    },
+    "t18-weo-26": {
+      "title": "World Energy Outlook 2026 · chapter 1",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/files/41082112-1153-4b16-b738-d44fb273dfd9/WorldEnergyOutlook2026.pdf"
     }
   }
 }

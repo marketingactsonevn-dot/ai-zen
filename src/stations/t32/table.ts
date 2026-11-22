@@ -1187,7 +1187,7 @@ export function tableScene(ctx: SceneCtx) {
     if (push && nudgeRest === 0 && !still) tNudge = 0
     nudgeRest = push * 0.03
     tag.hidden = str.hidden = false
-    tag.say(h('strong', null, `${m.label} · ${fill(K.sizeText, { gb: num(gbOf(m)) })}`), h('span', null, K.states[kind]), h('small', { class: 't32t-decode' }, fill(K.sizeDecode, { label: m.label, n: m.params })))
+    tag.say(h('strong', null, `${m.label} · ${fill(K.sizeTag, { gb: num(gbOf(m)) })}`), h('span', null, K.states[kind]), h('small', { class: 't32t-decode' }, fill(K.sizeDecode, { label: m.label, n: m.params })))
     ctx.chime(kind === 'spill' ? 'low' : 'tap')
     run()
   }

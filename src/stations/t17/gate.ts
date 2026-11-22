@@ -33,9 +33,9 @@ const IN_ROW: Pt[] = [[-0.78, 0.02], [-0.36, -0.46], [0.36, -0.46], [0.78, 0.02]
 // open stones on the sand: a scalene three and a pair (offsets in stone sizes, with each stone's own size)
 const THREE: [number, number, number][] = [[0, 0, 1], [1.55, -0.9, 0.8], [-0.4, -1.8, 0.66]]
 const PAIR: [number, number, number][] = [[0, 0, 0.9], [1.65, 0.5, 0.72]]
-// Gemma 4, Wan 3.0, Flux 2 stand together; the two 3D models (TRELLIS.2, Pixal3D) make the pair
-// (a name typeset in a stone, like Black Forest Labs, takes the big front place so it stays legible)
-const OPEN_GROUP: Record<string, [number, number]> = { 'Flux 2': [0, 0], 'Gemma 4': [0, 1], 'Wan 3.0': [0, 2], 'TRELLIS.2': [1, 0], Pixal3D: [1, 1] }
+// Five distinct places in lesson order. Names and versions may change independently of the layout.
+// The two 3D examples form the pair. The final example has the largest stone for its wordmark.
+const OPEN_PLACES: Pt[] = [[0, 1], [0, 2], [1, 0], [1, 1], [0, 0]]
 
 /** Scene 2 — closed models live behind the fence (you talk through the gate); open ones you can carry home. */
 export function gateScene(ctx: SceneCtx) {
@@ -51,7 +51,7 @@ export function gateScene(ctx: SceneCtx) {
   const takeLab = lab(G.homeLabel, 'note')
   const wLab = lab(G.weightsLabel, 'weights')
   const legend = h('p', { class: 't17-legend on t17g-legend', 'aria-hidden': 'true' }, h('span', { class: 't17-vf' }), VF)
-  const mk = (kind: Kind, p: { id: string; model: string; fact?: string }): Piece => {
+  const mk = (kind: Kind, p: { id: string; model: string; fact?: string }, [grp, slot]: Pt = [0, 0]): Piece => {
     const name = company(p.id)?.name ?? p.id
     const tpl = kind === 'closed' ? G.closedFact : G.openFact
     // a model the brief marks "verify" keeps its mark here too
@@ -59,10 +59,9 @@ export function gateScene(ctx: SceneCtx) {
     const fact = { ...tpl, text: p.fact ?? fill(tpl.text, { model: p.model, company: name }), verify }
     const btn = h('button', { class: `t17g-stone ls-host ${kind}${kind === 'closed' ? ' up' : ''}`, type: 'button', 'aria-label': fill(kind === 'closed' ? G.tryClosed : G.take, { model: p.model }) + (verify ? ` (${VF})` : '') },
       logoStone(p.id, { size: 46, decorative: true }), h('span', { class: 't17g-name', 'aria-hidden': 'true' }, p.model, verify ? vf(VF) : null))
-    const [grp, slot] = OPEN_GROUP[p.model] ?? [0, 0]
     return { kind, id: p.id, model: p.model, fact, btn, grp, slot, k: 1, x: 0, y: 0, home: false, busy: false }
   }
-  const pieces = [...G.closed.map((p) => mk('closed', p)), ...G.open.map((p) => mk('open', p))]
+  const pieces = [...G.closed.map((p) => mk('closed', p)), ...G.open.map((p, i) => mk('open', p, OPEN_PLACES[i]))]
   const inGroup = h('div', { class: 't17g-group', role: 'group', 'aria-label': G.closedGroup }, ...pieces.filter((p) => p.kind === 'closed').map((p) => p.btn))
   const outGroup = h('div', { class: 't17g-group', role: 'group', 'aria-label': G.openGroup }, ...pieces.filter((p) => p.kind === 'open').map((p) => p.btn))
   const root = h('div', { class: 't17 t17g', role: 'group', 'aria-label': G.region }, sandL, back, mist, inGroup, outGroup, front, homeLab, fenceLab, gateLab, takeLab, wLab, say, legend)

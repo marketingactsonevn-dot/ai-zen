@@ -58,7 +58,7 @@
 .t26r-slat { opacity: 0.95; }
 /* 1 · lamps ★ 3D (lamps.ts): words written on the stage itself — no cards */
 .p2s3-label.t26l-tag { width: 0; height: 0; }
-.t26l-tag > p { position: absolute; top: 10px; left: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; width: max-content; max-width: 12em; margin: 0; white-space: normal; text-align: center;
+.t26l-tag > p { position: absolute; top: 10px; left: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; width: max-content; max-width: 100px; margin: 0; white-space: normal; text-align: center;
   opacity: 0; transform: translate(-50%, -4px); transition: opacity 0.6s var(--ease, ease), transform 0.6s var(--ease, ease); }
 .t26l-tag.on > p { opacity: 1; transform: translate(-50%, 0); }
 .t26l-tag.up > p { top: auto; bottom: 4px; }
@@ -85,7 +85,8 @@
 .t26l-sname { display: none; margin: 0 0 0.25em; font: 500 1rem/1.35 var(--serif); color: var(--ink); }
 .t26l-q { margin: 0 0 0.5em; font: 500 1.06rem/1.42 var(--serif); color: var(--ink); }
 .t26l-view { margin: 0; font: 400 0.95rem/1.5 var(--serif); color: var(--ink-2); }
-.t26l-decode { margin: 0.7em 0 0; font: 400 12.5px/1.4 var(--sans); color: var(--ink-3); }
+.t26l-decode { margin: 0.7em 0 0; font: 400 14px/1.45 var(--sans); color: var(--ink-2); }
+.t26l-side { padding: 10px 12px; background: radial-gradient(ellipse, color-mix(in srgb, var(--paper) 94%, transparent) 50%, transparent 75%); text-shadow: none; }
 @media (max-aspect-ratio: 1/1) {
   .t26l-side { top: 2px; left: 16px; right: 16px; width: auto; text-align: center; }
   .t26l-sname { display: block; }
@@ -110,7 +111,7 @@
 .t26i-near .t26i-cv { position: absolute; }
 .t26i-concept { position: absolute; z-index: 2; margin: 0; text-align: center; pointer-events: none; text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper); }
 .t26i-seal { margin: 0; font: 600 1.15rem/1.3 var(--serif); letter-spacing: 0.06em; color: var(--vermilion); }
-.t26i-cnote { margin: 2px 0 0; font: 400 12.5px/1.4 var(--sans); color: var(--ink-3); }
+.t26i-cnote { margin: 2px 0 0; font: 400 14px/1.4 var(--sans); color: var(--ink-2); }
 /* the brush tip: press and hold (a 52 px target over the tip) */
 .t26i-tip { position: absolute; width: 52px; height: 60px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; pointer-events: auto; touch-action: none; }
 .t26i.holding .t26i-tip { cursor: grabbing; }
@@ -150,7 +151,7 @@
 .t26i-q { margin: 0; font: 500 1.05rem/1.4 var(--serif); color: var(--ink); }
 .t26i-out { margin: 0.5em 0 0.35em; font: 400 1rem/1.45 var(--serif); color: var(--ink-2); min-height: 1.45em; }
 .t26i-note { font: 400 12px/1.4 var(--sans); color: var(--ink-3); }
-.t26i-ilt { margin: 4px 0 0; font-size: 11px; line-height: 1; opacity: 0.85; }
+.t26i-ilt { margin: 4px 0 0; font-size: 13px; line-height: 1.3; opacity: 0.9; }
 .t26i-note .t26i-ill { margin: 0; }
 .t26i.asked .t26i-said > * { animation: t26i-rise 0.9s var(--ease, ease-out) both; }
 .t26i.asked .t26i-said > :nth-child(2) { animation-delay: 0.25s; }
@@ -323,7 +324,7 @@
 .t26s-tag::before { content: ''; position: absolute; left: 0.42em; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: color-mix(in srgb, var(--umbra) 80%, transparent); }
 .t26s-tag::after { content: ''; position: absolute; left: calc(0.42em + 2px); bottom: 50%; width: 1.2px; height: 26px; background: color-mix(in srgb, var(--umbra) 60%, var(--lantern)); transform: rotate(18deg); transform-origin: 50% 100%; }
 :root[data-theme='dark'] .t26s-tag { color: color-mix(in srgb, #000 80%, var(--lantern)); background: repeating-linear-gradient(176deg, transparent 0 3px, rgba(0, 0, 0, 0.12) 3px 4px), linear-gradient(180deg, color-mix(in srgb, var(--lantern) 42%, var(--step-mid)), color-mix(in srgb, var(--lantern) 30%, var(--step-lo))); }
-@media (max-aspect-ratio: 1/1) { .t26s-tag { left: 50%; top: 36%; transform: translateX(-42%) rotate(-4deg); font-size: 11.5px; } .t26s-tag.r { transform: translateX(-74%) rotate(3deg); } }
+@media (max-aspect-ratio: 1/1) { .t26s-tag { left: 50%; top: 36%; transform: translateX(-50%) rotate(-4deg); font-size: 14px; padding-inline: 0.65em; } .t26s-tag.r { transform: translateX(-50%) rotate(3deg); } }
 .p2d-prop.bounce { animation: t26s-bounce 0.5s var(--ease, ease-out); }
 @keyframes t26s-bounce { 30% { transform: rotateX(-90deg) translateY(-8px) rotate(-3deg); } 60% { transform: rotateX(-90deg) translateY(2px) rotate(2deg); } }
 .t26s-sh { fill: var(--umbra); opacity: 0.22; }
@@ -477,6 +478,8 @@
 .t26c-who { margin: 0 0 0.4em; font: 400 0.72rem/1.3 var(--sans); color: var(--ink-3); letter-spacing: 0.02em; }
 :root[data-theme='dark'] .t26c-who { color: var(--ink-2); }
 .t26c-view { margin: 0; font: 400 0.95rem/1.42 var(--serif); }
+.t26c-strip { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }
+.t26c-strip:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -2px; }
 /* the count on a little board hanging under the binding */
 .t26c-art .t26c-count { padding: 3px 9px 5px; font-size: clamp(0.78rem, 1.1vw, 0.9rem); color: var(--ink); background: color-mix(in srgb, var(--step-mid) 70%, var(--lantern) 10%); border-radius: 1px; text-shadow: 0 1px 0 color-mix(in srgb, var(--card) 50%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--umbra) 45%, transparent); }
 :root[data-theme='dark'] .t26c-art .t26c-count { color: color-mix(in srgb, var(--moon) 70%, var(--ink)); background: color-mix(in srgb, var(--step-lo) 34%, #000); text-shadow: none; box-shadow: inset 0 0 0 2px #000; }
@@ -488,3 +491,12 @@
 :root[data-quality='low'] .t26c-hookglow { animation: none; }
 .t26c-lantern .p2g-dot.ride { top: calc(var(--r) * 2); }
 :root[data-quality='low'] .t26s-slip { filter: none; box-shadow: 0 10px 14px -10px color-mix(in srgb, var(--umbra) 40%, transparent); }
+
+.t26c-strip { clip-path: none; border-radius: 1px 1px 5px 2px; overflow-y: scroll; scrollbar-color: var(--ink-3) transparent; }
+.t26c-strip::after { content: '↓'; position: sticky; bottom: -18px; display: block; height: 18px; margin-bottom: -18px; text-align: right; color: var(--ink-2); font: 400 14px/18px var(--sans); pointer-events: none; }
+
+.t26c-art .t26c-count { pointer-events: none; }
+
+@media (max-width: 855px) {
+  .t26r-art .p2t-card { top: 60% !important; bottom: 0; left: 8px; right: 8px; width: auto; max-height: 40% !important; overflow-y: auto; overscroll-behavior: contain; text-align: left; text-shadow: none; background: var(--paper); }
+}

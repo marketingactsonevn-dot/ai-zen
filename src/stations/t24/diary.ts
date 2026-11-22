@@ -20,7 +20,7 @@ const N = K.pages.length
 export function diaryScene(ctx: SceneCtx) {
   let hinted = false
   let page = -1
-  const { root } = stage(ctx, 't24d', K.art, [K.insight], draw, true)
+  const { root } = stage(ctx, 't24d', K.art, [], draw)
   const art = s('svg', { class: 't24-svg t24d-art', 'aria-hidden': 'true' })
   const book = s('g', { class: 't24d-book' })
   const q = h('div', { class: 't24d-q flat' }, h('p', null, K.question), h('p', { class: 't24d-decode' }, K.decode))
@@ -32,11 +32,11 @@ export function diaryScene(ctx: SceneCtx) {
       s('path', { class: 'body', d: 'M-17 3C-18.5 -6 -8 -12 2 -11.5C12.5 -11 19 -4.5 17.5 3C16 9.5 6 11.5 -3 11C-11 10.5 -16 8.5 -17 3Z', fill: 'url(#t24d-peb)' }),
       s('path', { class: 'hi', d: 'M-9 -6.5C-5 -9.5 1 -9.6 5 -8.6' }),
       s('path', { class: 'lo', d: 'M-14 6C-6 10 6 10 14 5' })))
-  const text = h('p', { class: 't24d-text', 'aria-live': 'off' })
+  const text = h('p', { class: 't24d-text', 'aria-live': 'off', tabindex: '0' })
   const flip = h('button', { class: 't24d-flip', type: 'button', 'aria-label': K.flipAria, disabled: true })
   const ans = h('p', { class: 't24d-ans' }, K.answer.before)
   const stele = h('div', { class: 't24d-stele' }, h('p', { class: 't24d-ans-l' }, K.answer.label), ans)
-  const data = h('div', { class: 't24d-data', 'data-off': '' }, ctx.fact(K.data, 'p'))
+  const data = h('details', { class: 't24d-data', 'data-off': '' }, h('summary', null, K.researchLabel), h('p', { class: 't24d-sample' }, K.illustrationSummary), ctx.fact(K.data, 'p'))
   root.append(art, q, stele, text, flip, pebble, data)
   ctx.prompt(K.prompt)
   const g = guide(ctx)
@@ -55,11 +55,11 @@ export function diaryScene(ctx: SceneCtx) {
     // a desk keeps the bank at the lower left clear for the insight (text zone bl); the pond and diary a size larger so
     // the water reaches the lower fifth (the meadow under it was bare). The near bank runs to the frame's foot on a phone
     // too, under the data line (a bare paper band before)
-    const cx = W * (wide ? 0.5 : 0.5), cy = Hp * (wide ? 0.62 : 0.6), rx = W * (wide ? 0.4 : 0.48), ry = Hp * (wide ? 0.18 : 0.13)
+    const cx = W * (wide ? 0.5 : 0.5), cy = Hp * (wide ? 0.62 : 0.65), rx = W * (wide ? 0.4 : 0.48), ry = Hp * (wide ? 0.18 : 0.13)
     Object.assign(G, {
       W, H, Hp, wide, cx, cy, rx, ry, hz,
       // the diary big in the middle of the water (its reflection right under it), the stele in the right third
-      bx: W * (wide ? 0.47 : 0.47), by: cy - ry * 0.12, pw: W * (wide ? 0.21 : 0.37), ph: Hp * (wide ? 0.34 : 0.25),
+      bx: W * (wide ? 0.47 : 0.47), by: cy - ry * 0.12, pw: W * (wide ? 0.21 : 0.42), ph: Hp * (wide ? 0.34 : 0.35),
       st: { x: W * (wide ? 0.84 : 0.83), y: Hp * (wide ? 0.93 : 0.92), h: Hp * (wide ? 0.42 : 0.31) },
       mx: W * (wide ? 0.66 : 0.88), home: [W * (wide ? 0.13 : 0.13), Hp * (wide ? 0.86 : 0.9)],
     })
@@ -73,17 +73,17 @@ export function diaryScene(ctx: SceneCtx) {
 
   /** the HTML over the painting: the page's words, the page corner, the stele's face, the pebble (on the bank or in the water) */
   function place() {
-    const { W, Hp, wide, bx, by, pw, ph, st } = G
+    const { W, wide, bx, by, pw, ph, st } = G
     const sw = st.h * 0.62
     const fs = Math.max(12.5, Math.min(17, pw * 0.07))
-    Object.assign(text.style, { left: `${f1(bx + pw * 0.14)}px`, top: `${f1(by - ph * 0.86)}px`, width: `${f1(pw * 0.72)}px`, fontSize: `${f1(fs)}px` })
+    Object.assign(text.style, { left: `${f1(bx + pw * 0.14)}px`, top: `${f1(by - ph * 0.86)}px`, width: `${f1(pw * 0.72)}px`, maxHeight: `${f1(ph * 0.76)}px`, fontSize: `${f1(fs)}px` })
     Object.assign(flip.style, { left: `${f1(bx + pw * 0.9 - 30)}px`, top: `${f1(by - ph * 0.14 - 30)}px` })
     // a phone: lower and narrower, where the leaning stone's face is wide enough for the carved words
     Object.assign(stele.style, { left: `${f1(st.x - sw * (wide ? 0.36 : 0.33))}px`, top: `${f1(st.y - st.h * (wide ? 0.7 : 0.58))}px`, width: `${f1(sw * (wide ? 0.72 : 0.64))}px` })
     const at = hinted ? bed() : G.home
     Object.assign(pebble.style, { left: `${f1(at[0])}px`, top: `${f1(at[1])}px`, translate: '' })
-    if (wide) Object.assign(data.style, { left: '', right: '14px', top: '10px', width: `${f1(Math.min(360, W * 0.27))}px` })
-    else Object.assign(data.style, { left: '12px', right: '12px', top: `${f1(Hp + 4)}px`, width: '' })
+    if (wide) Object.assign(data.style, { left: '', right: '14px', top: '10px', bottom: '', width: `${f1(Math.min(360, W * 0.27))}px` })
+    else Object.assign(data.style, { left: '12px', right: '12px', top: 'auto', bottom: '4%', width: '' })
     q.classList.toggle('wide', wide)
     g.refresh()
   }
@@ -315,16 +315,25 @@ export function diaryScene(ctx: SceneCtx) {
     g.wrong(K.pebbleWrong, pebble)
   }
   pebble.addEventListener('pointerup', up)
-  pebble.addEventListener('pointercancel', up)
+  pebble.addEventListener('pointercancel', () => {
+    id = -1
+    pebble.classList.remove('held')
+    pebble.style.translate = ''
+    target.lift(false)
+  })
   pebble.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), hint()))
 
   // ── beat 2: turn the pages (the corner, the page itself, or a swipe across the book)
+  function read(k: number) {
+    text.hidden = false
+    art.dataset.page = String(k)
+    text.textContent = K.pages[k]
+  }
   function turn() {
     if (page >= N - 1) return
     page++
     const k = page
-    art.dataset.page = String(k)
-    text.textContent = K.pages[k]
+    read(k)
     count?.set(k + 1)
     if (k > 0) {
       ctx.chime('tap')
@@ -341,13 +350,13 @@ export function diaryScene(ctx: SceneCtx) {
     } else if (k > 0) ctx.prompt(fill(K.flipNext, { n: k + 2 }))
   }
   flip.addEventListener('click', turn)
-  text.addEventListener('click', () => hinted && turn())
   let sx = NaN
   root.addEventListener('pointerdown', (e) => void (sx = hinted ? e.clientX : NaN))
   root.addEventListener('pointerup', (e) => {
     if (!Number.isNaN(sx) && Math.abs(e.clientX - sx) > 50 && e.target !== pebble) turn()
     sx = NaN
   })
+  root.addEventListener('pointercancel', () => { sx = NaN })
   // idle: before the hint the pebble edges toward the water; after it, the page's corner lifts
   invite(ctx, () => {
     if (!G.W) return

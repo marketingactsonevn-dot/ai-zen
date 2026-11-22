@@ -44,7 +44,7 @@ function geo(W: number, H: number, Hr: number): Geo {
         lamp: [W * 0.6, H * 0.76] as Pt, lh: H * 0.5, rock: [W * 0.235, H * 0.985] as Pt, rw: Math.min(W * 0.31, 480), rh: H * 0.37 }
     : { moon: [W * 0.68, H * 0.115] as Pt, R: clamp(W * 0.085, 24, 40), stele: [W * 0.26, yh + H * 0.005] as Pt, sw: clamp(W * 0.4, 120, 172),
         lamp: [W * 0.8, H * 0.68] as Pt, lh: H * 0.36, rock: [W * 0.3, H * 0.975] as Pt, rw: W * 0.62, rh: H * 0.24 }
-  return { W, H, Hr, land, u, yh, aH: -22 * u, aB: 95 * u, aN: 150 * u, aS: -30 * u, aC: 40 * u, ...g, sh: g.sw * 0.8 }
+  return { W, H, Hr, land, u, yh, aH: -22 * u, aB: 95 * u, aN: 150 * u, aS: -30 * u, aC: 40 * u, ...g, sh: g.sw * (land ? 0.8 : 1.15) }
 }
 const ampAt = (g: Geo, y: number) => g.aH + ((g.aB - g.aH) * (y - g.yh)) / (g.H - g.yh)
 
@@ -277,9 +277,9 @@ export function facesScene(ctx: SceneCtx) {
     const nf = found.filter(Boolean).length
     countTxt.textContent = fill(K.count, { n: nf, total: found.length })
     ringFill[i].classList.add('on')
-    if (nf === 1) ctx.insight(F(K.insights[0]), F(K.insights[0].detail))
+    if (nf === 1) ctx.insight(F(K.insights[0]), F(K.insights[0].detail), false)
     // H5: how many faces are still hidden (narrow: the insight has the foot, the rings in the sky count instead)
-    if (nf < found.length && (nf > 1 || wideZone())) ctx.prompt(fill(K.left, { n: found.length - nf }))
+    if (nf < found.length) ctx.prompt(fill(K.left, { n: found.length - nf }))
     if (found.every(Boolean)) {
       root.classList.add('all')
       eyeDot?.done()

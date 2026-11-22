@@ -60,7 +60,6 @@ export function watchTok(ctx: SceneCtx, fn: (t: Tok) => void): Tok {
 
 export const rgba = (c: C4, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0, Math.min(1, c[3] * a)).toFixed(3)})`
 export const mix = (a: C4, b: C4, t: number): C4 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]
-export const lum = (c: C4) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 export const smooth = (a: number, b: number, v: number) => {
   const t = clamp01((v - a) / (b - a))

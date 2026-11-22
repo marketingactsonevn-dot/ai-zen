@@ -1,3 +1,11 @@
+import { listeningDesk } from './listening'
+import labels from '../../content/audio-ui.json'
+import viWarm from '../../assets/audio/vi-warm.mp3'
+import viNatural from '../../assets/audio/vi-natural.mp3'
+import viBright from '../../assets/audio/vi-bright.mp3'
+import enWarm from '../../assets/audio/en-warm.mp3'
+import enNatural from '../../assets/audio/en-natural.mp3'
+import enBright from '../../assets/audio/en-bright.mp3'
 import { fill, h, s } from '../../core/dom'
 import { gsap } from '../../core/anim'
 import { createLoop } from '../../core/loop'
@@ -5,6 +13,7 @@ import type { SceneCtx } from '../types'
 import { brush, C, clamp, fitCanvas, palette, rgba, rng, timers, watchTheme, type Pal } from './ink'
 
 const V = C.scenes.voice
+const samples = { vi: [viWarm, viBright, viNatural], en: [enWarm, enBright, enNatural] }
 
 /** A voice only colours the sentence's own rhythm: reed width, height, roughness, pace. */
 interface Voice { dur: number; amp: number; jag: number; w: number; gap: number; alpha: number; dry: number; seed: number }
@@ -87,7 +96,7 @@ export function voiceScene(ctx: SceneCtx) {
   // ElevenLabs' mark is two upright bars — beside a waveform it reads as a pause button, so the name is set in type
   const brand = h('div', { class: 't10-brand t10v-brand' }, ctx.fact(V.brand, 'p', 't10-cap'))
   const root = h('div', { class: 't10 t10v' }, cv, langBox, line, same, brand, voiceBox)
-  ctx.art.append(root)
+  const listen = listeningDesk(ctx, root, labels.voiceCredit, () => read(0))
   ctx.prompt(V.prompt)
 
   let spans: HTMLElement[] = []
@@ -522,6 +531,7 @@ export function voiceScene(ctx: SceneCtx) {
 
   function start() {
     const L = V.langs[lang]
+    listen(samples[L.lang === 'en' ? 'en' : 'vi'][voice], V.voices[voice])
     if (ticks.length && st.p > 0) {
       old = ticks.filter((tk) => tk.t < st.p)
       oldTint = VOICES[voice].alpha
@@ -563,7 +573,6 @@ export function voiceScene(ctx: SceneCtx) {
       ctx.insight(V.dubInsight, V.dubDetail)
       reveal(same)
     }
-    ctx.chime('soft')
   }
 
   function reveal(el: HTMLElement) {

@@ -1,7 +1,7 @@
 {
   "id": 31,
   "kicker": "Hugging Face and GitHub are the AI village's two shared wells — anyone can draw from them, but you need to know which water is clean.",
-  "summary": "Get models from Hugging Face and code from GitHub — check the source, the license and the file format before you download.",
+  "summary": "You usually find models on Hugging Face and code on GitHub. Before downloading, check the author, the licence and the format.",
   "takeaways": [
     "t31-model-card",
     "t31-ask-ai-repo",
@@ -11,30 +11,36 @@
     "q": "You find two copies of the same model: one from the original author, a .gguf file with a clear license; one re-uploaded by a stranger, a .pkl file with more downloads. Which do you pick?",
     "options": [
       "The one with more downloads",
-      "The original author's .gguf file",
+      "Check the license and prefer the original author’s GGUF",
       "The stranger's, since it's already compressed",
       "Download both, see which runs faster"
     ],
     "answer": 1,
-    "explain": "Downloads don't prove safety. A .pkl file can run code the moment it is opened; the original with a clear license is the safer choice."
+    "explain": "Downloads don't prove safety. A .pkl file can run code the moment it is opened; the original with a clear license is the safer choice.",
+    "wrongExplain": [
+      "More downloads don't prove the right author, the right to use it, or a safe file.",
+      "Downloads don't prove safety. A .pkl file can run code the moment it is opened; the original with a clear license is the safer choice.",
+      "Being re-uploaded or compressed by someone else doesn't replace checking the origin, and a .pkl file can run code when loaded.",
+      "Test-running an unchecked file may already trigger malware; check the source and format before loading it."
+    ]
   },
   "scenes": {
     "wells": {
       "label": "Two wells",
       "art": "A moonlit night at the edge of the village: two mossy stone wells side by side on a flagstone yard, under one bamboo pulley beam with a lantern hanging at each end. The left well is GitHub, lines of code glinting in its water; the right is Hugging Face, holding small labelled clay jars — models and data. A bamboo bucket hangs in front between them, a paper tag on it saying what you need.",
-      "prompt": "Drag the bucket to the well that has what you need",
+      "prompt": "Do you need tool code, a model file or a demo? Drop the bucket where that is usually found",
       "aria": "Two wells: GitHub and Hugging Face. Drop the bucket into the well that has what you need",
       "wells": [
         {
           "id": "github",
           "name": "GitHub",
-          "holds": "the well of source code",
+          "holds": "source code · the Code tab",
           "aria": "GitHub well: where people share source code"
         },
         {
           "id": "hf",
           "name": "Hugging Face",
-          "holds": "the well of models, data, demos",
+          "holds": "models, data, demos · Models, Datasets, Spaces",
           "aria": "Hugging Face well: where people share models, datasets and demos"
         }
       ],
@@ -87,7 +93,7 @@
       "wrong": "This well doesn't have what you need.",
       "done": "All six needs met.",
       "insight": {
-        "text": "GitHub keeps the source code of apps and tools; Hugging Face keeps models, data and demos.",
+        "text": "GitHub usually keeps source code; Hugging Face keeps models, data and demos. The model shelf is huge: knowing where to look is only the start.",
         "asOf": "2026-10-15",
         "source": "t31-hf-hub"
       },
@@ -106,7 +112,7 @@
     "depth": {
       "label": "A deepening well",
       "art": "A moonlit night and an old well cut in half from mouth to floor: the moon hangs over the mouth, a cone of moonlight full of dust falls down the shaft, the courses of stone curve round its wall and darken with depth; outside the cut lie layers of earth, pine roots and a vein of wet gravel seeping into the well. A pine and a stone lantern stand on the bank. The water column is the number of public models: drag the moon's reflection up the water, it rises past three dates carved by a groove, clay jars of models bob up thicker and thicker until, today, they cover the surface.",
-      "prompt": "Drag the moon's reflection up the water",
+      "prompt": "How big has the model shelf grown? Drag the moon's reflection up, then see why you need to filter",
       "next": "Keep dragging up — the water rises to today's mark",
       "aria": "A deepening well: public models on Hugging Face over the years. Drag the moon's reflection up the water, or use the up and down arrow keys",
       "tide": {
@@ -132,32 +138,34 @@
             }
           },
           {
-            "date": "10/2026",
-            "label": "Over 3 million models",
+            "date": "2026-11-21",
+            "label": "About 3.26 million entries",
             "fact": {
-              "text": "On 15 Oct 2026 Hugging Face's Models page counted over 3 million public models.",
-              "asOf": "2026-10-15",
-              "source": "t31-hf-models"
+              "text": "On November 21, 2026, Hugging Face Models displayed about 3.26 million entries. Listings change as users publish and remove models.",
+              "asOf": "2026-11-21",
+              "source": "t31-hf-models",
+              "kind": "fact"
             },
             "compare": {
               "before": "1 million",
-              "after": "over 3 million",
-              "ratio": 3.16,
+              "after": "≈ 3.26 million",
+              "ratio": 3.26,
               "beforeLabel": "09/2024",
-              "afterLabel": "10/2026"
+              "afterLabel": "Nov 2026"
             }
           }
         ]
       },
       "insight": {
-        "text": "Over 3 million models — nobody can look at them all; what to learn is how to filter.",
+        "text": "Over 3 million models (15 Oct 2026); nobody can look at them all, so learn to filter. A model card gives you the first facts to filter by.",
         "asOf": "2026-10-15",
         "source": "t31-hf-models"
       },
       "detail": {
-        "text": "On 15 Oct 2026 Hugging Face's Models page counted 3,156,130 public models; the number changes every day.",
-        "asOf": "2026-10-15",
-        "source": "t31-hf-models"
+        "text": "The counter tracks listings, which can include variants and fine-tunes of the same family. Open the model card to identify the author and base model.",
+        "asOf": "2026-11-21",
+        "source": "t31-hf-models",
+        "kind": "fact"
       }
     },
     "card": {
@@ -222,7 +230,7 @@
         }
       ],
       "insight": {
-        "text": "Read these 6 lines and you know: who made it, whether it fits your machine, and what you may use it for.",
+        "text": "These six lines let you check the author, the size and the right to use it. Anything still marked ? needs more reading or a test before real work. Next: check that the place it's posted is the real author and project.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -239,7 +247,7 @@
     "repo": {
       "label": "Two houses",
       "art": "A raked gravel island in black water under the moon, with two wooden houses whose curved roofs look identical from the front — each house is a repo (a code store) on GitHub. Round each house are things that tell its story: the introduction scroll, the roof lamp, the worn path, the mailbox, the notice board, the gate sign. Walk round the back to compare them, then light the gate lamp of the house you trust.",
-      "prompt": "Walk round behind the two houses, then light the real one's lamp",
+      "prompt": "Two repos look almost the same. Compare author, activity and licence before you choose where to download",
       "aria": "Compare two GitHub repos on six signals, then choose the one to trust",
       "hint": "Drag to walk round the island, or use the arrow keys when the view is focused; wheel or pinch to move closer. Tap a thing to read that signal on both houses; light a gate lamp to choose a house.",
       "signalAria": "Signal {label}: see it on both houses",
@@ -309,7 +317,7 @@
       "right": "Right. The original has a history, someone looking after it, and a clear license.",
       "wrong": "Look closely at the name: “rn” is pretending to be “m”. The stars are almost equal, but the history and the care are completely different.",
       "insight": {
-        "text": "Crooks copy famous repos, add malware and re-upload them under near-identical names — the star count won't tell you apart.",
+        "text": "Crooks copy famous repos, add malware and re-upload them under near-identical names; the star count won't tell you apart. A trusted source still isn't enough: check the licence and file format too.",
         "asOf": "2026-10-15",
         "source": "t31-repo-confusion"
       },
@@ -320,13 +328,15 @@
       },
       "takeaway": "t31-ask-ai-repo",
       "prompts": [
-        "Drag to walk round behind the two houses",
+        "Two repos look almost the same. Drag, or press “See the back”, to compare both sides",
         "Touch the scroll, lamp, mailbox… to compare the houses",
         "Light the gate lamp of the house you trust"
       ],
       "readFirst": "Compare at least two things on both houses first — touch the scroll, lamp, mailbox…",
       "count": "Compared {n}/{total} signals",
-      "orbit": "drag to walk round"
+      "orbit": "drag to walk round",
+      "backView": "See the back",
+      "frontView": "Back to the front"
     },
     "clean": {
       "label": "Filtering the water",
@@ -379,7 +389,7 @@
       "done": "The water is clear.",
       "takeaway": "t31-safe-download",
       "insight": {
-        "text": "Three filters before you download: the right author, the right license, a .safetensors or .gguf file instead of .pkl.",
+        "text": "Three filters before you download: the right author, the right license, a .safetensors or .gguf file instead of .pkl. And downloads: are they enough to decide?",
         "asOf": "2026-10-15",
         "source": "t31-hf-pickle"
       },
@@ -403,11 +413,9 @@
       "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
     },
     "t31-hf-models": {
-      "title": "Models — the list of models on Hugging Face",
+      "title": "Models catalog",
       "publisher": "Hugging Face",
-      "url": "https://huggingface.co/models",
-      "date": "2026-10-15",
-      "note": "The page counter showed 3,156,130 public models when checked on 15 Oct 2026; filtering by the GGUF library showed 211,773 models. The numbers change daily."
+      "url": "https://huggingface.co/models"
     },
     "t31-decoder-1m": {
       "title": "Hugging Face is growing fast with users creating new AI repositories every 10 seconds",

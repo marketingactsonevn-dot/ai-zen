@@ -140,15 +140,15 @@
     }
   },
   "quiz": {
-    "q": "What turns a chatbot into an agent?",
+    "q": "Which behavior shows that a system is acting as an agent?",
     "options": [
       "Longer, better answers",
-      "Tools to do the work itself",
+      "It selects the next step and tool based on the result",
       "A pleasant voice",
       "Never making mistakes"
     ],
     "answer": 1,
-    "explain": "An agent is an AI model with tools, a plan and a self-correcting loop, so it gets things done, not just talks."
+    "explain": "An agent uses results to decide its next steps and tool choices. A chatbot can also call tools within a fixed workflow."
   },
   "summary": "An agent is an AI brain with hands: it acts, checks the result, fixes itself, then reports.",
   "sources": {

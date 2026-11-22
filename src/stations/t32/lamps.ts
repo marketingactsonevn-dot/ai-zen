@@ -54,7 +54,8 @@ export function lampsScene(ctx: SceneCtx) {
   const plaque: Record<Id, HTMLElement> = {} as Record<Id, HTMLElement>
   for (const lp of K.lamps) {
     const id = lp.id as Id
-    plaque[id] = h('span', { class: 't32l-name' }, lp.name)
+    const badge = (lp as { badge?: string }).badge // where a beginner starts, on the plaque from the first look
+    plaque[id] = h('span', { class: 't32l-name' }, lp.name, badge ? h('small', null, ` · ${badge}`) : null)
     btn[id] = h('button', { class: 't32l-lamp', type: 'button', 'aria-label': fill(K.lampAria, { name: lp.name }), 'aria-pressed': String(lit.has(id)) }, plaque[id])
     btn[id].addEventListener('click', () => !btn[id].dataset.dragged && touch(id))
     btn[id].addEventListener('keydown', (e) => {

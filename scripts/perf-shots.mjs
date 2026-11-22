@@ -3,7 +3,7 @@
  * Before/after screenshots for perf work: every scene of a few stations at quality=high and quality=low,
  * 1440×900, light theme, Math.random seeded so two runs draw the same garden.
  *
- *   npm run build && node scripts/perf-shots.mjs before        # → docs/perf-shots/before/{high,low}/tNN-K.jpg
+ *   npm run build && node scripts/perf-shots.mjs before        # → artifacts/qa/perf-shots/before/{high,low}/tNN-K.jpg
  *   node scripts/perf-shots.mjs after --stations 6,15 --quality low
  * The quiz and ensō scenes are shot for station 1 only (they are the same frame everywhere).
  */
@@ -25,7 +25,7 @@ const server = await serveDist(opt('dist', 'dist'))
 const browser = await chromium.launch({ channel: 'chromium', args: process.platform === 'darwin' ? ['--use-angle=metal'] : [] })
 try {
   for (const q of qualities) {
-    const dir = `docs/perf-shots/${label}/${q}`
+    const dir = `artifacts/qa/perf-shots/${label}/${q}`
     fs.mkdirSync(dir, { recursive: true })
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'no-preference' })
     await context.addInitScript((quality) => {

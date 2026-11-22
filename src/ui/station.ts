@@ -1,20 +1,24 @@
-import { h, s } from '../core/dom'
+import { stationThreshold } from './chapter'
+import { insightReader } from './insight-reader'
+import './moon-player.css'
+import './station-controls.css'
+import { h } from '../core/dom'
 import { ALL_STATIONS, L, PARTS, addSources, displayNo, gardensOfPart, stationIndex, type Fact } from '../core/content'
 import { STATIONS } from '../stations/registry'
 import type { Detail, SceneCtx, SceneDef, StationModule, TextZone } from '../stations/types'
-import { prefs } from '../core/prefs'
+import { onMotionPreference, prefs } from '../core/prefs'
 import { progress } from '../core/progress'
 import { gsap } from '../core/anim'
-import { chime } from '../core/sound'
+import { chime, stopCue } from '../core/sound'
 import { fact, tag } from './fact'
 import { quizScene } from './quiz'
+import { mountLessonPage } from './lesson-page'
 import { icon } from './icons'
 import { setCrumb, setPart } from './topbar'
-import { ensoBrush } from './brush'
 import { prefetchStation, whenIdle } from './prefetch'
 import { watchScene } from './autolow'
 
-const TYPING = 'input, textarea, select, [contenteditable], [role="slider"], [role="listbox"]'
+const TYPING = 'input, textarea, select, [contenteditable], [role="slider"], [role="listbox"], [role="tab"], [role="radio"], [role="dialog"], dialog'
 /** Part 2 (H7): after this long without a touch, key or wheel in the scene, the frame invites again */
 const IDLE_MS = 6000
 /** Part 2: text zones (TextZone) only from this width; below it the insight stays in the foot */
@@ -22,6 +26,7 @@ const ZONES_MQ = '(min-width: 721px)'
 
 /** Station = full-viewport scene player: art → interaction → insight, flipped with ← → or the rail. */
 export async function renderStation(root: HTMLElement, id: number, start: number, stale: () => boolean): Promise<(() => void) | null> {
+  const requestedHash = location.hash
   const idx = stationIndex(id)
   const demo = import.meta.env.DEV && id === 99 // dev-only playground of the Part 2 components (src/ui/part2/demo.ts)
   if (idx < 0 && !demo) {
@@ -37,7 +42,7 @@ export async function renderStation(root: HTMLElement, id: number, start: number
   document.documentElement.dataset.garden = String(meta.garden.id)
   setCrumb(`${displayNo(id)}  ${meta.title}`)
 
-  const player = h('section', { class: 'player', 'aria-label': `${L.station} ${part === 1 ? id : displayNo(id)}: ${meta.title}` }) // Part 1 aria unchanged
+  const player = h('section', { class: 'player station-player', 'aria-label': `${L.station} ${part === 1 ? id : displayNo(id)}: ${meta.title}` }) // Part 1 aria unchanged
   root.append(player)
 
   const loader = STATIONS[id]
@@ -49,121 +54,196 @@ export async function renderStation(root: HTMLElement, id: number, start: number
   player.append(loading)
   const p2 = part === 2
   let mod: StationModule
-  let quiz: typeof quizScene = quizScene
   try {
-    // Part 2 draws its own quiz (stones on moonlit water): loaded beside the station so Part 1 never carries it
-    const [m, q] = await Promise.all([loader(), p2 ? import('./part2/quiz') : null])
-    mod = m.default
-    if (q) quiz = q.quizScene2
+    mod = (await loader()).default
   } catch (e) {
     console.error(e)
     loading.textContent = L.error
     return null
   }
-  if (stale()) return null
+  // Back may already have restored the preceding URL while its hashchange
+  // is still queued. A late import must not replace that history entry.
+  if (stale() || location.hash !== requestedHash) return null
   loading.remove()
   addSources(mod.content.sources)
   if (!demo) progress.visit(id)
 
   // the last station of a part has no next one: 18's ensō leads over the bridge to Part 2, 39's to its exam and toolkit
-  const scenes: SceneDef[] = [...mod.scenes, quiz(id, mod.content.quiz), summaryScene(mod.content.summary, mapHref, next, next ? 0 : part)]
+  const scenes: SceneDef[] = [...mod.scenes, quizScene(id, mod.content.quiz, () => go(mod.scenes.length + 1)), summaryScene(meta.title, mod.content.summary, part, mapHref, next)]
   const explored = new Set<number>()
   const host = h('div', { class: 'scenes' })
-  const prevBtn = h('button', { class: 'rail-btn', type: 'button', 'aria-label': L.prevScene, onClick: () => go(cur - 1) }, icon('arrowL'))
-  const nextBtn = h('button', { class: 'rail-btn next', type: 'button', 'aria-label': L.nextScene, onClick: () => (cur === scenes.length - 1 && next ? (location.hash = `#/tram/${next.id}`) : go(cur + 1)) }, icon('arrowR'))
+  const prevBtn = h('button', { class: 'rail-btn', type: 'button', 'aria-label': L.prevScene, title: L.prevScene, onClick: () => go(cur - 1) }, icon('arrowL'))
+  const nextBtn = h('button', { class: 'rail-btn next', type: 'button', 'aria-label': L.nextScene, onClick: advance }, icon('arrowR'))
   const dots = scenes.map((sc, i) =>
     h('button', { class: `rail-dot${i === scenes.length - 2 ? ' is-quiz' : i === scenes.length - 1 ? ' is-end' : ''}`, type: 'button', 'aria-label': `${i + 1}. ${sc.label}`, title: sc.label, onClick: () => go(i) }))
-  const rail = h('nav', { class: 'rail', 'aria-label': L.sceneNav }, prevBtn, h('div', { class: 'rail-dots' }, ...dots), nextBtn)
+  const sceneCount = h('span', { class: 'rail-count' })
+  const sceneTitle = h('span', { class: 'rail-title visually-hidden' })
+  const caption = h('p', { class: 'rail-caption', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' }, sceneCount, sceneTitle)
+  const rail = h('nav', { class: 'rail station-controls', 'aria-label': L.sceneNav }, prevBtn, h('div', { class: 'rail-center' }, caption, h('div', { class: 'rail-dots' }, ...dots)), nextBtn)
   player.append(host, rail)
 
   let cur = -1 // the scene the rail points at (where the viewer is going)
+  let mounted = -1
   let curEl: HTMLElement | null = null // the scene actually mounted
   let curCleanup: (() => void) | null = null
   let leaving: Animation | null = null // the mounted scene is fading out; the swap then mounts whatever `cur` is by then
+  let entering: Animation | null = null
+  let exitDirection = 0
+  let pendingSwap: number | undefined
+  let departingFocus: HTMLElement | null = null
   let disposed = false
   let unwatch: (() => void) | null = null // auto-low watch on the mounted scene
-  const calm = prefs.calm
+  let atThreshold = start === 0 && !/^#\/tram\/\d+\/\d+/.test(requestedHash)
+  const syncAddress = () => {
+    const address = `#/tram/${id}/${cur + 1}`
+    if (location.hash !== address) history.replaceState(null, '', address)
+  }
 
-  // Old scene out → cleaned up → new scene mounted → in. Two heavy scenes (WebGL, physics, loops) never live together,
-  // and spamming ← → only mounts the last target. Transitions run on the compositor (WAAPI), so a heavy mount can't stutter them.
+  function advance() {
+    if (cur < scenes.length - 1) return go(cur + 1)
+    // Repeated presses during an exit must leave a chance to see the recap.
+    if (next && mounted === cur && !leaving && !entering) location.hash = `#/tram/${next.id}`
+  }
+
+  function stopTransitions() {
+    clearTimeout(pendingSwap)
+    pendingSwap = undefined
+    leaving?.cancel()
+    entering?.cancel()
+    leaving = entering = null
+  }
+
+  function reveal(el: HTMLElement, from: Keyframe, duration: number) {
+    const animation = el.animate([from, { opacity: 1, transform: 'none' }], {
+      duration, easing: 'cubic-bezier(.18,.69,.24,1)',
+    })
+    entering = animation
+    animation.onfinish = () => { if (entering === animation) entering = null }
+  }
+
+  function restoreFocus(el: HTMLElement) {
+    if (departingFocus && document.activeElement === document.body) {
+      const target = el.contains(departingFocus) ? departingFocus : el
+      target.focus({ preventScroll: true })
+    }
+    departingFocus = null
+  }
+
   function go(i: number) {
     i = Math.max(0, Math.min(scenes.length - 1, i))
-    if (i === cur) return
-    const dir = i > cur ? 1 : -1
+    if (disposed || i === cur) return
     cur = i
     sync()
-    history.replaceState(null, '', `#/tram/${id}/${i + 1}`)
-    if (leaving) return
-    if (!curEl || prefs.reduced) return swap(dir)
+    if (!atThreshold) syncAddress()
+    const dir = Math.sign(cur - mounted)
+    const focus = document.activeElement
+    if (focus instanceof HTMLElement && curEl?.contains(focus)) departingFocus = focus
+    if (!curEl || prefs.reduced) {
+      stopTransitions()
+      return swap()
+    }
+    // Requests going in the same direction share the running exit. Its callback
+    // mounts the most recent destination, including direct jumps using the index.
+    if (leaving && dir === exitDirection) return
     const el = curEl
+    const style = entering || leaving ? getComputedStyle(el) : null
+    const start = { opacity: style?.opacity ?? 1, transform: style?.transform ?? 'none' }
+    stopTransitions()
+    if (cur === mounted) {
+      // Reversing back to a live game keeps its selections, focus and timers.
+      el.inert = false
+      restoreFocus(el)
+      reveal(el, start, 135)
+      return
+    }
     el.inert = true
-    const from = getComputedStyle(el).opacity // may still be fading in
-    el.getAnimations().forEach((a) => a.cancel())
-    leaving = el.animate([{ opacity: from }, { opacity: 0, transform: calm ? 'translateY(-6px)' : `translateX(${-30 * dir}px)` }], {
-      duration: calm ? 160 : 320,
-      easing: 'cubic-bezier(0.55, 0.085, 0.68, 0.53)', // power2.in
-      fill: 'forwards',
+    exitDirection = dir
+    const distance = prefs.calm ? 10 : 24
+    const exit = el.animate([start, { opacity: 0, transform: `translateX(${-dir * distance}px)` }], {
+      duration: prefs.calm ? 110 : 145, easing: 'ease-in', fill: 'forwards',
     })
-    // Revert the old scene's gsap context OUTSIDE gsap's render loop: reverting inside a tween callback
-    // flags gsap as "reverting" mid-frame and rewinds the new scene's from() tweens (stones stuck invisible).
-    leaving.onfinish = () => void setTimeout(() => !disposed && swap(dir))
+    leaving = exit
+    exit.onfinish = () => {
+      // Mount outside the animation tick. An already-queued finish from a
+      // cancelled exit must never remove a newer live scene.
+      if (leaving !== exit || disposed) return
+      pendingSwap = window.setTimeout(() => { if (leaving === exit && !disposed) swap() }, 0)
+    }
   }
 
-  function swap(dir: number) {
-    leaving = null
-    const first = !curEl
+  function swap() {
+    const previous = mounted
+    stopTransitions()
+    if (curEl && previous === cur) {
+      curEl.inert = false
+      restoreFocus(curEl)
+      return
+    }
+    unwatch?.()
     curCleanup?.()
     curEl?.remove()
-    const { el, cleanup } = mountScene(cur)
+    mounted = cur
+    const { el, cleanup } = mountScene(mounted)
     curEl = el
     curCleanup = cleanup
-    unwatch?.()
+    restoreFocus(el)
     unwatch = watchScene(el)
-    if (first || prefs.reduced) return
-    // calm: ink settling into paper — a soft fade with a few pixels of drift; rich: the old feel, with a light 3 px blur
-    el.animate(
-      calm
-        ? [{ opacity: 0, transform: 'translateY(10px) scale(0.995)' }, { opacity: 1, transform: 'none' }]
-        : [{ opacity: 0, transform: `translateX(${50 * dir}px)`, filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0px)' }],
-      { duration: calm ? 420 : 900, easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)' }, // power3.out
-    )
+    if (previous < 0 || prefs.reduced) return
+    const distance = Math.sign(mounted - previous) * (prefs.calm ? 14 : 30)
+    reveal(el, { opacity: .18, transform: `translateX(${distance}px)` }, prefs.calm ? 185 : 255)
   }
 
+  const removeMotionListener = onMotionPreference(() => {
+    if (!prefs.reduced || (!leaving && !entering)) return
+    swap()
+  })
+
   function sync() {
+    sceneCount.textContent = `${cur + 1} / ${scenes.length}`
+    sceneTitle.textContent = scenes[cur].label
     dots.forEach((d, i) => {
       d.classList.toggle('on', i === cur)
       d.classList.toggle('seen', explored.has(i))
+      d.tabIndex = i === cur ? 0 : -1
       if (i === cur) d.setAttribute('aria-current', 'step')
       else d.removeAttribute('aria-current')
     })
     prevBtn.disabled = cur === 0
     nextBtn.disabled = cur === scenes.length - 1 && !next
     nextBtn.classList.toggle('ready', explored.has(cur))
-    nextBtn.setAttribute('aria-label', cur === scenes.length - 1 && next ? `${L.next}: ${next.title}` : L.nextScene)
+    nextBtn.title = cur === scenes.length - 1 && next ? `${L.next}: ${next.title}` : L.nextScene
+    nextBtn.setAttribute('aria-label', nextBtn.title)
   }
 
   function mountScene(i: number) {
     const art = h('div', { class: 'scene-art' })
     const foot = h('div', { class: 'scene-foot' })
-    const el = h('div', { class: 'scene', 'data-scene': i + 1, role: 'group', 'aria-label': scenes[i].label }, art, foot)
+    const el = h('div', { class: p2 && i < mod.scenes.length ? 'scene moon-landscape' : 'scene', 'data-station': id, 'data-scene': i + 1, role: 'group', tabindex: '-1', 'aria-label': scenes[i].label }, art, foot)
     host.append(el)
     const cleanups: (() => void)[] = []
+    let active = true
+    const promptTimers = new Set<ReturnType<typeof setTimeout>>()
     const gctx = gsap.context(() => {}, el)
     let promptEl: HTMLElement | null = null
     let promptText = '' // Part 2: the step's instruction, said again when the viewer stalls
     let insightEl: HTMLElement | null = null
+    let insightObserver: ResizeObserver | null = null
+    let closeReader: (() => void) | undefined
+    cleanups.push(() => { insightObserver?.disconnect(); closeReader?.() })
 
     const hidePrompt = () => {
       if (!promptEl) return
       const p = promptEl
       promptEl = null
       p.classList.add('out')
-      setTimeout(() => p.remove(), 500)
+      const timer = setTimeout(() => { p.remove(); promptTimers.delete(timer) }, 500)
+      promptTimers.add(timer)
     }
     if (!p2) {
-      // Part 1: the pill fades on the first touch or key. Part 2 keeps it until the scene is done (audit G, H5)
-      art.addEventListener('pointerdown', hidePrompt)
-      el.addEventListener('keydown', (e) => !['ArrowLeft', 'ArrowRight', 'Tab'].includes(e.key) && hidePrompt())
+      // The prompt occupies room below the artwork. Collapsing it on pointerdown
+      // would move the control before click, or shift the coordinates during a drag.
+      art.addEventListener('click', hidePrompt)
+      el.addEventListener('keyup', (e) => !['ArrowLeft', 'ArrowRight', 'Tab'].includes(e.key) && hidePrompt())
     }
 
     const markExplored = () => {
@@ -197,7 +277,7 @@ export async function renderStation(root: HTMLElement, id: number, start: number
     const wide = p2 ? matchMedia(ZONES_MQ) : null
     const placeInsight = () => {
       if (!insightEl) return
-      if (zone && wide?.matches) {
+      if (zone && wide?.matches && !insightEl.querySelector('.insight-detail')) {
         zoneEl ??= h('div', { class: 'scene-zone' })
         zoneEl.dataset.z = zone
         if (!zoneEl.isConnected) art.append(zoneEl)
@@ -207,34 +287,56 @@ export async function renderStation(root: HTMLElement, id: number, start: number
         zoneEl?.remove()
       }
     }
+    const clearInsight = () => {
+      closeReader?.()
+      closeReader = undefined
+      insightObserver?.disconnect()
+      insightObserver = null
+      insightEl?.remove()
+      insightEl = null
+      zoneEl?.remove()
+    }
     if (wide) {
       wide.addEventListener('change', placeInsight)
       cleanups.push(() => wide.removeEventListener('change', placeInsight))
     }
 
     const ctx: SceneCtx = {
-      reduced: prefs.reduced,
+      get reduced() { return prefs.reduced },
       quality: prefs.quality,
       art,
       el,
       prompt(text, tone) {
+        if (!active) return
         if (p2 && promptEl) {
-          // the next step: swap the words in place (no pill popping out and back in)
+          // Keep the current reading position as the next step replaces the instruction.
           promptEl.lastChild!.textContent = text
           if (tone) promptEl.dataset.tone = tone
           else delete promptEl.dataset.tone
           if (!prefs.reduced) promptEl.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' })
         } else {
           promptEl?.remove()
-          promptEl = h('p', { class: 'scene-prompt', role: 'status', 'data-tone': tone ?? null }, h('span', { class: 'prompt-dot', 'aria-hidden': 'true' }), p2 ? h('span', null, text) : text)
+          promptEl = h('p', { class: 'scene-prompt', role: 'status', 'data-tone': tone ?? null }, h('span', null, text))
           foot.append(promptEl)
         }
         if (tone !== 'wrong') promptText = text
       },
-      insight(f: Fact | string, detail?: Detail) {
+      insight(f: Fact | string, detail?: Detail, explored = true) {
+        if (!active) return h('div')
         hidePrompt()
-        insightEl?.remove()
+        clearInsight()
         const box = h('div', { class: 'scene-insight', 'aria-live': 'polite' }, fact(f, 'p', 'insight-text'))
+        if (p2) {
+          const text = box.querySelector<HTMLElement>('.insight-text')!
+          const hint = h('span', { class: 'insight-scroll-hint', hidden: true }, L.scrollToRead)
+          box.append(hint)
+          insightObserver = new ResizeObserver(() => {
+            const scrollable = box.parentElement !== foot && text.scrollHeight > text.clientHeight + 2
+            text.tabIndex = scrollable ? 0 : -1
+            hint.hidden = !scrollable
+          })
+          insightObserver.observe(text)
+        }
         const lines = (Array.isArray(detail) ? detail : [detail]).filter((d): d is Fact | string => !!d)
         if (lines.length) {
           const more = lines.length === 1 ? fact(lines[0], 'p', 'insight-detail') : h('div', { class: 'insight-detail' }, ...lines.map((d) => fact(d, 'p')))
@@ -251,13 +353,20 @@ export async function renderStation(root: HTMLElement, id: number, start: number
         foot.prepend(box)
         insightEl = box
         placeInsight()
+        if (p2) closeReader = insightReader(box, foot, () => [
+          fact(f, 'p', 'insight-reader-lead'), ...lines.map(line => fact(line, 'p', 'insight-reader-detail'))
+        ])
         if (!prefs.reduced) {
-          gctx.add(() => gsap.fromTo(box, { clipPath: 'inset(0 100% 0 0)', opacity: 0.2 }, { clipPath: 'inset(0 -2% 0 0)', opacity: 1, duration: 1.4, ease: 'power2.out', clearProps: 'clipPath' }))
+          gctx.add(() => p2
+            ? gsap.fromTo(box, { opacity: 0.3 }, { opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'opacity' })
+            : gsap.fromTo(box, { clipPath: 'inset(0 100% 0 0)', opacity: 0.2 }, { clipPath: 'inset(0 -2% 0 0)', opacity: 1, duration: 1.4, ease: 'power2.out', clearProps: 'clipPath' }))
         }
-        markExplored()
+        if (explored) markExplored()
         return box
       },
+      clearInsight,
       complete() {
+        if (!active) return
         if (p2) hidePrompt()
         markExplored()
       },
@@ -269,8 +378,8 @@ export async function renderStation(root: HTMLElement, id: number, start: number
       fact,
       tag,
       chime,
-      anim: (fn) => void gctx.add(fn),
-      onCleanup: (fn) => void cleanups.push(fn),
+      anim: (fn) => { if (active) gctx.add(fn) },
+      onCleanup: (fn) => { if (active) cleanups.push(fn); else fn() },
     }
     gctx.add(() => {
       try {
@@ -284,6 +393,11 @@ export async function renderStation(root: HTMLElement, id: number, start: number
     return {
       el,
       cleanup: () => {
+        stopCue()
+        active = false
+        promptTimers.forEach(clearTimeout)
+        promptTimers.clear()
+        el.getAnimations({ subtree: true }).forEach((a) => a.cancel())
         cleanups.reverse().forEach((f) => {
           try {
             f()
@@ -297,19 +411,38 @@ export async function renderStation(root: HTMLElement, id: number, start: number
   }
 
   const onKey = (e: KeyboardEvent) => {
-    if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return
-    if ((e.target as Element).closest?.(TYPING)) return
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') (e.preventDefault(), nextBtn.click())
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') (e.preventDefault(), go(cur - 1))
+    if (atThreshold || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
+    const target = e.target instanceof Element ? e.target : null
+    if (target?.closest(TYPING + ', .src, .src-pop, .settings') || document.querySelector('.src.open')) return
+    const atIndex = target?.closest('.rail-dot') != null
+    if (atIndex && (e.key === 'Home' || e.key === 'End')) {
+      e.preventDefault()
+      go(e.key === 'Home' ? 0 : scenes.length - 1)
+      dots[cur].focus({ preventScroll: true })
+      return
+    }
+    if (!['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key)) return
+    e.preventDefault()
+    if (e.repeat) return
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') advance()
+    else go(cur - 1)
+    if (atIndex) dots[cur].focus({ preventScroll: true })
   }
   addEventListener('keydown', onKey)
 
-  go(Math.min(start, scenes.length - 1))
-  const chapterCleanup = start === 0 ? chapter(player, displayNo(id), meta.title, mod.content.kicker, calm) : null
+  const first = Math.min(start, scenes.length - 1)
+  const chapterCleanup = atThreshold ? stationThreshold(player, id, meta.garden.name, displayNo(id), meta.title, mod.content.kicker, () => {
+    atThreshold = false
+    go(first)
+  }) : null
+  // Mount floating controls and animations when the visitor enters. Numbered
+  // deep links still open the requested scene directly.
+  if (!chapterCleanup) go(first)
 
   return () => {
     disposed = true
-    leaving?.cancel()
+    removeMotionListener()
+    stopTransitions()
     unwatch?.()
     removeEventListener('keydown', onKey)
     chapterCleanup?.()
@@ -318,70 +451,27 @@ export async function renderStation(root: HTMLElement, id: number, start: number
   }
 }
 
-/** Opening card: big station number + title + one metaphor line, dissolves into the first scene. */
-function chapter(player: HTMLElement, no: string, title: string, kicker: string, calm: boolean) {
-  const card = h('div', { class: 'chapter', role: 'presentation' },
-    h('p', { class: 'chapter-num' }, no),
-    h('h1', { class: 'chapter-title', tabindex: '-1' }, title),
-    h('p', { class: 'chapter-kicker' }, kicker))
-  player.append(card)
-  ;(card.querySelector('h1') as HTMLElement).focus({ preventScroll: true })
-  let done = false
-  const close = () => {
-    if (done) return
-    done = true
-    clearTimeout(timer)
-    removeEventListener('keydown', close, true)
-    if (prefs.reduced) card.remove()
-    else if (calm) gsap.to(card, { opacity: 0, y: -8, duration: 0.6, ease: 'power2.inOut', onComplete: () => card.remove() })
-    else gsap.to(card, { opacity: 0, filter: 'blur(10px)', scale: 1.02, duration: 0.9, ease: 'power2.inOut', onComplete: () => card.remove() })
-  }
-  if (!prefs.reduced) gsap.from(card.children, { opacity: 0, y: 16, ...(calm ? {} : { filter: 'blur(6px)' }), stagger: 0.18, duration: 1.2, ease: 'power3.out' })
-  const timer = setTimeout(close, 2800)
-  card.addEventListener('pointerdown', close)
-  addEventListener('keydown', close, true)
-  return () => {
-    clearTimeout(timer)
-    removeEventListener('keydown', close, true)
-    card.remove()
-  }
-}
-
-/** Last scene: an ensō is brushed, the one sentence to remember appears inside, then onward. end: the part this station closes (0 = not the last). */
-function summaryScene(text: string, mapHref: string, next?: (typeof ALL_STATIONS)[number], end = 0): SceneDef {
+/** The final thought and its destinations sit together on the shore. */
+function summaryScene(title: string, text: string, part: number, mapHref: string, next?: (typeof ALL_STATIONS)[number]): SceneDef {
   return {
     label: L.summaryEyebrow,
     mount(ctx) {
-      const b = ensoBrush(text.length % 7)
-      const mid = `enso-m-${Math.round(performance.now())}`
-      const reveal = s('path', { d: b.spine, fill: 'none', stroke: '#fff', 'stroke-width': 40, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': ctx.reduced ? 0 : 1 })
-      const enso = s('svg', { class: 'enso', viewBox: '0 0 200 200', 'aria-hidden': 'true' },
-        s('defs', null, s('mask', { id: mid, maskUnits: 'userSpaceOnUse', x: -20, y: -20, width: 240, height: 240 }, reveal)),
-        s('g', { mask: `url(#${mid})` },
-          s('path', { class: 'enso-bleed', d: b.body, filter: 'url(#ink-wash)' }),
-          s('path', { class: 'enso-body', d: b.body, filter: 'url(#ink-rough)' }),
-          ...b.streaks.map((d) => s('path', { class: 'enso-hair', d }))),
-        // the painter's red seal (hanko), stamped beside the ensō — a small carved square, not a dot on the stroke
-        s('g', { class: 'enso-seal', transform: 'translate(176 174) rotate(-5)' },
-          s('rect', { class: 'enso-seal-ink', x: -8, y: -10, width: 16, height: 20, rx: 1.4, filter: 'url(#ink-rough)' }),
-          s('path', { class: 'enso-seal-cut', d: 'M-1.2-5.6a4.3 4.3 0 1 0 4.6 2.2' }),
-          s('path', { class: 'enso-seal-cut', d: 'M-4 3.6h8M-2.6 6.4h5.2' })))
-      const textEl = h('p', { class: 'summary-text' }, text)
+      const destination = next ? `#/tram/${next.id}` : part === 1 ? PARTS[1].route : '#/do-nghe'
+      const nextLabel = next ? `${L.next} · ${next.title}` : part === 1 ? L.toPartTwo : L.openToolkit
       const actions = h('div', { class: 'summary-actions' },
-        next ? h('a', { class: 'btn primary', href: `#/tram/${next.id}` }, `${L.next}: ${next.title}`, icon('arrowR', 'icon sm')) : null,
-        end === 1 ? h('a', { class: 'btn primary', href: PARTS[1].route }, L.toPartTwo, icon('arrowR', 'icon sm')) : null,
-        end === 2 ? h('a', { class: 'btn primary', href: '#/bai-thi-trang' }, L.examTwo, icon('arrowR', 'icon sm')) : null,
-        end === 2 ? h('a', { class: 'btn ghost', href: '#/do-nghe' }, L.openToolkit) : null,
-        h('a', { class: 'btn ghost', href: mapHref }, L.backToMap))
-      ctx.art.append(h('div', { class: 'summary' }, h('div', { class: 'summary-in' }, h('p', { class: 'summary-label' }, L.summaryEyebrow), h('div', { class: 'summary-ring' }, enso, textEl), actions)))
+        h('a', { class: 'lesson-primary', href: destination }, nextLabel, icon('arrowR', 'icon sm')),
+        !next && part === 2 ? h('a', { class: 'lesson-link', href: '#/bai-thi-trang' }, L.examTwo) : null,
+        h('a', { class: 'lesson-link', href: mapHref }, L.backToMap))
+      const copy = h('div', { class: 'recap-reading' },
+        h('div', { class: 'lesson-kicker recap-kicker' },
+          h('span', null, L.summaryEyebrow),
+          h('span', { class: 'lesson-kicker-break', 'aria-hidden': 'true' }), h('h2', { class: 'recap-title' }, title)),
+        h('p', { class: 'summary-text' }, text), actions)
+      const length = text.length > 200 ? 'long' : text.length > 95 ? 'medium' : 'short'
+      mountLessonPage(ctx, h('div', { class: 'lesson-page recap-sheet summary', 'data-length': length }, copy), 'recap')
       ctx.complete()
-      ctx.onCleanup(whenIdle(() => prefetchStation(next?.id))) // the next station is the likely click
-      if (!ctx.reduced) {
-        gsap.to(reveal, { attr: { 'stroke-dashoffset': 0 }, duration: 2.4, ease: 'power2.inOut', delay: 0.2 })
-        gsap.from(enso.querySelector('.enso-seal'), { scale: 1.35, opacity: 0, transformOrigin: '50% 50%', duration: 0.45, delay: 2.5, ease: 'power3.in' })
-        gsap.from(textEl, { opacity: 0, filter: 'blur(6px)', duration: 1.4, delay: 1.1 })
-        gsap.from(actions, { opacity: 0, y: 10, duration: 1, delay: 1.8 })
-      }
+      chime('finish')
+      ctx.onCleanup(whenIdle(() => prefetchStation(next?.id)))
     },
   }
 }

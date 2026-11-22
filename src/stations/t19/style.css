@@ -999,9 +999,11 @@
 }
 .t19t-moon.snap { transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1); }
 .t19t-moon:focus-visible { box-shadow: 0 0 0 2px var(--vermilion); }
-.t19t-disc { width: 100%; height: 100%; overflow: visible; display: block; }
+.t19t-disc { width: 100%; height: 100%; overflow: visible; display: block; pointer-events: none; }
 .t19t-words {
   position: absolute;
+  z-index: 2;
+  pointer-events: none;
   left: clamp(16px, 4vw, 56px);
   top: clamp(8px, 3vh, 28px);
   width: min(26rem, 34%);
@@ -1022,6 +1024,7 @@
   text-shadow: 0 0 10px var(--paper), 0 0 10px var(--paper);
 }
 .t19t-card .p2-eyebrow { color: var(--ink-2); }
+.t19t-words :is(.src-btn, .cmark-btn, a) { pointer-events: auto; }
 /* today, read: the fact steps back for the insight (one block of words at a time) */
 .t19t-card.yield {
   opacity: 0;
@@ -1059,6 +1062,8 @@
   color: var(--ink-2);
 }
 .t19t.today .t19t-fore { opacity: 1; }
+/* the words stay click-through to the moon's water, but the forecast's mark and source must take a tap */
+.t19t.today .t19t-fore .src { pointer-events: auto; }
 .t19t.tall .t19t-fore { translate: -100% 0; width: min(9rem, 40vw); text-align: right; font-size: 0.8rem; }
 /* wide: the reading is a small label beside the stone that just rose (placed by JS), not a block in the corner */
 .t19t:not(.tall) .t19t-words {
@@ -1093,7 +1098,42 @@
 /* lit: the note lies on the open sea right of the crags that stay, clear of their "checked" lines; tall: the crags' names
    step back so the note above them reads alone */
 .t19p:not(.tall) .t19p-none.p2s3-label { translate: 170px 80px; }
-.t19p.tall.only .t19p-tag.p2s3-label { opacity: 0 !important; }
+.t19p-index { position: absolute; z-index: 3; left: 16px; right: 16px; top: 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.t19p-index-item { border: 0; border-bottom: 1px solid var(--ink-3); padding: 5px 0; background: var(--paper); color: var(--ink); font: 500 0.875rem/1.3 var(--sans); cursor: pointer; }
+.t19p-index-item[hidden] { display: none; }
+.t19p.reading .t19p-index { visibility: hidden; }
+.t19p-note { position: absolute; top: 22%; right: 10%; margin: 0; width: min(25rem, 38%); max-width: none; padding: 8px 12px; background: color-mix(in srgb, var(--paper) 92%, transparent); font-size: 1rem; line-height: 1.45; }
+.t19p.tall .t19p-note { left: 16px; right: 16px; top: 66px; width: auto; }
+.t19p.reading .t19p-note { visibility: hidden; }
+.t19g-tag-name { position: absolute; top: 100%; left: 50%; translate: -50% 6px; white-space: nowrap; font: 500 0.875rem/1.3 var(--sans); color: var(--ink); text-shadow: 0 0 5px var(--paper); }
+.t19s-read { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.t19s.tall .t19s-strip { margin-top: 0; padding: 8px 12px; }
+.t19s-read:focus-visible { outline: 1px solid var(--vermilion); outline-offset: 2px; }
+.t19s-read-more { position: absolute; right: 8px; bottom: 0; z-index: 2; pointer-events: auto; border: 0; border-bottom: 1px solid var(--vermilion); background: var(--paper); color: var(--vermilion); font: 400 0.875rem/1.4 var(--sans); min-height: 32px; padding: 5px 8px; }
+.t19s-read-more[hidden] { display: none; }
+.t19s-claim { margin: 0 0 6px; font: 500 1rem/1.45 var(--serif); color: var(--ink); }
+.t19s.tall .t19s-q { font-size: 1rem; line-height: 1.45; }
 /* the stepping stones' thin front edge, darker than their tops */
 .t19g-step-edge { fill: color-mix(in srgb, var(--rock-lo) 80%, var(--umbra)); }
 .t19g-step-sh { opacity: 0.55; }
+
+/* The explanatory note shares the scrollable reading area; it must not spill into the scene insight. */
+.t19s-read > .t19s-note { flex: 0 0 auto; margin: 0; padding: 10px 12px; background: var(--paper); font: 400 .875rem/1.5 var(--sans); color: var(--ink-2); }
+.t19s-read > .t19s-strip { flex: 0 0 auto; }
+
+.t19t.tall.today .t19t-fore { top: 6px; left: 16px; right: 16px; width: auto; max-height: 130px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; pointer-events: auto; transform: none !important; translate: none; text-align: left; background: color-mix(in srgb, var(--paper) 94%, transparent); padding: 8px 10px; font: 400 .875rem/1.45 var(--serif); }
+.t19t.tall.today .t19t-words { display: none; }
+
+.t19t-fore[data-scroll-hint]::before { content: attr(data-scroll-hint); display: block; position: sticky; top: -8px; background: var(--paper); text-align: right; font: 500 .75rem/1.4 var(--sans); }
+
+.t19p:not(.tall) .t19p-rub { position: absolute; z-index: 5; right: 24px; top: 24px; width: min(420px, 42%); max-height: calc(100% - 48px); display: flex; flex-direction: column; }
+.t19p:not(.tall) .t19p-rub[hidden] { display: none; }
+.t19p:not(.tall) .t19p-rub-sheet { min-height: 0; max-height: 100%; }
+.t19p-rub-sheet { overscroll-behavior: contain; touch-action: pan-y; }
+.t19p-rub-sheet[data-scroll-hint]::before { content: attr(data-scroll-hint); display: block; position: sticky; top: -16px; z-index: 4; margin: 0 28px 8px 0; background: var(--card); color: var(--ink-2); font: 500 .75rem/1.5 var(--sans); }
+.t19t:not(.tall).today .t19t-fore { left: auto; top: 24px; right: 24px; width: min(320px, 28%); max-height: 210px; overflow-y: auto; transform: none !important; translate: none; padding: 10px 12px; background: color-mix(in srgb, var(--paper) 94%, transparent); font-size: .95rem; line-height: 1.45; text-align: left; pointer-events: auto; }
+
+/* The reading cue occupies its own row below the scrollport. */
+.t19s .t19s-side { display: flex; flex-direction: column; align-items: stretch; }
+.t19s .t19s-read { flex: 1 1 auto; min-height: 0; }
+.t19s .t19s-read-more { position: static; align-self: flex-end; flex: none; }

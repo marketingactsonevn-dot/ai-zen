@@ -131,9 +131,10 @@
         "kind": "illustration"
       },
       "windowFact": {
-        "text": "GPT-6 Astra (OpenAI, 03/09/2026) nhận khoảng 1 triệu token ngữ cảnh.",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Theo tài liệu API, GPT-6.2 Astra có cửa sổ ngữ cảnh 1.050.000 token.",
+        "asOf": "2026-11-21",
+        "source": "t04-astra",
+        "kind": "fact"
       },
       "insight": "Ngữ cảnh (context window) là “trí nhớ làm việc” của AI: đầy thì phần cũ nhất rơi ra, AI không còn thấy.",
       "detail": {
@@ -168,9 +169,10 @@
         "source": "t04-openai-pricing"
       },
       "detail": {
-        "text": "Ở nhiều dịch vụ, token AI viết ra đắt hơn token gửi vào. Thói quen tốt: hỏi gọn, chỉ dán phần tài liệu cần.",
-        "asOf": "2026-10-12",
-        "source": "t04-openai-pricing"
+        "text": "Hãng có thể tính riêng token đầu vào, đầu vào được lưu đệm và đầu ra. Hãy tra đúng model, nhóm giá và đơn vị một triệu token trước khi dự toán.",
+        "asOf": "2026-11-21",
+        "source": "t04-openai-pricing",
+        "kind": "fact"
       }
     }
   },
@@ -201,10 +203,14 @@
       "note": "Cùng một nội dung dịch sang các ngôn ngữ khác nhau có thể cần số token chênh lệch nhiều lần."
     },
     "t04-openai-pricing": {
-      "title": "API Pricing",
+      "title": "API pricing",
       "publisher": "OpenAI",
-      "url": "https://openai.com/api/pricing/",
-      "note": "Giá niêm yết theo số token đầu vào và đầu ra (trên 1 triệu token). Các hãng khác tính theo cách tương tự."
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    "t04-astra": {
+      "title": "GPT-6.2 Astra · context window",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "publisher": "OpenAI"
     }
   }
 }

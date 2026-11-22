@@ -2,7 +2,7 @@ import { load, save } from './store'
 
 type P = { visited: number[]; passed: number[]; hints: string[] }
 
-const raw = load<Partial<P>>('progress', {})
+const raw = load<Partial<P> | null>('progress', {}) ?? {}
 const nums = (a: unknown) => (Array.isArray(a) ? a.filter((x): x is number => Number.isInteger(x)) : [])
 const p: P = {
   visited: nums(raw.visited),

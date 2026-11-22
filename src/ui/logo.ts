@@ -49,7 +49,7 @@ export const COMPANIES = COMPANY_DATA.companies
 const byId = new Map(COMPANIES.map((c) => [c.id, c]))
 export const company = (id: string): Company | undefined => byId.get(id)
 
-// ───────── Logo manifest (public/logos/logos.json, written by `npm run logos`) ─────────
+// ───────── Logo manifest (public/logos/logos.json) ─────────
 export interface LogoItem {
   name: string
   /** the icon's own title in simple-icons (may differ from the company name, e.g. "Alibaba Cloud") */
@@ -76,10 +76,11 @@ export interface LogoManifest {
 }
 
 let manifest: Promise<LogoManifest | null> | undefined
+const offlineLogos = __OFFLINE_LOGOS__
 
 /** Fetched once (relative URL, works under Vite base './'). Resolves null on failure → stones show names. */
 export function loadLogos(): Promise<LogoManifest | null> {
-  return (manifest ??= fetch('logos/logos.json')
+  return (manifest ??= offlineLogos ? Promise.resolve(offlineLogos.manifest) : fetch('logos/logos.json')
     .then((r) => (r.ok ? (r.json() as Promise<LogoManifest>) : null))
     .catch(() => null))
 }
@@ -129,7 +130,7 @@ export function logoStone(id: string, { size = 72, decorative = false, float = t
     const item = m?.items[id]
     if (!item) return showName()
     // Absolute URL set directly (not via a custom property, where relative url() resolves inconsistently).
-    const url = new URL(`logos/${item.file}`, document.baseURI).href
+    const url = offlineLogos?.assets[item.file] ?? new URL(`logos/${item.file}`, document.baseURI).href
     const mark = h('span', {
       class: 'ls-mark',
       role: decorative ? null : 'img',

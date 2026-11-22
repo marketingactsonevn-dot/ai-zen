@@ -1,0 +1,11 @@
+{
+  "play": "Play sample",
+  "replay": "Replay",
+  "stop": "Stop",
+  "enable": "Enable sound and play",
+  "playing": "Playing",
+  "unavailable": "The sample could not load. Select Replay to try again.",
+  "voiceCredit": "An AI Zen demonstration using the Linh (Vietnamese) and Samantha (English) synthetic voices.",
+  "musicCredit": "Illustrative music composed for this AI Zen lesson.",
+  "muteHint": "Enable sound in Preferences to use the game bell."
+}

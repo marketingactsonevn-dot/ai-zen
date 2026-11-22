@@ -72,3 +72,21 @@
 /* one vermilion focus at a time: the other things to look at breathe a faint ink ring */
 .t31r3-dot.faint > i { background: transparent; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
 .t31r3-dot.faint > i::after { border-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+/* the walk-round shortcut: a small paper button at the island's right corner, above the stage and its hit proxies */
+.t31r3-turn {
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  bottom: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink);
+  font: 400 14px/1 var(--sans, sans-serif);
+  cursor: pointer;
+}
+.t31r3-turn:hover, .t31r3-turn:focus-visible { border-color: var(--ink-3); }
+.t31r3-done .t31r3-turn { display: none; }
+@media (max-width: 640px) { .t31r3-turn { bottom: 44px; right: 10px; } }

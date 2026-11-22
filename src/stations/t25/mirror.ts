@@ -212,6 +212,8 @@ function cylinder(a: Pt, b: Pt, w: number, seed: number, nodes: number[], cut: '
  * words). Where human writing comes from is carved small on the rim.
  */
 export function mirrorScene(ctx: SceneCtx) {
+  ctx.el.classList.add('t25-mirror-scene')
+  ctx.textZone(null)
   const live = !ctx.reduced && ctx.quality !== 'low'
   let G: { W: number; H: number; cx: number; cy: number; R: number; land: boolean; user: Pt } | null = null
   let stirred = false // the water is moving (stir → slow → heal)
@@ -239,9 +241,9 @@ export function mirrorScene(ctx: SceneCtx) {
     s('svg', { class: 't25m-ladle-art', viewBox: '-100 -30 200 60', 'aria-hidden': 'true' }), cup, h('span', { class: 't25m-ladle-word' }, K.stir))
   const arcWord = s('text', { class: 't25m-arcword' })
   const srcWord = s('text', { class: 't25m-arcsrc' })
-  refl.append(ai)
-  const root = frame(ctx, 't25m', K.art, [K.insight], layout)
-  root.append(ground, art, water, canvas, rim, user, ladle, h('p', { class: 'visually-hidden' }, `${K.fragmentsLabel}: ${K.fragments.join(', ')}`))
+  const root = frame(ctx, 't25m', K.art, [], layout)
+  const reading = h('details', { class: 't25m-reading' }, h('summary', null, K.readingLabel), h('p', null, K.fragments.join(' · ')))
+  root.append(ground, art, water, canvas, rim, ai, user, ladle, reading)
   ctx.prompt(K.prompt)
   // the ground's colours; a theme change repaints it in one pass
   tokens(GROUND, ctx, (c) => {
@@ -353,7 +355,6 @@ export function mirrorScene(ctx: SceneCtx) {
     }
     if (phase !== 'idle' && G) {
       pt += dt
-      const R = G.R
       if (phase === 'stir' || phase === 'slow') {
         const u = phase === 'stir' ? Math.min(1, pt / STIR) : 1
         const speed = phase === 'stir' ? 0.4 + u * 2.6 : Math.max(0, 3 - pt * 1.4) // rad/s at the rim
@@ -368,8 +369,11 @@ export function mirrorScene(ctx: SceneCtx) {
           }
         }
         if (phase === 'stir') {
-          ladleA += dt * (1 + u * 3)
-          ladle.style.transform = `translate(${f1(Math.cos(ladleA) * R * 0.35)}px, ${f1(Math.sin(ladleA) * R * 0.35 * TILT)}px) rotate(${f1((ladleA * 180) / Math.PI)}deg)`
+          // The cup traces a small circle inside the water. Rotate gently about the cup,
+          // so the handle stays on the near/right rim instead of spinning end over end.
+          ladleA += dt * (1.3 + u * 1.4)
+          const radius = G.R * 0.18
+          ladle.style.transform = `translate(${f1((Math.cos(ladleA) - 1) * radius)}px, ${f1(Math.sin(ladleA) * radius * TILT)}px) rotate(${f1(Math.sin(ladleA) * 10)}deg)`
           rings(u)
         }
         draw(0, 0)
@@ -377,6 +381,7 @@ export function mirrorScene(ctx: SceneCtx) {
           phase = 'slow'
           pt = 0
           ;[...frags].sort((p, q) => p.r - q.r).forEach((f, i) => (f.fr = funnelR(i, frags.length)))
+          root.classList.remove('turning')
           ladle.style.transform = ''
           root.classList.add('frozen') // the rim's words come up as the water slows
         } else if (phase === 'slow' && pt >= SLOW) {
@@ -466,6 +471,8 @@ export function mirrorScene(ctx: SceneCtx) {
     }
     phase = 'stir'
     pt = 0
+    ladleA = 0
+    root.classList.add('turning')
     loop.start()
   }
   ladle.addEventListener('click', stir)
@@ -544,19 +551,17 @@ export function mirrorScene(ctx: SceneCtx) {
     const box = { left: `${f1(cx - R)}px`, top: `${f1(cy - R * TILT)}px`, width: `${f1(R * 2)}px`, height: `${f1(R * 2 * TILT)}px` }
     Object.assign(water.style, box)
     Object.assign(canvas.style, box)
+    Object.assign(ai.style, { left: `${f1(cx - R * .75)}px`, top: `${f1(cy - R * .37)}px`, width: `${f1(R * 1.5)}px` })
+    Object.assign(user.style, { left: `${f1(cx - uw / 2)}px`, top: `${f1(userTop + R * .26)}px`, width: `${f1(uw)}px` })
     dpr = Math.min(1.5, devicePixelRatio || 1)
     cw = R * 2
     chh = R * 2 * TILT
     canvas.width = Math.round(cw * dpr)
     canvas.height = Math.round(chh * dpr)
-    // the answer floats over the reflection's centre (phone: wider and higher, clear of the user's line)
-    const aw = R * (land ? 1.25 : 1.5)
-    Object.assign(ai.style, { width: `${f1(aw)}px`, left: `${f1(R - aw / 2)}px`, top: `${f1(R * TILT - R * (land ? 0.05 : 0.3))}px` })
-    Object.assign(user.style, { left: `${f1(cx - uw / 2)}px`, width: `${f1(uw)}px`, top: `${f1(userTop)}px` })
-    // the ladle rests across the rim on the right (phone: across the near rim), its cup over the stone's lip
-    Object.assign(ladle.style, land
-      ? { left: `${f1(cx + R * 0.8)}px`, top: `${f1(cy + R * TILT * 0.12)}px`, width: `${f1(R * 1.12)}px`, height: `${f1(R * 0.36)}px` }
-      : { left: `${f1(cx + R * 0.02)}px`, top: `${f1(cy + R * TILT * 1.02)}px`, width: `${f1(R * 1.2)}px`, height: `${f1(R * 0.4)}px` })
+    // Mirror the artwork: cup at 13% of the button, handle extending right over the rim.
+    // Its resting cup centre is already inside the water; stirring never leaves the basin.
+    const ladleW = R * 1.2, ladleH = ladleW * 0.3
+    Object.assign(ladle.style, { left: `${f1(cx + R * 0.58 - ladleW * 0.13)}px`, top: `${f1(cy + R * 0.13 - ladleH * 0.4)}px`, width: `${f1(ladleW)}px`, height: `${f1(ladleH)}px` })
     job?.cancel()
     job = sliced(paint(cx, cy, R, land, W, Hraw), { sync: ctx.reduced || !first })
     first = false

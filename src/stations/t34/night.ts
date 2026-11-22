@@ -1,14 +1,14 @@
 import './night.css'
 import { h, s } from '../../core/dom'
 import { L, type Fact } from '../../core/content'
-import { blob, clamp, curve, p2Defs, rng, stroke, type Pt } from '../../ui/part2/ink'
+import { blob, curve, p2Defs, rng, stroke, type Pt } from '../../ui/part2/ink'
 import { paperLantern, water } from '../../ui/part2/paint'
 import { findTakeaway, takeaway } from '../../ui/part2/takeaway'
 import type { SceneCtx } from '../types'
 
 /**
  * Garden 12 (stations 34–36) painting kit on top of ui/part2/paint.ts: brushed wood (planks, posts, beams), lanterns
- * in several ink tones, pebbles, a workshop door, a hanging lamp. Static SVG, colours are tokens (night.css).
+ * and pebbles in several ink tones. Static SVG, colours are tokens (night.css).
  */
 export const F = (x: unknown) => x as Fact
 export const f1 = (n: number) => (Math.round(n * 10) / 10).toString()
@@ -102,48 +102,6 @@ export function pebble(x: number, y: number, rx: number, seed: number, ry = rx *
     ink(stroke(curve([x - rx * 0.6, y - ry * 0.95], [x - rx * 0.1, y - ry * 1.38], [x + rx * 0.45, y - ry * 1.05], 6), Math.max(0.8, rx * 0.12), 0.3, 0.3, 0.1), 'g12-rim'))
 }
 
-/** A lamp hanging from a cord at (x, y0): its pool of light falls on a surface at `floor` (if given). */
-export function hangingLamp(x: number, y0: number, cord: number, r: number, seed: number, floor?: [number, number]): SVGGElement {
-  gdefs()
-  return s('g', { class: 'g12-hang' },
-    floor ? s('ellipse', { class: 'g12-pool', cx: f1(x), cy: f1(floor[0]), rx: f1(floor[1]), ry: f1(floor[1] * 0.3), fill: 'url(#g12-pool)' }) : null,
-    paperLantern(x, y0, r, seed, cord))
-}
-
-/**
- * A workshop doorway (x, y = bottom-left, w × h): a brushed frame and lintel under a small eave, a shoji leaf slid
- * aside and the opening — `open` shows the night outside (moonlight on the floor), else a warm lamp-lit room.
- */
-export function doorway(x: number, y: number, w: number, hh: number, seed: number, open = true): SVGGElement {
-  gdefs()
-  const r = rng(seed)
-  const t = Math.max(3, w * 0.09)
-  const frame = [
-    wood([x, y], [x, y - hh], t, seed),
-    wood([x + w, y], [x + w, y - hh], t, seed + 1),
-    wood([x - t * 1.2, y - hh], [x + w + t * 1.2, y - hh - t * 0.2], t * 1.1, seed + 2),
-  ]
-  // the gate's roof: eaves curling up, a sloped face and a moonlit ridge
-  const u = w / 40
-  const ey = y - hh - t * 1.3
-  const eave = roof(x - w * 0.18, x + w * 1.18, ey, u, w * 0.34)
-  // a shoji leaf half slid over the right of the opening: frame + lattice
-  const lx = x + w * 0.52, lw = w * 0.46
-  let lat = ''
-  for (let i = 1; i < 4; i++) lat += stroke([[lx + 1, y - (hh * i) / 4], [lx + lw - 1, y - (hh * i) / 4 + (r() - 0.5)]], Math.max(0.7, t * 0.18), 0.1, 0.1, 0.5)
-  lat += stroke([[lx + lw / 2, y - 2], [lx + lw / 2, y - hh + 2]], Math.max(0.7, t * 0.18), 0.1, 0.1, 0.5)
-  return s('g', { class: `g12-door${open ? ' open' : ''}` },
-    s('rect', { class: 'g12-door-in', x: f1(x), y: f1(y - hh), width: f1(w), height: f1(hh) }),
-    open ? null : s('ellipse', { class: 'g12-door-warm', cx: f1(x + w * 0.4), cy: f1(y - hh * 0.45), rx: f1(w * 0.7), ry: f1(hh * 0.6), fill: 'url(#g12-pool)' }),
-    open ? s('path', { class: 'g12-door-spill', d: `M${P([x + t * 0.5, y])}L${P([x + w - t * 0.5, y])}L${P([x + w * 1.5, y + hh * 0.22])}L${P([x - w * 0.5, y + hh * 0.22])}Z`, fill: 'url(#g12-beam)' }) : null,
-    s('rect', { class: 'g12-shoji', x: f1(lx), y: f1(y - hh), width: f1(lw), height: f1(hh) }),
-    ink(lat, 'g12-lattice', 'rough'),
-    woodG(frame),
-    ink(eave, 'g12-eave', 'rough'),
-    ink(stroke([[x + w * 0.1, ey - w * 0.34], [x + w * 0.5, ey - w * 0.355], [x + w * 0.9, ey - w * 0.34]], 1.4 * u, 0.2, 0.2, 0.2), 'g12-rim'),
-    paperLantern(x + w * 1.08, ey + 5 * u, w * 0.1, seed, w * 0.12))
-}
-
 /** A low workbench: a thick top from x0 to x1 at y, legs down `hh`, a stretcher between them. */
 export function bench(x0: number, x1: number, y: number, hh: number, seed: number): SVGGElement {
   const t = Math.max(4, hh * 0.16)
@@ -156,25 +114,12 @@ export function bench(x0: number, x1: number, y: number, hh: number, seed: numbe
 }
 
 /**
- * perspectiveCircle art hook helpers. The hook paints *behind* the pond; `onTop` lifts a group above the water once the
- * pond has been drawn (things on or in the water: a bridge, a reflection). `circleStones` = where the component puts its
- * n stones for this pond (same maths as perspectives.ts layout), so lamps/candles can stand beside them.
+ * Lift a group above the water once the perspective circle has drawn its pond.
  */
 export function onTop<T extends SVGElement>(el: T): T {
   queueMicrotask(() => el.ownerSVGElement?.append(el))
   return el
 }
-export function circleStones(g: { w: number; h: number; cx: number; cy: number; rx: number; ry: number }, n: number) {
-  let bw = clamp(Math.min(g.w, g.h * 1.7) * 0.19, 64, 140)
-  if (Math.min(g.w / 2 - bw * 1.15, (g.h / 2 - (bw * 0.75) * 1.2) / 0.46, bw * 2.3) < 50) bw = 60
-  const bh = bw * 0.75
-  const RX = g.rx + bw * 0.62, RY = g.ry + bh * 0.56
-  return { bw, bh, pts: Array.from({ length: n }, (_, k) => {
-    const a = ((-90 + 180 / n + (k * 360) / n) * Math.PI) / 180
-    return [g.cx + RX * Math.cos(a), g.cy + RY * Math.sin(a)] as Pt
-  }) }
-}
-
 /**
  * A "take-away" pill that opens a toolkit card in a paper sheet over the scene (Esc / Đóng closes it).
  * Returns the pill; the caller places it.

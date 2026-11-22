@@ -1,4 +1,4 @@
-import { h, s } from '../../core/dom'
+import { fill, h, s } from '../../core/dom'
 import type { SceneCtx } from '../types'
 import { rng } from '../../ui/part2/ink'
 import { guide, type Mark } from '../../ui/part2/guide'
@@ -17,10 +17,10 @@ const BUD: [number, number, number][] = [[0, 0, 0.94], [-0.07, -15, 0.9], [0.07,
  * curve out to the right and away, the first near and big, the last small and pale by the horizon. Each one's words are
  * written beside it on the water ([x, y, side]: side 0 = the words start at x, 1 = they end at x).
  */
-const SPOTS_WIDE: [number, number, number, number][] = [[0.88, 0.93, 1.0, 0], [0.77, 0.7, 0.6, 0.25], [0.88, 0.58, 0.42, 0.48], [0.68, 0.51, 0.3, 0.66], [0.56, 0.465, 0.22, 0.8]]
-const SLIPS_WIDE: [number, number, number][] = [[0.835, 0.755, 0], [0.8, 0.665, 0], [0.85, 0.555, 1], [0.66, 0.493, 1], [0.545, 0.452, 1]]
-const SPOTS_TALL: [number, number, number, number][] = [[0.84, 0.83, 0.62, 0], [0.86, 0.76, 0.5, 0.25], [0.2, 0.71, 0.38, 0.48], [0.74, 0.61, 0.28, 0.66], [0.28, 0.545, 0.22, 0.8]]
-const SLIPS_TALL: [number, number, number][] = [[0.68, 0.8, 1], [0.72, 0.725, 1], [0.3, 0.685, 0], [0.62, 0.592, 1], [0.36, 0.528, 0]]
+const SPOTS_WIDE: [number, number, number, number][] = [[0.18, 0.76, 0.62, 0.08], [0.32, 0.59, 0.48, 0.22], [0.5, 0.51, 0.4, 0.32], [0.68, 0.59, 0.48, 0.22], [0.82, 0.76, 0.62, 0.08]]
+const SLIPS_WIDE: [number, number, number][] = [[0.18, 0.82, 0], [0.25, 0.65, 0], [0.5, 0.55, 0], [0.68, 0.65, 0], [0.8, 0.82, 1]]
+const SPOTS_TALL: [number, number, number, number][] = [[0.23, 0.47, 0.4, 0.3], [0.73, 0.52, 0.44, 0.22], [0.29, 0.66, 0.52, 0.15], [0.73, 0.76, 0.57, 0.1], [0.27, 0.83, 0.62, 0.04]]
+const SLIPS_TALL: [number, number, number][] = [[0.18, 0.5, 0], [0.68, 0.56, 0], [0.23, 0.71, 0], [0.68, 0.81, 0], [0.2, 0.87, 0]]
 
 /**
  * Scene 2 — MACRO + GRAZE: the camera nearly on the night water, the horizon high and the moon's road running from it
@@ -45,7 +45,7 @@ export function lotusScene(ctx: SceneCtx) {
     spots: { x: number; y: number; s: number; haze: number }[]
   } | null = null
 
-  const R = rig(ctx, { cls: 't23o', art: K.art, copies: [K.insight], zoned: true, persp: 1000, swing: 0.045, bleed: true, build })
+  const R = rig(ctx, { cls: 't23o', art: K.art, copies: [K.insight], persp: 1000, swing: 0.025, bleed: false, build })
   const Lsky = R.layer(0, 't23o-sky')
   const Lwater = R.layer(70, 't23o-water')
   const Lbud = R.layer(150, 't23o-budl')
@@ -77,13 +77,17 @@ export function lotusScene(ctx: SceneCtx) {
   const labels = K.meanings.map((m, k) => h('div', { class: 't23o-mean', 'aria-hidden': 'true' }, glyph(k), h('span', null, m)))
   R.layer(150, 't23o-slips').append(...labels)
   const pond = h('button', { class: 't23o-pond', type: 'button', 'aria-label': K.shakeAria, 'aria-pressed': 'false' })
-  const list = h('ul', { class: 'visually-hidden' })
+  const list = h('ul', { class: 't23o-meaning-list' })
   // once the bud opens: what the flicking stands for and the illustration mark (top right, away from the insight);
   // the real numbers by the far field of lotuses
+  const progress = h('p', { class: 't23o-progress', 'aria-live': 'polite' }, fill(K.progress, { n: 0 }))
+  const reading = h('div', { class: 't23o-reading' }, h('p', { class: 't23o-definition' }, K.neuron), progress)
   const note = h('div', { class: 't23o-note', 'data-off': '' }, h('p', { class: 't23-note t23o-decode' }, K.decode), ctx.fact(K.meaningsNote, 'p', 't23-note'))
   const count = h('div', { class: 't23o-count', 'data-off': '' }, ctx.fact(K.count, 'p', 't23-note'))
   R.view.append(pond)
-  R.root.append(list, note, count)
+  reading.append(note, count)
+  ctx.art.append(reading)
+  neuron.hidden = true
   ctx.prompt(K.prompt)
   const gd = guide(ctx)
   let dot: Mark | null = gd.dot(() => (G ? callAt() : [0, 0]), { dir: [-1, 0] })
@@ -94,7 +98,7 @@ export function lotusScene(ctx: SceneCtx) {
     const wide = W / H > 1.1
     // the horizon is high (we look down at the water at our feet), the bud low in the frame: the moon's road runs from
     // the horizon down to it
-    const hy = Math.round(H * (wide ? 0.38 : 0.36))
+    const hy = Math.round(H * 0.3)
     const Hb = wide ? Math.min(H * 0.38, W * 0.23) : Math.min(H * 0.34, W * 0.6) // phone: the bud carries the frame
     const wy = H * (wide ? 0.9 : 0.86)
     const bx = W * 0.5, by = wy - Hb * 0.16
@@ -347,7 +351,7 @@ export function lotusScene(ctx: SceneCtx) {
         out(flowers[k], fl)
         const [sx, sy, side] = slips[k]
         const fs = clamp(wide ? 16.5 - q.haze * 2.5 : 14.5 - q.haze * 1.5, 13, 16.5)
-        Object.assign(labels[k].style, { left: `${f1(W * sx)}px`, top: `${f1(H * sy)}px`, fontSize: `${f1(fs)}px`, translate: `${-side * 100}% 0`, flexDirection: side ? 'row-reverse' : 'row' })
+        Object.assign(labels[k].style, { left: `${f1(W * sx)}px`, top: `${f1(wide ? H * sy : Math.min(H * sy, H - 74))}px`, fontSize: `${f1(fs)}px`, translate: `${-side * 100}% 0`, flexDirection: side ? 'row-reverse' : 'row' })
         labels[k].style.setProperty('--haze', q.haze.toFixed(2))
         yield
       }
@@ -505,6 +509,7 @@ export function lotusScene(ctx: SceneCtx) {
     ctx.chime(open ? 'soft' : 'tap')
     if (open) return
     flicks++
+    progress.textContent = fill(K.progress, { n: Math.min(3, flicks) })
     energy = Math.min(1, flicks / 3)
     load.querySelector('.fill')?.setAttribute('stroke-dashoffset', f1(1 - energy))
     if (flicks === 1) ctx.prompt(K.prompt2)
@@ -528,11 +533,14 @@ export function lotusScene(ctx: SceneCtx) {
     ctx.chime('ok')
     if (!told) {
       told = true
+      reading.classList.add('open')
       list.replaceChildren(...K.meanings.map((m) => h('li', null, m)))
+      list.classList.add('visually-hidden')
       list.setAttribute('aria-live', 'polite')
-      delete note.dataset.off
+      reading.append(list)
+      note.hidden = true
       delete count.dataset.off
-      ctx.insight(K.insight, K.detail)
+      ctx.insight(K.insight, [K.detail, K.decode, K.meaningsNote])
     }
   }
   // six seconds of stillness: a small ripple spreads from the dot by itself

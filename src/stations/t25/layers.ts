@@ -280,7 +280,7 @@ export function layersScene(ctx: SceneCtx) {
           const c = clamp(y - H * 0.55, 0, camMax)
           camSet(c)
           put(el, x0 + Math.sin(u * 7) * 3, y - c * RATE.mid, u * 30, 1 - ease(u) * 0.85)
-          if (u > 0.7) say(2) // in the mist, where it never lands, the words come
+          if (u > 0.7 && !told.has(i)) reveal(i) // show 3/3 while it sinks; there is no bottom to wait for
         }, () => tracks.push(track(2.4, (u) => {
           const c = camMax * (1 - ease(u))
           camSet(c)

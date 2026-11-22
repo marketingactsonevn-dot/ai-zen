@@ -1,9 +1,11 @@
+import './circle.css'
 import raw from '../../content/tram-21.json'
-import { s } from '../../core/dom'
+import { h, s } from '../../core/dom'
+import { L } from '../../core/content'
 import type { SceneDef } from '../types'
 import type { Perspectives } from '../../ui/part2/types'
 import { perspectiveCircle, type PondGeo } from '../../ui/part2/perspectives'
-import { blob, rng, stroke, type Pt } from '../../ui/part2/ink'
+import { blob, clamp, rng, stroke, type Pt } from '../../ui/part2/ink'
 import { hills, mist, moon, reeds } from '../../ui/part2/paint'
 import { guide } from '../../ui/part2/guide'
 
@@ -19,8 +21,8 @@ const arc = (port: boolean) => {
   const r = rng(2191)
   const j = () => (r() - 0.5) * 0.03
   return port
-    ? [[0.21 + j(), 0.54, 1.75], [0.41 + j(), 0.41, 1.02], [0.61 + j(), 0.39, 0.94], [0.79 + j(), 0.52, 1.62]]
-    : [[0.19 + j(), 0.86, 1.72], [0.42 + j(), 0.53, 0.86], [0.61 + j(), 0.5, 0.78], [0.82 + j(), 0.8, 1.5]]
+    ? [[0.17 + j(), 0.42, 0.88], [0.38 + j(), 0.26, 0.8], [0.62 + j(), 0.26, 0.8], [0.83 + j(), 0.42, 0.88]]
+    : [[0.17 + j(), 0.63, 1.2], [0.36 + j(), 0.45, 0.95], [0.65 + j(), 0.45, 0.95], [0.84 + j(), 0.63, 1.15]]
 }
 
 /** A tall seed-shaped boulder split by a gold seam into two halves (art box -60 -70 120 90, foot on y = 0), with its
@@ -123,7 +125,9 @@ export function circleScene(): SceneDef {
   let next: (() => void) | null = null
   const def = perspectiveCircle(C.perspectives as Perspectives, {
     onHear: () => next?.(),
+    countOut: true,
     label: C.label,
+    name: (_k, i) => `${C.voiceLabels[i]} · ${C.perspectives.stones[i].who}`,
     prompt: C.prompt, // the conclusion is the common line on screen (audit v3 21-4), no detail under it
     stage(el, api) {
       host = el
@@ -139,7 +143,7 @@ export function circleScene(): SceneDef {
         back.setAttribute('viewBox', vb)
         front.setAttribute('viewBox', vb)
         const X0 = -G, X1 = W + G, WW = W + 2 * G
-        const hz = H * (PORT ? 0.27 : 0.31), mx = W * (PORT ? 0.6 : 0.55), mr = Math.min(W, H) * (PORT ? 0.055 : 0.045)
+        const hz = H * (PORT ? 0.14 : 0.27), mx = W * (PORT ? 0.6 : 0.55), mr = Math.min(W, H) * (PORT ? 0.055 : 0.045)
         // ripples: dry strokes that lengthen toward us
         const r = rng(2180)
         let rip = ''
@@ -183,7 +187,7 @@ export function circleScene(): SceneDef {
               s('stop', { offset: 0.35, style: 'stop-color:var(--lantern);stop-opacity:.45' }),
               s('stop', { offset: 1, style: 'stop-color:var(--umbra);stop-opacity:.95' }))),
           mist(W * 0.5, hz - H * 0.12, WW * 0.65, H * 0.18),
-          moon(mx, hz - H * (PORT ? 0.13 : 0.17), mr, 2185, true),
+          moon(mx, hz - H * (PORT ? 0.08 : 0.17), mr, 2185, true),
           hills(X0 - W * 0.02, X1 + W * 0.02, hz + 1, H * (PORT ? 0.1 : 0.13), 2186, 0.88, PORT ? 3 : 6),
           hills(X0, W * 0.42, hz + 2, H * (PORT ? 0.07 : 0.08), 2187, 0.5, 2),
           s('rect', { class: 't21c-water', x: f1(X0), y: f1(hz), width: f1(WW), height: f1(H - hz + 4) }),
@@ -204,20 +208,30 @@ export function circleScene(): SceneDef {
           reeds(X0 + WW * 0.03, H + 4, H * (PORT ? 0.24 : 0.3), 2188, 9),
           reeds(X1 - WW * 0.03, H + 4, H * (PORT ? 0.2 : 0.26), 2189, 7))
       })
-      return () => back?.remove()
+      return () => {
+        back?.remove()
+        back = null
+        host = null
+      }
     },
     place(k, n, g: PondGeo) {
       // the stage fills the art box (CSS): measure it once per layout, here, before the component writes the stones
       if (k === 0 && host) {
         const box = host.closest('.p2c') as HTMLElement | null
-        SW = box?.clientWidth ?? g.w
-        SH = box?.clientHeight ?? g.h
-        PORT = SH > SW * 1.05
-        GUT = back ? Math.max(0, (back.getBoundingClientRect().width - SW) / 2) : 0
+        const W = box?.clientWidth ?? g.w, H = box?.clientHeight ?? g.h
+        PORT = W < 780
+        SW = W
+        SH = H
+        box?.classList.toggle('compact', PORT)
+        box?.style.setProperty('--t21c-stage-w', `${SW}px`)
+        box?.style.setProperty('--t21c-stage-h', `${SH}px`)
+        GUT = Math.max(0, (document.documentElement.clientWidth - W) / 2)
       }
       const [x, y, sc] = arc(PORT)[k % 4]
       void n
-      return { x: SW * x, y: SH * y, s: sc }
+      const sharedWidth = clamp(Math.min(g.w, g.h * 1.7) * .19, 64, 140)
+      const paintingWidth = PORT ? clamp(SW * .22, 64, 96) : clamp(SW * .12, 110, 240)
+      return { x: SW * x, y: SH * y, s: sc * paintingWidth / sharedWidth }
     },
     stone: (k, _g, i) => boulder(k, i),
   })
@@ -227,6 +241,17 @@ export function circleScene(): SceneDef {
       const out = def.mount(ctx)
       // H1, one vermilion focus at a time: the dot on the next stone not heard yet (left to right)
       const stones = [...ctx.art.querySelectorAll<HTMLElement>('.p2c-stone')]
+      stones.forEach((b) => b.append(h('span', { class: 't21c-choice' }, b.getAttribute('aria-label')!.split(' · ')[0])))
+      const card = ctx.art.querySelector<HTMLElement>('.p2c-card')!
+      card.tabIndex = 0
+      const readHint = h('span', { class: 't21c-read-hint', hidden: true, 'aria-hidden': 'true' }, `${L.scrollToRead} ↓`)
+      host?.closest('.p2c')?.append(readHint)
+      const reading = () => { readHint.hidden = card.hidden || card.scrollTop + card.clientHeight >= card.scrollHeight - 4 }
+      const readerSize = new ResizeObserver(reading)
+      readerSize.observe(card)
+      readerSize.observe(card.querySelector('.p2c-body-text')!)
+      card.addEventListener('scroll', reading, { passive: true })
+      ctx.onCleanup(() => readerSize.disconnect())
       const dot = stones.length ? guide(ctx).dot(stones[0], { dir: [0, -1] }) : null
       next = () => {
         const k = stones.findIndex((b) => !('heard' in b.dataset))

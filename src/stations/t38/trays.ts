@@ -1,9 +1,7 @@
 import './trays.css'
-import { fill, h, nextId, s } from '../../core/dom'
+import { fill, h, nextId } from '../../core/dom'
 import { onPrefs } from '../../core/prefs'
-import { sliced } from '../../core/chunk'
-import { blob, clamp, curve, onDigit, onSize, rng, seedOf, shuffledIdx, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
-import { guide, type Mark } from '../../ui/part2/guide'
+import { blob, clamp, curve, onDigit, onSize, rng, seedOf, shuffledIdx, stroke, type Pt } from '../../ui/part2/ink'
 import type { SceneCtx } from '../types'
 import { C } from './shell'
 import { brush, canvas, col, dprOf, fillD, fit, glow, grainOver, inkHills, mistBank, mix, moonDisc, noise, paintRock, palette, sky, type Pal, type RGB } from './ink2d'
@@ -48,34 +46,6 @@ function geo(W: number, H: number) {
   return { W, H, wide, ...g, moon, mr, slope, edgeY: (x: number) => (g.edge[0][1] + ((g.edge[1][1] - g.edge[0][1]) * (x / W - g.edge[0][0])) / (g.edge[1][0] - g.edge[0][0])) * H }
 }
 type Geo = ReturnType<typeof geo>
-
-/** Centres of n pebbles lying in tray j (a staggered grid in its hollow; they overlap a little when crowded). */
-function traySlots(G: Geo, j: number, n: number): Pt[] {
-  const t = G.trays[j]
-  const sc = [1, 0.94, 0.88][j]
-  const pw = G.tpeb[0] * sc, ph = G.tpeb[1] * sc
-  const iw = t.w * 0.8, ih = t.h * (G.wide ? 0.62 : 0.82)
-  const cols = Math.max(Math.min(n, 2), Math.min(n, Math.floor(iw / (pw * 0.92))))
-  const rows = Math.ceil(n / cols)
-  // (a phone: two-line names, so the rows stand a little further apart)
-  const dx = Math.min(pw * 1.04, iw / cols), dy = Math.min(ph * (G.wide ? 1.1 : 1.34), (ih - ph * 0.3) / Math.max(1, rows - 1 || 1))
-  return Array.from({ length: n }, (_, k) => {
-    const c = k % cols, r = Math.floor(k / cols)
-    const inRow = r === rows - 1 ? n - r * cols : cols
-    const x = t.x + (c - (inRow - 1) / 2) * dx + (r % 2 ? dx * 0.12 : 0)
-    return [x, t.y - t.h * 0.04 + (r - (rows - 1) / 2) * (rows > 1 ? dy : 0) + (x - t.x) * G.slope] as Pt
-  })
-}
-/** The eight places in the basket: a loose heap in its mouth, stones leaning on each other (stable per layout). */
-const HEAP: Pt[] = [[-0.66, -0.56], [0.04, -0.64], [0.7, -0.5], [-0.42, 0.04], [0.3, 0.02], [0.92, 0.12], [-0.08, 0.62], [0.62, 0.68]]
-const HEAP_TALL: Pt[] = [[-1.02, -0.8], [0, -0.86], [1.02, -0.76], [-0.52, 0.02], [0.6, 0.06], [-0.98, 0.84], [0.08, 0.86], [1.06, 0.8]]
-function basketSlots(G: Geo): Pt[] {
-  const b = G.basket
-  const mx = b.x + (G.wide ? b.w * 0.04 : 0), my = b.y - b.h * (G.wide ? 0.16 : 0.12)
-  const rx = b.w * (G.wide ? 0.4 : 0.3), ry = b.h * (G.wide ? 0.3 : 0.34)
-  const r = rng(3801)
-  return (G.wide ? HEAP : HEAP_TALL).map(([u, v]) => [mx + (u + (r() - 0.5) * 0.06) * rx, my + (v + (r() - 0.5) * 0.06) * ry] as Pt)
-}
 
 /** granite speckle over a region already clipped */
 function speckle(g: CanvasRenderingContext2D, p: Pal, x: number, y: number, w: number, hh: number, n: number, r: () => number, k = 1) {
@@ -601,445 +571,122 @@ function paintScene(g: CanvasRenderingContext2D, p: Pal, G: Geo) {
   return faces
 }
 
-/** A river stone for one pebble: an irregular body lit from the far right (the moon), its underside in shade, a quartz
- *  vein or two, a warm or cool cast, a soft highlight, a contact shadow; stretched to the pebble's box. */
-function pebbleArt(seed: number) {
-  const r = rng(seed)
-  const body = blob(50 + (r() - 0.5) * 3, 29, 46 - r() * 3, 24 - r() * 3, seed, 0.16 + r() * 0.08, 14)
-  const vy = 18 + r() * 22
-  const vein = stroke([[8 + r() * 10, vy + (r() - 0.5) * 8], [40 + r() * 20, vy + (r() - 0.5) * 14], [88 - r() * 8, vy + (r() - 0.5) * 10]], 1.4 + r(), 0.2, 0.4, 0.2)
-  return s('svg', { class: 't38t-stone', viewBox: '0 0 100 62', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
-    s('ellipse', { class: 't38t-stone-cast', cx: 46, cy: 54, rx: 46, ry: 7 }),
-    s('path', { class: 't38t-stone-body', d: body }),
-    s('path', { class: 't38t-stone-tint', d: body }),
-    s('path', { class: 't38t-stone-vein', d: vein }),
-    s('path', { class: 't38t-stone-under', d: body }),
-    s('path', { class: 't38t-stone-hi', d: stroke([[46 + r() * 6, 9 + r() * 2], [66, 9 + r() * 2], [82 + r() * 6, 16 + r() * 3]], 5, 0.3, 0.5, 0.1) }),
-    s('path', { class: 't38t-stone-rim', d: body, 'vector-effect': 'non-scaling-stroke' }))
-}
-
-/** The bamboo blind hanging from the eave across the top: a dark lintel, slats of split bamboo (each its own tone, a node
- *  here and there), two tying cords with knots, a rolled bottom edge. One SVG, drawn per layout. */
-function blindArt(W: number, hh: number) {
-  const r = rng(3813)
-  const lintel = Math.max(10, hh * 0.16)
-  const hem = Math.max(7, hh * 0.11)
-  const roll = Math.max(9, hh * 0.15)
-  const ties = [0, 0.18, 0.5, 0.82, 1]
-  const sag = hh * 0.13
-  // the hem sags a little between the ties: the bottom edge is a run of shallow scallops, not a ruled line
-  const base = hh - roll * 0.5
-  const bottomAt = (x: number) => {
-    const u = x / W
-    let i = 0
-    while (i < ties.length - 2 && u > ties[i + 1]) i++
-    const f = (u - ties[i]) / (ties[i + 1] - ties[i])
-    return base - sag + Math.sin(Math.PI * f) * sag
-  }
-  const edge: string[] = []
-  for (let k = 0; k <= 60; k++) edge.push(`${f1((W * k) / 60)} ${f1(bottomAt((W * k) / 60))}`)
-  const cid = nextId('t38t-bl')
-  const slats: SVGElement[] = []
-  let nodes = ''
-  for (let y = lintel + hem; y < base + 2; ) {
-    const t = 3.6 + r() * 1.8
-    const k = r()
-    slats.push(s('rect', { class: `t38t-slat t${k < 0.33 ? 0 : k < 0.66 ? 1 : 2}`, x: 0, y: f1(y), width: f1(W), height: f1(t) }))
-    for (let i = 0; i < W / 120; i++) nodes += `M${f1(r() * W)} ${f1(y + 0.4)}v${f1(t - 0.8)}`
-    y += t + 1.4 + r() * 0.8
-  }
-  const cords: SVGElement[] = ties.slice(1, -1).map((u) => {
-    let knots = ''
-    for (let y = lintel + hem + 2; y < bottomAt(u * W) - 2; y += 9) knots += `M${f1(u * W - 2.6)} ${f1(y)}l5.2 3.4M${f1(u * W + 2.6)} ${f1(y)}l-5.2 3.4`
-    const y1 = bottomAt(u * W) + roll * 0.5
-    // the tie runs on below the hem and ends in a knot and a short tassel
-    return s('g', null,
-      s('path', { class: 't38t-tie', d: `M${f1(u * W)} ${f1(lintel)}V${f1(y1 + hh * 0.16)}${knots}` }),
-      s('circle', { class: 't38t-knot', cx: f1(u * W), cy: f1(y1 + hh * 0.16), r: 2.6 }),
-      s('path', { class: 't38t-tassel', d: `M${f1(u * W - 2.4)} ${f1(y1 + hh * 0.17)}L${f1(u * W - 3.6)} ${f1(y1 + hh * 0.34)}H${f1(u * W + 3.6)}L${f1(u * W + 2.4)} ${f1(y1 + hh * 0.17)}Z` }))
-  })
-  const rollPath = `M${edge.join('L')}`
-  return s('svg', { class: 't38t-blind-svg', viewBox: `0 0 ${f1(W)} ${f1(hh * 1.4)}`, width: f1(W), height: f1(hh * 1.4), 'aria-hidden': 'true' },
-    s('clipPath', { id: cid }, s('path', { d: `M0 ${f1(lintel)}H${f1(W)}V${f1(bottomAt(W))}L${edge.slice().reverse().join('L')}Z` })),
-    s('g', { class: 't38t-blind-fall' },
-      // the morning haze outside, seen through the gaps between the slats (brighter toward the moon, right)
-      s('g', { 'clip-path': `url(#${cid})` },
-        s('rect', { class: 't38t-haze', x: 0, y: f1(lintel), width: f1(W), height: f1(hh) }),
-        ...slats,
-        s('path', { class: 't38t-node', d: nodes })),
-      ...cords,
-      s('path', { class: 't38t-roll', d: rollPath, 'stroke-width': f1(roll) }),
-      s('path', { class: 't38t-roll-hi', d: rollPath, 'stroke-width': f1(roll * 0.2), transform: `translate(0 ${f1(-roll * 0.22)})` })),
-    s('rect', { class: 't38t-hem', x: -2, y: f1(lintel - 1), width: f1(W + 4), height: f1(hem + 1) }),
-    s('rect', { class: 't38t-hem-edge', x: -2, y: f1(lintel + hem - 1.6), width: f1(W + 4), height: 1.2 }),
-    s('rect', { class: 't38t-lintel', x: -2, y: 0, width: f1(W + 4), height: f1(lintel) }),
-    s('rect', { class: 't38t-lintel-hi', x: -2, y: f1(lintel - 2), width: f1(W + 4), height: 1.4 }))
-}
-
-/** Scene 4 — sort the engraved pebbles: throw each into a tray (dry, flooded, in fog), then pull the blind up. */
+/** The veranda is an illustration. A stable list carries each complete job label and its selected tray. */
 export function traysScene(ctx: SceneCtx) {
-  const stable = stableHeight(ctx, [K.insight])
-  const keysId = nextId('t38k')
-  const order = shuffledIdx(K.tasks.length, seedOf(K.tasks.map((t) => t.id).join()))
-  const ids = K.tasks.map((t) => t.id)
-  const trayOf = (id: string) => K.trays.findIndex((t) => t.id === id)
-  const placed: Record<string, number> = {}
-  const inTray: string[][] = K.trays.map(() => [])
-  let sel = ''
+  const order = shuffledIdx(K.tasks.length, seedOf(K.tasks.map(t => t.id).join()))
+  const assignment = K.tasks.map(() => -1)
+  let active = -1
   let compared = false
-  let G: Geo | null = null
-  const pos = new Map<string, Box>()
-  // each stone its own size, lie and cast (warm / cool)
-  const rs = rng(3812)
-  const look = new Map(ids.map((id, n) => [id, { w: 0.88 + rs() * 0.24, h: 0.9 + rs() * 0.22, rot: (rs() - 0.5) * 10, tint: n % 3 }]))
-
-  const cv = canvas('t38t-cv')
-  const rays = h('div', { class: 't38t-rays', 'aria-hidden': 'true' }, ...K.trays.map((_, j) => h('i', { class: 't38t-ray', style: `--j:${j}` })))
-  const warm = h('div', { class: 't38t-warms', 'aria-hidden': 'true' }, ...K.trays.map((_, j) => h('i', { class: 't38t-warm', style: `--j:${j}` })))
-  const veil = h('div', { class: 't38t-veil', 'aria-hidden': 'true' }, h('i'), h('i'))
-  const paths = s('svg', { class: 't38t-paths', 'aria-hidden': 'true' })
-  const fx = h('div', { class: 't38t-fx', 'aria-hidden': 'true' })
-  const stop = (o: number, c: string, a = 1) => s('stop', { offset: o, style: `stop-color:${c};stop-opacity:${a}` })
-  const defs = s('svg', { class: 't38t-defs', width: 0, height: 0, 'aria-hidden': 'true' }, s('defs', null,
-    s('radialGradient', { id: 't38t-g-peb', cx: 0.64, cy: 0.3, r: 0.75 }, stop(0, 'var(--rock-hi)'), stop(0.5, 'color-mix(in srgb, var(--rock-hi) 45%, var(--rock-mid))'), stop(1, 'var(--rock-lo)')),
-    s('linearGradient', { id: 't38t-g-under', x1: 0.25, y1: 0, x2: 0, y2: 1 }, stop(0, 'var(--umbra)', 0), stop(0.55, 'var(--umbra)', 0.04), stop(1, 'var(--umbra)', 0.42)),
-    s('radialGradient', { id: 't38t-g-cast' }, stop(0, 'var(--umbra)', 0.55), stop(1, 'var(--umbra)', 0)),
-    s('linearGradient', { id: 't38t-g-haze', x1: 0, y1: 0, x2: 1, y2: 0 }, stop(0, 'color-mix(in srgb, var(--dawn) 70%, var(--mist))', 0.75), stop(0.45, 'var(--mist)', 0.55), stop(1, 'var(--moon)', 0.85))))
-  const pebs = new Map(K.tasks.map((t, n) => [t.id, h('button', {
-    class: `t38t-peb tint${look.get(t.id)!.tint}`, type: 'button', 'aria-pressed': 'false', 'aria-describedby': keysId, 'aria-label': t.label, 'data-id': t.id,
-  }, pebbleArt(3820 + n * 11), h('span', { class: 't38t-short', 'aria-hidden': 'true' }, t.short))]))
-  const dents = new Map(K.tasks.map((t) => [t.id, h('i', { class: 't38t-dent', 'aria-hidden': 'true' })]))
-  const trayBtns = K.trays.map((t, i) => h('button', { class: 't38t-tray', type: 'button', 'data-id': t.id, 'aria-label': t.name, onClick: () => sel && put(sel, i) }))
-  // the names cut into the trays' near faces (outside the buttons so they can sit over the fog veil)
-  const names = K.trays.map((t, i) => h('span', { class: 't38t-tray-name', 'data-id': t.id, 'aria-hidden': 'true' }, h('b', null, String(i + 1)), t.name))
-  // words in the scene, one block at a time: the stone in hand (its whole name), then, with the light, why AI Zen put an
-  // off stone elsewhere; the match is cut along the near tray's far rim (a count, like the one on the basket)
-  const tag = h('p', { class: 't38t-tag', hidden: true })
-  const match = h('p', { class: 't38t-match', hidden: true })
-  const pull = h('button', { class: 't38t-pull', type: 'button', hidden: true, 'aria-label': K.compare, onClick: compare }, h('i', { class: 't38t-toggle', 'aria-hidden': 'true' }), h('span', { 'aria-hidden': 'true' }, K.compare))
-  const blind = h('div', { class: 't38t-blind', 'aria-hidden': 'true' })
-  const countAt = h('i', { class: 't38t-count-at', 'aria-hidden': 'true' })
-  const root = h('div', { class: 't38t' },
-    h('p', { class: 'visually-hidden' }, K.art),
-    h('p', { class: 'visually-hidden', id: keysId }, K.keys),
-    defs, cv, warm, ...dents.values(), paths, ...trayBtns, rays, ...order.map((i) => pebs.get(ids[i])!), veil, ...names, fx, countAt, tag, blind, match, h('div', { class: 't38t-cord' }, pull))
-  ctx.art.append(root)
-  ctx.prompt(fill(K.prompt, { n: 0, total: K.tasks.length }))
-  // H1: a dot on the top pebble of the basket until the first throw; then on the blind's toggle when all are placed.
-  // H4: the count cut on the basket's rim from the start.
-  const g = guide(ctx)
-  let dot: Mark | null = g.dot(pebs.get(ids[order[0]])!, { dir: [1, -0.4] })
-  const counter = g.count(K.placed, ids.length, countAt)
-  let insightEl: HTMLElement | null = null
-
-  // ── where each pebble lies now
-  function target(id: string): Box {
-    if (!G) return { x: 0, y: 0, w: 0, h: 0 }
-    const j = compared ? trayOf(K.tasks.find((t) => t.id === id)!.expert) : placed[id] ?? -1
-    const lk = look.get(id)!
-    if (j < 0) {
-      const [x, y] = basketSlots(G)[order.indexOf(ids.indexOf(id))]
-      return { x, y, w: G.peb[0] * lk.w, h: G.peb[1] * lk.h }
-    }
-    const list = compared ? K.tasks.filter((t) => t.expert === K.trays[j].id).map((t) => t.id) : inTray[j]
-    const [x, y] = traySlots(G, j, list.length)[list.indexOf(id)]
-    const sc = [1, 0.94, 0.88][j]
-    return { x, y, w: G.tpeb[0] * sc * (0.94 + (lk.w - 1) * 0.5), h: G.tpeb[1] * sc * (0.96 + (lk.h - 1) * 0.5) }
-  }
-  function apply(id: string, b: Box) {
-    const el = pebs.get(id)!
-    pos.set(id, b)
-    const j = compared ? trayOf(K.tasks.find((t) => t.id === id)!.expert) : placed[id] ?? -1
-    Object.assign(el.style, { left: `${f1(b.x - b.w / 2)}px`, top: `${f1(b.y - b.h / 2)}px`, width: `${f1(b.w)}px`, height: `${f1(b.h)}px`, zIndex: String(10 + Math.round(b.y)), rotate: `${f1(look.get(id)!.rot * (j < 0 ? 1 : 0.35))}deg` })
-    el.classList.toggle('in', j >= 0)
-    el.dataset.tray = j >= 0 ? K.trays[j].id : ''
-  }
-  /** move a pebble to its place: thrown in an arc (from where it was let go), or rolled along the dotted path */
-  function fly(id: string, from: Box | null, arc: number, dur: number) {
-    const el = pebs.get(id)!
-    const b = target(id)
-    const a = from ?? pos.get(id) ?? b
-    apply(id, b)
-    if (ctx.reduced || !from && a === b) return Promise.resolve()
-    const dx = a.x - b.x, dy = a.y - b.y, sx = a.w / b.w, sy = a.h / b.h
-    const anim = el.animate([
-      { transform: `translate(${f1(dx)}px, ${f1(dy)}px) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})` },
-      { transform: `translate(${f1(dx * 0.45)}px, ${f1(dy * 0.45 - arc)}px) scale(${((sx + 1) / 2).toFixed(3)}, ${((sy + 1) / 2).toFixed(3)})`, offset: 0.5 },
-      { transform: 'none' },
-    ], { duration: dur, easing: 'cubic-bezier(0.3, 0.1, 0.4, 1)' })
-    return anim.finished.then(() => undefined, () => undefined)
-  }
-  function land(j: number, b: Box) {
-    if (ctx.reduced) return
-    const kind = K.trays[j].id
-    const e = h('i', { class: `t38t-land ${kind}`, style: `left:${f1(b.x)}px;top:${f1(b.y + b.h * 0.3)}px;width:${f1(b.w * 1.4)}px;height:${f1(b.h * 0.9)}px` })
-    fx.append(e)
-    setTimeout(() => e.remove(), 1400)
-    ctx.chime('soft')
-  }
-
-  function layout() {
-    const W = root.clientWidth
-    const H = Math.max(300, stable(ctx.art.clientHeight))
-    if (W < 60) return
-    root.style.height = `${H}px`
-    G = geo(W, H)
-    root.classList.toggle('wide', G.wide)
-    const blindH = Math.max(52, H * (G.wide ? 0.115 : 0.095))
-    blind.replaceChildren(blindArt(W, blindH))
-    blind.style.height = `${f1(blindH)}px`
-    root.style.setProperty('--blind', `${f1(blindH)}px`)
-    K.trays.forEach((_, j) => {
-      const t = G!.trays[j]
-      Object.assign(trayBtns[j].style, { left: `${f1(t.x - t.w / 2)}px`, top: `${f1(t.y - t.h * 0.6)}px`, width: `${f1(t.w)}px`, height: `${f1(t.h * 1.6)}px` })
-      // a slatted beam from the blind down to the tray; a warm pool on it (it also wakes when a stone is in hand)
-      const len = t.y + t.h * 0.3 - blindH * 0.6, dx = len * 0.32
-      Object.assign((rays.children[j] as HTMLElement).style, { left: `${f1(t.x - t.w * 0.48)}px`, top: `${f1(t.y + t.h * 0.3 - len)}px`, width: `${f1(t.w * 0.96)}px`, height: `${f1(len)}px`, transform: `rotate(${f1((-Math.atan2(dx, len) * 180) / Math.PI)}deg)` })
-      Object.assign((warm.children[j] as HTMLElement).style, { left: `${f1(t.x - t.w * 0.7)}px`, top: `${f1(t.y - t.h * 0.95)}px`, width: `${f1(t.w * 1.4)}px`, height: `${f1(t.h * 2.2)}px` })
+  let dragFrom = -1
+  const heading = nextId('tasks')
+  const cv = canvas('task-landscape')
+  const notice = h('p', { class: 'task-feedback', role: 'status' })
+  const tally = h('p', { class: 'p2g-count task-count', role: 'status' })
+  const compare = h('button', { type: 'button', class: 'task-compare t38t-pull', hidden: true, onClick: review }, K.compare)
+  const reset = h('button', { type: 'button', class: 'task-reset', hidden: true, onClick: () => {
+    compared = false
+    active = -1
+    assignment.fill(-1)
+    reset.hidden = true
+    notice.textContent = ''
+    ctx.clearInsight()
+    update()
+    buttons[order[0]].focus()
+  } }, K.reset)
+  const buttons = K.tasks.map((t, i) => {
+    const handle = h('span', { class: 'task-grip', 'aria-hidden': 'true' }, '⠿')
+    const result = h('small', { class: 'task-assignment' })
+    const btn = h('button', { type: 'button', class: 't38t-peb', 'data-id': t.id, 'aria-label': t.label, 'aria-pressed': 'false', draggable: 'true',
+      onClick: () => select(i) }, handle, h('span', null, t.label), result)
+    btn.addEventListener('dragstart', e => {
+      if (compared || !e.dataTransfer) return e.preventDefault()
+      dragFrom = i
+      e.dataTransfer.setData('text/plain', t.id)
+      e.dataTransfer.effectAllowed = 'move'
+      select(i)
     })
-    const ft = G.trays[2]
-    Object.assign(veil.style, { left: `${f1(ft.x - ft.w * 0.75)}px`, top: `${f1(ft.y - ft.h * 1.1)}px`, width: `${f1(ft.w * 1.5)}px`, height: `${f1(ft.h * 2.2)}px` })
-    // the count on the basket's rim, in front
-    const b = G.basket
-    Object.assign(countAt.style, { left: `${f1(b.x + (G.wide ? b.w * 0.05 : -b.w * 0.25))}px`, top: `${f1(b.y - b.h * 0.14 + b.h * 0.36 * 0.9 + (G.wide ? 18 : 28))}px` })
-    ids.forEach((id) => apply(id, target(id)))
-    // expert hollows (shown once compared) and, for every pebble that was off, its dotted path
-    K.tasks.forEach((t) => {
-      const j = trayOf(t.expert)
-      const list = K.tasks.filter((x) => x.expert === t.expert).map((x) => x.id)
-      const [x, y] = traySlots(G!, j, list.length)[list.indexOf(t.id)]
-      const sc = [1, 0.94, 0.88][j]
-      Object.assign(dents.get(t.id)!.style, { left: `${f1(x)}px`, top: `${f1(y)}px`, width: `${f1(G!.tpeb[0] * sc * 1.04)}px`, height: `${f1(G!.tpeb[1] * sc * 0.9)}px` })
-    })
-    drawPaths()
-    placeTag()
-    job?.cancel()
-    const run = () => {
-      const faces = paintScene(fit(cv, W, H, dprOf(ctx.quality === 'low')), p, G!)
-      const rot = `${f1((Math.atan(G!.slope) * 180) / Math.PI)}deg`
-      faces.forEach((f, j) => Object.assign(names[j].style, { left: `${f1((f.NL[0] + f.NR[0]) / 2)}px`, top: `${f1((f.NL[1] + f.NR[1]) / 2 + f.fh * (G!.wide ? 0.32 : 0.5))}px`, rotate: rot }))
-      // the match cut under the near tray's name (wide), or written on the boards just beyond its far rim (tall)
-      const f = faces[0]
-      Object.assign(match.style, G!.wide
-        ? { left: `${f1((f.NL[0] + f.NR[0]) / 2)}px`, top: `${f1((f.NL[1] + f.NR[1]) / 2 + f.fh * 0.7)}px`, rotate: rot }
-        : { left: '16px', top: `${f1(Math.max(52, G!.H * 0.095) * 0.42 + 14)}px`, rotate: '0deg', transform: 'translate(0, -50%)' })
-      drawn = true
-      g.refresh()
-    }
-    if (drawn) return run()
-    job = sliced((function* () {
-      yield
-      run()
-    })(), { sync: ctx.reduced })
-  }
-  let job: { cancel(): void } | null = null
-  let drawn = false
-  let p: Pal = palette()
-  ctx.onCleanup(() => job?.cancel())
-
-  /** where a pebble the visitor placed would lie (for the dotted path after compare) */
-  const userPlace = (id: string): Pt | null => {
-    if (!G) return null
-    const j = placed[id]
-    if (j == null || j < 0) return null
-    return traySlots(G, j, inTray[j].length)[inTray[j].indexOf(id)]
-  }
-  function drawPaths() {
-    if (!G) return
-    paths.setAttribute('viewBox', `0 0 ${f1(G.W)} ${f1(G.H)}`)
-    if (!compared) return void paths.replaceChildren()
-    paths.replaceChildren(...K.tasks.filter((t) => trayOf(t.expert) !== placed[t.id]).flatMap((t) => {
-      const a = userPlace(t.id)
-      const b = target(t.id)
-      if (!a) return []
-      // the way it rolled: a dotted track on the boards between the two trays, and the hollow it left
-      const c: Pt = [(a[0] + b.x) / 2, Math.max(a[1], b.y) + G!.H * 0.03]
-      return [s('path', { class: 't38t-path', d: `M${f1(a[0])} ${f1(a[1])}Q${f1(c[0])} ${f1(c[1])} ${f1(b.x)} ${f1(b.y)}` }),
-        s('ellipse', { class: 't38t-ghost', cx: f1(a[0]), cy: f1(a[1]), rx: f1(G!.tpeb[0] * 0.42), ry: f1(G!.tpeb[1] * 0.4) })]
-    }))
-  }
-
-  // ── choosing and placing
-  let tagFor = ''
-  function label() {
-    const task = K.tasks.find((t) => t.id === sel)
-    trayBtns.forEach((b, i) => b.setAttribute('aria-label', task ? fill(K.pickAria, { task: task.label, tray: K.trays[i].name }) : K.trays[i].name))
-    root.dataset.picking = String(!!task)
-  }
-  /** the words for a stone: its whole name while in hand; with the light, why AI Zen put it where it is. One block: while
-   *  it shows after the insight, the insight steps back */
-  function say(id: string) {
-    const t = K.tasks.find((x) => x.id === id)
-    tagFor = t ? id : ''
-    tag.hidden = !t
-    insightEl?.classList.toggle('t38-hush', !!t)
-    pebs.forEach((b, k) => b.classList.toggle('told', k === tagFor && compared))
-    if (!t) return
-    tag.replaceChildren(h('b', null, t.label), compared ? h('span', null, t.why) : '')
-    if (!tag.hasAttribute('aria-live')) tag.setAttribute('aria-live', 'polite')
-    placeTag()
-  }
-  /** the stone's words stand in the quiet water beyond the veranda (wide: left, under the bough; tall: under the blind) */
-  function placeTag() {
-    if (!tagFor || !G) return
-    const tw = G.wide ? Math.min(380, G.W * 0.28) : G.W - 32
-    Object.assign(tag.style, G.wide ? { width: `${f1(tw)}px`, left: `${f1(G.W * 0.045)}px`, top: `${f1(G.H * 0.3)}px` } : { width: `${f1(G.moon[0] - G.mr * 1.8 - 16)}px`, left: '16px', top: `${f1(Math.max(52, G.H * 0.095) * 0.42 + 30)}px` })
-  }
-  function choose(id: string) {
-    sel = sel === id || compared ? '' : id
-    pebs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === sel)))
-    say(compared ? (tagFor === id ? '' : id) : sel)
-    label()
-  }
-  function put(id: string, j: number, from: Box | null = null) {
-    if (compared) return
-    const was = placed[id] ?? -1
-    if (was >= 0) inTray[was].splice(inTray[was].indexOf(id), 1)
-    placed[id] = j
-    inTray[j].push(id)
-    sel = ''
-    pebs.forEach((b) => b.setAttribute('aria-pressed', 'false'))
-    label()
-    // the others in the tray shuffle over to make room; the pebble flies in
-    inTray[j].forEach((o) => o !== id && fly(o, null, 0, 360))
-    if (was >= 0) inTray[was].forEach((o) => fly(o, null, 0, 360))
-    const dist = from ? Math.hypot(from.x - target(id).x, from.y - target(id).y) : 200
-    fly(id, from ?? pos.get(id) ?? null, Math.min(160, 40 + dist * 0.35), from ? 620 : 700).then(() => G && land(j, target(id)))
-    pebs.get(id)!.focus({ preventScroll: true })
-    say('')
-    dot?.done()
-    dot = null
-    const m = Object.keys(placed).length
-    counter.set(m)
-    if (m < ids.length) return ctx.prompt(fill(K.prompt, { n: m, total: ids.length }))
-    if (!pull.hidden) return
-    pull.hidden = false
-    root.classList.add('all-in')
-    ctx.prompt(K.pullPrompt)
-    dot = g.dot(pull.firstChild as Element, { dir: [0, 1] })
-  }
-  function compare() {
-    if (compared) return
-    let n = 0
-    for (const t of K.tasks) {
-      const ok = placed[t.id] === trayOf(t.expert)
-      if (ok) n++
-      pebs.get(t.id)!.dataset.match = String(ok)
-    }
-    const from = new Map(ids.map((id) => [id, pos.get(id)!]))
-    compared = true
-    root.classList.add('lit')
-    pull.hidden = true
-    counter.done()
-    match.hidden = false
-    match.textContent = fill(K.match, { n, total: ids.length })
-    match.setAttribute('aria-live', 'polite')
-    sel = ''
-    pebs.forEach((b) => b.setAttribute('aria-pressed', 'false'))
-    label()
-    say('')
-    drawPaths()
-    // the light comes in through the slats, near tray first; the pebbles that were off roll along their dotted paths
-    const wrong = ids.filter((id) => pebs.get(id)!.dataset.match === 'false')
-    // the cord is pulled: no stale "pull the cord" while the reasons play (up to ~15 s with many pebbles off)
-    if (wrong.length) ctx.prompt(K.why)
-    ids.forEach((id) => {
-      if (wrong.includes(id)) apply(id, from.get(id)!)
-      else fly(id, from.get(id)!, 0, 600)
-    })
-    wrong.forEach((id, k) => {
-      const t = window.setTimeout(() => fly(id, from.get(id)!, 30, 900), ctx.reduced ? 0 : 900 + k * 260)
-      ctx.onCleanup(() => clearTimeout(t))
-    })
-    ctx.chime('ok')
-    dot?.done()
-    dot = null
-    // the pebbles that were off are lifted one by one with why AI Zen put them elsewhere (2 s each), then the insight
-    // (audit 38-4: the reasons come before the conclusion); the editors' note joins the detail
-    const step = ctx.reduced ? 0 : 2000, t0 = ctx.reduced ? 0 : 1300
-    wrong.forEach((id, k) => {
-      const t = window.setTimeout(() => say(id), t0 + k * step)
-      ctx.onCleanup(() => clearTimeout(t))
-    })
-    const t = window.setTimeout(() => {
-      say('')
-      insightEl = ctx.insight(K.insight, [K.expertNote, K.detail, K.jobs])
-      if (wrong.length) ctx.prompt(K.why)
-    }, Math.max(ctx.reduced ? 0 : 2900, t0 + wrong.length * step))
-    ctx.onCleanup(() => clearTimeout(t))
-  }
-
-  // ── pointer: tap to choose, or pick up and throw
-  pebs.forEach((el, id) => {
-    let start: { x: number; y: number; id: number } | null = null
-    let dragging = false
-    let moved = false
-    let rootRect: DOMRect | null = null
-    el.addEventListener('pointerdown', (e) => {
-      if (e.button || compared) return
-      start = { x: e.clientX, y: e.clientY, id: e.pointerId }
-      dragging = false
-      el.setPointerCapture(e.pointerId) // a quick flick leaves the pebble before the first move
-    })
-    el.addEventListener('pointermove', (e) => {
-      if (!start || e.pointerId !== start.id) return
-      const dx = e.clientX - start.x, dy = e.clientY - start.y
-      if (!dragging && Math.hypot(dx, dy) > 7) {
-        dragging = true
-        el.classList.add('drag')
-        root.dataset.picking = 'true' // H3: the trays wake while a stone is carried
-        rootRect = root.getBoundingClientRect()
+    btn.addEventListener('dragend', () => { dragFrom = -1 })
+    // Touch users may drag the grip without giving up ordinary scrolling on the label.
+    handle.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || compared) return
+      e.preventDefault()
+      handle.setPointerCapture(e.pointerId)
+      select(i)
+      function end(ev: PointerEvent) {
+        handle.removeEventListener('pointerup', end)
+        handle.removeEventListener('pointercancel', end)
+        if (ev.type === 'pointercancel') return
+        const tray = document.elementFromPoint(ev.clientX, ev.clientY)?.closest<HTMLElement>('[data-tray-index]')
+        if (tray && root.contains(tray)) put(i, Number(tray.dataset.trayIndex))
       }
-      if (dragging) el.style.transform = `translate(${f1(dx)}px, ${f1(dy)}px) scale(1.08)`
+      handle.addEventListener('pointerup', end)
+      handle.addEventListener('pointercancel', end)
     })
-    const end = (e: PointerEvent) => {
-      if (!start || e.pointerId !== start.id) return
-      const was = start
-      start = null
-      if (!dragging) return
-      dragging = false
-      moved = true
-      el.classList.remove('drag')
-      el.style.transform = ''
-      label()
-      const b = pos.get(id)!
-      const from: Box = { ...b, x: b.x + e.clientX - was.x, y: b.y + e.clientY - was.y }
-      // the tray under the hand, else the nearest one if let go above the basket, else back into the basket
-      const x = e.clientX - (rootRect?.left ?? 0), y = e.clientY - (rootRect?.top ?? 0)
-      let j = G ? G.trays.findIndex((t) => Math.abs(x - t.x) < t.w * 0.62 && Math.abs(y - t.y) < t.h * 1.1) : -1
-      if (j < 0 && G && y < G.basket.y - G.basket.h * 0.5) {
-        let best = 1e9
-        G.trays.forEach((t, k) => {
-          const d = Math.hypot(x - t.x, y - t.y)
-          if (d < best) (best = d), (j = k)
-        })
-      }
-      if (j >= 0) put(id, j, from)
-      else fly(id, from, 20, 400)
-    }
-    el.addEventListener('pointerup', end)
-    el.addEventListener('pointercancel', end)
-    el.addEventListener('click', () => {
-      if (moved) return void (moved = false)
-      choose(id)
-    })
+    return btn
   })
-  // H7: standing still 6 s, a stone in the basket rolls a little toward the trays
-  const onIdle = () => {
-    if (ctx.reduced || compared) return
-    const id = ids.find((x) => placed[x] == null)
-    if (!id) return
-    pebs.get(id)!.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '10px -3px', rotate: '7deg', offset: 0.45 }, { translate: '0 0', rotate: '0deg' }], { duration: 1100, easing: 'ease-in-out', composite: 'add' })
+  const bins = K.trays.map((t, j) => {
+    const bin = h('button', { type: 'button', class: 't38t-tray', 'data-tray-index': j, 'data-id': t.id,
+      'aria-label': t.name, onClick: () => { if (active >= 0) put(active, j) } }, h('b', { 'aria-hidden': 'true' }, String(j + 1)), t.name)
+    bin.addEventListener('dragover', e => { if (dragFrom >= 0 && !compared) e.preventDefault() })
+    bin.addEventListener('drop', e => {
+      e.preventDefault()
+      if (dragFrom >= 0 && e.dataTransfer?.getData('text/plain') === K.tasks[dragFrom].id) put(dragFrom, j)
+      dragFrom = -1
+    })
+    return bin
+  })
+  const list = h('div', { class: 'task-list', role: 'group', 'aria-labelledby': heading }, ...order.map(i => buttons[i]))
+  const panel = h('div', { class: 'task-bins' }, h('div', { class: 'task-illustration' }, cv),
+    h('div', { class: 'task-bin-list' }, ...bins), tally, compare, reset)
+  const root = h('div', { class: 'task-sorting' }, h('h2', { id: heading }, K.label), panel, list, notice)
+  ctx.art.append(root)
+  const paint = () => {
+    const w = cv.clientWidth, hh = cv.clientHeight
+    if (w > 0 && hh > 0) paintScene(fit(cv, w, hh, dprOf(ctx.quality === 'low')), palette(), geo(w, hh))
   }
-  ctx.el.addEventListener('p2:idle', onIdle)
-  ctx.onCleanup(() => ctx.el.removeEventListener('p2:idle', onIdle))
-  ctx.onCleanup(onDigit((n) => n <= K.trays.length && sel && put(sel, n - 1)))
-  ctx.onCleanup(onSize(ctx.art, layout))
-  ctx.onCleanup(onPrefs(() => {
-    const q = palette()
-    if (q.key === p.key || !G) return
-    p = q
-    paintScene(fit(cv, G.W, G.H, dprOf(ctx.quality === 'low')), p, G)
-  }))
-  label()
+  ctx.onCleanup(onSize(cv, paint))
+  ctx.onCleanup(onPrefs(paint))
+  ctx.onCleanup(onDigit(n => { if (active >= 0 && n <= bins.length) put(active, n - 1) }))
+
+  function select(i: number) {
+    active = i
+    notice.textContent = compared ? K.tasks[i].why : K.tasks[i].label
+    update()
+    if (!compared) ctx.prompt(K.chooseTray)
+  }
+  function put(i: number, j: number) {
+    if (compared || !bins[j]) return
+    assignment[i] = j
+    active = -1
+    notice.textContent = K.tasks[i].label + ' · ' + K.trays[j].name
+    ctx.chime('tap')
+    update()
+  }
+  function update() {
+    const n = assignment.filter(j => j >= 0).length
+    buttons.forEach((btn, i) => {
+      btn.setAttribute('aria-pressed', String(active === i))
+      btn.dataset.tray = assignment[i] < 0 ? '' : K.trays[assignment[i]].id
+      const picked = assignment[i] < 0 ? '' : K.trays[assignment[i]].name
+      const expert = K.trays.find(t => t.id === K.tasks[i].expert)!
+      btn.querySelector('small')!.textContent = compared && picked !== expert.name ? fill(K.compareLabels, { picked, expert: expert.name }) : picked
+    })
+    tally.textContent = fill(K.placed, { n, total: K.tasks.length })
+    bins.forEach(btn => { btn.disabled = compared })
+    compare.hidden = n < K.tasks.length || compared
+    if (!compared && active < 0) ctx.prompt(n === K.tasks.length ? K.pullPrompt : K.prompt)
+  }
+  function review() {
+    if (assignment.includes(-1)) return
+    compared = true
+    active = -1
+    reset.hidden = false
+    const matches = K.tasks.filter((t,i) => K.trays[assignment[i]].id === t.expert).length
+    update()
+    tally.textContent = fill(K.match, { n: matches, total: K.tasks.length })
+    notice.textContent = K.why
+    ctx.chime('ok')
+    ctx.insight(K.insight, [K.expertNote, K.detail, K.jobs])
+  }
+  update()
 }

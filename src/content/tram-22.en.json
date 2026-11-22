@@ -1,25 +1,31 @@
 {
   "id": 22,
   "kicker": "When it reads, an AI lets every word look around the whole sentence — like lighting a lantern toward the words it needs.",
-  "summary": "An AI understands each word by looking at the whole sentence — and in a long text, it remembers the start and the end best.",
+  "summary": "AI connects information between words. With long documents, it can still miss requirements: state them clearly and check the result.",
   "quiz": {
-    "q": "You paste a 50-page document into an AI and need it to do one thing right. Where should the request go?",
+    "q": "You give AI a 50-page document. Which approach is more reasonable for reducing the risk of a missed requirement?",
     "options": [
-      "In the middle, next to the most relevant part",
-      "At the start or at the end of it",
+      "Place it only in the middle, with no reminder elsewhere",
+      "State it at the start or end, then check the result",
       "Anywhere — the AI reads it all evenly",
       "In capital letters so the AI notices"
     ],
     "answer": 1,
-    "explain": "In a long text, an AI usually remembers the start and the end better than the middle."
+    "explain": "Stating the requirement clearly near the start or end can help, but does not guarantee success. Check that the result actually follows it.",
+    "wrongExplain": [
+      "Placing it near relevant material can help. But relying only on the middle of a long document risks it being missed.",
+      "This reduces the risk; checking the output is still necessary.",
+      "A large window does not guarantee equal use of all passages. Important details can still be missed.",
+      "Capital letters are not a reliable substitute for a clear requirement and checking the result."
+    ]
   },
   "scenes": {
     "lantern": {
       "label": "Lanterns on a sentence",
       "art": "Looking down from a wooden bridge: under a small high moon, a river of ink winds in an S from the foot of the bridge to the horizon. Each word of the sentence is a paper lantern drifting with the current, large when near, small when far; the last two words wait unlit in an eddy. Touch the word “it”: its lantern flares, lifts off the water and casts threads of moonlight to every word, the brightest to the word it needs most. Drag the lantern from the eddy to the end of the sentence and the brightest thread swings elsewhere.",
-      "prompt": "Touch the word “it” — who is it?",
+      "prompt": "How are words connected when a model reads a command? Touch “it” to try.",
       "swapPrompt": "Drag the eddy’s lantern onto the word “slow”",
-      "decode": "The brighter the thread, the more the AI leans on that word",
+      "decode": "Brighter thread = a stronger connection in this illustration",
       "words": ["The", "cat", "didn’t", "catch", "the", "mouse", "because", "it", "was", "too"],
       "pivot": 7,
       "pivotAria": "Touch the word “it” to see which word it attends to (or press Enter)",
@@ -47,7 +53,7 @@
         "kind": "illustration"
       },
       "insight": {
-        "text": "Change only the last word and “it” turns from the cat into the mouse: an AI understands a word by looking at the whole sentence.",
+        "text": "In this illustration, changing the last word changes which noun “it” refers to. Connections between words help interpret the sentence.",
         "asOf": "2026-10-15",
         "source": "vaswani-2017"
       },
@@ -94,7 +100,7 @@
       ],
       "allLit": "Four gazes, one sentence",
       "headsNote": {
-        "text": "Real heads usually mix more kinds than the drawing shows.",
+        "text": "Four clear relationships are illustrated here. A real attention head can mix several patterns.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
@@ -113,7 +119,9 @@
         "text": "GPT-3 has 96 per layer.",
         "asOf": "2026-10-15",
         "source": "gpt3-2020"
-      }
+      },
+      "viewLow": "View from the water",
+      "viewReset": "Reset view"
     },
     "layers": {
       "label": "Layer upon layer",
@@ -141,13 +149,13 @@
       ],
       "steps": ["2 layers to go — keep dragging down", "The deepest layer — drag to the bottom"],
       "stagesNote": {
-        "text": "The three steps here are an illustration.",
+        "text": "Three illustrative levels; real layers do not always map neatly to these labels.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
       },
       "insight": {
-        "text": "The more layers it passes, the clearer “it” becomes to the AI: from a pronoun to exactly Lan’s essay.",
+        "text": "These three stages illustrate how a representation can become more specific across layers. They are not a fixed job description for every real layer.",
         "asOf": "2026-10-15",
         "source": "tenney-2019"
       },
@@ -165,10 +173,10 @@
     "window": {
       "label": "How far the window reaches",
       "art": "In a tea room, facing a long wall of paper sliding doors; the moon is a glow behind the paper. Drag the moon through the years and panel after panel slides open onto a deep garden: at each milestone a stele rises carrying what an AI could read in one go: a single letter, a few pages, a novel, and today a stack of about ten; far back in the mist stands a pale bookshelf, the 10-million figure its maker states itself. At today a long scroll unrolls on the mats: drag the vermilion seal “what matters” along it, and the reading lamp burns bright at both ends of the scroll and dims in the middle.",
-      "prompt": "Drag the moon through the years",
-      "prompt2": "Drag the vermilion seal along the scroll",
-      "decode": "The window = how much text an AI can read in one go. 1 million tokens ≈ over 700,000 words.",
-      "carve": ["whole\nsentence", "2,048\ntokens", "100,000\ntokens", "1 million\ntokens"],
+      "prompt": "Step 1: how much text fits at once? Move the moon through the years.",
+      "prompt2": "Step 2: is every passage used equally? Move the seal from the beginning through the middle to the end.",
+      "decode": "Window = how much input fits at once. Token-to-word ratios vary by language and text.",
+      "carve": ["parallel\ninput", "2,048\ntokens", "100,000\ntokens", "1 million\ntokens"],
       "claim": "10 million · Meta's own claim",
       "sealLabel": "what matters",
       "sealAria": "The vermilion seal “what matters”: drag it along the scroll from start to end (← → keys)",
@@ -183,7 +191,7 @@
             "date": "2017-06",
             "label": "The Transformer arrives",
             "fact": {
-              "text": "Eight researchers publish the Transformer: the AI reads the whole sentence at once through attention instead of word by word — which later lets it read very long texts.",
+              "text": "The Transformer processes input positions in parallel. In autoregressive answering, output is still generated token by token.",
               "asOf": "2026-10-15",
               "source": "vaswani-2017"
             }
@@ -214,7 +222,7 @@
         }
       },
       "insight": {
-        "text": "An AI can read a whole stack of books, but it remembers the start and the end best — the middle is easily missed.",
+        "text": "A large context window does not guarantee equal use of every passage. Some long-text tests show weaker results when key information is in the middle.",
         "asOf": "2026-10-15",
         "source": "lost-in-middle"
       },
@@ -224,9 +232,10 @@
         "source": "lost-in-middle"
       },
       "growth": {
-        "text": "From GPT-3 (2,048 tokens, 2020) to today (about 1 million), the window has grown nearly 500-fold.",
-        "asOf": "2026-10-15",
-        "source": "anthropic-1m-ga"
+        "text": "The API lists a 1,050,000-token context window for GPT-6.2 Astra. This is a capacity limit for one call. Test retrieval accuracy in long documents separately.",
+        "asOf": "2026-11-21",
+        "source": "t22-astra",
+        "kind": "fact"
       }
     }
   },
@@ -300,6 +309,11 @@
       "url": "https://arxiv.org/abs/2307.03172",
       "date": "2023-07-06",
       "note": "Performance is usually highest when the needed information sits at the start or end of the context, and drops clearly when it sits in the middle."
+    },
+    "t22-astra": {
+      "title": "GPT-6.2 Astra model specification",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
     }
   }
 }

@@ -662,6 +662,13 @@
   color: var(--ink);
   text-shadow: 0 0 10px var(--paper), 0 0 4px var(--paper);
 }
+/* how to check this layer before adding the next one */
+.t36g-check {
+  margin: 0 0 4px;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--ink-2);
+  text-shadow: 0 0 8px var(--paper), 0 0 3px var(--paper);
+}
 .t36g-said .t36g-fact {
   margin: 0;
   font-size: 12.5px;
@@ -882,3 +889,9 @@
 :root[data-theme='dark'] .t36g-slabrim {
   stroke: color-mix(in srgb, var(--moon) 35%, transparent);
 }
+/* A completed game's reusable prompts open in a bounded reading panel. */
+.t36g-end:has(.p2k-fold.open) { z-index: 30; top: auto !important; left: 50% !important; bottom: 20px; width: min(600px, calc(100% - 32px)) !important; max-height: calc(100% - 40px); transform: translateX(-50%); align-content: start; padding: 4px; overflow-y: auto; overscroll-behavior: contain; background: transparent; border: 0; }
+.t36g-end:has(.p2k-fold.open) .t36g-endrow { display: block; width: min(640px, 100%); }
+.t36g-end:has(.p2k-fold.open) .t36g-endrow > .t36g-start { display: none; }
+.t36g-end:has(.p2k-fold.open) .p2k-fold { max-height: none; }
+.t36g-end:has(.p2k-fold.open) .t36g-endmsg { white-space: normal; }

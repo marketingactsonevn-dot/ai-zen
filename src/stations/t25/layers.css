@@ -240,10 +240,11 @@
 .t25l-lab.is-sunk .t25l-seal { opacity: 0.9; transform: rotate(-6deg); }
 .t25l-seal-b { fill: var(--ink-2); } /* ink, not son: the one vermilion mark stays on the next pebble */
 .t25l-seal-g { fill: var(--card); }
-.t25l:not(.land) .t25l-lab p { font-size: 15px; }
 .t25l:not(.land) .t25l-lab small { font-size: 12px; }
 .t25l-lab small { white-space: nowrap; }
-.t25l:not(.land) .t25l-lab p::after { width: 2.4em; }
+.t25l:not(.land) .t25l-lab p { font-size: 14px; letter-spacing: 0; }
+.t25l:not(.land) .t25l-lab p::after { width: 1.4em; }
+.t25l:not(.land) .t25l-lab small { max-width: 17em; white-space: normal; }
 
 /* a reached layer: the line it teaches (small; one at a time; the slide's one sentence sits in the frame at the end) */
 .t25l-say {

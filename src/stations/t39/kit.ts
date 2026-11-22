@@ -48,7 +48,9 @@ export function kitScene(ctx: SceneCtx) {
   const still = ctx.reduced || low
   const chosen = pick()
   const set = chosen?.set ?? new Set(K.types.map((t) => t.id))
-  const stable = stableHeight(ctx, [K.insight])
+  // the insight names the basket's own tools (from the four answers): reserve room for the longest list
+  const insight = (ids: Set<string>) => ({ ...K.insight, text: fill(K.insight.text, { tools: K.types.filter((t) => ids.has(t.id)).map((t) => t.name).join(', ') }) })
+  const stable = stableHeight(ctx, [insight(new Set(K.types.map((t) => t.id)))])
 
   const bg = s('svg', { class: 't39k-bg', 'aria-hidden': 'true' })
   // the table: dark boards, the low sun raking across them, the basket's and the stand's long shadows thrown left
@@ -301,7 +303,7 @@ export function kitScene(ctx: SceneCtx) {
         // every tool in the basket looked at: what the basket was sorted by
         told = true
         root.classList.add('is-told')
-        ctx.insight(K.insight)
+        ctx.insight(insight(set))
         // one text block at a time: the insight stays veiled while a paper is on the stand; this last paper goes back
         // after a while on its own (the tool settles into the basket) and the insight shows
         after(() => sel === i && lift(i), 6500)

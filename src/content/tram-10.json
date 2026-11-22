@@ -10,8 +10,8 @@
       "readAs": "Đọc câu bằng giọng {name}",
       "voices": [
         "Trầm ấm",
-        "Trong trẻo",
-        "Thì thầm"
+        "Sáng rõ",
+        "Tự nhiên"
       ],
       "langLabel": "Thứ tiếng của câu",
       "langs": [
@@ -26,15 +26,16 @@
           "text": "The morning mist is gone, come have some tea."
         }
       ],
-      "same": "Cùng một giọng, khác thứ tiếng",
+      "same": "Hai bản đọc cùng một câu bằng hai giọng tổng hợp theo ngôn ngữ.",
       "brand": {
-        "text": "Ví dụ công cụ giọng nói AI: ElevenLabs",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Ví dụ sản phẩm TTS: Eleven v4 và Eleven v4 Turbo của ElevenLabs.",
+        "asOf": "2026-11-21",
+        "source": "catalog-elevenlabs0",
+        "kind": "fact"
       },
       "insight": "Text-to-speech là AI đọc chữ thành giọng: nó học cách người thật ngắt nghỉ, nhấn nhá, nên nghe rất tự nhiên.",
       "detail": "Chọn được giọng, cảm xúc, tốc độ. Luôn nghe lại trước khi dùng: AI có thể đọc sai tên riêng, con số.",
-      "dubInsight": "Lồng tiếng bằng AI: giữ nguyên chất giọng, nói sang thứ tiếng khác.",
+      "dubInsight": "Đọc cùng nội dung ở ngôn ngữ khác. Khi lồng tiếng, cần đối chiếu bản dịch và cách đọc.",
       "dubDetail": "Nhờ người rành thứ tiếng đó nghe lại: AI có thể dịch sai ý, nhất là câu đùa và thành ngữ."
     },
     "consent": {
@@ -83,18 +84,20 @@
       "melody": "giai điệu",
       "harmony": "hòa âm",
       "brand": {
-        "text": "Ví dụ công cụ nhạc AI: Suno",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Ví dụ model tạo nhạc: Suno v6, v6-wild và v6-mini.",
+        "asOf": "2026-11-21",
+        "source": "catalog-suno0",
+        "kind": "fact"
       },
       "insight": "Mô tả bằng lời — thể loại, cảm xúc, nhạc cụ — AI soạn cả giai điệu, hòa âm, có khi cả lời hát.",
       "detail": "Mỗi lần tạo thường ra một bản khác. Nghe vài bản, chọn bản hợp ý, rồi chỉnh lời mô tả cho sát hơn.",
       "mark": "©",
       "rightsInsight": "Nhạc AI học từ nhạc thật, nên có tranh chấp bản quyền. Dùng để kinh doanh? Đọc kỹ điều khoản.",
       "rightsDetail": {
-        "text": "Năm 2024, các hãng thu âm lớn kiện Suno, cáo buộc dùng nhạc có bản quyền để huấn luyện AI.",
-        "asOf": "2026-10-12",
-        "source": "riaa-suno-2024"
+        "text": "Các hãng thu âm kiện Suno năm 2024. Ngày 25/11/2025, Warner Music Group và Suno thông báo thỏa thuận cấp phép và dàn xếp tranh chấp giữa hai bên. Khi phát hành nhạc, hãy tra điều khoản của bản ghi, tác phẩm và gói đang dùng.",
+        "asOf": "2026-11-21",
+        "source": "t10-wmg-suno",
+        "kind": "fact"
       }
     }
   },
@@ -121,8 +124,13 @@
     "riaa-suno-2024": {
       "title": "Record Companies Bring Landmark Cases for Responsible AI Against Suno and Udio in Boston and New York Federal Courts, Respectively",
       "publisher": "RIAA (Hiệp hội Công nghiệp Ghi âm Mỹ)",
-      "date": "2024-06-24",
-      "note": "Sony Music, Universal Music và Warner Records đứng đơn. Đây là cáo buộc trong vụ kiện, không phải phán quyết của tòa. Cập nhật (cần kiểm chứng): Warner Music đã dàn xếp với Suno (11/2025); Universal và Sony vẫn theo kiện theo tin giữa 2026."
+      "date": "2024-06-24"
+    },
+    "t10-wmg-suno": {
+      "title": "Warner Music Group and Suno announce a partnership",
+      "publisher": "Warner Music Group",
+      "url": "https://www.wmg.com/news/warner-music-group-and-suno-forge-groundbreaking-partnership",
+      "date": "2025-11-25"
     }
   }
 }

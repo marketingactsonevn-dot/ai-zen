@@ -593,7 +593,10 @@ export const lampScene = {
         n.style.setProperty('--bw', `${f1(Math.max(6, w * 0.8))}px`)
       })
       place(opener, g.opener)
-      place(near, g.near)
+      // The study explanation can be several sentences. Reuse the free sky area
+      // instead of starting it at 88% of the frame, where its last lines were cut.
+      place(near, g.land ? g.opener : g.near)
+      for (const text of [opener, near]) text.style.maxHeight = `${Math.max(84, H * (g.land ? 0.52 : 0.2))}px`
       readCol()
       draw()
       apply()

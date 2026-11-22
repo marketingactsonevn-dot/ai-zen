@@ -10,6 +10,10 @@
   white-space: nowrap;
 }
 /* names written on the two controls, riding the objects (k.label) */
+.t28g-comparison { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 32px)); color: var(--ink); text-align: center; pointer-events: none; z-index: 2; }
+.t28g-comparison p { margin: 0 0 0.35em; font: 400 14px/1.35 var(--sans); }
+.t28g-comparison > div { display: flex; justify-content: center; gap: 1.2em; font: 500 15px/1.35 var(--sans); font-variant-numeric: tabular-nums; }
+.t28g-comparison span { padding: 0.25em 0.45em; border-radius: 3px; background: color-mix(in srgb, var(--paper) 92%, transparent); }
 .p2s3-label.t28g-tag {
   font: 400 15px/1.3 var(--serif);
   color: var(--ink);
@@ -1438,8 +1442,10 @@
 /* the milestone's words lie in the mist under the ridge: no card, no frame */
 .t28r .p2t-card {
   transform: none;
-  overflow: visible;
-  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 4px 4px;
   z-index: 3;
   text-align: left;
   transition: opacity 0.4s;
@@ -1467,7 +1473,7 @@
   stroke: none;
 }
 :root[data-theme='dark'] .t28r-ridge {
-  fill: #020308;
+  fill: color-mix(in srgb, #020308 86%, var(--rock-mid));
 }
 .t28r-fog0,
 .t28r-fog1,
@@ -1519,7 +1525,7 @@
 }
 :root[data-theme='dark'] .t28r-sil,
 :root[data-theme='dark'] .t28r-fig {
-  fill: #000;
+  fill: color-mix(in srgb, #000 82%, var(--rock-hi));
 }
 .t28r-canvas {
   fill: color-mix(in srgb, var(--wash) 82%, var(--lantern));
@@ -2094,6 +2100,9 @@
   opacity: 1;
   pointer-events: auto;
 }
+.t28w-history { margin: 0 0 0.6em; padding-left: 1.35em; font: 400 13px/1.35 var(--sans); opacity: 0.85; }
+.t28w-history:empty { display: none; }
+.t28w-history li + li { margin-top: 0.25em; }
 .t28w-plank {
   margin: 0;
   font: 600 15px/1.35 var(--serif);
@@ -2299,7 +2308,7 @@
   line-height: 1.38;
 }
 .t28w-board.tall .t28w-voice {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.34;
 }
 .t28w-board.tall .t28w-face {

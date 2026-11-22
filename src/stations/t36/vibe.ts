@@ -2,7 +2,7 @@ import './vibe.css'
 import { fill, h, s } from '../../core/dom'
 import { cssVar, onPrefs } from '../../core/prefs'
 import { sliced } from '../../core/chunk'
-import { blob, clamp, curve, rng, rock, stroke, type Pt } from '../../ui/part2/ink'
+import { blob, clamp, curve, rng, rock, seedOf, shuffledIdx, stroke, type Pt } from '../../ui/part2/ink'
 import { grass, reeds } from '../../ui/part2/paint'
 import { perspectiveCircle } from '../../ui/part2/perspectives'
 import { guide, type Mark } from '../../ui/part2/guide'
@@ -106,15 +106,23 @@ export function vibeScene(ctx: SceneCtx) {
   const ring = h('div', { class: 't36v-float', 'aria-hidden': 'true' }, h('i'))
   const marks = h('div', { class: 't36v-marks', 'aria-hidden': 'true' }, h('span', { class: 't36v-mtop' }, K.focusTop), h('span', { class: 't36v-mbot' }, K.focusBottom), ring)
   let feet: { x: number; y: number; s: number }[] = []
+  // the five roles readable before any candle is lit, one under each candle (the circle's own seeded order); a tap on a
+  // name lights that candle (its press must not start the stage's look-down drag, which would capture the pointer).
+  // Pointer shortcuts only: the candles themselves carry the names for keyboard and readers.
+  const order = shuffledIdx(data.stones.length, seedOf(data.stones.map((x) => x.who).join('|')))
+  const tags = order.map((vi, k) => h('button', { class: 't36v-tag', type: 'button', tabindex: '-1', onPointerdown: (e: Event) => e.stopPropagation(), onClick: () => ctx.art.querySelectorAll<HTMLElement>('.p2c-stone')[k]?.click() }, K.roles[vi]))
+  const tagRow = h('div', { class: 't36v-tags', 'aria-hidden': 'true' }, ...tags)
 
   let job = 0
   const comp = perspectiveCircle(data, {
     label: K.label, prompt: K.prompt, detail: K.detail,
     // the term defined before the first voice, not by whichever stone happens to say it
     question: K.question,
+    // each candle says whose voice it holds before it is lit, so the five can be chosen, not guessed
+    name: (_k, i) => fill(K.stoneAria, { who: data.stones[i].who }),
     stage: (host, api) => {
       host.classList.add('t36v-stage')
-      host.append(deep, surf, koiRot, front, marks)
+      host.append(deep, surf, koiRot, front, marks, tagRow)
       // drag up or down on the water: the focus follows (down = deeper)
       let drag: { id: number; y: number; f: number } | null = null
       host.addEventListener('pointerdown', (e) => {
@@ -207,6 +215,7 @@ export function vibeScene(ctx: SceneCtx) {
   /** a voice heard: its candle lit, the focus moved; its words come up on the water beside that candle */
   function hear(k: number, i: number) {
     wake()
+    tags[k].classList.add('on')
     lit.add(k)
     heard++
     if (heard === 1) {

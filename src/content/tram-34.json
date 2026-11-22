@@ -1,45 +1,54 @@
 {
   "id": 34,
-  "kicker": "Chợ có nhiều sạp, bình chỉ có chừng ấy nước — chọn sạp theo việc, và đừng để bình cạn giữa chừng.",
-  "summary": "Chọn nền tảng theo việc, nháp rẻ trước khi tốn credit, và gắn nhãn AI, xin phép trước khi đăng.",
-  "takeaways": ["t34-brief", "t34-publish-check"],
+  "kicker": "Công cụ tạo ảnh và video khác nhau về thế mạnh, cách tính phí và quy trình làm việc. Hãy chọn theo sản phẩm cần làm, rồi kiểm chi phí và quyền sử dụng trước khi đăng.",
+  "summary": "Chọn công cụ theo yêu cầu, thử bản nháp ít tốn phí và kiểm quyền sử dụng trước khi công bố sản phẩm.",
+  "takeaways": [
+    "t34-brief",
+    "t34-publish-check"
+  ],
   "quiz": {
     "q": "Bạn làm 20 video review có người mẫu ảo cầm sản phẩm. Trước khi đăng, việc nào không được bỏ qua?",
     "options": [
-      "Chỉ cần gắn nhãn AI là đủ, phần còn lại không sao",
-      "Người mẫu ảo nên không cần xin phép ai cả",
-      "Gắn nhãn AI, kiểm quyền hình và giấy phép nhạc",
+      "Chỉ gắn nhãn AI, không cần kiểm quyền sử dụng",
+      "Bỏ qua quyền hình ảnh vì người mẫu là nhân vật ảo",
+      "Rà quyền hình ảnh, giấy phép nhạc và nhãn AI",
       "Phóng nét cả 20 bản lên 4K cho chuyên nghiệp"
     ],
     "answer": 2,
-    "explain": "Nhãn AI là bắt buộc khi giả lập người; nhưng hình người thật và nhạc vẫn cần giấy phép riêng."
+    "explain": "Kiểm yêu cầu gắn nhãn AI của nền tảng và nơi đăng; đồng thời kiểm quyền hình ảnh và giấy phép nhạc. Nhãn AI không thay thế các quyền này.",
+    "wrongExplain": [
+      "Nhãn AI không thay thế quyền sử dụng hình ảnh hoặc nhạc. Cần kiểm cả các quyền này và yêu cầu của nơi đăng.",
+      "Người mẫu ảo vẫn có thể liên quan hình ảnh, giọng nói hoặc đặc điểm của người thật; nhạc cũng có quyền riêng. Không thể bỏ qua bước kiểm.",
+      "Kiểm yêu cầu gắn nhãn AI của nền tảng và nơi đăng; đồng thời kiểm quyền hình ảnh và giấy phép nhạc. Nhãn AI không thay thế các quyền này.",
+      "Phóng nét chỉ thay chất lượng hình và chi phí. Nó không giải quyết quyền sử dụng hoặc yêu cầu công khai nội dung AI."
+    ]
   },
   "scenes": {
     "market": {
-      "label": "Chợ đêm dưới trăng",
+      "label": "Chọn công cụ theo sản phẩm cần làm",
       "art": "Tranh mực nhìn từ một con thuyền nhỏ giữa hồ đêm: mũi thuyền có ngọn đèn, ngoài mặt nước ba sạp chợ đứng trên cột ở ba độ xa. Sạp gom gần nhất treo cụm bảy đèn giấy nhiều sắc mực, bóng nước thành một dải bảy màu; hai sạp chuyên mỗi sạp một đèn lớn, bóng nước một vệt hổ phách. Tên và việc của mỗi sạp viết trên rèm vải. Bốn đèn hoa đăng trôi cạnh thuyền, mỗi đèn mang một việc cần làm.",
-      "prompt": "Kéo từng đèn tới sạp làm tốt việc đó",
-      "group": "Các sạp trong chợ",
+      "prompt": "Mỗi đèn mang một yêu cầu. Kéo đèn tới nhóm công cụ phù hợp nhất; một số nhóm có thể làm được cùng loại việc.",
+      "group": "Ba nhóm công cụ tạo nội dung",
       "taskGroup": "Việc cần làm",
       "stalls": [
         {
           "id": "hub",
-          "name": "Sạp gom nhiều model",
-          "what": "Một chỗ có nhiều ‘bộ máy’ AI (model) tạo ảnh, video của nhiều hãng.",
+          "name": "Nền tảng nhiều model",
+          "what": "Một nền tảng tập hợp nhiều mô hình AI của các hãng khác nhau để tạo ảnh hoặc video.",
           "example": "Ví dụ: Higgsfield",
           "source": "t34-higgsfield"
         },
         {
           "id": "sales",
-          "name": "Sạp video bán hàng",
-          "what": "Chuyên biến link hoặc ảnh sản phẩm thành video quảng cáo có người dẫn ảo.",
+          "name": "Công cụ video bán hàng",
+          "what": "Công cụ tập trung vào việc chuyển thông tin sản phẩm, đường link hoặc ảnh thành video quảng cáo có người dẫn ảo.",
           "example": "Ví dụ: TopView",
           "source": "t34-topview"
         },
         {
           "id": "image",
-          "name": "Sạp ảnh & phóng nét",
-          "what": "Mạnh ở phóng nét ảnh, tạo ảnh/video, kèm kho tài nguyên thiết kế.",
+          "name": "Công cụ ảnh và phóng nét",
+          "what": "Nhóm công cụ hỗ trợ tạo ảnh, chỉnh ảnh, tăng độ phân giải và sử dụng tài nguyên thiết kế; một số nền tảng cũng có tính năng video.",
           "example": "Ví dụ: Magnific (trước là Freepik)",
           "source": "t34-magnific"
         }
@@ -50,10 +59,12 @@
           "text": "Phóng nét ảnh chụp sẵn lên 4K",
           "short": "Ảnh lên 4K",
           "best": "image",
-          "also": ["hub"],
-          "why": "Phóng nét (upscale) là việc chính của sạp ảnh.",
+          "also": [
+            "hub"
+          ],
+          "why": "Yêu cầu chính là tăng độ phân giải của ảnh đã có, nên nhóm công cụ ảnh và phóng nét phù hợp nhất trong bài này.",
           "no": {
-            "sales": "Không hợp: sạp video bán hàng làm video từ sản phẩm, không phóng nét ảnh."
+            "sales": "Nhóm video bán hàng tập trung vào dựng video sản phẩm. Với yêu cầu chỉ tăng độ phân giải ảnh, hãy chọn nhóm công cụ ảnh."
           }
         },
         {
@@ -61,10 +72,12 @@
           "text": "Video review có người dẫn ảo",
           "short": "Video review",
           "best": "sales",
-          "also": ["hub"],
-          "why": "Người dẫn ảo đứng cạnh sản phẩm là việc chính của sạp này. Nhớ gắn nhãn AI.",
+          "also": [
+            "hub"
+          ],
+          "why": "Yêu cầu chính là tạo video sản phẩm có người dẫn ảo, đúng với chức năng trọng tâm của nhóm video bán hàng. Trước khi đăng, hãy kiểm yêu cầu gắn nhãn AI.",
           "no": {
-            "image": "Không hợp: sạp ảnh không có người dẫn ảo đứng cạnh sản phẩm."
+            "image": "Trong cách chia nhóm của bài này, người dẫn ảo cho sản phẩm thuộc nhóm video bán hàng, không phải nhóm chuyên xử lý ảnh."
           }
         },
         {
@@ -73,10 +86,10 @@
           "short": "Phim đổi góc máy",
           "best": "hub",
           "also": [],
-          "why": "Phim nhiều cảnh cần thử nhiều model video và chỉnh góc máy từng cảnh.",
+          "why": "Yêu cầu cần kiểm soát từng cảnh và góc máy. Nhóm nền tảng nhiều model trong ví dụ có công cụ phù hợp để thử các phương án video này.",
           "no": {
-            "sales": "Không hợp: sạp video bán hàng không cho chỉnh góc máy từng cảnh.",
-            "image": "Không hợp: sạp ảnh có tạo video, nhưng không cho chỉnh góc máy từng cảnh."
+            "sales": "Yêu cầu chính là điều khiển từng cảnh và góc máy, khác với quy trình video bán hàng được mô tả ở đây.",
+            "image": "Có tính năng tạo video chưa đủ để đáp ứng yêu cầu điều khiển góc máy. Trong bài này, hãy chọn nền tảng có công cụ dành cho việc đó."
           }
         },
         {
@@ -84,24 +97,26 @@
           "text": "50 video bán hàng từ link shop",
           "short": "50 video từ link",
           "best": "sales",
-          "also": ["hub"],
-          "why": "Đi từ link sản phẩm tới hàng loạt video quảng cáo là việc chính của sạp này.",
+          "also": [
+            "hub"
+          ],
+          "why": "Đầu vào là đường link sản phẩm và cần tạo nhiều video quảng cáo. Đây là quy trình trọng tâm của nhóm video bán hàng.",
           "no": {
-            "image": "Không hợp: sạp ảnh không đi từ link shop tới video quảng cáo."
+            "image": "Nhóm công cụ ảnh trong ví dụ không tập trung vào quy trình tạo hàng loạt video từ đường link sản phẩm."
           }
         }
       ],
       "dropAria": "Thả “{task}” vào {stall}",
       "lanternAria": "Đèn hoa đăng: {task}",
       "keys": "Chọn một đèn hoa đăng, dùng mũi tên trái phải để chọn sạp, Enter để thả. Hoặc kéo đèn qua mặt nước.",
-      "right": "Sạp này chuyên việc này.",
-      "dim": "Sạp gom cũng làm được, nhưng không chuyên.",
-      "wrong": "Sạp này không làm việc đó — kéo sang sạp khác",
-      "dimTry": "Có sạp chuyên hơn — kéo sang đó",
-      "left": "Còn {n} đèn — kéo tới sạp làm tốt việc đó",
-      "count": "{n}/{total} đèn đã thả",
+      "right": "Bạn đã chọn đúng nhóm phù hợp nhất với yêu cầu.",
+      "dim": "Nền tảng nhiều model cũng có thể đáp ứng, nhưng bài này ưu tiên nhóm công cụ tập trung vào yêu cầu chính.",
+      "wrong": "Nhóm này chưa phù hợp với yêu cầu chính. Hãy kéo đèn sang nhóm khác.",
+      "dimTry": "Nhóm này cũng làm được. Hãy thử nhóm công cụ chuyên hơn với yêu cầu đang xét.",
+      "left": "Còn {n} yêu cầu. Kéo từng đèn tới nhóm công cụ phù hợp.",
+      "count": "Đã xếp {n}/{total} yêu cầu",
       "officialLabel": "Trang chính thức",
-      "volatile": "Giá & tính năng thay đổi thường xuyên — kiểm tra trang chính thức.",
+      "volatile": "Giá và tính năng có thể thay đổi. Hãy kiểm lại trang chính thức trước khi lựa chọn.",
       "facts": [
         {
           "text": "Higgsfield tự giới thiệu hơn 30 model, gồm Sora, Kling, Veo, Seedance, Wan; có Cinema Studio chỉnh chuyển động máy quay.",
@@ -132,95 +147,108 @@
         }
       ],
       "insight": {
-        "text": "Không có sạp tốt nhất: sạp chuyên làm một việc thật tốt, sạp gom làm được nhiều việc. Chọn theo việc bạn cần.",
+        "text": "Không có một công cụ phù hợp nhất với mọi việc. Hãy xác định yêu cầu chính, chẳng hạn tăng độ phân giải ảnh hay tạo người dẫn ảo, rồi so những tính năng phục vụ trực tiếp yêu cầu đó.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Tính năng ở đây là lời các hãng tự giới thiệu (◇). Hãy thử gói miễn phí với đúng việc của bạn trước khi trả tiền."
+      "detail": "Các mô tả có dấu ◇ là lời giới thiệu của nhà cung cấp, không phải kết quả so sánh độc lập. Hãy thử bằng đúng đầu vào và sản phẩm bạn cần làm trước khi mua gói trả phí."
     },
     "path": {
-      "label": "Đường đi của một ảnh/video AI",
+      "label": "Quy trình làm một sản phẩm ảnh hoặc video",
       "art": "Tranh mực nhìn từ trên cao sau cổng xưởng: vườn cát cào uốn quanh hai tảng đá rêu, tám hốc nông nối thành lối chữ S chạy xa dần về bờ hồ, nơi một ngọn đèn đá chờ thắp. Tám viên đá bước nằm rải trên cát gần; đặt đúng thứ tự thì lối sáng dần, cuối cùng đèn thắp và bóng đèn hiện trên mặt hồ.",
-      "prompt": "Chạm từng viên đá theo thứ tự làm",
+      "prompt": "Chạm các viên đá theo thứ tự: xác định yêu cầu, tạo và chọn bản nháp, hoàn thiện, rồi kiểm tra trước khi đăng.",
       "pathAria": "Lối đá tám bước làm một ảnh/video AI",
       "stoneAria": "Viên đá: {label}",
       "slotAria": "Chỗ trống số {n} trên lối",
       "keys": "Chạm lần lượt hoặc dùng phím số 1 đến 8.",
-      "done": "Lối đã sáng. Mở thẻ mang về.",
+      "done": "Bạn đã xếp đủ quy trình. Mở thẻ mang về để lưu lại các bước.",
       "steps": {
         "steps": [
           {
-            "label": "Viết brief",
-            "detail": "Một trang: mục tiêu, người xem, một thông điệp, định dạng, hạn, ngân sách credit.",
-            "why": "Brief rõ thì model đoán ít, bạn tốn ít lượt làm lại."
+            "label": "Viết yêu cầu (brief)",
+            "detail": "Ghi mục tiêu, người xem, thông điệp chính, định dạng, thời hạn và ngân sách tạo nội dung. Bản ghi yêu cầu này thường được gọi là brief.",
+            "why": "Yêu cầu rõ giúp AI và người thực hiện bớt phải tự đoán, nhờ đó giảm số lần làm lại."
           },
           {
             "label": "Chọn model",
-            "detail": "Chọn theo việc: ảnh tĩnh, video có người dẫn, hay cảnh cần góc máy.",
-            "why": "Mỗi model mạnh một kiểu và tốn số credit khác nhau."
+            "detail": "Chọn mô hình AI phù hợp với sản phẩm: ảnh tĩnh, video có người dẫn hoặc cảnh cần điều khiển góc máy.",
+            "why": "Các model có thế mạnh và mức phí khác nhau. Hãy chọn theo việc cần làm, không chỉ theo tên đang phổ biến."
           },
           {
             "label": "Tạo nháp nhiều phương án",
-            "detail": "3–4 phương án ở độ phân giải thấp, cùng một prompt hoặc đổi nhẹ.",
-            "why": "Nháp rẻ giúp so sánh trước khi tiêu nhiều."
+            "detail": "Tạo khoảng 3–4 bản nháp ở độ phân giải thấp để so sánh bố cục và hướng thể hiện trước khi làm bản hoàn thiện.",
+            "why": "Bản nháp ít tốn phí giúp bạn thử hướng làm mà chưa phải trả chi phí cho chất lượng xuất cuối."
           },
           {
             "label": "Chọn một bản",
-            "detail": "Đặt các bản cạnh nhau, so với brief để chọn, đừng chọn theo cảm hứng nhất thời.",
-            "why": "Quay về brief giữ đúng mục tiêu."
+            "detail": "Đặt các bản cạnh nhau và đối chiếu với brief: bản nào đúng thông điệp, định dạng và đối tượng người xem nhất?",
+            "why": "Tiêu chí từ brief giúp bạn chọn theo mục tiêu của công việc, thay vì chỉ chọn bản trông bắt mắt."
           },
           {
             "label": "Phóng nét & sửa",
-            "detail": "Phóng nét (upscale) bản đã chốt; sửa vùng lỗi như tay, chữ, logo.",
-            "why": "Chỉ phóng nét bản cuối để không tốn credit vào bản sẽ bỏ đi."
+            "detail": "Tăng độ phân giải bản đã chọn bằng công cụ upscale, sau đó kiểm và sửa các vùng lỗi như bàn tay, chữ hoặc logo.",
+            "why": "Chỉ hoàn thiện bản đã chọn giúp tránh tốn phí cho những phương án sẽ không dùng."
           },
           {
-            "label": "Dựng",
-            "detail": "Ghép cảnh, chữ, nhạc trong phần mềm dựng như CapCut hoặc Premiere.",
-            "why": "AI cho chất liệu; câu chuyện vẫn do bạn kể."
+            "label": "Ghép và chỉnh bản cuối",
+            "detail": "Dùng phần mềm dựng bạn quen, chẳng hạn CapCut hoặc Premiere, để ghép cảnh, thêm chữ, nhạc và chỉnh nhịp video.",
+            "why": "Các cảnh AI tạo ra là nguyên liệu. Bạn vẫn cần sắp xếp chúng thành sản phẩm truyền đạt đúng nội dung."
           },
           {
             "label": "Kiểm tra quyền & gắn nhãn AI",
-            "detail": "Quyền hình ảnh người thật, giấy phép nhạc, nhãn AI theo luật và quy định nền tảng.",
-            "why": "Đăng rồi mới gỡ thì thiệt hại đã xảy ra."
+            "detail": "Kiểm quyền sử dụng hình ảnh người thật, giấy phép nhạc và yêu cầu gắn nhãn nội dung AI của nền tảng cũng như nơi công bố.",
+            "why": "Kiểm trước khi đăng giúp phát hiện nội dung chưa được phép dùng hoặc thiếu thông tin cần công khai."
           },
           {
-            "label": "Đăng & lưu công thức",
-            "detail": "Đăng bài; lưu lại prompt, model, seed của bản cuối.",
-            "why": "Có công thức thì lần sau làm lại nhanh và giống."
+            "label": "Đăng và lưu cách làm",
+            "detail": "Sau khi duyệt bản cuối, đăng sản phẩm và lưu prompt, tên model cùng seed nếu có. Đây là thông tin giúp bạn tiếp tục chỉnh sửa hoặc làm phiên bản sau.",
+            "why": "Lưu thông tin tạo sản phẩm giúp bạn thử lại có căn cứ, thay vì phải nhớ hoặc đoán cách đã làm."
           }
         ],
         "takeaway": "t34-brief"
       },
       "insight": {
-        "text": "Nháp rẻ trước, chốt theo brief, phóng nét bản cuối, kiểm quyền rồi mới đăng — đổi thứ tự là tốn credit hoặc mất bài.",
+        "text": "Một quy trình đầy đủ gồm cả tạo nội dung và kiểm tra trước khi công bố. Hãy dùng bản nháp để chọn hướng, chỉ hoàn thiện bản được chọn và kiểm quyền sử dụng trước khi đăng.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Đây là thứ tự AI Zen gợi ý, không phải quy chuẩn. Phần mềm dựng dùng cái nào bạn quen cũng được."
+      "detail": "Đây là quy trình AI Zen gợi ý để thực hành, không phải quy chuẩn bắt buộc. Bạn có thể dùng phần mềm dựng quen thuộc và điều chỉnh các bước theo loại sản phẩm."
     },
     "credit": {
-      "label": "Credit là nước trong bình",
+      "label": "Mỗi lượt tạo tiêu tốn bao nhiêu credit?",
       "art": "Tranh tĩnh vật trong xưởng đêm: một bình nguyệt men rạn trên ghế ván, một phần tư thân bình cắt mở như hiện vật bảo tàng để thấy cột nước bên trong và các vạch khắc. Tia trăng từ ô cửa giấy rót vào miệng bình. Trước bình là giá tre với gáo nhỏ và muôi lớn, hai vòng cổ hẹp và rộng, hai đồng hồ cát, một chén trà; thẻ gỗ treo dưới ghế để chọn. Mỗi lần tạo, gáo múc nước ra rót vào chén; mực nước hạ dần.",
-      "prompt": "Kéo muôi nhỏ vào miệng bình để tạo một lượt",
+      "prompt": "Nước trong bình đại diện cho credit. Kéo muôi nhỏ vào miệng bình để thử một lượt tạo.",
       "jarAria": "Bình credit, còn {n} phần trên 100",
       "modelLabel": "Model",
-      "models": ["Model nhẹ", "Model nặng"],
+      "models": [
+        "Model nhẹ",
+        "Model nặng"
+      ],
       "resLabel": "Độ phân giải",
-      "resolutions": ["720p", "1080p"],
+      "resolutions": [
+        "720p",
+        "1080p"
+      ],
       "lengthLabel": "Độ dài",
-      "lengths": ["5 giây", "10 giây"],
+      "lengths": [
+        "5 giây",
+        "10 giây"
+      ],
       "generate": "Tạo",
       "refill": "Đổ đầy lại",
-      "cost": "Lượt này tốn {n} phần (cả bình là 100).",
-      "costShort": "{n} phần",
-      "tryHeavy": "Thử muôi lớn, vòng 1080p, 10 giây.",
-      "tryLight": "Thử muôi nhỏ, vòng 720p, 5 giây.",
-      "short": "Không đủ nước cho lượt này: còn {left} phần, cần {n}.",
-      "empty": "Bình cạn. Chờ kỳ sau được nạp lại, hoặc mua thêm.",
-      "marks": ["100", "50", "0"],
+      "cost": "{pick}: lượt tạo dùng {n} credit minh hoạ; còn {left} credit.",
+      "costShort": "{n} credit",
+      "tryHeavy": "Đổi sang muôi lớn, chọn 1080p và 10 giây, rồi tạo lại để so mức credit bị trừ.",
+      "tryLight": "Chọn muôi nhỏ, 720p và 5 giây, rồi tạo lại để so mức credit bị trừ.",
+      "short": "Không đủ credit cho lượt tạo này: hiện còn {left}, nhưng cần {n}.",
+      "empty": "Credit minh hoạ đã hết. Ngoài thực tế, bạn cần xem điều kiện nạp lại hoặc mua thêm của gói đang dùng.",
+      "marks": [
+        "100",
+        "50",
+        "0"
+      ],
       "scale": {
         "text": "Số phần nước chỉ để minh hoạ tỉ lệ, không phải giá thật của nền tảng nào.",
         "asOf": "2026-10-15",
@@ -245,19 +273,19 @@
         "Nháp ở độ phân giải thấp, chỉ phóng nét bản đã chốt.",
         "Nhìn giá trên nút tạo trước khi xác nhận."
       ],
-      "tipsLabel": "Mẹo giữ nước",
+      "tipsLabel": "Cách kiểm soát chi phí",
       "insight": {
-        "text": "Cùng một video: bản nặng, nét, dài tốn 33 phần; bản nhẹ tốn 5. Nháp bằng bản nhẹ, chỉ làm bản nặng khi đã chốt.",
+        "text": "Trong mô phỏng, lựa chọn tốn nhiều nhất dùng 33 credit, còn lựa chọn nhẹ dùng 5. Sự khác biệt cho thấy vì sao nên tạo nháp với mức phí thấp, rồi mới trả thêm cho bản hoàn thiện.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Credit là điểm bạn trả trước để dùng nền tảng; mỗi lượt tạo trừ một ít. Số ở đây chỉ minh hoạ tỉ lệ. Xem trang giá chính thức và xem credit có được dồn sang kỳ sau không."
+      "detail": "Credit là đơn vị nền tảng dùng để tính mức sử dụng. Mỗi lượt tạo trừ một lượng khác nhau tuỳ cấu hình. Các con số trong bài chỉ để minh hoạ; hãy kiểm giá thật, chu kỳ cấp credit và điều kiện chuyển số dư sang kỳ sau."
     },
     "real": {
-      "label": "Thật và giả",
+      "label": "Quyền sử dụng và thông báo nội dung AI",
       "art": "Tranh mực nhìn chéo từ bờ hồ đêm: cây cầu cong vắt qua mặt nước, cầu và bóng của nó khép thành một vòng tròn. Trên đỉnh cầu một người mẫu quàng khăn son, trăng sau lưng trong sương. Bóng cô dưới nước là một avatar đa giác vẽ bằng nét mảnh thẳng. Bốn hòn đá bờ, mỗi hòn một ngọn đèn nhỏ chờ thắp.",
-      "prompt": "Vuốt ngón tay qua bóng dưới hồ",
+      "prompt": "Trong hình, người trên cầu đại diện cho người thật, còn bóng dưới nước đại diện cho người mẫu AI. Vuốt mặt hồ để xem sự khác biệt.",
       "group": "Bốn góc nhìn về người mẫu ảo",
       "stoneAria": "Góc nhìn: {who}",
       "waterAria": "Mặt hồ: vuốt ngón tay hoặc nhấn phím cách để gợn sóng",
@@ -266,7 +294,7 @@
           {
             "who": "Bên đăng (thương hiệu)",
             "view": {
-              "text": "Theo Luật AI (hiệu lực 01/03/2026), video có người do AI giả lập phải gắn nhãn dễ nhận ra.",
+              "text": "Nếu đăng ở Việt Nam: Luật AI (hiệu lực 01/03/2026) yêu cầu video có người do AI giả lập gắn nhãn dễ nhận ra.",
               "asOf": "2026-10-15",
               "source": "t34-vn-ai-law",
               "kind": "fact"
@@ -284,7 +312,7 @@
           {
             "who": "Người mẫu thật",
             "view": {
-              "text": "Muốn dùng hình tôi phải hỏi tôi; dùng để bán hàng phải trả tiền (Bộ luật Dân sự, Điều 32).",
+              "text": "Muốn dùng hình tôi phải hỏi tôi; dùng để bán hàng phải trả tiền (Bộ luật Dân sự Việt Nam, Điều 32).",
               "asOf": "2026-10-15",
               "source": "t34-civil-code",
               "kind": "fact"
@@ -293,7 +321,7 @@
           {
             "who": "Nền tảng mạng xã hội",
             "view": {
-              "text": "YouTube buộc người đăng khai báo khi nội dung AI trông như thật.",
+              "text": "Ví dụ YouTube yêu cầu người đăng khai báo khi nội dung AI trông như thật; mỗi nền tảng có quy định riêng.",
               "asOf": "2026-10-15",
               "source": "t34-youtube",
               "kind": "fact"
@@ -301,16 +329,16 @@
           }
         ],
         "common": {
-          "text": "Cả bốn phía cùng đòi một điều: người xem phải biết ai là thật. Gắn nhãn và xin phép trước khi đăng.",
+          "text": "Khi dùng người mẫu AI, hãy kiểm cả quyền hình ảnh, quyền dùng nhạc và nghĩa vụ thông báo nội dung AI. Gắn nhãn giúp người xem hiểu nội dung, nhưng không tự tạo ra quyền dùng hình ảnh hoặc tác phẩm của người khác.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
-      "detail": "Luật còn yêu cầu thông báo rõ khi nội dung AI có thể gây nhầm về sự kiện, nhân vật thật; tác phẩm nghệ thuật được gắn nhãn theo cách không cản trở thưởng thức. Đây không phải tư vấn pháp lý.",
-      "listen": "Chạm từng ngọn đèn đá để nghe bốn phía",
-      "left": "Còn {n} phía",
-      "decode": "Người trên cầu là thật; bóng dưới nước là người mẫu ảo do AI tạo.",
+      "detail": "Luật AI Việt Nam còn yêu cầu thông báo rõ khi nội dung AI có thể gây nhầm về sự kiện, nhân vật thật; tác phẩm nghệ thuật được gắn nhãn theo cách không cản trở thưởng thức. Nước và nền tảng khác có quy định riêng. Đây không phải tư vấn pháp lý.",
+      "listen": "Chạm từng đèn đá để đọc góc nhìn của bốn bên liên quan.",
+      "left": "Còn {n} góc nhìn chưa đọc.",
+      "decode": "Bóng dưới nước là hình minh hoạ cho người mẫu AI. Trước khi công bố sản phẩm, bạn cần kiểm quyền sử dụng hình ảnh, nhạc và yêu cầu gắn nhãn tại nơi đăng.",
       "takeaway": "t34-publish-check"
     }
   },

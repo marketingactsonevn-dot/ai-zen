@@ -14,7 +14,7 @@ import { F, P, f1, gdefs, ink, lantern, roof, wood, woodG } from './kit'
 const K = C.scenes.spec
 const RINGS: Pt[] = [[0.05, 0.9], [0.05, 0.6], [0.05, 0.28], [0.3, 0.05], [0.7, 0.05], [0.95, 0.28], [0.95, 0.6], [0.95, 0.9]] // on the sheet's margin
 
-type Bench = { W: number; H: number; port: boolean; A: number; Pz: number; ox: number; oy: number; tx: number; ty: number; tw: number; th: number; edge: number; sheet: [number, number, number, number] }
+type Bench = { W: number; H: number; port: boolean; short: boolean; A: number; Pz: number; ox: number; oy: number; tx: number; ty: number; tw: number; th: number; edge: number; sheet: [number, number, number, number] }
 
 /**
  * Scene 4 — a thick workbench under a hanging paper lamp, seen from about 55° above in real CSS 3D. A blueprint on
@@ -84,10 +84,12 @@ export function specScene(ctx: SceneCtx) {
   function measure() {
     const W = ctx.art.clientWidth, H = ctx.art.clientHeight
     const port = W < H * 0.8
-    const tw = port ? W * 1.55 : Math.min(W * 0.92, 1220)
+    const short = W >= 600 && H < 440
+    ctx.art.classList.toggle('short-workbench', short)
+    const tw = port ? W * 1.55 : Math.min(W * .92, short ? H * 1.65 : 1220)
     const th = tw * (port ? 0.98 : 0.56)
     const sw = tw * (port ? 0.6 : 0.54), sh = th * (port ? 0.42 : 0.6)
-    const G: Bench = { W, H, port, A: port ? 48 : 56, Pz: port ? 900 : 1150, ox: W / 2, oy: port ? -H * 0.1 : -H * 0.05, tx: (W - tw) / 2, ty: 0, tw, th, edge: clamp(th * 0.06, 18, 40), sheet: [(tw - sw) / 2, th * (port ? 0.06 : 0.08), sw, sh] }
+    const G: Bench = { W, H, port, short, A: port ? 48 : 56, Pz: port ? 900 : 1150, ox: W / 2, oy: port ? -H * 0.1 : -H * 0.05, tx: (W - tw) / 2, ty: 0, tw, th, edge: clamp(th * 0.06, 18, 40), sheet: [(tw - sw) / 2, th * (port ? 0.06 : 0.08), sw, sh] }
     // slide the bench so the sheet's top sits near the top of the frame (a phone crops into the sheet)
     // a band of the far wall shows above the bench (the door, the lamp, the peg rail with the skill's hook)
     const want = H * (port ? 0.13 : 0.2)
@@ -358,6 +360,7 @@ export function specScene(ctx: SceneCtx) {
   const ROT = [-5, 4, -2, 6, -4, 3, -6, 2]
   const BOX: Pt = [132, 82], BOXP: Pt = [106, 62] // a stone's box (spec.css): pebble on top, its slip under it
   const trayBox = (G: Bench): [number, number, number, number] => {
+    if (G.short) return [G.W * .04, G.H - 114, G.W * .96, G.H - 2]
     const [sx, sy, , sh] = G.sheet
     const below = proj(sx, sy + sh, G)[1]
     return G.port
@@ -370,6 +373,15 @@ export function specScene(ctx: SceneCtx) {
     // stepPath places a stone by its default box's corner and centres the drawn (larger) box on it
     const ox = size[0] / 2, oy = size[1] / 2
     const [x0, y0, x1, y1] = trayBox(G)
+    if (G.short) {
+      const columns = 4
+      const cell = (x1 - x0) / columns
+      const width = Math.min(168, cell - 10)
+      ctx.art.style.setProperty('--slip-width', `${f1(width)}px`)
+      return Array.from({ length: n }, (_, i) => [
+        x0 + cell * (i % columns + .5) - width / 2 + ox, y0 + 4 + Math.floor(i / columns) * 52 + oy,
+      ])
+    }
     if (G.port) {
       // a cascade down the tray across three lanes in turn, never two side by side
       const [bw, bh] = BOXP

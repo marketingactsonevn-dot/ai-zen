@@ -4,7 +4,7 @@
  * (phone, touch), light and dark — at quality=high, Math.random seeded as in perf-shots. One contact sheet per station
  * (rows = scenes, columns = the 4 frames) so a whole station reads at a glance.
  *
- *   npm run build && node scripts/art-shots.mjs before --stations 19-39   # → docs/part2-shots/art/before/tNN.jpg
+ *   npm run build && node scripts/art-shots.mjs before --stations 19-39   # → artifacts/qa/part2-shots/art/before/tNN.jpg
  *   node scripts/art-shots.mjs after --stations 19-21 --quality low
  */
 import { chromium } from 'playwright'
@@ -20,7 +20,7 @@ const label = argv[0] && !argv[0].startsWith('--') ? argv[0] : 'shots'
 const [a, b = a] = opt('stations', '19-39').split('-').map(Number)
 const stations = Array.from({ length: b - a + 1 }, (_, i) => a + i)
 const quality = opt('quality', 'high')
-const dir = `docs/part2-shots/art/${label}`
+const dir = `artifacts/qa/part2-shots/art/${label}`
 const pad = (n) => String(n).padStart(2, '0')
 const ALL_FRAMES = [
   ['desk-light', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: 'light' }],

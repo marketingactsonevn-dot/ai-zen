@@ -969,8 +969,7 @@ html[data-quality='low'] .t37g-bokeh {
   width: auto;
   right: 4%;
   left: 4%;
-  /* (below the paper gardener's feet: the foot's empty paper until the insight comes, and it fades before that) */
-  bottom: -8%;
+  bottom: 4px;
 }
 /* the dry branch says what it does (a tall frame: beside it, the foot below is the insight's) */
 .t37g.tall .t37g-retry-label {
@@ -989,3 +988,6 @@ html[data-quality='low'] .t37g-bokeh {
   text-shadow: 0 0 6px var(--paper), 0 0 10px var(--paper);
   pointer-events: none;
 }
+/* The checklist must remain readable above the garden and within the illustration frame. */
+.t37g .t37g-kept:has(.p2k-fold.open) { z-index: 30; inset: auto 4% 20px auto; width: min(580px, 92%); max-height: calc(100% - 40px); padding: 4px; background: transparent; border: 0; overflow-y: auto; overscroll-behavior: contain; animation: none; }
+.t37g .t37g-kept:has(.p2k-fold.open) .p2k-fold { max-width: 640px; max-height: none; margin-inline: auto; }

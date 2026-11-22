@@ -191,7 +191,8 @@ export function onSize(el: Element, fn: () => void): () => void {
 export function onDigit(fn: (n: number) => void): () => void {
   const k = (e: KeyboardEvent) => {
     if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || !/^[1-9]$/.test(e.key)) return
-    if ((e.target as Element).closest?.('input, textarea, select, [contenteditable]')) return
+    if ((e.target as Element).closest?.('input, textarea, select, [contenteditable], .topbar, .settings, .src, .src-pop, [role="dialog"]')) return
+    if (document.querySelector('.settings-panel:not([hidden]), .src.open, dialog[open]')) return
     fn(Number(e.key))
   }
   addEventListener('keydown', k)
@@ -203,6 +204,8 @@ export function onDigit(fn: (n: number) => void): () => void {
  * the start, so nothing jumps when the insight grows the foot. Measures once per foot width.
  */
 export function stableHeight(ctx: SceneCtx, copies: (Fact | string | undefined)[]) {
+  // The full-width player measures the visible canvas and reading margin separately.
+  if (ctx.el.classList.contains('moon-landscape')) return (height: number) => height
   const foot = ctx.el.querySelector<HTMLElement>('.scene-foot')
   let probeW = -1
   let need = 0
@@ -215,7 +218,9 @@ export function stableHeight(ctx: SceneCtx, copies: (Fact | string | undefined)[
       let max = 0
       for (const c of copies) {
         if (!c) continue
-        box.replaceChildren(ctx.fact(c, 'p', 'insight-text'), h('button', { class: 'insight-more', type: 'button', tabindex: '-1' }, '…'))
+        const text = ctx.fact(c, 'p', 'insight-text')
+        box.replaceChildren(text, h('button', { class: 'insight-more', type: 'button', tabindex: '-1' }, '…'))
+        if (text.scrollHeight > text.clientHeight + 2) box.append(h('span', { class: 'insight-scroll-hint' }, '…'))
         max = Math.max(max, box.offsetHeight)
       }
       box.remove()

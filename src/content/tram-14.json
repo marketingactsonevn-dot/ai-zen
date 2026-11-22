@@ -140,15 +140,15 @@
     }
   },
   "quiz": {
-    "q": "Điều gì biến một chatbot thành agent?",
+    "q": "Điểm nào cho thấy một hệ thống đang hoạt động như agent?",
     "options": [
       "Trả lời dài và hay hơn",
-      "Được gắn công cụ để tự làm việc",
+      "Tự chọn bước và công cụ tiếp theo dựa trên kết quả",
       "Có giọng nói dễ nghe",
       "Không bao giờ mắc lỗi"
     ],
     "answer": 1,
-    "explain": "Agent là mô hình AI có công cụ, kế hoạch và vòng lặp tự sửa, nên làm được việc chứ không chỉ nói."
+    "explain": "Agent dùng kết quả hiện tại để quyết định bước hoặc công cụ tiếp theo. Một chatbot có thể gọi công cụ trong một quy trình cố định do người viết sẵn."
   },
   "summary": "Agent là bộ não AI được gắn tay chân: tự làm, xem kết quả, tự sửa, rồi báo cáo.",
   "sources": {

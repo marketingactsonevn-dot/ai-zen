@@ -26,7 +26,7 @@
       "play": "Xếp thành video",
       "unplay": "Mở lại khối",
       "noWebgl": "Trình duyệt này chưa hiển thị được cảnh 3D.",
-      "insight": "AI video khử nhiễu cả một khối khung hình cùng lúc, nên các khung khớp nhau thành chuyển động.",
+      "insight": "Trong mô phỏng này, model khử nhiễu nhiều khung hình cùng lúc để giữ chuyển động nhất quán. Một số mô hình video sinh khung hình tuần tự.",
       "detail": {
         "text": "Giống AI ảnh nhưng thêm chiều thời gian: mỗi giây có hàng chục khung, nên tạo video thường tốn máy hơn ảnh và chữ rất nhiều.",
         "asOf": "2026-10-12",
@@ -197,21 +197,21 @@
         },
         {
           "company": "google-deepmind",
-          "model": "Gemini Omni Flash",
-          "name": "Gemini Omni Flash",
+          "model": "Gemini Omni 1.2 Flash",
+          "name": "Gemini Omni 1.2 Flash",
           "needs": [
             "chat"
           ]
         },
         {
           "company": "kuaishou",
-          "model": "Kling 3.0",
-          "name": "Kling 3.0 / 3.0 Turbo",
+          "model": "Kling 4.0",
+          "name": "Kling 4.0 / Flash",
           "needs": [
             "people"
           ],
-          "also": "Kling 3.0 Turbo",
-          "alsoLabel": "Turbo"
+          "also": "Kling 4.0 Flash",
+          "alsoLabel": "Flash"
         },
         {
           "company": "bytedance",
@@ -226,16 +226,17 @@
           "model": "Wan 3.0",
           "name": "Wan 3.0",
           "needs": [
-            "open",
             "sound"
           ]
         },
         {
           "company": "minimax",
-          "model": "Hailuo 3.0 (H3)",
-          "name": "Hailuo 3.0",
+          "model": "MiniMax H3",
+          "name": "MiniMax H3",
           "needs": [
-            "people"
+            "people",
+            "open",
+            "sound"
           ]
         },
         {
@@ -248,8 +249,8 @@
         },
         {
           "company": "luma",
-          "model": "Luma Ray3.14",
-          "name": "Luma Ray3.14",
+          "model": "Luma Ray3.2",
+          "name": "Luma Ray3.2",
           "needs": [
             "cinema"
           ]

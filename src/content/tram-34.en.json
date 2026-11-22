@@ -1,7 +1,7 @@
 {
   "id": 34,
   "kicker": "The market has many stalls and the jar holds only so much water — pick the stall for the job, and don't let the jar run dry halfway.",
-  "summary": "Choose the platform for the job, draft cheap before spending credits, and label AI and get permission before you post.",
+  "summary": "Choose the tool for the job, draft light, check rights and labelling rules before posting. If you repeat it, save the method.",
   "takeaways": [
     "t34-brief",
     "t34-publish-check"
@@ -11,17 +11,23 @@
     "options": [
       "Just add an AI label, the rest is fine",
       "The model is virtual, so nobody's permission is needed",
-      "AI label, image rights and a music licence",
+      "Check image rights, music licenses and AI labels",
       "Upscale all 20 versions to 4K to look professional"
     ],
     "answer": 2,
-    "explain": "An AI label is required when AI imitates a person; but real people's images and the music still need their own licences."
+    "explain": "Check the AI-labelling requirements of the platform and where you post; also check image rights and the music licence. An AI label does not replace these rights.",
+    "wrongExplain": [
+      "An AI label does not replace the right to use an image or music. Check those rights and the requirements of where you post.",
+      "A virtual model can still involve a real person's image, voice or features, and music has its own rights. You can't skip the check.",
+      "Check the AI-labelling requirements of the platform and where you post; also check image rights and the music licence. An AI label does not replace these rights.",
+      "Upscaling only changes image quality and cost. It doesn't settle usage rights or the requirement to disclose AI content."
+    ]
   },
   "scenes": {
     "market": {
       "label": "Night market under the moon",
       "art": "Ink painting seen from a small boat in the middle of a night lake: a lamp on the bow, and out on the water three market stalls on stilts at three distances. The nearest, the all-in-one stall, hangs a cluster of seven paper lanterns in many ink tones, its reflection a seven-coloured band; the two specialist stalls each hang one large lantern, reflected as a single amber streak. Each stall's name and trade is written on its cloth curtain. Four floating lanterns drift beside the boat, each carrying a task.",
-      "prompt": "Drag each lantern to the stall that does that job well",
+      "prompt": "Tool groups can overlap. Drag each lantern to the stall that best fits the main request.",
       "group": "The market stalls",
       "taskGroup": "Tasks to do",
       "stalls": [
@@ -82,8 +88,8 @@
           "also": [],
           "why": "A film of many shots needs several video models and a camera you can steer shot by shot.",
           "no": {
-            "sales": "Doesn't fit: the sales-video stall won't let you set the camera angle shot by shot.",
-            "image": "Doesn't fit: the image stall makes video, but won't let you set the camera angle shot by shot."
+            "sales": "Doesn't fit: the sales-video stall usually won't let you set the camera angle shot by shot.",
+            "image": "Doesn't fit: the image stall makes video, but usually won't let you set the camera angle shot by shot."
           }
         },
         {
@@ -104,7 +110,7 @@
       "lanternAria": "Floating lantern: {task}",
       "keys": "Pick a floating lantern, choose a stall with the left and right arrows, press Enter to float it there. Or drag the lantern across the water.",
       "right": "This stall specialises in this.",
-      "dim": "The many-model stall can do it too, but doesn't specialise in it.",
+      "dim": "The many-model stall can do this too; the specialist fits the main request better.",
       "wrong": "This stall doesn't do that — drag it to another",
       "dimTry": "One stall does it better — drag it there",
       "left": "{n} lanterns left — drag each to the stall that does it well",
@@ -141,7 +147,7 @@
         }
       ],
       "insight": {
-        "text": "There is no best stall: a specialist does one job very well, the many-model stall does many jobs. Choose by the job you need.",
+        "text": "There is no best stall, and tool groups can overlap: choose by the main request. Once you've picked where to make the product video, see what each generation costs.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -151,7 +157,7 @@
     "path": {
       "label": "The path of one AI image or video",
       "art": "Ink painting from high behind the workshop gate: raked sand winding round two mossy rocks, eight shallow hollows making an S-shaped path that recedes toward the lake, where a stone lantern waits to be lit. Eight stepping stones lie on the near sand; set in the right order, the path lights up, and at the end the lantern is lit and its reflection appears on the lake.",
-      "prompt": "Tap the stones in the order you'd do them",
+      "prompt": "Prepare → draft and choose → finish, check, then post. Tap the stones in order.",
       "pathAria": "An eight-step stone path for making one AI image or video",
       "stoneAria": "Stone: {label}",
       "slotAria": "Empty spot {n} on the path",
@@ -185,13 +191,13 @@
             "why": "Upscale only the final one so you don't spend credits on a version you'll drop."
           },
           {
-            "label": "Edit",
-            "detail": "Assemble shots, text and music in an editor such as CapCut or Premiere.",
+            "label": "Assemble and polish the final cut",
+            "detail": "Assemble shots, text and music into the final cut in an editor such as CapCut or Premiere.",
             "why": "AI gives you material; you still tell the story."
           },
           {
             "label": "Check rights & add AI label",
-            "detail": "Rights to real people's images, music licences, AI labels per law and platform rules.",
+            "detail": "Rights to real people's images, music licences, the AI-labelling requirements of the platform and where you post.",
             "why": "Taking it down after posting means the harm is already done."
           },
           {
@@ -203,7 +209,7 @@
         "takeaway": "t34-brief"
       },
       "insight": {
-        "text": "Draft cheap first, decide by the brief, upscale only the final one, check rights before posting — change the order and you lose credits or the post.",
+        "text": "Draft cheap first, decide by the brief, upscale only the final one, check rights before posting. Once the final cut is done, the last job is checking the model, the music and how you disclose AI.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -232,10 +238,10 @@
       ],
       "generate": "Generate",
       "refill": "Refill",
-      "cost": "This one cost {n} parts (the whole jar is 100).",
+      "cost": "{pick}: this one used {n} parts · {left} parts left.",
       "costShort": "{n} parts",
-      "tryHeavy": "Try the big ladle, the 1080p collar, 10 seconds.",
-      "tryLight": "Try the small ladle, the 720p collar, 5 seconds.",
+      "tryHeavy": "Now switch to the big ladle (heavy model), then pick 1080p and 10 seconds to compare.",
+      "tryLight": "Now try the small ladle (light model), 720p, 5 seconds to compare.",
       "short": "Not enough water for this one: {left} parts left, it needs {n}.",
       "empty": "The jar is dry. Wait for the next cycle's refill, or buy more.",
       "marks": [
@@ -269,7 +275,7 @@
       ],
       "tipsLabel": "Ways to save water",
       "insight": {
-        "text": "The same video: the heavy, sharp, long version costs 33 parts; the light one costs 5. Draft light, and make the heavy version only once you've decided.",
+        "text": "The heavy, sharp, long version costs 33 parts; the light one 5. Draft light, make the heavy one once decided — the next scene puts the steps in order.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -279,7 +285,7 @@
     "real": {
       "label": "Real and fake",
       "art": "Ink painting from the bank of a night lake, looking across: an arched bridge spans the water, and bridge and reflection close into one circle. On top of the bridge stands a model in a vermilion scarf, the moon behind her in the mist. Her reflection in the water is a polygon avatar drawn in thin straight lines. Four stones on the bank, each with a small lamp waiting to be lit.",
-      "prompt": "Swipe your finger across the reflection in the lake",
+      "prompt": "The person on the bridge is real; the reflection stands for an AI model. Swipe across it to see.",
       "group": "Four views on virtual models",
       "stoneAria": "View: {who}",
       "waterAria": "The pond: swipe a finger or press Space to ripple it",
@@ -288,7 +294,7 @@
           {
             "who": "The poster (the brand)",
             "view": {
-              "text": "Under the AI Law (in force from 1 March 2026), a video with a person imitated by AI must carry an easy-to-see label.",
+              "text": "If you post in Viet Nam: the AI Law (in force from 1 March 2026) requires a video with a person imitated by AI to carry an easy-to-see label.",
               "asOf": "2026-10-15",
               "source": "t34-vn-ai-law",
               "kind": "fact"
@@ -306,7 +312,7 @@
           {
             "who": "Real model",
             "view": {
-              "text": "To use my image you must ask me; to use it to sell, you must pay me (Civil Code, Article 32).",
+              "text": "To use my image you must ask me; to use it to sell, you must pay me (Viet Nam's Civil Code, Article 32).",
               "asOf": "2026-10-15",
               "source": "t34-civil-code",
               "kind": "fact"
@@ -315,7 +321,7 @@
           {
             "who": "Social platform",
             "view": {
-              "text": "YouTube requires posters to disclose when AI content looks real.",
+              "text": "YouTube, for example, requires posters to disclose when AI content looks real; each platform has its own rules.",
               "asOf": "2026-10-15",
               "source": "t34-youtube",
               "kind": "fact"
@@ -323,16 +329,16 @@
           }
         ],
         "common": {
-          "text": "All four sides ask for one thing: viewers must know who is real. Label it and get permission before you post.",
+          "text": "All four sides care about one thing: viewers need to know who is real. Check image rights, music and the labelling requirements of where you post; an AI label is no substitute for permission.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
-      "detail": "The law also requires a clear notice when AI content could mislead about real events or people; artworks are labelled in a way that doesn't spoil enjoyment. This is not legal advice.",
+      "detail": "Viet Nam's AI Law also requires a clear notice when AI content could mislead about real events or people; artworks are labelled in a way that doesn't spoil enjoyment. Other countries and platforms have their own rules. This is not legal advice.",
       "listen": "Tap each stone lantern to hear four sides",
       "left": "{n} sides left",
-      "decode": "The person on the bridge is real; the reflection in the water is a virtual model made by AI.",
+      "decode": "The reflection stands for a virtual model made by AI. Before posting, check image rights, music and the AI-labelling requirements of where you post.",
       "takeaway": "t34-publish-check"
     }
   },

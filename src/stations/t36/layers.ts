@@ -1,7 +1,8 @@
 import './layers.css'
+import audioLabels from '../../content/audio-ui.json'
 import { fill, h, s } from '../../core/dom'
 import { createLoop } from '../../core/loop'
-import { cssVar, onPrefs } from '../../core/prefs'
+import { cssVar, onPrefs, prefs } from '../../core/prefs'
 import { blob, clamp, curve, onDigit, onSize, rng, rock, stroke, type Pt } from '../../ui/part2/ink'
 import { grass, hills, mist, moon, reeds, toro } from '../../ui/part2/paint'
 import type { SceneCtx } from '../types'
@@ -547,7 +548,7 @@ export function layersScene(ctx: SceneCtx) {
     const cut = Math.ceil(all.length / 2)
     rimText.firstElementChild!.textContent = all.slice(0, cut).join('  ·  ')
     rimText2.firstElementChild!.textContent = all.slice(cut).join('  ·  ')
-    said.replaceChildren(h('p', { class: 't36g-eye' }, `${fill(K.layerAria, { n: i + 1, name: K.layers[i].name })} · ${K.promptLabel}`), h('p', { class: 't36g-prompt' }, K.layers[i].prompt), i === 0 ? ctx.fact(F(K.facts[0]), 'p', 't36g-fact') : '')
+    said.replaceChildren(h('p', { class: 't36g-eye' }, `${fill(K.layerAria, { n: i + 1, name: K.layers[i].name })} · ${K.promptLabel}`), h('p', { class: 't36g-prompt' }, K.layers[i].prompt), h('p', { class: 't36g-check' }, `${K.checkLabel}: ${K.layers[i].check}`), i === 0 ? ctx.fact(F(K.facts[0]), 'p', 't36g-fact') : '')
     if (!said.hasAttribute('aria-live')) said.setAttribute('aria-live', 'polite')
     if (next < N) labels[next].focus({ preventScroll: true })
     else {
@@ -608,7 +609,7 @@ export function layersScene(ctx: SceneCtx) {
   let soundOn = false
   ctx.onCleanup(() => void ac?.close())
   function plop() {
-    if (!soundOn) return
+    if (!soundOn || !prefs.sound) return
     try {
       ac ??= new AudioContext()
       const o = ac.createOscillator(), gn = ac.createGain(), t = ac.currentTime
@@ -623,12 +624,22 @@ export function layersScene(ctx: SceneCtx) {
       /* no audio: silent */
     }
   }
-  function toggleSound() {
-    soundOn = !soundOn
-    const t = soundOn ? P.mute : P.sound
+  function syncSound() {
+    if (!prefs.sound) {
+      soundOn = false
+      if (ac) { void ac.close().catch(() => {}); ac = null }
+    }
+    const t = !prefs.sound ? audioLabels.muteHint : soundOn ? P.mute : P.sound
     sound.setAttribute('aria-label', t)
     sound.title = t
     sound.setAttribute('aria-pressed', String(soundOn))
+  }
+  syncSound()
+  ctx.onCleanup(onPrefs(syncSound))
+  function toggleSound() {
+    if (!prefs.sound) { ctx.prompt(audioLabels.muteHint); return }
+    soundOn = !soundOn
+    syncSound()
     plop()
   }
 

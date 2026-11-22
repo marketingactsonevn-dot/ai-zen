@@ -1,7 +1,7 @@
 {
   "id": 26,
   "kicker": "Nobody knows whether AI is conscious. So should abusing it be banned?",
-  "summary": "Nobody knows whether AI is conscious. Anthropic still chose caution: from 12 Nov 2026 it bans sustained, needless abuse of its models.",
+  "summary": "Theories of consciousness disagree on how to assess AI. Anthropic’s rule about sustained and needless abusive behavior took effect on November 12, 2026. Subjective experience remains a separate research question.",
   "newsTags": [
     "y-thuc-ai",
     "phuc-loi-ai"
@@ -10,22 +10,28 @@
     "q": "Under Anthropic’s new policy (in force from 12 Nov 2026), which of these could count as a violation?",
     "options": [
       "Sending the AI one very angry line when it gets things wrong",
-      "Opening chats for days on end just to torment it for fun",
+      "Repeatedly insulting the model solely to abuse it",
       "Writing a story where an AI character is treated cruelly",
       "A research team deliberately cornering the AI to test it"
     ],
     "answer": 1,
-    "explain": "It only counts when it is both sustained and needless. One burst of anger, dark fiction or testing do not count."
+    "explain": "It only counts when it is both sustained and needless. One burst of anger, dark fiction or testing do not count.",
+    "wrongExplain": [
+      "One angry exchange does not meet both conditions: prolonged and gratuitous.",
+      "It only counts when it is both sustained and needless. One burst of anger, dark fiction or testing do not count.",
+      "Dark fiction is not, by itself, prolonged and gratuitous abuse of a model.",
+      "Safety testing has a purpose. Duration alone does not put it within the rule."
+    ]
   },
   "scenes": {
     "lamps": {
       "label": "Four lanterns of theory",
       "art": "A moonlit night on a mossy mound: in the middle of a tray of raked sand stands a small faceless stone statue — an AI — on a mossy plinth. Behind it, a two-panel paper screen dusted with gold; in front, in an arc, four stone lanterns of different makes. Light one and the statue's shadow stretches across the sand and climbs the screen, a different shape for each lantern: a whole human figure, a faded figure as if looking back at itself, or only the shadow of a stone. Walk around it and the statue is still just stone.",
-      "prompt": "Tap a stone lantern",
+      "prompt": "What would AI need for consciousness? Light a lamp to explore one theory.",
       "promptNext": "Light the {n} other lanterns — watch the shadow change",
       "count": "Lit {n}/{total} lamps",
       "eyebrow": "{i}/{n} · {name} ({en})",
-      "decode": "A person’s shadow: by this lantern, AI could be conscious · A stone’s shadow: it cannot",
+      "decode": "Human shadow: this theory leaves AI consciousness possible. Stone shadow: today's AI may not meet this theory's conditions.",
       "hint": "Drag to walk around the statue. Keys 1 to 4 light each lantern.",
       "statue": "an AI",
       "lampAria": "Light the lantern: {name}",
@@ -83,7 +89,7 @@
         "asOf": "2026-10-19",
         "source": "editorial",
         "kind": "opinion",
-        "text": "Four theories, two answers: two lanterns see a person’s shadow, two see only a stone. Nobody knows which lantern is right."
+        "text": "The four theories set different conditions; none settles the question. Next, test one ability: can AI notice a signal inside itself?"
       },
       "detail": {
         "text": "A 2023 report by 19 researchers used only theories like the first two lanterns: no current AI meets the markers, but no technical reason was found why an AI could not.",
@@ -95,9 +101,9 @@
     "introspect": {
       "label": "The pond that looks at itself",
       "art": "A night pond as flat as a mirror, seen at eye level: the mountains, the moon and a white egret on one leg all hang upside down in the water. From the left edge a sleeve and a hand hold a brush over the pond. Press and hold the brush tip and a vermilion drop swells through three strengths, then falls into the egret's reflection — an idea put inside. Too faint and it dissolves before it lands; just right and over five nights the reflection flashes the word “SHOUTING” exactly once while the egret lifts its head, and five pebbles on the bank keep the score; too strong and the whole pond clouds over and the reflection is lost.",
-      "prompt": "Tap a drop of ink on the inkstone — it falls into the egret’s reflection",
+      "prompt": "Can AI notice an internal signal? Choose a strength, then ask the heron.",
       "concept": "“SHOUTING”",
-      "conceptNote": "The idea put in (written in all capitals). The researchers put this idea straight inside Claude — not through a message. The egret is Claude.",
+      "conceptNote": "The heron is AI. The ink is a signal injected inside Claude, not a chat message. This is a simulation of the experiment.",
       "strength": "Strength of the ink drop",
       "strengthAria": "Choose how strong the injected idea is",
       "levels": [
@@ -114,7 +120,7 @@
         "mid": "“I think I’m thinking about… shouting?”",
         "strong": "(a muddled, off-topic answer)"
       },
-      "tally": "5 nights asked · noticed once",
+      "tally": "Simulation: 5 trials · noticed once",
       "tryMid": "Too faint or too strong both fail — try the “medium” drop",
       "tryOther": "Try another strength",
       "illustration": {
@@ -141,12 +147,13 @@
           "asOf": "2026-10-15",
           "source": "anthropic-introspection-2025"
         }
-      ]
+      ],
+      "running": "Simulating trial {n}/{total}…"
     },
     "rule": {
       "label": "Milestones of a policy",
       "art": "Looking down from high above at an iris marsh at night, the water holding the whole sky and a broad glow round the moon’s reflection: a plank bridge zig-zags from the lower left up into the mist at the upper right. The moon’s reflection slides along the bridge with a paper figure walking beside it; at three bends, on a flat stone in the water, stand three milestones, each with a little stone lantern and its date carved beside it: a bamboo gate ajar (04/2025), a door with a bar to close it (08/2025), a stone tablet carved with the policy (10/2026). At today stands a boundary stone tied with a cord, then the bridge melts into the mist. What each milestone says appears on the open water at the lower right.",
-      "prompt": "Drag the moon’s reflection along the bridge to the first milestone",
+      "prompt": "With the question unsettled, what did Anthropic do? Drag the moon through the milestones.",
       "sliderAria": "The moon in the marsh: drag it along the bridge past each milestone",
       "promptNext": "Keep going along the bridge — {n} milestones to today",
       "ticks": [
@@ -177,11 +184,12 @@
           },
           {
             "date": "2026-10-08",
-            "label": "The new policy",
+            "label": "Policy announced · effective 12 Nov 2026",
             "fact": {
-              "text": "Anthropic’s new policy bans sustained, needless abuse of its models. In force from 12 Nov 2026.",
-              "asOf": "2026-10-15",
-              "source": "anthropic-aup-2026"
+              "text": "Anthropic published its update on October 8, 2026. Effective November 12, the provision addresses sustained and needless abusive behavior toward its own models.",
+              "asOf": "2026-11-21",
+              "source": "anthropic-policy-update-2026",
+              "kind": "fact"
             }
           }
         ],
@@ -196,7 +204,7 @@
         "asOf": "2026-10-19",
         "source": "editorial",
         "kind": "opinion",
-        "text": "Nobody knows whether AI is conscious, yet Anthropic still chose caution, with a narrow policy."
+        "text": "While AI consciousness remains uncertain, Anthropic chose a narrow rule. The next five cases help clarify its boundaries."
       },
       "tideDetail": {
         "text": "Anthropic’s announcement doesn’t say whether the reason is the AI or users’ habits.",
@@ -205,13 +213,13 @@
       },
       "sort": {
         "label": "Two bamboo baskets",
-        "pill": "Drag the slip into a basket",
+        "pill": "Both prolonged and gratuitous? Tap a basket or drag the slip into it.",
         "count": "{n}/{total} slips",
-        "prompt": "Is this something the new policy targets?",
-        "yes": "Targeted",
-        "no": "Doesn’t count",
-        "yesAria": "Put “{text}” in the basket: targeted",
-        "noAria": "Put “{text}” in the basket: doesn’t count",
+        "prompt": "Does this situation fall within the rule?",
+        "yes": "Within scope",
+        "no": "Outside scope",
+        "yesAria": "Sort “{text}” into: within scope",
+        "noAria": "Sort “{text}” into: outside scope",
         "right": "Right",
         "wrong": "Not quite — look again: is it sustained? Is it needless?",
         "cases": [
@@ -262,7 +270,7 @@
     "circle": {
       "label": "Should there be a policy like this?",
       "art": "Sitting under an open pavilion and looking up: the rafters fan out toward a closed smoke hole, and the question is written in a ring on the roof boards round it. Through the far beams lies the night outside: hills in mist, a low moon and its road on the pond. A bamboo balance beam hangs under the smoke hole, “urge caution” at one end, “stay sceptical” at the other. Four bamboo-ribbed paper lanterns hang under the side beams, unlit. Light one and a paper strip unrolls under it with one person’s reason, then the lantern is hung on the end that reason belongs to; the beam tips, and levels again at two and two. Light all four and the cover slides off the smoke hole.",
-      "prompt": "Tap a paper lantern — hear that person’s reason",
+      "prompt": "Do you agree with the rule? Tap each lantern to hear four arguments.",
       "question": "Ban abusing an AI that may not feel anything — yes or no?",
       "promptNext": "{n} left — each reason hangs on one end of the beam",
       "ends": [
@@ -318,7 +326,7 @@
           }
         ],
         "common": {
-          "text": "Two reasons for caution, two for doubt. Nobody knows whether AI feels anything, so the debate is still open.",
+          "text": "Two reasons for caution, two for scepticism; this is not a vote on the truth. We do not know whether AI feels, but people already form bonds with it.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"

@@ -1,7 +1,7 @@
 {
   "id": 38,
-  "kicker": "Trong sương có nhiều ngả — chưa ai đi tới cuối.",
-  "summary": "Hỏi “AGI là gì” trước “bao giờ có”; còn nghề của bạn, hãy giữ gu, kiểm chứng và trách nhiệm.",
+  "kicker": "Những dự báo về tương lai AI thường dùng định nghĩa và giả định khác nhau. Hãy làm rõ người nói đang đo điều gì trước khi tin một mốc thời gian.",
+  "summary": "Làm rõ định nghĩa và giới hạn của dự báo; với công việc hiện tại, đặt tiêu chí cụ thể và tự kiểm kết quả AI.",
   "quiz": {
     "q": "Một người nói “AGI sẽ tới năm 2027”, người kia nói “còn rất xa”. Câu nên hỏi đầu tiên là gì?",
     "options": [
@@ -11,16 +11,22 @@
       "Mốc nào gần hơn?"
     ],
     "answer": 1,
-    "explain": "Mỗi bên có thể dùng một cây thước khác: công việc, bậc thang, bài kiểm tra hay chữ ký hội đồng. Cùng chữ AGI, khác định nghĩa."
+    "explain": "AGI chưa được các bên dùng theo một tiêu chí duy nhất. Có bên xét khả năng làm việc, có bên xét độ rộng và trình độ năng lực, có bên dùng bài đánh giá. Nếu chưa làm rõ định nghĩa, bạn chưa biết hai mốc năm có đang nói về cùng một thành tựu hay không.",
+    "wrongExplain": [
+      "Dữ liệu mới có ích sau khi biết hai bên đang đo cùng điều gì. Nếu định nghĩa khác nhau, mốc năm chưa thể so trực tiếp.",
+      "Hai người có thể dùng cùng từ AGI nhưng yêu cầu AI đạt các năng lực khác nhau. Cần làm rõ định nghĩa và cách kiểm trước khi so sánh dự báo thời gian.",
+      "Tên công ty không giải quyết việc hai người dùng hai định nghĩa khác nhau.",
+      "Chọn mốc gần hơn không cho biết mốc đó dựa trên tiêu chí nào. Hãy làm rõ định nghĩa trước."
+    ]
   },
   "scenes": {
     "defs": {
-      "label": "Mỗi người một định nghĩa",
+      "label": "AGI được định nghĩa như thế nào?",
       "art": "Bốn vật đựng nước xếp dọc mép hiên gỗ lúc trăng sắp lặn: chén trà men ngọc, máng tre, chậu đồng, chậu đá tsukubai; trong mỗi vật, mặt nước giữ một bóng trăng tròn, trước mỗi vật một phiến đá khắc tên người định nghĩa. Chạm vật nào, nước được rót thêm, mặt nước gợn rồi lặng, và bóng trăng hiện thành hình của định nghĩa: đồng xu lỗ vuông, bậc thang, bánh xe mười nan, con dấu hội đồng; một dải giấy treo dưới vật ghi ai nói và nói gì, một lớp sương trong vườn tan đi. Đủ bốn, bốn sợi ánh trăng nối cùng một vầng trăng với bốn mặt nước.",
-      "legend": "AGI: AI giỏi rộng như con người. Bốn nơi đo nó bằng bốn cây thước.",
-      "prompt": "Chạm từng phiến đá tên để rót nước",
-      "next": "Chạm phiến tên kế tiếp ({n}/{total})",
-      "group": "Bốn định nghĩa AGI",
+      "legend": "AGI thường được hiểu là trí tuệ nhân tạo có năng lực tổng quát, nhưng tiêu chí cụ thể khác nhau giữa các bên. Chạm từng phiến tên để so sánh.",
+      "prompt": "Chạm một phiến tên để đọc cách bên đó định nghĩa hoặc xác nhận AGI.",
+      "next": "Chạm phiến tên tiếp theo để so sánh ({n}/{total}).",
+      "group": "Bốn cách định nghĩa hoặc xác nhận AGI",
       "stoneAria": "Định nghĩa của {who}",
       "names": [
         "OpenAI",
@@ -32,63 +38,63 @@
       "perspectives": {
         "stones": [
           {
-            "who": "OpenAI · Hiến chương 2018",
+            "who": "Đo bằng công việc · OpenAI, Hiến chương 2018",
             "view": {
-              "text": "AGI là hệ thống tự chủ cao, làm giỏi hơn con người ở phần lớn công việc có giá trị kinh tế. Thước đo: công việc.",
+              "text": "Trong Hiến chương năm 2018, OpenAI mô tả AGI là hệ thống có mức tự chủ cao và vượt con người ở phần lớn công việc có giá trị kinh tế. Tiêu chí này tập trung vào khả năng thực hiện công việc.",
               "asOf": "2026-10-15",
               "source": "t38-charter",
               "kind": "opinion"
             }
           },
           {
-            "who": "Google DeepMind · “Các cấp độ AGI”, 2023",
+            "who": "Đo bằng bậc thang năng lực · Google DeepMind, “Các cấp độ AGI”, 2023",
             "view": {
-              "text": "Không có một vạch đích: xếp AI theo bậc thang, vừa theo độ giỏi vừa theo độ rộng, từ “mới nhú” tới “siêu phàm”.",
+              "text": "Khung của Google DeepMind phân loại AI theo cả mức thành thạo và phạm vi năng lực. Cách nhìn này dùng nhiều cấp độ, thay vì chỉ một ranh giới có hoặc chưa có AGI.",
               "asOf": "2026-10-15",
               "source": "t38-levels",
               "kind": "opinion"
             }
           },
           {
-            "who": "Hendrycks, Bengio & cộng sự · 2025",
+            "who": "Đo bằng bài kiểm tra · Hendrycks, Bengio & cộng sự, 2025",
             "view": {
-              "text": "AGI là AI linh hoạt như một người trưởng thành có học, chấm trên 10 mảng như đọc viết, toán, trí nhớ. Theo thang này, GPT-4 đạt 27%, GPT-5 đạt 57%.",
+              "text": "Nhóm tác giả đề xuất đánh giá mức linh hoạt như một người trưởng thành có học qua 10 nhóm năng lực, gồm đọc viết, toán và trí nhớ. Theo cách chấm của nhóm, GPT-4 đạt 27% và GPT-5 đạt 57%.",
               "asOf": "2026-10-15",
               "source": "t38-agidef",
               "kind": "opinion"
             }
           },
           {
-            "who": "Microsoft & OpenAI · hợp đồng 10/2025",
+            "who": "Đo bằng quyết định của hội đồng · Microsoft & OpenAI, hợp đồng 10/2025",
             "view": {
-              "text": "Khi OpenAI tuyên bố đạt AGI, một hội đồng chuyên gia độc lập sẽ xác minh; nhiều điều khoản tiền bạc giữa hai công ty phụ thuộc vào ngày đó.",
+              "text": "Trong thoả thuận tháng 10/2025, khi OpenAI tuyên bố đạt AGI, một hội đồng chuyên gia độc lập sẽ xác minh. Mốc được xác nhận ảnh hưởng tới nhiều điều khoản giữa hai công ty; đây là cơ chế trong hợp đồng.",
               "asOf": "2026-10-15",
               "source": "t38-msft"
             }
           }
         ],
         "common": {
-          "text": "Bốn cây thước: OpenAI đo bằng công việc, DeepMind bằng bậc thang, nhóm Hendrycks bằng bài kiểm tra, Microsoft–OpenAI bằng chữ ký của một hội đồng.",
+          "text": "Các ví dụ trên không dùng cùng một cách xác định AGI: có định nghĩa dựa trên công việc, khung phân loại năng lực, bộ bài chấm điểm và cơ chế xác minh theo hợp đồng. Không nên coi chúng là bốn số đo có thể so trực tiếp.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
       "insight": {
-        "text": "Cãi nhau “bao giờ có AGI” thường là cãi nhau “AGI là gì”. Hỏi định nghĩa trước khi tin một mốc.",
+        "text": "Trước câu hỏi “bao giờ có AGI”, hãy hỏi “AGI trong dự báo này nghĩa là gì và được kiểm bằng cách nào”. Một mốc năm chỉ có ý nghĩa khi bạn hiểu thành tựu mà người dự báo đang nói tới.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "tide": {
-      "label": "Sợi dây đo công việc",
-      "art": "Cuộn tranh cát dài lúc trăng lặn. Kéo trăng theo cung trời từ trên cao xuống chân trời phía tây: cây sào tre bên phải đổ bóng dài dần sang trái, dọc sợi dây thước chia đều theo giờ, từ 1 giờ sát chân sào tới 16 giờ tận sương. Bóng chạm tới khấc nào thì khấc ấy hiện số giờ. Trăng càng thấp bóng càng vọt, tới hôm nay bóng chạy mãi vào sương rạng đông.",
-      "prompt": "Kéo trăng xuống dần qua các mốc",
-      "next": "Kéo tiếp tới chân trời",
-      "legend": "Bóng sào = độ dài việc AI tự làm được. Kéo trăng xuống: thời gian trôi tới hôm nay.",
+      "label": "Đọc đúng thước đo khả năng làm việc của AI",
+      "art": "Cuộn tranh cát lúc trăng lặn. Kéo trăng theo cung trời xuống chân trời phía tây: cây sào tre bên phải đổ bóng dài dần dọc sợi dây thước chia theo giờ chuyên gia, từ 1 giờ sát chân sào tới 16 giờ. Quá 16 giờ dây thước mờ dần: METR cảnh báo đo ở đó chưa đáng tin. Mốc cuối là sương: câu hỏi còn mở, không phải số đo.",
+      "prompt": "Kéo trăng qua từng mốc để xem số đo của METR và giới hạn của phép đo.",
+      "next": "Kéo tới phần chân trời để đọc điều chưa thể kết luận.",
+      "legend": "Số giờ là thời gian chuyên gia cần để làm nhiệm vụ, không phải thời gian AI chạy. Mỗi mốc thể hiện độ dài nhiệm vụ mà AI hoàn thành với tỷ lệ thành công 50%.",
       "hours": [
-        "1 giờ",
+        "1 giờ chuyên gia",
         "2 giờ",
         "4 giờ",
         "8 giờ",
@@ -100,70 +106,66 @@
         "milestones": [
           {
             "date": "2025-03",
-            "label": "Cây thước của METR",
+            "label": "Claude 3.7 Sonnet · bài gốc của METR",
             "fact": {
-              "text": "Claude 3.7 Sonnet: việc dài khoảng 1 giờ.",
-              "asOf": "2026-10-15",
+              "text": "Trong bài đo lịch sử này, Claude 3.7 Sonnet có mức thành công 50% với các nhiệm vụ mà chuyên gia mất khoảng 1 giờ để làm.",
+              "asOf": "2026-10-23",
               "source": "t38-metr-2025"
             }
           },
           {
             "date": "2025-08",
-            "label": "Hơn 2 giờ",
+            "label": "Agent dùng GPT-5 · trang Time Horizons",
             "fact": {
-              "text": "Agent dùng GPT-5: khoảng 2 giờ 17 phút.",
-              "asOf": "2026-10-15",
+              "text": "Ví dụ METR công bố cho agent dùng GPT-5 là khoảng 2 giờ 17 phút theo thời gian chuyên gia, tại mức thành công 50%. Đây không phải lời cam kết agent luôn làm đúng một công việc dài như vậy.",
+              "asOf": "2026-10-23",
               "source": "t38-metr-page"
             }
           },
           {
-            "date": "2026-03",
-            "label": "Thước sắp hết vạch: METR hết bài đủ dài để đo",
+            "date": "2026-09-08",
+            "label": "Giới hạn của chuỗi đo cũ",
             "fact": {
-              "text": "Bản sớm Claude Mythos Preview: ít nhất 16 giờ (ước từ 8,5 tới 55 giờ).",
-              "asOf": "2026-10-15",
-              "source": "t38-metr-mythos"
-            },
-            "compare": {
-              "before": "≈ 1 giờ",
-              "after": "≥ 16 giờ",
-              "ratio": 16,
-              "beforeLabel": "03/2025",
-              "afterLabel": "03/2026"
+              "text": "Trang TH1.1 cũ dừng cập nhật vào 08/09/2026. Các bài dài trong bộ này thưa nên ước lượng vùng cao có độ bất định lớn.",
+              "asOf": "2026-11-21",
+              "source": "t38-metr-page",
+              "kind": "fact"
             }
           }
         ],
         "horizon": {
-          "text": "Nếu đà này giữ nguyên, METR dự phóng AI có thể tự làm những dự án dài cả tháng trước năm 2030.",
-          "asOf": "2026-10-15",
-          "source": "t38-metr-2025",
-          "kind": "prediction"
+          "text": "Phần chân trời không có số đo chắc chắn. Nó biểu thị điều còn chưa biết, không phải mốc năng lực đã đạt hoặc ngày được dự báo.",
+          "asOf": "2026-10-23",
+          "source": "editorial",
+          "kind": "opinion"
         }
       },
       "insight": {
-        "text": "Trong một năm, việc AI tự làm được (đạt một nửa số lần) dài từ khoảng 1 giờ lên ít nhất 16 giờ.",
-        "asOf": "2026-10-15",
-        "source": "t38-metr-mythos"
+        "text": "Số giờ của METR mô tả một kết quả trên bộ nhiệm vụ cụ thể ở mức thành công 50%. Không thể chuyển con số đó thành cam kết rằng AI sẽ tự hoàn thành mọi công việc thực tế có cùng thời lượng.",
+        "asOf": "2026-10-23",
+        "source": "t38-metr-page"
       },
       "detail": [
         {
-          "text": "METR là nhóm nghiên cứu độc lập, đo bằng việc thật: lập trình, máy học, an ninh mạng. Việc ngoài đời lộn xộn hơn nhiều.",
-          "asOf": "2026-10-15",
-          "source": "t38-metr-page"
+          "text": "Bản METR ngày 20/11/2026 báo cáo các bài dài hơn thuộc TH2 sau khi TH1.1 gần bão hòa. Mốc 50% dùng thời gian chuyên gia làm phần việc tương ứng, không đo thời gian agent chạy.",
+          "asOf": "2026-11-21",
+          "source": "t38-q4-metr",
+          "kind": "fact"
         },
         {
-          "text": "Cùng thời gian, AI còn đạt huy chương vàng Olympic Toán (07/2025).",
+          "text": "Một ví dụ khác về năng lực là hệ thống AI đạt mức điểm huy chương vàng Olympic Toán vào tháng 7/2025. Thành tích ở bài thi toán và kết quả đo công việc dài là hai phép đánh giá khác nhau.",
           "asOf": "2026-10-15",
           "source": "t38-imo",
           "claimBy": "Google DeepMind",
           "verifiedBy": "IMO"
         }
-      ]
+      ],
+      "horizonLabel": "Chân trời chưa biết"
     },
     "fork": {
-      "label": "Ba ngả sương",
+      "label": "Thử các kịch bản tương lai",
       "art": "Ngã ba lối đá lúc trăng lặn; cuối lối là một sa bàn đá trên bệ, trong khay là cả một khu vườn có đồi, ruộng, rừng và tường. Ba cần kéo nước bằng tre đứng ở ba miệng lối: tốc độ, chia sẻ, kiểm soát. Kéo cần nào, khu vườn trong khay đổi hình ngay: ruộng bậc thang giữ mảnh trời, rừng thông hoang, vòng tường đá cao dần, cổng mở rộng, bốn mươi chấm đèn dồn vào trong tường hoặc rải khắp khay; để cả ba lưng chừng thì sương phủ kín. Ba dải sương vắt ngang ba nhánh lối, chạm vào thì sương rẽ ra một mẩu giấy.",
-      "prompt": "Kéo đầu gàu của ba cần tre lên xuống",
+      "prompt": "Kéo ba cần tre để đổi các giả định về tiến bộ, phân chia lợi ích và giám sát. Cảnh thay đổi là kịch bản minh hoạ, không phải dự báo.",
       "sliderAria": "{label}: {value}",
       "sliders": [
         {
@@ -174,13 +176,13 @@
         },
         {
           "id": "share",
-          "label": "Lợi ích về tay ai",
+          "label": "Cách phân chia lợi ích",
           "low": "Vài công ty",
           "high": "Rộng khắp"
         },
         {
           "id": "control",
-          "label": "Luật lệ & giám sát",
+          "label": "Quy định và giám sát",
           "low": "Lỏng",
           "high": "Chặt"
         }
@@ -198,8 +200,8 @@
             "speed": "high",
             "control": "low"
           },
-          "name": "Rừng hoang",
-          "text": "Tiến nhanh mà rào lỏng: nhiều phát minh, nhưng tai nạn và lạm dụng cũng mọc nhanh như cỏ dại."
+          "name": "Tiến nhanh, kiểm soát yếu",
+          "text": "Trong kịch bản này, AI tiến bộ nhanh nhưng biện pháp kiểm soát chưa theo kịp. Cơ hội đổi mới tăng, đồng thời tai nạn và việc lạm dụng có thể gia tăng."
         },
         {
           "id": "commons",
@@ -208,8 +210,8 @@
             "share": "high",
             "control": "high"
           },
-          "name": "Vườn chung",
-          "text": "Nhanh, chia rộng, có rào chắc: điều nhiều người mong, nhưng đòi các nước và các công ty phối hợp hiếm thấy."
+          "name": "Lợi ích được chia sẻ rộng",
+          "text": "AI tiến bộ nhanh, lợi ích được chia sẻ và có giám sát tương ứng. Kịch bản mong muốn này đòi hỏi sự phối hợp giữa chính phủ, công ty và các bên sử dụng."
         },
         {
           "id": "walled",
@@ -217,27 +219,27 @@
             "share": "low",
             "control": "high"
           },
-          "name": "Vườn tường cao",
-          "text": "Kiểm soát chặt nhưng lợi ích dồn về vài nơi: an toàn hơn, còn khoảng cách giàu nghèo rộng ra."
+          "name": "Lợi ích tập trung vào số ít",
+          "text": "Quy định và quyền truy cập được kiểm soát chặt, nhưng lợi ích tập trung ở một số ít bên. Kịch bản này đặt ra câu hỏi ai được tiếp cận và ai bị bỏ lại."
         },
         {
           "id": "terraces",
           "when": {
             "speed": "low"
           },
-          "name": "Ruộng bậc thang",
-          "text": "Tiến chậm, xã hội kịp thích nghi từng bậc; gần với góc nhìn “AI là công nghệ bình thường”."
+          "name": "Thay đổi diễn ra từng bước",
+          "text": "AI tiến bộ chậm hơn, tạo thêm thời gian để xã hội điều chỉnh. Kịch bản này gần với quan điểm xem AI là một công nghệ lớn được áp dụng dần."
         },
         {
           "id": "drift",
           "when": {},
-          "name": "Lối giữa sương",
-          "text": "Mọi thứ lưng chừng. Lợi ích có, rủi ro có; kết quả tuỳ lựa chọn từng năm."
+          "name": "Nhiều yếu tố còn chưa rõ",
+          "text": "Các yếu tố đều ở mức trung gian. Cả cơ hội lẫn rủi ro còn hiện diện, và kết quả phụ thuộc vào những lựa chọn tiếp theo."
         }
       ],
-      "mistsLabel": "Ba mẩu giấy: người ta đang đoán gì",
-      "mistPrompt": "Chạm dải sương trên lối: người ta đang đoán gì",
-      "more": "Kéo thêm cần khác, thử ra một khu vườn khác",
+      "mistsLabel": "Ba quan điểm và dự báo để đối chiếu",
+      "mistPrompt": "Chạm dải sương để đọc dự báo và giả định của từng nhóm tác giả.",
+      "more": "Thay đổi thêm một cần tre để so sánh với kịch bản khác.",
       "mists": [
         {
           "who": "AI 2027 · Kokotajlo & cộng sự, 04/2025",
@@ -267,28 +269,31 @@
         }
       ],
       "insight": {
-        "text": "Tương lai AI không tự đến: tốc độ, luật lệ và cách chia lợi ích đều do con người chọn.",
+        "text": "Kịch bản tương lai phụ thuộc vào nhiều yếu tố, gồm năng lực kỹ thuật, quy định và cách phân chia lợi ích. Những yếu tố đó chưa chắc diễn biến như giả định, nên hãy dùng kịch bản để suy nghĩ thay vì coi là kết quả đã định.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "Chính phủ đặt luật, công ty chọn tốc độ, người dùng chọn dùng gì. Khay này là mô phỏng do AI Zen dựng để suy nghĩ, không phải dự báo.",
+        "text": "Sa bàn này là mô phỏng do AI Zen xây dựng, không phải mô hình dự báo. Nó giúp bạn xem các lựa chọn về phát triển, giám sát và tiếp cận công nghệ có thể dẫn tới những câu hỏi khác nhau.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "trays": {
-      "label": "Ba khay đá công việc",
-      "art": "Sát sàn hiên gỗ lúc trăng lặn, ván chạy về phía vườn. Dưới trái là giỏ mây chứa tám viên sỏi khắc tên việc. Ba khay đá lùi dần theo đường chéo: khay sỏi khô gần nhất, khay ngập nửa nước sát mép hồ, khay xa nhất chìm trong sương dưới trăng. Nhặt một viên rồi ném vào khay. Đủ tám, kéo dây rèm tre: nắng sớm tràn qua ba khay, hiện vết lõm nơi AI Zen đặt từng viên, viên lệch lăn theo đường chấm về chỗ của nó.",
-      "prompt": "Kéo từng viên sỏi, ném vào khay bạn nghĩ đúng ({n}/{total})",
-      "pullPrompt": "Kéo dây rèm lên",
+      "chooseTray": "Chọn khay cho công việc vừa chọn.",
+      "compareLabels": "Đã xếp: {picked} · AI Zen: {expert}",
+      "reset": "Làm lại",
+      "label": "Chọn việc có thể giao cho AI hôm nay",
+      "art": "Trên hiên gỗ có ba khay dưới ánh trăng. Xếp tám công việc theo mức có thể giao cho AI, sau đó đối chiếu từng lựa chọn và đọc lý do.",
+      "prompt": "Chọn một công việc, rồi chọn khay.",
+      "pullPrompt": "Đối chiếu kết quả đã xếp.",
       "placed": "Đã xếp {n}/{total}",
-      "why": "Chạm viên lệch để xem vì sao",
+      "why": "Chọn từng công việc để đọc lý do.",
       "keys": "Chọn một viên sỏi, rồi bấm phím 1, 2, 3 để đặt vào khay",
       "pickAria": "Đặt “{task}” vào khay {tray}",
-      "compare": "Kéo rèm: so với cách xếp của AI Zen",
+      "compare": "Đối chiếu với AI Zen",
       "match": "Bạn và AI Zen xếp giống nhau {n}/{total} viên",
       "trays": [
         {
@@ -297,7 +302,7 @@
         },
         {
           "id": "learning",
-          "name": "AI đang học"
+          "name": "Cần kiểm từng phần"
         },
         {
           "id": "far",
@@ -310,72 +315,72 @@
           "label": "Viết 20 phương án tiêu đề",
           "short": "20 tiêu đề",
           "expert": "good",
-          "why": "Nháp nhiều phương án là việc AI làm nhanh; bạn vẫn là người chọn."
+          "why": "AI có thể tạo nhanh nhiều bản nháp tiêu đề. Bạn vẫn cần kiểm nội dung và chọn phương án phù hợp với người đọc."
         },
         {
           "id": "summary",
           "label": "Tóm tắt 200 bình luận khách hàng",
           "short": "Tóm tắt bình luận",
           "expert": "good",
-          "why": "Đọc nhiều rồi gom ý là thế mạnh; nhớ kiểm vài trích dẫn gốc."
+          "why": "AI có thể hỗ trợ gom ý từ nhiều bình luận. Hãy đối chiếu một số kết luận và trích dẫn với bình luận gốc để kiểm có bỏ sót hoặc hiểu sai hay không."
         },
         {
           "id": "translate",
           "label": "Dịch nháp bài đăng sang tiếng Anh",
           "short": "Dịch nháp",
           "expert": "good",
-          "why": "Bản nháp tốt; giọng thương hiệu và chữ chơi vẫn cần người sửa."
+          "why": "AI hỗ trợ tạo bản dịch nháp, nhưng giọng thương hiệu, cách chơi chữ và sắc thái vẫn cần được người đọc kiểm lại."
         },
         {
           "id": "moodboard",
           "label": "Ảnh moodboard, ảnh nháp ý tưởng",
           "short": "Ảnh nháp ý tưởng",
           "expert": "good",
-          "why": "Ảnh nháp nhanh và rẻ; ảnh dùng thật cần kiểm quyền và soát chi tiết."
+          "why": "Ảnh tạo bằng AI có thể giúp thử bố cục và hướng ý tưởng. Nếu dùng ảnh trong sản phẩm công bố thật, bạn cần kiểm chi tiết và quyền sử dụng."
         },
         {
           "id": "video",
           "label": "Video quảng cáo hoàn chỉnh, đúng thương hiệu",
           "short": "Video quảng cáo",
           "expert": "learning",
-          "why": "Từng cảnh đã đẹp; giữ nhân vật, sản phẩm và nhịp kể nhất quán vẫn khó."
+          "why": "Một cảnh đẹp chưa bảo đảm cả video nhất quán. Cần kiểm nhân vật, sản phẩm, thông điệp và cách ghép các cảnh thành câu chuyện."
         },
         {
           "id": "campaign",
           "label": "Tự chạy chiến dịch nhiều tuần",
           "short": "Chiến dịch nhiều tuần",
           "expert": "learning",
-          "why": "Agent làm được chuỗi việc dài hơn mỗi năm, nhưng các bước khó rút lại vẫn cần người duyệt."
+          "why": "Agent có thể hỗ trợ chuỗi công việc, nhưng chiến dịch kéo dài cần theo dõi từng phần và có người duyệt các thao tác ảnh hưởng ra bên ngoài."
         },
         {
           "id": "taste",
           "label": "Chọn ý tưởng hợp gu thương hiệu",
           "short": "Chọn ý hợp gu",
           "expert": "far",
-          "why": "Gu là lựa chọn có trách nhiệm, gắn với hiểu biết về khách hàng và văn hoá."
+          "why": "Chọn ý tưởng cho thương hiệu cần hiểu khách hàng, bối cảnh văn hoá và mục tiêu kinh doanh. Người phụ trách phải quyết định và chịu trách nhiệm cho lựa chọn đó."
         },
         {
           "id": "trust",
           "label": "Đứng ra chịu trách nhiệm khi sai, giữ quan hệ",
           "short": "Đứng ra chịu trách nhiệm",
           "expert": "far",
-          "why": "Khách hàng và đối tác cần một con người đứng ra cam kết."
+          "why": "AI có thể hỗ trợ soạn phản hồi, nhưng quan hệ và cam kết với khách hàng, đối tác vẫn cần người có trách nhiệm đứng ra xử lý."
         }
       ],
       "expertNote": {
-        "text": "Đây là cách xếp của AI Zen tại 10/2026, tham khảo METR và WEF; mỗi tháng có thể khác.",
+        "text": "Đây là đánh giá của AI Zen tại tháng 10/2026, có tham khảo METR và WEF. Khả năng thực tế còn phụ thuộc công cụ, nhiệm vụ và cách kiểm; bảng này không phải kết quả đo cố định.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "insight": {
-        "text": "Hai việc AI chưa lấy được: chọn theo gu, và đứng ra chịu trách nhiệm. Hãy đầu tư vào đó.",
+        "text": "Hãy chọn một công việc cụ thể và xác định phần AI hỗ trợ, phần bạn cần kiểm, phần bạn phải quyết định. Bắt đầu với bản nháp có tiêu chí rõ giúp bạn đánh giá công cụ bằng kết quả thực tế.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "Kèm theo: viết brief (bản dặn việc) thật rõ, tự kiểm chứng kết quả, biết phối nhiều công cụ AI. WEF (01/2025) dự báo gần 40% kỹ năng cốt lõi sẽ đổi tới 2030.",
+        "text": "Các kỹ năng hữu ích gồm viết yêu cầu rõ, đối chiếu bằng chứng và biết kết hợp công cụ. Báo cáo WEF tháng 1/2025 dự báo gần 40% kỹ năng cốt lõi sẽ thay đổi tới năm 2030; đây là dự báo, không phải mức thay đổi đã xảy ra.",
         "asOf": "2026-10-15",
         "source": "t38-wef",
         "kind": "prediction"
@@ -468,6 +473,12 @@
       "url": "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/",
       "date": "2025-01",
       "note": "Khảo sát hơn 1.000 doanh nghiệp, đại diện hơn 14 triệu lao động ở 55 nền kinh tế; là kỳ vọng của nhà tuyển dụng, không phải số đo."
+    },
+    "t38-q4-metr": {
+      "title": "Q4 2026 capability update",
+      "publisher": "METR",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "date": "2026-11-20"
     }
   }
 }

@@ -1,4 +1,5 @@
 import './window.css'
+import { L as UI } from '../../core/content'
 import { h, s } from '../../core/dom'
 import { sliced } from '../../core/chunk'
 import type { SceneDef } from '../types'
@@ -115,8 +116,12 @@ function stele(w: number, hh: number, carve: string, fs: number): SVGElement[] {
  */
 export const windowScene: SceneDef = {
   label: S.label,
-  text: 'bl',
   mount(ctx) {
+    const visual = h('div', { class: 'g8w3-visual' })
+    const reader = h('section', { class: 'g8w3-reader', 'aria-label': S.label })
+    ctx.art.classList.add('g8w3-layout')
+    ctx.art.append(visual, reader)
+    ctx = { ...ctx, art: visual }
     let panels: Element[] = [], rises: Element[] = [], beams: Element[] = [], openEdges: number[] = []
     let scene: SVGGElement | null = null
     let glow: SVGGElement | null = null, paperGlow: SVGRadialGradientElement | null = null
@@ -125,7 +130,6 @@ export const windowScene: SceneDef = {
     ctx.art.append(h('p', { class: 'visually-hidden' }, S.art), room)
     let shown = 0, lastT = 0
     const n = S.tide.milestones.length // stops 0…n-1 milestones, n = today (the tide's own last stop)
-    const wide = () => ctx.art.clientWidth > 720
 
     /** The shōji's lines in band px (transom rail, sill, horizon, vanishing point), and where the band sits in the art. */
     function plan(g: TideGeo) {
@@ -174,9 +178,9 @@ export const windowScene: SceneDef = {
       const toward = (x: number, y0: number, y: number) => vx + ((x - vx) * (y - hz)) / (y0 - hz)
       const panelW = xs[1] - xs[0], ph = sill - rb
       const base = sill - (sill - hz) * 0.42 // the steles' feet, all at one depth, well back from the sill
-      const sw = clamp(panelW * 0.4, 52, 86), sh = Math.max(ph * 0.34, sw * 1.3)
-      const u = sw * 1.02
-      const fs = clamp(sw * 0.21, 12.5, 17)
+      const sw = clamp(panelW * 0.4, 42, 86), sh = Math.max(ph * 0.34, Math.min(sw * 1.3, ph * 0.7))
+      const u = Math.min(sw * 1.02, ph * 0.65)
+      const fs = clamp(sw * 0.21, 10, 17)
       // ── the garden beyond: night sky, far ranges, mist on the horizon, raked sand curving in to the vanishing point
       let rake = '', rakeHi = ''
       for (let x = -w * 0.6, k = 0; x < w * 1.6; x += 5, k++) {
@@ -408,7 +412,6 @@ export const windowScene: SceneDef = {
         s('rect', { class: 'g8w3-tokoboard', x: 8, y: f1(fy - 8), width: f1(sideW - 16), height: 10 }),
         s('g', { transform: `translate(${f1(sideW * 0.62)} ${f1(fy - 8)})` }, stoneArt(sideW * 0.3, sideW * 0.16, g.seed + 19))) : null
       // the lintel (kamoi) wall to wall over the shōji, posts either side down to the floor
-      const decodeOnLintel = wide() && oy >= 26
       const lintel = `M0 0L${f1(W)} 0L${f1(W)} ${f1(oy + 7)}L0 ${f1(oy + 7)}Z`
       const postL = sideW > 10 ? `M${P(ox - 14, oy)}L${P(ox + 4, oy)}L${P(ox + 4, fy + 2)}L${P(ox - 14, fy + 2)}Z` : ''
       const postR = sideW > 10 ? `M${P(ox + g.w - 4, oy)}L${P(ox + g.w + 14, oy)}L${P(ox + g.w + 14, fy + 2)}L${P(ox + g.w - 4, fy + 2)}Z` : ''
@@ -435,14 +438,13 @@ export const windowScene: SceneDef = {
         s('path', { class: 'g8w3-woodrm', d: lintel + postL + postR }),
         s('path', { class: 'g8w3-woodgrain', d: grainW }),
         s('path', { class: 'g8w3-woodhi', d: stroke([[0, oy + 6], [W, oy + 6]], 1.2, 0.02, 0.02, 0.5) + (sideW > 10 ? stroke([[ox - 13, oy + 8], [ox - 13, fy]], 1.2, 0.02, 0.02, 0.5) : '') }),
-        decodeOnLintel ? s('text', { class: 'g8w3-lintel', x: f1(W / 2), y: f1(oy * 0.5 + 6), 'text-anchor': 'middle' }, S.decode) : null,
       ].filter((x): x is SVGElement => !!x))
-      decode.hidden = decodeOnLintel
       lay()
       onStep(shown, lastT)
     }
 
     function onStep(i: number, t: number) {
+      if (i > 0) decode.open = false
       moonAt(t, !!ctx.art.querySelector('.p2t-moon.snap'))
       panels.forEach((p, k) => p.firstElementChild?.classList.toggle('open', k <= i))
       rises.forEach((p, k) => p.classList.toggle('up', k <= i))
@@ -459,7 +461,7 @@ export const windowScene: SceneDef = {
     const seal = h('div', { class: 'g8w3-seal', role: 'slider', tabindex: '0', 'aria-label': S.sealAria, 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, h('span', null, S.sealLabel))
     const scroll = h('div', { class: 'g8w3-scroll', 'aria-hidden': 'true' }, h('i', { class: 'g8w3-scrollshadow' }), h('i', { class: 'g8w3-paperstrip' }), h('i', { class: 'g8w3-fog' }), h('i', { class: 'g8w3-rod a' }), h('i', { class: 'g8w3-rod b' }))
     const beat = h('div', { class: 'g8w3-beat' }, scroll, lamp, seal)
-    const decode = h('p', { class: 'g8w3-decode' }, S.decode)
+    const decode = h('details', { class: 'g8w3-decode' }, h('summary', null, __LOCALE__ === 'en' ? 'What is a context window?' : 'Cửa sổ ngữ cảnh là gì?'), h('p', null, S.decode))
     const sc2 = { x0: 0, x1: 0, y: 0, on: false, t: 0, mid: false, end: false, done: false }
     /** where the card, the decoding line and the scroll lie on the mats (from the band's inline box: no layout read) */
     function lay() {
@@ -472,10 +474,10 @@ export const windowScene: SceneDef = {
       // the reading: ink on the mats, bottom-left (where the insight comes later); on a phone under the decoding line
       root?.style.setProperty('--g8w3-card', `${f1(fy + (wd ? 14 : 58))}px`)
       decode.style.top = `${f1(fy + 8)}px`
-      const span = wd ? [W * 0.5, W - Math.max(40, (W - parseFloat(band.style.width)) / 2 + 30)] : [70, W - 44]
+      const span = [Math.max(46, W * 0.14), W - Math.max(42, W * 0.12)]
       sc2.x0 = span[0]
       sc2.x1 = span[1]
-      sc2.y = wd ? fy + Math.max(44, (H - fy) * 0.42) : Math.max(fy + 150, H - 54)
+      sc2.y = Math.min(H - 30, fy + Math.max(32, (H - fy) * 0.48))
       Object.assign(scroll.style, { left: `${f1(sc2.x0 - 30)}px`, top: `${f1(sc2.y - 24)}px`, width: `${f1(sc2.x1 - sc2.x0 + 60)}px` })
       seat(sc2.t)
       g.refresh()
@@ -487,6 +489,7 @@ export const windowScene: SceneDef = {
       sc2.t = clamp(t, 0, 1)
       const x = sc2.x0 + (sc2.x1 - sc2.x0) * sc2.t
       seal.style.transform = `translate(${f1(x)}px, ${f1(sc2.y)}px)`
+      seal.style.setProperty('--label-shift', `${f1(clamp(x, 78, ctx.art.clientWidth - 78) - x)}px`)
       lamp.style.transform = `translate(${f1(x)}px, ${f1(sc2.y)}px)`
       lamp.style.opacity = keep(sc2.t).toFixed(2)
       seal.style.setProperty('--k', keep(sc2.t).toFixed(2))
@@ -510,6 +513,7 @@ export const windowScene: SceneDef = {
       if (sc2.on) return
       sc2.on = true
       moonDot?.done()
+      reader.classList.add('beat2')
       ctx.art.querySelector('.p2t')?.classList.add('g8w3-beat2')
       ctx.art.append(beat)
       lay()
@@ -545,7 +549,7 @@ export const windowScene: SceneDef = {
       label: S.label, prompt: S.prompt, insight: S.insight, detail: S.detail,
       art: { back },
       // the shōji wall is most of the picture: wide, room for the alcove and the andon either side; a phone, edge to edge
-      band: (W, H) => (W > 720 ? { w: Math.min(W - 2 * Math.max(100, W * 0.085), 1180), h: H * 0.74, top: Math.max(28, H * 0.05) } : { w: W, h: H * 0.62, top: 6 }),
+      band: (W, H) => ({ w: W > 500 ? W * 0.88 : W, h: Math.max(140, H * (W > 720 ? 0.66 : 0.54)), top: 10 }),
       // the moon rides a rail behind the transom's paper (the scene draws it there: the thumb is only its handle)
       track: ({ xs, h: bh }) => {
         const rail = 6 + (clamp(bh * 0.19, 50, 96) - 6) * 0.46
@@ -553,9 +557,27 @@ export const windowScene: SceneDef = {
       },
       thumb: () => s('circle', { class: 'g8w3-thumb', r: 22 }),
       onStep,
-    }).mount({ ...ctx, insight: () => h('div'), complete: () => {} })
+    }).mount({ ...ctx, el: visual, insight: () => h('div'), complete: () => {} })
     ctx.art.querySelector('.p2t')?.classList.add('g8w3')
-    ctx.art.append(decode)
+    const read = ctx.art.querySelector<HTMLElement>('.p2t-card')!
+    reader.append(decode, read)
+    const beatHelp = h('p', { class: 'g8w3-beat-help', hidden: true }, S.prompt2)
+    reader.append(beatHelp)
+    // Keep a readable explanation beside the second interaction when the timeline card steps aside.
+    const readObserver = new MutationObserver(() => { beatHelp.hidden = !read.hidden })
+    readObserver.observe(read, { attributes: true, attributeFilter: ['hidden'] })
+    ctx.onCleanup(() => readObserver.disconnect())
+    const markOverflow = () => {
+      const overflow = reader.scrollHeight > reader.clientHeight + 3
+      if (overflow) reader.dataset.scrollHint = UI.scrollToRead
+      else delete reader.dataset.scrollHint
+      reader.tabIndex = overflow ? 0 : -1
+    }
+    const readerSize = new ResizeObserver(markOverflow)
+    readerSize.observe(reader)
+    const readerCopy = new MutationObserver(markOverflow)
+    readerCopy.observe(reader, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden'] })
+    ctx.onCleanup(() => { readerSize.disconnect(); readerCopy.disconnect() })
     ctx.onCleanup(onSize(ctx.art, lay))
     // H1 on the moon (the slider), leaning the way to drag; H7: still for 6 s, the moon (or the seal) edges 12 px on
     const moonEl = ctx.art.querySelector<HTMLElement>('.p2t-moon')

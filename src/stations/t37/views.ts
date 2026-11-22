@@ -680,6 +680,8 @@ export const viewsScene: SceneDef = {
     const n = V.perspectives.stones.length
     const g = guide(ctx)
     let arrows: Mark[] = []
+    let curlTimer: number | undefined
+    ctx.onCleanup(() => clearTimeout(curlTimer))
     // the insight (with the evidence dilemma in its detail) once all four are heard; no common line under the planet
     const def = perspectiveCircle(V.perspectives, {
       label: V.label,
@@ -689,6 +691,14 @@ export const viewsScene: SceneDef = {
       place: (_k, _n, g) => ({ x: g.w / 2, y: g.h * 0.86, s: 1.1, z: 5 }),
       stone: (k, _g, i) => ((hooks.view[k] = i), speaker(i)),
       onHear: (k) => {
+        if (hooks.heard.size === n) {
+          if (curlTimer !== undefined) {
+            clearTimeout(curlTimer)
+            curl()
+          }
+          root.classList.remove('quiet')
+          return
+        }
         hooks.heard.add(k)
         markNext()
         compass.querySelector(`[data-d="${hooks.view[k] ?? k}"]`)?.classList.add('on')
@@ -698,7 +708,8 @@ export const viewsScene: SceneDef = {
         if (m === n) {
           for (const a of arrows) a.done()
           if (still) root.classList.add('quiet')
-          return void setTimeout(curl, ctx.reduced ? 0 : 700)
+          curlTimer = window.setTimeout(curl, ctx.reduced ? 0 : 700)
+          return
         }
         // H5: hear the one in front → turn to the next → all four, counted
         ctx.prompt(m === 1 && !still ? V.turn : fill(V.count, { n: m, total: n }))
@@ -717,7 +728,7 @@ export const viewsScene: SceneDef = {
     root.classList.add('t37v')
     // what the picture means, written on the sky from the start (audit 37-4: far = later, big = heavier)
     root.querySelector('.p2c-stage')!.append(h('p', { class: 't37v-legend' }, V.legend), compass)
-    const cps = [...compass.children]
+    const cps = [...compass.querySelectorAll('button')]
     hooks.facing = (d) => cps.forEach((b, i) => b.classList.toggle('here', i === d))
     // (which stone holds which view is known once the component has laid them out)
     hooks.laid = () => (markNext(), g.refresh())
@@ -749,8 +760,6 @@ export const viewsScene: SceneDef = {
       arrows = [g.gesture('drag-h', at(-1), { r: 30 }), g.gesture('drag-h', at(1), { r: 30 })]
     }
     ctx.prompt(still ? fill(V.count, { n: 0, total: n }) : V.prompt)
-    // all heard, the planet speaks through the insight; a stone touched again brings its words back beside it
-    root.querySelectorAll('.p2c-stone').forEach((b) => b.addEventListener('click', () => hooks.all && hooks.heard.size === n && root.classList.remove('quiet')))
     hooks.planetNow = () => {
       root.classList.add('planet', 'now')
       hooks.all = true
@@ -761,6 +770,7 @@ export const viewsScene: SceneDef = {
     if (ctx.quality === 'low' || ctx.reduced) hooks.planetNow()
     /** all four heard: tip up and back, the cylinder curls into a little planet */
     function curl() {
+      curlTimer = undefined
       hooks.all = true
       root.classList.add('planet', 'quiet')
       hooks.redraw()

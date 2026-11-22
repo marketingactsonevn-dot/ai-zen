@@ -491,9 +491,13 @@ export function gardenersScene(ctx: SceneCtx) {
   const rest = h('span', { class: 't28g-rest' })
   const engr = h('p', { class: `t28g-stele${tall ? ' is-tall' : ''}`, 'aria-hidden': 'true' }, num, rest)
   const status = h('p', { class: 't28-sr' })
-  ctx.art.append(status)
+  const scores = ['CPU', 'GPU'].map((name) => h('span', null, `${name} · 0/${sep(N)}`))
+  const comparison = h('div', { class: 't28g-comparison' }, h('p', null, G.group), h('div', null, ...scores))
+  ctx.art.append(status, comparison)
+  let activeMany = false
   let shownN = -1
   const count = (n: number) => {
+    scores[activeMany ? 1 : 0].textContent = `${activeMany ? 'GPU' : 'CPU'} · ${sep(Math.min(n, N))}/${sep(N)}`
     if (n === shownN) return
     shownN = n
     const t = fill(G.rows, { n: sep(Math.min(n, N)) })
@@ -582,6 +586,7 @@ export function gardenersScene(ctx: SceneCtx) {
   }
 
   function go(many: boolean) {
+    activeMany = many
     if (!kit) return
     const k = kit
     const my = ++run
@@ -1010,6 +1015,7 @@ export function gardenersScene(ctx: SceneCtx) {
 
   // no WebGL: the painted field takes the taps
   function fbGo(many: boolean, el: { set(k: number): void; done(): void }) {
+    activeMany = many
     const my = ++run
     timers.forEach(clearTimeout)
     timers.length = 0
@@ -1017,10 +1023,12 @@ export function gardenersScene(ctx: SceneCtx) {
     const steps = many ? 3 : ctx.reduced ? 4 : 9
     const gap = many ? 380 : (WALK * 1000) / steps
     el.set(0)
+    count(0)
     for (let i = 1; i <= steps; i++)
       timers.push(window.setTimeout(() => {
         if (my !== run) return
         el.set(i / steps)
+        count(Math.round(N * i / steps))
         if (i === steps) {
           el.done()
           say(G.done)

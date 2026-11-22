@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AI Zen perf walk (spec A.1, A.9). Drives a production build with ?perf=1 in Chromium (Playwright) and reads
+ * AI Zen perf walk. Drives a production build with ?perf=1 in Chromium (Playwright) and reads
  * window.__aizen.perf (src/core/perf.ts). Default profile emulates a mid-range phone: Moto G Power
  * (412×823 @1.75x, touch), CPU 4× slower and "Fast 4G" through the DevTools protocol.
  *
@@ -12,13 +12,13 @@
  *   node scripts/perf-walk.mjs --only a,c,d --trace                   # + Chrome trace: what the main thread spent time on
  *   … --trace --stacks --base http://localhost:5179/                # + who forced each style/layout (dev server = readable names)
  *   node scripts/perf-walk.mjs --only e --pingpong 13,13,13 --settle-each   # one station in and out, heap after each
- *   node scripts/perf-walk.mjs --only c --passes 2                    # walk 1 → 18 twice (A.9: pass 2 must not grow)
+ *   node scripts/perf-walk.mjs --only c --passes 2                    # walk 1 → 18 twice and compare retained resources
  *   --cpu 8 (override the slowdown) · --out file.json · --dist other-build-dir · --base http://… (default: serve dist/ like GitHub Pages)
  *
  * Scenarios: a) home → map (intro, sand, address-bar resize)  b) station 1, every scene  c) stations 1 → 18 in order
  *            d) first visit of a 3D station on a cold cache   e) map ↔ station, 10 times
  *            m) Part 2 map: open #/vuon-trang, idle, sand, address-bar resize, then the bridge Part 1 → Part 2 → Part 1
- * Writes JSON (default docs/perf-data/<profile>[-no-…][-trace].json) and prints a summary.
+ * Writes JSON (default artifacts/qa/perf-data/<profile>[-no-…][-trace].json) and prints a summary.
  */
 import { chromium } from 'playwright'
 import { execSync } from 'node:child_process'
@@ -29,6 +29,7 @@ import { serveDist } from './serve-dist.mjs'
 
 process.chdir(path.join(path.dirname(fileURLToPath(import.meta.url)), '..'))
 
+const regions = JSON.parse(fs.readFileSync('src/content/gardens.json', 'utf8')).gardens
 const argv = process.argv.slice(2)
 const opt = (k, d) => {
   const i = argv.indexOf(`--${k}`)
@@ -42,7 +43,7 @@ const [S0, S1 = S0] = String(opt('stations', '1-18')).split('-').map(Number)
 const TRACE = opt('trace', false) === true
 const STACKS = opt('stacks', false) === true // + JS stack of every forced style/layout (best on the dev server: readable names)
 const ABLATE = opt('ablate', '') ? String(opt('ablate')).split(',') : []
-const OUT = String(opt('out', `docs/perf-data/${PROFILE}${opt('cpu', null) ? `-cpu${opt('cpu')}` : ''}${ABLATE.length ? `-no-${ABLATE.join('-')}` : ''}${TRACE ? '-trace' : ''}.json`))
+const OUT = String(opt('out', `artifacts/qa/perf-data/${PROFILE}${opt('cpu', null) ? `-cpu${opt('cpu')}` : ''}${ABLATE.length ? `-no-${ABLATE.join('-')}` : ''}${TRACE ? '-trace' : ''}.json`))
 let BASE = opt('base', null)
 
 // DevTools "Fast 4G" preset (9 Mbps down, 1.5 Mbps up, 165 ms RTT incl. its 0.9 / 2.75 adjustments).
@@ -77,7 +78,7 @@ for (const a of ABLATE) if (!ABLATE_CSS[a]) throw new Error(`unknown --ablate ${
 const TRACE_CATEGORIES = ['toplevel', 'devtools.timeline', 'disabled-by-default-devtools.timeline', 'blink.user_timing', 'disabled-by-default-v8.cpu_profiler']
 const TRANS = 1600 // a scene change: 0.55 s out + 0.25 s delay + 0.95 s in, plus mount
 const IDLE = 1000 // the new scene settling
-const ENTRY = 4200 // a station's chapter card: 2.8 s + 0.9 s dissolve
+const ENTRY = 4200 // stable observation window before entering the station from its title page
 const pad = (n) => String(n).padStart(2, '0')
 // Part 2 stations (19–39) show as II·01… and live on the #/vuon-trang map
 const numOf = (id) => (id >= 19 ? `II·${pad(id - 18)}` : pad(id))
@@ -124,7 +125,7 @@ async function open() {
 
 const now = (page) => page.evaluate(() => performance.now())
 const since = (page, t0) => page.evaluate((t) => window.__aizen.perf.since(t), t0)
-/** Garbage-collect, then read heap + WebGL contexts + live rAF loops (spec A.9). */
+/** Garbage-collect, then read heap, WebGL contexts and live rAF loops. */
 async function settle(cdp, page) {
   await cdp.send('HeapProfiler.collectGarbage')
   await sleep(800)
@@ -149,16 +150,25 @@ const clickIn = (page, selector) =>
     return t
   }, selector)
 
-/** From the map: tap a station's stepping stone (on touch: 1st tap = tooltip, 2nd = enter). */
+/** The first game mounts after entering the illustrated threshold. */
+async function enterChapter(page, id) {
+  await until(page, (n) => document.querySelector('.chapter-num')?.textContent === n && performance.now(), numOf(id))
+  const enter = page.locator('.chapter-skip')
+  await enter.scrollIntoViewIfNeeded()
+  await press(page, '.chapter-skip')
+  return until(page, (station) => document.querySelector(`.scene[data-station="${station}"][data-scene="1"]`) && performance.now(), id)
+}
+
+/** Open the station's garden path, then enter through its named link. */
 async function enterFromMap(page, id) {
-  const sel = `a.pstone[href="#/tram/${id}"]`
-  if (P.context.hasTouch) {
-    await press(page, sel)
-    await sleep(400)
-  }
+  const sel = `a.walk-station[href="#/tram/${id}"]`
+  const region = regions.find(garden => garden.stations.some(station => station.id === id))
+  const toggle = page.locator(`.walk-region[data-region="${region.id}"]`)
+  if (await toggle.getAttribute('aria-current') !== 'location') await toggle.click()
+  await page.locator(sel).scrollIntoViewIfNeeded()
   const t0 = await now(page)
   await press(page, sel)
-  const t1 = await until(page, (p) => document.querySelector('.chapter-num')?.textContent === p && document.querySelector('.scenes .scene') && performance.now(), numOf(id))
+  const t1 = await enterChapter(page, id)
   return { t0, latency: Math.round(t1 - t0) }
 }
 
@@ -335,16 +345,16 @@ async function scenarioA() {
   return out
 }
 
-/** Six taps on open sand of the map on screen (not on a stone / link). */
+/** Six taps on open areas of the painting. */
 async function sandTaps(page) {
   const pts = await page.evaluate(() => {
-    const g = document.querySelector('.garden').getBoundingClientRect()
+    const g = document.querySelector('.walk-canvas').getBoundingClientRect()
     const ok = []
     for (let k = 0; k < 400 && ok.length < 6; k++) {
       const x = g.left + g.width * (0.1 + ((k * 0.618) % 0.8))
       const y = g.top + g.height * (0.2 + ((k * 0.382) % 0.6))
       const el = document.elementFromPoint(x, y)
-      if (el && el.closest('.garden') && !el.closest('a, button, .ptip')) ok.push([x, y])
+      if (el && el.closest('.walk-canvas') && !el.closest('a, button')) ok.push([x, y])
     }
     return ok
   })
@@ -358,11 +368,12 @@ async function sandTaps(page) {
   return { taps: pts.length, ...(await since(page, t)) }
 }
 
-/** Address bar: shrink/grow the viewport by 56 px three times; count how often the sand canvas is redrawn. */
+/** Address bar: shrink/grow the viewport by 56 px three times; count repaints that resize the landscape's backing canvas. */
 async function addressBar(page) {
   await page.evaluate(() => {
-    window.__sandDraws = 0
-    new MutationObserver((m) => (window.__sandDraws += m.filter((r) => r.attributeName === 'height').length)).observe(document.querySelector('.garden-sand'), { attributes: true })
+    window.__sceneryResizes = 0
+    const observer = new MutationObserver(() => window.__sceneryResizes++)
+    observer.observe(document.querySelector('.garden-scenery-art'), { attributes: true, attributeFilter: ['height'] })
   })
   const vp = page.viewportSize()
   const t = await now(page)
@@ -373,26 +384,26 @@ async function addressBar(page) {
     await sleep(500)
   }
   await sleep(500)
-  return { resizes: 6, sandRedraws: await page.evaluate(() => window.__sandDraws), ...(await since(page, t)) }
+  return { resizes: 6, sceneryResizes: await page.evaluate(() => window.__sceneryResizes), ...(await since(page, t)) }
 }
 
 /**
- * m) Part 2 map (spec A.10 holds for it too): open #/vuon-trang directly (no intro; a first visit also shows the B.5
- * advice card, as for a real newcomer), idle, sand, address bar; then from the Part 1 map cross the bridge to Part 2
+ * m) Part 2 map: open #/vuon-trang directly, with the first-visit advice card; wait, tap the scenery, resize for the
+ * address bar, then from the Part 1 map cross the bridge to Part 2
  * and back. The bridges are clicked in the DOM (like the crumb in e), so a touch tooltip or two-tap rule cannot stall it.
  */
 async function scenarioPart2() {
   const { context, page, cdp, warnings } = await open()
   const out = {}
-  const P2 = '.garden a.pstone[href="#/tram/19"]'
-  const P1 = '.garden a.pstone[href="#/tram/1"]'
+  const P2 = '.garden-scenery[data-part="2"]'
+  const P1 = '.garden-scenery[data-part="1"]'
   /** Click the bridge link inside #main (the topbar I · II switch and the advice card sit outside it). */
   const cross = async (href, ready) => {
     const sel = `#main a[href="${href}"]`
     await page.locator(sel).first().waitFor({ state: 'attached', timeout: 15000 })
     const t0 = await clickIn(page, sel)
     const t1 = await until(page, (s) => document.querySelector(s) && performance.now(), ready)
-    await sleep(4500) // the new map settles in: .garden.appear lasts 4.2 s
+    await sleep(4500) // Sample frames long enough to include the map's idle state.
     return { latency: Math.round(t1 - t0), ...(await since(page, t0)) }
   }
   const { trace } = await traced(page, async () => {
@@ -421,6 +432,11 @@ async function scenarioPart2() {
 
 /** Flip through every scene of the open station with the "next" button. */
 async function flip(page) {
+  const enter = page.locator('.chapter-skip')
+  if (await enter.isVisible()) {
+    await enter.click()
+    await page.locator('.chapter').waitFor({ state: 'detached' })
+  }
   const labels = await page.locator('.rail-dot').evaluateAll((ds) => ds.map((d) => d.title))
   const scenes = []
   for (let k = 2; k <= labels.length; k++) {
@@ -452,7 +468,7 @@ async function scenarioWalk(from, to) {
       if (id === from) entry = await enterFromMap(page, from)
       else {
         const t0 = await clickIn(page, '.rail-btn.next') // summary scene → next station
-        const t1 = await until(page, (p) => document.querySelector('.chapter-num')?.textContent === p && document.querySelector('.scenes .scene') && performance.now(), numOf(id))
+        const t1 = await enterChapter(page, id)
         entry = { t0, latency: Math.round(t1 - t0) }
       }
       await sleep(Math.max(0, ENTRY - ((await now(page)) - entry.t0)))
@@ -508,18 +524,23 @@ async function scenarioCold3D(id, goToScene) {
 /** e) Map ↔ station, 10 times (3D, physics and ink-heavy stations), then what is left alive. */
 async function scenarioPingPong(ids) {
   const { context, page, cdp, warnings } = await open()
-  await page.goto(url('#/vuon'), { waitUntil: 'load' })
+  if (ids.some(id => id >= 19)) await context.addInitScript(() => {
+    localStorage.setItem('aizen:progress', JSON.stringify({ visited: [], passed: [], hints: ['part2-advice'] }))
+  })
+  await page.goto(url(mapOf(ids[0])), { waitUntil: 'load' })
   res.meta.quality ??= await page.evaluate(() => document.documentElement.dataset.quality)
   await sleep(4000)
   const start = await settle(cdp, page)
   const legs = []
   const { trace } = await traced(page, async () => {
     for (const id of ids) {
+      const map = mapOf(id)
+      if (new URL(page.url()).hash !== map) await page.goto(url(map), { waitUntil: 'load' })
       const e = await enterFromMap(page, id)
       await sleep(2500)
       legs.push({ to: `t${pad(id)}`, latency: e.latency, ...(await since(page, e.t0)) })
       const t0 = await clickIn(page, 'a.crumb')
-      const t1 = await until(page, () => document.querySelector('.garden .pstone') && performance.now())
+      const t1 = await until(page, () => document.querySelector('.walk-station') && performance.now())
       await sleep(2000)
       legs.push({ to: 'map', latency: Math.round(t1 - t0), ...(await since(page, t0)), ...(SETTLE_EACH ? { settled: await settle(cdp, page) } : {}) })
     }
@@ -552,7 +573,7 @@ try {
     for (const [id, sc] of [[1], [9], [13, 4]]) res.d.push(await scenarioCold3D(id, sc))
   }
   if (ONLY.includes('e')) {
-    log('e) bản đồ ↔ trạm ×10')
+    log(`e) bản đồ ↔ trạm ×${PINGPONG.length}`)
     res.e = await scenarioPingPong(PINGPONG)
   }
 } finally {
@@ -568,7 +589,7 @@ log(`→ ${OUT}`)
 function summary(r) {
   const L = [`# perf-walk · ${r.meta.label} · quality=${r.meta.quality ?? '?'} · ${r.meta.commit}`]
   const f = (s) => (s ? `${s.fps} fps (trung vị ${s.medianFps}), frame max ${s.maxFrame} ms, >50ms: ${s.over50}, long task ${s.longTasks} (max ${s.longTaskMax} ms), GL max ${s.maxGl}` : '–')
-  const mapLines = (o, keys) => keys.map((k) => `   ${k}: ${f(o[k])}${k === 'addressBar' ? ` · cát vẽ lại ${o.addressBar.sandRedraws}/6 lần resize` : ''}`)
+  const mapLines = (o, keys) => keys.map((k) => `   ${k}: ${f(o[k])}${k === 'addressBar' ? ` · canvas đổi kích thước ${o.addressBar.sceneryResizes}/6 lần resize` : ''}`)
   if (r.a) {
     L.push(`a) FCP ${r.a.load.fcp} ms · load ${r.a.load.load} ms · JS tải ${r.a.load.jsKB} kB`)
     L.push(...mapLines(r.a, ['intro', 'enter', 'mapIdle', 'sandTouch', 'addressBar']))

@@ -23,8 +23,8 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   touch-action: manipulation;
 }
 .t34c-back-wrap,
@@ -122,14 +122,6 @@
 .t34c:not(.wide) .t34c-ring.on-lip.t34c-t1 .t34c-name {
   left: 0;
   translate: calc(-100% - 4px) -50%;
-}
-/* the end: one block of words — the illustration note fades (the insight's detail says it) */
-.t34c-scale {
-  transition: opacity 0.8s var(--ease);
-}
-.t34c.done .t34c-scale {
-  opacity: 0;
-  pointer-events: none;
 }
 /* H4: the level carved beside the cut */
 .t34c-marks span {
@@ -478,31 +470,18 @@
 .t34c-card.g12-pill[hidden] {
   display: none;
 }
-/* the illustration note: in the foot band, small */
+/* Keep the unit note and its citation together below the moving tools. */
 .t34c-scale {
-  position: absolute;
-  /* reaches into the gutter and clips sideways there: its closed source card never widens the page (phone slid 65 px) */
-  right: calc(-1 * var(--gutter));
-  bottom: -64px;
-  max-width: min(360px, 40%);
+  max-width: 62ch;
   margin: 0;
-  padding-right: var(--gutter);
-  overflow-x: clip;
-  font: 400 12.5px/1.4 var(--sans);
-  color: var(--ink-3);
-  text-align: right;
-  text-shadow: 0 0 6px var(--paper);
+  padding: 0 4px 2px;
+  font: 400 .8rem/1.45 var(--sans);
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
 }
 .t34c:not(.wide) .t34c-tips {
   width: min(250px, 66vw);
-}
-/* phone: on the floor band at the foot of the painting, clear of the insight under it */
-.t34c:not(.wide) .t34c-scale {
-  left: calc(-1 * var(--gutter));
-  padding-left: var(--gutter);
-  bottom: 4px;
-  max-width: none;
-  text-align: center;
 }
 /* phone: the tips unroll over the scene when their tag is tapped */
 .t34c:not(.wide) .t34c-tips {
@@ -519,3 +498,8 @@
   padding: 6px 9px 7px;
   opacity: 0.9;
 }
+
+/* A visible action complements scooping with the ladle; it no longer depends on keyboard focus. */
+/* The jar's mouth is the action itself; the visible ladles can still be dragged or tapped. */
+.t34c .t34c-mouth { pointer-events: auto; z-index: 3; }
+.t34c .t34c-mouth:hover { background: radial-gradient(closest-side, color-mix(in srgb, var(--lantern) 18%, transparent), transparent); }

@@ -62,7 +62,7 @@ export function flatteryScene(ctx: SceneCtx) {
   const S = 3.2 // world swing (deg) at the edge of the view
 
   const host = h('div', { class: 't24t-host' })
-  const { root } = stage(ctx, 't24t', K.art, [K.insight], draw, true)
+  const { root } = stage(ctx, 't24t', K.art, [], draw)
   root.append(host)
   const R = rig(ctx, host, { strength: S, onView })
   const svg = (cls: string) => s('svg', { class: `t24-svg ${cls}`, 'aria-hidden': 'true' })
@@ -85,30 +85,35 @@ export function flatteryScene(ctx: SceneCtx) {
 
   // the flattering branch is its own 3D plane hinged at the trunk; its gloss slides as you move; likes perch on it
   const flies = h('div', { class: 't24t-flies' })
-  const goldTag = tag('gold', K.flatterShort, K.flatter, `${K.flatterLabel}: ${K.flatter}. ${K.likeAria}`, K.flatterLabel)
+  const goldTag = tag('gold', K.flatterShort, K.flatter, `${K.flatterLabel}: ${K.flatter}`, K.flatterLabel)
+  const likeLabel = h('small', { class: 't24t-like' }, K.likeAria)
+  goldTag.querySelector('.t24t-plate')!.append(likeLabel)
   const flatLabel = h('span', { class: 't24t-label flat', 'aria-hidden': 'true' }, K.flatterLabel)
   const branch = h('div', { class: 't24t-branch' }, branchSvg, glossSvg, flies, flatLabel, goldTag)
   const realTag = tag('real turned', K.honestShort, K.honest, `${K.honestLabel}: ${K.honest}`, K.honestLabel)
   const realLabel = h('span', { class: 't24t-label honest', 'aria-hidden': 'true' }, K.honestLabel)
   const treeBox = h('div', { class: 't24t-treebox' }, treeSvg, branch, realTag, realLabel)
-  treeLayer.append(standSvg, treeBox)
+  const potFront = svg('t24t-potfront')
+  treeLayer.append(standSvg, treeBox, potFront)
   // the viewer's words on a wooden tag hung by a cord from the front of the bonsai stand, dangling over the ledge's lip; the shears
   const slip = h('div', { class: 't24t-qtag' }, h('i', { class: 't24t-qcord', 'aria-hidden': 'true' }), h('p', null, K.userSays))
   const shears = h('button', { class: 't24t-shears', type: 'button', 'aria-label': K.pruneAria }, shearsArt())
   nearLayer.append(ledgeSvg, slip, shears)
-  realTag.addEventListener('click', () => realTag.setAttribute('aria-expanded', String(realTag.getAttribute('aria-expanded') !== 'true')))
-  // beat 1: like the praise (the gold tag) a few times; beat 2: prune
-  goldTag.removeAttribute('aria-expanded') // a like button now: it does not open (hover / focus still show the whole praise)
-  goldTag.addEventListener('click', like)
+  function read(i: number) {
+    ;[goldTag, realTag].forEach((el, k) => el.setAttribute('aria-expanded', String(k === i)))
+  }
+  goldTag.addEventListener('click', () => { read(0); like() })
+  realTag.addEventListener('click', () => read(1))
   ctx.prompt(K.prompt1)
   const g = guide(ctx)
-  let dot: Mark | null = g.dot(goldTag.querySelector('.t24t-plate') as HTMLElement, { dir: [0, 1] })
+  let dot: Mark | null = g.dot(goldTag, { dir: [0, 1] })
   let ring: Drop | null = null
   // what the fireflies stand for, once, beside the visitor's own words; after the cut, what really happened
   const decode = h('p', { class: 't24t-decode' }, K.decode)
   const real = h('div', { class: 't24t-real', 'data-off': '' }, ctx.fact(K.detail, 'p'))
   const splash = h('div', { class: 't24t-splash', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))
-  root.append(splash, h('div', { class: 't24t-notes' }, decode, real))
+  root.append(splash)
+  root.append(h('div', { class: 't24t-notes' }, decode, real))
   const poke = alive(ctx, root)
 
   // geometry shared by draw / onView / prune
@@ -119,21 +124,22 @@ export function flatteryScene(ctx: SceneCtx) {
   const BY = (y: number) => G.jy - (y - JOINT[1]) * G.u * G.bys // a phone's branch drops more steeply
 
   function* draw(W: number, H: number) {
-    const wide = W / H >= 1.05
+    const wide = W >= 600 && W / H >= 1.05
+    root.classList.toggle('narrow', !wide)
     const hz = H * (wide ? 0.85 : 0.68) // eye level: the far shore, low in the frame (we stand low and look up)
     const ly = H * (wide ? 0.74 : 0.57) // the ledge's lip, above eye level: we see under it, not onto it
     // a phone: a smaller tree to the left, the lake below for the flattering branch to reach down into
     const u = wide ? Math.min(H * 0.66, W * 0.33) : Math.min(H * 0.44, W * 0.7) // wide: the tree fills the frame down to a lower ledge (the bottom third was bare water)
     const tx = W * (wide ? 0.33 : 0.33)
     const standH = u * 0.11, potH = u * 0.09
-    const soil = ly - standH - potH * 0.55 // the trunk rises from behind the pot's rim
+    const soil = ly - standH - potH + 1 // the trunk rises from behind the pot's rim
     Object.assign(G, { W, H, u, tx, soil, ly, hz, wide, xs: wide ? 1 : 0.78, xe: wide ? W * 0.62 : W * 0.6 })
     G.jx = X(JOINT[0])
     G.jy = Y(JOINT[1])
     G.bs = wide ? 1 : (W - 14 - G.jx) / ((FPADS[3][0] + FPADS[3][2] * 0.3 - JOINT[0]) * u) // the last pad just inside the right edge
     G.bys = wide ? 1 : 1.3
     G.pw = wide ? 1 : 0.72
-    for (const el of [skySvg, farSvg, mistSvg, standSvg, treeSvg, branchSvg, glossSvg, ledgeSvg, edgeSvg]) el.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
+    for (const el of [skySvg, farSvg, mistSvg, standSvg, potFront, treeSvg, branchSvg, glossSvg, ledgeSvg, edgeSvg]) el.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     R.layout(W, H, hz)
 
     // 1 · sky: the moon high behind the crown (upper left), its halo; a far range whose peaks stand above the ledge
@@ -180,7 +186,7 @@ export function flatteryScene(ctx: SceneCtx) {
     put(realLabel, ax - 10, ay - 6)
     realTag.style.setProperty('--ox', `${f1(clamp(ax, 120, W - 120) - ax)}px`) // opened, the plate is wider: keep it in the frame
     // the question's tag hangs from the stand's slab (its front edge is at the lip) down over the edge; the shears lie on the lip right of the stand
-    const sw = wide ? clamp(W * 0.18, 230, 270) : Math.min(W * 0.5, 184)
+    const sw = wide ? clamp(W * 0.22, 270, 320) : Math.min(W * 0.5, 184)
     const qa: Pt = [tx - u * (wide ? 0.25 : 0.22), ly - u * 0.11 * 0.76], qx = Math.max(qa[0], sw / 2 + 8), qy = qa[1] + (wide ? 22 : 18 + u * 0.17) // a phone: on a longer cord, clear of the honest tag above
     put(slip, qx, qy, sw)
     slip.style.setProperty('--cl', `${f1(Math.hypot(qa[0] - qx, qa[1] - qy))}px`)
@@ -202,6 +208,10 @@ export function flatteryScene(ctx: SceneCtx) {
     const under = `M${f1(tx - sw / 2)} ${f1(top + slab)}L${f1(tx + sw / 2)} ${f1(top + slab)}L${f1(tx + sw * 0.44)} ${f1(top + slab + standH * 0.16)}L${f1(tx - sw * 0.44)} ${f1(top + slab + standH * 0.16)}Z`
     // and under the pot: its foot ring curving down toward us
     const pot = `M${f1(tx - pw / 2)} ${f1(ptop)}L${f1(tx + pw / 2)} ${f1(ptop)}L${f1(tx + pw * 0.45)} ${f1(ptop + potH * 0.82)}Q${f1(tx)} ${f1(ptop + potH * 1.02)} ${f1(tx - pw * 0.45)} ${f1(ptop + potH * 0.82)}Z`
+    potFront.replaceChildren(
+      s('path', { class: 't24t-pot', d: pot, fill: 'url(#t24t-clay)' }),
+      s('rect', { class: 't24t-lip', x: f1(tx - pw * 0.52), y: f1(ptop - potH * 0.04), width: f1(pw * 1.04), height: f1(potH * 0.22), rx: 2, fill: 'url(#t24t-clay)' }),
+      s('path', { class: 't24t-pot-hi', d: stroke([[tx - pw * 0.5, ptop - potH * 0.02], [tx + pw * 0.05, ptop - potH * 0.03]], 1.6, 0.2, 0.6, 0.1) }))
     standSvg.replaceChildren(
       s('defs', null,
         grad('t24t-lac', 'linear', { x1: 0, y1: 0, x2: 1, y2: 0 }, [[0, 't24t-lac0'], [0.35, 't24t-lac1'], [1, 't24t-lac2']]),
@@ -437,9 +447,10 @@ export function flatteryScene(ctx: SceneCtx) {
   /** A like: one firefly flies in from where you are and perches; the branch grows and shines, the honest tag turns away. */
   function like() {
     if (cut) return
-    if (likes >= LIKES + 3) return
+    if (likes >= LIKES) return prune()
     perch(likes, true)
     likes++
+    likeLabel.textContent = `${K.likeAria} · ${likes}/${LIKES}`
     root.style.setProperty('--shine', String(Math.min(1, 0.45 + likes * 0.12)))
     root.style.setProperty('--wilt', String(Math.min(LIKES, likes)))
     root.dataset.likes = String(Math.min(LIKES, likes))
@@ -529,7 +540,7 @@ export function flatteryScene(ctx: SceneCtx) {
   })
 
   function prune() {
-    if (cut) return
+    if (cut || likes < LIKES) return
     cut = true
     dot?.done()
     dot = null
@@ -539,7 +550,7 @@ export function flatteryScene(ctx: SceneCtx) {
     goldTag.disabled = true
     realTag.setAttribute('aria-live', 'polite')
     realTag.classList.remove('turned')
-    realTag.setAttribute('aria-expanded', 'true')
+    read(1)
     const quick = ctx.reduced || ctx.quality === 'low'
     if (!quick) {
       // the branch falls slowly with its gold tag into the dark; the likes scatter; the tree springs upright

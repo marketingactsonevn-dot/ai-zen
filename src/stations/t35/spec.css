@@ -855,3 +855,14 @@
   background: radial-gradient(125% 118% at 50% 42%, transparent 62%, var(--paper) 100%);
   pointer-events: none;
 }
+
+/* In a shallow window the eight loose slips occupy two rows on the tray. */
+.t35p-art.short-workbench:not(.port) .p2s-stone:not(.placed) {
+  width: var(--slip-width) !important;
+  height: 48px !important;
+}
+.t35p-art.short-workbench .p2s-stone:not(.placed) .p2s-label {
+  bottom: 3px;
+  font-size: .82rem;
+  rotate: none;
+}

@@ -2,8 +2,7 @@ import './kit.css'
 import { h, nextId, s } from '../../core/dom'
 import type { Fact } from '../../core/content'
 import { blob, curve, onSize, p2Defs, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
-import type { SceneCtx, SceneDef } from '../types'
-import type { PondGeo } from '../../ui/part2/perspectives'
+import type { SceneCtx } from '../types'
 
 /** Garden 9 (stations 25–27) ink kit: one SVG layer + HTML controls over it, laid out once per size. */
 export const F = (x: unknown) => x as Fact
@@ -248,32 +247,3 @@ export function rake(W: number, y0: number, y1: number, n: number, seed: number)
 
 /** A perspectiveCircle stone's foot (stage px) and its width. */
 export type Foot = { x: number; y: number; w: number }
-
-/**
- * A perspectiveCircle whose painting also lies in front of the pond (under the stones): `make` builds the scene with the
- * art hook it is given; `back(g)` goes behind the pond as usual, `front(g)` into a layer just above it, redrawn per layout.
- */
-export function pondWithFront(make: (art: (g: PondGeo) => SVGElement[]) => SceneDef, back: (g: PondGeo, stones: Foot[]) => SVGElement[], front: (g: PondGeo, stones: Foot[]) => SVGElement[]): SceneDef {
-  let host: HTMLElement | null = null
-  let veil: SVGSVGElement | null = null
-  const def = make((g) => {
-    const pond = host?.querySelector('.p2c-pond')
-    if (veil && pond && pond.nextElementSibling !== veil) pond.after(veil)
-    // where each stone stands (its foot, stage px): the component has placed the buttons just before it paints
-    const stones = [...(host?.querySelectorAll<HTMLElement>('.p2c-stone') ?? [])].map((b) => {
-      const w = parseFloat(b.style.width) || 0, hh = parseFloat(b.style.height) || 0
-      return { x: (parseFloat(b.style.left) || 0) + w / 2, y: (parseFloat(b.style.top) || 0) + (hh * 70) / 90, w }
-    })
-    veil?.setAttribute('viewBox', `0 0 ${f1(g.w)} ${f1(g.h)}`)
-    veil?.replaceChildren(...front(g, stones))
-    return back(g, stones)
-  })
-  return {
-    label: def.label,
-    mount(ctx) {
-      host = ctx.art
-      veil = s('svg', { class: 'zk-veil', 'aria-hidden': 'true' })
-      return def.mount(ctx)
-    },
-  }
-}

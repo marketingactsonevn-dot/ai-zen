@@ -1,0 +1,19 @@
+{
+  "resources": "Resources",
+  "stationList": "Station list",
+  "chooseStation": "Choose a station",
+  "close": "Close",
+  "searchHint": "Search by topic or station number…",
+  "searchLabel": "Search stations",
+  "found": "{n} stations found",
+  "visited": "{n}/{total} stations visited",
+  "start": "Start here",
+  "continue": "Continue exploring",
+  "details": "About the station {title}",
+  "stationCount": "{n} stations",
+  "itinerary": "Garden paths",
+  "revisit": "Revisit",
+  "regionNumber": "Grove {n} / {total}",
+  "onward": "Path to",
+  "crossing": "Across the bridge"
+}

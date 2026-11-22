@@ -131,9 +131,10 @@
         "kind": "illustration"
       },
       "windowFact": {
-        "text": "GPT-6 Astra (OpenAI, Sep 3, 2026) takes about 1 million tokens of context.",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "The API specification lists a 1,050,000-token context window for GPT-6.2 Astra.",
+        "asOf": "2026-11-21",
+        "source": "t04-astra",
+        "kind": "fact"
       },
       "insight": "The context window is AI’s “working memory”: when it’s full, the oldest part falls out and AI can’t see it anymore.",
       "detail": {
@@ -168,9 +169,10 @@
         "source": "t04-openai-pricing"
       },
       "detail": {
-        "text": "With many services, tokens AI writes out cost more than tokens you send in. Good habit: ask briefly and paste only the parts you need.",
-        "asOf": "2026-10-12",
-        "source": "t04-openai-pricing"
+        "text": "Providers may price input, cached input and output separately. Check the exact model, tier and per-million-token unit before estimating cost.",
+        "asOf": "2026-11-21",
+        "source": "t04-openai-pricing",
+        "kind": "fact"
       }
     }
   },
@@ -201,10 +203,14 @@
       "note": "The same content translated into different languages can need several times more or fewer tokens."
     },
     "t04-openai-pricing": {
-      "title": "API Pricing",
+      "title": "API pricing",
       "publisher": "OpenAI",
-      "url": "https://openai.com/api/pricing/",
-      "note": "Listed prices per input and output token (per 1 million tokens). Other companies charge in a similar way."
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    "t04-astra": {
+      "title": "GPT-6.2 Astra · context window",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "publisher": "OpenAI"
     }
   }
 }

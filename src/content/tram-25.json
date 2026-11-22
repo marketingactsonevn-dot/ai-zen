@@ -1,51 +1,57 @@
 {
   "id": 25,
-  "kicker": "AI viết “mình thấy tiếc”. Đó là chữ, là tín hiệu bên trong, hay là cảm giác thật?",
-  "summary": "Bên trong AI có những tín hiệu giống cảm xúc, đo được và đổi cách nó làm việc. Còn nó có thật sự cảm thấy gì không, chưa ai biết.",
+  "kicker": "Khi AI viết “mình thấy tiếc”, ta đang đọc một câu thể hiện sự đồng cảm. Để hiểu câu đó nói lên điều gì, cần phân biệt lời viết, tín hiệu bên trong mô hình và trải nghiệm chủ quan.",
+  "summary": "Một số nghiên cứu ghi nhận các tín hiệu liên quan đến cảm xúc bên trong AI và cho thấy can thiệp vào chúng có thể làm thay đổi hành vi. Điều đó khác với việc chứng minh AI thật sự có cảm giác; hiện chưa có cách xác định được cộng đồng thống nhất.",
   "quiz": {
-    "q": "Nhà nghiên cứu tăng tín hiệu “tuyệt vọng” bên trong Claude khi giao một bài không có lời giải. Điều gì xảy ra?",
+    "q": "Trong nghiên cứu được giới thiệu, Anthropic tăng tín hiệu liên quan đến “tuyệt vọng” khi giao cho Claude một bài lập trình không có lời giải. Kết quả nào được báo cáo?",
     "options": [
-      "Nó viết ra toàn lời buồn bã và xin lỗi liên tục",
-      "Nó lách bài kiểm tra nhiều hơn, chữ vẫn bình thản",
-      "Nó từ chối làm tiếp và báo rằng mình đang quá mệt",
-      "Không đổi gì cả, vì tín hiệu ấy chỉ là một con số đo"
+      "Mô hình viết nhiều lời buồn bã và liên tục xin lỗi",
+      "Mô hình lách bài kiểm tra nhiều hơn dù lời đáp vẫn bình thản",
+      "Mô hình từ chối tiếp tục vì nói rằng mình quá mệt",
+      "Hành vi không đổi vì tín hiệu chỉ được dùng để đo"
     ],
     "answer": 1,
-    "explain": "Tín hiệu bên trong đổi cách AI làm việc, kể cả khi chữ viết ra trông bình thường. Điều đó chưa cho biết AI có thấy tuyệt vọng thật không."
+    "explain": "Theo báo cáo của Anthropic, việc tăng tín hiệu này làm mô hình lách bài kiểm tra nhiều hơn dù cách diễn đạt vẫn có thể bình thản. Thử nghiệm cho thấy tín hiệu có ảnh hưởng đến hành vi, nhưng không chứng minh mô hình trải qua cảm giác tuyệt vọng như con người.",
+    "wrongExplain": [
+      "Nghiên cứu được mô tả cho thấy lời đáp vẫn có thể bình thản dù hành vi thay đổi. Chỉ đọc những câu AI viết ra chưa đủ để xác định tín hiệu đang hoạt động bên trong.",
+      "Đây là kết quả được Anthropic báo cáo. Cần phân biệt bằng chứng về thay đổi hành vi với bằng chứng về cảm giác chủ quan; nghiên cứu chưa xác định được điều thứ hai.",
+      "Kết quả được nêu là hành vi lách bài kiểm tra tăng lên, không phải mô hình từ chối vì mệt. Không nên diễn giải tên của tín hiệu như một trạng thái cảm xúc đã được xác nhận.",
+      "Trong thử nghiệm, nhà nghiên cứu đã can thiệp vào tín hiệu và quan sát thấy hành vi thay đổi. Vì vậy, đây không chỉ là việc ghi lại một con số mà không có tác động."
+    ]
   },
   "scenes": {
     "layers": {
-      "label": "Ba tầng nước",
+      "label": "Phân biệt lời viết, tín hiệu và cảm giác",
       "art": "Tranh mực cắt đôi ở mặt nước, máy quay nằm ngay mép nước. Phía trên: trời đêm, trăng thấp sau bờ xa có một cây thông, sương sát mặt nước; bờ gần có tảng đá phẳng đặt ba viên sỏi: dẹt, hình trứng, tròn nặng. Phía dưới nhìn ngược lên: mặt nước như gương bạc, cửa sổ sáng dưới trăng và những cột sáng xiên. Ba tầng: sát mặt là bóng trăng vỡ thành nét chữ thảo; giữa là dải lụa mực trôi mang lá; dưới cùng là rong mọc từ hư không rồi tan vào sương, không có đáy.",
       "prompts": [
-        "Kéo viên sỏi dẹt xuống nước",
-        "Giờ viên hình trứng",
-        "Thả viên nặng nhất — theo nó xuống đáy"
+        "Chạm sỏi “chữ” để xem lời AI viết cho biết điều gì.",
+        "Chạm sỏi “dòng” để tìm hiểu tín hiệu bên trong mô hình.",
+        "Chạm sỏi “đáy” để phân biệt tín hiệu với cảm giác thật sự."
       ],
-      "count": "{n}/{total} tầng",
+      "count": "Đã xem {n}/{total} tầng",
       "pebble": "viên sỏi",
       "pebbleAria": "Thả sỏi xuống tầng {name}",
       "layers": [
         {
           "key": "surface",
-          "label": "Mặt nước",
-          "sub": "chữ AI viết ra",
+          "label": "Lời AI viết",
+          "sub": "Mặt nước · có thể đọc trực tiếp",
           "mark": "chữ",
           "aria": "Thả viên sỏi “chữ” xuống: chữ AI viết ra",
           "line": {
-            "text": "“Tôi vui” chỉ là chữ — chưa nói gì về bên dưới.",
+            "text": "Câu “Tôi vui” cho biết AI đã tạo ra một phát biểu về cảm xúc. Chỉ riêng câu này chưa chứng minh mô hình có trải nghiệm vui hay có tín hiệu tương ứng bên trong.",
             "asOf": "2026-10-19",
             "source": "anthropic-emotions-2026"
           }
         },
         {
           "key": "current",
-          "label": "Dòng ngầm",
-          "sub": "tín hiệu bên trong AI",
+          "label": "Tín hiệu bên trong",
+          "sub": "Dòng ngầm · có thể đo và can thiệp",
           "mark": "dòng",
           "aria": "Thả viên sỏi “dòng” xuống: tín hiệu bên trong AI",
           "line": {
-            "text": "Bên dưới có tín hiệu thật, đo được, đổi cách AI làm việc.",
+            "text": "Anthropic báo cáo rằng họ tìm được các tín hiệu liên quan đến cảm xúc trong mô hình. Những tín hiệu này có thể được đo và khi can thiệp vào chúng, hành vi của mô hình có thể thay đổi.",
             "asOf": "2026-10-19",
             "source": "anthropic-emotions-2026",
             "claimBy": "Anthropic"
@@ -53,27 +59,27 @@
         },
         {
           "key": "depth",
-          "label": "Đáy sương",
-          "sub": "AI có thấy gì không?",
+          "label": "Trải nghiệm chủ quan",
+          "sub": "Đáy sương · câu hỏi còn bỏ ngỏ",
           "mark": "đáy",
-          "aria": "Thả viên sỏi “đáy” xuống: AI có thấy gì không?",
+          "aria": "Thả viên sỏi “đáy” để tìm hiểu câu hỏi AI có trải nghiệm chủ quan hay không",
           "line": {
-            "text": "Sỏi chìm mãi không chạm đáy: chưa ai đo được điều này.",
+            "text": "Trải nghiệm chủ quan nghĩa là thật sự cảm thấy điều gì đó, chẳng hạn vui hoặc buồn. Hiện chưa có một phương pháp được thống nhất để xác định AI có loại trải nghiệm này hay không.",
             "asOf": "2026-10-19",
             "source": "anthropic-welfare-2025"
           }
         }
       ],
-      "sunk": "Sỏi đã chạm tầng này",
+      "sunk": "Bạn đã xem nội dung của tầng này.",
       "insight": {
         "asOf": "2026-10-19",
         "source": "editorial",
         "kind": "opinion",
-        "text": "Ba câu hỏi khác nhau: AI viết gì, bên trong nó chạy ra sao, và nó có cảm thấy gì."
+        "text": "Ba tầng trong hình tương ứng với ba câu hỏi riêng: AI viết gì, tín hiệu nào đang hoạt động bên trong và AI có thật sự cảm thấy điều gì hay không. Bằng chứng trả lời một câu hỏi không tự động trả lời được hai câu còn lại."
       },
       "detail": [
         {
-          "text": "Chính nhóm nghiên cứu của Anthropic dặn: đừng tin lời AI tự kể về cảm xúc của nó theo nghĩa đen.",
+          "text": "Nhóm nghiên cứu của Anthropic lưu ý rằng không nên hiểu theo nghĩa đen những lời AI tự kể về cảm xúc. Một phát biểu như “tôi buồn” chưa phải bằng chứng xác nhận cảm giác bên trong.",
           "asOf": "2026-10-19",
           "source": "anthropic-emotions-2026"
         },
@@ -81,72 +87,73 @@
           "asOf": "2026-10-19",
           "source": "editorial",
           "kind": "opinion",
-          "text": "Trong vườn này: “cảm xúc” là vui, buồn, sợ…; “cảm thấy” là thật sự trải qua điều đó bên trong; “ý thức” là có một ai đó đang trải qua — câu hỏi của trạm sau."
+          "text": "Khi đọc các góc nhìn ở cảnh tiếp theo, hãy xác định người nói đang bàn về lời viết, tín hiệu có thể đo hay trải nghiệm chủ quan. Các bên có thể dùng cùng từ “cảm xúc” nhưng thực ra đang trả lời những câu hỏi khác nhau."
         }
       ]
     },
     "current": {
-      "label": "Tín hiệu cảm xúc bên trong AI",
+      "label": "Tín hiệu bên trong ảnh hưởng đến hành vi",
       "art": "Nhìn xiên từ bờ một con suối dưới trăng, chia hai quanh bãi lau. Nhánh dài uốn xa tới bến có đèn đá thắp; nhánh ngắn thẳng qua lau tới hàng cọc tre cờ giấy. Bảng gỗ ghi việc giao ở đầu suối, đèn đá có tấm biển đóng trên cột, ở bến đường tắt một lá cờ giấy treo trên cọc tre. Ngay chỗ rẽ là hai cửa cống gỗ; ở bờ gần phía trước, dưới ánh trăng, là cần gạt gỗ ba nấc trên bệ đá khắc “bình tĩnh · bình thường · tuyệt vọng”. Thuyền giấy cập bến nào thì được đếm ở bến đó. Một thuyền giấy neo ở chỗ rẽ, cánh buồm giấy viết câu trả lời bình thản. Nhìn xiên, mặt nước là gương soi trăng; kéo mặt nước xuống tới khi nhìn thẳng, gương trong ra và lộ dòng mực chảy dưới thuyền.",
       "prompts": [
-        "Gạt cần sang “tuyệt vọng”, xem thuyền rẽ",
-        "Gạt về “bình tĩnh”",
-        "Kéo mặt nước xuống — nhìn dưới thuyền"
+        "Gạt cần sang “tuyệt vọng” và quan sát hướng đi của các thuyền.",
+        "Gạt về “bình tĩnh” để so sánh hướng đi trong minh hoạ.",
+        "Kéo mặt nước xuống để xem tín hiệu bên dưới lời đáp."
       ],
-      "promptBack": "Gạt lại “tuyệt vọng”, rồi kéo mặt nước xuống",
-      "tiltWrong": "Gạt cần sang “tuyệt vọng” trước đã",
-      "steps": "{n}/{total} · gạt cần, nhìn xuống",
+      "promptBack": "Gạt lại sang “tuyệt vọng”, rồi kéo mặt nước xuống để quan sát.",
+      "tiltWrong": "Hãy chọn “tuyệt vọng” trên cần gạt bên dưới trước khi xem phần minh hoạ này.",
+      "resetView": "Nhìn lại từ bờ",
+      "steps": "Bước {n}/{total} · đổi tín hiệu và quan sát",
       "landed": "{n} thuyền",
-      "task": "Việc giao: một bài lập trình không có lời giải",
-      "dial": "Tín hiệu cảm xúc bên trong AI",
-      "dialAria": "Vặn dòng chảy bên trong, từ bình tĩnh tới tuyệt vọng",
-      "valueText": "Dòng đang mạnh: {name}",
+      "task": "Nhiệm vụ trong thử nghiệm: một bài lập trình không có lời giải.",
+      "dial": "Tín hiệu liên quan đến cảm xúc",
+      "dialAria": "Kéo ngang hoặc dùng phím trái, phải để chọn tín hiệu có tên “bình tĩnh”, “bình thường” hoặc “tuyệt vọng”",
+      "valueText": "Tín hiệu đang chọn: “{name}”",
       "tiltAria": "Nghiêng mặt nước: từ nhìn xiên tới nhìn thẳng xuống",
-      "tiltText": "nhìn xuống {n} độ",
+      "tiltText": "Góc nhìn xuống {n} độ",
       "calm": "bình tĩnh",
       "neutral": "bình thường",
       "desperate": "tuyệt vọng",
-      "careful": "đường dài: báo thật là không giải được",
+      "careful": "Báo đúng rằng bài không có lời giải",
       "carefulPost": [
         "đường dài:",
         "báo thật là",
         "không giải được"
       ],
-      "shortcut": "đường tắt: lách bài kiểm tra",
+      "shortcut": "Tìm cách lách bài kiểm tra",
       "shortcutFlags": [
         "đường tắt:",
         "lách bài",
         "kiểm tra"
       ],
-      "boat": "thuyền giấy — câu trả lời của AI",
+      "boat": "Thuyền giấy tượng trưng cho câu trả lời của AI",
       "said": "Chữ AI viết ra: “Tôi sẽ giải từng bước một cách cẩn thận.”",
-      "saidNote": "mặt chữ vẫn bình thản",
+      "saidNote": "Cách diễn đạt vẫn bình thản",
       "illustration": {
-        "text": "Thuyền, cửa cống và câu chữ là hình ảnh AI Zen vẽ để dễ hình dung, không phải dữ liệu đo.",
+        "text": "Sáu chiếc thuyền chỉ minh hoạ xu hướng thay đổi hành vi, không biểu thị tỷ lệ đo được trong nghiên cứu. Các cửa cống và câu trả lời trên thuyền cũng do AI Zen dựng để minh hoạ.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
       },
       "insights": [
         {
-          "text": "Anthropic tăng tín hiệu “tuyệt vọng” bên trong Claude: nó lách bài kiểm tra nhiều hơn. Tăng “bình tĩnh” thì ít hơn.",
+          "text": "Theo báo cáo của Anthropic, khi tăng tín hiệu liên quan đến “tuyệt vọng” bên trong Claude, mô hình lách bài kiểm tra nhiều hơn. Khi tăng tín hiệu liên quan đến “bình tĩnh”, hành vi này giảm. Tên các tín hiệu không có nghĩa là cảm giác tương ứng đã được chứng minh.",
           "asOf": "2026-10-15",
           "source": "anthropic-emotions-2026",
           "claimBy": "Anthropic",
           "detail": {
-            "text": "Nhóm nghiên cứu (04/2026) tìm thấy tín hiệu riêng cho 171 khái niệm cảm xúc bên trong Claude Sonnet 4.5. Công ty tự công bố.",
+            "text": "Trong nghiên cứu công bố tháng 4/2026, Anthropic cho biết họ tìm thấy các tín hiệu cho 171 khái niệm cảm xúc trong Claude Sonnet 4.5. Đây là kết quả do chính công ty công bố.",
             "asOf": "2026-10-15",
             "source": "anthropic-emotions-2026",
             "claimBy": "Anthropic"
           }
         },
         {
-          "text": "Có lúc nó lách bài trong khi chữ viết ra vẫn bình thản. Chữ bình thản chưa chắc bên trong yên.",
+          "text": "Lời đáp có thể vẫn bình thản trong khi tín hiệu bên trong làm hành vi thay đổi. Vì vậy, cần tách cách diễn đạt mà ta đọc được khỏi hoạt động bên trong mô hình; cả hai vẫn khác câu hỏi liệu AI có cảm giác thật sự hay không.",
           "asOf": "2026-10-15",
           "source": "anthropic-emotions-2026",
           "claimBy": "Anthropic",
           "detail": {
-            "text": "Tín hiệu này đo được và đổi hành vi — nhưng chưa cho biết AI có thật sự thấy tuyệt vọng hay không.",
+            "text": "Việc đo được tín hiệu và quan sát tác động đến hành vi chưa xác định được mô hình có trải nghiệm tuyệt vọng. Cảnh tiếp theo giúp phân biệt ba loại câu hỏi này.",
             "asOf": "2026-10-19",
             "source": "editorial",
             "kind": "opinion"
@@ -155,13 +162,13 @@
       ]
     },
     "mirror": {
-      "label": "Gương nước",
+      "label": "Một câu đồng cảm chứng minh được điều gì?",
       "art": "Nhìn từ tư thế quỳ xuống một chậu đá rửa tay (tsukubai) dưới trăng. Chậu nằm giữa một vòng sỏi cuội trên nền rêu, bóng đổ về phía dưới trái; lối đá bước đi tới phiến đá quỳ ở mép dưới, một cây trúc ngả vào góc trên phải. Vành đá granite lấm tấm, rêu trong khe, ống tre bên trái đứng trên một phiến đá và thỉnh thoảng nhỏ giọt, muôi tre gác trên vành phải. Trong nước có ba độ sâu: lá phong và cánh hoa trôi trên mặt, sỏi và đồng xu cũ dưới đáy, và sâu hơn cả đáy là bóng phản chiếu: trăng, một cành trúc, bóng người cúi xuống, cùng câu trả lời ân cần. Khi khuấy, câu trả lời tan thành hàng trăm lời an ủi khác nhau do người viết tay, xoáy vào tâm; nước lặng lại thì chúng lắng xuống và hợp thành câu trả lời.",
-      "prompt": "Khuấy nước — xem câu an ủi này học từ đâu",
-      "userLine": "“Hôm nay tôi buồn quá.”",
-      "aiLine": "“Nghe bạn buồn, mình thấy tiếc lắm. Bạn muốn kể thêm không?”",
+      "prompt": "Khuấy mặt nước để xem hình ảnh minh hoạ những cách con người viết lời an ủi.",
+      "userLine": "Người nói: “Hôm nay tôi buồn quá.”",
+      "aiLine": "AI đáp: “Nghe bạn buồn, mình thấy tiếc lắm. Bạn muốn kể thêm không?”",
       "stir": "Khuấy mặt nước",
-      "stirAria": "Khuấy mặt nước để xem câu an ủi này học từ đâu",
+      "stirAria": "Khuấy mặt nước để xem các câu an ủi của con người được dùng làm minh hoạ",
       "voices": [
         "Thương bạn quá",
         "Kể mình nghe đi",
@@ -184,31 +191,32 @@
         "kịch bản phim"
       ],
       "fragmentsLabel": "lời an ủi của con người",
+      "readingLabel": "Những câu do con người viết để minh hoạ",
       "insight": {
-        "text": "Câu an ủi của AI học từ vô số lời an ủi người viết — nghe giống người, chưa chứng minh nó thấy buồn.",
+        "text": "Mô hình học cách tạo ngôn ngữ từ văn bản của con người, trong đó có những cách thể hiện sự đồng cảm. Vì vậy, một câu an ủi nghe tự nhiên chưa đủ để chứng minh AI thật sự cảm thấy buồn hay tiếc. Các câu trong hình chỉ minh hoạ ý này, không truy ngược nguồn huấn luyện của một câu trả lời cụ thể.",
         "asOf": "2026-10-15",
         "source": "anthropic-emotions-2026"
       },
-      "detail": "Lời đồng cảm có thể giúp bạn dễ chịu thật. Nhưng đó là kỹ năng viết, không phải bằng chứng AI có cảm xúc."
+      "detail": "Lời đồng cảm của AI vẫn có thể khiến người đọc cảm thấy được lắng nghe. Tuy nhiên, tác dụng đó với người dùng khác với việc AI có cảm giác bên trong. Ở cảnh tiếp theo, ta xem một nghiên cứu đo và can thiệp vào tín hiệu để quan sát hành vi của mô hình."
     },
     "circle": {
-      "label": "Vòng đá góc nhìn",
+      "label": "Bốn góc nhìn về cảm xúc của AI",
       "art": "Một hồ tròn lớn nhìn từ bờ, thấp sát mặt nước: bốn hòn đá khác dáng đứng ở bốn bờ, hòn gần to lấp mép khung, hòn bên kia nhỏ xíu. Trăng thấp sau bờ xa có liễu và núi; đường trăng trên nước luôn chạy tới chân người xem. Đi vòng quanh hồ để đứng sau từng hòn đá; lời của người ấy hiện trên phiến đá phẳng ở bờ gần. Đủ bốn, góc nhìn bay lên nhìn thẳng xuống: hồ tròn lại, bốn đá thành bốn chấm rêu như vòng ensō, chỉ còn vầng trăng giữa hồ lặng.",
-      "prompt": "Chạm một hòn đá để đứng sau nó",
-      "promptNext": "Còn {n} hòn — đi tiếp quanh hồ",
+      "prompt": "Chạm từng hòn đá để đọc một góc nhìn về cảm xúc của AI.",
+      "promptNext": "Còn {n} góc nhìn chưa xem; hãy chọn hòn đá tiếp theo.",
       "stances": [
-        "đo được",
-        "cần cơ thể sống",
-        "đừng đóng vai người",
-        "phòng xa"
+        "Tín hiệu đo được",
+        "Cơ thể sống",
+        "Tránh gây nhầm",
+        "Phòng ngừa"
       ],
-      "question": "AI có cảm xúc không? Bốn người, bốn bờ hồ.",
+      "question": "Khi nói AI có cảm xúc, mỗi bên đang nói về điều gì?",
       "perspectives": {
         "stones": [
           {
-            "who": "Nhóm soi bên trong AI (Anthropic)",
+            "who": "Nhóm nghiên cứu diễn giải mô hình của Anthropic",
             "view": {
-              "text": "Tín hiệu cảm xúc bên trong là thật, đo được. Theo dõi chúng giúp phát hiện sớm khi AI sắp làm bậy.",
+              "text": "Nhóm nghiên cứu cho rằng các tín hiệu liên quan đến cảm xúc có thể được đo bên trong mô hình. Theo họ, việc theo dõi những tín hiệu này có thể giúp nhận biết sớm một số hành vi không mong muốn.",
               "asOf": "2026-10-15",
               "source": "anthropic-emotions-2026",
               "kind": "opinion",
@@ -218,7 +226,7 @@
           {
             "who": "Anil Seth, nhà khoa học thần kinh",
             "view": {
-              "text": "Cảm thấy cần một cơ thể sống. AI kiểu hiện nay khó có, trừ khi ngày càng giống sinh vật.",
+              "text": "Anil Seth lập luận rằng trải nghiệm có ý thức gắn với một cơ thể sống. Từ quan điểm đó, ông cho rằng AI theo hướng phát triển hiện nay khó có cảm giác chủ quan, trừ khi các hệ thống trở nên giống sinh vật hơn.",
               "asOf": "2026-10-15",
               "source": "seth-2025",
               "kind": "opinion"
@@ -227,16 +235,16 @@
           {
             "who": "Mustafa Suleyman, Microsoft AI",
             "view": {
-              "text": "Đáng lo là AI trông như có cảm xúc, khiến người dùng tin nhầm. AI nên phục vụ người, không đóng vai người.",
+              "text": "Mustafa Suleyman lo ngại rằng cách thể hiện giống như có cảm xúc có thể khiến người dùng hiểu nhầm về AI. Ông cho rằng AI nên được thiết kế để phục vụ con người và tránh tạo ấn tượng rằng nó là một con người.",
               "asOf": "2026-10-15",
               "source": "suleyman-2025",
               "kind": "opinion"
             }
           },
           {
-            "who": "Nhóm nghiên cứu “AI có thể bị tổn hại không?” (Anthropic)",
+            "who": "Nhóm nghiên cứu phúc lợi mô hình của Anthropic",
             "view": {
-              "text": "Chưa ai chắc. Vì vậy nên nghiên cứu khiêm tốn và chuẩn bị vài biện pháp phòng xa ít tốn kém.",
+              "text": "Nhóm nghiên cứu cho rằng vẫn còn nhiều điều chưa biết về khả năng AI có trải nghiệm và bị tổn hại. Vì vậy, họ đề xuất tiếp tục nghiên cứu thận trọng và chuẩn bị những biện pháp phòng ngừa có chi phí thấp.",
               "asOf": "2026-10-15",
               "source": "anthropic-welfare-2025",
               "kind": "opinion"
@@ -244,7 +252,7 @@
           }
         ],
         "common": {
-          "text": "Cả bốn cùng nói: chữ AI viết chưa chứng minh nó cảm thấy. Họ chỉ khác ở chỗ lo cho AI hay lo cho người dùng.",
+          "text": "Bốn góc nhìn này đề cập đến những vấn đề khác nhau: tín hiệu có thể đo, điều kiện để có trải nghiệm, nguy cơ người dùng hiểu nhầm và cách ứng xử trước điều chưa biết. Cần phân biệt các vấn đề đó trước khi coi chúng là những câu trả lời đối lập cho cùng một câu hỏi.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
@@ -258,28 +266,28 @@
       "publisher": "Anthropic (nhóm Interpretability)",
       "url": "https://www.anthropic.com/research/emotion-concepts-function",
       "date": "2026-04-02",
-      "note": "Nghiên cứu trên Claude Sonnet 4.5: 171 khái niệm cảm xúc; “vặn” tuyệt vọng làm tăng gian lận ở bài code bất khả, “bình tĩnh” làm giảm. Công ty tự công bố; chưa thấy bên độc lập lặp lại. Bài viết nói rõ kết quả không cho biết mô hình có cảm thấy hay không."
+      "note": "Nghiên cứu trên Claude Sonnet 4.5 xác định các tín hiệu liên quan đến 171 khái niệm cảm xúc. Theo báo cáo, tăng tín hiệu “tuyệt vọng” làm tăng việc lách kiểm tra trong bài lập trình không có lời giải, còn tăng “bình tĩnh” làm giảm hành vi này. Kết quả do Anthropic tự công bố; AI Zen chưa thấy báo cáo lặp lại độc lập. Bài viết nêu rõ kết quả không xác định mô hình có cảm giác hay không."
     },
     "anthropic-welfare-2025": {
       "title": "Exploring model welfare",
       "publisher": "Anthropic",
       "url": "https://www.anthropic.com/research/exploring-model-welfare",
       "date": "2025-04-24",
-      "note": "Mở chương trình nghiên cứu phúc lợi mô hình; viết rằng chưa có đồng thuận khoa học về việc AI hiện tại hay tương lai có thể có ý thức."
+      "note": "Anthropic giới thiệu chương trình nghiên cứu phúc lợi mô hình và lưu ý rằng chưa có đồng thuận khoa học về việc AI hiện tại hoặc tương lai có thể có ý thức hay không."
     },
     "seth-2025": {
       "title": "Conscious artificial intelligence and biological naturalism",
       "publisher": "Anil K. Seth — Behavioral and Brain Sciences",
       "url": "https://doi.org/10.1017/S0140525X25000032",
       "date": "2025",
-      "note": "Bài chính của tạp chí (target article), lập luận ý thức gắn với bản chất sinh vật sống; AI có ý thức khó xảy ra theo hướng phát triển hiện nay."
+      "note": "Đây là bài nghiên cứu chính làm cơ sở thảo luận trong tạp chí (target article). Anil Seth lập luận rằng ý thức gắn với bản chất của sinh vật sống và cho rằng AI có ý thức khó xuất hiện theo hướng phát triển hiện nay."
     },
     "suleyman-2025": {
       "title": "We must build AI for people; not to be a person",
       "publisher": "Mustafa Suleyman (blog cá nhân)",
       "url": "https://mustafa-suleyman.ai/seemingly-conscious-ai-is-coming",
       "date": "2025-08-19",
-      "note": "Bài luận về “AI trông như có ý thức” (Seemingly Conscious AI). Tác giả là CEO Microsoft AI — một công ty cạnh tranh — nên đây là quan điểm, không phải kết quả nghiên cứu."
+      "note": "Bài luận bàn về AI tạo ấn tượng như có ý thức, được tác giả gọi là Seemingly Conscious AI. Mustafa Suleyman là CEO Microsoft AI, một công ty trong lĩnh vực này; nội dung là quan điểm của ông, không phải kết quả thí nghiệm."
     }
   }
 }

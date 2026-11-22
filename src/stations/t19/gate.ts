@@ -212,7 +212,7 @@ export function gateScene(ctx: SceneCtx) {
   const tagDotAt = V.map(() => h('span', { class: 't19g-tag-dot', 'aria-hidden': 'true' }))
   const tags = V.map((v, i) => {
     const b = h('button', { class: 't19g-tag', type: 'button', style: `--i:${i}`, 'aria-pressed': 'false', 'aria-label': fill(G.markAria, { who: v.who }) },
-      s('svg', { class: 't19g-tag-svg', viewBox: '-22 -8 44 64', 'aria-hidden': 'true' }, ...tagArt(i)), tagDotAt[i])
+      s('svg', { class: 't19g-tag-svg', viewBox: '-22 -8 44 64', 'aria-hidden': 'true' }, ...tagArt(i)), tagDotAt[i], h('span', { class: 't19g-tag-name' }, G.voiceLabels[i]))
     b.disabled = true
     b.addEventListener('click', () => hear(i))
     return b
@@ -472,7 +472,7 @@ export function gateScene(ctx: SceneCtx) {
     const right = postsL.filter((p) => p.x > gpR + pw)
     const railAt = (x: number) => railY(right.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a)), 0.72)
     const tagPts: Pt[] = tall || !right.length
-      ? [-0.28, 0, 0.28].map((k) => [gx + GW * k, gy - DH * 0.48 + bh * 0.3] as Pt)
+      ? [-0.27, 0, 0.27].map((k) => [gx + W * k, gy - DH * 0.48 + bh * 0.3] as Pt)
       : [0.2, 0.42, 0.64].map((k) => { const x = gpR + pw * 2 + (W - gpR) * k; return [x, railAt(x)] as Pt })
     tagPts.forEach(([x, y], i) => Object.assign(tags[i].style, { left: `${f1(x - tw / 2)}px`, top: `${f1(y - th / 8)}px`, width: `${f1(tw)}px`, height: `${f1(th)}px` }))
     // the count is carved on the clear gravel under the tags, as the first line over the words (never over the fence)
@@ -809,8 +809,7 @@ export function gateScene(ctx: SceneCtx) {
     if (heard.size < V.length) return
     // the last words stay a moment, then give way to the shared line (one block of words at a time)
     finT = window.setTimeout(() => {
-      voice.classList.remove('in')
-      tags.forEach((b) => b.classList.remove('on'))
+      // Keep the last voice readable; completion must not take it away on a timer.
       ctx.insight(G.insight as Fact, G.detail as Detail)
       ctx.chime('ok')
     }, low || ctx.reduced ? 2400 : 3200)

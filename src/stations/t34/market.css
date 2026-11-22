@@ -31,8 +31,8 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   overflow: clip;
 }
 .t34m-layer,
@@ -263,8 +263,19 @@
 .t34m-stall.open .t34m-what {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), 74% 100%, 46% calc(100% - 3px), 18% 100%, 0 calc(100% - 2px));
 }
-.t34m-stall.open {
-  z-index: 4 !important;
+/* above the near layer (z 4: the bow, its lamp post and the warning board) so the open cloth reads whole */
+.t34m-stall.open,
+.t34m-stall:has(> .t34m-target:focus-visible) {
+  z-index: 5 !important;
+}
+/* the stall's own claim is written on the cloth (phone): its mark and source take a tap though the stall lets taps through */
+.t34m-what .src {
+  pointer-events: auto;
+}
+/* phone: while a band hangs open, the price-warning board at the bow steps aside instead of covering the cloth */
+.t34m:not(.wide):has(.t34m-stall.open, .t34m-target:focus-visible) .t34m-vol {
+  opacity: 0;
+  visibility: hidden;
 }
 .t34m-what .fact {
   margin: 6px 0 0;

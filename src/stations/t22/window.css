@@ -226,3 +226,7 @@
 
 /* the seal's way along the scroll: the scroll itself is the track; only its three words stay (no drawn groove + ticks) */
 .scene-art:has(.p2t.g8w3) .p2g-track { display: none; }
+
+.g8w3-decode summary { min-height: 32px; cursor: pointer; color: var(--ink-2); font: 500 .9rem/1.5 var(--sans); }
+.g8w3-decode > p { margin: 8px 0 0; }
+.g8w3-visual .g8w3-seal span { transform: translateX(var(--label-shift, 0px)); }

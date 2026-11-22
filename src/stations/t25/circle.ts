@@ -90,6 +90,8 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
   root.classList.add('t25o')
   const stones = [...root.querySelectorAll<HTMLButtonElement>('.p2c-stone')]
   const n = stones.length
+  const choices = stones.map((stone, k) => h('button', { type: 'button', 'aria-pressed': 'false', onClick: () => api.pick(k) }, stone.getAttribute('aria-label')!))
+  root.append(h('div', { class: 't25o-choices', role: 'group', 'aria-label': S.label }, ...choices))
   const back = s('svg', { class: 't25o-back', 'aria-hidden': 'true' })
   const strip = s('g', { class: 't25o-strip' })
   const ground = s('svg', { class: 't25o-ground', 'aria-hidden': 'true' }) // turns with the walk
@@ -175,7 +177,7 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
   let drag: { x: number; phi: number; id: number; moved: boolean } | null = null
   let swallow = false
   root.addEventListener('pointerdown', (e) => {
-    if ((e.target as Element).closest('.p2c-body-text, a, .fact-mark, button.mark, .insight')) return
+    if ((e.target as Element).closest('.t25o-choices, .p2c-body-text, a, .fact-mark, button.mark, .insight')) return
     drag = { x: e.clientX, phi: goal, id: e.pointerId, moved: false }
   })
   root.addEventListener('pointermove', (e) => {
@@ -430,6 +432,7 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
   return {
     hear(k: number) {
       walkTo(k)
+      choices.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)))
     },
     all() {
       walk?.done()
@@ -457,6 +460,7 @@ const def = perspectiveCircle(S.perspectives as Perspectives, {
   label: S.label,
   prompt: S.prompt,
   question: S.question,
+  name: (k, i) => `${k + 1}. ${S.stances[i]}`,
   stage: (host, api) => {
     current = stage(currentCtx!, host, api)
     return () => {

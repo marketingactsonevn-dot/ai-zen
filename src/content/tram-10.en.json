@@ -9,9 +9,9 @@
       "voicesLabel": "Voices",
       "readAs": "Read the sentence in the voice: {name}",
       "voices": [
-        "Deep & warm",
-        "Clear & bright",
-        "Whisper"
+        "Warm & slow",
+        "Bright & brisk",
+        "Natural"
       ],
       "langLabel": "Language of the sentence",
       "langs": [
@@ -26,15 +26,16 @@
           "text": "The morning mist is gone, come have some tea."
         }
       ],
-      "same": "Same voice, different language",
+      "same": "Two synthetic voices read the same sentence in their respective languages.",
       "brand": {
-        "text": "Example AI voice tool: ElevenLabs",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "TTS product examples include Eleven v4 and Eleven v4 Turbo from ElevenLabs.",
+        "asOf": "2026-11-21",
+        "source": "catalog-elevenlabs0",
+        "kind": "fact"
       },
       "insight": "Text-to-speech is AI reading text aloud: it learns how real people pause and stress words, so it sounds natural.",
       "detail": "You can pick the voice, emotion and speed. Always listen before using it: AI may misread names and numbers.",
-      "dubInsight": "AI dubbing: the same voice, speaking another language.",
+      "dubInsight": "Listen to the same meaning in another language. Dubbing requires checking both the translation and the delivery.",
       "dubDetail": "Ask a fluent speaker to check it: AI can get the meaning wrong, especially jokes and idioms."
     },
     "consent": {
@@ -83,18 +84,20 @@
       "melody": "melody",
       "harmony": "harmony",
       "brand": {
-        "text": "Example AI music tool: Suno",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Music generation examples include Suno v6, v6-wild and v6-mini.",
+        "asOf": "2026-11-21",
+        "source": "catalog-suno0",
+        "kind": "fact"
       },
       "insight": "Describe it in words — genre, mood, instruments — and AI writes the melody, harmony, sometimes even lyrics.",
       "detail": "Each run usually gives a different track. Listen to a few, pick the one you like, then sharpen your description.",
       "mark": "©",
       "rightsInsight": "AI music learns from real music, so there are copyright disputes. Using it for business? Read the terms carefully.",
       "rightsDetail": {
-        "text": "In 2024, major record labels sued Suno, alleging it used copyrighted music to train its AI.",
-        "asOf": "2026-10-12",
-        "source": "riaa-suno-2024"
+        "text": "Record labels sued Suno in 2024. On November 25, 2025, Warner Music Group and Suno announced a licensing partnership and settled their dispute. Check the rights for the recording, composition and plan before release.",
+        "asOf": "2026-11-21",
+        "source": "t10-wmg-suno",
+        "kind": "fact"
       }
     }
   },
@@ -121,8 +124,13 @@
     "riaa-suno-2024": {
       "title": "Record Companies Bring Landmark Cases for Responsible AI Against Suno and Udio in Boston and New York Federal Courts, Respectively",
       "publisher": "RIAA (Recording Industry Association of America)",
-      "date": "2024-06-24",
-      "note": "Filed by Sony Music, Universal Music and Warner Records. These are allegations in a lawsuit, not a court ruling. Update (needs checking): Warner Music settled with Suno (Nov 2025); Universal and Sony were still pursuing the case per mid-2026 reports."
+      "date": "2024-06-24"
+    },
+    "t10-wmg-suno": {
+      "title": "Warner Music Group and Suno announce a partnership",
+      "publisher": "Warner Music Group",
+      "url": "https://www.wmg.com/news/warner-music-group-and-suno-forge-groundbreaking-partnership",
+      "date": "2025-11-25"
     }
   }
 }

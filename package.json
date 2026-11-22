@@ -9,8 +9,11 @@
     "build": "tsc --noEmit && vite build && LOCALE=en vite build --outDir dist/en",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
+    "preview:offline": "node scripts/package-preview.mjs",
     "logos:simple-icons": "node scripts/fetch-logos.mjs",
-    "deploy": "npm run build && sh scripts/deploy.sh"
+    "deploy": "npm run build && sh scripts/deploy.sh",
+    "check:content": "node scripts/check-content.mjs",
+    "qa": "node scripts/audit-app.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0",

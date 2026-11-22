@@ -4,8 +4,8 @@
    the paper inside the gutter, the moon is the slider ── */
 .t21r {
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: 0;
   height: 100%;
   touch-action: none;
@@ -108,8 +108,8 @@
    gutters, the times are written on the lane boards (laid on them in perspective by the script) ── */
 .t21s {
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: 0;
   height: 100%;
   touch-action: pan-y;
@@ -210,8 +210,8 @@
   --t21-ink: color-mix(in srgb, var(--wash) 88%, var(--rock-lo));
   --t21-ink-hi: color-mix(in srgb, var(--wash) 55%, var(--rock-mid));
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: 0;
   height: 100%;
   overflow: hidden;
@@ -281,9 +281,6 @@
 .t21t-tea-lamp { fill: var(--lantern); opacity: 0.75; }
 .t21t-tea-lamp.core { fill: var(--moon); opacity: 0.95; }
 .t21t-tea-moon { fill: var(--moon); opacity: 0.85; }
-.t21t-handle { stroke: var(--t21-clay); stroke-width: 7; stroke-linecap: round; }
-.t21t-lid,
-.t21t-knob { fill: var(--t21-clay); }
 .t21t-ghost { opacity: 0; transition: opacity 0.3s; }
 .t21t-ghost-cup { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .t21t-ghost-spill { fill: var(--t21-tea); opacity: 0.45; }
@@ -291,28 +288,8 @@
 .t21t-drops { fill: var(--t21-tea); opacity: 0.7; }
 /* the arm: ink wash with a shadowed underside and a paler lit band, joints dark rings round a pale hub */
 .t21t-arm-sh { opacity: 0.8; }
-.t21t-arm-hair { fill: var(--paper); opacity: 0.22; }
-.t21t-arm-hi { fill: var(--lantern); opacity: 0.22; }
-:root[data-theme='dark'] .t21t-arm-hair { fill: var(--rock-mid); opacity: 0.3; }
-.t21t-joint-sh { fill: var(--umbra); opacity: 0.32; }
-.t21t-joint { fill: color-mix(in srgb, var(--t21-ink) 80%, var(--rock-lo)); stroke: var(--umbra); stroke-width: 4; }
-.t21t-hub { fill: var(--rock-mid); opacity: 0.85; }
-.t21t-finger { fill: var(--t21-ink); }
-.t21t-echo { opacity: 0; pointer-events: none; }
-.t21t.still.lit .t21t-echo { opacity: 0.22; transform: translate(3px, 2px); }
-.t21t-body { fill: var(--t21-ink); }
-.t21t-bracket { fill: var(--t21-ink); }
-.t21t-head-halo { opacity: 0; transition: opacity 0.25s; }
-.t21t-head-body { fill: color-mix(in srgb, var(--paper-2) 80%, var(--lantern) 8%); stroke: var(--t21-ink); stroke-width: 1.4; transition: fill 0.25s; }
-:root[data-theme='dark'] .t21t-head-body { fill: var(--stone-3); }
-.t21t-head-glow { opacity: 0; transition: opacity 0.25s; }
-.t21t-head-rib { fill: none; stroke: var(--t21-ink); stroke-width: 0.9; opacity: 0.4; }
-.t21t-head-cap { fill: var(--t21-ink); }
-.t21t-lens { fill: var(--t21-ink); opacity: 0.18; transition: fill 0.25s, opacity 0.25s; }
-.t21t.lit .t21t-head-halo,
-.t21t.lit .t21t-head-glow { opacity: 1; }
-.t21t.lit .t21t-head-body { fill: color-mix(in srgb, var(--lantern) 55%, var(--card)); }
-.t21t.lit .t21t-lens { fill: var(--moon); opacity: 0.75; }
+.t21t-head-halo { opacity:0; transition:opacity .25s; }
+.t21t.lit .t21t-head-halo { opacity:1; }
 .t21t-roll { fill: var(--card); stroke: var(--ink-3); stroke-width: 0.8; }
 :root[data-theme='dark'] .t21t-roll { fill: var(--ink-2); stroke: var(--umbra); }
 .t21t-basket { fill: color-mix(in srgb, var(--lantern) 40%, var(--rock-mid)); }
@@ -460,8 +437,8 @@
 .t21c-front {
   position: absolute;
   top: 0;
-  left: calc(-1 * var(--gutter));
-  width: calc(100% + 2 * var(--gutter));
+  left: 0px;
+  width: 100%;
   height: 100%;
   max-width: none;
   overflow: visible;
@@ -539,29 +516,112 @@
 :root[data-theme='dark'] .t21c .p2c-ring { stroke: var(--moon); opacity: 0; }
 :root[data-theme='dark'] .t21c .p2c-stone[data-heard] .p2c-ring { opacity: 0.3; }
 /* the words: written on the water in front of the stones, with their reflection */
-.t21c .p2c-card {
-  left: 50% !important;
-  top: auto !important;
-  transform: translateX(-50%) !important;
-  width: min(34rem, 86%) !important;
-  max-height: none !important;
-  overflow: visible;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  text-align: center;
-  z-index: 6000;
-  -webkit-box-reflect: below 0 linear-gradient(transparent 74%, rgba(0, 0, 0, 0.2));
-}
-.t21c.wide .p2c-card { bottom: 4% !important; width: min(31rem, 40%) !important; }
-.t21c:not(.wide) .p2c-card { bottom: 7% !important; width: 92% !important; }
-.t21c .p2c-who,
-.t21c .p2c-view,
-.t21c .p2c-count { text-shadow: 0 0 6px var(--paper), 0 0 12px var(--paper); }
-:root[data-theme='dark'] .t21c :is(.p2c-who, .p2c-view, .p2c-count) { text-shadow: 0 0 6px var(--water), 0 0 12px var(--water); }
-.t21c .p2c-count { justify-content: center; }
-.t21c .p2c-who { justify-items: center; }
-/* the folded card handed once the strings are shown (low left of the art) */
-.t21s-card { position: absolute; z-index: 4; left: calc(var(--gutter, 0px) + 8px); bottom: 8px; }
+.t21c-choice { position: absolute; left: 50%; top: 100%; translate: -50% 3px; white-space: nowrap; color: var(--ink); font: 500 0.875rem/1.3 var(--sans); text-shadow: 0 0 5px var(--paper); }
+.t21c-menu { display: none; }
+.t21c:not(.wide) .t21c-menu { position: absolute; z-index: 5; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; top: 10px; left: 16px; right: 16px; }
+.t21c-menu button { min-height: 44px; padding: 5px 8px; color: var(--ink); border: 1px solid var(--ink-3); border-radius: 3px; background: color-mix(in srgb, var(--paper) 90%, transparent); font: 400 0.875rem/1.35 var(--sans); }
+.t21c:not(.wide) .t21c-choice { display: none; }
+.t21t.port .t21t-data { width: 82%; }
+.t21t.port .t21t-datum, .t21t.port .t21t-common { font-size: 1rem; line-height: 1.45; }
+.t21t-data { padding: 8px; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+/* A folded note at the verge; opening keeps its natural content height. */
+.t21s-card { position: absolute; z-index: 4; left: calc(var(--gutter, 0px) + 8px); bottom: 8px; width: min(38rem, calc(100% - 2 * var(--gutter, 0px) - 16px)); cursor: auto; user-select: text; }
+.t21s-card:has(.p2k-fold.open) { z-index: 8; }
+.t21s-card .p2k-panel { max-height: var(--t21s-card-room); overscroll-behavior: contain; scrollbar-width: thin; }
+.t21s-card .p2k-slip-title { white-space: normal; }
+/* A small ink seal pauses the demonstration; revealing the strings belongs to the painted controller. */
+.t21s-pause { position: absolute; right: calc(var(--gutter, 0px) + 14px); top: 14px; z-index: 6; width: 44px; height: 44px; padding: 11px; border: 1px solid color-mix(in srgb, var(--ink-3) 45%, transparent); border-radius: 48% 44% 46% 42%; background: color-mix(in srgb, var(--paper) 32%, transparent); color: var(--ink-2); cursor: pointer; }
+.t21s-pause svg { width: 100%; height: 100%; fill: currentColor; }
+.t21s-pause:hover, .t21s-pause[aria-pressed='true'] { color: var(--vermilion); border-color: var(--vermilion); }
+.t21s-toggle { z-index: 3; }
+/* Every visible bamboo slip is a target, not just an invisible pad at its tip. */
+.t21t-slip { pointer-events: auto; width: 36px; left: calc(-18px + (var(--i) - 1) * var(--off)); touch-action: manipulation; }
+.t21t-slip::before { inset: -4px; width: auto; height: auto; translate: none; pointer-events: none; }
+.t21t-stick { pointer-events: none; }
+.t21t-object { position: absolute; margin: 0; padding: 0; border: 0; background: none; border-radius: 40%; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
+.t21t-object:focus-visible { outline: 1.5px solid var(--vermilion); outline-offset: 3px; }
+.t21t.back .t21t-object { pointer-events: none; }
+.t21t-pull { touch-action: none; z-index: 4; }
+.t21t.port .t21t-status { padding: 4px 12px; background: radial-gradient(ellipse, color-mix(in srgb, var(--paper) 75%, transparent), transparent 78%); border-radius: 0; }
+.t21t-data { background: radial-gradient(ellipse, color-mix(in srgb, var(--paper) 85%, transparent), transparent 80%); }
+
+/* On a narrow screen the pulled-back table stays above the explanation, in the same painting. */
+.t21t { cursor: auto; -webkit-mask-image: none; mask-image: none; }
+.t21t-learning { visibility: hidden; }
+.t21t.back .t21t-learning { visibility: visible; }
+.t21t-reading-hint { display: none; }
+.t21t.port .t21t-learning { position: absolute; top: 49%; bottom: 28px; left: calc(var(--gutter) + 4px); right: calc(var(--gutter) + 4px); z-index: 3; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 5px 8px 16px; background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 82%, transparent) 10%, color-mix(in srgb, var(--paper) 88%, transparent) 85%, transparent); }
+.t21t.port .t21t-data { position: static; width: 100%; padding: 0; background: none; text-align: left; }
+.t21t.port .t21t-data + .t21t-data { margin-top: 18px; }
+.t21t.port .t21t-learning :is(.t21t-datum, .t21t-common) { font-size: 1rem; line-height: 1.55; }
+.t21t.port.back .t21t-reading-hint { display: block; position: absolute; bottom: 4px; left: var(--gutter); right: var(--gutter); margin: 0; color: var(--ink-2); text-align: center; font: 400 .72rem/1.3 var(--sans); pointer-events: none; }
+.t21t.port .t21t-learning:focus-visible { outline: 1px solid var(--ink-3); outline-offset: 1px; }
+.t21t.still :is(.t21t-data, .t21t-status p, .t21t-tube, .t21t-pull) { transition: none; }
+
+.t21s-card .p2k { grid-area: 1 / 1; }
+.t21s-card .p2k-x { position: sticky; top: 10px; right: auto; grid-area: 1 / 1; align-self: start; justify-self: end; margin: 8px 38px 0 0; }
+.t21t.port.back .t21t-far { -webkit-mask-image: linear-gradient(#000 25%, transparent 56%); mask-image: linear-gradient(#000 25%, transparent 56%); }
+
+.t21r-sky { opacity: .93; }
+.t21t:not(.back) .t21t-far { opacity: .42 !important; }
+.t21t { --t21-clay-hi:#b68865;--t21-clay:#88614e;--t21-cel-hi:#c6d4c1;--t21-cel:#91aca1;--t21-cel-lo:#5e7c76; }
+.t21t-actuator { stroke:#526364; stroke-width:2.4; opacity:.87; }
+.t21t-link-body,.t21t-socket { fill:#334349; }
+.t21t-link-ceramic { fill:#adbcb3; }
+.t21t-link-glint,.t21t-glaze-line,.t21t-clay-lip { fill:none;stroke-linecap:round; }
+.t21t-link-glint { stroke:#edeee1; stroke-width:.85; }
+.t21t-link-inlay { fill:#b77351; }
+.t21t-cheek,.t21t-column { fill:#83938c; }
+.t21t-bearing { fill:#435454; }
+.t21t-pin { fill:#c8c4a9; }
+.t21t-jaw { fill:#46585a; stroke:#667774; stroke-width:.6; }
+.t21t-jaw.far { fill:#697b78; }
+.t21t-bail-outer,.t21t-bail-core,.t21t-bail-wrap { fill:none;stroke-linecap:round; }
+.t21t-bail-outer { stroke:#66543e;stroke-width:4.4; }
+.t21t-bail-core { stroke:#b09a72;stroke-width:2; }
+.t21t-bail-wrap { stroke:#554936;stroke-width:1; }
+.t21t-ceramic-lid { fill:#926850; }
+.t21t-lug { fill:#7e5b49; }
+.t21t-clay-tooth { fill:none;stroke:#dab38a;stroke-width:.65;opacity:.65; }
+.t21t-clay-lip { stroke:#c59973; stroke-width:.7; }
+.t21t-glaze-line { stroke:#68877d; stroke-width:.6; opacity:.72; }
+.t21t-statuslight { fill:#94a797; }
+.t21t.lit .t21t-statuslight { fill:#ffc274; }
+.t21t.ready .t21t-said { color:var(--ink); }
+:root[data-theme='dark'] .t21t { --t21-clay-hi:#967661;--t21-clay:#715646;--t21-cel-hi:#b3c3ae;--t21-cel:#718e83;--t21-cel-lo:#4a6260; }
+.t21t.port .t21t-slip { --len:calc((108px - var(--i)*5px)*var(--k,1)); --off:19px; --a:calc(-20deg + var(--i)*15deg); }
+
+.t21r.port .t21r-horizon { margin:0; max-width:100%; padding:2px 0 0; }
+.t21r-text { pointer-events:none; }
+.t21r-text button { pointer-events:auto; }
+.t21t-status { top:3%;left:calc(var(--gutter,0px) + 12px); text-align:left; width:min(21rem,25%); }
+.t21t.port .t21t-status { right:calc(var(--gutter,0px) + 12px); left:auto; top:8px; padding:5px; width:min(70%,22rem); text-align:right; }
+
+.t21r::after { content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 42% 34% at 8% 0%,color-mix(in srgb,var(--paper) 88%,transparent),transparent); }
+.t21r.port::after { background:linear-gradient(to bottom,color-mix(in srgb,var(--paper) 83%,transparent),transparent 35%); }
+.t21r-text,.t21r-moon { z-index:1; }
+
+.t21t { --t21-stone-far:#a69e91; --t21-stone-lit:#d7cfc0; --t21-stone-edge:#b8b0a3; --t21-stone-face:#928b7e; --t21-stone-deep:#635f55; }
+:root[data-theme='dark'] .t21t { --t21-stone-far:#474942; --t21-stone-lit:#72756a; --t21-stone-edge:#57594e; --t21-stone-face:#41453e; --t21-stone-deep:#2d302b; }
+
+.t21t.short .t21t-status { top:5px; width:min(25%,12.5rem); }
+.t21t.short .t21t-said { font-size:.95rem; }
+.t21t.short :is(.t21t-headline,.t21t-handline) { font-size:.78rem; }
+.t21t.short .t21t-slip { --len:calc((119px - var(--i)*8px)*var(--k,1)); }
+
+.t21t.compact .t21t-status { top:4px; }
+.t21t.compact .t21t-said { font-size:1rem; }
+.t21t.compact :is(.t21t-handline,.t21t-headline) { font-size:.85rem; }
+.t21t.compact .t21t-slip { --len:calc((96px - var(--i)*5px)*var(--k,1)); }
+
+/* On a short phone the date opens a reading sheet, keeping the painted orbit above the runner. */
+.t21r-note { display:none; }
+.t21r.compact .t21r-text { z-index:3; top:2px; }
+.t21r.compact .t21r-note { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; min-height:44px; padding:4px 7px; border:0; border-bottom:1px solid color-mix(in srgb,var(--ink-3) 28%,transparent); color:var(--ink); background:color-mix(in srgb,var(--paper) 82%,transparent); font:500 .77rem/1.35 var(--sans); text-align:left; cursor:pointer; pointer-events:auto; }
+.t21r-note-action { flex:none; color:var(--vermilion); font-size:.72rem; }
+.t21r.compact .t21r-text:not(.expanded) :is(.t21r-read,.t21r-horizon),.t21r.compact .t21r-tag,.t21r.compact .t21r-read .p2-eyebrow { display:none; }
+.t21r.compact .t21r-text.expanded { max-height:calc(100% - 8px); overflow:auto; overscroll-behavior:contain; pointer-events:auto; background:var(--paper); border-bottom:1px solid var(--ink-3); }
+.t21r.compact .t21r-text.expanded .t21r-note { position:sticky; top:0; z-index:1; background:var(--paper); }
+.t21r.compact .t21r-fact,.t21r.compact .t21r-horizon { margin:0; padding:8px 7px 12px; }
+.t21r.compact:not(.today) .t21r-horizon { display:none; }
+.t21r.compact.today .t21r-horizon { opacity:1; transform:none; transition:none; }

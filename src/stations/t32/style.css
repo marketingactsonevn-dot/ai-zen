@@ -241,8 +241,9 @@
 /* once the insight speaks, the rule board's words fade (one block of words at a time) */
 .t32t.told .t32t-rule {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.8s var(--ease);
+  transition: opacity 0.8s var(--ease), visibility 0s linear 0.8s;
 }
 /* the table's length = your RAM, burnt into its front apron */
 .t32t-apron {
@@ -752,6 +753,11 @@
   white-space: nowrap;
   pointer-events: none;
 }
+.t32l-name small {
+  font-size: 0.92em;
+  font-weight: 400;
+  font-style: italic;
+}
 .t32l-name::before,
 .t32l-name::after {
   /* two nail heads */
@@ -898,7 +904,17 @@
 }
 .t32l.all :is(.t32l-info, .t32l-jar, .t32l-cord) {
   opacity: 0;
+  /* faded words leave the tab order and the touch path too */
+  visibility: hidden;
+  transition: opacity 0.8s var(--ease), visibility 0s linear 0.8s;
   pointer-events: none;
+}
+/* reduced motion has no fade to wait for: the words leave at once (the global rule shortens durations, not delays) */
+@media (prefers-reduced-motion: reduce) {
+  .t32t.told .t32t-rule,
+  .t32l.all :is(.t32l-info, .t32l-jar, .t32l-cord) {
+    transition-delay: 0s;
+  }
 }
 .t32l .t32-mist {
   height: 22%;
@@ -1241,8 +1257,7 @@
   font-size: 0.62rem;
   line-height: 1.15;
 }
-/* no numbers: the order is read from the lantern (each tag names its tier); stepPath's own "path lit" line and wrong line
-   are replaced by the scene's prompt */
+/* stepPath's own key, "path lit" line and wrong line are replaced by each tag's step number and the scene's prompt */
 .t32p .p2s-key,
 .t32p .p2s-slot span,
 .t32p .p2s-done,
@@ -1253,6 +1268,17 @@
   content: attr(data-tier) ' · ';
   font-weight: 700;
 }
+/* the step's number and action lead; the lantern tier it builds follows, quieter */
+.t32p .p2s-label[data-part]::after {
+  content: ' · ' attr(data-part);
+  font-size: 0.86em;
+  opacity: 0.72;
+}
+/* Completed pieces only need their step/tier on the small stone. The full
+   action remains on the loose piece, in the reading, and in the takeaway. */
+.t32p .p2s.cols .p2s-stone.placed .p2s-label { font-size: 0; }
+.t32p .p2s.cols .p2s-stone.placed .p2s-label::before { content: attr(data-tier) ' · ' attr(data-part); font: 600 .66rem/1.2 var(--serif); }
+.t32p .p2s.cols .p2s-stone.placed .p2s-label::after { content: none; }
 /* after a wrong part: the right tier shows as a faint ghost where it goes */
 .t32p .p2s-slot.ghost {
   opacity: 0.32;
@@ -1358,6 +1384,7 @@
 }
 .t32p .p2s-stone.has-art.placed {
   filter: none;
+  pointer-events: none;
 }
 /* the take-away card opens beside the lantern (wide) or under it (tall), never over its base */
 .t32p .p2s:not(.cols) .p2s-sheet {
@@ -1800,10 +1827,10 @@
   width: 420px;
   height: 420px;
 }
-.t32x-fold {
-  position: absolute;
-  z-index: 4;
-}
+.t32x-fold { position: absolute; z-index: 4; }
+.t32x-fold:has(.p2k-fold.open) { z-index: 60; }
+.t32x-fold .p2k-panel { position: absolute; bottom: 100%; width: min(540px, 88vw); max-height: min(68vh, 620px); overflow-y: auto; background: var(--card); }
+.t32p .p2s-sheet:has(.p2k-fold.open) { top: 8% !important; bottom: auto !important; max-height: 80%; z-index: 60; }
 .t32x.tall .t32x-door {
   min-height: 44px;
   padding: 6px 12px 6px 22px;
@@ -1818,3 +1845,17 @@
 .t32x:not(.tall) .t32x-margin { font-size: 1.08rem; }
 .t32x:not(.tall) .t32x-cmd { font-size: 1.75rem; }
 .t32x:not(.tall) .t32x-chat { font-size: 1.1rem; }
+
+/* The scroll's written sheet rolls within its mounting, never through the lower rod. */
+.t32x-sheet { min-height: 0; overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--x-ink) transparent; touch-action: pan-y; }
+.t32x-sheet > * { flex-shrink: 0; }
+.t32x.tall .t32x-fold .p2k-slip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.t32x.tall .t32x-fold .p2k-slip-art { width: 60px; }
+
+/* Unfold the note over its own scene, with its lower edge safely on the stage. */
+:is(.t32x-fold, .t32p .p2s-sheet):has(.p2k-fold.open) { position: absolute; z-index: 1000; left: 50% !important; right: auto !important; top: auto !important; bottom: 20px !important; width: min(560px, calc(100% - 32px)) !important; max-height: calc(100% - 40px) !important; transform: translateX(-50%); padding: 4px; overflow-y: auto; overscroll-behavior: contain; background: none; }
+:is(.t32x-fold, .t32p .p2s-sheet):has(.p2k-fold.open) .p2k-fold { position: relative; inset: auto; display: block; max-height: none; width: 100%; }
+:is(.t32x-fold, .t32p .p2s-sheet) .p2k-fold.open > .p2k-panel { position: relative; inset: auto; width: 100%; max-height: none; overflow: visible; }
+:is(.t32x-fold, .t32p .p2s-sheet) .p2k-fold.open > .p2k-slip { display: none; }
+
+.t32x-fold:has(.p2k-fold.open) { top: 12px !important; bottom: auto !important; max-height: calc(var(--t32-reading-height, 100%) - 24px) !important; }

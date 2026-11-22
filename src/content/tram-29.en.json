@@ -1,7 +1,7 @@
 {
   "id": 29,
-  "kicker": "AI data centres are a great lake draining the memory chips from the small wells: phones and laptops.",
-  "summary": "AI does not live in the cloud — it competes for every memory chip with the phone in your pocket.",
+  "kicker": "AI and personal devices both need memory manufacturing capacity.",
+  "summary": "AI demand can tighten memory supply and affect device prices. Beyond hardware, who decides how you may use a model?",
   "newsTags": [
     "bo-nho"
   ],
@@ -17,7 +17,13 @@
       "New phones need much bigger screens to be able to use AI"
     ],
     "answer": 1,
-    "explain": "Big AI companies sign multi-year contracts to buy memory for their data centres. Less is left for phones and laptops, so prices rise."
+    "explain": "AI orders can tighten memory capacity and supply for personal devices, putting upward pressure on prices. This is one factor, not the only cause of device prices.",
+    "wrongExplain": [
+      "Licensing fees may exist in some products, but they are not the memory-supply mechanism illustrated here.",
+      "AI orders can tighten memory capacity and supply for personal devices, putting upward pressure on prices. This is one factor, not the only cause of device prices.",
+      "The lesson provides no evidence that tariffs doubled. It follows AI demand, memory supply and device prices.",
+      "Using AI does not require every phone to have a larger screen; screen size does not explain memory supply."
+    ]
   },
   "scenes": {
     "desk": {
@@ -30,11 +36,11 @@
       "rail": "Your RAM",
       "unit": "GB",
       "small": "Cramped desk: data has to go to the storehouse (the drive) and come back",
-      "large": "Wide desk: all the data within reach",
+      "large": "More room for data currently in use",
       "stackLabel": "HBM · layers of memory chips stacked right by the AI chip",
       "insights": [
         {
-          "text": "RAM is the model’s desk. On a cramped desk the model keeps putting data away on the drive and fetching it back, so it slows right down.",
+          "text": "RAM is like a desk for data in use. When RAM is short, the machine may have to move data through slower storage.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "illustration"
@@ -59,16 +65,16 @@
         }
       ],
       "prompts": [
-        "Drag the board to widen the desk",
+        "What does RAM hold? Drag the plank to compare a cramped and a roomy desk.",
         "Drag the board to both ends: the narrowest desk and the widest",
-        "Touch the plate tower by the inkstone",
+        "AI chips need memory too: tap the HBM stack beside the inkstone.",
         "Touch the tower again to stack the plates back"
       ]
     },
     "wells": {
       "label": "The lake drinks the wells",
       "art": "Looking down from a hilltop: in the dip of the brow stands the stone sluice of the memory-chip factory, one source flowing two ways. Bamboo pipes carry water to three small stone wells carved Phone, Laptop and Graphics card; over the brow, water falls to a great moonlit lake in the valley, its shore carved AI data centres, lined with rows of lit halls. Each pull of the sluice is a long-term contract: the run to the lake grows, the lake rises and lights another row; the runs to the wells shrink and their water sinks deep into the stone.",
-      "prompt": "Pull the sluice up: a new contract",
+      "prompt": "How is capacity booked ahead? Lift the gate to add a contract.",
       "lake": "AI data centres",
       "source": "Memory-chip factory",
       "gate": "Long-term contract",
@@ -103,7 +109,7 @@
         }
       ],
       "insight": {
-        "text": "Memory-chip factories send their output to AI data centres first, so what flows to phones and laptops runs dry.",
+        "text": "Prioritizing manufacturing capacity for AI memory can tighten supply for personal devices. The water represents factory capacity, not HBM chips being moved directly into phones.",
         "asOf": "2026-10-15",
         "source": "t29-jpm"
       }
@@ -112,11 +118,11 @@
       "label": "Who gets the bill",
       "art": "An accordion ledger runs straight from the great lake under the moon (the data centres) toward the viewer, over raked sand, to the phone stall at the garden gate. On the counter, a phone hangs a price tag and a RAM tag. Drag the stone paperweight along the ledger: each milestone's fold stands up as it passes and a scrap of the bill flies to pin itself on the price tag; the two DRAM-price folds lie on the ground, the second five times the first. At today, the RAM tag shrinks.",
       "prompts": [
-        "Drag the paperweight along the ledger to the stall",
+        "How can tight supply affect prices? Drag the stone through the milestones.",
         "Look at the phone's price tag"
       ],
       "sliderAria": "Drag the stone paperweight along the ledger through the milestones of the memory squeeze",
-      "priceTag": "Price",
+      "priceTag": "Forecast avg.",
       "ramTag": "RAM",
       "board": {
         "text": "Buying a device now: compare the price and the GB of RAM.",
@@ -170,17 +176,17 @@
         }
       },
       "insight": {
-        "text": "As memory gets dearer, the phone at the stall gets dearer too: IDC forecasts a record 2026 average of 523 USD.",
+        "text": "IDC forecasts a $523 average phone selling price for 2026. More expensive memory is one factor in device prices, not the whole explanation.",
         "asOf": "2026-10-15",
         "source": "t29-idc",
         "kind": "prediction"
       },
       "detail": [
         {
-          "text": "People call this “chipflation”: inflation driven by chips. Like the power bills at station 18, the AI boom pushes costs onto people who don't even use AI.",
-          "asOf": "2026-10-15",
-          "source": "editorial",
-          "kind": "opinion"
+          "text": "SK hynix’s Q3 report on October 28, 2026 describes demand for HBM and server DDR5. To quantify retail PC RAM price changes, compare matching capacities, markets and dates.",
+          "asOf": "2026-11-21",
+          "source": "t29-skhynix-q3",
+          "kind": "fact"
         },
         {
           "text": "IDC also forecasts that phone sales will fall 12.9% in 2026.",
@@ -193,7 +199,7 @@
     "refill": {
       "label": "When will the wells refill?",
       "art": "A dry well in the near corner, a great sky above it is the stage. Three stones stand on along the curve of its curb, farther and farther toward the horizon, each bringing its weather: heat shimmer over a clear sky and a cracking curb; masons raising a fab on a far hill under a cloud just forming; rain clouds rolling in, and the moon's reflection in the well at last, still trembling, not yet round.",
-      "prompt": "Touch each stone round the dry well",
+      "prompt": "When might supply grow? Tap three stones to compare forecasts and plans.",
       "stoneNames": [
         "J.P. Morgan",
         "SK hynix",
@@ -202,7 +208,7 @@
       "perspectives": {
         "stones": [
           {
-            "who": "J.P. Morgan analysts",
+            "who": "J.P. Morgan · forecast",
             "view": {
               "text": "The memory shortage will last for years; markets often underestimate how long new factories take to build.",
               "asOf": "2026-10-15",
@@ -211,7 +217,7 @@
             }
           },
           {
-            "who": "Maker SK hynix",
+            "who": "SK hynix · company plan",
             "view": {
               "text": "The company is building another factory (M15X) and raising investment in 2026 to make more memory chips.",
               "asOf": "2026-10-15",
@@ -220,7 +226,7 @@
             }
           },
           {
-            "who": "Research firm IDC",
+            "who": "IDC · forecast",
             "view": {
               "text": "Memory prices will settle by mid-2027; the phone market recovers slightly that year, then rebounds in 2028.",
               "asOf": "2026-10-15",
@@ -230,14 +236,14 @@
           }
         ],
         "common": {
-          "text": "No one sees the well filling up again this year. The question is whether new factories open first, or AI demand cools first.",
+          "text": "These are forecasts and plans, not outcomes. Factory progress and AI demand still matter.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
       "insight": {
-        "text": "If you need a computer this year, don’t wait for RAM prices to return to what they were: every forecast has them high until at least mid-2027.",
+        "text": "If you need a device, weigh your needs, budget and current prices. Supply may not normalize soon; 2027 remains a forecast.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -283,6 +289,12 @@
       "publisher": "IDC",
       "date": "2026-02-26",
       "url": "https://www.idc.com/resource-center/press-releases/wwsmartphoneforecast4q25/"
+    },
+    "t29-skhynix-q3": {
+      "title": "SK hynix announces Q3 2026 results",
+      "publisher": "SK hynix",
+      "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+      "date": "2026-10-28"
     }
   }
 }

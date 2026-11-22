@@ -1,0 +1,180 @@
+.scene.is-reading-page {
+  isolation:isolate; padding-inline:0; background:var(--paper); color:var(--ink);
+}
+.scene.is-reading-page > .scene-foot { display:none; }
+.scene.is-reading-page > .scene-art {
+  display:block; min-width:0; overflow:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:var(--line-2) transparent; padding:0;
+}
+.reading-spread {
+  width:min(100%,1130px); min-height:100%; margin-inline:auto;
+  padding:clamp(14px,3.4vh,40px) clamp(22px,5vw,72px);
+  display:grid; align-content:safe center; align-items:center;
+}
+.lesson-page,.recap-reading { display:contents; }
+.lesson-page [hidden] { display:none; }
+.lesson-landscape { grid-area:painting; }
+.lesson-kicker,.recap-title {
+  margin:0; color:var(--ink-2); font:500 clamp(.81rem,1.04vw,.98rem)/1.5 var(--sans);
+}
+.lesson-kicker { display:flex; align-items:center; gap:.75em; }
+.lesson-question,.summary-text { margin:0; overflow-wrap:anywhere; text-wrap:pretty; font-family:var(--serif); color:var(--ink); }
+.lesson-page :is(a,button):focus-visible { outline:2px solid var(--moss); outline-offset:2px; }
+
+/* The question and its illustration introduce a single answer area. */
+.reading-spread[data-layout='quiz'] {
+  grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
+  grid-template-areas:'painting heading' 'options options' 'actions actions';
+  column-gap:clamp(24px,3.8vw,64px); align-content:start;
+  /* Opening an explanation must not recenter the button under the pointer. */
+  padding-block-start:clamp(14px,calc(35dvh - 178px),380px);
+}
+[data-layout='quiz'] .lesson-landscape { --art-width:min(100%,405px,52dvh); justify-self:end; }
+.lesson-quiz-head { grid-area:heading; }
+.lesson-question {
+  margin-top:clamp(10px,1.45vw,20px); max-width:30ch;
+  font-size:clamp(1.56rem,2.6vw,3.05rem); line-height:1.24; font-weight:450; letter-spacing:-.04em;
+}
+.lesson-options {
+  grid-area:options; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(20px,3.8vw,64px);
+  margin-top:clamp(18px,4.25vh,46px);
+  border-block-start:1px solid var(--line-2); align-items:start;
+}
+.lesson-choice-row { min-width:0; border-block-end:1px solid var(--line); }
+.lesson-choice {
+  display:grid; grid-template-columns:1.65em minmax(0,1fr); align-items:baseline; gap:.5em;
+  width:100%; min-height:52px; padding:.75em .24em .72em 0; text-align:start; overflow-wrap:anywhere;
+  color:var(--ink); border:0; border-radius:0; background:none; font:450 clamp(.94rem,1.22vw,1.17rem)/1.45 var(--sans);
+}
+.lesson-choice-key {
+  justify-self:start; position:relative; color:var(--ink-2); font:500 1.05em/1 var(--serif);
+}
+.lesson-choice-key::after {
+  position:absolute; content:''; left:0; right:-.16em; bottom:-.21em; height:1.5px;
+  transform:scaleX(0); transform-origin:0 50%; background:currentColor;
+}
+.lesson-choice[aria-disabled='true'] { cursor:default; }
+.lesson-choice-row.is-right { --answer-ink:var(--moss); }
+.lesson-choice-row.is-wrong { --answer-ink:var(--vermilion); }
+.lesson-choice-row:is(.is-right,.is-wrong) .lesson-choice-key { color:var(--answer-ink); }
+.lesson-choice[aria-pressed='true'] .lesson-choice-key::after { transform:scaleX(1); }
+.lesson-choice-row:is(.is-right,.is-wrong) .lesson-choice { font-weight:600; }
+.lesson-feedback {
+  margin:0 0 .75em 2.3em; padding-inline-start:.75em; border-inline-start:2px solid var(--answer-ink);
+  color:var(--ink-2); font:400 clamp(.89rem,1.04vw,1rem)/1.56 var(--sans); overflow-wrap:anywhere;
+}
+.lesson-feedback strong { color:var(--ink); font-weight:600; }
+.lesson-feedback-ref { display:none; }
+@media (min-width:701px) and (min-height:500px) {
+  /* Place the note after the choices so a long answer keeps its opposite
+     column aligned. The letter links the note to the button that opened it. */
+  .lesson-choice-row { display:contents; }
+  .lesson-options { align-items:stretch; }
+  .lesson-choice { align-content:start; border-block-end:1px solid var(--line); }
+  .lesson-feedback {
+    order:1; grid-column:1 / -1; display:flex; align-items:baseline; gap:.85em;
+    margin:clamp(14px,2vh,21px) 0 0; padding:.12em 0 .12em 1em;
+    max-width:78ch; border-inline-start-color:var(--answer-ink);
+  }
+  .lesson-feedback strong { flex:none; }
+  .lesson-feedback-ref { display:inline; color:var(--answer-ink); }
+}
+.lesson-quiz-actions,.summary-actions {
+  grid-area:actions; display:flex; align-items:center; flex-wrap:wrap; column-gap:clamp(15px,2vw,28px); row-gap:2px;
+}
+.lesson-quiz-actions { padding-top:clamp(7px,1.4vh,16px); }
+.lesson-solved-note { margin:0; color:var(--ink-2); font:400 .84rem/1.45 var(--sans); }
+.lesson-primary,.lesson-link,.lesson-retry {
+  display:inline-flex; align-items:center; justify-content:flex-start; gap:.6em; min-height:44px; padding:4px 0;
+  border:0; border-radius:0; background:transparent; color:var(--ink-2); text-decoration:none;
+  text-align:start; font:460 .92rem/1.45 var(--sans);
+}
+.lesson-primary { color:var(--ink); font-weight:600; }
+.lesson-primary .icon { color:var(--vermilion); flex:none; width:19px; }
+@media (hover:hover) {
+  .lesson-choice:hover:not([aria-disabled='true'],[aria-pressed='true']),.lesson-primary:hover,.lesson-link:hover,.lesson-retry:hover { color:var(--moss); }
+  .lesson-choice:hover:not([aria-disabled='true'],[aria-pressed='true']) .lesson-choice-key::after { transform:scaleX(.66); }
+  .lesson-primary:hover,.lesson-link:hover,.lesson-retry:hover { text-decoration:underline; text-underline-offset:4px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lesson-choice-key::after { transition:transform 130ms ease-out; }
+}
+
+/* The final thought leads into the closing scene and the route onward. */
+.reading-spread[data-layout='recap'] {
+  max-width:1050px; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:'marker marker' 'thought thought' 'painting actions';
+  column-gap:clamp(24px,5vw,80px);
+}
+.recap-kicker { grid-area:marker; color:var(--vermilion); flex-wrap:wrap; gap:.65rem; }
+.lesson-kicker-break { width:1.5rem; height:1px; background:var(--line-2); }
+.recap-title { font:inherit; color:var(--ink-2); }
+.summary-text {
+  grid-area:thought; max-width:39ch; padding:.35em 0 .56em;
+  font-size:clamp(1.9rem,3.3vw,3.9rem); font-weight:435; line-height:1.3; letter-spacing:-.041em;
+}
+.recap-sheet[data-length='medium'] .summary-text { font-size:clamp(1.72rem,2.8vw,3.1rem); }
+.recap-sheet[data-length='long'] .summary-text { font-size:clamp(1.5rem,2.35vw,2.6rem); line-height:1.4; }
+[data-layout='recap'] { position:relative; }
+[data-layout='recap'] .summary-text { border-bottom:1px solid var(--line-2); max-width:none; width:100%; }
+[data-layout='recap'] .lesson-landscape { --art-width:min(100%,335px,43dvh); margin-top:clamp(15px,2.5vh,26px); }
+.summary-actions { justify-self:end; flex-direction:column; align-items:flex-start; gap:0; min-width:0; }
+.summary-actions a { max-width:100%; }
+
+@media (min-width:1500px) and (min-height:800px) {
+  .reading-spread[data-layout='quiz'] { width:min(100%,1320px); }
+  [data-layout='quiz'] .lesson-landscape { --art-width:min(100%,500px); }
+  .reading-spread[data-layout='recap'] { width:min(100%,1180px); max-width:none; }
+  [data-layout='recap'] .lesson-landscape { --art-width:min(100%,415px); }
+  .lesson-choice { min-height:60px; }
+}
+@media (min-width:1760px) and (min-height:1100px) {
+  .reading-spread[data-layout='quiz'] { width:min(100%,1500px); }
+  [data-layout='quiz'] .lesson-landscape { --art-width:min(100%,540px); }
+  .reading-spread[data-layout='recap'] { width:min(100%,1310px); }
+  [data-layout='recap'] .lesson-landscape { --art-width:min(100%,535px); }
+  .recap-sheet[data-length='medium'] .summary-text { max-width:39ch; font-size:clamp(3.1rem,3vw,3.65rem); }
+  .recap-sheet[data-length='long'] .summary-text { max-width:45ch; font-size:clamp(2.6rem,2.5vw,2.9rem); }
+}
+@media (max-width:700px) and (min-height:500px) {
+  .reading-spread { padding:13px max(6vw,18px) 17px; }
+  .reading-spread[data-layout='quiz'] {
+    grid-template-columns:minmax(88px,.78fr) minmax(0,1.22fr); column-gap:clamp(12px,4vw,24px);
+    grid-template-areas:'marker painting' 'question question' 'options options' 'actions actions';
+    padding-block-start:clamp(12px,calc(26svh - 138px),88px);
+  }
+  .lesson-quiz-head { display:contents; }
+  .lesson-quiz-head .lesson-kicker { grid-area:marker; align-self:end; padding-bottom:.2rem; color:var(--ink-2); }
+  [data-layout='quiz'] .lesson-landscape { --art-width:min(100%,235px,26svh); justify-self:end; }
+  .lesson-question { grid-area:question; margin-top:clamp(7px,1.35vh,14px); max-width:none; font-size:clamp(1.32rem,5.5vw,2.05rem); line-height:1.28; }
+  .lesson-options { grid-template-columns:1fr; margin-top:12px; }
+  .lesson-choice { min-height:44px; padding-block:.57em; }
+  .reading-spread[data-layout='recap'] {
+    grid-template-columns:1fr; grid-template-areas:'marker' 'thought' 'painting' 'actions';
+  }
+  .summary-text,.recap-sheet[data-length='medium'] .summary-text { font-size:clamp(1.55rem,6vw,2.45rem); }
+  .recap-sheet[data-length='long'] .summary-text { font-size:clamp(1.27rem,4.9vw,1.9rem); }
+  [data-layout='recap'] .lesson-landscape { --art-width:min(100%,315px,35svh); margin-top:15px; }
+  .summary-actions { justify-self:start; flex-direction:row; align-items:center; gap:0 18px; margin-top:7px; }
+}
+@media (max-height:499px) and (min-width:580px) {
+  .reading-spread { padding:7px max(4vw,18px) 8px; }
+  .reading-spread[data-layout='quiz'] { grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr); gap:0 22px; padding-block-start:7px; }
+  [data-layout='quiz'] .lesson-landscape { --art-width:min(100%,32dvh); }
+  .lesson-question { font-size:clamp(1.15rem,2.4vw,1.65rem); margin-top:5px; line-height:1.22; }
+  .lesson-options { margin-top:6px; }
+  .lesson-choice { min-height:44px; padding-block:4px; font-size:.89rem; }
+  .lesson-quiz-actions { padding-top:1px; }
+  .reading-spread[data-layout='recap'] { grid-template-areas:'painting marker' 'painting thought' 'painting actions'; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); column-gap:22px; }
+  [data-layout='recap'] .lesson-landscape { --art-width:min(100%,62dvh); margin:0; }
+  .recap-sheet[data-length] .summary-text { font-size:clamp(1.17rem,2.4vw,1.65rem); padding:.25em 0 .36em; }
+  .summary-actions { flex-direction:row; gap:0 14px; align-items:center; justify-self:start; }
+}
+@media (max-width:579px) and (max-height:499px) {
+  .reading-spread { padding:8px 18px; }
+  .reading-spread[data-layout='quiz'] { grid-template-columns:minmax(70px,.55fr) minmax(0,1.45fr); column-gap:10px; padding-block-start:8px; }
+  [data-layout='quiz'] .lesson-landscape { --art-width:min(100%,25dvh); }
+  .lesson-question { font-size:1.1rem; margin-top:4px; }
+  .lesson-options { grid-template-columns:1fr; margin-top:5px; }
+  .lesson-choice { min-height:44px; padding-block:4px; }
+}

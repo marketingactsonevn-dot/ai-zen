@@ -11,7 +11,7 @@
       "Là model mạnh nhất của hãng"
     ],
     "answer": 0,
-    "explain": "Trọng số là phần “não” model đã học; mở nghĩa là ai cũng tải về tự chạy được."
+    "explain": "Nhà phát triển công bố bộ trọng số để người dùng có thể tải về và tự chạy khi đáp ứng giấy phép và cấu hình cần thiết."
   },
   "badge": "Cập nhật đến {date}",
   "regions": {
@@ -319,7 +319,7 @@
     "label": "Thẻ của {name}",
     "close": "Đóng thẻ",
     "philosophy": "Triết lý",
-    "regionPhilosophy": "Triết lý chung các hãng Trung Quốc",
+    "regionPhilosophy": "Giấy phép và quyền sử dụng",
     "focus": "Chuyên về",
     "strengths": "Thế mạnh · {model}",
     "history": "Trước đây",
@@ -418,7 +418,7 @@
         },
         {
           "id": "alibaba",
-          "model": "Wan 3.0"
+          "model": "Wan2.2-T2V-A14B"
         },
         {
           "id": "microsoft",
@@ -430,8 +430,8 @@
         },
         {
           "id": "black-forest-labs",
-          "model": "Flux 2",
-          "fact": "Flux 2 của Black Forest Labs có bản mở trọng số."
+          "model": "FLUX 3 Image Klein",
+          "fact": "BFL công bố trọng số của FLUX 3 Image Klein."
         }
       ],
       "closedFact": {
@@ -446,20 +446,21 @@
       },
       "insight": "Mở trọng số: tải “bộ não” đã học về máy mình. Đóng: chỉ dùng trực tuyến qua app, web, API.",
       "detail": {
-        "text": "Các hãng Trung Quốc: chi phí thấp, hiệu quả cao, phần lớn mở trọng số nên lan tỏa nhanh ra toàn cầu.",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Các hãng dùng những giấy phép khác nhau. Hãy xem điều kiện của đúng phiên bản, nhất là khi cần tải trọng số hoặc dùng thương mại.",
+        "asOf": "2026-11-21",
+        "source": "editorial",
+        "kind": "opinion"
       }
     },
     "ladder": {
       "label": "Bậc thang model",
       "prompt": "Chạm vào từng viên đá",
       "group": "Chọn một hãng",
-      "region": "Chồng đá các model của một hãng: đá to ở dưới là bản mạnh nhất, đá nhỏ trên đỉnh là bản nhanh, rẻ.",
+      "region": "Mỗi chồng đá gom các dòng model của một hãng. Chọn từng viên để xem tên và thông tin phiên bản.",
       "scale": [
-        "Nhanh, rẻ",
-        "Cân bằng",
-        "Mạnh nhất"
+        "Phản hồi nhanh",
+        "Đa dụng",
+        "Suy luận"
       ],
       "stone": "{name}: xem ngày ra mắt",
       "companies": [
@@ -467,22 +468,26 @@
           "id": "openai",
           "tiers": [
             [
-              "GPT-6 Astra"
+              "GPT-6.2 Astra"
             ],
             [
-              "GPT-6 Sol",
-              "GPT-6.1 Sol"
+              "GPT-6.1 Terra"
             ],
             [
-              "GPT-6 Luna"
+              "GPT-6.2 Sol"
             ]
+          ],
+          "scale": [
+            "Đa dụng",
+            "Thị giác",
+            "Suy luận"
           ]
         },
         {
           "id": "anthropic",
           "tiers": [
             [
-              "Claude Fable 5.1"
+              "Claude Fable 5.2"
             ],
             [
               "Claude Opus 5.5"
@@ -499,15 +504,19 @@
           "id": "google-deepmind",
           "tiers": [
             [
+              "Gemini 4 Neon"
+            ],
+            [
               "Gemini 4 Argon"
             ],
             [
-              "Gemini 3.8 Flash"
+              "Gemini 4 Hydrogen"
             ]
           ],
           "scale": [
-            "Bản phổ biến",
-            "Mạnh nhất"
+            "Hydrogen",
+            "Argon",
+            "Neon"
           ]
         },
         {
@@ -517,22 +526,16 @@
               "DeepSeek V4 Pro"
             ],
             [
-              "DeepSeek V4.1 Flash"
+              "DeepSeek-V4.1-Flash-1017"
             ]
           ],
           "scale": [
-            "Nhẹ hơn",
-            "Lớn hơn"
-          ],
-          "note": {
-            "text": "Dữ liệu không xếp bậc hai bản này; thứ tự đoán theo tên gọi Pro và Flash.",
-            "asOf": "2026-10-12",
-            "source": "editorial",
-            "kind": "opinion"
-          }
+            "Flash",
+            "Pro"
+          ]
         }
       ],
-      "insight": "Mỗi hãng có nhiều cỡ model: đá to mạnh nhưng chậm, đắt; đá nhỏ nhanh, rẻ. Việc nhỏ, chọn đá nhỏ.",
+      "insight": "Chọn model theo việc cần làm. Kiểm tra chất lượng, thời gian phản hồi và chi phí trên cùng một đầu việc.",
       "detail": {
         "text": "Ví dụ: tóm tắt một email thì bản nhỏ là đủ; phân tích hợp đồng dài mới cần bản lớn.",
         "asOf": "2026-10-12",
@@ -583,8 +586,8 @@
         "label": "Sora đóng app",
         "fact": {
           "text": "Sora đóng app ngày 26/04/2026.",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-openai2"
         }
       },
       {
@@ -592,8 +595,8 @@
         "label": "Sora đóng API",
         "fact": {
           "text": "Sora đóng API ngày 24/09/2026.",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-openai2"
         }
       }
     ]

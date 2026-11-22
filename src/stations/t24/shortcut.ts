@@ -99,7 +99,7 @@ export function shortcutScene(ctx: SceneCtx) {
   const still = ctx.reduced || ctx.quality === 'low'
   let found = false
   const card = findTakeaway(K.takeaway)
-  const { root } = stage(ctx, 't24c', K.art, [K.insight], draw, true)
+  const { root } = stage(ctx, 't24c', K.art, [], draw)
   const svg = (cls: string) => s('svg', { class: `t24-svg ${cls}`, 'aria-hidden': 'true' })
   const skySvg = svg('t24c-sky')
   const groundSvg = svg('t24c-ground')
@@ -122,8 +122,9 @@ export function shortcutScene(ctx: SceneCtx) {
   const reveal = h('div', { class: 't24c-note', 'aria-live': 'polite' }, h('p'))
   const longTag = h('div', { class: 't24c-tag t24c-wood', 'aria-hidden': 'true' }, h('p', null, K.long))
   const slip = h('div', { class: 't24c-slip' }, card ? foldedTakeaway([card], ctx.onCleanup) : null)
-  const host = h('div', { class: 't24c-host' }, skySvg, groundSvg, lampShSvg, pool, buildSvg, night, nearSvg, task, plaque, claim, reveal, longTag, lamp, slip)
-  root.append(host)
+  const host = h('div', { class: 't24c-host' }, skySvg, groundSvg, lampShSvg, pool, buildSvg, night, nearSvg, plaque, claim, longTag, lamp)
+  root.append(host, task, reveal, slip)
+  reveal.hidden = longTag.hidden = slip.hidden = true
   ctx.prompt(K.prompt)
   alive(ctx, root)
   const g = guide(ctx)
@@ -192,7 +193,7 @@ export function shortcutScene(ctx: SceneCtx) {
     G.mx = 0.55 * cam.ca - 0.83 * cam.sa
     G.mz = -0.55 * cam.sa - 0.83 * cam.ca
     // fit the bed and the gate's beam into the frame
-    const box = wide ? [W * 0.22, H * 0.08, W * 0.71, H * 0.95] : [W * 0.08, H * 0.13, W * 0.92, H * 0.72] // wide: the maze a little bigger and to the right (the right half was bare dark), its right corner short of the insight in the lower right
+    const box = [W * 0.06, H * 0.06, W * 0.94, H * 0.88] // wide: the maze a little bigger and to the right (the right half was bare dark), its right corner short of the insight in the lower right
     let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity
     for (const [x, y, z] of [[0, 0, 0], [cols, 0, 0], [cols, 0, rows], [0, 0, rows], [mid - 0.4, GH, 0], [mid + 1.4, GH, 0], [mid + 0.5, 0, rows + 0.6]]) {
       P(x, y, z)
@@ -490,13 +491,6 @@ export function shortcutScene(ctx: SceneCtx) {
     beam(items, mid - 0.38, mid + 1.38, 0, GH, 0.09, 0.05)
     beam(items, mid - 0.14, mid + 1.14, 0, NK, 0.065, 0)
     beam(items, mid - 0.25, mid + 1.25, rows, 0.78, 0.055, 0.02)
-    // the ema rack: two bamboo legs and a bar, out on the moss left of the gate
-    // (tall and wide enough that the ema hangs between its legs, clear of the ground)
-    const rw = G.wide ? 1.05 : 1.15, rh = G.wide ? 2.3 : 2.2
-    post(items, RACK[0] - rw, RACK[1], PR * 1.3, rh + 0.08)
-    post(items, RACK[0] + rw, RACK[1], PR * 1.3, rh + 0.08)
-    beam(items, RACK[0] - rw - 0.18, RACK[0] + rw + 0.18, RACK[1] - 0.04, rh, 0.07, 0.03)
-    beam(items, RACK[0] - rw, RACK[0] + rw, RACK[1] - 0.04, 0.35, 0.05, 0)
     // the bell under the kasagi
     {
       const xm = mid + 0.5
@@ -675,11 +669,13 @@ export function shortcutScene(ctx: SceneCtx) {
     // the task's ema on its rack on the moss, left of the entry
     RACK = wide ? [mid - 2.9, rows + 1.6] : [mid + 0.85, rows + 1.45]
     const [ex, ey] = pt(RACK[0], wide ? 2.3 : 2.2, RACK[1] - 0.04)
-    const ew = wide ? 184 : 132
+    const ew = wide ? 184 : 176
     task.style.setProperty('--w', `${ew}px`)
     const tx0 = clamp(ex, ew / 2 + 8, W - ew / 2 - 8)
-    hang(task, tx0, ey + 22, ex, ey)
-    G.emaC = [ex, ey + 1, tx0, ey + 29]
+    const taskY = wide ? ey + 22 : Math.min(ey + 22, H - 144)
+    const tieY = wide ? ey : taskY - 22
+    hang(task, tx0, taskY, ex, tieY)
+    G.emaC = [ex, tieY + 1, tx0, taskY + 7]
     const rg = pt(RACK[0], 0, RACK[1])
     keep.push([tx0 - ew / 2 - 40, ey - 10, tx0 + ew / 2 + 40, Math.max(ey + 175, rg[1] + 12)])
     const near = pt(0, 0, rows), farR = pt(cols, 0, 0)
@@ -700,7 +696,7 @@ export function shortcutScene(ctx: SceneCtx) {
       // (the note takes the claim's place at the top once found: the ema keeps its rack)
       Object.assign(reveal.style, { left: '', right: '12px', top: `${f1(H * 0.035)}px`, width: `${f1(Math.min(220, W * 0.6))}px` })
       at(longTag, W * 0.74, H * 0.9)
-      at(slip, 8, H - 47) // low in the corner: the EN task runs a line longer on its ema
+      at(slip, 8, H * 0.53, 64) // the folded note rests by the left bank, clear of the task tag
       keep.push([0, H * 0.74, W, H])
     }
     G.keep = keep
@@ -839,6 +835,7 @@ export function shortcutScene(ctx: SceneCtx) {
     root.classList.add('raked')
     ringBell()
     root.classList.add('handed')
+    slip.hidden = false
   }
 
   function ringBell() {
@@ -854,6 +851,7 @@ export function shortcutScene(ctx: SceneCtx) {
     if (found) return
     found = true
     root.classList.add('found')
+    reveal.hidden = longTag.hidden = false
     dot?.done()
     dot = null
     ;(reveal.lastChild as HTMLElement).textContent = K.reveal

@@ -1,7 +1,7 @@
 {
   "id": 36,
-  "kicker": "Bạn không cần tự viết code — AI là người thợ; việc của bạn là vẽ bản vẽ thật rõ và kiểm từng nhát.",
-  "summary": "Người làm game bằng AI giỏi nhất không phải người gõ code nhanh — mà là người mô tả rõ và sửa từng bước nhỏ.",
+  "kicker": "Bạn có thể nhờ AI hỗ trợ làm một game nhỏ ngay cả khi mới học lập trình. Hãy mô tả điều muốn làm, kiểm từng thay đổi và lưu lại các phiên bản chạy tốt.",
+  "summary": "Mô tả rõ yêu cầu, thêm từng tính năng, chạy thử và lưu phiên bản tốt trước khi tiếp tục.",
   "takeaways": [
     "t36-spec",
     "t36-scaffold",
@@ -21,19 +21,25 @@
       "Chụp màn hình gửi AI rồi nhắn thêm: “cá không chịu bơi, sửa giúp tôi”",
       "Dán cả file code thật dài, nhờ AI tự tìm chỗ sai",
       "Bảo AI viết lại cả game từ đầu cho sạch lỗi",
-      "Dán dòng lỗi đỏ (F12) + “mong cá bơi theo tay, nhưng cá đứng yên”"
+      "Nêu bước gây lỗi, điều mong đợi, điều thực tế và lỗi Console nếu có"
     ],
     "answer": 3,
-    "explain": "Dòng lỗi màu đỏ (trong Console, mở bằng phím F12) cộng “mong đợi – thấy” chỉ đúng chỗ hỏng, nên AI sửa gốc thay vì đoán."
+    "explain": "Một báo cáo lỗi hữu ích nói rõ bạn đã làm gì, mong game phản hồi ra sao và thực tế nó làm gì. Ảnh, video hoặc thông báo trong Console giúp bổ sung bằng chứng. Không có dòng lỗi trong Console vẫn có thể có lỗi tương tác.",
+    "wrongExplain": [
+      "Ảnh và mô tả là bằng chứng hữu ích, nhưng nên thêm bước tái hiện và điều bạn mong đợi. Chỉ “cá không bơi” chưa chỉ rõ lúc nào lỗi xảy ra.",
+      "Toàn bộ code có thể là tài liệu tham khảo, nhưng không thay được bước tái hiện và mô tả mong đợi/thực tế. Thu hẹp chỗ hỏng giúp kiểm sửa dễ hơn.",
+      "Viết lại toàn bộ có thể làm mất phần đang hoạt động và tạo lỗi mới. Nên tái hiện, sửa phần liên quan rồi thử lại.",
+      "Nêu rõ bước tái hiện, kết quả mong đợi và kết quả thực tế giúp AI xác định đúng vấn đề. Kèm ảnh, video hoặc lỗi Console nếu có; đừng chỉ dựa vào việc có dòng báo lỗi hay không."
+    ]
   },
   "scenes": {
     "blueprint": {
-      "label": "Bản vẽ trước khi đẽo",
+      "label": "Mô tả game trước khi viết code",
       "art": "Tranh mực: phòng vẽ tối, một đèn andon giấy sáu mặt sáng trên bàn. Mỗi mặt đèn là một mảnh của bản vẽ, dưới mặt trước treo hai dải giấy là hai cách chọn. Chọn một dải: dải dán lên mặt đèn, đèn ném phần đó của trò chơi thành bóng sắc nét lên vách — mặt hồ, con cá, mảnh trăng — và một dòng được viết vào spec.md trên bàn. Đủ sáu mặt, cả trò chơi hiện trên vách trước khi có dòng code nào.",
       "lampRole": "đèn lồng sáu mặt",
       "lampAria": "Đèn bản vẽ, mặt {n}: {piece}. Phím mũi tên trái, phải để xoay đèn.",
-      "prompt": "Chọn một dải giấy cho mỗi mặt đèn",
-      "group": "Sáu mảnh của bản vẽ",
+      "prompt": "Mỗi mặt đèn là một phần yêu cầu của game. Chọn phương án cụ thể, có thể kiểm được, cho từng mặt.",
+      "group": "Sáu phần cần có trong mô tả game",
       "pieceAria": "{piece}: {option}",
       "specTitle": "spec.md",
       "specCount": "{n}/{total} dòng đã điền",
@@ -42,12 +48,17 @@
         {
           "id": "idea",
           "label": "Ý tưởng 1 câu",
-          "options": ["Một game về cá cho vui", "Cá koi đớp mảnh trăng rơi, tránh lá khô"],
+          "check": "người đọc có thể nói lại nhân vật và việc người chơi cần làm",
+          "options": [
+            "Một game về cá cho vui",
+            "Cá koi đớp mảnh trăng rơi, tránh lá khô"
+          ],
           "vague": 0
         },
         {
           "id": "rules",
           "label": "Luật chơi 3 dòng",
+          "check": "đớp một mảnh trăng thì tăng 1 điểm; chạm một lá khô thì mất 1 tim",
           "options": [
             "Đớp trăng +1 · chạm lá khô mất 1 tim · trăng rơi nhanh dần",
             "Có điểm, khó dần"
@@ -57,25 +68,41 @@
         {
           "id": "controls",
           "label": "Điều khiển",
-          "options": ["Điều khiển dễ dùng", "Kéo hoặc chạm, cá bơi theo ngón tay"],
+          "check": "khi rê chuột hoặc kéo ngón tay, cá di chuyển theo thao tác đó",
+          "options": [
+            "Điều khiển dễ dùng",
+            "Kéo hoặc chạm, cá bơi theo ngón tay"
+          ],
           "vague": 0
         },
         {
           "id": "end",
           "label": "Thắng / thua",
-          "options": ["30 giây hoặc hết 3 tim thì hiện điểm", "Chơi tới khi chán"],
+          "check": "hết 30 giây hoặc mất đủ 3 tim thì game dừng và hiện điểm",
+          "options": [
+            "30 giây hoặc hết 3 tim thì hiện điểm",
+            "Chơi tới khi chán"
+          ],
           "vague": 1
         },
         {
           "id": "style",
           "label": "Phong cách",
-          "options": ["Đẹp, nghệ thuật", "Tranh mực: nền chàm, trăng vàng ngà, ít màu"],
+          "check": "ảnh chụp game sử dụng đúng màu nền, màu trăng và số lượng màu đã mô tả",
+          "options": [
+            "Đẹp, nghệ thuật",
+            "Tranh mực: nền chàm, trăng vàng ngà, ít màu"
+          ],
           "vague": 0
         },
         {
           "id": "device",
           "label": "Thiết bị",
-          "options": ["Điện thoại dọc là chính", "Chạy mọi nơi"],
+          "check": "game chạy và điều khiển được trên điện thoại ở chiều dọc",
+          "options": [
+            "Điện thoại dọc là chính",
+            "Chạy mọi nơi"
+          ],
           "vague": 1
         }
       ],
@@ -88,31 +115,37 @@
         }
       ],
       "insight": {
-        "text": "Dải mơ hồ để bóng nhoè: AI phải tự đoán. Dải rõ làm bóng nét — đó chính là game AI sẽ làm ra.",
+        "text": "“Đẹp” hoặc “dễ dùng” chưa cho AI biết phải tạo ra điều gì cụ thể. Hãy mô tả hành vi, giao diện và cách kiểm đạt. Bản mô tả càng rõ, bạn càng dễ phát hiện kết quả lệch yêu cầu.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Hai dòng cuối giúp AI khỏi làm quá tay và giúp bạn biết khi nào dừng.",
+      "detail": "Hai dòng cuối ghi những gì chưa làm ở phiên bản đầu và điều kiện để coi phiên bản đó đã xong. Chúng giúp giới hạn phạm vi, tránh thêm tính năng trước khi phần cơ bản hoạt động.",
       "takeaway": "t36-spec",
-      "facePrompt": "Mặt ‘{piece}’: chọn một dải giấy",
-      "specDecode": "spec.md = tờ mô tả game; AI đọc tờ này trước khi viết code",
-      "guess": "AI tự đoán: ???",
+      "facePrompt": "Ở mục “{piece}”, chọn phương án kiểm được bằng cách: {check}.",
+      "specDecode": "spec.md là file ghi yêu cầu game để bạn và AI cùng dùng làm căn cứ trước khi viết code.",
+      "guess": "Chưa đủ thông tin để biết phải làm gì.",
       "turnHint": "kéo để xoay",
-      "extraPrompt": "spec.md còn hai dòng trống: chạm từng dòng để điền",
+      "extraPrompt": "Chạm hai dòng còn trống trong spec.md để bổ sung phạm vi bản đầu và tiêu chí hoàn thành.",
       "extraAria": "Điền dòng “{key}”",
       "extra": [
-        ["Chưa làm ở bản đầu", "âm thanh, bảng xếp hạng"],
-        ["Xong khi", "chơi 30 giây không lỗi trên điện thoại"]
+        [
+          "Chưa làm ở bản đầu",
+          "âm thanh, bảng xếp hạng"
+        ],
+        [
+          "Xong khi",
+          "chơi 30 giây không lỗi trên điện thoại"
+        ]
       ]
     },
     "pens": {
-      "label": "Chọn bút",
+      "label": "Chọn công nghệ phù hợp với game",
       "art": "Tranh mực: xưởng vẽ đêm. Trên giá vẽ, một khung gỗ đựng chậu đá có cá koi nhìn từ trên xuống; dưới đèn là ống bút tre cắm năm cây bút. Ba bút phẳng chỉ vẽ được một tờ giấy, kéo thì tờ giấy trượt đi; bút Three.js mở khung thành cửa sổ 3D, kéo là xoay được cả hồ trong ánh trăng; bút Godot/Unity lùi máy quay ra cả khu vườn, khung hoá thành viền màn hình.",
       "frameAria": "Khung tranh hồ koi trên giá vẽ",
       "frameHint": "Bút phẳng: kéo hoặc dùng phím mũi tên để trượt tờ giấy. Bút 3D: kéo hoặc dùng phím mũi tên để xoay hồ, phím + và − để lại gần.",
-      "prompt": "Chạm từng cây bút trong ống",
-      "group": "Năm cây bút",
+      "prompt": "Mỗi cây bút đại diện cho một công nghệ. Chạm từng bút để xem phù hợp với game nào; game 2D nhỏ trong bài bắt đầu bằng Canvas 2D.",
+      "group": "Năm lựa chọn công nghệ",
       "penAria": "Bút: {name}",
       "fitsLabel": "Hợp với",
       "askLabel": "Ví dụ lời dặn AI",
@@ -121,35 +154,35 @@
         {
           "id": "canvas",
           "name": "Canvas 2D thuần",
-          "fits": "Game 2D đơn giản, nhẹ nhất",
+          "fits": "Game 2D đơn giản, không cần thêm thư viện.",
           "ask": "“Dùng HTML Canvas 2D, không thư viện.”",
           "source": "t36-canvas"
         },
         {
           "id": "p5",
           "name": "p5.js",
-          "fits": "Người mới, tranh vẽ bằng code",
+          "fits": "Thực hành vẽ và tạo hình bằng code, phù hợp để người mới thử ý tưởng.",
           "ask": "“Dùng p5.js qua CDN.”",
           "source": "t36-p5"
         },
         {
           "id": "phaser",
           "name": "Phaser",
-          "fits": "Game 2D nhiều màn, nhân vật hoạt hình, va chạm",
+          "fits": "Game 2D cần nhiều màn chơi, nhân vật và xử lý va chạm.",
           "ask": "“Dùng Phaser 4 + Vite.”",
           "source": "t36-phaser"
         },
         {
           "id": "three",
           "name": "Three.js",
-          "fits": "3D trên web: ánh sáng, camera",
+          "fits": "Cảnh 3D trong trình duyệt, có ánh sáng và camera.",
           "ask": "“Dùng Three.js + Vite + TypeScript.”",
           "source": "t36-three"
         },
         {
           "id": "engine",
           "name": "Godot / Unity",
-          "fits": "Game lớn, xuất app điện thoại/PC",
+          "fits": "Dự án game lớn hơn hoặc cần xuất thành ứng dụng cho điện thoại, máy tính.",
           "ask": "“Dùng Godot 4, GDScript.”",
           "source": "t36-godot"
         }
@@ -163,39 +196,57 @@
         }
       ],
       "insight": {
-        "text": "Mẹo chọn nhanh: game 2D nhỏ → Canvas hoặc Phaser; 3D chạy trên web → Three.js; game lớn cần app → Godot hoặc Unity.",
+        "text": "Hãy chọn công nghệ theo yêu cầu của game. Canvas hoặc Phaser phù hợp cho nhiều dự án 2D; Three.js phục vụ 3D trên web; Godot hoặc Unity dành cho nhu cầu làm game và xuất ứng dụng rộng hơn.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Không có bút “tốt nhất”. Nêu rõ tên bút trong lời dặn để AI không tự chọn thứ bạn không quen. Phiên bản thư viện đổi thường xuyên — xem trang chính thức.",
-      "dragPrompt": "Kéo trong khung tranh để thử bút này",
-      "otherFlat": "Giờ chọn một bút phẳng: Canvas, p5.js hoặc Phaser",
-      "other3d": "Giờ chọn bút Three.js hoặc Godot / Unity",
-      "triedTpl": "Đã thử {n}/{total} bút",
-      "askNote": "Chép nguyên câu này cho AI; chữ lạ trong đó là tên công cụ, AI tự hiểu."
+      "detail": "Không có một công nghệ tốt nhất cho mọi game. Ghi rõ lựa chọn trong yêu cầu để AI xây dựng đúng môi trường bạn muốn dùng. Hãy kiểm tài liệu chính thức vì phiên bản và cách cài đặt có thể thay đổi.",
+      "dragPrompt": "Kéo trong khung tranh để thử cách tương tác của lựa chọn này.",
+      "otherFlat": "Chọn Canvas, p5.js hoặc Phaser để xem nhóm công nghệ 2D.",
+      "other3d": "Chọn Three.js hoặc Godot / Unity để xem nhóm công nghệ còn lại.",
+      "triedTpl": "Đã xem {n}/{total} lựa chọn",
+      "askNote": "Đây là câu yêu cầu mẫu. Bạn có thể đưa cho AI và nhờ giải thích từng tên công cụ trước khi làm theo."
     },
     "carve": {
-      "label": "Đẽo từng nhát, lưu từng mốc",
+      "label": "Thêm tính năng và lưu phiên bản chạy tốt",
       "art": "Tranh mực: xưởng mộc đêm nhìn ngang mặt bàn. Khối gỗ bách trên giá chạm đứng trước khung cửa mở ra hồ trăng, ánh trăng sau lưng viền sáng đường bao của nó; vạch phấn trên gỗ chỉ chỗ sắp đẽo. Cây vồ gỗ cán mòn nằm trên bàn. Mỗi lần gõ vồ là thêm một tính năng: phoi gỗ bay rơi xuống bàn, khối gỗ thành hình con cá thêm một bậc, và một viên cuội mốc rơi vào khay gỗ dọc mép bàn. Ở nhát thứ tư, khối gỗ nứt; chạm viên mốc thứ ba thì khối gỗ lành lại. Tấm bảng gỗ dựa vách ghi lời dặn bằng phấn; cuộn mã nằm cuộn tròn trên bàn.",
       "malletAria": "Cây vồ: gõ để thêm tính năng “{name}”",
-      "prompt": "Gõ vồ để thêm một tính năng",
+      "prompt": "Chạm cây vồ để thêm một tính năng trong bản mô phỏng.",
       "features": [
-        { "name": "Mặt hồ", "ask": "Dựng khung từ spec.md: mặt hồ đêm trên Canvas 2D. Chưa cần điểm, âm thanh." },
-        { "name": "Cá koi", "ask": "Thêm đúng một việc: một cá koi trắng đỏ bơi chậm. Giữ nguyên mọi thứ khác." },
-        { "name": "Điều khiển", "ask": "Cho cá bơi theo ngón tay hoặc chuột." },
-        { "name": "Lá khô", "ask": "Thêm lá khô rơi chậm; cá chạm thì mất 1 tim." },
-        { "name": "Trăng rơi", "ask": "Thả mảnh trăng rơi; cá đớp thì +1 điểm." },
-        { "name": "Kết thúc ván", "ask": "Hết 30 giây hoặc hết tim thì hiện điểm." }
+        {
+          "name": "Mặt hồ",
+          "ask": "Dựng khung từ spec.md: mặt hồ đêm trên Canvas 2D. Chưa cần điểm, âm thanh."
+        },
+        {
+          "name": "Cá koi",
+          "ask": "Thêm đúng một việc: một cá koi trắng đỏ bơi chậm. Giữ nguyên mọi thứ khác."
+        },
+        {
+          "name": "Điều khiển",
+          "ask": "Cho cá bơi theo ngón tay hoặc chuột."
+        },
+        {
+          "name": "Lá khô",
+          "ask": "Thêm lá khô rơi chậm; cá chạm thì mất 1 tim."
+        },
+        {
+          "name": "Trăng rơi",
+          "ask": "Thả mảnh trăng rơi; cá đớp thì +1 điểm."
+        },
+        {
+          "name": "Kết thúc ván",
+          "ask": "Hết 30 giây hoặc hết tim thì hiện điểm."
+        }
       ],
-      "strikePrompt": "Gõ vồ để thêm: {name}",
-      "decode": "Mốc = một bản lưu của game (git commit); hỏng thì quay về được.",
-      "crackChalk": "Thêm lá khô xong thì cá đứng yên.",
-      "crackPrompt": "Chạm viên mốc 3 để quay về — hoặc gõ vồ đẽo tiếp",
-      "spreadChalk": "Đẽo tiếp trên chỗ hỏng: vết nứt lan rộng hơn.",
-      "spreadPrompt": "Chạm viên mốc 3 để quay về",
-      "revertChalk": "Về mốc 3: khối gỗ lành lại. Dặn lại, kèm bằng chứng: “Thêm lá khô xong thì cá đứng yên. Lỗi Console: [DÁN].”",
-      "redoPrompt": "Gõ vồ để thêm lại: {name}",
+      "strikePrompt": "Chạm cây vồ để thêm tính năng “{name}”.",
+      "decode": "Mỗi viên mốc đại diện cho một bản lưu thay đổi bằng Git, gọi là commit. Bạn có thể dùng mốc này để đối chiếu hoặc quay lại phiên bản trước.",
+      "crackChalk": "Sau khi thêm lá khô, cá không còn đi theo tay. Đây là lỗi mới; hành vi mong đợi là cá vẫn điều khiển được như ở mốc 3.",
+      "crackPrompt": "Chạm mốc 3 để về phiên bản còn điều khiển được cá. Bạn cũng có thể gõ tiếp để xem vì sao không nên thêm tính năng khi lỗi chưa được xử lý.",
+      "spreadChalk": "Trong mô phỏng, tiếp tục thêm tính năng khi lỗi cũ chưa được sửa làm việc tìm nguyên nhân khó hơn.",
+      "spreadPrompt": "Chạm mốc 3 để quay lại phiên bản chạy tốt trước khi thử sửa.",
+      "revertChalk": "Đã trở về mốc 3. Khi giao lại việc, hãy nói rõ: “Sau khi thêm lá khô, cá đứng yên thay vì đi theo tay.” Kèm bước tái hiện và thông báo lỗi nếu có.",
+      "redoPrompt": "Chạm cây vồ để thử thêm lại tính năng “{name}”.",
       "trayCount": "Mốc {n}/{total}",
       "pebbleAria": "Mốc {n}: {name}",
       "backAria": "Mốc {n}: {name} — chạm để quay về mốc này",
@@ -205,42 +256,45 @@
         "steps": [
           {
             "label": "Tạo dự án",
-            "detail": "Làm một lần: nhờ AI hướng dẫn tạo dự án bằng Vite (công cụ dựng sẵn khung trang web).",
-            "why": "Có khung và chỗ chạy thử sẵn, khỏi cài đặt tay."
+            "detail": "Nhờ AI hướng dẫn tạo dự án bằng Vite, công cụ hỗ trợ khởi tạo và chạy thử ứng dụng web. Yêu cầu giải thích các file chính để bạn biết đang sửa ở đâu.",
+            "why": "Một bộ khung có sẵn giúp bạn tập trung vào game và có cách chạy thử thống nhất từ đầu."
           },
           {
             "label": "Nhờ AI dựng khung",
-            "detail": "Dán bản mô tả game (spec.md), dặn: dựng khung chạy được, chưa cần đẹp.",
-            "why": "Có khung chạy được trước, mọi tính năng sau gắn vào đó."
+            "detail": "Đưa file spec.md cho AI và yêu cầu làm phần cơ bản chạy được trước. Chưa cần hoàn thiện hình ảnh hoặc thêm mọi tính năng cùng lúc.",
+            "why": "Phần cơ bản chạy được tạo nền để kiểm từng tính năng bổ sung sau đó."
           },
           {
             "label": "Chạy thử trên máy",
-            "detail": "Một lệnh (npm run dev) mở game trong trình duyệt; sửa xong là thấy ngay.",
-            "why": "Thấy kết quả sau mỗi thay đổi thì phát hiện lỗi sớm."
+            "detail": "Dùng lệnh chạy thử của dự án, chẳng hạn npm run dev, để mở game trong trình duyệt. Quan sát kết quả sau mỗi thay đổi.",
+            "why": "Chạy thử ngay giúp phát hiện lỗi gần với thay đổi vừa thực hiện, thay vì để nhiều lỗi tích lại."
           },
           {
             "label": "Thêm một tính năng",
-            "detail": "Dặn đúng một việc, chạy thử, rồi mới dặn việc sau.",
-            "why": "Một việc mỗi lần thì biết chắc cái gì làm hỏng cái gì."
+            "detail": "Giao một thay đổi cụ thể, chạy thử cả tính năng mới lẫn phần liên quan rồi mới chuyển sang việc tiếp theo.",
+            "why": "Phạm vi thay đổi nhỏ giúp thu hẹp nguyên nhân khi một chức năng đang chạy bị hỏng."
           },
           {
             "label": "Sửa lỗi có bằng chứng",
-            "detail": "Dán dòng lỗi màu đỏ (Console, mở bằng phím F12) + “mong đợi… nhưng thấy…”.",
-            "why": "Bằng chứng giúp AI sửa đúng gốc, không đoán mò."
+            "detail": "Ghi các bước làm xuất hiện lỗi, kết quả mong đợi và kết quả thực tế. Kèm ảnh, video hoặc thông báo trong Console của trình duyệt nếu có.",
+            "why": "Bằng chứng cụ thể giúp AI tìm đúng vấn đề và giúp bạn kiểm xem bản sửa đã giải quyết lỗi chưa."
           },
           {
             "label": "Lưu mốc, làm tính năng kế",
-            "detail": "Mốc = một bản lưu của game (git commit); hỏng thì quay về được. Lưu xong, quay lại bước 4 với tính năng kế.",
-            "why": "Mỗi tính năng một mốc: hỏng thì quay về, không phải làm lại từ đầu."
+            "detail": "Sau khi chạy thử đạt, lưu thay đổi thành một Git commit. Tiếp tục từ bước thêm tính năng với yêu cầu kế tiếp.",
+            "why": "Các mốc đã kiểm giúp bạn so sánh hoặc quay lại phiên bản chạy tốt mà không phải làm lại toàn bộ game."
           },
           {
             "label": "Đưa lên mạng",
-            "detail": "Làm một lần cuối: nhờ AI đóng gói (npm run build) và đăng lên GitHub Pages, Vercel hoặc Netlify.",
-            "why": "Có đường link là bạn bè chơi được ngay."
+            "detail": "Khi bản game đã được kiểm, nhờ AI hướng dẫn đóng gói bằng npm run build và đưa lên dịch vụ như GitHub Pages, Vercel hoặc Netlify.",
+            "why": "Bản triển khai có đường link để người khác mở và chơi thử bằng trình duyệt."
           }
         ],
         "takeaway": "t36-scaffold",
-        "cards": ["t36-feature", "t36-bug"]
+        "cards": [
+          "t36-feature",
+          "t36-bug"
+        ]
       },
       "prompts": [
         "Tạo giúp tôi một dự án Vite mẫu vanilla tên ho-koi và giải thích từng file sinh ra.",
@@ -265,19 +319,19 @@
           },
           {
             "line": 2,
-            "text": "Lấy “cây cọ” 2D để vẽ lên khung."
+            "text": "Lấy đối tượng vẽ 2D của canvas để dùng các lệnh tô màu và vẽ hình."
           },
           {
             "line": 3,
-            "text": "Cá koi: đang ở đâu (x, y) và muốn tới đâu (tx, ty)."
+            "text": "Lưu vị trí hiện tại của cá ở x, y và vị trí đích ở tx, ty."
           },
           {
             "line": 5,
-            "text": "Ngón tay hoặc chuột đi tới đâu, cá muốn bơi tới đó."
+            "text": "Khi nhận sự kiện di chuyển con trỏ, chương trình cập nhật vị trí đích của cá."
           },
           {
             "line": 11,
-            "text": "Mỗi khung hình, cá bơi 8% quãng còn lại — nên lượn mềm, không giật."
+            "text": "Mỗi khung hình, cá đi thêm 8% khoảng cách còn lại tới đích. Cách tính này tạo cảm giác cá tiến dần tới con trỏ."
           },
           {
             "line": 14,
@@ -308,56 +362,64 @@
         }
       ],
       "insight": {
-        "text": "Mỗi tính năng một nhát, xong nhát nào lưu mốc nhát đó. Hỏng thì quay về mốc trước, không phải đẽo lại từ đầu.",
+        "text": "Sau mỗi thay đổi, hãy chạy thử và lưu phiên bản đạt yêu cầu. Nếu xuất hiện lỗi, bạn có mốc để so sánh và xác định thay đổi gây ra lỗi, thay vì yêu cầu AI viết lại toàn bộ.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Bạn không cần nhớ lệnh git: dặn AI “lưu mốc cho thay đổi vừa rồi” hoặc “quay về mốc trước” là đủ. Lệnh và phiên bản có thể đổi — xem hướng dẫn chính thức của Vite."
+      "detail": "Bạn có thể nhờ AI hướng dẫn lưu mốc bằng Git và giải thích cách khôi phục khi cần. Trước khi quay về mốc cũ, cần biết thay đổi nào sẽ bị bỏ đi. Với lệnh cài đặt hoặc triển khai, hãy đối chiếu tài liệu chính thức của công cụ."
     },
     "layers": {
-      "label": "Game lớn dần từng lớp",
+      "label": "Kiểm từng tính năng trước khi ghép thành game",
       "art": "Tranh mực: một chậu đá tròn rỗng lơ lửng trong bóng tối trên bóng đổ mềm. Phía trên, bảy tờ giấy can treo cách nhau, mỗi tờ một lớp của trò chơi — mặt nước, cá koi, bàn tay dẫn đường, trăng rơi, điểm và tim, tiếng nước, đom đóm — tên lớp ghi trên mép trước. Chạm tờ đang sáng: tờ giấy hạ xuống chậu, gợn một vòng sóng, câu dặn của lớp đó hiện bên chậu và hồ sống thêm một bậc. Đủ bảy lớp, góc nhìn nâng lên trên chậu và trò chơi thật chạy trong lòng nước.",
-      "prompt": "Chạm tờ giấy đang sáng để thả vào chậu",
+      "prompt": "Đây là bản minh hoạ đã dựng sẵn. Chạm tờ giấy đang sáng để thêm một tính năng và đọc cách kiểm tính năng đó.",
       "layerAria": "Lớp {n}: {name}",
       "layerTag": "{n} · {name}",
       "countTpl": "Lớp {n}/{total}",
-      "promptLabel": "Câu dặn đã tạo ra lớp này",
+      "promptLabel": "Yêu cầu mẫu cho tính năng này",
+      "checkLabel": "Cách kiểm tra",
       "layers": [
         {
           "id": "water",
           "name": "Mặt nước",
-          "prompt": "Vẽ mặt hồ đêm màu chàm, gợn sóng nhẹ."
+          "prompt": "Vẽ mặt hồ đêm màu chàm, gợn sóng nhẹ.",
+          "check": "Mặt hồ xuất hiện đúng màu; chưa có cá hoặc vật thể của các tính năng sau."
         },
         {
           "id": "fish",
           "name": "Cá koi",
-          "prompt": "Thêm một cá koi trắng đỏ, thân uốn khi bơi."
+          "prompt": "Thêm một cá koi trắng đỏ, thân uốn khi bơi.",
+          "check": "Cá xuất hiện, di chuyển và có chuyển động uốn thân."
         },
         {
           "id": "control",
           "name": "Điều khiển",
-          "prompt": "Cho cá bơi theo ngón tay hoặc chuột."
+          "prompt": "Cho cá bơi theo ngón tay hoặc chuột.",
+          "check": "Rê chuột hoặc kéo ngón tay và kiểm xem cá có đi theo hay không."
         },
         {
           "id": "moon",
           "name": "Trăng rơi",
-          "prompt": "Thả mảnh trăng rơi; cá chạm thì +1 điểm."
+          "prompt": "Thả mảnh trăng rơi; cá chạm thì +1 điểm.",
+          "check": "Cho cá chạm một mảnh trăng và kiểm xem điểm có tăng đúng 1 hay không."
         },
         {
           "id": "leaf",
           "name": "Lá khô",
-          "prompt": "Thêm lá khô rơi chậm; cá chạm thì mất 1 trong 3 tim."
+          "prompt": "Thêm lá khô rơi chậm; cá chạm thì mất 1 trong 3 tim.",
+          "check": "Cho cá chạm một lá khô và kiểm xem có mất đúng 1 tim hay không."
         },
         {
           "id": "end",
           "name": "Kết thúc ván",
-          "prompt": "Hết 30 giây hoặc hết tim thì hiện điểm trong vòng ensō."
+          "prompt": "Hết 30 giây hoặc hết tim thì hiện điểm trong vòng ensō.",
+          "check": "Đợi hết giờ hoặc hết tim; game phải kết thúc và hiển thị điểm."
         },
         {
           "id": "sound",
           "name": "Âm thanh",
-          "prompt": "Tiếng “tõm” khi đớp trăng; mặc định tắt."
+          "prompt": "Tiếng “tõm” khi đớp trăng; mặc định tắt.",
+          "check": "Âm thanh mặc định tắt. Sau khi bật, cá chạm trăng mới phát tiếng nước."
         }
       ],
       "play": {
@@ -385,22 +447,32 @@
         }
       ],
       "insight": {
-        "text": "Bảy câu dặn ngắn, mỗi câu một tính năng, chạy thử sau mỗi câu — game lớn lên mà không vỡ.",
+        "text": "Mỗi yêu cầu trong ví dụ chỉ thêm một tính năng và đi kèm một cách kiểm. Chia nhỏ như vậy giúp bạn biết phần nào đã hoạt động, phần nào cần sửa và lỗi xuất hiện sau thay đổi nào.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Hết ván, mở thẻ mang về: bộ prompt đầy đủ để tự làm lại game này từ đầu.",
+      "detail": "Sau khi chơi thử, bạn có thể mở thẻ mang về để lấy bộ yêu cầu mẫu. Khi tự làm lại game, vẫn cần kiểm từng bước trong dự án của mình.",
       "takeaway": "t36-pack",
-      "wrongOrder": "Chưa tới lớp này — thả tờ “{name}” trước",
-      "cards": ["t36-mobile", "t36-ship"]
+      "wrongOrder": "Tính năng này cần bước trước hoàn thành. Hãy chọn tờ “{name}” trước.",
+      "cards": [
+        "t36-mobile",
+        "t36-ship"
+      ]
     },
     "vibe": {
-      "label": "Code theo cảm giác có đủ không?",
+      "label": "Nhờ AI viết code vẫn cần kiểm tra",
       "art": "Tranh mực: nhìn chúc xuống một hồ nước trong và sâu. Trên mặt nước, trò chơi cá koi đang chạy: con cá lượn vòng, mảnh trăng, bóng trăng vỡ. Dưới đáy, mã nguồn của trò chơi viết mực trên các phiến đá phẳng, vệt sáng khúc xạ trôi qua. Dọc mép gần là năm hòn đá to có nến, mờ như ngoài nét. Chạm hòn nào, nến thắp, tên người nói hiện trên mặt nước và hồ đổi theo: lấy nét ở mặt nước hay xuống tận đáy đọc code, vết nứt son chạy qua nửa số dòng, một đèn giấy có ấn son nổi lên, hàng rào tre mọc quanh chỗ nông. Kéo lên xuống trên mặt nước để tự dời tiêu cự. Đủ năm, nước lặng và một vòng ensō hiện ra.",
-      "prompt": "Chạm từng ngọn nến để nghe năm người",
+      "prompt": "Chạm từng ngọn nến để đọc năm góc nhìn về việc dùng AI viết code.",
       "group": "Năm góc nhìn về vibe coding",
       "stoneAria": "Góc nhìn: {who}",
+      "roles": [
+        "Người đặt tên",
+        "Lập trình viên",
+        "Hãng bảo mật",
+        "Từ điển",
+        "Người mới"
+      ],
       "perspectives": {
         "stones": [
           {
@@ -451,18 +523,18 @@
           }
         ],
         "common": {
-          "text": "Với game nhỏ, cứ để AI viết rồi chơi thử. Có đăng nhập, tiền hay dữ liệu người dùng thì phải có người đọc kỹ code.",
+          "text": "AI có thể giúp người mới tạo được sản phẩm chạy thử, nhưng sản phẩm chạy được chưa có nghĩa là đã đúng hoặc an toàn. Hãy xem thay đổi, thử các tình huống và ghi rõ phần nào bạn chưa đủ khả năng kiểm.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
-      "detail": "Game hồ koi chạy trong trình duyệt, không có tài khoản hay thanh toán, nên rủi ro thấp. Khi app có đăng nhập, tiền hay dữ liệu người dùng, hãy nhờ người biết code xem lại.",
-      "question": "Vibe coding: bảo AI viết code, chạy thử, không đọc code.",
-      "focusTop": "Mặt nước",
-      "focusBottom": "Đáy (code)",
-      "focusPrompt": "Kéo lên xuống mặt hồ để nhìn xuống đáy code",
-      "left": "Còn {n} người"
+      "detail": "Game trong bài chạy trong trình duyệt, không có tài khoản hay thanh toán nên phạm vi rủi ro tương đối thấp. Với ứng dụng có dữ liệu người dùng, đăng nhập hoặc giao dịch, hãy nhờ người có chuyên môn kiểm tra.",
+      "question": "Trong cách dùng thuật ngữ ở đây, vibe coding là nhờ AI viết code và đánh giá bằng kết quả chạy, nhưng không đọc mã nguồn.",
+      "focusTop": "Kết quả trên màn hình",
+      "focusBottom": "Mã nguồn bên dưới",
+      "focusPrompt": "Kéo lên hoặc xuống trên mặt hồ để chuyển từ xem game sang xem phần code bên dưới.",
+      "left": "Còn {n} góc nhìn chưa đọc."
     }
   },
   "sources": {

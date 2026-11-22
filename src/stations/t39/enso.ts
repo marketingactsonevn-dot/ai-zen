@@ -460,13 +460,14 @@ export function ensoScene(ctx: SceneCtx) {
     spots.push(...([[0, 0, 0.5, 71], [0.36, 0.3, 0.3, 72], [-0.3, 0.38, 0.2, 73]] as const).map(([du, dv, k, seed]) => (
       { id: -seed, n: 0, u: R * (gx * 1.72 + du * (wide ? 1 : 0.8)), v: R * (gy + dv), w: R * k * (wide ? 1 : 0.8), seed: seed * 53, on: true })))
     // the brush on its rest: in the near sand just off the ring's right front (a phone: under the ring)
-    const bw = wide ? 230 : 190
+    const bw = wide ? 230 : clamp(W * .38, 110, 190)
     const a0 = L.gap + 15 * D2R
     const sy = project(Math.cos(a0) * R, Math.sin(a0) * R, 0, 0)[1]
     let [bx, by] = project(wide ? R * 1.05 : R * 0.22, wide ? R * 0.75 : R * 1.5, 0, 0)
     // never over the start dot: the first touch there must land on the sand, not on the brush
     if (!wide) by = Math.max(by, sy + 52 + bw * 0.3)
-    Object.assign(brush.style, { left: `${f1(bx - bw * 0.5)}px`, top: `${f1(by - bw * 0.3)}px`, width: `${bw}px` })
+    const brushTop = Math.min(by - bw * .3, T0 + Ha - bw * .45 - 24)
+    Object.assign(brush.style, { left: `${f1(bx - bw * .5)}px`, top: `${f1(brushTop)}px`, width: `${bw}px` })
     Object.assign(mist.style, { top: `${f1(hz0 - Ha * 0.08)}px`, height: `${f1(Ha * 0.16)}px` })
     sky.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     Object.assign(sky.style, { width: `${W}px`, height: `${H}px` })

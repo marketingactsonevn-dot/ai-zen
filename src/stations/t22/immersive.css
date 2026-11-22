@@ -1,0 +1,63 @@
+/* Scene-specific reading and direct gestures; no side panels or duplicate button rows. */
+.g8y2.g8y3 { mask-image: none; -webkit-mask-image: none; cursor: auto; }
+.g8y3-reader { z-index: 4; }
+.g8y3 .g8y3-read { position: static; transform: none; }
+.g8y3 .g8y3-read[hidden] { display: none; }
+.g8y3 .g8y3-read p { margin: 0; transform: none; opacity: 1; transition: none; color: var(--ink); }
+.g8y3 .g8y3-col { bottom: auto; }
+.g8w3-visual { position: absolute; }
+.g8w3-reader { position: absolute; z-index: 4; overflow-y: auto; overscroll-behavior: contain; }
+.g8w3-reader .g8w3-decode { position: static; text-align: left; font: 400 1rem/1.65 var(--serif); color: var(--ink); text-shadow: none; }
+.g8w3-reader .p2t-card { top: auto !important; left: auto; right: auto; max-height: none !important; transform: none; overflow: visible; }
+.g8w3-reader .p2t-card .p2t-fact, .g8w3-beat-help { margin: 8px 0 0; color: var(--ink); text-shadow: none; }
+.g8w3-reader .p2-eyebrow { line-height: 1.5; }
+.g8w3-visual .g8w3-seal span { white-space: normal; min-width: 130px; text-align: center; line-height: 1.35; }
+/* The water section and tea room remain whole scenes; their writing belongs to their materials. */
+.scene-art .g8y3 .g8y3-reader { position: absolute; inset: 0; width: auto; max-height: none; transform: none; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; pointer-events: none; }
+.scene-art .g8y3 .g8y3-head { position: absolute; left: 5%; top: 3%; width: min(41rem, 54%); gap: 6px; }
+.scene-art .g8y3 .g8y3-sentence { font: 400 clamp(1.1rem, 1.6vw, 1.55rem)/1.5 var(--serif); }
+.scene-art .g8y3 .g8y3-cap { font: 400 .85rem/1.5 var(--sans); max-width: 34rem; }
+.scene-art .g8y3 .g8y3-cap summary { display: none; }
+.scene-art .g8y3 .g8y3-cap > p { display: block; margin: 0; }
+.scene-art .g8y3 .g8y3-col { position: absolute; left: 67%; right: 3%; top: var(--reading-y, 34%); padding: 14px 0 14px 20px; border-left: 1px solid var(--line-2); background: none; }
+.scene-art .g8y3 .g8y3-read { gap: 7px; }
+.scene-art .g8y3 .g8y3-read p { font: 400 clamp(1.15rem, 1.7vw, 1.6rem)/1.5 var(--serif); text-shadow: 0 0 15px var(--paper); }
+.scene-art .g8y3 .g8y3-at { font: 500 .8rem/1.4 var(--sans); color: var(--vermilion); }
+.scene-art .g8y3 .g8y3-intro { display: none; }
+.scene-art .g8y3 .g8y2-pebble { pointer-events: auto; cursor: grab; }
+.scene-art .g8y3 .g8y2-pebble:active { cursor: grabbing; }
+.scene-art .g8w3-visual { inset: 0; width: 100%; height: 100%; border-radius: 0; overflow: visible; }
+.scene-art .g8w3-reader { left: 12%; right: auto; top: auto; bottom: 2%; width: min(52rem, 68%); max-height: 30%; transform: none; padding: 12px 22px; border: 0; border-radius: 0; background: linear-gradient(105deg, color-mix(in srgb, var(--paper) 95%, transparent), color-mix(in srgb, var(--paper) 86%, transparent) 82%, transparent); box-shadow: none; scrollbar-width: thin; }
+.scene-art .g8w3-reader .p2t-card { position: static; width: auto; padding: 0; border: 0; background: none; box-shadow: none; }
+.scene-art .g8w3-reader .p2t-card .p2t-fact { font: 400 clamp(1rem, 1.25vw, 1.35rem)/1.6 var(--serif); }
+.scene-art .g8w3-reader .g8w3-decode { background: none; box-shadow: none; }
+.scene-art .g8w3-reader .g8w3-decode summary { font: 400 .85rem/1.5 var(--sans); color: var(--ink-2); }
+.scene-art .g8w3-reader.beat2 { left: 8%; width: min(38rem, 48%); bottom: 29%; max-height: 24%; padding: 8px 16px; }
+.scene-art .g8w3-reader.beat2 .g8w3-decode { display: none; }
+.scene-art .g8w3-reader .g8w3-beat-help { font: 400 1rem/1.5 var(--serif); }
+@media (max-width: 760px) {
+ .scene-art .g8y3 .g8y3-head { left: 4%; right: 4%; top: 0; width: auto; }
+ .scene-art .g8y3 .g8y3-sentence { font-size: 1.05rem; }
+ .scene-art .g8y3 .g8y3-col { left: 8%; right: 8%; top: auto; bottom: 3%; text-align: center; border-left: 0; border-top: 1px solid var(--line-2); padding: 10px; background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 88%, transparent)); }
+ .scene-art .g8y3 .g8y3-read p { font-size: 1.08rem; }
+ .scene-art .g8w3-reader { left: 4%; right: 4%; bottom: 1%; top: auto; width: auto; max-height: 39%; padding: 10px 14px; }
+ .scene-art .g8w3-reader .p2t-card .p2t-fact { font-size: .95rem; line-height: 1.5; }
+ .scene-art .g8w3-reader.beat2 { left: 4%; right: 4%; width: auto; bottom: 29%; max-height: 19%; padding: 6px 12px; }
+}
+.scene-art.g8w3-layout:has(.g8w3-done) .g8w3-reader { display: none; }
+
+/* Names follow the real lanterns; the pond itself is the control. */
+.scene-art .g8h3 .g8h-tag { display: block; }
+
+.scene-art .g8h3 .g8h-tag { max-width: min(24rem, 75vw); }
+@media (max-width: 760px) {
+ .scene-art .g8h3 .g8h-tag { max-width: 11rem; }
+ .scene-art .g8h3 .g8h-tag span { display: block; font-size: .8rem; }
+}
+
+/* Notes rest on the tatami as a sheet of paper, warm in the room's night light. */
+.scene-art .g8w3-reader { --ink: #252e43; --ink-2: #465169; --ink-3: #6a645b; --paper: #eee6d3; background: linear-gradient(100deg, #eee5cd, #e5dcc7 85%, #d9ceb3); clip-path: polygon(0 1%, 7% 0, 28% 1%, 51% 0, 74% 1%, 95% 0, 100% 2%, 99.7% 50%, 100% 98%, 81% 100%, 61% 99%, 36% 100%, 14% 99%, 0 100%, .4% 48%); }
+:root[data-theme='dark'] .scene-art .g8w3-reader { background: linear-gradient(100deg, #b9ad91, #a99d84); }
+
+.scene-art .g8w3-reader .g8w3-decode { pointer-events: auto; }
+.scene-art .g8w3-reader[data-scroll-hint]::before { content: attr(data-scroll-hint); display: block; position: sticky; top: -12px; z-index: 1; padding: 3px 0; background: var(--paper); color: var(--ink-2); text-align: right; font: 500 .72rem/1.4 var(--sans); }

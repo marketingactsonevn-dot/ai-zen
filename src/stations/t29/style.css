@@ -653,6 +653,8 @@
 :root[data-theme='dark'] .t29d-stake .t29d-msg {
   color: color-mix(in srgb, var(--ink) 70%, var(--t29-wood));
 }
+.t29d-readout { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); margin: 0; padding: 0.35em 0.7em; color: var(--ink); background: color-mix(in srgb, var(--paper) 92%, transparent); border-radius: 3px; font: 500 15px/1.3 var(--sans); white-space: nowrap; pointer-events: none; z-index: 2; }
+.t29d.is-open .t29d-readout { visibility: hidden; }
 .t29d-msg {
   margin: 0;
   font: 400 clamp(14px, 1.1vw, 15px)/1.4 var(--serif);

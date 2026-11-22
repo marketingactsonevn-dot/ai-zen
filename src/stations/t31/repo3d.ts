@@ -875,7 +875,7 @@ export function repoScene3d(ctx: SceneCtx) {
     // H2-ish: a faint curved ink arrow under the island until the first walk round
     const arrow = g.gesture('circle', () => {
       const [w, hh] = W2()
-      return [w / 2, hh * (portrait ? 0.8 : 0.84)]
+      return [w / 2, Math.min(hh * (portrait ? 0.8 : 0.84), hh - (portrait ? 58 : 76))]
     }, { r: portrait ? 34 : 44 })
     arrow.el.append(h('span', { class: 't31r3-orbit' }, K.orbit))
     marks.push(count, arrow)
@@ -1000,6 +1000,14 @@ export function repoScene3d(ctx: SceneCtx) {
     andon.forEach((a, j) => k.tappable(a.g, fill(K.pickAria, { name: K.repos[j].name }), () => pick(j)))
     // where the camera stands: round the side / back (the back signals' dots show, the front ones hide), and the first
     // walk round retires the arrow
+    // a shortcut round the houses, for whoever does not drag the view (audit 31/4): back view ⇄ front view
+    const turnBtn = h('button', { class: 't31r3-turn', type: 'button', onClick: () => {
+      const [t, yaw, pitch, z] = sawBackNow ? views.readme : views.releases
+      // reduced motion jumps in one frame, read before the camera moves: one more frame lets the view state catch up
+      void k.fly(t, yaw, pitch, 1.3).then(() => timers.push(window.setTimeout(() => k.render(), 60)))
+      k.dolly(z)
+    } }, K.backView)
+    root.append(turnBtn)
     const dir = new THREE.Vector3()
     let camYaw = 0, sawBackNow = false
     k.onFrame(() => {
@@ -1010,6 +1018,7 @@ export function repoScene3d(ctx: SceneCtx) {
       const b = c.z < Math.abs(c.x) * 1.1
       if (b !== sawBackNow) {
         root.classList.toggle('t31r3-back', (sawBackNow = b))
+        turnBtn.textContent = b ? K.frontView : K.backView
         if (b && !sawBack) (sawBack = true), open()
       }
       if (!walked && Math.abs(camYaw) > 0.35) (walked = true), arrow.done(), step()

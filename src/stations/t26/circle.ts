@@ -1,3 +1,4 @@
+import { load, save } from '../../core/store'
 import { fill, h, nextId, s } from '../../core/dom'
 import type { Fact } from '../../core/content'
 import { blob, clamp, curve, onDigit, onSize, p2Defs, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
@@ -131,15 +132,19 @@ export const circleScene: SceneDef = {
     const ends = S.ends.map((t, i) => h('p', { class: `t26c-end e${i}`, 'aria-hidden': 'true' }, t))
     // the lanterns: buttons on the projected points; the cord is drawn by CSS up from the top cap
     const lamps = stones.map((st, i) => {
-      return h('button', { class: 't26c-lantern', type: 'button', 'aria-pressed': 'false', 'aria-label': fill(S.lampAria, { n: i + 1 }), 'data-who': st.who, onClick: () => hear(i) }, h('span', { class: 't26c-cord', 'aria-hidden': 'true' }), lanternArt())
+      return h('button', { class: 't26c-lantern', type: 'button', 'aria-pressed': 'false', 'aria-label': `${fill(S.lampAria, { n: i + 1 })}: ${st.who}`, 'data-who': st.who, onClick: () => hear(i) }, h('span', { class: 't26c-cord', 'aria-hidden': 'true' }), lanternArt())
     })
     const strip = h('div', { class: 't26c-strip', hidden: true })
     const root = h('div', { class: 't26c' }, h('p', { class: 'visually-hidden' }, S.art), h('p', { class: 'visually-hidden' }, S.question), svg, ...ends, h('div', { class: 't26c-lamps', role: 'group', 'aria-label': S.label }, ...lamps), strip)
-    ctx.art.append(root)
+    // The painted pavilion clips at its frame; the reading uses the full art area.
+    ctx.art.append(root, strip)
     ctx.prompt(S.prompt)
     const g = guide(ctx)
 
     // ── state
+    const memoryKey = 'garden-moon:26:5:lanterns'
+    const saved = load<unknown>(memoryKey, [])
+    let restore = Array.isArray(saved) ? [...new Set(saved.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < n))] : []
     const heard = new Set<number>()
     let active = -1
     let cam: Cam | null = null
@@ -187,15 +192,22 @@ export const circleScene: SceneDef = {
     }
     function placeStrip() {
       if (active < 0 || !cam) return
-      const [hx, hy] = hook(active)
-      const b = lamps[active]
-      const r = parseFloat(b.style.getPropertyValue('--r')) || lampR
-      const cord = parseFloat(b.style.getPropertyValue('--cord')) || r
-      const sw = Math.min(W * (W > Hs * 1.1 ? 0.16 : 0.46), 230)
-      const top = hy + cord + r * 3.75
+      const [hx] = hook(active)
+      const wide = W > Hs * 1.1
+      const sw = Math.min(W * (wide ? 0.25 : 0.9), wide ? 330 : 420)
+      // A wide reading strip must clear every lantern, including those still on
+      // the side beams. Clamping it upward to reserve text height blocked their
+      // touch targets on phones. Long text can scroll in the space below them.
+      const top = Math.max(...lamps.map((_, i) => {
+        const depth = at[i] === 'start' ? toCam(cam!, START[i])[2] : toCam(cam!, PIVOT)[2]
+        const r = clamp((cam!.f * LAMP) / depth, 14, 34)
+        const cord = r * (at[i] === 'start' ? 1.5 : slot[i] === 1 ? 0.7 : 1.5)
+        return hook(i)[1] + cord + r * 4.5 + 12
+      }))
       // keep the strip inside the frame
       const x = clamp(hx - sw / 2, 10, W - sw - 10)
-      Object.assign(strip.style, { width: `${f1(sw)}px`, transform: `translate(${f1(x)}px, ${f1(top)}px)` })
+      Object.assign(strip.style, { width: `${f1(sw)}px`, maxHeight: `${Math.max(70, ctx.art.clientHeight - top - 10)}px`, transform: `translate(${f1(x)}px, ${f1(top)}px)` })
+      strip.tabIndex = 0
     }
     function placeBeam() {
       const t = tilt()
@@ -408,6 +420,11 @@ export const circleScene: SceneDef = {
       placeBeam()
       placeStrip()
       g.refresh()
+      if (restore.length) {
+        const previous = restore
+        restore = []
+        previous.forEach(i => hear(i, true))
+      }
     }
     ctx.onCleanup(onSize(ctx.art, paint))
 
@@ -424,10 +441,11 @@ export const circleScene: SceneDef = {
     ctx.onCleanup(() => ctx.el.removeEventListener('p2:idle', onIdle))
     ctx.onCleanup(onDigit((d) => d <= n && hear(d - 1)))
 
-    function hear(i: number) {
+    function hear(i: number, restoring = false) {
       if (!cam) return
       const first = !heard.has(i)
       heard.add(i)
+      if (!restoring) save(memoryKey, [...heard].filter(k => k !== i).concat(i))
       if (active >= 0) lamps[active].classList.remove('speaking')
       active = i
       const st = stones[i]
@@ -442,7 +460,7 @@ export const circleScene: SceneDef = {
       const firstFill = strip.hidden
       strip.hidden = false
       if (firstFill) strip.setAttribute('aria-live', 'polite')
-      if (!ctx.reduced) strip.animate([{ clipPath: 'inset(0 0 100% 0)', rotate: '-3deg' }, { clipPath: 'inset(0 0 0 0)', rotate: '2deg', offset: 0.6 }, { clipPath: 'inset(0 0 0 0)', rotate: '0deg' }], { duration: 1100, easing: 'ease-out' })
+      if (!restoring && !ctx.reduced) strip.animate([{ clipPath: 'inset(0 0 100% 0)', rotate: '-3deg' }, { clipPath: 'inset(0 0 0 0)', rotate: '2deg', offset: 0.6 }, { clipPath: 'inset(0 0 0 0)', rotate: '0deg' }], { duration: 1100, easing: 'ease-out' })
       if (first) {
         // carried to the end its reason belongs to: the second lantern on an end hangs a hand's width in
         at[i] = 'beam'
@@ -453,19 +471,14 @@ export const circleScene: SceneDef = {
         count.set(heard.size)
       }
       placeStrip()
-      ctx.chime(first ? 'soft' : 'tap')
+      if (!restoring) ctx.chime(first ? 'soft' : 'tap')
       if (heard.size === n && !root.classList.contains('all')) {
         root.classList.add('all')
-        // the reasons are hung: the strips roll up, the beam settles level, the light warms the whole ceiling
-        setTimeout(() => {
-          if (!root.isConnected) return
-          strip.hidden = true
-          lamps.forEach((b) => b.classList.remove('speaking'))
-          active = -1
-        }, ctx.reduced ? 0 : 2600)
-        count.done()
+        // Keep the last perspective available to read, including with motion off.
+        // A timed roll-up used to hide it immediately in reduced-motion mode.
+        count.set(n)
         ctx.insight(F(S.perspectives.common))
-        ctx.chime('ok')
+        if (!restoring) ctx.chime('ok')
       } else if (heard.size < n) ctx.prompt(fill(S.promptNext, { n: n - heard.size }))
     }
   },

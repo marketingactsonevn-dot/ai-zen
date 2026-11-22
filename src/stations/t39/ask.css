@@ -9,8 +9,8 @@
   --t39a-deep: color-mix(in srgb, var(--wash) 70%, var(--water));
   --t39a-bankc: color-mix(in srgb, var(--moss-b) 55%, var(--paper-2));
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: calc(-1 * var(--top));
   /* the script sets the full screen height: the water runs on under the prompt and the rail */
   height: calc(100% + var(--top) + 24px);
@@ -995,3 +995,41 @@
   fill: var(--rock-mid);
   opacity: 0.8;
 }
+
+/* Narrow displays keep the pond visible around a readable list of the same leaves. */
+.t39a-mobile-guide { display:none; }
+.t39a.compact .t39a-post { display:none; }
+.t39a.compact .t39a-mobile-guide {
+  position:absolute; z-index:2; inset:var(--ask-top) 0 auto; max-height:var(--ask-room); overflow-y:auto;
+  overscroll-behavior:contain; scrollbar-width:thin; display:flex; flex-direction:column;
+  gap:8px; padding:12px clamp(15px,5vw,28px) 54px; color:var(--ink);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--paper) 94%,transparent),color-mix(in srgb,var(--paper) 87%,transparent) calc(100% - 54px),transparent);
+}
+.t39a.compact .t39a-step-number,.t39a.compact .t39a-private { margin:0; color:var(--ink-2); font:500 .75rem/1.5 var(--sans); }
+.t39a.compact .t39a-step-number:empty { display:none; }
+.t39a.compact .t39a-step-title { margin:0 0 4px; font:500 clamp(1.2rem,5.1vw,1.65rem)/1.24 var(--serif); color:var(--ink); }
+.t39a.compact .t39a-pads,.t39a.compact .t39a-edit-answers { position:static; display:grid; width:auto; height:auto; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; transform:none; }
+.t39a.compact .t39a-pads .t39a-deco,.t39a.compact .t39a-pad .p2g-dot,.t39a.compact:not(.is-done) .t39a-edit-answers,.t39a.compact.is-done .t39a-pads { display:none; }
+.t39a.compact .t39a-pad,.t39a.compact .t39a-stone {
+  position:relative; inset:auto !important; margin:0 !important; width:100% !important; height:auto !important;
+  display:flex; flex-direction:row; justify-content:flex-start; align-items:center; gap:5px; min-width:0; min-height:58px;
+  padding:7px 1px; border:0; border-bottom:1px solid color-mix(in srgb,var(--ink-3) 42%,transparent);
+  border-radius:0; background:none; box-shadow:none; text-align:left; cursor:pointer;
+  transform:none !important; transition:none; opacity:1; pointer-events:auto; animation:none;
+}
+.t39a.compact .t39a-pad .t39a-pad-art,.t39a.compact .t39a-stone-art {
+  position:static; inset:auto; flex:0 0 26px; width:26px; height:26px; filter:none; transform:none; opacity:1;
+}
+.t39a.compact .t39a-pad-label,.t39a.compact .t39a-pad-label.long {
+  padding:0; text-align:left; color:var(--ink); text-shadow:none; font:500 .835rem/1.4 var(--sans);
+}
+.t39a.compact .t39a-pad:focus-visible,.t39a.compact .t39a-stone:focus-visible { outline:2px solid var(--vermilion); outline-offset:-1px; }
+.t39a.compact .t39a-pad[aria-pressed=true] { border-bottom-color:var(--vermilion); }
+.t39a.compact .t39a-private { margin-top:7px; font-weight:400; }
+.t39a.compact .t39a-edit-answers .t39a-stone { min-height:51px; }
+.t39a.compact .t39a-stone.has .t39a-face { position:static; width:auto; margin:0; padding:0; display:block; color:var(--ink); opacity:1; text-align:left; }
+.t39a.compact .t39a-stone.has .t39a-ans { display:block; color:var(--ink); font:500 .8rem/1.35 var(--sans); text-shadow:none; }
+.t39a.compact .t39a-stone :is(.t39a-n,.t39a-q),.t39a.compact.is-done .t39a-private { display:none; }
+
+.t39a.compact { clip-path:inset(var(--ask-top) 0 max(0px,calc(100% - var(--ask-room) - var(--ask-top))) 0); }
+.t39a.compact.is-done .t39a-mobile-guide { padding-bottom:22px; background:linear-gradient(to bottom,var(--paper),color-mix(in srgb,var(--paper) 86%,transparent)); }

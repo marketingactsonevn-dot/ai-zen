@@ -11,7 +11,7 @@
       "It’s the company’s strongest model"
     ],
     "answer": 0,
-    "explain": "Weights are the model’s learned “brain”; open means anyone can download it and run it themselves."
+    "explain": "The developer provides the weights for download and local inference, subject to licensing and hardware requirements."
   },
   "badge": "Updated to {date}",
   "regions": {
@@ -319,7 +319,7 @@
     "label": "{name} card",
     "close": "Close card",
     "philosophy": "Philosophy",
-    "regionPhilosophy": "Shared philosophy of Chinese labs",
+    "regionPhilosophy": "Licenses and use",
     "focus": "Focus",
     "strengths": "Strengths · {model}",
     "history": "Earlier",
@@ -418,7 +418,7 @@
         },
         {
           "id": "alibaba",
-          "model": "Wan 3.0"
+          "model": "Wan2.2-T2V-A14B"
         },
         {
           "id": "microsoft",
@@ -430,8 +430,8 @@
         },
         {
           "id": "black-forest-labs",
-          "model": "Flux 2",
-          "fact": "Black Forest Labs’ Flux 2 has an open-weights version."
+          "model": "FLUX 3 Image Klein",
+          "fact": "BFL publishes weights for FLUX 3 Image Klein."
         }
       ],
       "closedFact": {
@@ -446,20 +446,21 @@
       },
       "insight": "Open weights: download the learned “brain” to your machine. Closed: online only, through an app, the web or an API.",
       "detail": {
-        "text": "Chinese labs: low cost, high efficiency, mostly open weights, so they spread fast around the world.",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Vendors use different licenses. Check the exact model version for weight downloads and commercial use.",
+        "asOf": "2026-11-21",
+        "source": "editorial",
+        "kind": "opinion"
       }
     },
     "ladder": {
       "label": "The model ladder",
       "prompt": "Tap each stone",
       "group": "Pick a company",
-      "region": "A stack of one company’s models: the big stone at the bottom is the most capable, the small stone on top is fast and cheap.",
+      "region": "Each stack groups model families from one developer. Select a stone to see its version and description.",
       "scale": [
-        "Fast, cheap",
-        "Balanced",
-        "Most capable"
+        "Fast response",
+        "General use",
+        "Reasoning"
       ],
       "stone": "{name}: see launch date",
       "companies": [
@@ -467,22 +468,26 @@
           "id": "openai",
           "tiers": [
             [
-              "GPT-6 Astra"
+              "GPT-6.2 Astra"
             ],
             [
-              "GPT-6 Sol",
-              "GPT-6.1 Sol"
+              "GPT-6.1 Terra"
             ],
             [
-              "GPT-6 Luna"
+              "GPT-6.2 Sol"
             ]
+          ],
+          "scale": [
+            "General use",
+            "Vision",
+            "Reasoning"
           ]
         },
         {
           "id": "anthropic",
           "tiers": [
             [
-              "Claude Fable 5.1"
+              "Claude Fable 5.2"
             ],
             [
               "Claude Opus 5.5"
@@ -499,15 +504,19 @@
           "id": "google-deepmind",
           "tiers": [
             [
+              "Gemini 4 Neon"
+            ],
+            [
               "Gemini 4 Argon"
             ],
             [
-              "Gemini 3.8 Flash"
+              "Gemini 4 Hydrogen"
             ]
           ],
           "scale": [
-            "Everyday version",
-            "Most capable"
+            "Hydrogen",
+            "Argon",
+            "Neon"
           ]
         },
         {
@@ -517,22 +526,16 @@
               "DeepSeek V4 Pro"
             ],
             [
-              "DeepSeek V4.1 Flash"
+              "DeepSeek-V4.1-Flash-1017"
             ]
           ],
           "scale": [
-            "Lighter",
-            "Larger"
-          ],
-          "note": {
-            "text": "The data doesn’t rank these two; the order is a guess from the names Pro and Flash.",
-            "asOf": "2026-10-12",
-            "source": "editorial",
-            "kind": "opinion"
-          }
+            "Flash",
+            "Pro"
+          ]
         }
       ],
-      "insight": "Each company has several sizes: big stones are strong but slow, pricey; small ones fast, cheap. Small job, small stone.",
+      "insight": "Choose by task. Compare quality, latency and cost on the same workload.",
       "detail": {
         "text": "For example: to summarize one email, a small model is enough; analyzing a long contract calls for a big one.",
         "asOf": "2026-10-12",
@@ -583,8 +586,8 @@
         "label": "Sora app closed",
         "fact": {
           "text": "The Sora app closed on 26 April 2026.",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-openai2"
         }
       },
       {
@@ -592,8 +595,8 @@
         "label": "Sora API closed",
         "fact": {
           "text": "The Sora API closed on 24 September 2026.",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-openai2"
         }
       }
     ]

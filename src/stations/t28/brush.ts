@@ -1,10 +1,10 @@
 import { nextId, s } from '../../core/dom'
 import { blob, curve, rng, stoneArt, stroke, type Pt } from '../../ui/part2/ink'
-import { hills, mist, moon, reeds } from '../../ui/part2/paint'
+import { reeds } from '../../ui/part2/paint'
 import { f1 } from './frame'
 
 /**
- * Garden 10 (t28–t30) brushes on top of the Part 2 kit: bamboo, a far night sky, a crescent moon, small ink figures,
+ * Garden 10 (t28–t30) brushes on top of the Part 2 kit: bamboo, a crescent moon, small ink figures,
  * paper sheets, a wooden bucket. Static SVG; colours come from classes in frame.css (tokens only). Pieces that move are
  * built without filters so a parent <g> can carry the motion.
  */
@@ -34,18 +34,6 @@ export function bamboo(a: Pt, b: Pt, w: number, seed: number, mouth = true, cls 
     s('path', { class: 'gb-node', d: nodes }),
     s('path', { class: 'gb-culm-hi', d: stroke(edge.slice(1, -1), Math.max(0.8, w * 0.16), 0.2, 0.2, 0.2) }),
     mouth ? s('ellipse', { class: 'gb-mouth', cx: f1(b[0]), cy: f1(b[1]), rx: f1(w * 0.5), ry: f1(w * 0.26), transform: `rotate(${f1((Math.atan2(uy, ux) * 180) / Math.PI + 90)} ${f1(b[0])} ${f1(b[1])})` }) : null)
-}
-
-/** The far night: a moonlit sky glow, the moon, one or two ink ranges on `horizon`, mist on their feet. */
-export function nightSky(w: number, horizon: number, seed: number, m: [number, number, number] | null, rangeH = horizon * 0.5, near = true): SVGElement[] {
-  return [
-    mist(w * 0.5, horizon - rangeH * 0.6, w * 0.7, rangeH * 0.9),
-    m ? moon(m[0], m[1], m[2], seed, true) : null,
-    hills(-w * 0.05, w * 1.05, horizon, rangeH, seed + 1, 0.88, Math.max(3, Math.round(w / 220))),
-    near ? hills(-w * 0.04, w * 0.42, horizon + rangeH * 0.08, rangeH * 0.62, seed + 2, 0.6, 2) : null,
-    near ? hills(w * 0.6, w * 1.04, horizon + rangeH * 0.1, rangeH * 0.5, seed + 3, 0.62, 2) : null,
-    mist(w * 0.5, horizon, w * 0.66, rangeH * 0.2),
-  ].filter(Boolean) as SVGElement[]
 }
 
 /** A crescent moon (lit side right): halo, a disc cut by a mask, a faint ghost of the dark part, a thread of cloud. */
@@ -104,19 +92,6 @@ export function sheet(c: Pt, w: number, hh: number, tilt: number, seed: number, 
     text += stroke([at(-w * 0.36, v), at(-w * 0.36 + len, v + (r() - 0.5))], Math.max(0.8, hh * 0.035), 0.2, 0.3, 0.2)
   }
   return { page, text }
-}
-
-/**
- * perspectiveCircle paints its `art` behind the pond, then the pond over it. To paint inside the water (a reflection, a
- * well's inner wall) or over its rim, hand one of the art elements here: fn runs right after that same layout pass, with
- * the pond's SVG and the group clipped to the water. (Kit request: an `inPond` hook would make this unnecessary.)
- */
-export function intoPond(marker: SVGElement, fn: (svg: SVGSVGElement, water: SVGGElement) => void) {
-  queueMicrotask(() => {
-    const svg = marker.ownerSVGElement
-    const g = svg?.querySelector<SVGGElement>(':scope > g[clip-path]')
-    if (svg && g) fn(svg, g)
-  })
 }
 
 /** Points on an ellipse from angle a0 to a1 (degrees, y down). */

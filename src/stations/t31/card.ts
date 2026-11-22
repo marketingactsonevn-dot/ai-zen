@@ -592,6 +592,10 @@ export function cardScene(ctx: SceneCtx) {
 
   // ── a line comes up: what to read in it and what it means for the job, beside the stele with a fine leader to the line
   const opened = new Set<number>()
+  function nextButton() {
+    return h('button', { class: 't31c2-next', type: 'button', onClick: () => openLine(cur) }, cur === 0 ? lines[0].label : K.next)
+  }
+  read.append(nextButton())
   function showLine(n: number) {
     const ln = lines[n]
     read.say(task, h('p', { class: 'p2-eyebrow' }, `${n + 1} · ${ln.label}`), h('p', { class: 't31c2-readp' }, ln.read),
@@ -615,7 +619,8 @@ export function cardScene(ctx: SceneCtx) {
     ctx.chime('tap')
     drawPuddle()
     if (opened.size === lines.length) return finish()
-    ctx.prompt(K.next)
+    read.append(nextButton())
+    ctx.prompt(fill(K.lineAria, { n: cur + 1, label: lines[cur].label }))
   }
   function leader(n: number) {
     // read the row's and the panel's boxes once (event time, not in a frame)

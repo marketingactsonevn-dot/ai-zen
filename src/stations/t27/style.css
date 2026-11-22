@@ -239,13 +239,13 @@
 }
 .t27f-bot { color: color-mix(in srgb, var(--t27-phos-hi) 80%, var(--moon)); }
 @media (max-width: 600px) {
-  .t27f-user, .t27f-bot { font-size: 0.76rem; line-height: 1.18; }
+  .t27f-user, .t27f-bot { font-size: 0.875rem; line-height: 1.25; }
   .t27f-note { text-align: left; font-size: 0.72rem; }
 }
 .t27f-carve, .t27f-note { position: absolute; margin: 0; text-align: center; opacity: 0; visibility: hidden; transition: opacity 1.2s 0.6s, visibility 0s 0.6s; }
 .t27f-carve { font: 500 0.82rem/1 var(--serif); letter-spacing: 0.04em; color: color-mix(in srgb, var(--rock-hi) 85%, var(--t27-phos)); text-shadow: 0 -1px 0 color-mix(in srgb, var(--umbra) 70%, transparent), 0 0 8px color-mix(in srgb, var(--t27-phos) 40%, transparent); }
 :root[data-theme='dark'] .t27f-carve { color: color-mix(in srgb, var(--ink-2) 85%, var(--t27-phos)); }
-.t27f-note { font: 400 0.76rem/1.35 var(--sans); color: var(--ink-3); text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper); }
+.t27f-note { font: 400 0.875rem/1.35 var(--sans); color: var(--ink-2); text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper); }
 .t27f-note .fact { margin: 0; }
 .t27f.eliza :is(.t27f-carve, .t27f-note) { opacity: 1; visibility: visible; }
 .t27f-note :is(button, a) { pointer-events: auto; }
@@ -348,6 +348,13 @@
   --ink: #e9e3d2;
   --ink-2: #d9d2bf;
   --ink-3: #b9b3a3;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgb(11 14 26 / 45%);
 }
 .t27l-opener { font-style: normal; }
 .t27l.is-near .t27l-opener, .t27l.is-done .t27l-opener { opacity: 0; visibility: hidden; }
@@ -362,6 +369,17 @@
 .t27l ~ .scene-zone::before { background: radial-gradient(closest-side, color-mix(in srgb, #0b0e1a 70%, transparent), color-mix(in srgb, #0b0e1a 35%, transparent) 60%, transparent); }
 .t27l ~ .scene-zone { --ink: #ece6d6; --ink-2: #ddd6c4; --ink-3: #bdb7a8; color: var(--ink); }
 .t27l ~ .scene-zone .insight-text { color: #ece6d6; text-shadow: 0 0 12px #0b0e1a, 0 0 3px #0b0e1a; }
+/* Reading surfaces keep their own ink; the night scene's pale lettering stays on the art. */
+:is(.t27l, .t27g) ~ .scene-zone .insight-detail,
+.t27g-fold .p2k-panel {
+  --ink: #242a3a;
+  --ink-2: #394051;
+  --ink-3: #525a68;
+  --line-2: #242a3a33;
+  background: #eee9dc;
+  color: #242a3a;
+  text-shadow: none;
+}
 /* the notches cut in the branch where the ring stops (far · middle · close): a carved slit with a moonlit lip, the name
    just under the bark; passed ones catch the lantern's light */
 .t27l-notch { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; pointer-events: none; }
@@ -500,8 +518,8 @@
 }
 .t27g-refl p { margin: 0; font: 400 0.5rem/1.3 var(--serif); color: #2b2418; }
 .t27g-m0 .t27g-refl { width: 62%; top: 5%; filter: blur(1.4px); background: color-mix(in srgb, #ffe2a0 60%, transparent); opacity: 0.65; }
-.t27g-ans { position: relative; width: 78%; margin: calc(var(--D) * 0.22) 0 0; font: 400 calc(var(--D) * 0.064)/1.32 var(--serif); text-wrap: balance; }
-.t27g-m0 .t27g-ans { color: #ffd98a; text-shadow: 0 0 10px rgba(255, 196, 90, 0.75); font-size: calc(var(--D) * 0.078); margin-top: calc(var(--D) * 0.3); }
+.t27g-ans { position: relative; width: 78%; margin: calc(var(--D) * 0.22) 0 0; font: 400 max(14px, calc(var(--D) * 0.064))/1.32 var(--serif); text-wrap: balance; }
+.t27g-m0 .t27g-ans { color: #ffe1a6; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65); font-size: max(14px, calc(var(--D) * 0.078)); margin-top: calc(var(--D) * 0.3); }
 .t27g-m1 .t27g-ans { color: #f1ece0; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
 .t27g-sweep { position: absolute; left: -10%; top: -20%; width: 40%; height: calc(var(--D) * 1.2); background: linear-gradient(90deg, transparent, rgba(255, 250, 230, 0.55), transparent); opacity: 0; pointer-events: none; }
 /* the question on folded paper at the back of the tray, never under a mirror; the honesty note joins it once a mirror speaks */
@@ -518,7 +536,7 @@
 }
 .t27g-slip-q { margin: 0; font: 400 clamp(0.8rem, 1.1vw, 0.95rem)/1.4 var(--serif); color: #1a2240; text-align: center; text-wrap: balance; }
 .t27g-note { margin: 0; max-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.8s 0.5s, max-height 0.6s 0.4s; text-align: center; }
-.t27g.noted .t27g-note { max-height: 4em; opacity: 1; }
+.t27g.noted .t27g-note { max-height: none; overflow: visible; opacity: 1; }
 .t27g-note.fact, .t27g-note { font: 400 0.7rem/1.3 var(--sans); color: #4a5068; }
 .t27g-note :is(button, a) { pointer-events: auto; }
 .t27g-note { --ink: #1a2240; --ink-2: #2b3350; --ink-3: #4a5068; --line-2: #1a224033; }
@@ -526,8 +544,8 @@
 .t27g-fold { position: absolute; z-index: 2; display: grid; justify-items: center; opacity: 0; visibility: hidden; transition: opacity 0.8s 0.6s, visibility 0s 0.6s; --ink: #f1ece0; --ink-2: #ddd6c4; --ink-3: #bdb7a8; --line-2: #f1ece055; }
 .t27g.fold-on .t27g-fold { opacity: 1; visibility: visible; }
 .t27g-fold .p2k-fold { flex-direction: column-reverse; }
-.t27g-fold .p2k-panel { position: absolute; bottom: 100%; width: min(560px, 92vw); max-height: 60vh; background: var(--card); border-radius: 4px; color: var(--ink); --ink: var(--ink-0, #1a2240); }
-.t27g-fold .p2k-slip-title { color: #f1ece0; text-shadow: 0 0 6px #000; }
+.t27g-fold .p2k-panel { position: absolute; bottom: 100%; width: min(560px, 92vw); max-height: 60vh; border-radius: 4px; }
+.t27g-fold .p2k-slip-title { color: #f1ece0; text-shadow: 0 1px 3px #000; white-space: normal; overflow: visible; text-overflow: clip; max-width: 20em; text-align: center; }
 .t27g-fold .p2-eyebrow { color: #ddd6c4; }
 /* the insight's zone lies on the dark lacquer: light words on a dark breath, in both themes */
 .t27g ~ .scene-zone::before { background: radial-gradient(closest-side, color-mix(in srgb, #0b0506 70%, transparent), color-mix(in srgb, #0b0506 35%, transparent) 60%, transparent); }
@@ -535,10 +553,7 @@
 .t27g ~ .scene-zone .insight-text { color: #f1ece0; text-shadow: 0 0 12px #0b0506, 0 0 3px #0b0506; }
 /* tall: the slip is a note pasted on the wall, top right */
 .t27g-slip.on-wall { box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.5); transform: rotate(1.2deg); }
-.t27g-up { position: absolute; width: 40px; height: 76px; overflow: visible; pointer-events: none; transition: opacity 0.5s; }
-.t27g-up path { fill: #f1ece0; opacity: 0.55; }
-:root[data-theme='light'] .t27g-up path { fill: #1a2240; opacity: 0.5; }
-.t27g-up.out, .t27g.drag .t27g-up { opacity: 0; }
+
 /* the lift's arc shows only while a mirror is being lifted */
 .t27g ~ .p2g .p2g-track-box { opacity: 0; transition: opacity 0.3s; }
 .t27g.drag ~ .p2g .p2g-track-box { opacity: 1; }
@@ -654,7 +669,7 @@
 .t27p .p2s-stone { justify-content: center; }
 /* the words are cut into the slab: dark letters with a light lower lip (light theme), pale letters sunk in shade (dark) */
 .t27p .p2s-stone { padding: 6px 16px; }
-.t27p .p2s-label { font: 500 0.88em/1.18 var(--serif); opacity: 0.88; color: color-mix(in srgb, var(--stone-text) 92%, var(--umbra)); text-align: center; text-shadow: 0 1px 0 color-mix(in srgb, #fff 55%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 30%, transparent); }
+.t27p .p2s-label { font: 500 max(14px, 0.88em)/1.18 var(--serif); opacity: 0.95; color: color-mix(in srgb, var(--stone-text) 92%, var(--umbra)); text-align: center; text-shadow: 0 1px 0 color-mix(in srgb, #fff 55%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 30%, transparent); }
 :root[data-theme='dark'] .t27p .p2s-label { color: color-mix(in srgb, var(--ink) 92%, var(--moon)); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75), 0 1px 0 color-mix(in srgb, var(--moon) 14%, transparent), 0 0 6px rgba(0, 0, 0, 0.45); }
 .t27p-slab-mid { fill: var(--rock-mid); }
 .t27p-slab-lit { fill: var(--rock-hi); }
@@ -684,7 +699,7 @@
 }
 /* the path done, the stones carry their words: the tags step back (one text block at the end) */
 .t27p.lit .t27p-tag { opacity: 0; transition: opacity 1.2s 0.6s; }
-.t27p-tag.on-post { translate: -50% 0; white-space: normal; width: max-content; max-width: 6.2em; text-align: center; font-size: calc(0.74rem * (0.6 + var(--k, 1) * 0.4)); }
+.t27p-tag.on-post { translate: -50% 0; white-space: normal; width: max-content; max-width: 7.5em; text-align: center; font-size: 12px; }
 .t27p-tag.on-post::before { left: 50%; }
 /* the cord it hangs by, up to the lantern's firebox */
 .t27p-tag::before { content: ''; position: absolute; left: 0.5em; bottom: 100%; width: 1px; height: 0.7em; background: #2a1d12; opacity: 0.8; }
@@ -701,3 +716,41 @@
 .t27p .p2s-sheet .p2k-slip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .t27p .p2s-sheet .p2k-panel { position: absolute; top: 100%; right: -40px; width: min(440px, 88vw); max-height: 60vh; background: var(--card); border-radius: 4px; box-shadow: 0 18px 40px -16px var(--umbra); }
 .t27p .p2s-close { z-index: 1; top: 2px; right: 2px; }
+
+
+/* A small unfolded note lies on the tatami beside the lifted mirror. */
+.t27g-readpanel { position: absolute; z-index: 14; left: 15%; bottom: 9%; width: min(440px, 38%); max-height: 42%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 15px 18px; background: #eee7d7; color: #242a3a; box-shadow: 2px 8px 16px -9px #000; transform: rotate(-0.6deg); font: 400 15px/1.55 var(--serif); }
+.t27g-readpanel[hidden] { display: none; }
+.t27g-reply b { font: 500 11px/1.3 var(--sans); color: #525a68; }
+.t27g-reply p { margin: 5px 0 10px; }
+.t27g-readpanel .t27g-note { max-height: none; opacity: 1; overflow: visible; text-align: left; font-size: 11px; line-height: 1.45; }
+.t27g-fold:has(.p2k-fold.open) { z-index: 60; }
+.t27g-fold .p2k-panel { color: #242a3a; background: #eee7d7; }
+@media (max-width:720px) { .t27g-readpanel { left: 7%; bottom: 4%; width: 86%; max-height: 29%; padding: 12px 15px; font-size: 14px; } }
+/* A just-placed stone leaves its explanation at the sill, away from loose pieces. */
+.t27p .p2s-note { max-height: 17%; overflow-y: auto; scrollbar-width: thin; padding: 8px 14px; background: linear-gradient(90deg,transparent,color-mix(in srgb,var(--paper) 88%,transparent) 10% 90%,transparent); }
+.t27p .p2s-sheet:has(.p2k-fold.open) { z-index: 60; }
+.t27p .p2s-sheet .p2k-fold.open .p2k-slip { position: relative; z-index: 0; }
+.t27p .p2s-sheet .p2k-panel { z-index: 1; }
+
+.t27g-readpanel .t27g-see { margin: 10px 0 0; color: #525a68; font: 400 11px/1.4 var(--sans); }
+@media (max-width:720px) {
+  .t27g-fold .p2k-slip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .t27g-fold .p2k-slip-art { width: 66px; }
+  .t27g-fold { z-index: 16; }
+}
+
+/* Unfold the note over its own scene, with its lower edge safely on the stage. */
+:is(.t27g-fold, .t27p .p2s-sheet):has(.p2k-fold.open) { position: absolute; z-index: 1000; left: 50% !important; right: auto !important; top: auto !important; bottom: 20px !important; width: min(560px, calc(100% - 32px)) !important; max-height: calc(100% - 40px) !important; transform: translateX(-50%); padding: 4px; overflow-y: auto; overscroll-behavior: contain; background: none; }
+:is(.t27g-fold, .t27p .p2s-sheet):has(.p2k-fold.open) .p2k-fold { position: relative; inset: auto; display: block; max-height: none; width: 100%; }
+:is(.t27g-fold, .t27p .p2s-sheet) .p2k-fold.open > .p2k-panel { position: relative; inset: auto; width: 100%; max-height: none; overflow: visible; }
+:is(.t27g-fold, .t27p .p2s-sheet) .p2k-fold.open > .p2k-slip { display: none; }
+
+.t27g-fold .p2k-panel { --card: #eee7d7; --paper: #eee7d7; --paper-2: #e1d9ca; --ink: #242a3a; --ink-2: #394051; --ink-3: #525a68; --line-2: #242a3a33; }
+
+.t27g-readpanel[data-scroll-hint]::after { content: attr(data-scroll-hint); position: sticky; bottom: -12px; display: block; padding: 5px 0 0; margin: 5px 0 -12px; background: #eee7d7; color: #525a68; border-top: 1px solid #525a6833; font: 400 11px/1.4 var(--sans); }
+.t27g-readpanel:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -2px; }
+.t27g-fold .p2k-panel .p2-eyebrow { color: #525a68; }
+
+.scene-foot [data-step-feedback] { position: static; margin: 0 auto .35rem; width: min(52rem,100%) !important; padding: .35rem .8rem; max-height: 14vh; overflow-y: auto; background: var(--paper); color: var(--ink); text-align: center !important; text-shadow: none; pointer-events: auto; }
+.scene-foot [data-step-feedback]:empty { display: none; }

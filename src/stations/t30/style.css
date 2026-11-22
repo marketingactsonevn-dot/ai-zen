@@ -887,6 +887,9 @@
 .t30g-line {
   margin-top: 0 !important;
 }
+.t30g, .t30f, .t30l { touch-action: pan-y; }
+.t30g-read, .t30f-read { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; pointer-events: auto; padding: 4px 6px 12px; }
+.t30g-read:focus-visible, .t30f-read:focus-visible, .t30l .p2t-card:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -2px; }
 
 /* ───────── fence: the lamp behind the thorn fence ───────── */
 .t30f {
@@ -1801,6 +1804,7 @@
 .t30l.tall.has-board .p2t-card {
   opacity: 0;
 }
+.t30l.tall .p2t-card { top: auto !important; bottom: 10px; max-height: 38% !important; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }
 /* the pillars' build: courses, columns, strata, moss; the moon's side lights their edge and throws their shadow */
 .t30l {
   --moon-x: -1;
@@ -2473,7 +2477,7 @@
 /* the court file: one wooden board, hung level from the beam on two cords (a phone: on two stakes in the bank) */
 .t30c-boards {
   position: absolute;
-  z-index: 30;
+  z-index: 3000; /* above the stones (z = their y, perspectives.ts): on a phone the board hangs down to the near bank */
   pointer-events: none;
 }
 .t30c:not(.files) .t30c-boards {
@@ -2572,3 +2576,5 @@
 .t30g-line { transition: opacity 0.6s ease, visibility 0s 0s; }
 .t30g.summed .t30g-line { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
 .t30g.tall.summed .t30g-caveat { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
+.t30g, .t30f, .p2t.t30l { touch-action: pan-y; }
+.t30f .t30f-read { pointer-events: auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }

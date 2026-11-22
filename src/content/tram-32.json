@@ -1,97 +1,109 @@
 {
   "id": 32,
-  "kicker": "Chạy AI ngay trên máy mình — như thắp đèn trong nhà, không cần xin lửa hàng xóm.",
-  "summary": "Laptop 16 GB RAM đã chạy được model 8B bản nén — dữ liệu ở lại trên máy, không cần mạng.",
+  "kicker": "Bạn có thể tải một mô hình AI về và chạy trên máy của mình. Cách này cho bạn quyền chủ động hơn với dữ liệu, nhưng cũng đòi hỏi đủ bộ nhớ và một công cụ phù hợp.",
+  "summary": "Trên máy có 16 GB RAM, một bản 8B nén 4-bit có thể là điểm bắt đầu để thử. Dùng dữ liệu giả, theo dõi bộ nhớ và kiểm tra câu trả lời trước khi giao việc thật; xử lý hoàn toàn cục bộ thì không cần gửi nội dung lên dịch vụ bên ngoài.",
   "takeaways": [
     "t32-ram-table",
     "t32-lmstudio-start",
     "t32-ollama-commands"
   ],
   "quiz": {
-    "q": "Máy bạn có 16 GB RAM. Bạn cần soạn hợp đồng có thông tin khách. Cách nào hợp nhất?",
+    "q": "Máy của bạn có 16 GB RAM. Bạn muốn dùng AI hỗ trợ tài liệu có thông tin khách hàng. Cách bắt đầu nào giúp kiểm tra cả mức phù hợp lẫn cách xử lý dữ liệu?",
     "options": [
-      "Dán vào chatbot trên mây cho nhanh",
-      "Chạy model 8B bản nén 4-bit trên máy",
-      "Chạy model 32B bản gốc trên máy cho giỏi",
-      "Chạy model 3B bản gốc cho chắc vừa máy"
+      "Dán tài liệu thật lên một chatbot bất kỳ để thử nhanh",
+      "Thử mô hình 8B 4-bit bằng dữ liệu giả trên máy, rồi kiểm tra RAM và kết quả",
+      "Chạy 32B 16-bit ngay, coi model lớn là bảo đảm đúng",
+      "Chọn bản 3B chỉ vì nhỏ, bỏ qua thông tin mô hình và bước dùng thử"
     ],
     "answer": 1,
-    "explain": "Dữ liệu khách nên ở lại trên máy. Bản 8B nén nặng khoảng 4,5 GB, dưới nửa RAM; bản 32B gốc khoảng 64 GB, không chạy nổi. Bản 3B gốc vừa máy nhưng kém hơn mà nặng gần bằng."
+    "explain": "Trong ví dụ, tệp 8B 4-bit khoảng 4,5 GB là một lựa chọn để thử trên máy 16 GB. Hãy dùng dữ liệu giả, theo dõi lượng RAM thực tế và kiểm tra chất lượng câu trả lời. Bản 3B cũng có thể phù hợp nếu được kiểm thử; kích thước nhỏ hay lớn không thay thế bước đánh giá.",
+    "wrongExplain": [
+      "Cách này gửi ngay dữ liệu khách thật tới một dịch vụ chưa được kiểm tra. Bước thử nên dùng dữ liệu giả và làm rõ nội dung được xử lý, lưu trữ ở đâu.",
+      "Trong ví dụ, tệp 8B 4-bit khoảng 4,5 GB là một lựa chọn để thử trên máy 16 GB. Hãy dùng dữ liệu giả, theo dõi lượng RAM thực tế và kiểm tra chất lượng câu trả lời. Bản 3B cũng có thể phù hợp nếu được kiểm thử; kích thước nhỏ hay lớn không thay thế bước đánh giá.",
+      "Bản 32B 16-bit trong ví dụ có dung lượng khoảng 64 GB, vượt xa RAM 16 GB của máy. Mô hình lớn hơn cũng không bảo đảm nội dung tạo ra là đúng.",
+      "Không phải cứ chọn 3B là sai. Điểm thiếu ở lựa chọn này là bỏ qua nguồn gốc, quyền dùng và bước thử xem mô hình có đáp ứng công việc thực tế hay không."
+    ]
   },
   "scenes": {
     "scale": {
-      "label": "Cán cân",
+      "label": "Chạy trên máy hay dùng dịch vụ?",
       "art": "Nhìn từ sát mặt nước lên: một cành thông già vắt ngang vầng trăng lớn, treo một chiếc cân đòn có đòn cân cắt ngang đĩa trăng. Đĩa trái là căn nhà nhỏ có ngọn đèn dầu sáng (chạy trên máy mình); đĩa phải là đám mây bạc (chạy trên mây). Giữa đòn cân treo một tờ giấy ghi việc cần làm, lần lượt ba việc. Sáu quả cân đá khắc lý do nằm nửa chìm dưới nước nông; với mỗi việc, nhấc quả cân là lý do quan trọng nhất lên cân, đòn cân nghiêng hẳn về một bên — đó là câu trả lời, một thẻ giấy ghi lý do treo dưới đĩa.",
-      "prompt": "Kéo những quả cân quan trọng với việc này lên đĩa",
-      "aria": "Cán cân: chạy AI trên máy mình hay trên mây. Đặt từng quả cân về phía nó nghiêng",
+      "prompt": "Đọc công việc được giao, rồi chọn quả cân thể hiện lý do quan trọng nhất để ưu tiên chạy trên máy hoặc dùng dịch vụ.",
+      "aria": "So sánh chạy AI trên máy cá nhân với dùng AI trên máy chủ nhà cung cấp; chọn lý do phù hợp nhất với từng tình huống",
       "sides": [
         {
           "id": "local",
-          "name": "Đèn trong nhà (local)",
+          "name": "Trên máy mình (local)",
           "aria": "Đĩa chạy trên máy mình"
         },
         {
           "id": "cloud",
-          "name": "Đèn trên mây (cloud)",
+          "name": "Dịch vụ trên mạng (cloud)",
           "aria": "Đĩa chạy trên máy chủ của nhà cung cấp"
         }
       ],
       "weights": [
         {
           "id": "privacy",
-          "label": "Riêng tư",
+          "label": "Giữ dữ liệu trên máy",
           "side": "local",
-          "why": "Câu hỏi và tài liệu có thể ở lại trên máy bạn."
+          "why": "Nếu toàn bộ quá trình chạy cục bộ, câu hỏi và tài liệu có thể được xử lý ngay trên máy của bạn mà không gửi tới dịch vụ bên ngoài."
         },
         {
           "id": "offline",
           "label": "Chạy khi mất mạng",
           "side": "local",
-          "why": "Tải model một lần, sau đó không cần internet."
+          "why": "Sau khi tải đủ mô hình và công cụ chạy cục bộ, bạn có thể tiếp tục trò chuyện khi không có kết nối internet."
         },
         {
           "id": "fee",
-          "label": "Không phí theo lượt",
+          "label": "Giảm phí theo lượt",
           "side": "local",
-          "why": "Bạn trả tiền máy và tiền điện, không trả theo số chữ AI viết ra."
+          "why": "Khi tự chạy mô hình, bạn chịu chi phí phần cứng, điện và vận hành, thay vì trả tiền cho từng lượt dùng dịch vụ."
         },
         {
           "id": "quality",
-          "label": "Chất lượng cao nhất",
+          "label": "Dùng mô hình lớn hơn",
           "side": "cloud",
-          "why": "Model lớn nhất thường chỉ có trên mây, hoặc cần máy rất mạnh."
+          "why": "Các mô hình lớn thường cần máy rất mạnh hoặc được cung cấp qua dịch vụ. Chúng là lựa chọn để thử khi chất lượng đầu ra là ưu tiên, nhưng vẫn cần so sánh trên công việc thực tế."
         },
         {
           "id": "light",
           "label": "Máy yếu vẫn dùng được",
           "side": "cloud",
-          "why": "Máy chủ gánh phần nặng, máy bạn chỉ gửi và nhận chữ."
+          "why": "Máy chủ của nhà cung cấp thực hiện phần tính toán nặng; thiết bị của bạn chủ yếu gửi yêu cầu và nhận kết quả."
         },
         {
           "id": "update",
-          "label": "Luôn có bản mới",
+          "label": "Nhà cung cấp cập nhật",
           "side": "cloud",
-          "why": "Nhà cung cấp tự nâng cấp; chạy local thì bạn tự tải bản mới."
+          "why": "Nhà cung cấp quản lý việc cập nhật mô hình trong dịch vụ. Nếu chạy cục bộ, bạn thường tự chọn và tải bản mới khi muốn đổi."
         }
       ],
-      "weightAria": "Đặt quả cân “{label}” lên đĩa {side}",
-      "stonesLabel": "Sáu quả cân đá dưới nước: kéo quả cân là lý do quan trọng với việc đang treo lên đĩa cân, hoặc chọn rồi bấm Enter",
-      "right": "Đúng phía.",
-      "wrong": "Với việc này, điều đó không phải lý do chính.",
+      "weightAria": "Chọn lý do {label} cho phương án {side}",
+      "stonesLabel": "Đọc tình huống rồi kéo quả cân chứa lý do chính lên đĩa; cũng có thể chọn quả cân và nhấn Enter",
+      "right": "Lý do này phù hợp với ưu tiên của tình huống.",
+      "wrong": "Đây có thể là một yếu tố cần cân nhắc, nhưng chưa phải ưu tiên chính của tình huống đang xét. Hãy đọc lại công việc được giao.",
       "insight": {
-        "text": "Dữ liệu khách nhạy cảm thì chạy trên máy; cần chất lượng cao nhất thì gửi lên mây.",
+        "text": "Chọn cách chạy AI dựa trên dữ liệu cần xử lý, chất lượng mong muốn, cấu hình máy và tổng chi phí. Không có một phương án tốt nhất cho mọi việc. Nếu chọn chạy cục bộ, bước tiếp theo là kiểm tra máy có đủ bộ nhớ hay không.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": [
         {
-          "text": "Chạy trên máy thì sau khi tải model không cần mạng nữa; đổi lại máy phải đủ mạnh — cảnh sau cho biết bao nhiêu là đủ.",
+          "text": "Chạy hoàn toàn cục bộ giữ việc xử lý trên máy của bạn. Khi dùng một dịch vụ bên ngoài, cần tìm hiểu nội dung sẽ được xử lý và lưu trữ như thế nào.",
+          "asOf": "2026-10-23",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Khi đã tải đủ mô hình, công cụ hỗ trợ chạy cục bộ có thể hoạt động không cần internet. Đổi lại, cấu hình máy phải đáp ứng yêu cầu của mô hình và công việc.",
           "asOf": "2026-10-15",
           "source": "t32-lmstudio-docs"
         },
         {
-          "text": "Dùng nhiều mỗi ngày thì chạy trên máy đỡ tiền; dùng thưa thì gói trên mây có khi rẻ hơn mua máy mới.",
+          "text": "Nếu máy sẵn có đáp ứng và bạn dùng nhiều, chạy cục bộ có thể giảm phí theo lượt. Nếu ít dùng hoặc phải mua máy mới, dịch vụ trả phí có thể hợp lý hơn. Cần so tổng chi phí theo nhu cầu của bạn.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
@@ -99,39 +111,39 @@
       ],
       "tasks": [
         {
-          "label": "Soạn hợp đồng có số điện thoại khách",
-          "short": "soạn hợp đồng khách",
+          "label": "Hỗ trợ soạn hợp đồng có thông tin khách hàng",
+          "short": "Xử lý tài liệu có dữ liệu khách",
           "need": [
             "privacy"
           ],
-          "verdict": "→ Chạy trên máy"
+          "verdict": "Ưu tiên kiểm soát dữ liệu trên máy; nội dung hợp đồng vẫn cần người có trách nhiệm kiểm tra."
         },
         {
-          "label": "Viết slogan cho chiến dịch lớn",
-          "short": "viết slogan chiến dịch lớn",
+          "label": "Tìm ý tưởng slogan cho một chiến dịch lớn",
+          "short": "Tìm slogan cho chiến dịch lớn",
           "need": [
             "quality"
           ],
-          "verdict": "→ Gửi lên mây"
+          "verdict": "Có thể thử dịch vụ cung cấp mô hình mạnh hơn, rồi so sánh chất lượng trên chính yêu cầu của chiến dịch."
         },
         {
           "label": "Viết 300 caption mỗi ngày",
-          "short": "viết 300 caption mỗi ngày",
+          "short": "Viết 300 caption mỗi ngày",
           "need": [
             "fee"
           ],
-          "verdict": "→ Chạy trên máy, đỡ phí"
+          "verdict": "Nếu cấu hình máy và chất lượng đầu ra đáp ứng, chạy cục bộ có thể giúp giảm khoản phí theo lượt."
         }
       ],
-      "taskTpl": "Việc {n}/{total}: {task} — kéo lý do quan trọng lên đĩa",
-      "taskCount": "Việc {n}/{total}"
+      "taskTpl": "Tình huống {n}/{total}: {task}. Chọn lý do quan trọng nhất trong trường hợp này.",
+      "taskCount": "Tình huống {n}/{total}"
     },
     "table": {
-      "label": "Model vừa cái bàn",
-      "art": "Một căn phòng trải chiếu tatami trong đêm. Sau chiếc bàn trà dài, thấp là ô cửa tròn có cành thông và trăng; ánh trăng rọi một elip sáng lên mặt bàn — chỗ còn trống. Chiều dài bàn là RAM của máy bạn; một phần tư bên phải luôn dành cho bộ ấm chén (máy và các app đang mở). Trên kệ tường là năm bó cuộn giấy buộc dây, mỗi bó một model, bản nén 4-bit. Đặt một bó lên bàn: vừa thì quanh nó vẫn còn ánh trăng, chật thì che hết ánh trăng và đẩy bộ ấm chén, quá to thì cuộn giấy lăn khỏi mép bàn ra chiếu. Kéo tấm ván cuối bàn để đổi RAM; chạm chiếc máy ép gỗ để xem bản gốc nặng thế nào.",
-      "prompt": "Kéo một bó giấy (một model) từ kệ lên bàn",
-      "aria": "Mô phỏng: đặt model lên mặt bàn RAM để xem vừa hay tràn",
-      "ramLabel": "Chiều dài bàn = RAM máy bạn",
+      "label": "Chọn mô hình phù hợp với RAM",
+      "art": "Một căn phòng trải chiếu tatami trong đêm. Sau chiếc bàn trà dài, thấp là ô cửa tròn có cành thông và trăng; ánh trăng rọi một elip sáng lên mặt bàn — chỗ còn trống. Chiều dài bàn là RAM của máy bạn; một phần tư bên phải luôn dành cho bộ ấm chén (máy và các app đang mở). Trên kệ tường là năm bó cuộn giấy buộc dây, mỗi bó một model, bản nén 4-bit. Đặt một bó lên bàn: vừa thì quanh nó vẫn còn ánh trăng, chật thì che hết ánh trăng và đẩy bộ ấm chén, quá to thì cuộn giấy lăn khỏi mép bàn ra chiếu. Kéo tấm ván cuối bàn để đổi RAM; chạm chiếc máy ép gỗ để xem bản 16-bit nặng thế nào.",
+      "prompt": "Kéo một bó giấy từ kệ lên bàn. Bó giấy biểu thị mô hình; mặt bàn biểu thị bộ nhớ RAM của máy.",
+      "aria": "Thay đổi RAM và bản mô hình để so sánh mức bộ nhớ cần dùng trong mô phỏng",
+      "ramLabel": "Dung lượng RAM của máy",
       "ramOptions": [
         8,
         16,
@@ -139,12 +151,12 @@
         64
       ],
       "ramText": "{n} GB",
-      "bitsLabel": "Bản model",
-      "pressAria": "Máy ép: chạm để đổi giữa bản nén 4-bit và bản gốc 16-bit",
+      "bitsLabel": "Độ chính xác của bản mô hình",
+      "pressAria": "Chạm máy ép để chuyển giữa bản 16-bit và bản lượng tử hoá 4-bit, rồi so sánh dung lượng",
       "bits": [
         {
           "id": "b16",
-          "label": "Bản gốc 16-bit"
+          "label": "Bản 16-bit"
         },
         {
           "id": "q4",
@@ -193,149 +205,157 @@
         "tight": 0.75
       },
       "states": {
-        "roomy": "Vừa bàn — còn chỗ cho app khác",
-        "tight": "Chật — đóng bớt app, hỏi ngắn lại",
-        "spill": "Tràn bàn — máy sẽ rất chậm hoặc không chạy nổi"
+        "roomy": "Còn dư bộ nhớ trong mô phỏng",
+        "tight": "Bộ nhớ còn ít: cần kiểm tra khi chạy thực tế",
+        "spill": "Vượt phần bộ nhớ mô phỏng có thể dành cho mô hình"
       },
       "sizeText": "≈ {gb} GB",
-      "modelAria": "Đặt model {label} ({gb} GB) lên bàn {ram} GB",
-      "modelsLabel": "Kệ cuộn giấy: mỗi bó là một model, kéo hoặc chạm để đặt lên bàn",
+      "sizeTag": "Dung lượng ước tính: {gb} GB",
+      "modelAria": "Thử mô hình {label}, dung lượng khoảng {gb} GB, với máy có {ram} GB RAM",
+      "modelsLabel": "Mỗi bó giấy đại diện cho một mô hình. Kéo hoặc chạm để đặt lên bàn và so với dung lượng RAM",
       "rule": {
-        "text": "Mẹo ước nhanh của AI Zen: file model nên dưới một nửa RAM; nửa còn lại cho máy và các app đang mở.",
+        "text": "Quy tắc ước lượng của AI Zen: bắt đầu với tệp mô hình nhỏ hơn khoảng một nửa RAM của máy, để còn chỗ cho hệ điều hành, ứng dụng và dữ liệu lúc chạy. Đây là hướng dẫn để thử, không phải mức RAM bảo đảm cho mọi mô hình.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": [
-        "Máy có card đồ hoạ rời thì xem thêm bộ nhớ riêng của card; Mac chip Apple dùng chung RAM cho mọi việc.",
         {
-          "text": "Tự chạy một model nhỏ giúp thấy tận mắt: AI là một file, có kích thước, có tốc độ, có giới hạn.",
+          "text": "Ngoài tệp trọng số, quá trình chạy còn cần bộ nhớ cho hệ thống, ứng dụng và nội dung cuộc trò chuyện. Vì vậy, tải vừa tệp chưa có nghĩa máy sẽ chạy tốt. Hãy thử một câu hỏi đã biết đáp án và theo dõi bộ nhớ thực tế.",
+          "asOf": "2026-10-23",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        "Nếu dùng card đồ hoạ rời, xem thêm dung lượng bộ nhớ riêng của card. Trên Mac dùng chip Apple, CPU và GPU sử dụng bộ nhớ chung.",
+        {
+          "text": "Tự chạy một mô hình nhỏ giúp bạn thấy các giới hạn cụ thể: tệp cần bao nhiêu dung lượng, máy trả lời nhanh đến đâu và nội dung nào còn dễ sai.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       ],
       "prompts": [
-        "Kéo bó 8B lên bàn",
-        "Kéo tấm ván cuối bàn: máy bạn bao nhiêu RAM?",
-        "Chạm máy ép để xem bản gốc nặng thế nào"
+        "Đặt bó 8B lên bàn để thử một mô hình khoảng tám tỷ tham số.",
+        "Kéo phần cuối mặt bàn để chọn dung lượng RAM của máy muốn thử.",
+        "Chạm máy ép để chuyển giữa 4-bit và 16-bit, rồi xem dung lượng thay đổi thế nào."
       ],
-      "sizeDecode": "{label} = {n} tỷ tham số, cỡ của model",
+      "sizeDecode": "{label} nghĩa là khoảng {n} tỷ tham số; đây không phải số GB.",
       "insightFit": {
-        "text": "Model nên chiếm dưới nửa bàn: máy 16 GB chạy thoải mái model 8B bản nén.",
+        "text": "Trong ví dụ này, bản 8B 4-bit có tệp khoảng 4,5 GB và có thể là điểm bắt đầu trên máy 16 GB RAM. Vẫn cần bộ nhớ cho hệ thống, cuộc trò chuyện và các ứng dụng khác; hãy kiểm tra bằng một lần chạy thực tế.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "insightPress": {
-        "text": "Bản nén 4-bit nhẹ hơn bản gốc khoảng 3,5 lần, chỉ kém chính xác một chút — như nén ảnh.",
+        "text": "Bản 4-bit trong ví dụ có dung lượng nhỏ hơn bản 16-bit khoảng 3,5 lần. Việc lượng tử hoá giúp tiết kiệm bộ nhớ, nhưng mức ảnh hưởng đến chất lượng còn tuỳ mô hình và nhiệm vụ.",
         "asOf": "2026-10-15",
         "source": "t32-hf-gguf"
       },
       "takeaway": "t32-ram-table"
     },
     "lamps": {
-      "label": "Ba ngọn đèn",
+      "label": "Ba công cụ để chạy AI cục bộ",
       "art": "Một căn phòng tối, một kệ gỗ dài chạy từ gần ra xa. Gần nhất là chiếc đèn lồng giấy có nan (LM Studio), qua lớp giấy mờ thấy cây nến và sợi bấc; giữa kệ là đèn dầu (Ollama); cuối kệ là ngọn lửa trần trong ống kính (llama.cpp) — lúc đầu là nguồn sáng duy nhất — đứng cạnh hũ dầu gốm niêm ấn GGUF — dầu là file model GGUF. Mang lửa từ ngọn xa tới các đèn gần: ánh sáng và bóng đổ trên vách nan tre đi theo tay. Đủ ba đèn, những sợi dầu vàng nối hũ GGUF với cả ba ngọn.",
-      "prompt": "Chạm từng đèn để mang lửa tới",
+      "prompt": "Chạm từng đèn để so sánh công cụ có giao diện, công cụ dòng lệnh và thư viện dành cho người muốn tự tinh chỉnh.",
       "aria": "Ba công cụ chạy AI trên máy: LM Studio, Ollama, llama.cpp",
-      "lampAria": "Thắp đèn {name}",
-      "wickAria": "Núm đồng khêu bấc đèn dầu Ollama",
+      "lampAria": "Xem thông tin về công cụ {name}",
+      "wickAria": "Chạm núm đồng của đèn Ollama để xem cách công cụ này chạy mô hình",
       "docLabel": "Tài liệu chính thức",
-      "changeNote": "Giá & tính năng thay đổi thường xuyên — kiểm tra trang chính thức.",
+      "changeNote": "Giá và tính năng có thể thay đổi. Xem tài liệu chính thức được liên kết trước khi chọn công cụ.",
       "lamps": [
         {
           "id": "lmstudio",
           "name": "LM Studio",
+          "badge": "Dễ bắt đầu",
           "kind": "App có giao diện",
-          "what": "Tìm và tải model ngay trong app (qua Hugging Face), trò chuyện, đính kèm tài liệu, bật server cục bộ cho app khác gọi vào.",
-          "fit": "Hợp người mới, thích bấm hơn gõ lệnh.",
+          "what": "LM Studio có giao diện để tìm và tải mô hình từ Hugging Face, trò chuyện và đính kèm tài liệu. Bạn cũng có thể bật dịch vụ cục bộ để ứng dụng khác trên máy gọi mô hình.",
+          "fit": "Phù hợp nếu bạn mới bắt đầu và muốn thao tác bằng giao diện thay vì gõ lệnh.",
           "doc": "https://lmstudio.ai/docs/app",
           "fact": {
-            "text": "LM Studio chạy được hoàn toàn offline khi đã có model; chạy file GGUF qua llama.cpp, và MLX trên Mac Apple Silicon.",
+            "text": "Theo tài liệu được dẫn, LM Studio có thể chạy hoàn toàn không có mạng sau khi tải mô hình. Ứng dụng hỗ trợ GGUF qua llama.cpp và MLX trên Mac dùng chip Apple.",
             "asOf": "2026-10-15",
             "source": "t32-lmstudio-docs"
           },
-          "line": "App bấm là chạy — hợp người mới"
+          "line": "Dùng giao diện để tìm, tải và trò chuyện"
         },
         {
           "id": "ollama",
           "name": "Ollama",
           "kind": "Dòng lệnh + cổng nội bộ",
-          "what": "Một lệnh để tải và chạy model; app khác trên máy gọi vào qua địa chỉ localhost:11434.",
-          "fit": "Hợp khi muốn nối AI trên máy với app, workflow, agent.",
+          "what": "Ollama cho phép tải và chạy mô hình bằng lệnh. Các ứng dụng khác trên cùng máy có thể gửi yêu cầu tới dịch vụ của nó tại localhost:11434.",
+          "fit": "Phù hợp khi bạn muốn gọi mô hình bằng dòng lệnh hoặc kết nối nó với ứng dụng và quy trình tự động.",
           "doc": "https://docs.ollama.com/quickstart",
           "fact": {
-            "text": "Ollama phục vụ model trên máy tại localhost:11434, có cả cổng kiểu OpenAI để app khác dùng lại dễ dàng.",
+            "text": "Theo tài liệu được dẫn, Ollama phục vụ mô hình cục bộ tại localhost:11434 và hỗ trợ một số giao diện tương thích với API OpenAI, giúp ứng dụng khác kết nối thuận tiện hơn.",
             "asOf": "2026-10-15",
             "source": "t32-ollama-quickstart"
           },
-          "line": "Một dòng lệnh — hợp khi muốn nối AI với app khác"
+          "line": "Dùng lệnh hoặc API để kết nối với ứng dụng khác"
         },
         {
           "id": "llamacpp",
           "name": "llama.cpp",
           "kind": "Lõi bên dưới",
-          "what": "Thư viện C/C++ chạy model ngay trên máy. Định dạng GGUF do chính tác giả llama.cpp phát triển.",
-          "fit": "Hợp người thích tự tay tinh chỉnh; nhiều app khác dùng nó làm lõi.",
+          "what": "llama.cpp là thư viện C/C++ dùng để chạy mô hình trên máy. GGUF là định dạng tệp do nhóm phát triển công cụ này xây dựng.",
+          "fit": "Phù hợp với người muốn tự cấu hình và tối ưu cách chạy. Nhiều ứng dụng có giao diện cũng dùng llama.cpp làm phần xử lý bên trong.",
           "doc": "https://github.com/ggml-org/llama.cpp",
           "fact": {
-            "text": "llama.cpp mã nguồn mở (giấy phép MIT), chạy trên CPU, GPU và Apple Silicon, nén model từ 1,5 đến 8 bit.",
+            "text": "llama.cpp là dự án mã nguồn mở theo giấy phép MIT, hỗ trợ CPU, GPU và Apple Silicon, cùng các mức lượng tử hoá từ 1,5 đến 8 bit theo tài liệu được dẫn.",
             "asOf": "2026-10-15",
             "source": "t32-llamacpp"
           },
           "update": {
-            "text": "Tháng 2/2026, đội phát triển llama.cpp (ggml) gia nhập Hugging Face; hai bên cam kết giữ dự án mở và do cộng đồng dẫn dắt.",
+            "text": "Tháng 02/2026, nhóm ggml phát triển llama.cpp gia nhập Hugging Face. Hai bên cam kết tiếp tục giữ dự án mở và phát triển cùng cộng đồng.",
             "asOf": "2026-10-15",
             "source": "t32-hf-ggml",
             "claimBy": "Hugging Face"
           },
-          "line": "Lõi chung chạy bên trong nhiều app"
+          "line": "Tự cấu hình; cũng là phần xử lý của nhiều ứng dụng"
         }
       ],
       "steps": {
         "steps": [
           {
             "label": "Tải LM Studio từ trang chính thức",
-            "detail": "Vào lmstudio.ai, chọn đúng bản cho Mac, Windows hay Linux.",
-            "why": "Bản cài trôi nổi có thể kèm mã độc."
+            "detail": "Mở lmstudio.ai và tải bản cài phù hợp với hệ điều hành Mac, Windows hoặc Linux của bạn.",
+            "why": "Tải từ trang chính thức giúp tránh nhầm bản cài được người khác sửa đổi hoặc gắn mã độc."
           },
           {
-            "label": "Chọn một model nhỏ vừa RAM",
-            "detail": "Tìm trong app, chọn bản GGUF 4-bit cỡ 1–8B; đọc model card và giấy phép.",
-            "why": "Model vừa bàn chạy mượt; to quá sẽ tràn."
+            "label": "Chọn mô hình phù hợp với RAM",
+            "detail": "Tìm mô hình trong ứng dụng, bắt đầu với bản GGUF 4-bit quy mô khoảng 1–8B. Đọc model card, giấy phép và yêu cầu bộ nhớ trước khi tải.",
+            "why": "Mô hình cần để lại đủ RAM cho hệ thống và quá trình chạy. Chọn quá lớn có thể khiến máy chậm hoặc không nạp được."
           },
           {
-            "label": "Tải về một lần",
-            "detail": "Chờ tải xong; từ đây không cần mạng vẫn chạy được.",
-            "why": "Model nằm hẳn trên máy bạn."
+            "label": "Tải mô hình về máy",
+            "detail": "Chờ tải hoàn tất. Khi tệp đã có trên máy và được chọn để chạy cục bộ, bạn có thể trò chuyện mà không cần tải lại mỗi lần.",
+            "why": "Ứng dụng dùng bản mô hình đã lưu trên máy để xử lý yêu cầu."
           },
           {
-            "label": "Mở khung chat, thử câu quen",
-            "detail": "Hỏi việc bạn đã biết đáp án để thấy model mạnh, yếu ở đâu.",
-            "why": "Biết giới hạn trước khi giao việc thật."
+            "label": "Thử câu hỏi đã biết đáp án",
+            "detail": "Mở khung chat và hỏi một việc bạn kiểm chứng được. Quan sát tốc độ, lượng bộ nhớ và những chỗ mô hình trả lời chưa đúng.",
+            "why": "Thử trước giúp bạn hiểu giới hạn của mô hình trước khi dùng cho tài liệu hoặc công việc thật."
           }
         ],
         "takeaway": "t32-lmstudio-start"
       },
-      "stepsLabel": "Thắp đèn đầu tiên",
-      "stepsPrompt": "Dựng đèn từ đế lên mái — mỗi tầng là một bước",
+      "stepsLabel": "Bắt đầu với LM Studio",
+      "stepsPrompt": "Ghép bốn bước theo thứ tự: cài ứng dụng, chọn mô hình, tải mô hình rồi hỏi thử.",
       "stepsArt": "Một nền đá trống giữa thảm rêu dưới trăng; xa xa trong sương là căn nhà nhỏ của bạn, cửa sổ còn tối. Bốn bộ phận của một ngọn đèn đá nằm quanh đó — đế, thân, lồng đèn, mái — mỗi bộ phận khắc tên tầng và một bước. Dựng từ đế lên mái, ngọn đèn cao dần; đặt mái xong thì lồng đèn thắp sáng và cửa sổ nhà xa cũng sáng.",
-      "stepAria": "Đặt bước {n}: {label}",
-      "wrongHint": "Chưa tới bước này — ngọn đèn cần thứ tự.",
-      "done": "Đèn đã thắp.",
+      "stepAria": "Chọn bước {n}: {label}",
+      "wrongHint": "Bước này cần được thực hiện sau một bước khác. Hãy đọc lại hướng dẫn và chọn bước tiếp theo.",
+      "done": "Đã ghép đúng bốn bước bắt đầu.",
       "insight": {
-        "text": "Một file GGUF chạy được ở cả ba; mới bắt đầu thì chọn LM Studio.",
+        "text": "Cả ba công cụ đều có thể dùng mô hình GGUF phù hợp với chúng. Nếu muốn bắt đầu bằng giao diện, bạn có thể thử LM Studio; cảnh tiếp theo hướng dẫn bốn bước cơ bản.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Tính năng đổi thường xuyên — xem trang chính thức trước khi cài.",
+      "detail": "Các chức năng được mô tả theo nguồn đi kèm. Kiểm tra tài liệu chính thức để biết tính năng và yêu cầu của bản bạn định cài.",
       "stepPrompts": [
-        "Dựng đèn từ đế lên mái — mỗi tầng là một bước",
-        "Đặt tầng 2: thân đèn",
-        "Đặt tầng 3: lồng đèn",
-        "Đặt tầng 4: mái đèn"
+        "Bước 1: chọn cách tải LM Studio từ trang chính thức để bắt đầu.",
+        "Bước 2: chọn mô hình có yêu cầu bộ nhớ phù hợp với máy.",
+        "Bước 3: tải mô hình đã chọn về máy và chờ hoàn tất.",
+        "Bước 4: hỏi một điều bạn đã biết đáp án để kiểm tra mô hình."
       ],
       "tiers": [
         "Đế",
@@ -343,36 +363,37 @@
         "Lồng",
         "Mái"
       ],
-      "tierCount": "Tầng {n}/{total}",
-      "stepWrong": "Tầng này nằm cao hơn — đặt tầng dưới trước ({tier}).",
+      "tierCount": "Bước {n}/{total}",
+      "stepNo": "Bước {n}",
+      "stepWrong": "Hãy hoàn thành bước {n} trước. Trong mô phỏng, đó là phần {tier} của ngọn đèn.",
       "stepsInsight": {
-        "text": "Bốn bước, không cần gõ lệnh: tải app, chọn model nhỏ, tải một lần, hỏi thử.",
+        "text": "Bạn có thể bắt đầu mà không cần gõ lệnh: cài ứng dụng, chọn một mô hình phù hợp, tải về rồi hỏi thử. Nếu thích dùng dòng lệnh, cảnh tiếp theo giới thiệu cách khác với Ollama; không cần cài cả hai chỉ để làm cùng một việc.",
         "asOf": "2026-10-15",
         "source": "t32-lmstudio-docs"
       },
       "stepsDetail": {
-        "text": "Lần đầu hãy hỏi điều bạn đã biết đáp án — bạn sẽ thấy model giỏi và yếu ở đâu.",
+        "text": "Câu hỏi thử nên có đáp án bạn kiểm tra được. Một câu trả lời trôi chảy chưa đủ chứng minh mô hình làm đúng hoặc phù hợp với tài liệu thật.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "prompts": [
-        "Chạm đèn giấy để mang lửa tới",
-        "Giờ tới đèn dầu Ollama",
-        "Chạm ngọn lửa trong ống: llama.cpp"
+        "Chạm đèn giấy để xem LM Studio, công cụ có giao diện cho người mới.",
+        "Chạm đèn dầu để xem Ollama, công cụ dùng qua lệnh và API cục bộ.",
+        "Chạm ngọn lửa trong ống để xem llama.cpp, thư viện làm nền cho nhiều công cụ chạy mô hình."
       ],
-      "jar": "GGUF: kiểu file model gọn, chạy được trên laptop",
+      "jar": "GGUF: định dạng tệp mô hình cho công cụ chạy cục bộ",
       "more": "Chi tiết",
-      "litCount": "{n}/{total} ngọn đã cháy bằng dầu này"
+      "litCount": "Đã xem {n}/{total} công cụ hỗ trợ GGUF"
     },
     "scroll": {
-      "label": "Cuộn lệnh",
-      "art": "Cận cảnh hốc tokonoma: một cuộn thư pháp treo, trục dưới nặng có tua. Ngọn đèn dầu nhỏ dưới sàn rọi ngược lên, bóng cuộn in mờ lên vách; bên cạnh là bình gốm cắm một cành hoa. Trên giấy chỉ có một dòng lệnh “ollama run” và một chỗ trống. Kéo thẻ tên một model nhỏ vào chỗ trống: đèn dầu bừng sáng, một khung trò chuyện viết mực hiện trên giấy với lời chào của model, cạnh biểu tượng wifi bị gạch — máy mất mạng mà vẫn chạy. Trong vách hốc có một cửa sau nhỏ ghi localhost:11434.",
-      "prompt": "Kéo tên một model vào chỗ trống trên cuộn",
-      "aria": "Cuộn lệnh: một dòng lệnh Ollama để chạy model ngay trên máy",
-      "typeHere": "Gõ dòng này vào cửa sổ lệnh (Terminal trên Mac, PowerShell trên Windows).",
+      "label": "Chạy mô hình bằng lệnh Ollama",
+      "art": "Cận cảnh hốc tokonoma: một cuộn thư pháp treo, trục dưới nặng có tua. Ngọn đèn dầu nhỏ dưới sàn rọi ngược lên, bóng cuộn in mờ lên vách; bên cạnh là bình gốm cắm một cành hoa. Trên giấy chỉ có một dòng lệnh “ollama run” và một chỗ trống. Kéo thẻ tên một model nhỏ vào chỗ trống: đèn dầu bừng sáng, một khung trò chuyện viết mực hiện trên giấy với lời chào của model, cạnh biểu tượng wifi bị gạch — model đã tải nên chat được cả khi mất mạng. Trong vách hốc có một cửa nhỏ ghi localhost:11434 — địa chỉ API trên máy.",
+      "prompt": "Chọn một tên mô hình rồi kéo vào chỗ trống để tạo lệnh chạy bằng Ollama.",
+      "aria": "Ghép lệnh Ollama với tên mô hình để minh hoạ cách chạy AI trên máy cá nhân",
+      "typeHere": "Sau khi cài Ollama, nhập lệnh này trong Terminal trên Mac hoặc PowerShell trên Windows. Lần đầu cần mạng để tải mô hình; thao tác trong bài chỉ minh hoạ, không tự cài hay chạy lệnh trên máy bạn.",
       "cmd": "ollama run",
-      "blankAria": "Chỗ trống sau lệnh: tên model",
+      "blankAria": "Vị trí điền tên mô hình sau lệnh ollama run",
       "models": [
         {
           "name": "llama3.2",
@@ -383,27 +404,27 @@
           "size": "≈ 0,8 GB"
         }
       ],
-      "modelAria": "Đặt model {name} ({size}) vào chỗ trống",
+      "modelAria": "Chọn mô hình {name}, dung lượng khoảng {size}, để ghép vào lệnh",
       "chat": {
         "you": "Xin chào",
         "ai": "Chào bạn! Mình đang chạy ngay trên máy này."
       },
-      "offline": "Mất mạng vẫn chạy",
+      "offline": "Mô hình đã tải về có thể chạy cục bộ khi mất mạng.",
       "door": "localhost:11434",
-      "doorAria": "Cửa sau localhost:11434: chạm để xem nó dùng làm gì",
-      "doorNote": "App khác trên máy gõ cửa ở đây để dùng model — không cần mật khẩu API.",
+      "doorAria": "Xem cách ứng dụng trên cùng máy gọi API Ollama tại localhost:11434",
+      "doorNote": "localhost:11434 là địa chỉ dịch vụ Ollama trên máy của bạn. Ứng dụng khác trên cùng máy có thể gửi yêu cầu tới đó để dùng mô hình; ví dụ API cục bộ này không yêu cầu khoá API.",
       "modelNote": {
-        "text": "Theo thư viện Ollama: llama3.2 nặng khoảng 2 GB, gemma3:1b khoảng 0,8 GB. Tên model đổi theo thời gian; tra tên mới trong thư viện trước khi chạy.",
+        "text": "Theo thư viện Ollama được dẫn, llama3.2 có dung lượng khoảng 2 GB và gemma3:1b khoảng 0,8 GB. Đây là ví dụ tên và kích thước tại nguồn đã ghi; tra lại thư viện khi chọn mô hình để chạy.",
         "asOf": "2026-10-15",
         "source": "t32-ollama-library"
       },
       "insight": {
-        "text": "Một dòng lệnh: Ollama tự tải model rồi mở khung chat ngay trên máy bạn.",
+        "text": "Ollama là một lựa chọn khác nếu bạn muốn dùng dòng lệnh: lệnh ollama run kèm tên mô hình sẽ tải bản cần dùng rồi mở phiên trò chuyện trên máy.",
         "asOf": "2026-10-15",
         "source": "t32-ollama-quickstart"
       },
       "detail": {
-        "text": "Lần đầu cần mạng để tải; từ lần sau chạy được cả khi mất mạng.",
+        "text": "Lần tải đầu cần kết nối internet. Sau khi đã có mô hình chạy cục bộ, bạn có thể tiếp tục trò chuyện khi mất mạng; việc tải thêm hoặc cập nhật mô hình vẫn cần kết nối.",
         "asOf": "2026-10-15",
         "source": "t32-ollama-quickstart"
       },

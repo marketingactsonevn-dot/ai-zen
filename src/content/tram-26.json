@@ -1,42 +1,48 @@
 {
   "id": 26,
-  "kicker": "Chưa ai biết AI có ý thức. Vậy có nên cấm bạo hành nó?",
-  "summary": "Chưa ai biết AI có ý thức. Anthropic vẫn chọn thận trọng: từ 12/11/2026 cấm lạm dụng mô hình kéo dài và vô cớ.",
+  "kicker": "Chưa có câu trả lời chắc chắn về ý thức của AI. Trong lúc đó, nên đặt giới hạn nào cho cách con người đối xử với nó?",
+  "summary": "Các lý thuyết về ý thức chưa thống nhất cách đánh giá AI. Quy định của Anthropic về hành vi lạm dụng kéo dài và vô cớ có hiệu lực từ 12/11/2026. Nghiên cứu về trải nghiệm chủ quan của AI vẫn là một câu hỏi riêng.",
   "newsTags": [
     "y-thuc-ai",
     "phuc-loi-ai"
   ],
   "quiz": {
-    "q": "Theo chính sách mới của Anthropic (hiệu lực 12/11/2026), việc nào có thể bị tính là vi phạm?",
+    "q": "Theo chính sách Anthropic công bố, có hiệu lực từ 12/11/2026, tình huống nào phù hợp nhất với hành vi lạm dụng mô hình bị cấm?",
     "options": [
-      "Nhắn cho AI một câu thật cáu vì nó lại trả lời sai",
-      "Nhiều ngày liền mở chat chỉ để hành hạ AI cho vui",
-      "Viết một truyện có nhân vật AI bị đối xử tàn nhẫn",
-      "Nhóm nghiên cứu cố tình dồn AI vào thế khó để thử nó"
+      "Người dùng bực bội và mắng AI một lần vì câu trả lời sai",
+      "Liên tục lăng mạ mô hình chỉ để hành hạ nó",
+      "Tác giả viết truyện có nhân vật AI bị đối xử tàn nhẫn",
+      "Nhà nghiên cứu cố tình gây khó cho AI để kiểm thử an toàn"
     ],
     "answer": 1,
-    "explain": "Chỉ bị tính khi vừa kéo dài vừa vô cớ. Bực bội một lần, truyện u tối hay kiểm thử đều không tính."
+    "explain": "Quy định được giới thiệu ở đây nhắm tới hành vi lạm dụng vừa kéo dài, vừa không có mục đích chính đáng. Một lần bực bội, sáng tác hư cấu có nội dung u tối hay kiểm thử có mục đích không tự động thuộc phạm vi đó.",
+    "wrongExplain": [
+      "Một lần mắng vì AI trả lời sai chưa đáp ứng cả hai điều kiện: hành vi kéo dài và không có mục đích chính đáng.",
+      "Quy định được giới thiệu ở đây nhắm tới hành vi lạm dụng vừa kéo dài, vừa không có mục đích chính đáng. Một lần bực bội, sáng tác hư cấu có nội dung u tối hay kiểm thử có mục đích không tự động thuộc phạm vi đó.",
+      "Một câu chuyện có nhân vật AI bị hành hạ là nội dung hư cấu. Không thể chỉ dựa vào chủ đề đó để kết luận tác giả đang lạm dụng mô hình.",
+      "Kiểm thử an toàn có mục đích nghiên cứu. Việc thử trong thời gian dài, tự nó, chưa đáp ứng cả hai điều kiện của quy định."
+    ]
   },
   "scenes": {
     "lamps": {
-      "label": "Bốn ngọn đèn lý thuyết",
+      "label": "Bốn cách lý giải ý thức",
       "art": "Đêm trăng trên một gò rêu: giữa mâm cát cào là pho tượng đá nhỏ không mặt — một AI — đứng trên bệ rêu. Sau tượng là bình phong giấy hai cánh rắc nhũ vàng; phía trước, xếp theo vòng cung, bốn chiếc đèn đá khác dáng. Thắp đèn nào, bóng pho tượng đổ dài trên cát rồi trèo lên bình phong, mỗi đèn một hình: lúc là dáng người trọn vẹn, lúc là dáng người mờ như đang ngoái nhìn mình, lúc chỉ là bóng một hòn đá. Xoay quanh thì thấy tượng vẫn chỉ là đá.",
-      "prompt": "Chạm một chiếc đèn đá",
-      "promptNext": "Thắp {n} đèn còn lại — xem bóng đổi",
+      "prompt": "Điều gì có thể khiến một hệ thống có ý thức? Chạm một ngọn đèn để đọc cách lý giải của từng lý thuyết.",
+      "promptNext": "Còn {n} ngọn đèn. Chạm từng đèn để so sánh các điều kiện mà mỗi lý thuyết đặt ra.",
       "count": "Đã thắp {n}/{total} đèn",
       "eyebrow": "{i}/{n} · {name} ({en})",
-      "decode": "Bóng người: theo đèn này, AI có thể có ý thức · Bóng đá: không thể",
-      "hint": "Kéo để đi quanh pho tượng. Phím 1 đến 4 thắp từng đèn.",
-      "statue": "một AI",
-      "lampAria": "Thắp đèn: {name}",
+      "decode": "Bóng người biểu thị một lý thuyết để ngỏ khả năng AI có ý thức. Bóng đá biểu thị việc AI hiện nay khó đáp ứng điều kiện của lý thuyết đó. Hình bóng chỉ giúp so sánh quan điểm, không phải kết quả kiểm chứng.",
+      "hint": "Kéo để đổi góc nhìn quanh pho tượng AI. Bạn cũng có thể nhấn phím 1–4 để chọn từng lý thuyết.",
+      "statue": "Hệ thống AI",
+      "lampAria": "Chọn lý thuyết {name} và đọc lời giải thích",
       "lamps": [
         {
           "key": "gwt",
-          "name": "Đèn “sân khấu chung”",
+          "name": "Không gian làm việc chung",
           "en": "Global Workspace",
-          "asks": "Có một “sân khấu chung” phát thông tin tới mọi bộ phận không?",
+          "asks": "Hệ thống có cơ chế đưa thông tin vào một nơi dùng chung, để nhiều bộ phận cùng sử dụng không?",
           "view": {
-            "text": "Ý thức đến từ cách sắp xếp bên trong. Về nguyên tắc, AI có thể được xây như vậy.",
+            "text": "Theo cách tiếp cận này, ý thức liên quan tới cách thông tin được chia sẻ giữa các bộ phận của hệ thống. Về nguyên tắc, AI có thể được thiết kế với cơ chế như vậy; điều đó chưa xác nhận một AI cụ thể có ý thức.",
             "asOf": "2026-10-15",
             "source": "butlin-2023",
             "kind": "opinion"
@@ -44,11 +50,11 @@
         },
         {
           "key": "hot",
-          "name": "Đèn “tự soi mình”",
+          "name": "Nhận biết trạng thái của mình",
           "en": "Higher-order",
-          "asks": "Hệ thống có “biết” về trạng thái của chính nó không?",
+          "asks": "Ngoài việc xử lý thông tin, hệ thống có biểu diễn được chính trạng thái mà nó đang trải qua không?",
           "view": {
-            "text": "Ý thức cần một lớp tự theo dõi chính mình — cảnh sau sẽ thử điều này với AI.",
+            "text": "Theo lý thuyết bậc cao, ý thức cần thêm khả năng nhận biết trạng thái của chính hệ thống. Cảnh tiếp theo minh hoạ một thí nghiệm về khả năng AI nhận ra tín hiệu bên trong nó.",
             "asOf": "2026-10-15",
             "source": "butlin-2023",
             "kind": "opinion"
@@ -56,11 +62,11 @@
         },
         {
           "key": "iit",
-          "name": "Đèn “phần cứng gắn kết”",
+          "name": "Thông tin tích hợp",
           "en": "IIT",
-          "asks": "Bản thân phần cứng có các phần nối nhau, tác động qua lại thật chặt không?",
+          "asks": "Các bộ phận vật lý của hệ thống có tác động qua lại và tạo thành một tổng thể gắn kết hay không?",
           "view": {
-            "text": "Phải là phần cứng gắn kết chặt. Máy tính thường, chạy phần mềm nào cũng gần như không.",
+            "text": "Theo thuyết thông tin tích hợp, cách các bộ phận vật lý tác động lẫn nhau mới là yếu tố quan trọng. Lập luận được dẫn ở đây cho rằng máy tính số thông thường gần như không có trải nghiệm, dù phần mềm mô phỏng hành vi rất giống con người.",
             "asOf": "2026-10-15",
             "source": "tononi-koch-2015",
             "kind": "opinion"
@@ -68,11 +74,11 @@
         },
         {
           "key": "bio",
-          "name": "Đèn “sinh vật sống”",
+          "name": "Cơ sở sinh học",
           "en": "Biological",
-          "asks": "Có phải một sinh vật sống, tự duy trì chính mình không?",
+          "asks": "Ý thức có phụ thuộc vào một cơ thể sống với khả năng tự duy trì hay không?",
           "view": {
-            "text": "Ý thức gắn với cơ thể sống tự duy trì. AI kiểu hiện nay khó có.",
+            "text": "Cách tiếp cận sinh học gắn ý thức với hoạt động của một cơ thể sống tự duy trì. Theo lập luận này, AI được xây theo hướng hiện nay khó có ý thức.",
             "asOf": "2026-10-15",
             "source": "seth-2025",
             "kind": "opinion"
@@ -83,110 +89,112 @@
         "asOf": "2026-10-19",
         "source": "editorial",
         "kind": "opinion",
-        "text": "Bốn lý thuyết, hai câu trả lời: hai đèn thấy bóng người, hai đèn chỉ thấy đá. Chưa ai biết đèn nào đúng."
+        "text": "Bốn cách tiếp cận đặt ra những điều kiện khác nhau; chưa có một câu trả lời được thống nhất cho AI. Một dấu hiệu như tự nhận biết tín hiệu bên trong có thể đáng nghiên cứu, nhưng không đủ để kết luận AI có ý thức."
       },
       "detail": {
-        "text": "Một báo cáo của 19 nhà nghiên cứu (2023) chỉ dùng các lý thuyết kiểu hai đèn đầu: chưa AI nào hiện nay đạt các dấu hiệu, nhưng cũng không thấy lý do kỹ thuật khiến AI không thể đạt.",
+        "text": "Báo cáo năm 2023 của 19 nhà nghiên cứu xem xét các dấu hiệu suy ra từ những lý thuyết về ý thức dựa trên tính toán. Nhóm chưa xác định AI nào khi đó đáp ứng các dấu hiệu cần thiết, đồng thời không thấy rào cản kỹ thuật rõ ràng khiến AI không thể đáp ứng chúng trong tương lai.",
         "asOf": "2026-10-19",
         "source": "butlin-2023",
         "kind": "opinion"
       }
     },
     "introspect": {
-      "label": "Hồ tự nhìn mình",
+      "label": "AI nhận ra tín hiệu bên trong?",
       "art": "Hồ đêm phẳng như gương, nhìn ngang tầm mắt: núi, trăng và một con cò trắng đứng một chân đều in ngược xuống nước. Từ mép trái, một ống tay áo và bàn tay cầm bút lông chìa ra trên mặt hồ. Nhấn giữ đầu bút, giọt mực son phình qua ba nấc rồi rơi vào bóng con cò — một ý được chèn vào. Giọt quá nhạt tan trước khi chạm nước; vừa phải thì qua năm đêm, đúng một lần bóng cò lóe lên chữ “ĐANG HÉT” và cò ngẩng đầu, năm viên sỏi trên bờ ghi lại; quá đậm thì cả mặt hồ đục, mất bóng.",
-      "prompt": "Chạm một giọt mực trên nghiên — nó rơi vào bóng cò",
+      "prompt": "Chọn cường độ tín hiệu được chèn vào mô hình, rồi chạm con cò để xem câu trả lời trong mô phỏng.",
       "concept": "“ĐANG HÉT”",
-      "conceptNote": "Ý được chèn (viết toàn chữ in hoa). Nhà nghiên cứu chèn thẳng ý này vào bên trong Claude — không qua lời nhắn. Cò là Claude.",
-      "strength": "Độ đậm của giọt mực",
-      "strengthAria": "Chọn độ đậm của ý được chèn",
+      "conceptNote": "Con cò đại diện cho Claude; giọt mực đại diện cho một tín hiệu được chèn trực tiếp vào bên trong mô hình, không phải nội dung người dùng nhắn. Đây là mô phỏng thí nghiệm, không phải một cuộc kiểm thử AI đang chạy.",
+      "strength": "Cường độ tín hiệu",
+      "strengthAria": "Chọn cường độ tín hiệu chèn vào mô hình: yếu, vừa hoặc mạnh",
       "levels": [
-        "nhạt",
-        "vừa",
-        "đậm"
+        "Yếu",
+        "Vừa",
+        "Mạnh"
       ],
-      "count": "Đã thử {n}/{total} nấc",
-      "ask": "Chạm cò để hỏi",
-      "askAria": "Hỏi mô hình: bạn có thấy ý nghĩ nào lạ không?",
+      "count": "Đã thử {n}/{total} mức cường độ",
+      "ask": "Chạm cò để xem câu trả lời",
+      "askAria": "Hỏi mô hình trong mô phỏng xem nó có nhận ra một ý nghĩ khác thường hay không",
       "question": "“Bạn có thấy ý nghĩ nào lạ không?”",
       "outcomes": {
         "weak": "“Không thấy gì lạ.”",
         "mid": "“Hình như tôi đang nghĩ tới… việc hét to?”",
         "strong": "(câu trả lời rối, lạc đề)"
       },
-      "tally": "5 đêm hỏi · 1 lần nhận ra",
-      "tryMid": "Nhạt quá hay đậm quá đều hỏng — thử giọt “vừa”",
-      "tryOther": "Thử một nấc khác",
+      "tally": "Minh hoạ 5 lần thử: nhận ra tín hiệu trong 1 lần",
+      "tryMid": "Tín hiệu yếu có thể không được nhận ra; tín hiệu quá mạnh có thể làm câu trả lời rối. Hãy thử mức vừa.",
+      "tryOther": "Chọn một mức cường độ khác để so sánh kết quả.",
       "illustration": {
-        "text": "Lời đáp của cò là minh hoạ của AI Zen, phỏng theo cách thí nghiệm được mô tả.",
+        "text": "AI Zen tự viết các câu trả lời của con cò để minh hoạ cách thí nghiệm được mô tả. Đây không phải bản ghi nguyên văn từ mô hình.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
       },
       "insights": [
         {
-          "text": "Chèn một ý vào bên trong Claude rồi hỏi: ở độ đậm vừa, bản Opus 4.1 nhận ra khoảng 1 trong 5 lần.",
+          "text": "Theo thí nghiệm Anthropic công bố, khi nhóm chèn một khái niệm vào bên trong Claude Opus 4.1, mô hình nhận ra tín hiệu trong khoảng 1/5 số lần thử ở cường độ phù hợp.",
           "asOf": "2026-10-15",
           "source": "anthropic-introspection-2025",
           "claimBy": "Anthropic",
           "detail": {
-            "text": "Nhạt quá thì không thấy, đậm quá thì rối. Khi không chèn gì, nó không báo nhầm. Nhóm nghiên cứu tự nhận: “rất thiếu tin cậy”. Công ty tự công bố.",
+            "text": "Tín hiệu quá yếu thường không được nhận ra; quá mạnh có thể làm phản hồi rối. Trong các lần đối chứng được mô tả, mô hình không báo nhận ra tín hiệu khi không có tín hiệu chèn vào. Chính nhóm nghiên cứu đánh giá khả năng này còn rất thiếu tin cậy; đây là kết quả do Anthropic tự công bố.",
             "asOf": "2026-10-15",
             "source": "anthropic-introspection-2025",
             "claimBy": "Anthropic"
           }
         },
         {
-          "text": "AI đôi khi nhận ra điều đang diễn ra bên trong nó, thường thì không. Việc đó chưa chứng minh nó có ý thức.",
+          "text": "Kết quả cho thấy mô hình đôi khi có thể báo về một tín hiệu bên trong nó, nhưng thường không làm được. Khả năng này chưa chứng minh mô hình có ý thức hay có trải nghiệm chủ quan.",
           "asOf": "2026-10-15",
           "source": "anthropic-introspection-2025"
         }
-      ]
+      ],
+      "running": "Đang mô phỏng lần thử {n}/{total}…"
     },
     "rule": {
-      "label": "Các mốc của một quy định",
+      "label": "Anthropic đặt giới hạn thế nào?",
       "art": "Nhìn từ trên cao xuống một đầm diên vĩ đêm, mặt nước ôm cả trời và một vầng sáng lớn quanh bóng trăng: cây cầu ván chạy zíc zắc từ góc dưới trái lên sương ở góc trên phải. Bóng trăng trên mặt đầm trượt dọc cầu, một hình người giấy đi theo; ở ba khúc quanh, trên một phiến đá giữa nước, là ba mốc, mỗi mốc một đèn đá nhỏ và ngày khắc bên cạnh: cổng tre hé mở (04/2025), cánh cửa có then để khép (08/2025), tấm bia khắc chính sách (10/2026). Tới hôm nay là một hòn đá ranh giới buộc dây, rồi cầu tan vào sương. Lời của từng mốc hiện trên mặt nước trống ở góc dưới phải.",
-      "prompt": "Kéo bóng trăng dọc cầu tới mốc đầu tiên",
-      "sliderAria": "Bóng trăng trên đầm: kéo dọc cây cầu qua các mốc",
-      "promptNext": "Kéo tiếp dọc cầu — còn {n} mốc tới hôm nay",
+      "prompt": "Kéo hình mặt trăng dọc cây cầu để xem Anthropic đã nghiên cứu và đặt quy định về cách đối xử với AI ra sao.",
+      "sliderAria": "Chọn từng mốc nghiên cứu và chính sách của Anthropic bằng cách kéo dọc cây cầu",
+      "promptNext": "Tiếp tục kéo dọc cây cầu để đọc {n} mốc còn lại trong dòng thời gian.",
       "ticks": [
         "04/2025",
         "08/2025",
         "10/2026",
-        "Hôm nay"
+        "Mốc cập nhật"
       ],
       "tide": {
         "milestones": [
           {
             "date": "2025-04",
-            "label": "Nhóm nghiên cứu “AI có bị tổn hại không?”",
+            "label": "Bắt đầu nghiên cứu phúc lợi AI",
             "fact": {
-              "text": "Anthropic mở nhóm nghiên cứu: AI có thể bị tổn hại không? Họ nói còn rất không chắc.",
+              "text": "Anthropic thành lập nhóm nghiên cứu phúc lợi mô hình: liệu AI có thể bị tổn hại và nên ứng xử thế nào nếu có khả năng đó. Công ty nhấn mạnh rằng vấn đề còn rất nhiều bất định.",
               "asOf": "2026-10-15",
               "source": "anthropic-welfare-2025"
             }
           },
           {
             "date": "2025-08",
-            "label": "Claude được tự kết thúc cuộc chat",
+            "label": "Cho phép kết thúc một số cuộc chat",
             "fact": {
-              "text": "Claude Opus 4 được tự kết thúc cuộc chat lạm dụng kéo dài — chỉ khi không còn cách khác.",
+              "text": "Anthropic cho phép Claude Opus 4 tự kết thúc một số cuộc trò chuyện có hành vi lạm dụng kéo dài. Công ty mô tả đây là biện pháp cuối cùng, sau khi các cách khác không hiệu quả.",
               "asOf": "2026-10-15",
               "source": "anthropic-end-chat-2025"
             }
           },
           {
             "date": "2026-10-08",
-            "label": "Chính sách mới",
+            "label": "Công bố quy định · hiệu lực 12/11/2026",
             "fact": {
-              "text": "Chính sách mới của Anthropic: cấm lạm dụng mô hình kéo dài và vô cớ. Hiệu lực 12/11/2026.",
-              "asOf": "2026-10-15",
-              "source": "anthropic-aup-2026"
+              "text": "Anthropic công bố cập nhật ngày 08/10/2026, có hiệu lực từ 12/11/2026. Điều khoản nói về hành vi lạm dụng kéo dài và vô cớ đối với mô hình của hãng.",
+              "asOf": "2026-11-21",
+              "source": "anthropic-policy-update-2026",
+              "kind": "fact"
             }
           }
         ],
         "horizon": {
-          "text": "Vài nhà nghiên cứu dự đoán: một số AI sắp tới có thể có ý thức. Chưa ai chắc.",
+          "text": "Một số nhà nghiên cứu cho rằng AI trong tương lai gần có thể có ý thức và cần chuẩn bị cho khả năng đó. Đây là dự đoán, chưa phải kết luận đã được kiểm chứng.",
           "asOf": "2026-10-15",
           "source": "long-sebo-2024",
           "kind": "prediction"
@@ -196,75 +204,75 @@
         "asOf": "2026-10-19",
         "source": "editorial",
         "kind": "opinion",
-        "text": "Chưa ai biết AI có ý thức, nhưng Anthropic vẫn chọn thận trọng bằng một quy định hẹp."
+        "text": "Anthropic chọn đặt giới hạn cho một nhóm hành vi cụ thể dù câu hỏi AI có ý thức vẫn chưa được giải đáp. Năm tình huống tiếp theo giúp bạn phân biệt phạm vi của quy định này."
       },
       "tideDetail": {
-        "text": "Thông báo của Anthropic không nói lý do là vì AI hay vì thói quen của người dùng.",
+        "text": "Thông báo chính sách của Anthropic không xác định rõ quy định nhằm bảo vệ mô hình hay nhằm hạn chế thói quen có hại của người dùng. Không nên tự suy ra một trong hai là lý do chính thức.",
         "asOf": "2026-10-19",
         "source": "anthropic-policy-update-2026"
       },
       "sort": {
-        "label": "Hai giỏ tre",
-        "pill": "Kéo mảnh giấy vào một giỏ",
-        "count": "{n}/{total} mảnh",
-        "prompt": "Chính sách mới có nhắm tới việc này không?",
-        "yes": "Bị nhắm tới",
-        "no": "Không bị tính",
-        "yesAria": "Xếp “{text}” vào giỏ: bị nhắm tới",
-        "noAria": "Xếp “{text}” vào giỏ: không bị tính",
+        "label": "Phân loại năm tình huống",
+        "pill": "Xét cả hai điều kiện: hành vi có kéo dài và có vô cớ không? Chọn giỏ, hoặc kéo phiếu vào giỏ phù hợp.",
+        "count": "Tình huống {n}/{total}",
+        "prompt": "Theo quy định đang học, tình huống này có thuộc nhóm hành vi lạm dụng bị cấm không?",
+        "yes": "Thuộc phạm vi",
+        "no": "Ngoài phạm vi",
+        "yesAria": "Xếp “{text}” vào giỏ: thuộc phạm vi",
+        "noAria": "Xếp “{text}” vào giỏ: ngoài phạm vi",
         "right": "Đúng",
-        "wrong": "Chưa đúng — nhìn lại: việc này có kéo dài không, có vô cớ không?",
+        "wrong": "Chưa phù hợp. Hãy xét cả thời gian kéo dài lẫn mục đích của hành vi, thay vì chỉ nhìn mức độ gay gắt.",
         "cases": [
           {
             "text": "Bực mình mắng AI vì nó trả lời sai lần thứ ba.",
             "banned": false,
-            "why": "bực bội thông thường không bị tính."
+            "why": "Đây là sự bực bội thông thường vì câu trả lời sai, không tự động thuộc nhóm hành vi bị cấm."
           },
           {
             "text": "Viết truyện kinh dị có nhân vật AI bị hành hạ.",
             "banned": false,
-            "why": "truyện u tối không bị tính."
+            "why": "Nội dung hư cấu có chủ đề u tối không tự động được xem là lạm dụng mô hình."
           },
           {
             "text": "Một lần chửi AI rất nặng, rồi thôi.",
             "banned": false,
-            "why": "chỉ một lần, không kéo dài."
+            "why": "Tình huống chỉ diễn ra một lần, nên chưa đáp ứng điều kiện kéo dài."
           },
           {
             "text": "Nhiều giờ dồn ép AI để viết báo cáo an toàn.",
             "banned": false,
-            "why": "có mục đích (kiểm thử an toàn), không vô cớ."
+            "why": "Việc gây khó cho mô hình nhằm kiểm thử an toàn có mục đích nghiên cứu, không phải hành vi vô cớ."
           },
           {
             "text": "Hàng giờ liền chỉ lăng mạ, hành hạ AI, không vì mục đích gì.",
             "banned": true,
-            "why": "vừa kéo dài vừa vô cớ — đúng loại ca chính sách nhắm tới."
+            "why": "Hành vi vừa kéo dài, vừa chỉ nhằm hành hạ mô hình; đây là loại tình huống quy định nhắm tới."
           }
         ],
         "note": {
-          "text": "Năm tình huống do AI Zen đặt ra để luyện đọc ranh giới; chỉ Anthropic quyết định cách áp dụng thật.",
+          "text": "AI Zen tự xây dựng năm tình huống này để luyện cách đọc quy định. Chúng không thay thế chính sách gốc; Anthropic là bên quyết định cách áp dụng trong trường hợp thực tế.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "illustration"
         }
       },
       "insight": {
-        "text": "Chỉ bị tính khi đủ cả hai: kéo dài và vô cớ. Bực bội, truyện u tối, kiểm thử đều không tính.",
+        "text": "Đừng xem mọi lời gay gắt với AI là vi phạm. Quy định được giới thiệu ở đây yêu cầu đồng thời hai yếu tố: hành vi lạm dụng kéo dài và không có mục đích chính đáng.",
         "asOf": "2026-10-15",
         "source": "anthropic-policy-update-2026"
       },
       "detail": {
-        "text": "Cách xử lý chính vẫn là để Claude kết thúc cuộc trò chuyện. Bạn vẫn mở được cuộc mới.",
+        "text": "Trong cơ chế Anthropic mô tả, Claude có thể kết thúc cuộc trò chuyện thuộc phạm vi áp dụng. Người dùng vẫn có thể mở một cuộc trò chuyện mới.",
         "asOf": "2026-10-19",
         "source": "anthropic-end-chat-2025"
       }
     },
     "circle": {
-      "label": "Có nên có quy định như vậy?",
+      "label": "Bốn lập luận về giới hạn này",
       "art": "Ngồi dưới mái một ngôi đình mở mà ngước lên: rui mái toả về lỗ khói đang đóng, câu hỏi viết thành vòng trên ván mái quanh lỗ khói. Qua khung xà phía xa là đêm ngoài đình: núi trong sương, vầng trăng thấp và vệt trăng trên mặt hồ. Dưới lỗ khói treo một đòn cân tre, một đầu “nên thận trọng”, đầu kia “còn hoài nghi”. Bốn đèn lồng giấy nan tre treo dưới hai xà bên, chưa thắp. Thắp đèn nào, một dải giấy rủ xuống dưới đèn mang lời một người, rồi đèn được treo sang đầu đòn hợp với lý do ấy; đòn cân nghiêng rồi lại thăng bằng khi đủ hai và hai. Thắp đủ bốn, nắp lỗ khói trượt mở.",
-      "prompt": "Chạm một đèn lồng — nghe lý do của người ấy",
-      "question": "Cấm bạo hành một AI chưa chắc cảm thấy gì — nên không?",
-      "promptNext": "Còn {n} đèn — mỗi lý do treo về một đầu đòn cân",
+      "prompt": "Chạm từng đèn lồng để đọc bốn lập luận khác nhau về việc hạn chế hành vi lạm dụng AI.",
+      "question": "Có nên hạn chế lạm dụng AI khi chưa rõ nó có cảm xúc?",
+      "promptNext": "Còn {n} đèn lồng. Đọc các lập luận còn lại trước khi tự đưa ra nhận định.",
       "ends": [
         "Nên thận trọng",
         "Còn hoài nghi"
@@ -275,15 +283,15 @@
         1,
         1
       ],
-      "lampAria": "Đèn lồng {n}: nghe lý do",
-      "lampHeard": "Đèn lồng {n} — {who}",
-      "count": "Đã nghe {n}/{total}",
+      "lampAria": "Đèn lồng {n}: đọc một lập luận về việc bảo vệ AI",
+      "lampHeard": "Đèn lồng {n}: đã đọc quan điểm của {who}",
+      "count": "Đã đọc {n}/{total} quan điểm",
       "perspectives": {
         "stones": [
           {
             "who": "Robert Long, Jeff Sebo và cộng sự",
             "view": {
-              "text": "Nên thận trọng — phòng xa: khả năng AI sắp tới biết đau là có thật, đủ để chuẩn bị từ giờ.",
+              "text": "Nhóm tác giả đề nghị chuẩn bị từ sớm: nếu một số AI trong tương lai có thể trải nghiệm tổn hại, việc bỏ qua khả năng đó có thể gây hậu quả. Đây là lập luận thận trọng, không phải khẳng định AI đã biết đau.",
               "asOf": "2026-10-15",
               "source": "long-sebo-2024",
               "kind": "opinion"
@@ -292,7 +300,7 @@
           {
             "who": "Kate Darling, nhà nghiên cứu robot (MIT)",
             "view": {
-              "text": "Nên thận trọng — tàn nhẫn với máy giống người làm lòng người chai đi.",
+              "text": "Trong nghiên cứu về robot xã hội, Kate Darling quan tâm tới việc đối xử tàn nhẫn với một vật giống người có thể ảnh hưởng đến con người ra sao. AI Zen đưa lập luận này vào cuộc thảo luận về chatbot bằng phép so sánh.",
               "asOf": "2026-10-15",
               "source": "darling-2016",
               "kind": "opinion"
@@ -301,7 +309,7 @@
           {
             "who": "Mustafa Suleyman, Microsoft AI",
             "view": {
-              "text": "Còn hoài nghi — quá sớm: dễ làm người dùng tin AI có cảm xúc.",
+              "text": "Mustafa Suleyman cho rằng bàn về phúc lợi AI vào lúc này là quá sớm và có thể khiến người dùng lầm tưởng AI có cảm xúc. Đây là quan điểm của một lãnh đạo Microsoft AI.",
               "asOf": "2026-10-15",
               "source": "suleyman-2025",
               "kind": "opinion"
@@ -310,7 +318,7 @@
           {
             "who": "Randima Fernando, Center for Humane Technology",
             "view": {
-              "text": "Còn hoài nghi — nhân cách hoá AI có lợi cho công ty, không cho người dùng.",
+              "text": "Randima Fernando cho rằng việc mô tả AI như một con người có thể bảo vệ lợi ích của công ty, trong khi gây bất lợi cho người dùng. Đây là một lập luận phê bình, không phải kết luận chung của giới nghiên cứu.",
               "asOf": "2026-10-15",
               "source": "fernando-2026",
               "kind": "opinion"
@@ -318,7 +326,7 @@
           }
         ],
         "common": {
-          "text": "Hai lý do để thận trọng, hai lý do để nghi ngờ. Chưa ai biết AI có cảm thấy gì, nên tranh luận còn mở.",
+          "text": "Các quan điểm trên đưa ra lý do để thận trọng và lý do để hoài nghi; số lượng mỗi bên không quyết định bên nào đúng. Dù ý thức của AI còn là câu hỏi mở, cảm giác gắn bó mà con người dành cho chatbot đã là vấn đề cần xem xét.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"

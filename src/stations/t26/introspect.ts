@@ -1,4 +1,4 @@
-import { h, s as s3 } from '../../core/dom'
+import { fill, h, s as s3 } from '../../core/dom'
 import type { Fact } from '../../core/content'
 import { createLoop } from '../../core/loop'
 import { sliced } from '../../core/chunk'
@@ -875,23 +875,20 @@ export function introspectScene(ctx: SceneCtx) {
   }
 
   // ── asking the egret
-  // one text at a time: once the insight is written, the egret's answer fades from the water (read first, ~3 s)
-  let fadeT = 0
-  ctx.onCleanup(() => clearTimeout(fadeT))
-  const fadeSaid = () => void (fadeT = window.setTimeout(() => (said.classList.add('faded'), root.classList.add('quiet')), 3200))
+  // Keep the observed answer available for reading until another strength is chosen.
   function ask() {
     if (lastLv < 0 || fall || night) return
     const lv = lastLv
     said.hidden = false
     said.classList.remove('faded')
     root.classList.remove('quiet')
-    clearTimeout(fadeT)
     out.textContent = ''
     root.classList.remove('asked')
     void root.offsetWidth
     root.classList.add('asked')
     ctx.chime('tap')
     if (lv === 1) {
+      out.textContent = fill(K.running, { n: 1, total: NIGHTS })
       night = { u: 0, k: 0 }
       marks.fill(0)
       go()
@@ -912,11 +909,9 @@ export function introspectScene(ctx: SceneCtx) {
     if (lv === 1 && !firstInsight) {
       firstInsight = true
       ctx.insight(F(K.insights[0]), [F(K.insights[0].detail), F(K.illustration)])
-      fadeSaid()
     } else if (asked.size === 3 && firstInsight && !secondInsight) {
       secondInsight = true
       ctx.insight(F(K.insights[1]), F(K.illustration))
-      fadeSaid()
     }
     // a too light or too dark drop is not a dead end: say which strength to try next
     if (!secondInsight && lv !== 1 && !asked.has(1)) ctx.prompt(K.tryMid)
@@ -930,6 +925,7 @@ export function introspectScene(ctx: SceneCtx) {
     const k = Math.min(NIGHTS - 1, Math.floor(n.u / per))
     if (k !== n.k || n.u < dt + 1e-6) {
       if (k !== n.k) n.k = k
+      out.textContent = fill(K.running, { n: k + 1, total: NIGHTS })
       const a = (k + 0.5) / NIGHTS
       moon = [W * (0.12 + a * 0.76), hz * (0.74 - Math.sin(a * Math.PI) * 0.26)] // below the words in the sky
       fall = { u: still ? 1 : 0.2, lv: 1, from: [tx + par[0], ty + 6 + par[1]], auto: true }

@@ -1,15 +1,9 @@
-node_modules
-dist
-_reference
+/node_modules/
+/dist/
+/dist-*/
 .DS_Store
 *.log
-docs/part2-shots/art/*/raw/
-dist-*
-docs/part2-audit/v1/
-docs/part2-audit/v2/*
-!docs/part2-audit/v2/README.md
-docs/part2-shots/slides/baseline/
-docs/part2-shots/slides/wip/
-docs/part2-shots/slides/review/
-docs/part2-shots/slides/review-en/
-docs/part2-shots/slides/review-fix/
+
+# Generated offline previews and browser QA evidence.
+/artifacts/
+/deliverables/

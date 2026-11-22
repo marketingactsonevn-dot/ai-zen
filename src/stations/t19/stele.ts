@@ -73,9 +73,18 @@ export function steleScene(ctx: SceneCtx) {
   const tally = s('svg', { class: 't19s-tally', viewBox: '0 0 40 40', 'aria-hidden': 'true' })
   const count = h('p', { class: 'p2-eyebrow t19s-count' }, fill(T.found, { n: 0 }))
   // the questions hang from the beam on paper strips, one under another on their strings
-  const read = h('div', { class: 't19s-read' })
-  const side = h('div', { class: 't19s-side' }, read)
-  const foot = h('div', { class: 't19s-foot' }, count, ctx.fact(T.mockNote as Fact, 'p', 't19s-note'))
+  const mockNote = ctx.fact(T.mockNote as Fact, 'p', 't19s-note')
+  const read = h('div', { class: 't19s-read', tabindex: '0', 'aria-label': T.label }, mockNote)
+  const readMore = h('button', { class: 't19s-read-more', type: 'button', hidden: true, onClick: () => read.scrollTo({ top: read.scrollHeight, behavior: ctx.reduced ? 'instant' : 'smooth' }) }, T.readMore)
+  const checkRead = () => { readMore.hidden = read.scrollTop + read.clientHeight >= read.scrollHeight - 2 }
+  read.addEventListener('scroll', checkRead)
+  const readSize = new ResizeObserver(checkRead)
+  readSize.observe(read)
+  ctx.onCleanup(() => readSize.disconnect())
+  const side = h('div', { class: 't19s-side' }, read, readMore)
+  let readFrame = 0
+  ctx.onCleanup(() => cancelAnimationFrame(readFrame))
+  const foot = h('div', { class: 't19s-foot' }, count)
   const slot = h('div', { class: 't19s-slot' })
   const root = h('div', { class: `t19s${low ? ' low' : ''}` }, hall, face, tally, slot, side, foot, lamp)
   root.setAttribute('aria-label', T.art)
@@ -188,6 +197,10 @@ export function steleScene(ctx: SceneCtx) {
   function reveal(i: number) {
     const l = T.lines[i]
     read.setAttribute('aria-live', 'polite')
+    read.replaceChildren(h('div', { class: 't19s-strip' }, h('p', { class: 't19s-claim' }, l.text), h('p', { class: 't19s-sign-big' }, l.sign), h('p', { class: 't19s-q' }, l.question)), mockNote)
+    read.scrollTop = 0
+    cancelAnimationFrame(readFrame)
+    readFrame = requestAnimationFrame(checkRead)
     if (found.has(i)) return
     found.add(i)
     lampDot.done()
@@ -196,7 +209,6 @@ export function steleScene(ctx: SceneCtx) {
     const seal = h('span', { class: 't19s-seal' })
     if (sg) Object.assign(seal.style, { left: `${f1(sg.x + sg.w + 4)}px`, top: `${f1(sg.y + sg.hh * 0.1)}px` })
     seals.append(seal)
-    read.prepend(h('div', { class: 't19s-strip', style: `--rot:${(found.size % 2 ? -1 : 1) * (0.8 + (i % 3) * 0.5)}deg` }, h('p', { class: 't19s-sign-big' }, l.sign), h('p', { class: 't19s-q' }, l.question)))
     ctx.chime('tap')
     count.textContent = fill(T.found, { n: found.size })
     tally.querySelectorAll('.t19s-tally-cut').forEach((p, k) => p.classList.toggle('on', k < found.size))
@@ -226,7 +238,7 @@ export function steleScene(ctx: SceneCtx) {
     // the eave's underside (rafter ends) sits straight on the beam: no daylight between roof and beam
     const soffit = clamp(H * 0.028, 10, 22), bt = clamp(H * 0.018, 8, 16)
     // the stele, a little left of centre on wide screens (the strips hang to its right); seven-tenths of a phone's width
-    fw = tall ? Math.min(W * 0.7, 360) : clamp(Math.min(W * 0.34, H * 0.58), 300, 520)
+    fw = tall ? Math.min(W * 0.82, 360) : clamp(Math.min(W * 0.34, H * 0.58), 300, 520)
     fh = tall ? Math.min(H * 0.42, fw * 1.3) : Math.min(H * 0.62, fw * 1.22)
     thick = clamp(fw * 0.028, 8, 14)
     fx = tall ? (W - fw) / 2 - thick / 2 : W * 0.5 - fw * 0.5 - Math.min(W * 0.13, 200)

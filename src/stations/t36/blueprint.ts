@@ -296,7 +296,7 @@ export function blueprintScene(ctx: SceneCtx) {
     void stripBox.offsetWidth
     stripBox.classList.add('in')
     faces.forEach((f, k) => f.classList.toggle('front', k === i))
-    if (chosen[i] < 0) ctx.prompt(fill(K.facePrompt, { piece: p.label }))
+    if (chosen[i] < 0) ctx.prompt(fill(K.facePrompt, { piece: p.label, check: p.check }))
   }
 
   let advance = 0

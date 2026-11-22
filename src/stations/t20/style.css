@@ -1,4 +1,6 @@
 /* Trạm 20 — AI làm toán: giếng sỏi (canvas TOP) · ★ hồ xoáy Navier–Stokes (canvas 3Q) · thợ đá trên cầu thang Lean (2.5D CSS 3D) · bốn khánh đá trên giếng (comp/canvas) */
+.t20c-choice { position: absolute; left: 50%; top: 100%; translate: -50% 2px; color: var(--ink); font: 500 0.875rem/1.3 var(--sans); white-space: nowrap; text-shadow: 0 0 5px var(--paper); pointer-events: none; }
+.t20m .t20m-mismatch { font-size: 1rem; line-height: 1.45; }
 .t20 {
   position: absolute;
   top: 0;
@@ -464,7 +466,7 @@
 .t20m-scroll { transform-origin: 50% 178px; } /* its anchor: tall scales it about here (mason.ts) */
 .t20m:not(.wide) .t20m-lampwrap { scale: 0.6; transform-origin: 33% 100%; margin-top: -287px; }
 .t20m-mason { transform-origin: 50% 136px; }
-.t20m:not(.wide) .t20m-mismatch { left: 16px; right: 16px; top: auto; bottom: 0; width: auto; translate: none; text-align: left; font-size: 14px; }
+.t20m:not(.wide) .t20m-mismatch { left: 16px; right: 16px; top: auto; bottom: 0; width: auto; translate: none; text-align: left; font-size: 16px; }
 .t20m.still .t20m-stage,
 .t20m.still .t20m-back { transform: none; transition: none; }
 
@@ -570,3 +572,15 @@
 .t20m:not(.wide) .t20m-board { --lamp-x: 50%; } /* tall: the lantern hangs above the sign */
 .t20m.wide .t20m-mismatch { translate: 0 0; text-align: left; width: 260px; }
 .t20c-base { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); } /* the ground fades out, no edge where the canvas ends */
+
+/* The bells themselves are the controls; prose sits on the well's quiet foreground. */
+.t20c .p2c-stone { cursor: pointer; touch-action: manipulation; z-index: 3; }
+.t20c .p2c-stone-art { pointer-events: none; }
+.t20c .p2c-count-out { translate: -50% 0; text-align: center; justify-content: center; }
+.t20c .p2c-card { overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; padding: 3px 12px 10px; border: 0; border-radius: 0; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--paper) 72%, transparent), transparent 78%); text-align: center; transition: none; scrollbar-width: thin; }
+.t20c .p2c-view { font-size: clamp(1rem, 1.15vw, 1.22rem); line-height: 1.55; text-wrap: pretty; margin-bottom: 0; }
+.t20c-choice { pointer-events: none; padding: 2px; font-size: .8rem; }
+.t20c .p2c-card:focus-visible { outline: 1px solid var(--ink-3); outline-offset: 3px; }
+@media (max-width: 720px) { .t20c-choice { font-size: .68rem; white-space: normal; min-width: 64px; } }
+
+.t20c-read-hint { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); color: var(--ink-2); font: 400 .7rem/1.3 var(--sans); white-space: nowrap; pointer-events: none; }

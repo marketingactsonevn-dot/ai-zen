@@ -27,7 +27,7 @@ export function hint(anchor: HTMLElement, key: string, text: string) {
 }
 
 /**
- * Spec B.5, never a lock: the first time a Part 2 route opens while fewer than 12 Part 1 stations are visited,
+ * The first time the Moon Garden map opens while fewer than 12 Day Garden stations are visited,
  * a light card suggests the Day Garden first. Shown once; any navigation, Esc or either button dismisses it.
  */
 export function partTwoAdvice() {
@@ -43,7 +43,7 @@ export function partTwoAdvice() {
   const close = () => {
     // give focus back, not to <body>: prev is gone when the card opened right after a route change
     if (card.contains(document.activeElement))
-      (prev?.isConnected && prev !== document.body ? prev : document.querySelector<HTMLElement>('.garden .pstone') ?? document.getElementById('main'))?.focus({ preventScroll: true })
+      (prev?.isConnected && prev !== document.body ? prev : document.querySelector<HTMLElement>('.garden-continue') ?? document.getElementById('main'))?.focus({ preventScroll: true })
     card.remove()
     removeEventListener('keydown', onKey)
     removeEventListener('hashchange', close)

@@ -2,8 +2,8 @@
 .t34r-back {
   position: absolute;
   top: 0;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   pointer-events: none;
 }
 .t34r-cv {
@@ -252,7 +252,8 @@
 .t34r.t34r-quiet ~ * .t34r-decode,
 .t34r.t34r-quiet .t34r-decode {
   opacity: 0;
-  transition: opacity 0.9s var(--ease);
+  visibility: hidden; /* faded words leave the tab order too */
+  transition: opacity 0.9s var(--ease), visibility 0s linear 0.9s;
   pointer-events: none;
 }
 /* the checklist card, folded on the near water once the four sides are heard */
@@ -270,3 +271,16 @@
 .t34r:not(.wide).t34r-heard .t34r-decode {
   opacity: 0;
 }
+
+/* Complete, persistent readings need their own bounded surface; the checklist belongs with them. */
+.t34r .p2c-card { overflow-y: auto; padding: 12px 14px; border: 0; border-radius: 0; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--paper) 96%, transparent) 45%, transparent 78%); text-align: left; text-shadow: none; scrollbar-width: thin; overscroll-behavior: contain; }
+.t34r .p2c-card.t34r-right { text-align: left; }
+.t34r .p2c-card :is(.p2c-who, .p2c-view) { text-shadow: none; }
+.t34r .t34r-mirror { display: none; }
+.t34r .p2c-card .t34r-slip { position: static; max-width: 100%; margin-top: 16px; }
+.t34r .p2c-card .t34r-slip .p2k-slip { max-width: 100%; text-align: left; }
+/* Opening the checklist gives it the full illustration area to read and scroll. */
+.t34r .p2c-card:has(.p2k-fold.open) { z-index: 12; top: auto !important; bottom: 18px; left: 50% !important; translate: -50% 0; width: min(600px, calc(100% - 32px)) !important; max-height: calc(100% - 36px) !important; background: none; }
+.t34r .p2c-card:has(.p2k-fold.open) > .p2c-body-text { display: none; }
+.t34r .p2c-card:has(.p2k-fold.open) .t34r-slip { max-width: 640px; margin: 0 auto; }
+.t34r .p2c-card { z-index: 6; }

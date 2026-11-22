@@ -62,6 +62,8 @@ export function gateScene(ctx: SceneCtx) {
   const line = h('p', { class: 't30g-line' })
   const caveat = h('p', { class: 't30g-caveat' })
   const read = h('div', { class: 't30g-read' }, faceLabel, line, caveat)
+  read.tabIndex = 0
+  read.addEventListener('pointerdown', (e) => e.stopPropagation())
   let faceCarve: SVGElement | null = null, baseCarve: SVGTextElement | null = null
   const turn = h('button', { class: 't30g-turn', type: 'button', 'aria-label': G.toggleAria, 'aria-pressed': 'false' })
   const lamps = T.map((t, i) => h('button', { class: 't30g-lamp', type: 'button', 'aria-pressed': 'false', 'aria-label': `${i + 1}. ${t.name}`, onClick: () => light(i) },
@@ -795,8 +797,10 @@ export function gateScene(ctx: SceneCtx) {
     })
     // the reading: bottom left, left-aligned, the insight's column (a phone: under the lanterns)
     const low = Math.max(...spots.map((p) => p[1])) + lw * 0.62 + 40
-    if (tall) Object.assign(read.style, { top: `${f1(Math.max(low, proj(0, yw, R)[1] + 16))}px`, bottom: '' })
-    else Object.assign(read.style, { top: '', bottom: '14px' })
+    if (tall) {
+      const top = Math.min(Math.max(low, proj(0, yw, R)[1] + 16), H * 0.7)
+      Object.assign(read.style, { top: `${f1(top)}px`, bottom: '', maxHeight: `${Math.max(80, H - top - 12)}px` })
+    } else Object.assign(read.style, { top: '', bottom: '14px', maxHeight: `${H * 0.45}px` })
     countAt = tall ? [W / 2, Math.max(low, proj(0, yw, R)[1] + 16) - 14] : [cx, Math.max(...spots.map((p) => p[1])) + lw * 0.62 + 34]
     Object.assign(turn.style, { left: `${f1(cx - R)}px`, top: `${f1(cy - R * 0.9)}px`, width: `${f1(R * 2)}px`, height: `${f1(R * 1.3)}px` })
   }

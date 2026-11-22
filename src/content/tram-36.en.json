@@ -1,7 +1,7 @@
 {
   "id": 36,
   "kicker": "You don't need to write code yourself — AI is the carpenter; your job is to draw a really clear plan and check every cut.",
-  "summary": "The best AI game makers aren't the fastest typists — they describe clearly and fix in small steps.",
+  "summary": "Describe clearly, add one feature, test it and save a checkpoint before moving on.",
   "takeaways": [
     "t36-spec",
     "t36-scaffold",
@@ -21,10 +21,16 @@
       "Send AI a screenshot of the game and add: “the fish won't swim, fix it”",
       "Paste the whole long code file and ask AI to find the bug",
       "Ask AI to rewrite the whole game from scratch",
-      "Paste the red error (F12) + “expected it to follow, but it stays”"
+      "Repro steps + “expected it to follow, it stays” + any Console error"
     ],
     "answer": 3,
-    "explain": "The red error line (in the Console, opened with F12) plus “expected – saw” points at exactly what broke, so AI fixes the root instead of guessing."
+    "explain": "Send the steps to reproduce, what you expected and what actually happened; add a screenshot or video and the Console error if there is one. A visual bug doesn’t always show a red line.",
+    "wrongExplain": [
+      "A screenshot and a description are useful evidence, but add the steps to reproduce and what you expected. “The fish won’t swim” doesn’t say when it breaks.",
+      "The whole code can be a reference, but it doesn’t replace the steps to reproduce and expected/actual. Narrowing down what broke makes the fix easier to check.",
+      "Rewriting everything can lose what already works and add new bugs. Reproduce it, fix the related part, then test again.",
+      "Send the steps to reproduce, what you expected and what actually happened; add a screenshot or video and the Console error if there is one. A visual bug doesn’t always show a red line."
+    ]
   },
   "scenes": {
     "blueprint": {
@@ -42,6 +48,7 @@
         {
           "id": "idea",
           "label": "One-line idea",
+          "check": "after reading it, can someone else say what the player does?",
           "options": [
             "A fun game about a fish",
             "A koi snaps falling moon shards, dodging dry leaves"
@@ -51,6 +58,7 @@
         {
           "id": "rules",
           "label": "Rules in 3 lines",
+          "check": "play once: does catching a moon add 1, does a leaf cost a heart?",
           "options": [
             "Moon +1 · dry leaf costs 1 heart · the moon falls faster and faster",
             "Has points, gets harder"
@@ -60,6 +68,7 @@
         {
           "id": "controls",
           "label": "Controls",
+          "check": "move the mouse or drag a finger: does the koi follow?",
           "options": [
             "Easy controls",
             "Drag or tap, the fish swims after your finger"
@@ -69,6 +78,7 @@
         {
           "id": "end",
           "label": "Win / lose",
+          "check": "wait 30 seconds or lose 3 hearts: does the score show?",
           "options": [
             "After 30 seconds or 3 lost hearts, show the score",
             "Play until bored"
@@ -78,6 +88,7 @@
         {
           "id": "style",
           "label": "Style",
+          "check": "compare a screenshot with the colours you wrote down",
           "options": [
             "Pretty, artistic",
             "Ink painting: indigo night, ivory moon, few colours"
@@ -87,6 +98,7 @@
         {
           "id": "device",
           "label": "Device",
+          "check": "open it on a phone held upright and play one round",
           "options": [
             "Mainly a phone held upright",
             "Runs everywhere"
@@ -103,14 +115,14 @@
         }
       ],
       "insight": {
-        "text": "A vague strip leaves a blurred shadow: AI has to guess. A clear strip makes it sharp — that is the game AI will build.",
+        "text": "A vague strip leaves a blurred shadow: AI has to guess. A clear strip makes it sharp, and you can check the result. Now you know what the game needs: pick just enough technology for a first version.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": "The last two lines keep AI from overdoing it and tell you when to stop.",
       "takeaway": "t36-spec",
-      "facePrompt": "Face ‘{piece}’: pick a paper strip",
+      "facePrompt": "Face ‘{piece}’ — pick the strip you can check: {check}",
       "specDecode": "spec.md = the sheet that describes the game; AI reads it before writing code",
       "guess": "AI guesses: ???",
       "turnHint": "drag to turn",
@@ -132,7 +144,7 @@
       "art": "Ink painting: a night workshop. On an easel, a wooden frame holds a stone basin with a koi, seen from above; under the lamp, a bamboo pot of five pens. The three flat pens can only paint a sheet of paper — drag it and the sheet just slides; the Three.js pen turns the frame into a 3D window — drag and the whole pond turns in the moonlight; the Godot/Unity pen pulls the camera back over the whole garden and the frame becomes a screen's bezel.",
       "frameAria": "The koi pond picture on the easel",
       "frameHint": "Flat pens: drag or use the arrow keys to slide the sheet. 3D pens: drag or use the arrow keys to turn the pond, + and − to move closer.",
-      "prompt": "Tap each brush in the pot",
+      "prompt": "For this small 2D game, start with Canvas 2D, plain web tech. Tap each brush to see when to switch.",
       "group": "Five pens",
       "penAria": "Pen: {name}",
       "fitsLabel": "Good for",
@@ -184,7 +196,7 @@
         }
       ],
       "insight": {
-        "text": "A quick rule: small 2D game → Canvas or Phaser; 3D in the browser → Three.js; a big game needing an app → Godot or Unity.",
+        "text": "A quick rule: small 2D game → Canvas or Phaser; 3D in the browser → Three.js; a big game needing an app → Godot or Unity. Once you’ve picked, don’t build the whole game yet: make one part run and save a checkpoint.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -211,10 +223,10 @@
       ],
       "strikePrompt": "Strike the mallet to add: {name}",
       "decode": "Checkpoint = a saved version of the game (a git commit); if something breaks, you can go back.",
-      "crackChalk": "After adding dry leaves, the koi stopped moving.",
-      "crackPrompt": "Touch checkpoint 3 to go back — or strike again to keep carving",
+      "crackChalk": "Expected: the koi still follows your hand. Seeing: after adding dry leaves, it stays still.",
+      "crackPrompt": "Compare what you expected with what you see, then touch checkpoint 3 to go back to the last good one (or strike again)",
       "spreadChalk": "Carving on over the break: the crack spreads.",
-      "spreadPrompt": "Touch checkpoint 3 to go back",
+      "spreadPrompt": "It broke further: touch checkpoint 3 to go back to the last good one",
       "revertChalk": "Back at checkpoint 3: the wood is whole again. Ask again, with evidence: “After adding dry leaves the koi stopped moving. Console error: [PASTE].”",
       "redoPrompt": "Strike the mallet to add again: {name}",
       "trayCount": "Checkpoints {n}/{total}",
@@ -246,7 +258,7 @@
           },
           {
             "label": "Fix bugs with evidence",
-            "detail": "Paste the red error line (Console, opened with F12) + “expected… but saw…”.",
+            "detail": "Send the steps to reproduce + “expected… but saw…”; add the Console error if any (on a computer: F12).",
             "why": "Evidence lets AI fix the root cause, not guess."
           },
           {
@@ -332,7 +344,7 @@
         }
       ],
       "insight": {
-        "text": "One cut per feature, and save a checkpoint after each cut. If something breaks, go back to the last checkpoint instead of carving again from scratch.",
+        "text": "One cut per feature, and save a checkpoint after each cut. If something breaks, go back to the last checkpoint instead of carving again from scratch. You can save checkpoints; now add one feature at a time and test before the next.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -342,46 +354,54 @@
     "layers": {
       "label": "The game grows layer by layer",
       "art": "Ink painting: an empty round stone basin floating in the dark over its soft shadow. Above it hang seven sheets of tracing paper, apart, each one layer of the game — water, koi, the leading hand, falling moon, score and hearts, the sound of water, fireflies — its name on the front edge. Touch the lit sheet: it sinks into the basin with a ring of ripples, the prompt for that layer is written beside the basin and the pond comes one step more alive. With all seven, the view rises over the basin and the real game plays in its water.",
-      "prompt": "Tap the glowing sheet to drop it into the basin",
+      "prompt": "A ready-made demo: tap the glowing sheet to add one feature at a time.",
       "layerAria": "Layer {n}: {name}",
       "layerTag": "{n} · {name}",
       "countTpl": "Layer {n}/{total}",
       "promptLabel": "The prompt that made this layer",
+      "checkLabel": "Check",
       "layers": [
         {
           "id": "water",
           "name": "Water",
-          "prompt": "Paint an indigo night pond with gentle ripples."
+          "prompt": "Paint an indigo night pond with gentle ripples.",
+        "check": "the pond shows, nothing else yet"
         },
         {
           "id": "fish",
           "name": "Koi",
-          "prompt": "Add one red-and-white koi whose body bends as it swims."
+          "prompt": "Add one red-and-white koi whose body bends as it swims.",
+        "check": "the koi swims and bends as it swims"
         },
         {
           "id": "control",
           "name": "Controls",
-          "prompt": "Make the fish swim after a finger or the mouse."
+          "prompt": "Make the fish swim after a finger or the mouse.",
+        "check": "move or drag: the koi follows"
         },
         {
           "id": "moon",
           "name": "Falling moon",
-          "prompt": "Drop moon shards; when the fish touches one, +1 point."
+          "prompt": "Drop moon shards; when the fish touches one, +1 point.",
+        "check": "catch a moon piece: the score goes up by 1"
         },
         {
           "id": "leaf",
           "name": "Dry leaves",
-          "prompt": "Add slowly falling dry leaves; touching one costs 1 of 3 hearts."
+          "prompt": "Add slowly falling dry leaves; touching one costs 1 of 3 hearts.",
+        "check": "touch a dry leaf: you lose 1 heart"
         },
         {
           "id": "end",
           "name": "End of round",
-          "prompt": "After 30 seconds or no hearts left, show the score in an ensō circle."
+          "prompt": "After 30 seconds or no hearts left, show the score in an ensō circle.",
+        "check": "time or hearts run out: the score shows"
         },
         {
           "id": "sound",
           "name": "Sound",
-          "prompt": "A soft “plop” when it snaps the moon; off by default."
+          "prompt": "A soft “plop” when it snaps the moon; off by default.",
+        "check": "the splash plays only after turning sound on; off by default"
         }
       ],
       "play": {
@@ -409,7 +429,7 @@
         }
       ],
       "insight": {
-        "text": "Seven short instructions, one feature each, test after each one — the game grows without breaking.",
+        "text": "Seven short instructions, one feature each, test after each one. Small changes make bugs easier to spot and fix. Speed helps, but quality still depends on how you check and understand the result.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -428,6 +448,13 @@
       "prompt": "Tap each candle to hear five people",
       "group": "Five views on vibe coding",
       "stoneAria": "View: {who}",
+      "roles": [
+        "Coined it",
+        "Programmer",
+        "Security firm",
+        "Dictionary",
+        "Beginner"
+      ],
       "perspectives": {
         "stones": [
           {
@@ -478,7 +505,7 @@
           }
         ],
         "common": {
-          "text": "For a small game, let AI write it and play-test. With logins, money or users' data, someone must read the code carefully.",
+          "text": "You can have AI write code before you know programming. You still need to run it, look at what changed and know which parts are unchecked. When the koi misbehaves, report it in a way someone can reproduce.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"

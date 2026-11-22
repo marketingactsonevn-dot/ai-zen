@@ -36,9 +36,9 @@
         "source": "ldm-2022"
       },
       "detail": {
-        "text": "Technical name: diffusion. While learning, the AI sees huge numbers of images sprinkled with noise and practices guessing the noise so it can remove it.",
-        "asOf": "2026-10-12",
-        "source": "ddpm-2020"
+        "text": "This scene illustrates diffusion models, which learn to remove noise. Other image generators use autoregressive generation, including GPT‑4o native image generation.",
+        "asOf": "2026-11-21",
+        "source": "t07-native-image"
       }
     },
     "chat": {
@@ -194,7 +194,7 @@
       "gardenLabel": "Standout image-generation models",
       "by": "by {company}",
       "pickModel": "View {name}",
-      "asOf": "As of Oct 12, 2026",
+      "asOf": "Nov 21, 2026",
       "needs": [
         {
           "id": "text",
@@ -242,18 +242,19 @@
           "id": "gpt",
           "company": "openai",
           "names": [
-            "GPT Image 2"
+            "GPT-Image-2.6 Sunburst",
+            "GPT-Image-2.6 Flare"
           ],
-          "label": "GPT Image 2"
+          "label": "GPT Image 2.6"
         },
         {
           "id": "nano",
           "company": "google-deepmind",
           "names": [
-            "Nano Banana 2",
+            "Nano Banana 2.1",
             "Nano Banana Pro"
           ],
-          "label": "Nano Banana 2 · Pro"
+          "label": "Nano Banana 2.1 · Pro"
         },
         {
           "id": "mj",
@@ -267,17 +268,18 @@
           "id": "flux",
           "company": "black-forest-labs",
           "names": [
-            "Flux 2"
+            "FLUX 3 Image",
+            "FLUX 3 Image Klein"
           ],
-          "label": "Flux 2"
+          "label": "FLUX 3 Image"
         },
         {
           "id": "seedream",
           "company": "bytedance",
           "names": [
-            "Seedream 5.0"
+            "Seedream 5.5"
           ],
-          "label": "Seedream 5.0"
+          "label": "Seedream 5.5"
         },
         {
           "id": "grok",
@@ -291,9 +293,9 @@
           "id": "mai",
           "company": "microsoft",
           "names": [
-            "MAI-Image-2.5"
+            "MAI Image 2.7"
           ],
-          "label": "MAI-Image-2.5"
+          "label": "MAI Image 2.7"
         }
       ],
       "newModel": {
@@ -309,9 +311,10 @@
         "kind": "opinion"
       },
       "detail": {
-        "text": "The strengths listed here are general assessments as of Oct 12, 2026; AI changes week by week.",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Sunburst and Flare are two API options in Images 2.6. Try both on the same text or layout edit.",
+        "asOf": "2026-11-21",
+        "source": "catalog-openai1",
+        "kind": "fact"
       }
     },
     "recipe": {
@@ -399,6 +402,11 @@
       "url": "https://arxiv.org/abs/2112.10752",
       "date": "2021-12",
       "note": "The basis of Stable Diffusion: your description guides each denoising step. The pictures on this page are simulations for learning."
+    },
+    "t07-native-image": {
+      "title": "Native Image Generation System Card",
+      "publisher": "OpenAI",
+      "url": "https://cdn.openai.com/11998be9-5319-4302-bfbf-1167e093f1fb/Native_Image_Generation_System_Card.pdf"
     }
   }
 }

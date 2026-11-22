@@ -1,7 +1,7 @@
 {
   "id": 38,
   "kicker": "Many paths lead into the mist — no one has reached the end.",
-  "summary": "Ask “what is AGI” before “when will it come”; and in your own work, keep taste, checking and responsibility.",
+  "summary": "Ask how AGI is defined. For your own work, pick one output, set criteria and check the AI’s draft yourself.",
   "quiz": {
     "q": "One person says “AGI arrives in 2027”, another says “it's still far off”. What should you ask first?",
     "options": [
@@ -11,13 +11,19 @@
       "Which date comes sooner?"
     ],
     "answer": 1,
-    "explain": "Each side may use a different ruler: jobs, a ladder of levels, a test, or the signature of a panel. Same word AGI, different definitions."
+    "explain": "Each side may use a different ruler: jobs, a ladder of levels, a test, or the signature of a panel. Same word AGI, different definitions.",
+    "wrongExplain": [
+      "Newer data helps once you know both sides measure the same thing. If the definitions differ, the years cannot be compared directly.",
+      "Each side may use a different ruler: jobs, a ladder of levels, a test, or the signature of a panel. Same word AGI, different definitions.",
+      "A company’s name does not settle the fact that two people use two different definitions.",
+      "Picking the nearer date does not tell you which criterion it rests on. Clarify the definition first."
+    ]
   },
   "scenes": {
     "defs": {
       "label": "Everyone has a definition",
       "art": "Four water vessels along the edge of a wooden veranda as the moon sets: a celadon tea bowl, a split-bamboo trough, a bronze basin and a stone tsukubai; each holds a round moon in its water, and before each lies a small stone carved with the name of who defines it. Touch a vessel and more water is poured in; the surface ripples, stills, and the moon in it takes the shape of that definition: a coin with a square hole, a ladder, a ten-spoke wheel, a council's seal. A paper strip hung below the vessel says who says what, and one veil of mist lifts from the garden. With all four, four threads of moonlight join the same moon to the four waters.",
-      "legend": "AGI: AI as broadly capable as a person. Four groups measure it with four different rulers.",
+      "legend": "All called AGI, but each side sets a different criterion. Touch each stone to compare what they measure.",
       "prompt": "Touch each name stone to pour the water",
       "next": "Touch the next name stone ({n}/{total})",
       "group": "Four definitions of AGI",
@@ -32,7 +38,7 @@
       "perspectives": {
         "stones": [
           {
-            "who": "OpenAI · Charter, 2018",
+            "who": "Measured by jobs · OpenAI, Charter, 2018",
             "view": {
               "text": "AGI is a highly autonomous system that outperforms humans at most economically valuable work. The ruler: work.",
               "asOf": "2026-10-15",
@@ -41,7 +47,7 @@
             }
           },
           {
-            "who": "Google DeepMind · “Levels of AGI”, 2023",
+            "who": "Measured by a ladder of levels · Google DeepMind, “Levels of AGI”, 2023",
             "view": {
               "text": "There is no single finish line: rank AI on a ladder by both skill and breadth, from “emerging” to “superhuman”.",
               "asOf": "2026-10-15",
@@ -50,7 +56,7 @@
             }
           },
           {
-            "who": "Hendrycks, Bengio & colleagues · 2025",
+            "who": "Measured by a test · Hendrycks, Bengio & colleagues, 2025",
             "view": {
               "text": "AGI is AI as versatile as a well-educated adult, scored on 10 areas such as reading and writing, maths and memory. On this scale GPT-4 scores 27%, GPT-5 57%.",
               "asOf": "2026-10-15",
@@ -59,7 +65,7 @@
             }
           },
           {
-            "who": "Microsoft & OpenAI · contract, Oct 2025",
+            "who": "Measured by a panel’s decision · Microsoft & OpenAI, contract, Oct 2025",
             "view": {
               "text": "When OpenAI declares AGI, an independent expert panel will verify it; many money terms between the two companies hinge on that day.",
               "asOf": "2026-10-15",
@@ -75,7 +81,7 @@
         }
       },
       "insight": {
-        "text": "Arguing about “when AGI comes” is often arguing about “what AGI is”. Ask for the definition before you believe a date.",
+        "text": "Arguing about “when AGI comes” is often arguing about “what AGI is”. Ask for the definition before you believe a date. Next: one concrete measure of capability, and its limits.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -83,12 +89,12 @@
     },
     "tide": {
       "label": "The rope that measures work",
-      "art": "A long scroll of sand at moonset. Drag the moon along its arc from high in the sky down to the western horizon: the bamboo pole on the right throws a shadow that grows to the left along a measuring cord marked evenly in hours, from 1 hour at the pole's foot to 16 hours out in the mist. When the shadow reaches a notch, the notch shows its hours. The lower the moon, the faster the shadow leaps; by today it runs on into the dawn mist.",
+      "art": "A scroll of sand at moonset. Drag the moon along its arc down to the western horizon: the bamboo pole on the right throws a shadow along a cord marked in expert hours, from 1 hour at the pole’s foot to 16 hours. Past 16 hours the cord fades: METR warns that measurements there are not yet reliable. The last stop is mist: an open question, not a measurement.",
       "prompt": "Drag the moon down past each mark",
       "next": "Keep dragging to the horizon",
-      "legend": "The pole's shadow = how long a task AI can do on its own. Drag the moon down: time runs on to today.",
+      "legend": "The unit is the time an expert needs for the task, not how long the AI runs. The marks use a 50% success rate.",
       "hours": [
-        "1 hour",
+        "1 expert hour",
         "2 hours",
         "4 hours",
         "8 hours",
@@ -100,56 +106,51 @@
         "milestones": [
           {
             "date": "2025-03",
-            "label": "METR's ruler",
+            "label": "Claude 3.7 Sonnet · METR’s original paper",
             "fact": {
-              "text": "Claude 3.7 Sonnet: tasks about 1 hour long.",
-              "asOf": "2026-10-15",
+              "text": "A historical mark: about 1 hour of expert time, at a 50% success rate.",
+              "asOf": "2026-10-23",
               "source": "t38-metr-2025"
             }
           },
           {
             "date": "2025-08",
-            "label": "Over 2 hours",
+            "label": "An agent using GPT-5 · the Time Horizons page",
             "fact": {
-              "text": "An agent using GPT-5: about 2 hours 17 minutes.",
-              "asOf": "2026-10-15",
+              "text": "The example METR gives for an agent using GPT-5: about 2 hours 17 minutes of expert time, at a 50% success rate.",
+              "asOf": "2026-10-23",
               "source": "t38-metr-page"
             }
           },
           {
-            "date": "2026-03",
-            "label": "The ruler runs out: METR has no tasks long enough to measure",
+            "date": "2026-09-08",
+            "label": "Limits of the earlier measurement series",
             "fact": {
-              "text": "An early Claude Mythos Preview: at least 16 hours (estimated 8.5 to 55 hours).",
-              "asOf": "2026-10-15",
-              "source": "t38-metr-mythos"
-            },
-            "compare": {
-              "before": "≈ 1 hour",
-              "after": "≥ 16 hours",
-              "ratio": 16,
-              "beforeLabel": "Mar 2025",
-              "afterLabel": "Mar 2026"
+              "text": "Updates to the earlier TH1.1 page stopped on September 8, 2026. Few long tasks were available, making high-end estimates uncertain.",
+              "asOf": "2026-11-21",
+              "source": "t38-metr-page",
+              "kind": "fact"
             }
           }
         ],
         "horizon": {
-          "text": "If the trend holds, METR projects AI could handle month-long projects on its own before 2030.",
-          "asOf": "2026-10-15",
-          "source": "t38-metr-2025",
-          "kind": "prediction"
+          "text": "What lies ahead is an open question, not a measurement or a certain date.",
+          "asOf": "2026-10-23",
+          "source": "editorial",
+          "kind": "opinion"
         }
       },
       "insight": {
-        "text": "In one year, the tasks AI can do on its own (succeeding half the time) grew from about 1 hour to at least 16 hours.",
-        "asOf": "2026-10-15",
-        "source": "t38-metr-mythos"
+        "text": "This ruler compares one part of capability, in expert time at a 50% success rate. Do not turn the hours into a promise that AI can do any job. The next scene is a made-up scenario for thinking, not a forecast from the chart.",
+        "asOf": "2026-10-23",
+        "source": "t38-metr-page"
       },
       "detail": [
         {
-          "text": "METR is an independent research group that measures with real tasks: programming, machine learning, cybersecurity. Real-world work is far messier.",
-          "asOf": "2026-10-15",
-          "source": "t38-metr-page"
+          "text": "METR’s November 20, 2026 update reports longer TH2 tasks after TH1.1 approached saturation. A 50% horizon uses the time an expert needs for the corresponding task, not the agent’s runtime.",
+          "asOf": "2026-11-21",
+          "source": "t38-q4-metr",
+          "kind": "fact"
         },
         {
           "text": "In the same period, AI also reached gold-medal level at the International Mathematical Olympiad (Jul 2025).",
@@ -158,12 +159,13 @@
           "claimBy": "Google DeepMind",
           "verifiedBy": "IMO"
         }
-      ]
+      ],
+      "horizonLabel": "The unknown horizon"
     },
     "fork": {
       "label": "Three paths into the mist",
       "art": "A fork in the stone path at moonset; at its end a stone sand table on a pedestal holds a whole garden of hills, fields, woods and walls. Three bamboo well-sweeps stand at the three mouths: speed, sharing, control. Pull one and the garden in the tray reshapes at once: terraced paddies holding slivers of sky, a wild pine wood, a ring wall rising, a gate opening wide, forty lantern dots crowding inside the wall or spreading over the whole tray; leave all three midway and mist fills it. Three bands of mist lie across the branches; touch one and it parts on a slip of paper.",
-      "prompt": "Drag the buckets of the three bamboo well-sweeps up and down",
+      "prompt": "This is a made-up scenario, not a measurement. Drag the buckets of the three bamboo well-sweeps up and down",
       "sliderAria": "{label}: {value}",
       "sliders": [
         {
@@ -267,7 +269,7 @@
         }
       ],
       "insight": {
-        "text": "The future of AI does not just arrive: its speed, its rules and how its benefits are shared are all chosen by people.",
+        "text": "The future of AI does not just arrive: its speed, its rules and how its benefits are shared are all chosen by people. Scenarios stay uncertain; for this week’s work, you can choose how to use and check AI right now.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -280,15 +282,18 @@
       }
     },
     "trays": {
+      "chooseTray": "Choose a tray for this job.",
+      "compareLabels": "You: {picked} · AI Zen: {expert}",
+      "reset": "Start again",
       "label": "Three trays of work",
-      "art": "Low over a wooden veranda at moonset, boards running toward the garden. Bottom left, a rattan basket holds eight pebbles engraved with tasks. Three stone trays recede on a diagonal: dry gravel nearest, one half under water at the pond's edge, the farthest sunk in mist under the moon. Pick up a pebble and throw it into a tray. With all eight placed, pull the blind's cord: early sun spills across the trays, the hollows where AI Zen would lay each pebble appear, and stray pebbles roll along dotted paths to their places.",
-      "prompt": "Drag each pebble and throw it into the tray you think is right ({n}/{total})",
-      "pullPrompt": "Pull the blind’s cord up",
+      "art": "Three trays sit on a wooden veranda in the moonlight. Sort eight jobs by how much of the work you would give to AI, then compare your choices and read the reasoning.",
+      "prompt": "Select a job, then its tray.",
+      "pullPrompt": "Compare your choices.",
       "placed": "Placed {n}/{total}",
-      "why": "Touch a pebble that moved to see why",
+      "why": "Select any job to read its explanation.",
       "keys": "Pick a pebble, then press 1, 2 or 3 to place it in a tray",
       "pickAria": "Place “{task}” in the tray {tray}",
-      "compare": "Pull the blind: compare with AI Zen’s sorting",
+      "compare": "Compare with AI Zen",
       "match": "You and AI Zen sorted {n}/{total} pebbles the same way",
       "trays": [
         {
@@ -297,7 +302,7 @@
         },
         {
           "id": "learning",
-          "name": "AI is learning"
+          "name": "Check part by part"
         },
         {
           "id": "far",
@@ -369,7 +374,7 @@
         "kind": "opinion"
       },
       "insight": {
-        "text": "Two things AI cannot take yet: choosing by taste, and answering for the result. Invest in those.",
+        "text": "In these jobs you still decide from the context and answer for the result. Practise setting criteria and checking the output. Pick one real job this week, draft it with AI, then check it against your own criteria.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -468,6 +473,12 @@
       "url": "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/",
       "date": "2025-01",
       "note": "A survey of 1,000+ employers representing 14+ million workers in 55 economies; these are employer expectations, not measurements."
+    },
+    "t38-q4-metr": {
+      "title": "Q4 2026 capability update",
+      "publisher": "METR",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "date": "2026-11-20"
     }
   }
 }

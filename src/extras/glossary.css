@@ -246,18 +246,12 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px);
   mask-image: linear-gradient(to bottom, transparent, #000 32px);
 }
-.gl-sweep,
 .gl-sand,
 .gl-fx {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-/* first arrival: the rake passes from left to right */
-.gl-sweep.sweeping {
-  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--sw, 130%) - 24%), transparent var(--sw, 130%));
-  mask-image: linear-gradient(100deg, #000 calc(var(--sw, 130%) - 24%), transparent var(--sw, 130%));
 }
 
 /* ───────── garden markers: a small moss stone with the number, the garden's name written on the sand ───────── */
@@ -733,25 +727,7 @@
   font: 400 0.86em/1.5 var(--serif);
   color: var(--ink-2);
 }
-.gl-card .src {
-  position: static;
-}
-.gl-card .src-pop {
-  left: 0;
-  right: 0;
-  width: auto;
-  max-width: none;
-  transform: translateY(4px);
-}
-.gl-card .src.open .src-pop,
-.gl-card .src:focus-within .src-pop,
-.gl-card .src:hover .src-pop {
-  transform: none;
-}
-.gl-card .src.gl-quiet .src-pop {
-  opacity: 0;
-  visibility: hidden;
-}
+
 .gl-go {
   display: flex;
   align-items: center;

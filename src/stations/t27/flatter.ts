@@ -1,3 +1,4 @@
+import { L } from '../../core/content'
 import { h, s } from '../../core/dom'
 import { blob, clamp, curve, onSize, p2Defs, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
 import { findTakeaway, foldedTakeaway } from '../../ui/part2/takeaway'
@@ -224,6 +225,8 @@ function mirrorFace(i: number, D: number): SVGElement[] {
 
 /** Scene 3 — two hand mirrors lie face down on a lacquer tray, hinged in their stands: lift one up to hear its answer. */
 export function flatterScene(ctx: SceneCtx) {
+  ctx.el.classList.add('t27-flatter-scene')
+  ctx.textZone(null)
   p2Defs()
   const calm = ctx.quality === 'low' || ctx.reduced
   const M = [K.gilded, K.bronze]
@@ -236,14 +239,25 @@ export function flatterScene(ctx: SceneCtx) {
   const scene = s('svg', { class: 't27g-scene', 'aria-hidden': 'true' })
   const shadows = M.map((_, i) => h('i', { class: `t27g-msh t27g-msh${i}` }))
   const noteEl = ctx.fact(F(K.note), 'p', 't27g-note')
-  const slip = h('div', { class: 't27g-slip' }, h('p', { class: 't27g-slip-q' }, K.question), noteEl)
+  const slip = h('div', { class: 't27g-slip' }, h('p', { class: 't27g-slip-q' }, K.question))
+  const replies = M.map(m => h('div', { class: 't27g-reply', hidden: true }, h('b', null, m.label), h('p', null, m.answer)))
+  const readPanel = h('div', { class: 't27g-readpanel', hidden: true }, ...replies, noteEl, h('p', { class: 't27g-see' }, K.seeAlso))
+  readPanel.tabIndex = 0
+  const readingHint = () => {
+    if (!readPanel.hidden && readPanel.scrollHeight > readPanel.clientHeight + 8 && readPanel.scrollTop + readPanel.clientHeight < readPanel.scrollHeight - 8) readPanel.dataset.scrollHint = L.scrollToRead
+    else delete readPanel.dataset.scrollHint
+  }
+  const readingSize = new ResizeObserver(readingHint)
+  readingSize.observe(readPanel)
+  readPanel.addEventListener('scroll', readingHint, { passive: true })
+  ctx.onCleanup(() => { readingSize.disconnect(); readPanel.removeEventListener('scroll', readingHint) })
   const fold = card ? foldedTakeaway([card], ctx.onCleanup) : null
-  const foldBox = h('div', { class: 't27g-fold' }, fold, h('p', { class: 't27g-see' }, K.seeAlso))
+  const foldBox = h('div', { class: 't27g-fold', hidden: true }, fold)
   const mirrors = M.map((m, i) => {
     const back = s('svg', { class: 't27g-backsvg', 'aria-hidden': 'true' })
     const face = s('svg', { class: 't27g-facesvg', 'aria-hidden': 'true' })
     const sweep = h('i', { class: 't27g-sweep', 'aria-hidden': 'true' })
-    const front = h('div', { class: 't27g-front' }, face, h('div', { class: 't27g-refl', 'aria-hidden': 'true' }, h('p', null, K.question)), h('p', { class: 't27g-ans' }, m.answer), sweep, h('i', { class: 't27g-handle' }))
+    const front = h('div', { class: 't27g-front' }, face, h('div', { class: 't27g-refl', 'aria-hidden': 'true' }, h('p', null, K.question)), h('p', { class: 't27g-ans' }, m.label), sweep, h('i', { class: 't27g-handle' }))
     const rear = h('div', { class: 't27g-rear' }, back, h('i', { class: 't27g-handle' }))
     const rimTab = h('i', { class: 't27g-grip' }) // where the hand takes it: the rim nearest you while it lies
     const el = h('button', { class: `t27g-m t27g-m${i}`, type: 'button', 'aria-label': m.aria, 'aria-pressed': 'false' },
@@ -259,6 +273,7 @@ export function flatterScene(ctx: SceneCtx) {
   const root = h('div', { class: `t27g${calm ? ' is-calm' : ''}` },
     h('p', { class: 'visually-hidden' }, K.art), scene, ...shadows, slip, foldBox, ...mirrors.map((m) => m.el), ...standFronts, slipStand, ...ups, live)
   ctx.art.append(root)
+  root.append(readPanel)
   ctx.prompt(K.prompt)
   // H1 a dot on the rim you lift; H2 a faint ink arc from that rim up to where the mirror's top will stand
   const gd = guide(ctx)
@@ -332,7 +347,7 @@ export function flatterScene(ctx: SceneCtx) {
     // the take-away lies where the bronze mirror lay: revealed once it stands
     const [fx, fy] = proj(g, g.stand[1][0], g.stand[1][1] - D * (1 + HANDLE) * 0.55)
     const fw = Math.min(320, g.W * 0.8)
-    Object.assign(foldBox.style, { left: `${f1(g.land ? fx - fw / 2 : g.cx - fw / 2)}px`, top: `${f1(fy - 26)}px`, width: `${f1(fw)}px` })
+    Object.assign(foldBox.style, { left: `${f1(g.land ? fx - fw / 2 : g.cx - fw / 2)}px`, top: `${f1(g.land ? fy - 26 : g.H * 0.60)}px`, width: `${f1(fw)}px` })
     mirrors.forEach((_, i) => pose(i, up[i]))
     gd.refresh()
   }
@@ -365,8 +380,17 @@ export function flatterScene(ctx: SceneCtx) {
   }
   function saw(i: number) {
     live.textContent = `${M[i].label}: ${M[i].answer}`
+    readPanel.hidden = false
+    replies.forEach((reply, k) => reply.hidden = k !== i)
+    readPanel.dataset.mirror = String(i)
+    readPanel.setAttribute('aria-live', 'polite')
+    readPanel.scrollTop = 0
+    readingHint()
     ctx.chime('soft')
-    if (i === 1) root.classList.add('fold-on')
+    if (i === 1) {
+      root.classList.add('fold-on')
+      foldBox.hidden = false
+    }
     if (seen[i]) return
     if (!seen[0] && !seen[1]) root.dataset.first = i ? 'bronze' : 'gilded' // the viewer's own pick, kept
     seen[i] = true

@@ -61,6 +61,8 @@ export function deskScene(ctx: SceneCtx) {
   // ── the controls and what they say (built once; the layout only moves them)
   const valueText = () => fill(G.valueText, { n: GB[idx] })
   const boardText = h('span', { class: 'visually-hidden' }, valueText())
+  const readout = h('p', { class: 't29d-readout', 'aria-hidden': 'true' }, valueText())
+  root.append(readout)
   // the control is a thing on the desk: a wooden pull on its right end (drag it out or in), not a slider chip
   const board = h('div', {
     class: 't29d-board', role: 'slider', tabindex: '0', 'aria-label': G.slider, 'aria-valuemin': '0', 'aria-valuemax': String(GB.length - 1),
@@ -130,6 +132,7 @@ export function deskScene(ctx: SceneCtx) {
     root.classList.add(narrow ? 'is-narrow' : 'is-wide')
     const tv = valueText()
     boardText.textContent = tv
+    readout.textContent = tv
     board.setAttribute('aria-valuenow', String(idx))
     board.setAttribute('aria-valuetext', tv)
     if (!first) {

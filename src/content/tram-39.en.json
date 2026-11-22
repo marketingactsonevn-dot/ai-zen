@@ -1,7 +1,7 @@
 {
   "id": 39,
-  "kicker": "Your turn: choose your own toolkit and your own 30-day path.",
-  "summary": "Anyone can use AI tools; the difference is how you hand over tasks, check the results and practise every day.",
+  "kicker": "Choose tools for what you need, then start with a four-week practice frame.",
+  "summary": "This week, pick one real task. Ask for a clear output, check one detail yourself and keep the method that worked.",
   "quiz": {
     "q": "You're just starting, on an ordinary laptop, and don't want to spend money yet. What's the most sensible first step?",
     "options": [
@@ -11,7 +11,13 @@
       "Sign up to try three AI platforms at once"
     ],
     "answer": 1,
-    "explain": "Clear briefs and verification are the base skills and work with every tool. Add tools once you know what you need."
+    "explain": "Clear briefs and verification are the base skills and work with every tool. Add tools once you know what you need.",
+    "wrongExplain": [
+      "Before you know what you actually need, a top plan can cost money without teaching the basics any faster. Start free and check your needs first.",
+      "Clear briefs and verification are the base skills and work with every tool. Add tools once you know what you need.",
+      "Running AI locally takes hardware and setup effort; it is not a fitting first step on an ordinary laptop for this goal.",
+      "Trying several platforms at once scatters your time. Practising clear tasks and checking with one tool first makes progress easier to compare."
+    ]
   },
   "takeaways": [
     "t39-week1",
@@ -131,7 +137,7 @@
         }
       ],
       "insight": {
-        "text": "You {role}, want to {goal}, use {device}, and {budget}. The tool basket is sorted by exactly these four things.",
+        "text": "You {role}, want to {goal}, use {device}, and {budget}. The next basket suggests tools from these four choices; touch a stone again to change an answer.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -153,7 +159,7 @@
         {
           "id": "chat",
           "name": "Chat assistant",
-          "what": "Ask, write, summarise, brainstorm. The base of every toolkit.",
+          "what": "Ask, write, summarise, brainstorm. Start: hand it one real task, state the output, check one detail yourself.",
           "examples": [
             {
               "name": "ChatGPT",
@@ -177,7 +183,7 @@
         {
           "id": "media",
           "name": "Image & video tools",
-          "what": "Create and edit images, put together short videos. Usually paid per generation (credits).",
+          "what": "Create and edit images, put together short videos; usually paid per generation (credits). Start: make a light draft before the final.",
           "examples": [
             {
               "name": "Higgsfield",
@@ -205,7 +211,7 @@
         {
           "id": "local",
           "name": "AI on your own machine",
-          "what": "Download a free AI and run it right on your computer; your data never leaves it. Needs a strong machine.",
+          "what": "Download a free AI and run it on your computer. Processing can stay on the machine if the model and tool send nothing to an outside service. Needs a strong machine.",
           "examples": [
             {
               "name": "Ollama",
@@ -224,7 +230,7 @@
         {
           "id": "code",
           "name": "Coding agent",
-          "what": "You describe it in words; the AI writes, runs and fixes the code itself.",
+          "what": "You describe it in words; the AI writes, runs and fixes the code. Start: have it fix a small script and read every change.",
           "examples": [
             {
               "name": "Claude Code",
@@ -247,7 +253,7 @@
         {
           "id": "skill",
           "name": "Skill",
-          "what": "Write down how you do a recurring task as instructions the AI reuses every time.",
+          "what": "Write down how you do a recurring task as instructions the AI can reuse. Start: save a prompt template for a weekly task.",
           "examples": [
             {
               "name": "Agent Skills open standard",
@@ -333,7 +339,7 @@
               "local",
               "code"
             ],
-            "note": "Phone: the chat assistant app and an image or video app are enough."
+            "note": "Phone: start with a chat assistant app; add an image or video app when you need one."
           },
           "laptop": {
             "drop": [],
@@ -343,7 +349,7 @@
             "add": [
               "local"
             ],
-            "note": "Powerful machine: try an AI that runs on it; your data stays there."
+            "note": "Powerful machine: you can try an AI that runs on it; processing stays there if the tool sends nothing out."
           }
         },
         "budget": {
@@ -369,43 +375,43 @@
         "kind": "opinion"
       },
       "insight": {
-        "text": "This basket is sorted by the work you do, not by whatever name is trending. Tool names change every month; kinds of work change far less.",
+        "text": "Your basket: {tools}. Sorted by your four answers at the pond, not by whatever name is trending. Tools are only a start; thinking and checking for yourself decide what you learn.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "path": {
-      "label": "A 30-day path",
+      "label": "A four-week practice frame",
       "art": "From the veranda step you look up a backlit moss slope: a gravel path leads to a garden gate on the horizon, the sun about to rise behind it, a thin moon still in a corner of the sky. Along the path wait four empty hollows, smaller the farther they are; four week-stones lie on the veranda floor, each carved with a thing: a tea bowl, a picture frame, a scroll, a wooden box. Each stone stands on the one before; once all are set, the sun clears the gate and a ray runs down the path waking each stone.",
       "prompt": "Drag the base stone up to the lowest hollow (1/4)",
       "next": "Drag the next stone up to hollow {n} ({n}/{total})",
-      "shorts": ["Clear tasks", "One whole piece", "Write it down", "A small app"],
+      "shorts": ["Clear tasks", "One useful output", "Write it down", "Improve one task"],
       "keys": "Press 1 to 4 to set the stone of week 1 to week 4",
       "stoneAria": "Week {n}: {label}",
       "wrong": "This stone needs “{prev}” underneath as its base.",
       "wrongFirst": "This stone is the base: set it in the lowest hollow.",
-      "done": "The path is lit. Touch the scroll to take each week’s card.",
+      "done": "The path is lit. Pick one task that fits you and take each week’s card.",
       "steps": {
         "steps": [
           {
             "label": "Give clear tasks, check for yourself",
-            "detail": "Every day, give a chat assistant one real task: state the role, context and output; always verify one detail.",
+            "detail": "Every day, hand over one real task: state the goal, context and output; check at least one detail yourself.",
             "why": "Clear briefs and verification are the base for every other tool."
           },
           {
-            "label": "Finish one whole piece (image, video, post)",
-            "detail": "Finish one piece: an image, a short video or a post. From brief to many drafts, choosing, editing, then checking rights and labelling it as AI-made.",
+            "label": "Finish one useful output",
+            "detail": "Pick a post, an image or video, a short report or study notes. Take it from request to final version; check facts and usage rights when needed.",
             "why": "Only a full loop shows where AI helps and where your hands are needed."
           },
           {
-            "label": "Write your method down as instructions for AI (a skill)",
-            "detail": "Pick something you do every week, write down the steps from a time it went well, have AI turn them into a SKILL.md, and test it three times.",
-            "why": "From then on AI remembers how you work, so you don't have to repeat yourself every day."
+            "label": "Save your method to reuse it",
+            "detail": "Pick a recurring task, write down the steps and how you check them. Save it as a prompt template; if your tool supports skills, package it as a SKILL.md. Try it on three new inputs.",
+            "why": "You have instructions you can load again, without relying on the AI to remember."
           },
           {
-            "label": "Build a small app with AI",
-            "detail": "Write a one-page spec for a small app or game, have a coding agent build it piece by piece, test it, fix each bug.",
+            "label": "Improve one real task",
+            "detail": "Pick a step from the earlier weeks that still takes effort, improve it and try again. If you want to build a tool and have a suitable machine, you can try a small app.",
             "why": "You reuse everything you've learned: describe clearly, break it down, verify, save it."
           }
         ],
@@ -418,7 +424,7 @@
         "t39-week4"
       ],
       "insight": {
-        "text": "Each week stands on the one before: give clear tasks, finish one whole piece, write down how you do it, then build your own tool.",
+        "text": "Start with clear tasks, finish one output, save your method, then improve one real task. The frame is set; now look back at the stations you visited.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -437,7 +443,7 @@
       "perspectives": {
         "stones": [
           {
-            "who": "Ethan Mollick · Wharton professor, 2023",
+            "who": "Try it to learn its limits · Ethan Mollick, Wharton professor, 2023",
             "view": {
               "text": "Bring AI into every part of your work to see for yourself where it shines and where it fails; respect rules, ethics and privacy.",
               "asOf": "2026-10-15",
@@ -446,7 +452,7 @@
             }
           },
           {
-            "who": "Microsoft Research · survey of 319 people, 2025",
+            "who": "More trust, less checking · Microsoft Research, survey of 319 people, 2025",
             "view": {
               "text": "A survey of 319 knowledge workers: the more people trusted AI, the less they checked its results themselves. This is what they reported, not proof that AI is the cause.",
               "asOf": "2026-10-15",
@@ -454,7 +460,7 @@
             }
           },
           {
-            "who": "MIT Media Lab · experiment with 54 people, 2025",
+            "who": "Brain activity while writing with AI · MIT Media Lab, experiment with 54 people, 2025",
             "view": {
               "text": "An experiment with 54 people: the group writing essays with ChatGPT showed the least connected brain activity (measured by EEG). A small study, not yet reviewed by other experts.",
               "asOf": "2026-10-15",
@@ -463,21 +469,21 @@
           }
         ],
         "common": {
-          "text": "All three lanterns light the same idea: think for yourself first, ask AI after, then check it yourself.",
+          "text": "All three lanterns light the same idea: think for yourself first, ask AI after, then check it yourself. Take these three habits into the four weeks of practice next.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
       "detail": {
-        "text": "Using AI a lot to learn faster is good, as long as the thinking and the checking stay yours.",
+        "text": "Try it now: write down how you would do it before opening the AI’s suggestion, then compare the two. Using AI to learn faster is good, as long as the thinking and the checking stay yours.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "enso": {
-      "label": "Your ensō",
+      "label": "Looking back over the garden",
       "art": "Dawn over a raked sand garden, seen from just above the sand. Draw an ensō in one stroke along the dotted ring: the sun flares and the camera cranes up over the garden, where every Moon Garden station you visited rises as a stone inside the circle and every station not yet visited waits as a raked hollow. At the ring’s open mouth lies a sheet of paper counting the stations you walked.",
       "legend": "Ensō: a Zen circle drawn in one stroke, left open on purpose.",
       "prompt": "Put your finger on the red dot and draw a circle along the dotted ring",
@@ -488,7 +494,7 @@
       "visitedAll": "{n}/39 stations across both gardens",
       "copied": "{n} take-away cards copied",
       "insight": {
-        "text": "Each stone is a station you have walked. Each empty hollow is a station still waiting for you.",
+        "text": "Each stone is a station you visited, not proof that you understood it. Pick one idea you will use, then try the last question.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"

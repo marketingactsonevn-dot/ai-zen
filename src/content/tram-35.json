@@ -1,45 +1,56 @@
 {
   "id": 35,
-  "kicker": "Thợ giỏi không nhớ mọi thứ — họ treo dụng cụ đúng chỗ.",
-  "summary": "Dạy AI một lần bằng skill, chỉ tự động tới mức vừa đủ, và giữ cho mình những chỗ cần duyệt.",
-  "takeaways": ["t35-skill-template", "t35-skill-checklist", "t35-skill-from-win"],
+  "kicker": "Nếu thường xuyên giao AI cùng một loại việc, bạn có thể lưu cách làm để dùng lại. Trạm này giúp phân biệt lời nhắc, skill, quy trình tự động và agent.",
+  "summary": "Lưu quy trình đã thử thành skill khi công cụ hỗ trợ; chỉ tự động hoá phần phù hợp và giữ rõ các bước cần người duyệt.",
+  "takeaways": [
+    "t35-skill-template",
+    "t35-skill-checklist",
+    "t35-skill-from-win"
+  ],
   "quiz": {
-    "q": "Thứ Hai nào bạn cũng gõ lại cùng một đoạn dặn dài để AI viết báo cáo tuần. Bước nâng cấp hợp lý nhất là gì?",
+    "q": "Mỗi thứ Hai, bạn phải nhập lại một đoạn hướng dẫn dài để AI viết báo cáo tuần theo cùng một mẫu. Công cụ bạn dùng có hỗ trợ skill. Cách nào giúp dùng lại hướng dẫn ổn định hơn?",
     "options": [
-      "Lưu đoạn dặn vào ghi chú, mỗi tuần dán lại",
-      "Giao agent tự viết và tự gửi luôn, khỏi cần xem lại",
-      "Đóng gói thành skill có mô tả rõ “khi nào dùng”",
-      "Viết đoạn dặn dài hơn, chi tiết hơn cho chắc"
+      "Lưu đoạn hướng dẫn vào ghi chú rồi tự dán lại mỗi tuần",
+      "Cho agent tự viết và gửi báo cáo mà không cần bạn kiểm",
+      "Tạo skill có hướng dẫn và điều kiện sử dụng",
+      "Viết đoạn hướng dẫn dài hơn nhưng vẫn nhập lại mỗi tuần"
     ],
     "answer": 2,
-    "explain": "Skill giữ lời dặn ở một chỗ, AI tự mở khi gặp việc hợp. Còn việc gửi đi vẫn nên chờ bạn duyệt."
+    "explain": "Skill lưu hướng dẫn cho một loại việc ở nơi công cụ có thể tìm và sử dụng lại. Mô tả rõ khi nào dùng giúp chọn đúng skill; các bước và tiêu chí kiểm tra giúp thực hiện nhất quán hơn. Bạn vẫn cần chạy thử và quy định riêng việc có được gửi báo cáo hay không.",
+    "wrongExplain": [
+      "Lưu prompt rồi dán lại vẫn hữu ích. Trong công cụ có hỗ trợ skill, việc lặp ổn định phù hợp hơn với một bộ hướng dẫn có mô tả rõ khi dùng.",
+      "Tự gửi báo cáo là tăng quyền hành động, không giải quyết việc lưu cách làm. Phần gửi ra ngoài vẫn cần điều kiện duyệt.",
+      "Skill giúp công cụ tìm và dùng lại hướng dẫn, thay vì phụ thuộc vào việc bạn dán prompt mỗi tuần. Hãy ghi rõ khi nào dùng, các bước thực hiện, cách kiểm và điều kiện duyệt trước khi gửi báo cáo.",
+      "Prompt dài hơn chưa chắc rõ hơn và vẫn phải nhập lại mỗi tuần. Cần lưu quy trình có mục tiêu, đầu ra và cách kiểm."
+    ]
   },
   "scenes": {
     "ladder": {
-      "label": "Bậc thang tự động hoá",
+      "label": "Phân biệt prompt, skill, workflow và agent",
       "art": "Tranh mực: bốn thềm tường đá khan so le trái phải leo sườn đồi phủ rêu, giữa các thềm là dốc đất và dải sương, sau là rừng thông và trăng trên mái xưởng. Mỗi thềm có một đèn đá và tên bậc khắc trên một phiến đá. Dưới chân thang có ba cuộn việc; kéo một cuộn lên thềm vừa đủ thì đèn thềm thắp và tiểu cảnh của bậc hiện ra: cuộn giấy treo trong hốc đá, máng tre qua ba cổng chờ ấn son, người giấy tự nhảy qua đá.",
-      "prompt": "Kéo cuộn ‘Viết 1 caption’ lên một bậc",
-      "task": "Kéo mỗi cuộn việc lên bậc thấp nhất làm được",
+      "prompt": "Kéo yêu cầu “Viết 1 caption” tới cách xử lý đơn giản nhất mà vẫn làm được việc.",
+      "task": "Với mỗi cuộn yêu cầu, chọn mức tự động hoá thấp nhất đáp ứng đủ công việc.",
       "rungAria": "Bậc {n}: {name} — đặt cuộn việc ở đây",
+      "legendAria": "Bốn bậc tự động hoá",
       "rollAria": "Cuộn việc: {task}",
       "sealAria": "Ấn son: bạn duyệt để quy trình chạy tiếp",
       "count": "{n}/{total} việc đã xếp",
-      "left": "Còn {n} cuộn",
-      "again": "Bậc thấp nhất làm được là bậc nào?",
+      "left": "Còn {n} yêu cầu chưa xếp.",
+      "again": "Hãy chọn cách đơn giản nhất vẫn đáp ứng đủ yêu cầu.",
       "tasks": [
         {
           "id": "caption",
-          "text": "Viết 1 caption cho bài hôm nay",
+          "text": "Viết một caption cho bài đăng hôm nay",
           "need": 0
         },
         {
           "id": "report",
-          "text": "Báo cáo tuần, thứ Hai nào cũng cùng một mẫu",
+          "text": "Viết báo cáo tuần theo cùng một mẫu vào mỗi thứ Hai",
           "need": 1
         },
         {
           "id": "flow",
-          "text": "Lấy số, viết bản nháp, chờ bạn duyệt rồi gửi",
+          "text": "Lấy số liệu, viết bản nháp, chờ bạn duyệt rồi gửi",
           "need": 2
         }
       ],
@@ -47,63 +58,67 @@
         {
           "id": "prompt",
           "name": "Prompt",
-          "what": "Bạn dặn một lần trong khung chat.",
-          "low": "Bậc này quên ngay sau buổi chat — tuần sau bạn lại dặn từ đầu."
+          "short": "giao một việc trong chat",
+          "what": "Prompt là yêu cầu bạn nhập cho AI trong cuộc trò chuyện. Cách này phù hợp khi cần xử lý một việc cụ thể ngay lúc đó.",
+          "low": "Nếu chỉ giao việc trong chat, lần sau bạn có thể phải tìm và nhập lại hướng dẫn. Việc lặp theo cùng một mẫu phù hợp hơn với hướng dẫn được lưu để dùng lại."
         },
         {
           "id": "skill",
           "name": "Skill",
-          "what": "Lời dặn được đóng gói; AI tự mở khi gặp việc hợp.",
-          "low": "Skill nhớ cách làm, nhưng không tự đi các bước theo thứ tự và dừng chờ bạn duyệt.",
-          "high": "Việc làm một lần thì chưa cần đóng gói thành skill — dặn trong chat là đủ."
+          "short": "lưu hướng dẫn để dùng lại",
+          "what": "Skill là bộ hướng dẫn được lưu cho một loại công việc. Công cụ hỗ trợ skill có thể đọc mô tả để chọn hướng dẫn phù hợp, rồi làm theo các bước bên trong.",
+          "low": "Skill chủ yếu lưu cách làm. Chỉ có một file hướng dẫn chưa đủ để bảo đảm quy trình tự chạy đúng thứ tự hoặc dừng ở bước cần người duyệt.",
+          "high": "Yêu cầu này chỉ cần xử lý một lần. Bạn có thể giao trực tiếp trong chat mà chưa cần tạo một bộ hướng dẫn dùng lại."
         },
         {
           "id": "workflow",
           "name": "Workflow",
-          "what": "Các bước vạch sẵn, chạy đúng thứ tự, có chốt duyệt.",
-          "high": "Việc này không cần các bước vạch sẵn và chốt duyệt — thêm bước là thêm việc."
+          "short": "chạy các bước đã định sẵn",
+          "what": "Workflow là quy trình gồm các bước đã xác định trước, chẳng hạn lấy số liệu, soạn nháp, chờ duyệt rồi gửi. Bạn thiết kế thứ tự và điểm dừng của quy trình.",
+          "high": "Yêu cầu này chưa cần một quy trình nhiều bước hoặc điểm duyệt riêng. Chọn cách đơn giản hơn sẽ dễ thiết lập và kiểm tra hơn."
         },
         {
           "id": "agent",
           "name": "Agent",
-          "what": "AI tự chọn bước và công cụ.",
-          "high": "Việc đơn giản mà để AI tự quyết hết — khó soát, sai cũng không ai thấy."
+          "short": "tự chọn bước và công cụ",
+          "what": "Agent nhận mục tiêu rồi tự chọn bước tiếp theo và công cụ cần dùng, trong phạm vi quyền được cấp. Bạn cần kiểm cả kết quả và những thao tác agent đã thực hiện.",
+          "high": "Không cần trao quyền tự chọn nhiều bước cho một nhiệm vụ đã có cách làm rõ ràng. Cách đơn giản hơn giúp bạn dễ theo dõi kết quả."
         }
       ],
       "hook": {
-        "name": "Lịch / hook",
-        "what": "Tự bắt đầu theo giờ hoặc khi có sự kiện — gắn được vào bậc nào cũng được."
+        "name": "Lịch hoặc sự kiện kích hoạt",
+        "what": "Một lịch hẹn hoặc sự kiện có thể khởi động công việc. Hook là cơ chế chạy một hành động tại điểm đã cấu hình; bản thân nó không phải một mức suy luận cao hơn của AI."
       },
       "facts": [
         {
-          "text": "Anthropic phân biệt: workflow đi theo lối vạch sẵn bằng code; agent tự quyết bước đi và công cụ.",
+          "text": "Anthropic phân biệt workflow và agent theo cách điều khiển: workflow đi qua các bước được lập trình sẵn, còn agent tự quyết định bước tiếp theo và công cụ cần gọi.",
           "asOf": "2026-10-15",
           "source": "t35-effective-agents",
           "kind": "fact"
         },
         {
-          "text": "Trong Claude Code, hook là lệnh tự chạy ở một bước cố định khi AI làm việc (vd. trước khi sửa file), nên chắc chắn xảy ra, không chờ AI nhớ.",
+          "text": "Trong Claude Code, hook là lệnh được cấu hình để chạy tại một thời điểm xác định trong quá trình làm việc, ví dụ trước khi dùng công cụ. Cơ chế này không phụ thuộc vào việc AI có nhớ lời dặn hay không.",
           "asOf": "2026-10-15",
           "source": "t35-hooks",
           "kind": "fact"
         }
       ],
       "insight": {
-        "text": "Chọn bậc thấp nhất làm được việc. Leo cao hơn thì tiện hơn, nhưng bạn càng ít thấy AI đang làm gì.",
+        "text": "Các cách này phục vụ nhu cầu khác nhau, không phải cứ nhiều tự động hoá hơn là tốt hơn. Hãy chọn cách đơn giản nhất đáp ứng công việc và ghi rõ chỗ nào cần bạn xem lại hoặc duyệt.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Thang này do AI Zen đặt ra để dễ hình dung. Anthropic cũng khuyên bắt đầu từ cách đơn giản nhất, chỉ thêm bước khi thật cần."
+      "detail": "Cách sắp thành bốn bậc là minh hoạ của AI Zen. Hướng dẫn của Anthropic cũng khuyến nghị bắt đầu từ giải pháp đơn giản và chỉ tăng độ phức tạp khi nhiệm vụ cần tới."
     },
     "scroll": {
-      "label": "Mở một cuộn skill",
+      "label": "Một skill gồm những gì?",
       "art": "Tranh mực: vách ván gỗ tối trong hốc tường, cửa sổ tròn có trăng rọi một cột sáng có bụi. Chín cuộn skill treo trên thanh tre, mỗi cuộn một độ dài, màu lụa và núm khác nhau. Đèn tay giấy là nguồn sáng chính: chỉ trong vũng sáng mới đọc được thẻ tên. Mở cuộn đọc được, giấy lăn ngang dọc tường như makimono (trên điện thoại buông dọc như kakemono), ghi chú son ở lề, con dấu sao chép ở đuôi cuộn, túi vải đựng file kèm treo ở trục.",
-      "prompt": "Kéo đèn dọc giá để soi thẻ tên",
+      "prompt": "Kéo đèn dọc giá để đọc nhãn các cuộn hướng dẫn, rồi chạm cuộn đang được soi để mở skill mẫu.",
       "codeAria": "Một skill mẫu: viết caption sản phẩm theo giọng thương hiệu",
       "lampAria": "Đèn tay: kéo dọc tường để soi thẻ tên các cuộn",
       "lampValue": "Đang soi cuộn {n} trên {total}",
-      "pouch": "Túi tài liệu kèm: ",
+      "pouch": "Tài liệu đi kèm: ",
       "pouchFile": "giong-thuong-hieu.md",
       "pouchAria": "Túi vải đựng tài liệu kèm của skill",
       "copy": "Sao chép",
@@ -115,62 +130,62 @@
         "notes": [
           {
             "line": 2,
-            "text": "Tên: chữ thường, số, gạch nối; trùng tên thư mục chứa skill."
+            "text": "Tên skill dùng chữ thường, chữ số và dấu gạch nối; tên này cần trùng với thư mục chứa skill."
           },
           {
             "line": 3,
-            "text": "Mô tả: làm gì + khi nào dùng. AI đọc dòng này trước để biết lúc nào mở cuộn."
+            "text": "Mô tả cần nói rõ skill làm việc gì và dùng trong trường hợp nào. Công cụ đọc phần này để quyết định có cần mở hướng dẫn hay không."
           },
           {
             "line": 8,
-            "text": "Các bước: viết như dặn một người mới vào làm, theo đúng thứ tự."
+            "text": "Phần hướng dẫn ghi từng bước theo thứ tự, đủ rõ để người mới cũng biết phải thực hiện và kiểm tra gì."
           },
           {
             "line": 10,
-            "text": "Tài liệu kèm: tài liệu dài để riêng trong túi, AI chỉ mở khi cần."
+            "text": "Tài liệu tham khảo dài có thể để trong file riêng. Skill chỉ rõ lúc nào cần đọc file đó."
           },
           {
             "line": 12,
-            "text": "Quy tắc cấm cũng là một bước — ghi rõ điều không được làm."
+            "text": "Ghi rõ giới hạn của nhiệm vụ, chẳng hạn không được tự thêm công dụng sản phẩm chưa có bằng chứng."
           },
           {
             "line": 14,
-            "text": "Ví dụ vào → ra giúp AI bắt đúng giọng nhanh nhất."
+            "text": "Ví dụ đầu vào và đầu ra giúp minh hoạ kết quả bạn mong muốn, nhất là giọng văn và định dạng."
           }
         ]
       },
       "facts": [
         {
-          "text": "Mỗi SKILL.md bắt buộc có tên và mô tả; phần thân là các bước; có thể kèm túi tài liệu, mẫu, công cụ.",
+          "text": "Theo định dạng Agent Skills, file SKILL.md cần có tên và mô tả. Phần thân chứa hướng dẫn; thư mục skill có thể kèm tài liệu, mẫu và công cụ hỗ trợ.",
           "asOf": "2026-10-15",
           "source": "t35-agentskills-spec",
           "kind": "fact"
         },
         {
-          "text": "Lúc đầu AI chỉ đọc tên và mô tả của mọi skill; gặp việc hợp mới mở cả cuộn.",
+          "text": "Cơ chế nạp dần của Agent Skills cho phép công cụ đọc tên và mô tả trước, rồi mới nạp hướng dẫn đầy đủ khi chọn sử dụng skill.",
           "asOf": "2026-10-15",
           "source": "t35-agentskills-spec",
           "kind": "fact"
         }
       ],
       "insight": {
-        "text": "AI chỉ đọc dòng mô tả để chọn cuộn. Mô tả mơ hồ thì cuộn đúng vẫn bị bỏ qua.",
+        "text": "Mô tả giúp công cụ chọn đúng skill; phần hướng dẫn giúp thực hiện công việc sau khi đã chọn. Vì vậy, skill cần cả phạm vi sử dụng rõ ràng lẫn các bước và tiêu chí kiểm tra cụ thể.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Nên giữ SKILL.md dưới 500 dòng; tài liệu dài để trong túi file kèm. Mỗi công cụ AI hỗ trợ skill ở mức khác nhau.",
-      "openPrompt": "Chạm cuộn này để mở",
-      "notReadable": "Thẻ này chưa đọc được — soi cuộn khác",
+      "detail": "Hướng dẫn khuyến nghị giữ SKILL.md dưới 500 dòng và để tài liệu dài trong file tham khảo. Mỗi ứng dụng có mức hỗ trợ khác nhau, nên bạn cần thử lại skill trong công cụ định dùng.",
+      "openPrompt": "Chạm cuộn đang được soi để đọc skill mẫu.",
+      "notReadable": "Nhãn cuộn này chưa nằm trong vùng sáng. Hãy kéo đèn tới gần để đọc.",
       "takeaway": "t35-skill-template"
     },
     "moons": {
-      "label": "Từ thói quen thành chuẩn",
+      "label": "Dùng skill giữa các công cụ khác nhau",
       "art": "Tranh mực: đồng rêu nhấp nhô dưới trăng nhìn chéo từ trên, một lối mòn vào từ góc dưới trái, uốn chữ S qua sáu cột đá khắc hình rồi tan vào sương giữa chân trời. Kéo trăng theo cung mực trên trời: trăng tròn dần, bóng cột dài theo trăng, mỗi mốc trăng đi qua thì cột sáng lên, lối tự lát đá từng đoạn và chữ hiện trên rêu; tới hôm nay, nhiều người cầm đèn cùng đi.",
-      "prompt": "Kéo trăng qua các mốc",
+      "prompt": "Kéo trăng qua từng mốc để xem Agent Skills hình thành và trở thành định dạng dùng chung như thế nào.",
       "sliderAria": "Dòng thời gian, đang ở mốc {n} trên {total}: {label}",
       "count": "Mốc {n}/{total}",
-      "left": "Còn {n} mốc nữa — kéo trăng tiếp",
+      "left": "Còn {n} mốc chưa xem. Hãy kéo trăng tiếp.",
       "tide": {
         "milestones": [
           {
@@ -195,7 +210,7 @@
           },
           {
             "date": "2026-10-15",
-            "label": "Hôm nay",
+            "label": "Tại thời điểm cập nhật",
             "fact": {
               "text": "Trang agentskills.io liệt kê hơn 40 sản phẩm hỗ trợ skill, từ Claude Code, Codex, Gemini CLI tới GitHub Copilot, Cursor.",
               "asOf": "2026-10-15",
@@ -205,75 +220,77 @@
           }
         ],
         "horizon": {
-          "text": "Chưa chắc, nhưng có thể skill sẽ thành cách phổ biến để mang quy trình từ công cụ AI này sang công cụ khác.",
+          "text": "Skill có thể trở thành cách phổ biến để chuyển hướng dẫn công việc giữa các ứng dụng AI. Đây là khả năng trong tương lai, chưa phải điều chắc chắn.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "prediction"
         }
       },
       "insight": {
-        "text": "Cùng một cuộn skill mở được ở nhiều công cụ AI: dạy một lần, mang theo được, không bị khoá vào một app.",
+        "text": "Định dạng chung giúp bạn mang nội dung hướng dẫn sang công cụ khác có hỗ trợ. Tuy nhiên, công cụ, quyền truy cập và tài liệu đi kèm có thể khác nhau, nên vẫn phải kiểm và chạy thử.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Skill thành chuẩn mở ngày 18/12/2025; trang agentskills.io (trang của chính chuẩn) liệt kê hơn 40 sản phẩm hỗ trợ. Mức hỗ trợ ở mỗi nơi khác nhau."
+      "detail": "Agent Skills được công bố thành chuẩn mở ngày 18/12/2025. Tại mốc cập nhật của bài, agentskills.io liệt kê hơn 40 sản phẩm hỗ trợ; điều đó không có nghĩa mọi sản phẩm chạy mọi skill giống hệt nhau."
     },
     "spec": {
-      "label": "Bản mô tả trước, code sau",
+      "label": "Làm rõ cách làm trước khi lưu skill",
       "art": "Tranh mực: bàn thợ ván dày dưới ngọn đèn giấy, nhìn chúc từ trên; tờ bản vẽ giấy dó nằm trong vũng sáng ấm, bốn góc chặn đá, tám vòng bút chì quanh lề. Tám viên sỏi khắc tên bước nằm dọc mép bàn gần; mỗi viên đặt đúng vòng thì bản vẽ đổi: phác cảm giác, dấu hỏi, khối spec, đường cắt, rồi các mảnh gấp dựng thành xưởng giấy, cây thông và hàng rào bên ao, có bóng thật; cuối cùng gấp phẳng, cuộn thành skill treo lên móc.",
-      "prompt": "Chạm từng viên đá theo thứ tự làm",
-      "pathAria": "Lối đá tám bước: từ bản mô tả tới skill",
+      "prompt": "Chạm các viên đá theo thứ tự để biến yêu cầu viết nội dung sản phẩm thành một quy trình đã được thử và có thể lưu lại.",
+      "pathAria": "Lối đá tám bước: từ yêu cầu tới skill",
       "stoneAria": "Viên đá: {label}",
       "slotAria": "Chỗ trống số {n} trên lối",
       "keys": "Chạm lần lượt hoặc dùng phím số 1 đến 8.",
-      "done": "Lối đã sáng. Mở thẻ mang về.",
+      "done": "Bạn đã xếp đủ các bước tạo skill. Mở thẻ mang về để lưu hướng dẫn.",
       "hookAria": "Cuộn skill vừa lưu, treo trên móc: mở ra đọc trên bàn",
       "steps": {
         "steps": [
           {
-            "label": "Tả cảm giác mong muốn",
-            "detail": "Kể như kể cho bạn: ai dùng, nhìn thấy gì, nên cảm thấy thế nào.",
-            "why": "AI cần biết đích đến trước khi chọn đường."
+            "label": "Nói rõ đầu ra",
+            "detail": "Chọn một sản phẩm, người đọc và nơi đăng. Ví dụ: viết ba caption ngắn cho cùng một sản phẩm.",
+            "why": "Xác định cụ thể sản phẩm cần nhận giúp bạn và AI cùng hiểu phạm vi công việc."
           },
           {
-            "label": "Để AI hỏi lại",
-            "detail": "Dặn: “hỏi tôi tới khi hiểu rõ, chưa viết code”.",
-            "why": "Câu hỏi của AI lộ ra chỗ bạn chưa nghĩ tới."
+            "label": "Làm rõ chỗ còn thiếu",
+            "detail": "Nhờ AI hỏi lại nếu thiếu thông tin sản phẩm, giọng văn hoặc điều không được nói.",
+            "why": "Làm rõ thông tin trước khi viết giúp giảm việc sửa lại do hiểu sai yêu cầu."
           },
           {
-            "label": "Viết bản mô tả ra file",
-            "detail": "Gom câu trả lời thành một file (spec): mục tiêu, luật, giới hạn, thế nào là xong.",
-            "why": "Bản mô tả là tờ giấy chung; bạn và AI cùng đọc một tờ."
+            "label": "Ghi yêu cầu và tiêu chí",
+            "detail": "Ghi thông tin được dùng, độ dài, giọng văn và cách biết caption đạt yêu cầu.",
+            "why": "Tiêu chí cho bạn căn cứ để đánh giá kết quả, thay vì chỉ nhận xét chung là hay hoặc chưa hay."
           },
           {
-            "label": "Chia giai đoạn",
-            "detail": "Cắt thành việc nhỏ, mỗi việc tự kiểm tra được.",
-            "why": "Việc nhỏ dễ soát; sai thì sửa ít."
+            "label": "Chia thành bước nhỏ",
+            "detail": "Tách việc đọc thông tin, viết bản nháp và tự kiểm thành các bước riêng.",
+            "why": "Tách các bước giúp xác định lỗi phát sinh khi đọc thông tin, viết nội dung hay kiểm tra."
           },
           {
-            "label": "Giao từng phần cho AI viết code",
-            "detail": "Công cụ AI viết code (như Claude Code, Codex) làm một giai đoạn mỗi lần.",
-            "why": "Một lần một việc, AI ít lạc đề."
+            "label": "Làm một lượt mẫu",
+            "detail": "Nhờ AI viết bản nháp từ thông tin đã chốt. Chưa cho tự đăng.",
+            "why": "Một lượt thực hiện mẫu cho thấy quy trình có thiếu bước hoặc có hướng dẫn nào khó làm theo hay không."
           },
           {
-            "label": "Kiểm tra bằng ảnh chụp, số đo",
-            "detail": "Chụp màn hình, đo tốc độ, tự bấm thử như người dùng.",
-            "why": "Mắt thấy, số đo được thì khỏi phải đoán."
+            "label": "So bản nháp với tiêu chí",
+            "detail": "Kiểm thông tin sản phẩm, giọng văn, độ dài và câu nào chưa có bằng chứng.",
+            "why": "Bản nháp cần đúng thông tin và đáp ứng yêu cầu, ngoài việc có câu chữ dễ đọc."
           },
           {
-            "label": "Sửa đúng chỗ",
-            "detail": "Chỉ rõ: mong đợi gì, nhưng thấy gì, ở màn nào.",
-            "why": "Mô tả lỗi rõ thì AI sửa trúng, không phá chỗ khác."
+            "label": "Sửa và thử lại",
+            "detail": "Chỉ rõ câu nào sai, bạn mong điều gì và yêu cầu sửa phần liên quan.",
+            "why": "Phản hồi cụ thể giúp AI sửa đúng phần chưa đạt và giữ lại phần đang đáp ứng yêu cầu."
           },
           {
-            "label": "Lưu lại thành skill",
-            "detail": "Cách làm đã chạy tốt → viết lại thành SKILL.md.",
-            "why": "Lần sau gọi skill, khỏi dặn lại từ đầu."
+            "label": "Lưu cách làm đã thử",
+            "detail": "Ghi quy trình thành SKILL.md nếu công cụ hỗ trợ, rồi thử với ba đầu vào mới.",
+            "why": "Thử với đầu vào mới giúp kiểm xem hướng dẫn có dùng lại được, thay vì chỉ phù hợp với ví dụ đầu tiên."
           }
         ],
         "takeaway": "t35-skill-from-win",
-        "cards": ["t35-skill-checklist"]
+        "cards": [
+          "t35-skill-checklist"
+        ]
       },
       "facts": [
         {
@@ -284,18 +301,18 @@
         }
       ],
       "insight": {
-        "text": "Nói rõ điều muốn trước, AI làm từng phần, bạn kiểm từng phần; làm tốt rồi thì lưu cách làm thành skill.",
+        "text": "Đừng lưu thành skill ngay khi có một prompt nghe hợp lý. Hãy thử quy trình, kiểm đầu ra, sửa những bước chưa rõ rồi mới lưu. Sau đó, tiếp tục thử với các đầu vào khác.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Spec = bản mô tả việc cần làm, viết ra một file để bạn và AI cùng đọc. Tên công cụ chỉ là ví dụ; cách này dùng được với bất kỳ công cụ AI viết code nào.",
+      "detail": "Spec là bản mô tả yêu cầu: cần làm gì, giới hạn ở đâu và kiểm đạt bằng cách nào. Bạn có thể dùng cùng cách mô tả này khi nhờ AI viết nội dung hoặc lập trình.",
       "count": "Đã đặt {n}/{total} bước"
     },
     "line": {
-      "label": "Dây chuyền trong xưởng",
+      "label": "Thiết kế quy trình có bước người duyệt",
       "art": "Tranh mực: hành lang xưởng ván gỗ ban đêm hội tụ về cánh cửa cuối mở ra vườn trăng sáng. Tám đèn lồng giấy treo trên sợi dây mực, gần thì to và ấm, xa thì nhỏ và lạnh, mỗi đèn rọi một vũng sáng xuống sàn và vách giấy; tên trạm viết trên đèn. Tiền cảnh là bàn thấp có bát đá son, bút gác nghiên. Người xem nối đèn bằng nét cọ và đặt đá son dưới chân đèn ở chỗ cần người duyệt.",
-      "prompt": "Nối 8 đèn, đặt đá đỏ ở chỗ cần bạn duyệt",
+      "prompt": "Nối tám công đoạn làm nội dung theo đúng thứ tự, từ lấy thông tin sản phẩm tới báo cáo kết quả.",
       "task": "Ví dụ: một sản phẩm mới lên kệ",
       "lineAria": "Dây chuyền tám trạm việc marketing",
       "stationAria": "Trạm {n}: {name}",
@@ -320,8 +337,8 @@
           "id": "pick",
           "name": "Chọn bản dùng",
           "human": true,
-          "why": "Chọn cần gu và hiểu thương hiệu.",
-          "miss": "Máy tự chọn bản đầu tiên — sai giọng thương hiệu."
+          "why": "Người duyệt cần đối chiếu phương án với mục tiêu, khách hàng và phong cách thương hiệu.",
+          "miss": "Trong ví dụ này, hệ thống chọn ngay bản đầu tiên dù chưa đúng giọng thương hiệu."
         },
         {
           "id": "upscale",
@@ -332,15 +349,15 @@
           "id": "rights",
           "name": "Kiểm tra quyền & nhãn AI",
           "human": true,
-          "why": "Sai về quyền hay nhãn là rủi ro pháp lý.",
-          "miss": "Không ai kiểm: video thiếu nhãn AI, nhạc nền chưa có quyền dùng."
+          "why": "Người duyệt cần kiểm quyền dùng hình ảnh, nhạc và yêu cầu thông báo nội dung AI trước khi công bố.",
+          "miss": "Không có người kiểm, video trong ví dụ còn thiếu nhãn AI và chưa xác định quyền sử dụng nhạc nền."
         },
         {
           "id": "schedule",
           "name": "Lên lịch đăng",
           "human": true,
-          "why": "Đăng rồi thì khó rút lại.",
-          "miss": "Không ai duyệt: bài có ảnh người mẫu chưa ký đã lên lịch đăng."
+          "why": "Lên lịch có thể dẫn tới việc công bố tự động. Hãy duyệt nội dung và lịch đăng trước khi cho quy trình tiếp tục.",
+          "miss": "Không có bước duyệt, bài trong ví dụ đã được lên lịch dù chưa có thoả thuận sử dụng ảnh người mẫu."
         },
         {
           "id": "report",
@@ -348,8 +365,8 @@
           "human": false
         }
       ],
-      "extraStone": "Máy tự làm được việc này — đá đỏ ở đây chỉ làm bạn chờ thêm.",
-      "done": "Thuyền đã ra cửa.",
+      "extraStone": "Trong quy trình mẫu này, bước đó được xử lý tự động. Hãy dành điểm duyệt cho các bước cần người quyết định.",
+      "done": "Mô phỏng xong: công việc đã qua mọi điểm duyệt (không đăng thật).",
       "facts": [
         {
           "text": "Hướng dẫn của Anthropic: agent nên dừng ở các chốt để chờ người góp ý; người duyệt vẫn rất quan trọng.",
@@ -359,21 +376,23 @@
         }
       ],
       "insight": {
-        "text": "Máy chạy phần lặp lại. Bạn giữ ba chỗ: chọn bản cần gu, kiểm quyền hình ảnh, và bấm đăng — vì đăng rồi khó rút lại.",
+        "text": "Workflow có thể tự chạy các công đoạn lặp lại, nhưng cần dừng tại những điểm bạn đã quy định. Trong ví dụ này, ba điểm duyệt là chọn phương án, kiểm quyền sử dụng và cho phép lên lịch đăng.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Việc gửi đi, trả tiền, xoá dữ liệu: luôn để agent dừng lại hỏi bạn (xem trạm I·15).",
-      "stonesPrompt": "Đặt đá đỏ dưới đèn cần bạn duyệt",
-      "releasePrompt": "Chạm thuyền ở đèn đầu để thả",
-      "sailPrompt": "Thuyền đang chạy — chờ tới đá đỏ kế tiếp",
-      "waitPrompt": "Chạm đá đỏ để duyệt cho thuyền đi tiếp",
+      "detail": "Với thao tác gửi thông tin, thanh toán hoặc xoá dữ liệu, hãy xác định rõ điều kiện thực hiện và thời điểm cần bạn duyệt. Không nên để hệ thống tự suy ra quyền chỉ từ mục tiêu chung.",
+      "stonesPrompt": "Đặt điểm bạn cần duyệt trước khi công việc đi tiếp.",
+      "nextLamp": "Bước tiếp theo · đèn {n}: {name}",
+      "releasePrompt": "Chạm thuyền ở công đoạn đầu để bắt đầu chạy quy trình mô phỏng.",
+      "sailPrompt": "Quy trình đang chạy tới điểm cần bạn duyệt tiếp theo.",
+      "waitPrompt": "Chạm đá đỏ để duyệt công đoạn này và cho quy trình tiếp tục.",
+      "waitFor": "Đang chờ bạn duyệt: {name}.",
       "release": "Thả thuyền",
       "bowlLabel": "Đá đỏ = bạn duyệt trước khi chạy tiếp",
       "lampCount": "Đèn {n}/{total}",
       "stoneCount": "Đá đỏ {n}",
-      "lost": "Thuyền ra cửa khi chưa ai duyệt — đặt đá đỏ rồi thả lại."
+      "lost": "Quy trình đã đi tới bước cuối khi chưa có đủ điểm duyệt. Hãy đặt lại đá đỏ rồi chạy thử lần nữa."
     }
   },
   "sources": {

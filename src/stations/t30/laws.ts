@@ -49,7 +49,7 @@ export function lawsScene(ctx: SceneCtx) {
   const names = PLACES.map((p) => h('p', { class: 't30l-name', 'aria-hidden': 'true' }, p.name))
   const carved = PLACES.map(() => h('p', { class: 't30l-said', 'aria-hidden': 'true' }))
   // the board: planks on two stakes driven into the sand (the stakes run up behind the planks), its shadow on the sand
-  const board = h('div', { class: 't30l-board' },
+  const board = h('div', { class: 't30l-board', inert: true },
     h('i', { class: 't30l-stake l', 'aria-hidden': 'true' }), h('i', { class: 't30l-stake r', 'aria-hidden': 'true' }), h('i', { class: 't30l-board-sh', 'aria-hidden': 'true' }),
     h('div', { class: 't30l-planks' }, ctx.fact(S.board as Fact, 'p', 't30l-board-text')))
   let dot: { done(): void } | null = null // the guide's dot on the moon (set once the moon exists)
@@ -434,6 +434,13 @@ export function lawsScene(ctx: SceneCtx) {
       }
     },
     onStep(i, t) {
+      if (i !== N) {
+        root?.classList.remove('has-board')
+        board.inert = true
+      } else if (past >= 0) {
+        root?.classList.add('has-board')
+        board.inert = false
+      }
       tauTo = t
       if (ctx.reduced) (tau = t), water()
       else loop.start()
@@ -463,7 +470,7 @@ export function lawsScene(ctx: SceneCtx) {
           dot?.done()
           way?.done()
           // then a board: what this means for someone making content in Việt Nam (after the reading had its moment)
-          const tm = window.setTimeout(() => root?.classList.add('has-board'), ctx.reduced ? 0 : 2600)
+          const tm = window.setTimeout(() => { if (cur === N) { root?.classList.add('has-board'); board.inert = false } }, ctx.reduced ? 0 : 2600)
           ctx.onCleanup(() => clearTimeout(tm))
         }
       }
@@ -473,6 +480,8 @@ export function lawsScene(ctx: SceneCtx) {
   scene.mount(ctx)
   root = ctx.art.querySelector('.p2t')
   root?.classList.add('t30l')
+  const reading = root?.querySelector<HTMLElement>('.p2t-card')
+  if (reading) reading.tabIndex = 0
   ctx.art.querySelector('.p2t-band')?.append(board)
   // guide: a dot on the moon (it leans along the arc when idle), the dotted arc itself (H1, H2)
   const gd = guide(ctx)

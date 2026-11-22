@@ -233,3 +233,5 @@
 .t31c2-glyph { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; overflow: visible; }
 .t31c2-glyph path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .t31c2-mark[data-mark='no'] .t31c2-glyph { filter: drop-shadow(0 0 1px #07080d); }
+
+.t31c2-next { pointer-events: auto; margin: .55em 0; padding: .5em .85em; min-height: 44px; font: 600 .875rem var(--sans); color: var(--paper); background: var(--ink); border: 1px solid var(--ink); border-radius: 4px; cursor: pointer; }

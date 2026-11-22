@@ -52,7 +52,7 @@ function slots(g: SlotGeo): Pt[] {
   G.foot = [x, ground]
   G.stele = row
     ? { x: g.w * 0.27 - 95, y: g.top + H * 0.6 - 236, w: 190, h: 236 }
-    : { x: 10, y: g.top + H * 0.3, w: Math.min(132, x - G.S * w * 0.49 - 16), h: H * 0.25 }
+    : { x: 10, y: g.top + H * 0.3, w: Math.min(132, x - G.S * w * 0.49 - 16), h: Math.max(136, H * 0.25) }
   G.house = row ? [g.w * 0.8, G.hz + 6, 112] : [g.w * 0.2, G.hz + 4, 64]
   let y = ground
   G.slot = Array.from({ length: g.n }, (_, i) => {
@@ -76,7 +76,10 @@ function pile(g: SlotGeo): Pt[] {
   const [fx, fy] = G.foot
   const H = g.h - g.top
   if (g.row) return [[fx - u * 2.75, fy - u * 0.12], [fx + u * 2.75, fy - u * 0.14], [fx - u * 1.5, fy + u * 0.42], [fx + u * 1.55, fy + u * 0.4]]
-  return [[g.w * 0.26, g.top + H * 0.68], [g.w * 0.75, g.top + H * 0.69], [g.w * 0.27, g.top + H * 0.885], [g.w * 0.74, g.top + H * 0.885]]
+  // The loose stone's name sits below its hit area and can wrap to three lines.
+  const lower = Math.min(g.top + H * .885, g.h - g.size[1] / 2 - 48)
+  const upper = Math.min(g.top + H * .68, lower - g.size[1] - 34)
+  return [[g.w * .26, upper], [g.w * .75, upper], [g.w * .27, lower], [g.w * .74, lower]]
 }
 
 /** a step set in the lantern: its tag is carved on the standing stone, base at the foot of the stone, roof at its top */
@@ -428,15 +431,19 @@ export function firstLamp(): SceneDef {
       const g = guide(ctx)
       const step = g.steps(K.stepPrompts)
       const count = g.count(K.tierCount, n, () => [G.stele.x + G.stele.w / 2, G.stele.y + (G.row ? 24 : 18)]) // carved across the steps' stone's crown
-      // each part's tag names its tier ("Đế · …"): the order can be read from the lantern
-      K.steps.steps.forEach((_, i) => stoneOf(i)?.querySelector('.p2s-label')?.setAttribute('data-tier', K.tiers[i]))
+      // each part's tag leads with its step ("Bước 1 · …") and names the tier it builds after the action
+      K.steps.steps.forEach((_, i) => {
+        const label = stoneOf(i)?.querySelector('.p2s-label')
+        label?.setAttribute('data-tier', fill(K.stepNo, { n: i + 1 }))
+        label?.setAttribute('data-part', K.tiers[i].toLowerCase())
+      })
       // a wrong part (stepPath shakes it back and writes its own line, hidden here): say which tier comes first, show its ghost
       const note = ctx.art.querySelector('.p2s-note')
       if (note) {
         const mo = new MutationObserver(() => {
           if (!note.classList.contains('wrong') || !note.textContent) return
           note.textContent = ''
-          g.wrong(fill(K.stepWrong, { tier: K.tiers[placed].toLowerCase() }))
+          g.wrong(fill(K.stepWrong, { n: placed + 1, tier: K.tiers[placed].toLowerCase() }))
           const right = stoneOf(placed)
           const slot = ctx.art.querySelectorAll('.p2s-slot')[placed]
           const art = right?.querySelector('.p2s-art')

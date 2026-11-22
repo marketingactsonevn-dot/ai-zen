@@ -2,8 +2,8 @@
 /* the painting runs past the gutters to the window's edges; top and foot melt into the paper */
 .t38f {
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: 0;
   overflow: hidden;
   user-select: none;
@@ -32,6 +32,10 @@
 }
 .t38f-layer.near {
   transform: translate3d(calc(var(--px) * -8px), calc(var(--py) * -4px), 0);
+}
+/* the near layer spans the frame: only its levers and mists take touches, so the board's ⓘ below stays tappable */
+.t38f-layer.near {
+  pointer-events: none;
 }
 .t38f-mists {
   position: absolute;
@@ -181,6 +185,9 @@
   font: 400 0.74rem/1.35 var(--serif);
   color: var(--ink-2);
   text-shadow: 0 0 6px var(--paper), 0 0 10px var(--paper);
+}
+.t38f:not(.mist-open) .t38f-words .src {
+  pointer-events: auto;
 }
 
 /* the well-sweeps */

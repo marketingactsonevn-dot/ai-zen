@@ -212,8 +212,13 @@
 
 /* ───────── #/logos — "Nguồn logo" credits page ───────── */
 .lp-head {
-  padding: clamp(36px, 8vh, 96px) 0 clamp(26px, 5vh, 56px);
+  padding: clamp(27px,5.5vh,60px) 0 clamp(24px,4vh,45px);
   border-bottom: 1px solid var(--line);
+}
+.lp-head.sand {
+  background:
+    radial-gradient(ellipse at 85% 25%, color-mix(in srgb, var(--moss) 11%, transparent), transparent 58%),
+    var(--paper-2);
 }
 .lp-head h1 {
   margin-bottom: 0.35em;
@@ -256,7 +261,7 @@
 }
 
 .lp-grid-section {
-  padding-top: clamp(40px, 8vh, 90px);
+  padding-top: clamp(25px,4.5vh,52px);
 }
 .lp-count {
   color: var(--ink-2);
@@ -265,7 +270,7 @@
 .lp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: clamp(12px, 1.8vw, 20px);
+  column-gap: clamp(18px,2.4vw,38px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -276,17 +281,19 @@
   align-items: center;
   gap: 16px;
   height: 100%;
-  padding: 18px 18px 14px;
-  border-radius: var(--r);
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-1);
-  transition: border-color 0.3s, box-shadow 0.45s var(--ease);
+  padding: 16px 8px 10px;
+  border-block-start: 1px solid var(--line-2);
+  transition: border-color .18s, background-color .18s var(--ease);
 }
 .lp-item:hover,
 .lp-item:focus-within {
-  border-color: var(--line-2);
-  box-shadow: var(--shadow-2);
+  border-color: var(--moss);
+  background: color-mix(in srgb,var(--card) 62%,transparent);
+}
+.lp-item:nth-child(-n+6) { animation: logo-index-in .26s var(--ease) both; }
+@keyframes logo-index-in {
+  from { opacity: .66; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
 }
 .lp-item h3 {
   margin: 0 0 0.15em;
@@ -336,6 +343,9 @@
   margin-top: clamp(40px, 8vh, 90px);
   display: grid;
   gap: 6px;
+  max-width: 55rem;
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--moss-2);
 }
 .lp-note-main {
   margin: 0;

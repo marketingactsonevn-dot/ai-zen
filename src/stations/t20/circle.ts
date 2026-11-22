@@ -1,5 +1,6 @@
 import raw from '../../content/tram-20.json'
 import { h, s } from '../../core/dom'
+import { L } from '../../core/content'
 import { createLoop } from '../../core/loop'
 import { sliced } from '../../core/chunk'
 import { onPrefs } from '../../core/prefs'
@@ -86,15 +87,13 @@ export const circleScene: SceneDef = {
       fwd = [d[0] / L, d[1] / L, d[2] / L]
       up = [0, -fwd[2], fwd[1]] // right (1, 0, 0) × forward
       // the well and its frame are the hero: ~65% of the frame's height on wide screens, 90% of the width on tall ones
-      F = wide ? hh * 1.22 : Math.min(w * 1.04, hh * 0.95)
+      F = wide ? hh * 0.96 : Math.min(w * 1.04, hh * 0.9)
       cx0 = w * 0.5
-      cy0 = hh * (wide ? 0.52 : 0.65) // (wide: the count and the words fit under the well, clear of the insight)
+      cy0 = hh * (wide ? 0.39 : 0.31) // (wide: the count and the words fit under the well, clear of the insight)
     }
     /** the stage's height: the component's on wide screens; on tall ones most of the art (the strip hangs inside it) */
-    const stageH = (g: PondGeo) => {
-      const r = rootOf()
-      return !r || r.classList.contains('wide') ? g.h : Math.min(parseFloat(r.style.height) * 0.94, g.w * 2.2)
-    }
+    const stageH = (g: PondGeo) => parseFloat(rootOf()?.style.height || String(g.h))
+
 
     // ── state ──
     const n = P.stones.length
@@ -115,6 +114,7 @@ export const circleScene: SceneDef = {
 
     const def = perspectiveCircle(P, {
       label: S.label, prompt: S.prompt, // the three questions are the common line on screen (audit v3 20-4)
+      name: (_k, i) => `${S.voiceLabels[i]} · ${P.stones[i].who}`,
       countOut: true, // "heard 0/4" from the start, at the well's foot (H4)
       stage(el, api) {
         host = el
@@ -122,10 +122,10 @@ export const circleScene: SceneDef = {
         api.onLayout((geo) => layout(geo))
       },
       place(k, _n, geo) {
-        setGeo(geo.w, stageH(geo))
+        setGeo(rootOf()?.clientWidth || geo.w, stageH(geo))
         const [x, y, z] = hang(k)
         proj(x, y - Rw * (cordOf(k) + 0.42), z) // the chime's lowest point
-        return { x: SX, y: SY, s: (F / SZ) * Rw * 0.0066, z: Math.round(1000 - SZ) }
+        return { x: SX, y: SY, s: (F / SZ) * Rw * 0.0066, z: FAR[k] ? 2 : 3 }
       },
       stone: () => s('g'),
       onHear(k) {
@@ -146,10 +146,19 @@ export const circleScene: SceneDef = {
     def.mount(ctx)
     const root = rootOf()!
     root.classList.add('t20c')
+    root.querySelectorAll<HTMLButtonElement>('.p2c-stone').forEach((b) => b.append(h('span', { class: 't20c-choice' }, b.getAttribute('aria-label')!.split(' · ')[0])))
     root.prepend(h('p', { class: 'visually-hidden' }, S.art))
     const card = root.querySelector<HTMLElement>('.p2c-card')!
+    card.tabIndex = 0
+    const readHint = h('span', { class: 't20c-read-hint', hidden: true, 'aria-hidden': 'true' }, `${L.scrollToRead} ↓`)
+    root.append(readHint)
+    const reading = () => { readHint.hidden = card.hidden || card.scrollTop + card.clientHeight >= card.scrollHeight - 4 }
+    const readerSize = new ResizeObserver(reading)
+    readerSize.observe(card)
+    readerSize.observe(card.querySelector('.p2c-body-text')!)
+    card.addEventListener('scroll', reading, { passive: true })
+    ctx.onCleanup(() => readerSize.disconnect())
     const count = root.querySelector<HTMLElement>('.p2c-count-out')!
-    let stageLeft = 0
     // H1, one vermilion focus at a time: the dot on the cord of the next chime not rung yet (left to right)
     const gd = guide(ctx)
     const dot = gd.dot(ropes[0], { dir: [0, -1] })
@@ -163,16 +172,14 @@ export const circleScene: SceneDef = {
     ctx.el.addEventListener('p2:idle', idle)
     ctx.onCleanup(() => ctx.el.removeEventListener('p2:idle', idle))
 
-    /** the words are written on the water (audit v3 20-4: no card beside the frame), over the near half of the well */
+    /** Words rest in the quiet foreground, within the same full-width painting. */
     function hangStrip() {
       if (!sw) return
-      const W = root.clientWidth
-      // the count on the ground at the well's foot, the words in a clear band just under it (no letters on the curb)
-      proj(0, 0, Rw * RO * 1.12)
-      const fx0 = stageLeft + SX, fy = SY + 6
-      Object.assign(count.style, { left: `${fx0.toFixed(1)}px`, top: `${fy.toFixed(1)}px` })
-      const cw = Math.min(wide ? 640 : W - 24, W - 24)
-      Object.assign(card.style, { width: `${cw}px`, maxHeight: '', transform: 'translateX(-50%)', left: `${fx0.toFixed(1)}px`, top: `${(fy + 28).toFixed(1)}px` })
+      const W = root.clientWidth, H = parseFloat(root.style.height)
+      const width = Math.min(wide ? 700 : W, W * (wide ? 0.72 : 1))
+      const top = H * (wide ? 0.69 : 0.54)
+      Object.assign(count.style, { left: '50%', top: `${top}px`, width: `${width}px` })
+      Object.assign(card.style, { width: `${width}px`, maxHeight: `${H - top - 36}px`, transform: 'translateX(-50%)', left: '50%', top: `${top + 30}px` })
     }
 
     /**
@@ -212,15 +219,19 @@ export const circleScene: SceneDef = {
 
     function layout(geo: PondGeo) {
       if (!host) return
-      unstack()
       const stage = host.parentElement!
       dpr = dprOf(low)
-      const W = geo.w, H = stageH(geo)
-      // wide: the stage in the middle of the art (the strip hangs inside it, beside the frame); tall: taller than the
-      // component's, the strip on the right
-      const RWd = root.clientWidth
-      stageLeft = wide ? (RWd - W) / 2 : 0
-      Object.assign(stage.style, { left: `${stageLeft.toFixed(1)}px`, height: `${H.toFixed(1)}px` })
+      const W = root.clientWidth, H = stageH(geo)
+      setGeo(W, H)
+      Object.assign(stage.style, { left: '0px', width: `${W}px`, height: `${H}px` })
+      // The hit rectangles come from the same projection as the painted chimes, not the shared pond's stone sizes.
+      root.querySelectorAll<HTMLElement>('.p2c-stone').forEach((b, k) => {
+        const [x, y, z] = hang(k)
+        proj(x, y, z)
+        const scale = F / SZ, cw = Rw * .62 * scale, cord = Rw * cordOf(k) * scale
+        Object.assign(b.style, { left: `${SX - cw * .72}px`, top: `${SY + cord - cw * .08}px`, width: `${cw * 1.44}px`, height: `${cw * .95}px` })
+      })
+      unstack()
       // the canvases spill past the stage so the ground and the mist have no hard edge
       const padX = Math.min(W * 0.25, 160), padY = Math.min(H * 0.18, 90)
       for (const c of [base, fx, front]) Object.assign(c.style, { left: `${-padX}px`, top: `${-padY}px` })
@@ -230,7 +241,7 @@ export const circleScene: SceneDef = {
       const hz = SY
       back.replaceChildren(
         mist(W * 0.5, hz - H * 0.18, W * 0.75, H * 0.22),
-        moon(wide ? W + padX * 0.45 : W * 0.82, H * (wide ? 0.06 : 0.04), clamp(Rw * 0.2, 12, 26), 2071, true),
+        moon(W * 0.82, H * (wide ? 0.06 : 0.04), clamp(Rw * 0.2, 12, 26), 2071, true),
         range(-padX, W + padX, hz, H * 0.26, 2072, 0.85, 5),
         mist(W * 0.5, hz, W * 0.8, H * 0.07),
         range(-padX, W * 0.45, hz + H * 0.02, H * 0.2, 2073, 0.62, 2),

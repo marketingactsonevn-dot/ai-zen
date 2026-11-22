@@ -1,0 +1,66 @@
+/* The picture and the reading margin are separate surfaces. The landscape reaches the
+   window edges; only type and navigation have an inset. */
+:root[data-garden][data-theme='light'][data-part='2'] {
+  --paper:#eeeee8; --paper-2:#e2e3db; --card:#f8f7ef;
+  --ink:#242e32; --ink-2:#445155; --ink-3:#596565;
+  --mist:#d9dedb; --rock-hi:#ecece4; --rock-mid:#b8beb8; --rock-lo:#838d88;
+}
+:root[data-garden][data-theme='dark'][data-part='2'] {
+  --paper:#151d24; --paper-2:#1c272e; --card:#25323a;
+  --ink:#f1ede1; --ink-2:#d4d7cc; --ink-3:#b1bdb8;
+}
+:root[data-part='2'] .scene.moon-landscape {
+  --dock-depth: var(--scene-nav-space);
+  padding:calc(var(--top) - 8px) 0 var(--dock-depth);
+  isolation:isolate;
+}
+.moon-landscape > .scene-art { min-width:0; flex:1 1 0; isolation:isolate; }
+.moon-landscape > .scene-art::before {
+  content:''; position:absolute; inset:calc(-1 * var(--top)) 0 calc(-1 * var(--dock-depth)); z-index:-1; pointer-events:none;
+  background:linear-gradient(175deg,transparent 30%,color-mix(in srgb,var(--moss-b) 4%,transparent) 75%,transparent);
+}
+/* Painted horizon in three depths, kept behind the existing scene artwork. */
+.moon-landscape { --horizon-x: 80%; --horizon-y: 35%; --horizon-tint: var(--moss); }
+.moon-landscape:is([data-station='19'],[data-station='20'],[data-station='28'],[data-station='29'],[data-station='30']) { --horizon-y: 23%; --horizon-tint: var(--rock-lo); }
+.moon-landscape:is([data-station='23'],[data-station='25'],[data-station='26'],[data-station='27'],[data-station='38']) { --horizon-y: 53%; --horizon-x: 20%; }
+.moon-landscape > .scene-art::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at var(--horizon-x) var(--horizon-y), color-mix(in srgb,var(--horizon-tint) 12%,transparent), transparent 34%),
+    radial-gradient(ellipse at 45% 73%, color-mix(in srgb,var(--ink-2) 5%,transparent), transparent 50%);
+}
+.moon-landscape:is([data-station='21'], [data-station='24'], [data-station='33'], [data-station='35']) > .scene-art::after { content:none; }
+:root[data-part='2'] .moon-landscape .scene-foot > .scene-insight {
+  width:min(100%,44rem); max-height:min(25dvh,15rem); align-self:center; border:0;
+  background:none; padding:8px 2px 2px; overscroll-behavior:contain;
+}
+:root[data-part='2'] .moon-landscape .scene-foot > .scene-insight:has(.insight-more[aria-expanded=true]) { max-height:min(36dvh,22rem); }
+:root[data-part='2'] .moon-landscape .scene-foot .insight-detail { background:transparent; }
+:root[data-part='2'] .moon-landscape .scene-foot .insight-text { padding:0 2px 3px; max-width:82ch; }
+.insight-read-on {
+  align-self:center; margin:0; padding:4px 8px; min-height:32px;
+  background:transparent; border:0; color:var(--ink); cursor:pointer;
+  text-decoration:underline; text-underline-offset:.23em; font:550 .81rem/1.35 var(--sans);
+}
+.insight-read-on[hidden] {display:none;}
+.insight-reader {
+  width:min(36rem,calc(100% - 28px)); max-height:calc(100dvh - 36px);
+  margin:auto; padding:clamp(18px,4vw,38px); border:1px solid var(--line-2);
+  background:var(--paper); color:var(--ink); overscroll-behavior:contain;
+}
+.insight-reader::backdrop { background:#121c20a8; }
+.insight-reader-bar { display:flex; align-items:center; justify-content:space-between; gap:18px; color:var(--ink-2); font:500 .83rem/1.4 var(--sans); }
+.insight-reader-close { min-width:44px; min-height:44px; border:0; padding:4px; text-decoration:underline; text-underline-offset:.22em; background:transparent; color:var(--ink); font:inherit; }
+.insight-reader-lead {margin:.7em 0 0; font:400 clamp(1.15rem,2vw,1.6rem)/1.55 var(--serif);}
+.insight-reader-detail {margin:.9em 0 0; font:400 1rem/1.6 var(--serif);}
+@media(max-width:720px) {
+  :root[data-part='2'] .moon-landscape .scene-foot > .scene-insight { max-height:min(23dvh,12rem); }
+}
+@media (max-width:390px) and (max-height:660px) {
+  :root[data-part='2'] .moon-landscape .scene-foot > .scene-insight { max-height:min(32dvh,13.25rem); }
+  .moon-landscape .scene-foot:has(.insight-read-on:not([hidden])) { row-gap:3px; }
+}
+@media(max-height:500px) and (min-width:721px) {
+  :root[data-part='2'] .scene.moon-landscape {padding-top:42px;}
+  :root[data-part='2'] .moon-landscape .scene-foot > .scene-insight { max-height:22dvh; padding-block:2px; }
+}

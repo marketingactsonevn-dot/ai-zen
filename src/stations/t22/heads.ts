@@ -416,6 +416,7 @@ type Raft = { x: number; z: number; w: number; d: number; a: number }
 export function headsScene(ctx: SceneCtx) {
   const N = K.heads.length
   const on = K.heads.map(() => false)
+  let active = -1
   let done = false
   let view: HeadsView | null = null
   const stableH = stableHeight(ctx, [K.insight])
@@ -500,10 +501,10 @@ export function headsScene(ctx: SceneCtx) {
 
   // ── shared state → whichever view is up (3D, or the painted fallback)
   function toggle(i: number) {
-    if (done && on[i]) return // all four lit: they stay lit while the eye goes down to the water
-    on[i] = !on[i]
-    ctx.chime(on[i] ? 'tap' : 'soft')
-    view?.set(i, on[i])
+    active = i
+    on[i] = true
+    ctx.chime('tap')
+    on.forEach((lit, j) => view?.set(j, lit))
     const hd = K.heads[i]
     live.textContent = on[i] ? `${hd.name}: ${hd.relation}` : ''
     if (!live.hasAttribute('aria-live')) live.setAttribute('aria-live', 'polite')
@@ -532,7 +533,23 @@ export function headsScene(ctx: SceneCtx) {
     ctx.insight(K.insight, [K.detail, K.detail2, K.headsNote])
   }
   // H7: left alone with every lantern lit, the camera sinks to the water itself
-  const sink = () => void (done && !shown && kit?.fly(T, yaw0 + (tall ? 0.05 : 0.1), lowP - 0.06, ctx.reduced ? 0 : 2.4))
+  let viewCheck = 0
+  ctx.onCleanup(() => cancelAnimationFrame(viewCheck))
+  const atWater = () => {
+    const cam = kit?.stage?.camera
+    if (!cam || !done || shown) return
+    const dx = cam.position.x - T[0], dy = cam.position.y - T[1], dz = cam.position.z - T[2]
+    if (Math.asin(dy / Math.hypot(dx, dy, dz)) < lowP + (tall ? 0.13 : 0)) show()
+  }
+  let wantsLowView = false
+  const sink = () => {
+    if (!done || shown) return
+    wantsLowView = true
+    if (!kit) return
+    // A reduced-motion flight renders once. Its frame callback sees the old camera,
+    // so check the settled view as well as the frames during an animated flight.
+    void kit.fly(T, yaw0 + (tall ? 0.05 : 0.1), lowP - 0.06, ctx.reduced ? 0 : 2.4).then(atWater)
+  }
   ctx.el.addEventListener('p2:idle', sink)
   ctx.onCleanup(() => ctx.el.removeEventListener('p2:idle', sink))
 
@@ -585,13 +602,16 @@ export function headsScene(ctx: SceneCtx) {
     if (!k?.stage) return
     kit = k
     // every lit lantern lit before the stage was up (keys): the eye goes down now
-    if (done && !shown) arrow()
+    if (done && !shown) {
+      arrow()
+      if (wantsLowView) sink()
+    }
     // the eye is down at the water (its height over the target, as an angle): the four tiers part → the insight
-    const cam = k.stage.camera
     k.onFrame(() => {
+      // The stage positions its camera after frame observers; read it after that update.
       if (!done || shown) return
-      const dx = cam.position.x - T[0], dy = cam.position.y - T[1], dz = cam.position.z - T[2]
-      if (Math.asin(dy / Math.hypot(dx, dy, dz)) < lowP + (tall ? 0.13 : 0)) show()
+      cancelAnimationFrame(viewCheck)
+      viewCheck = requestAnimationFrame(atWater)
     })
     const st = k.stage
     const px = () => void (flyU.uPx.value = (st.height * st.renderer.getPixelRatio()) / (2 * Math.tan((st.camera.fov * Math.PI) / 360)))
@@ -1030,8 +1050,9 @@ export function headsScene(ctx: SceneCtx) {
 
     const apply = (i: number) => {
       const hs = heads[i]
-      lamps[i].g.lamp?.set(0.1 + 0.9 * hs.k)
-      hs.u.uK.value = hs.cu.uK.value = hs.k
+      const emphasis = hs.k * (i === active ? 1 : 0.22)
+      lamps[i].g.lamp?.set(0.1 + 0.9 * emphasis)
+      hs.u.uK.value = hs.cu.uK.value = emphasis
       hs.arcs.visible = hs.light.visible = hs.k > 0.001
       if (hs.mirror) hs.mirror.visible = hs.arcs.visible
       glowAll()
@@ -1041,7 +1062,7 @@ export function headsScene(ctx: SceneCtx) {
         const hs = heads[i]
         hs.want = lit ? 1 : 0
         lamps[i].btn.setAttribute('aria-pressed', String(lit))
-        lamps[i].tag.classList.toggle('on', lit)
+        lamps[i].tag.classList.toggle('on', lit && i === active)
         // the first lantern lit says once what a lantern stands for
         if (lit && !decoded) (decoded = true), lamps[i].tag.classList.add('first')
         if (lit && !lamps[i].w) (lamps[i].w = lamps[i].tag.offsetWidth), (lamps[i].h = lamps[i].tag.offsetHeight)
@@ -1123,7 +1144,7 @@ export function headsScene(ctx: SceneCtx) {
       const unit = Math.abs(P(0, 1, 0)[1] - P(0, 0, 0)[1])
       K.heads.forEach((_, i) => {
         if (!on[i]) return
-        for (const arc of linkPaths(i)) kids.push(s('path', { class: `g8h-fb-arc h${i}`, d: path(arc.getPoints(24).map((q) => P(q.x, q.y, q.z))) }))
+        for (const arc of linkPaths(i)) kids.push(s('path', { class: `g8h-fb-arc h${i}`, style: `opacity:${i === active ? 1 : 0.22}`, d: path(arc.getPoints(24).map((q) => P(q.x, q.y, q.z))) }))
       })
       lampAt.forEach(([x, z], i) => {
         const [lx2, ly2] = P(x, BASE * 0.9, z)

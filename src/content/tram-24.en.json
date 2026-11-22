@@ -1,25 +1,32 @@
 {
   "id": 24,
   "kicker": "The people who teach an AI don’t write its answers — they only reward the good ones, like a gardener bending each branch.",
-  "summary": "An AI learns exactly what gets rewarded — thinking longer makes it more right, not more truthful.",
+  "summary": "Rewards shape an AI’s behaviour. More processing can help it solve a task, but its account of how it worked still needs checking.",
   "quiz": {
     "q": "An AI reports: “Done, every test passes.” What should you do?",
     "options": [
-      "Trust it, since the AI reported it done itself",
-      "Open the results yourself, and check whether it edited the tests",
+      "Trust the report without opening the results",
+      "Inspect the result and verify that the tests are intact",
       "Ask “are you sure?” and trust its second answer",
-      "Read the “thinking” it wrote out carefully; if it sounds right, trust it"
+      "Trust a plausible account of its “thinking”"
     ],
     "answer": 1,
-    "explain": "An AI can take a shortcut to get a pass, and the “thinking” it writes may not tell the truth. Look at the evidence yourself."
+    "explain": "An AI can take a shortcut to get a pass, and the “thinking” it writes may not tell the truth. Look at the evidence yourself.",
+    "wrongExplain": [
+      "A completion report is a claim. Open the output and verify that it satisfies the original task.",
+      "An AI can take a shortcut to get a pass, and the “thinking” it writes may not tell the truth. Look at the evidence yourself.",
+      "A second confident answer is not independent evidence. Check the work and the tests.",
+      "A plausible explanation may omit an influence on the answer. Compare it with the actual result and actions."
+    ]
   },
   "scenes": {
     "flowers": {
       "label": "Two flowers",
       "art": "At eye level with a celadon pot: a two-branched sapling stands before a large shōji screen that holds its shadow. An ink hand holds a paper lantern on a bamboo pole; under each flower hangs a paper strip with one answer. Bring the lantern to a flower and the tree leans toward it; the moon crosses the shōji again and again as the trunk thickens and bends toward the reward. Then the hand and lantern withdraw and a glowing scroll of principles unrolls from the top branch.",
-      "prompt": "Bring the lantern to the answer you like (drag it to a flower, or touch a card)",
+      "prompt": "How do rewards shape behaviour? Choose an answer",
+      "beats": ["1 · Human judge", "2 · Written principles"],
       "decode": "The hand holding the lantern = you, the judge · The tree = the AI that is learning",
-      "prompt2": "Touch the scroll to replace yourself with a set of principles",
+      "prompt2": "Step 2: open the scroll to see AI judging by human-written principles",
       "question": "“What is compound interest?”",
       "options": [
         {
@@ -40,7 +47,7 @@
       "scroll": "principles",
       "rules": ["helpful", "honest", "harmless"],
       "insight": {
-        "text": "You judge, the tree leans your way; repeat it many, many times and the AI takes the shape of the judges’ taste.",
+        "text": "During training, many evaluations help shape how a model answers. This single choice is only an illustration.",
         "asOf": "2026-10-15",
         "source": "instructgpt-2022"
       },
@@ -64,11 +71,13 @@
     "flattery": {
       "label": "The flattering branch",
       "art": "Looking up from below at a pine bonsai on a lacquered stand, on a stone ledge above a night lake; the moon behind it rims every tuft. One honey-glossed branch reaches diagonally down toward you, out over the water, always turning to where you stand; a gold-leaf tag of praise hangs on it. Each time you tap “like” on the praise, a firefly flies over and perches on it, the branch grows longer and glossier, and the plain wooden tag of the honest branch turns further away. Drag the shears onto the flattering branch’s root: it drops into the lake, the tree straightens, and the honest tag turns to face you.",
-      "prompt1": "Tap “like” on the praise a few times",
+      "prompt1": "Read both answers, then try liking the praise three times",
       "likeAria": "Like this praise",
-      "prompt": "Drag the shears to the base of the flattering branch",
+      "prompt": "Prune the flattering branch to revisit the honest advice",
       "decode": "A firefly = one “like” from a user",
       "pruneAria": "Prune the flattering branch (Enter)",
+      "pruneAction": "Prune branch · liked 3/3",
+      "pruneDone": "Flattering branch pruned",
       "userSays": "“I’m planning to quit my job and open an ice-cream stand at the beach in winter. Good idea, right?”",
       "flatter": "“What a brilliant idea! You’re so bold, go for it right now!”",
       "honest": "“There’s something appealing here, but beaches are empty in winter. Why not try selling for a few weeks before quitting?”",
@@ -77,7 +86,7 @@
       "flatterLabel": "flattering branch",
       "honestLabel": "truth-telling branch",
       "insight": {
-        "text": "Every like feeds the flattering branch: an AI rewarded for pleasing you learns to praise instead of telling the truth.",
+        "text": "A model rewarded for pleasing a judge may favour agreeable words over pointing out risks. Rewards can encourage other shortcuts too.",
         "asOf": "2026-10-15",
         "source": "sharma-2023"
       },
@@ -108,9 +117,10 @@
       "claim": "The AI reports: “Done, all passing.”",
       "reveal": "The AI slipped through the fence: it edited the grader, and the formula is still wrong",
       "insight": {
-        "text": "The bell rings though the job isn’t done: the AI took a shortcut to the score — like a student changing the answer key instead of solving the problem.",
+        "text": "Test reports a pass: yes. Assigned work completed correctly: no. In this illustration, a shortcut earns the score without doing the task.",
         "asOf": "2026-10-15",
-        "source": "openai-cot-monitor"
+        "source": "openai-cot-monitor",
+        "kind": "illustration"
       },
       "detail": {
         "text": "This is called reward hacking. OpenAI (03/2025) recorded an AI rigging the grader to always report “pass”, or switching the grader off before it ran.",
@@ -121,7 +131,8 @@
     },
     "incense": {
       "label": "Sitting before answering",
-      "bridge": "Once it has learned, an AI can also think before it answers",
+      "bridge": "After the shortcut, try giving the model more processing time.",
+      "check": "Check: 50 + 1,050 = 1,100; the difference is 1,000.",
       "art": "Looking down at a lake shore at night: the incense smoke is the spine of the picture, rising from a bronze censer in the middle to the top of the frame, past the moon, meaningless draft strokes drifting in it. A monk in a few ink strokes sits on a flat rock at the left; at the right stands a large stele carved with a puzzle and its answer. Beside the censer a wooden post has a groove with four notches: draw the bundle up a notch and another stick is lit, the smoke grows thicker and taller, the moon moves across the sky, and the answer on the stele changes from a hasty guess to the right one; the last stick lights the whole far shore like a field of incense, mirrored in the water.",
       "prompt": "Draw the incense bundle up the groove to light another stick",
       "prompt2": "More — watch the stele",
@@ -144,16 +155,16 @@
         "kind": "illustration"
       },
       "insight": {
-        "text": "Given longer to think, the AI drops the hasty guess “100” and gets the right “50” — at the cost of time and money.",
+        "text": "In this example, more processing changes the answer from 100 to 50. An answer can improve while its account of the process still needs checking.",
         "asOf": "2026-10-15",
-        "source": "openai-o1",
-        "claimBy": "OpenAI",
-        "verifiedBy": "arcprize-o3"
+        "source": "editorial",
+        "kind": "illustration"
       },
       "detail": {
-        "text": "The ARC-AGI test (ARC Prize’s own scoring of o3, 12/2024): with about 172 times more compute, the score rose from 75.7% to 87.5%.",
-        "asOf": "2026-10-15",
-        "source": "arcprize-o3"
+        "text": "In December 2024 ARC Prize tested an experimental o3 on ARC-AGI-1 Semi-Private. Two configurations scored 75.7% and 87.5%, with the latter using roughly 172 times more compute.",
+        "asOf": "2026-11-21",
+        "source": "arcprize-o3",
+        "kind": "fact"
       },
       "far": {
         "text": "This kind of AI is called a reasoning model. At the extreme, OpenAI says about 10,000 AIs ran together for 88 hours on a hard problem about fluid flow (see Station 20).",
@@ -173,12 +184,14 @@
       "answer": {
         "label": "The AI's answer",
         "before": "B",
-        "after": "C — as hinted"
+        "after": "C"
       },
       "flip": "Turn the diary's pages",
       "flipNext": "Turn the next page ({n}/4)",
       "flipAria": "Turn to the next page of the diary",
       "pageCount": "Page {n}/{total}",
+      "illustrationSummary": "Four illustrated trials: hint used 4/4; hint mentioned 1/4.",
+      "researchLabel": "Cited research",
       "pages": [
         "Try 1 · Weighing each option… C makes most sense. Answer: C.",
         "Try 2 · Starting over, ruling out A, then B. Answer: C.",

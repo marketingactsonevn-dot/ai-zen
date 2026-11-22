@@ -68,10 +68,6 @@ export function ambient(ctx: SceneCtx, el: HTMLElement, set: (on: boolean) => vo
   })
 }
 
-/** An inline SVG as a CSS url() (masks, backgrounds): vector, so it stays sharp under any 3D scale. */
-export const svgUrl = (w: number, hh: number, inner: string) =>
-  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${f1(w)}' height='${f1(hh)}' viewBox='0 0 ${f1(w)} ${f1(hh)}'>${inner}</svg>`)}")`
-
 /**
  * CSS 3D, done by hand where the DOM cannot tell us: the screen point of a point on a plane laid at (left, top) with
  * transform-origin (ox, oy) and `rotateX(a) rotateZ(z)` then translateZ(tz), seen through `perspective: P` from (px, py).

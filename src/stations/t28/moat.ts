@@ -154,7 +154,7 @@ export function moatScene(ctx: SceneCtx) {
   const wake = s('path', { class: 't28m-arrow' })
   const bridges = Array.from({ length: CUTS }, () => s('g', { class: 't28m-br' }, s('path', { class: 't28m-br-refl' }), s('path', { class: 't28m-br-post' }), s('path', { class: 't28m-br-deck' }), s('path', { class: 't28m-br-rail' })))
   rig.append(wake, ...bridges)
-  const cuts = bridges.map((_, k) => h('button', { class: 't28m-cut', type: 'button', 'aria-label': fill(G.cutAria, { n: k + 1 }) }))
+  const cuts = bridges.map((_, k) => h('button', { class: 't28m-cut', type: 'button', 'aria-label': `${fill(G.cutAria, { n: k + 1 })}: ${G.bridgeTasks[k]}` }))
   const house = h('div', { class: 't28m-house', role: 'button', tabindex: '0', 'aria-label': G.houseAria }, houseArt())
   const root = h('div', { class: 't28m', role: 'group', 'aria-label': G.art }, stage, ...boats, ...tags, cudaSub, rig, house, ...cuts)
   ctx.art.append(root)
@@ -214,7 +214,7 @@ export function moatScene(ctx: SceneCtx) {
     count?.set(left)
     drawBridges()
     const [x, y] = piers[k]
-    const word = h('span', { class: 't28m-rewrite', 'aria-hidden': 'true', style: `left:${f1(x)}px;top:${f1(y - V.deck - 8)}px` }, G.rewrite)
+    const word = h('span', { class: 't28m-rewrite', 'aria-hidden': 'true', style: `left:${f1(x)}px;top:${f1(y - V.deck - 8)}px` }, G.bridgeTasks[k])
     root.append(word)
     const t = window.setTimeout(() => word.remove(), ctx.reduced ? 1200 : 1600)
     ctx.onCleanup(() => clearTimeout(t))

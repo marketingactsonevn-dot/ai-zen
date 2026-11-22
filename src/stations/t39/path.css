@@ -8,8 +8,8 @@
   --t39p-road: color-mix(in srgb, var(--step-lo) 70%, var(--umbra));
   --t39p-road-far: color-mix(in srgb, var(--lantern) 25%, var(--step-mid));
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: calc(-1 * var(--top));
   bottom: -24px;
   overflow: hidden;

@@ -1,0 +1,199 @@
+/* The garden is the navigable world. Only the walking marks are interactive;
+   low foreground contrast keeps names legible over the printed terrain. */
+.garden.walk {
+  --walk-ink:#23271d; --walk-muted:#42483a; --walk-paper:#f4f1df; --walk-accent:#923d2a; --walk-line:#4f593f;
+  position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  background:var(--paper);
+}
+:root[data-part='2'] .garden.walk { --walk-ink:#1f2734; --walk-muted:#35404e; --walk-paper:#e6e9e6; --walk-line:#435465; }
+:root[data-theme='dark'] .garden.walk { --walk-ink:#fff3d7; --walk-muted:#e5dec9; --walk-paper:#2b372c; --walk-accent:#ffb69b; --walk-line:#c9c8a8; }
+:root[data-theme='dark'][data-part='2'] .garden.walk { --walk-ink:#fff1d5; --walk-muted:#e3dfd8; --walk-paper:#283449; --walk-line:#d4d0ba; }
+.walk-canvas { position:relative; isolation:isolate; height:100%; min-height:590px; overflow:hidden; color:var(--walk-ink); }
+.walk-canvas > .garden-scenery { overflow:hidden; }
+.walk .walk-heading {
+  position:absolute; z-index:2; inset:calc(var(--top) + clamp(22px,5.6vh,88px)) auto auto clamp(24px,5.3vw,106px);
+  display:block; width:auto; max-width:min(57%,960px); padding:0; margin:0;
+  color:var(--walk-ink); background:none; border:0; border-radius:0; box-shadow:none; pointer-events:none;
+}
+.walk-kicker { margin:0 0 11px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; font:500 clamp(.75rem,1.12vw,.95rem)/1.4 var(--sans); color:var(--walk-muted); }
+.walk-kicker .icon { color:var(--walk-accent); }
+.walk-kicker svg { height:19px; width:19px; }
+.walk-kicker i { width:clamp(18px,2.5vw,48px); height:1px; background:currentColor; opacity:.62; }
+.walk-heading h1 { margin:0; font:400 clamp(2.6rem,5.1vw,5.9rem)/1.13 var(--serif); letter-spacing:-.055em; overflow-wrap:anywhere; }
+.walk-deck { margin:12px 0 0; max-width:53ch; color:var(--walk-muted); font:400 clamp(.85rem,1.15vw,1.05rem)/1.55 var(--sans); }
+.walk-tools { position:absolute; z-index:3; right:clamp(16px,4.5vw,80px); top:calc(var(--top) + clamp(10px,2.4vh,38px)); display:flex; align-items:center; gap:22px; }
+.walk :is(.garden-browse,.garden-resource-open,.walk-resume) {
+  display:inline-flex; align-items:center; justify-content:start; gap:7px; min-height:44px; min-width:44px;
+  color:var(--walk-ink); background:none; border:0; border-radius:0; padding:0 2px; text-decoration:none;
+  font:500 .82rem/1.4 var(--sans); text-align:start;
+}
+.walk .garden-browse::before { content:''; width:15px; height:10px; border-block:1.5px solid; background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat; }
+.walk .garden-resource-open .icon svg { width:18px; }
+.walk .walk-resume > span:not(.icon) { font-variant-numeric:tabular-nums; color:var(--walk-accent); }
+.walk-trail { position:absolute; pointer-events:none; inset:0; width:100%; height:100%; max-width:none; z-index:1; overflow:visible; }
+.walk-trail path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.walk-trail-bed { stroke:var(--walk-paper); stroke-width:clamp(13px,1.5vw,24px); opacity:.52; }
+.walk-trail-edge { stroke:var(--walk-line); stroke-width:clamp(11px,1.28vw,21px); opacity:.14; }
+.walk-trail-mark { stroke:var(--walk-line); stroke-width:1.3px; opacity:.68; stroke-dasharray:1.6 8; }
+.walk-stops { position:absolute; inset:0; z-index:2; pointer-events:none; }
+.walk-waypoint { position:absolute; width:var(--stop-w,160px); transform:translateX(-50%); pointer-events:none; text-align:center; }
+.garden.walk .walk-waypoint .walk-station {
+  --stone:var(--walk-paper); color:var(--walk-ink); position:relative; top:auto; left:auto; display:flex; flex-direction:column; align-items:center;
+  margin:0; width:100%; height:auto; min-height:47px; padding:12px 0 1px; gap:2px;
+  border:0; border-radius:0; background:none; box-shadow:none; transform:none; text-decoration:none; pointer-events:auto; transition:color .16s;
+}
+.walk .walk-station::before,.walk .walk-station::after { content:none; }
+.walk-stop-no { display:inline-flex; align-items:center; justify-content:center; gap:3px; color:var(--walk-muted); font:500 clamp(.69rem,.88vw,.85rem)/1.2 var(--sans); font-variant-numeric:tabular-nums; }
+.walk-stop-no i { color:var(--walk-accent); font-style:normal; }
+.walk-station strong { font:500 clamp(.96rem,1.52vw,1.66rem)/1.3 var(--serif); letter-spacing:-.028em; text-wrap:balance; }
+.walk-station strong,.walk-stop-no,.walk-gate strong,.walk-gate small {
+  text-shadow:0 0 3px var(--walk-paper),0 0 7px var(--walk-paper),0 1px 14px var(--walk-paper);
+}
+.walk-marker {
+  position:absolute; left:50%; bottom:calc(100% - 5px); width:clamp(27px,2.5vw,44px); height:auto;
+  translate:-50% 0; overflow:visible; color:var(--walk-line); pointer-events:all;
+}
+.walk-marker-shadow {fill:var(--walk-ink); opacity:.22;}
+.walk-marker-body,.walk-sign-body {
+  stroke:var(--walk-ink); stroke-width:1.15; stroke-linejoin:round;
+  fill:color-mix(in srgb,var(--walk-line) 49%,var(--walk-paper));
+}
+.walk-marker-cut {fill:none; stroke:var(--walk-ink); stroke-width:.91; stroke-linejoin:round; stroke-linecap:round; opacity:.83;}
+.walk-marker-light {fill:color-mix(in srgb,var(--walk-paper) 80%,#eabf6e);}
+.walk-waypoint[data-next] .walk-marker-light {fill:var(--walk-accent);}
+:root[data-part='2'] .walk-marker-body {fill:color-mix(in srgb,var(--walk-ink) 24%,var(--walk-line));}
+:root[data-theme='dark'][data-part='2'] .walk-marker-body {stroke:#d6cfb9; fill:#44516a;}
+:root[data-theme='dark'] .walk-marker-light {fill:#dfb774;}
+.walk-waypoint:is(:hover,:focus-within) .walk-marker-light {fill:#ffd37c; filter:drop-shadow(0 0 3px #e4a552);}
+.walk-waypoint:is(:hover,:focus-within) .walk-marker-body {stroke:var(--walk-accent);}
+.walk-step {fill:var(--walk-accent); opacity:0; animation:walk-step .8s ease-out var(--delay) both;}
+@keyframes walk-step {0% {opacity:0;} 15%,50% {opacity:.84;} 100% {opacity:0;}}
+.walk-info {
+  pointer-events:auto; display:inline-grid; place-items:center; width:44px; height:44px; margin-top:-1px; padding:0;
+  background:none; color:var(--walk-muted); border:0; opacity:0; transition:opacity .12s;
+}
+.walk-info span { display:grid; place-items:center; width:17px; height:17px; border-radius:50%; border:1px solid currentColor; background:color-mix(in srgb,var(--walk-paper) 65%,transparent); font:italic 500 12px/1 Georgia,serif; }
+.walk-waypoint:is(:hover,:focus-within) .walk-info,.walk-info[aria-expanded='true'] { opacity:1; }
+@media (hover:none) { .walk-info { opacity:1; } }
+.walk-gate {
+  z-index:2; position:absolute; width:clamp(95px,13vw,220px); transform:translate(-50%,0);
+  display:grid; justify-items:center; align-content:start; grid-template-columns:1fr; padding:0; min-height:44px;
+  border:0; background:none; color:var(--walk-ink); text-align:center;
+}
+.walk-signpost {
+  position:absolute; left:50%; bottom:calc(100% - 5px); translate:-50% 0; width:clamp(29px,2.8vw,49px); height:auto;
+  overflow:visible; pointer-events:all;
+}
+.walk-sign-body {fill:color-mix(in srgb,var(--walk-paper) 59%,#a87549);}
+.walk-gate small {margin:12px 0 2px; color:var(--walk-muted); font:400 .71rem/1.3 var(--sans);}
+.walk-gate strong { font:500 clamp(.9rem,1.13vw,1.14rem)/1.35 var(--serif); text-wrap:balance; }
+.walk-gate .icon {display:none;}
+.walk-gate .icon svg { width:12px; }
+.walk-footer {
+  position:absolute; z-index:3; inset:auto 0 0; display:flex; align-items:end; gap:clamp(24px,4vw,84px);
+  padding:20px clamp(24px,5.3vw,106px) max(16px,env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,color-mix(in srgb,var(--walk-paper) 65%,transparent) 100%);
+}
+.walk-regions { flex:1; display:flex; align-items:stretch; min-width:0; }
+.walk-region {
+  flex:1; min-width:0; position:relative; display:flex; flex-direction:column; gap:5px; align-items:start; justify-content:start;
+  padding:6px 10px 5px 0; min-height:48px; border:0; background:none; color:var(--walk-muted); text-align:start;
+}
+.walk-region::before { content:''; position:absolute; left:32px; right:7px; top:14px; height:1px; background:var(--walk-line); opacity:.29; }
+.walk-region-no { font:500 .7rem/1.45 var(--sans); font-variant-numeric:tabular-nums; }
+.walk-region-name { font:400 clamp(.76rem,1.0vw,1.02rem)/1.34 var(--serif); text-wrap:balance; }
+.walk-region[aria-current] { color:var(--walk-ink); }
+.walk-region[aria-current] .walk-region-no { text-decoration:underline; text-decoration-color:var(--walk-accent); text-underline-offset:4px; text-decoration-thickness:2px; }
+.walk-region[aria-current] .walk-region-name { font-weight:500; }
+.walk-links { display:grid; gap:1px; justify-items:end; flex:none; }
+.walk :is(.walk-region,.walk-gate,.walk-resume,.garden-browse,.garden-resource-open):hover, .garden.walk .walk-waypoint .walk-station:hover { color:var(--walk-accent); }
+.walk .walk-links .bridge {
+  position:static; display:inline-flex; align-items:center; justify-content:end; flex-direction:row; width:auto; min-height:44px; padding:0;
+  gap:7px; color:var(--walk-ink); transform:none;
+}
+.walk .bridge-art { width:40px; height:23px; }
+.walk .bridge .bridge-label { position:static; padding:0; order:0; font:500 .80rem/1.4 var(--sans); }
+.walk-tip {
+  z-index:70; position:fixed; pointer-events:none; width:max-content; max-width:min(310px,calc(100% - 16px));
+  padding:13px 16px; color:var(--ink); background:var(--card); border:1px solid var(--line-2); border-radius:4px;
+  box-shadow:var(--shadow-2); text-align:left; font:400 .83rem/1.55 var(--sans);
+}
+.walk-tip strong,.walk-tip small { display:block; }
+.walk-tip strong { margin:.2em 0; font:500 1.05rem/1.45 var(--serif); }
+.walk-tip p { margin:0; }
+.walk-tip small { color:var(--ink-2); }
+.walk-prereq { margin-top:6px; padding-top:5px; border-top:1px solid var(--line); }
+/* Draw just the brief response to a touch. The landscape itself stays still. */
+.walk-touch {position:absolute; z-index:2; width:0; height:0; pointer-events:none; animation:garden-touch-life 1.4s linear both;}
+@keyframes garden-touch-life {0%,73% {opacity:1;} 100% {opacity:0;}}
+.walk-water-ring {position:absolute; width:62px; height:19px; margin:-9px -31px; border:1px solid var(--walk-line); border-radius:50%; animation:garden-water 1.05s ease-out both;}
+.walk-water-ring.second {animation-delay:.16s;}
+@keyframes garden-water {from {transform:scale(.15);opacity:.74;} to {transform:scale(1.7);opacity:0;}}
+.walk-koi,.walk-air {position:absolute; width:61px; height:30px; margin:-15px -30px; overflow:visible;}
+.walk-koi {animation:garden-koi 1.32s cubic-bezier(.28,.58,.64,1) both;}
+.walk-koi-ink {fill:color-mix(in srgb,var(--walk-line) 90%,var(--walk-paper));}
+.walk-koi-patch {fill:#c98663;}
+.walk-koi-eye {fill:var(--walk-ink);}
+.walk-koi-fin {fill:none;stroke:var(--walk-paper);stroke-width:.75;opacity:.7;}
+@keyframes garden-koi {
+  0% {opacity:0;transform:translateX(calc(-24px * var(--face))) translateY(8px) scaleX(var(--face)) rotate(14deg);}
+  25% {opacity:.73;}
+  68% {opacity:.75;transform:translateX(calc(19px * var(--face))) translateY(-4px) scaleX(var(--face)) rotate(-12deg);}
+  100% {opacity:0;transform:translateX(calc(49px * var(--face))) translateY(-10px) scaleX(var(--face)) rotate(2deg);}
+}
+.walk-sand-arc {position:absolute; width:82px; height:32px; margin:-16px -41px; fill:none; stroke:var(--walk-line); stroke-width:1.1; stroke-linecap:round; stroke-dasharray:110; animation:garden-rake .95s ease-out both;}
+@keyframes garden-rake {from {stroke-dashoffset:110;opacity:0;} 25% {opacity:.83;} 90%,100% {stroke-dashoffset:0;opacity:.54;}}
+.walk-air {width:69px; height:42px; fill:var(--walk-line); animation:garden-air 1.35s ease-out both;}
+:root[data-part='2'] .walk-air {fill:#cf9f4f;}
+:root[data-part='2'][data-theme='dark'] .walk-air {fill:#efd38b;}
+@keyframes garden-air {
+  0% {transform:translate(-12px,9px) scale(.61);opacity:0;}
+  19% {opacity:.86;}
+  100% {transform:translate(47px,-29px) scale(.80);opacity:0;}
+}
+.walk .intro {position:fixed;}
+@media (min-width:740px) and (max-height:680px) {
+  .walk-canvas {min-height:max(490px,100%);}
+  .walk .walk-heading {top:calc(var(--top) + 15px);}
+  .walk-heading h1 {font-size:clamp(2rem,4.4vw,3.7rem);}
+  .walk-footer {padding-top:8px;padding-bottom:8px;}
+  .walk-links {display:flex;gap:12px;}
+}
+@media (max-width:739px) {
+  .walk-canvas {min-height:max(740px,100%);}
+  .walk-canvas[data-stops='5'] {min-height:max(870px,100%);}
+  .walk .walk-heading {inset:calc(var(--top) + 45px) 20px auto;max-width:none;}
+  .walk-heading h1 {font-size:clamp(2.15rem,8.5vw,4.0rem);}
+  .walk-kicker {margin-bottom:5px;gap:8px;font-size:.75rem;}
+  .walk-kicker svg {width:15px;height:15px;}
+  .walk-deck {margin-top:7px;max-width:42ch;font-size:.82rem;}
+  .walk-tools {top:calc(var(--top) + 1px);right:16px;gap:16px;}
+  .walk-tools :is(.garden-browse,.garden-resource-open) {font-size:.73rem;}
+  .walk-footer {display:block;padding:8px 16px max(4px,env(safe-area-inset-bottom));}
+  .walk-regions {gap:0;}
+  .walk-region {min-height:42px;padding:10px 0 7px;align-items:center;justify-content:center;}
+  .walk-region::before {left:calc(50% + 12px);right:calc(-50% + 12px);top:50%;}
+  .walk-region:last-child::before {content:none;}
+  .walk-region-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .walk-region-no {font-size:.8rem;}
+  .walk-links {display:flex;align-items:center;justify-content:center;gap:22px;border-top:1px solid color-mix(in srgb,var(--walk-line) 24%,transparent);}
+  .walk-resume,.walk .bridge .bridge-label {font-size:.73rem;}
+  .walk .bridge-art {width:29px; height:20px;}
+  .walk-station strong {font-size:clamp(.9rem,3.65vw,1.15rem);line-height:1.26;}
+  .walk-waypoint .walk-info {height:44px;}
+  .walk-gate {width:38%;}
+}
+.garden :is(.garden-index,.garden-resource-sheet) { border-radius: 6px; padding: clamp(18px,3.2vw,42px); color: var(--ink); background: var(--paper); }
+.garden .garden-index-head h2 { font: 400 clamp(1.5rem,3vw,2.4rem)/1.2 var(--serif); }
+.garden .garden-search { border-radius: 0; border-width: 0 0 1px; background: none; padding: 9px 2px; }
+.garden .garden-index-group h3 { color: var(--moss); }
+.garden .garden-index-item { border-radius: 0; }
+.garden .garden-resource-sheet {
+  width: min(26rem,calc(100vw - 26px)); max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  border: 1px solid var(--line-2); box-shadow: var(--shadow-2); overflow-y: auto; overscroll-behavior: contain;
+}
+.garden .garden-resource-sheet[open] { display: flex; flex-direction: column; }
+.garden .garden-resource-sheet::backdrop { background: rgba(12,17,26,.6); }
+.garden .garden-resource-sheet .garden-extras { position: static; display: grid; gap: 0; }
+.garden .garden-resource-sheet .gx { min-height: 48px; justify-content: start; padding: 4px 2px; gap: 14px; font: 400 1.05rem/1.3 var(--serif); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; backdrop-filter: none; }
+.garden .garden-resource-sheet .garden-note { position: static; margin-top: 20px; font-size: .82rem; line-height: 1.55; color: var(--ink-2); }

@@ -57,13 +57,15 @@ export function lanternScene(ctx: SceneCtx) {
   }
   const sky = layer('sky'), far = layer('far'), river = layer('river'), fore = layer('fore')
   const pivotBtn = h('button', { class: 'g8l2-hit', type: 'button', 'aria-label': K.pivotAria, onClick: tap })
+  const sentenceEnd = h('span', null, K.endings[end].word)
+  const sentence = h('p', { class: 'g8l2-sentence' }, ...K.words.flatMap((word, i) => [i === K.pivot ? h('button', { type: 'button', onClick: tap, 'aria-label': K.pivotAria }, word) : h('span', null, word), ' ']), sentenceEnd)
   const eddyBtn = h('button', { class: 'g8l2-hit eddy', type: 'button' })
   const read = h('p', { class: 'g8l2-read', 'data-off': '' })
   const note = h('div', { class: 'g8l2-note', 'data-off': '' })
   // the reading rides with the river, written on its open water; the illustration mark sits up in a corner of the sky
   const says = h('div', { class: 'g8l2-says' }, read)
   river.el.append(pivotBtn, eddyBtn)
-  const root = h('div', { class: `g8l2${still ? '' : ' moving'}` }, h('p', { class: 'visually-hidden' }, K.art), sky.el, far.el, river.el, fore.el, says, note)
+  const root = h('div', { class: `g8l2${still ? '' : ' moving'}` }, h('p', { class: 'visually-hidden' }, K.art), sky.el, far.el, river.el, fore.el, says, note, sentence)
   ctx.art.append(root)
   ctx.prompt(K.prompt)
   const lanG = s('g'), threads = s('g', { class: 'g8l2-threads' }), reflG = s('g')
@@ -519,6 +521,7 @@ export function lanternScene(ctx: SceneCtx) {
 
   function setRead() {
     const e = K.endings[end]
+    sentenceEnd.textContent = e.word
     read.replaceChildren(h('span', null, e.read), h('span', { class: 'visually-hidden' }, ` · ${fill(K.threadAria, { word: words()[e.points] })}`))
     delete read.dataset.off
   }

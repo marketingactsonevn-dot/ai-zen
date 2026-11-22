@@ -344,7 +344,12 @@ export function mountSpace(ctx: SceneCtx) {
       ptMat.needsUpdate = sandMat.needsUpdate = lineMat.needsUpdate = true
       stage.render()
     }
-    const offPrefs = onPrefs(applyTheme)
+    let renderedTheme = prefs.theme
+    const offPrefs = onPrefs(() => {
+      if (renderedTheme === prefs.theme) return
+      renderedTheme = prefs.theme
+      applyTheme()
+    })
     applyTheme()
 
     // ── camera framing: keep the whole space in view in any aspect; tall screens get the upright layout
@@ -378,6 +383,7 @@ export function mountSpace(ctx: SceneCtx) {
         near0 = Math.max(2.4, 0.95 / (tanY * aspect))
       }
       uScale.value = (hh * stage.renderer.getPixelRatio()) / (2 * tanY)
+      ptMat.uniforms.uMax.value = 30 * stage.renderer.getPixelRatio()
     }
     stage.onResize(onSize)
 

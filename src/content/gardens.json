@@ -1,7 +1,17 @@
 {
   "parts": [
-    { "id": 1, "name": "Phần 1 · Vườn Ngày", "tagline": "Hiểu AI để dùng AI đúng cách", "route": "#/vuon" },
-    { "id": 2, "name": "Phần 2 · Vườn Trăng", "tagline": "Hiểu sâu bên trong, thấy rộng bên ngoài, tự tay làm được", "route": "#/vuon-trang" }
+    {
+      "id": 1,
+      "name": "Phần 1 · Vườn Ngày",
+      "tagline": "Hiểu AI để dùng AI đúng cách",
+      "route": "#/vuon"
+    },
+    {
+      "id": 2,
+      "name": "Phần 2 · Vườn Trăng",
+      "tagline": "Hiểu cách AI hoạt động, đọc tin có căn cứ và bắt đầu thực hành",
+      "route": "#/vuon-trang"
+    }
   ],
   "gardens": [
     {
@@ -11,9 +21,21 @@
       "tagline": "AI là gì, từ đâu tới, đang đi về đâu",
       "motif": "sand",
       "stations": [
-        { "id": 1, "title": "AI là gì?", "teaser": "Cùng một việc, bốn cách máy tính làm" },
-        { "id": 2, "title": "Cây gia phả AI", "teaser": "Các nhánh AI và ví dụ quen thuộc" },
-        { "id": 3, "title": "Lịch sử & lộ trình tương lai", "teaser": "Từ 1950 tới màn sương phía trước" }
+        {
+          "id": 1,
+          "title": "AI là gì?",
+          "teaser": "Cùng một việc, bốn cách máy tính làm"
+        },
+        {
+          "id": 2,
+          "title": "Cây gia phả AI",
+          "teaser": "Các nhánh AI và ví dụ quen thuộc"
+        },
+        {
+          "id": 3,
+          "title": "Lịch sử & lộ trình tương lai",
+          "teaser": "Từ 1950 tới màn sương phía trước"
+        }
       ]
     },
     {
@@ -23,9 +45,21 @@
       "tagline": "Bên trong một chatbot khi bạn gõ câu hỏi",
       "motif": "brush",
       "stations": [
-        { "id": 4, "title": "Token", "teaser": "Câu chữ vỡ thành những viên đá" },
-        { "id": 5, "title": "Hành trình một câu hỏi", "teaser": "Từ token tới chữ tiếp theo" },
-        { "id": 6, "title": "AI “tư duy” thế nào", "teaser": "Huấn luyện, giấy nháp, bịa và tra cứu" }
+        {
+          "id": 4,
+          "title": "Token",
+          "teaser": "Câu chữ vỡ thành những viên đá"
+        },
+        {
+          "id": 5,
+          "title": "Hành trình một câu hỏi",
+          "teaser": "Từ token tới chữ tiếp theo"
+        },
+        {
+          "id": 6,
+          "title": "AI “tư duy” thế nào",
+          "teaser": "Huấn luyện, giấy nháp, bịa và tra cứu"
+        }
       ]
     },
     {
@@ -35,11 +69,31 @@
       "tagline": "Ảnh, video, 3D, âm thanh — và giao việc cho đúng AI",
       "motif": "mist",
       "stations": [
-        { "id": 7, "title": "AI tạo ảnh hoạt động thế nào", "teaser": "Sương mù tan dần thành hình" },
-        { "id": 8, "title": "AI tạo video hoạt động thế nào", "teaser": "Khử nhiễu cả một khối khung hình" },
-        { "id": 9, "title": "AI tạo 3D hoạt động thế nào", "teaser": "Từ một tấm ảnh tới mô hình xoay được" },
-        { "id": 10, "title": "Âm thanh, giọng nói, nhạc", "teaser": "Giọng đọc, nhân bản giọng, sáng tác nhạc" },
-        { "id": 11, "title": "Phòng giao việc", "teaser": "AI nào giỏi việc gì" }
+        {
+          "id": 7,
+          "title": "AI tạo ảnh hoạt động thế nào",
+          "teaser": "Sương mù tan dần thành hình"
+        },
+        {
+          "id": 8,
+          "title": "AI tạo video hoạt động thế nào",
+          "teaser": "Khử nhiễu cả một khối khung hình"
+        },
+        {
+          "id": 9,
+          "title": "AI tạo 3D hoạt động thế nào",
+          "teaser": "Từ một tấm ảnh tới mô hình xoay được"
+        },
+        {
+          "id": 10,
+          "title": "Âm thanh, giọng nói, nhạc",
+          "teaser": "Giọng đọc, nhân bản giọng, sáng tác nhạc"
+        },
+        {
+          "id": 11,
+          "title": "Phòng giao việc",
+          "teaser": "AI nào giỏi việc gì"
+        }
       ]
     },
     {
@@ -49,8 +103,16 @@
       "tagline": "Viết prompt như giao việc cho người mới",
       "motif": "blocks",
       "stations": [
-        { "id": 12, "title": "Công thức prompt chung", "teaser": "Xếp đá thành một yêu cầu rõ ràng" },
-        { "id": 13, "title": "Prompt theo từng loại AI", "teaser": "Chữ, ảnh, video, 3D, agent" }
+        {
+          "id": 12,
+          "title": "Công thức prompt chung",
+          "teaser": "Xếp đá thành một yêu cầu rõ ràng"
+        },
+        {
+          "id": 13,
+          "title": "Prompt theo từng loại AI",
+          "teaser": "Chữ, ảnh, video, 3D, agent"
+        }
       ]
     },
     {
@@ -60,9 +122,21 @@
       "tagline": "Bộ não có tay chân",
       "motif": "lantern",
       "stations": [
-        { "id": 14, "title": "Agent là gì", "teaser": "Gắn tay chân cho bộ não" },
-        { "id": 15, "title": "Các loại agent & mức tự chủ", "teaser": "Từ trả lời tới tự đặt mục tiêu" },
-        { "id": 16, "title": "MCP, Skills, Plugins, A2A, Hooks", "teaser": "Ổ cắm chuẩn chung cho AI" }
+        {
+          "id": 14,
+          "title": "Agent là gì",
+          "teaser": "Gắn tay chân cho bộ não"
+        },
+        {
+          "id": 15,
+          "title": "Các loại agent & mức tự chủ",
+          "teaser": "Từ trả lời tới tự đặt mục tiêu"
+        },
+        {
+          "id": 16,
+          "title": "MCP, Skills, Plugins, A2A, Hooks",
+          "teaser": "Ổ cắm chuẩn chung cho AI"
+        }
       ]
     },
     {
@@ -72,92 +146,228 @@
       "tagline": "Các công ty AI, và cái giá thật của mỗi câu hỏi",
       "motif": "dusk",
       "stations": [
-        { "id": 17, "title": "Bản đồ các công ty AI", "teaser": "Mỗi công ty là một hòn đảo đá" },
-        { "id": 18, "title": "Tác động: hiểu để dùng đúng", "teaser": "Điện, nước, tư duy — và thói quen tốt" }
+        {
+          "id": 17,
+          "title": "Bản đồ các công ty AI",
+          "teaser": "Mỗi công ty là một hòn đảo đá"
+        },
+        {
+          "id": 18,
+          "title": "Tác động: hiểu để dùng đúng",
+          "teaser": "Điện, nước, tư duy — và thói quen tốt"
+        }
       ]
     },
     {
       "id": 7,
       "part": 2,
       "name": "Đỉnh núi tin tức",
-      "tagline": "Những cột mốc có thật của năm 2026, và cách đọc tin AI không bị cuốn theo",
+      "tagline": "Các cột mốc AI năm 2026 và cách phân biệt kết quả đã kiểm chứng với tuyên bố của nhà phát triển",
       "motif": "dusk",
       "stations": [
-        { "id": 19, "title": "Đỉnh núi 2026", "teaser": "Ai đang dẫn đầu, và cách đọc một bản tin AI", "kind": "news" },
-        { "id": 20, "title": "AI làm toán", "teaser": "Từ thi Olympic tới bài toán triệu đô", "kind": "news" },
-        { "id": 21, "title": "Robot chạy marathon", "teaser": "AI ra khỏi màn hình", "kind": "news" }
+        {
+          "id": 19,
+          "title": "Đỉnh núi 2026",
+          "teaser": "So sánh các mô hình và kiểm tra những tuyên bố về năng lực AI",
+          "kind": "news"
+        },
+        {
+          "id": 20,
+          "title": "AI làm toán",
+          "teaser": "AI tìm lời giải như thế nào, và ai kiểm tra lời giải đó?",
+          "kind": "news"
+        },
+        {
+          "id": 21,
+          "title": "Robot chạy marathon",
+          "teaser": "Phân biệt robot tự chủ, robot điều khiển từ xa và kỹ năng thao tác",
+          "kind": "news"
+        }
       ]
     },
     {
       "id": 8,
       "part": 2,
       "name": "Mở nắp hộp đen",
-      "tagline": "Nhìn vào bên trong một mô hình đang nghĩ",
+      "tagline": "Tìm hiểu cách mô hình xử lý thông tin và những gì nhà nghiên cứu có thể quan sát bên trong",
       "motif": "brush",
       "stations": [
-        { "id": 22, "title": "AI nhìn chữ nào khi đọc", "teaser": "AI “nhìn” chữ nào khi đọc", "kind": "concept", "prereq": [4, 5] },
-        { "id": 23, "title": "Nhìn vào bên trong AI", "teaser": "Nhà nghiên cứu đã soi được gì trong ‘bộ não’ số", "kind": "concept" },
-        { "id": 24, "title": "Học & nghĩ", "teaser": "Phần thưởng, suy luận, tật nịnh", "kind": "concept" }
+        {
+          "id": 22,
+          "title": "AI chú ý đến chữ nào khi đọc?",
+          "teaser": "Từ cơ chế attention đến cách thông tin đi qua các lớp xử lý",
+          "kind": "concept",
+          "prereq": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": 23,
+          "title": "Nhìn vào bên trong AI",
+          "teaser": "Các phương pháp tìm hiểu cơ chế của mô hình và giới hạn của chúng",
+          "kind": "concept"
+        },
+        {
+          "id": 24,
+          "title": "AI học và suy luận như thế nào?",
+          "teaser": "Phần thưởng ảnh hưởng ra sao đến suy luận và xu hướng chiều ý người dùng?",
+          "kind": "concept"
+        }
       ]
     },
     {
       "id": 9,
       "part": 2,
       "name": "Mặt hồ lặng",
-      "tagline": "AI có cảm xúc không? Câu trả lời trung thực phức tạp hơn “có” hoặc “không”",
+      "tagline": "Phân biệt lời nói, trạng thái bên trong và trải nghiệm chủ quan khi bàn về cảm xúc của AI",
       "motif": "mist",
       "stations": [
-        { "id": 25, "title": "AI có cảm xúc không?", "teaser": "Mặt nước, dòng chảy và đáy sâu trong sương", "kind": "concept" },
-        { "id": 26, "title": "Ý thức & phúc lợi AI", "teaser": "Các lý thuyết ý thức, và luật “không bạo hành AI”", "kind": "news" },
-        { "id": 27, "title": "Con người gắn bó với AI", "teaser": "Ta thấy mặt người trong đá — và trong chatbot", "kind": "concept" }
+        {
+          "id": 25,
+          "title": "AI có cảm xúc không?",
+          "teaser": "Những gì có thể quan sát được và những điều vẫn chưa có câu trả lời",
+          "kind": "concept"
+        },
+        {
+          "id": 26,
+          "title": "Ý thức và phúc lợi AI",
+          "teaser": "Các cách tiếp cận ý thức và chính sách đối xử với mô hình",
+          "kind": "news"
+        },
+        {
+          "id": 27,
+          "title": "Con người gắn bó với AI",
+          "teaser": "Vì sao chatbot tạo cảm giác gần gũi, và cách giữ thói quen sử dụng phù hợp",
+          "kind": "concept"
+        }
       ]
     },
     {
       "id": 10,
       "part": 2,
       "name": "Mạch ngầm dưới vườn",
-      "tagline": "Dưới mỗi câu trả lời là chip, bộ nhớ, điện và tiền",
+      "tagline": "Tìm hiểu hạ tầng, chi phí và quyền tiếp cận đứng sau các hệ thống AI",
       "motif": "blocks",
       "stations": [
-        { "id": 28, "title": "NVIDIA và cái xẻng", "teaser": "Ai bán xẻng trong cơn sốt vàng AI", "kind": "news", "prereq": [18] },
-        { "id": 29, "title": "Cơn khát bộ nhớ", "teaser": "Vì sao AI làm điện thoại của bạn đắt hơn", "kind": "news" },
-        { "id": 30, "title": "Mở hay đóng", "teaser": "Ai giữ chìa khoá, và luật lệ cho AI", "kind": "concept" }
+        {
+          "id": 28,
+          "title": "NVIDIA và hạ tầng AI",
+          "teaser": "Vai trò của chip, phần mềm và các nhà cung cấp trong ngành AI",
+          "kind": "news",
+          "prereq": [
+            18
+          ]
+        },
+        {
+          "id": 29,
+          "title": "Cơn khát bộ nhớ",
+          "teaser": "Nhu cầu bộ nhớ cho AI có thể ảnh hưởng thế nào đến thị trường thiết bị?",
+          "kind": "news"
+        },
+        {
+          "id": 30,
+          "title": "Mô hình mở và mô hình đóng",
+          "teaser": "Phân biệt quyền truy cập, quyền sử dụng và những giới hạn pháp lý",
+          "kind": "concept"
+        }
       ]
     },
     {
       "id": 11,
       "part": 2,
       "name": "Vườn mở",
-      "tagline": "Nơi tải model, nơi chia sẻ mã, và cách chạy AI ngay trên máy mình",
+      "tagline": "Tìm nguồn tải đáng tin cậy và học cách chạy mô hình hoặc agent trên thiết bị của bạn",
       "motif": "lantern",
       "stations": [
-        { "id": 31, "title": "Hugging Face & GitHub", "teaser": "Thư viện chung của thế giới AI", "kind": "practice" },
-        { "id": 32, "title": "AI chạy trên máy mình", "teaser": "Riêng tư, chạy offline — máy cần đủ mạnh", "kind": "practice", "prereq": [31] },
-        { "id": 33, "title": "Agent tự chạy trên máy bạn", "teaser": "Người giữ vườn thường trực, và giữ đúng chìa", "kind": "practice", "prereq": [14, 16] }
+        {
+          "id": 31,
+          "title": "Hugging Face và GitHub",
+          "teaser": "Đọc thông tin mô hình, giấy phép và kho mã trước khi tải",
+          "kind": "practice"
+        },
+        {
+          "id": 32,
+          "title": "Chạy AI trên máy của bạn",
+          "teaser": "Chọn mô hình phù hợp với bộ nhớ và nhu cầu sử dụng",
+          "kind": "practice",
+          "prereq": [
+            31
+          ]
+        },
+        {
+          "id": 33,
+          "title": "Agent tự chạy trên máy bạn",
+          "teaser": "Giao việc, cấp quyền và kiểm soát các hành động tự động",
+          "kind": "practice",
+          "prereq": [
+            14,
+            16
+          ]
+        }
       ]
     },
     {
       "id": 12,
       "part": 2,
       "name": "Xưởng dưới trăng",
-      "tagline": "Từ hiểu sang làm: nền tảng, quy trình, và tự tay code",
+      "tagline": "Chọn công cụ, xây dựng quy trình và từng bước làm một sản phẩm với AI",
       "motif": "sand",
       "stations": [
-        { "id": 34, "title": "Nền tảng sáng tạo", "teaser": "Chọn đúng công cụ cho đúng việc", "kind": "practice", "prereq": [7, 8, 11] },
-        { "id": 35, "title": "Skills, quy trình & workflow", "teaser": "Biến việc lặp lại thành nếp", "kind": "practice", "prereq": [12, 16] },
-        { "id": 36, "title": "Tự code game bằng AI", "teaser": "Từ bản vẽ tới hồ koi chơi được", "kind": "practice" }
+        {
+          "id": 34,
+          "title": "Nền tảng sáng tạo AI",
+          "teaser": "Chọn công cụ tạo ảnh, video và kiểm tra kết quả trước khi đăng",
+          "kind": "practice",
+          "prereq": [
+            7,
+            8,
+            11
+          ]
+        },
+        {
+          "id": 35,
+          "title": "Skills và quy trình làm việc",
+          "teaser": "Lưu lại cách làm hiệu quả để AI có thể áp dụng cho những lần sau",
+          "kind": "practice",
+          "prereq": [
+            12,
+            16
+          ]
+        },
+        {
+          "id": 36,
+          "title": "Tự làm game bằng AI",
+          "teaser": "Viết yêu cầu, tạo bản chạy thử và kiểm tra từng tính năng",
+          "kind": "practice"
+        }
       ]
     },
     {
       "id": 13,
       "part": 2,
       "name": "Ngã rẽ dưới trăng",
-      "tagline": "Tương lai đi đâu — và bạn bắt đầu từ đâu",
+      "tagline": "Nhìn rõ những điều còn bất định và chọn việc phù hợp để bắt đầu",
       "motif": "mist",
       "stations": [
-        { "id": 37, "title": "An toàn AI: để AI làm đúng ý người", "teaser": "Đúng chữ chưa chắc đúng ý", "kind": "concept" },
-        { "id": 38, "title": "AGI, tương lai & nghề", "teaser": "Trong sương có nhiều ngả", "kind": "concept" },
-        { "id": 39, "title": "Khu vườn của riêng bạn", "teaser": "Bộ đồ nghề và lộ trình 30 ngày", "kind": "practice" }
+        {
+          "id": 37,
+          "title": "An toàn AI: để AI làm đúng ý người",
+          "teaser": "Vì sao đạt chỉ tiêu chưa chắc đã đáp ứng đúng mục đích?",
+          "kind": "concept"
+        },
+        {
+          "id": 38,
+          "title": "AGI, tương lai và nghề nghiệp",
+          "teaser": "Phân biệt định nghĩa, dữ kiện và dự đoán về tác động của AI",
+          "kind": "concept"
+        },
+        {
+          "id": 39,
+          "title": "Kế hoạch học AI của bạn",
+          "teaser": "Chọn công cụ và xây dựng lộ trình thực hành trong bốn tuần",
+          "kind": "practice"
+        }
       ]
     }
   ]

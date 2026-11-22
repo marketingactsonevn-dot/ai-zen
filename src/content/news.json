@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-10-15",
+  "asOf": "2026-11-21",
   "items": [
     {
       "id": "n-2026-04-glasswing",
       "date": "2026-04-07",
-      "title": "Claude Mythos Preview: đỉnh núi có rào",
-      "what": "Anthropic công bố Claude Mythos Preview cùng dự án Glasswing, chỉ trao cho 12 đối tác khởi đầu và hơn 40 tổ chức giữ phần mềm quan trọng để tìm và vá lỗ hổng.",
-      "why": "Một phòng lab lớn nói thẳng: mô hình này giỏi tấn công mạng tới mức chưa nên phát hành rộng. Con số “hàng nghìn lỗ hổng” là hãng tự nêu; ngày 07/05/2026, Mozilla báo Firefox 150 vá 271 lỗi do nó tìm ra.",
+      "title": "Anthropic giới hạn quyền dùng Claude Mythos Preview",
+      "what": "Anthropic công bố Claude Mythos Preview cùng dự án Glasswing. Theo thông báo, quyền truy cập ban đầu dành cho 12 đối tác và hơn 40 tổ chức duy trì phần mềm quan trọng, nhằm hỗ trợ tìm và vá lỗ hổng.",
+      "why": "Anthropic cho rằng khả năng tìm và khai thác lỗi của mô hình đủ mạnh để cần hạn chế phát hành. Tuyên bố tìm ra hàng nghìn lỗ hổng là số liệu do hãng nêu; ngày 07/05/2026, Mozilla công bố Firefox 150 đã vá 271 lỗi do mô hình tìm thấy. Hai thông tin có phạm vi và bên công bố khác nhau.",
       "kind": "fact",
       "source": "anthropic-glasswing",
       "claimBy": "Anthropic",
@@ -18,9 +18,9 @@
     {
       "id": "n-2026-04-deepseek-v4",
       "date": "2026-04-24",
-      "title": "DeepSeek V4 Preview mở trọng số",
-      "what": "DeepSeek công bố bản xem trước hai mô hình rất lớn, V4-Pro và V4-Flash, và cho mọi người tải toàn bộ mô hình về (mở trọng số, trên Hugging Face).",
-      "why": "Một mô hình rất lớn mà ai cũng tải về, chạy thử, kiểm tra được: đỉnh núi không chỉ thuộc về các hãng giữ kín mô hình.",
+      "title": "DeepSeek công bố V4 Preview với trọng số tải về được",
+      "what": "DeepSeek phát hành bản xem trước V4-Pro và V4-Flash, đồng thời công khai trọng số của hai mô hình lớn này trên Hugging Face để người dùng có thể tải về.",
+      "why": "Mở trọng số cho phép các bên khác tự chạy và kiểm tra mô hình trong phạm vi giấy phép, nếu có đủ cấu hình. Nó không đồng nghĩa toàn bộ dữ liệu huấn luyện được công khai hoặc mọi máy cá nhân đều chạy được.",
       "kind": "fact",
       "source": "deepseek-v4",
       "claimBy": "DeepSeek",
@@ -32,9 +32,9 @@
     {
       "id": "n-2026-07-gemini-3-6-flash",
       "date": "2026-07-21",
-      "title": "Google ra Gemini 3.6 Flash",
-      "what": "Google ra Gemini 3.6 Flash, bản nhanh và rẻ. Google nói nó viết ra ít chữ hơn bản trước khoảng 17% cho cùng một việc.",
-      "why": "Cuộc đua không chỉ ở mô hình lớn nhất: bản nhanh, rẻ, tiết kiệm token mới là thứ nhiều người dùng mỗi ngày.",
+      "title": "Google giới thiệu Gemini 3.6 Flash",
+      "what": "Google giới thiệu Gemini 3.6 Flash với mục tiêu đáp ứng nhanh và giảm chi phí. Hãng cho biết mô hình tạo ít token hơn bản trước khoảng 17% khi làm cùng một công việc.",
+      "why": "Token là đơn vị văn bản mô hình xử lý. Dùng ít token hơn có thể giúp giảm chi phí hoặc thời gian, nhưng con số tiết kiệm cần được đọc cùng loại công việc và điều kiện đo của nhà cung cấp.",
       "kind": "fact",
       "source": "gemini-3-6-flash",
       "claimBy": "Google",
@@ -45,9 +45,9 @@
     {
       "id": "n-2026-09-gpt-6-astra",
       "date": "2026-09-03",
-      "title": "OpenAI ra GPT-6 Astra, mở dần từng nhóm",
-      "what": "OpenAI ra GPT-6 Astra, trước hết cho nhóm khách hàng chọn lọc rồi mới mở rộng. Theo tài liệu kỹ thuật của hãng (system card), đây là mô hình đầu tiên của OpenAI bị xếp mức nguy hiểm cao nhất (“Critical”) về tấn công mạng.",
-      "why": "Thêm một phòng lab chọn phát hành có kiểm soát vì lo năng lực tấn công mạng — một xu hướng của năm 2026.",
+      "title": "OpenAI phát hành GPT-6 Astra theo từng nhóm truy cập",
+      "what": "Theo bản tin được dẫn, OpenAI giới thiệu GPT-6 Astra cho nhóm khách hàng chọn lọc trước khi mở rộng. Tài liệu an toàn của hãng xếp mô hình ở mức “Critical” về năng lực tấn công mạng, lần đầu tiên đối với một mô hình OpenAI.",
+      "why": "Đây là một ví dụ về phát hành từng giai đoạn vì lo ngại năng lực có thể bị lạm dụng. Mức phân loại được nêu thuộc hệ thống đánh giá của nhà cung cấp; nó cần được đọc cùng tài liệu giải thích tiêu chí.",
       "kind": "fact",
       "source": "constellation-gpt6",
       "claimBy": "OpenAI",
@@ -59,9 +59,9 @@
     {
       "id": "n-2026-09-opus-5-5",
       "date": "2026-09-22",
-      "title": "Anthropic ra Claude Opus 5.5, rồi Sonnet 5.5",
-      "what": "Anthropic ra Claude Opus 5.5 ngày 22/09 và Sonnet 5.5 ngày 28/09/2026. Hãng nói Opus 5.5 rẻ hơn Opus 5 khoảng 40% với việc thông thường.",
-      "why": "Ví dụ để tập đọc tin: “rẻ hơn 40%” là hãng tự đo ở cài đặt mặc định — nên chờ người dùng và bên ngoài kiểm lại.",
+      "title": "Claude Opus 5.5 ngày 22/09 và Sonnet 5.5 ngày 28/09",
+      "what": "Anthropic ra mắt Claude Opus 5.5 ngày 22/09 và Sonnet 5.5 ngày 28/09/2026. Theo phép đo của hãng, chi phí dùng Opus 5.5 cho công việc thông thường thấp hơn Opus 5 khoảng 40%.",
+      "why": "Con số giảm 40% dựa trên cách đo và cài đặt mặc định của Anthropic. Khi lựa chọn công cụ, cần kiểm tra kết quả trên công việc của mình và đối chiếu đánh giá từ bên ngoài, thay vì xem đây là mức tiết kiệm cố định cho mọi yêu cầu.",
       "kind": "fact",
       "source": "anthropic-opus-5-5",
       "claimBy": "Anthropic",
@@ -72,9 +72,9 @@
     {
       "id": "n-2026-09-navier-stokes",
       "date": "2026-09-08",
-      "title": "OpenAI công bố chứng minh Navier–Stokes",
-      "what": "OpenAI nói khoảng 10.000 agent chạy trên một mô hình nội bộ đã chứng minh dòng chảy Navier–Stokes có thể “nổ”, kèm bản Lean. Nhóm Buckmaster–Alpöge công bố kết quả gần kề sớm hơn khoảng 12 giờ.",
-      "why": "Nếu đứng vững, đây là lời giải một Bài toán Thiên niên kỷ (giải 1 triệu USD). Viện Clay chỉ xét sau khi bài được đăng và qua ít nhất hai năm.",
+      "title": "OpenAI công bố tuyên bố chứng minh về Navier–Stokes",
+      "what": "OpenAI cho biết khoảng 10.000 agent dùng một mô hình nội bộ đã tạo chứng minh về hiện tượng “nổ” của nghiệm phương trình Navier–Stokes, kèm bản biểu diễn bằng Lean để kiểm tra. Nhóm Buckmaster–Alpöge công bố kết quả gần kề sớm hơn khoảng 12 giờ.",
+      "why": "Nếu kết quả được giới nghiên cứu xác nhận, nó liên quan tới lời giải một Bài toán Thiên niên kỷ có giải thưởng một triệu USD. Việc công bố chưa đồng nghĩa đã được trao giải: Viện Clay chỉ xem xét sau khi bài được đăng và trải qua ít nhất hai năm.",
       "kind": "fact",
       "source": "quanta-ns",
       "claimBy": "OpenAI",
@@ -85,9 +85,9 @@
     {
       "id": "n-2026-10-openai-math",
       "date": "2026-10-06",
-      "title": "OpenAI đăng 722 bản thảo toán",
-      "what": "OpenAI đăng lên GitHub 722 bản thảo, gom thành 372 nhóm kết quả, từ khoảng 4.000 bài toán nghiên cứu mà một mô hình chưa phát hành đã thử; nhiều bài kèm chứng minh Lean.",
-      "why": "Hãng cảnh báo có bài còn lỗi và kết quả đang ở các mức kiểm khác nhau. Nhóm cố vấn ở Viện IAS nói việc cố vấn không phải là bảo chứng.",
+      "title": "OpenAI chia sẻ 722 bản thảo nghiên cứu toán",
+      "what": "OpenAI đăng 722 bản thảo lên GitHub, xếp thành 372 nhóm kết quả, từ khoảng 4.000 bài toán nghiên cứu mà một mô hình chưa phát hành đã thử giải. Nhiều bản thảo kèm chứng minh được viết bằng Lean.",
+      "why": "Các bản thảo chưa ở cùng mức độ kiểm chứng, và OpenAI cảnh báo một số bài còn lỗi. Nhóm cố vấn thuộc IAS cũng nói rõ rằng tham gia cố vấn không có nghĩa bảo đảm mọi kết quả đều đúng.",
       "kind": "fact",
       "source": "aa-openai-math",
       "claimBy": "OpenAI",
@@ -98,9 +98,9 @@
     {
       "id": "n-2026-04-robot-half-marathon",
       "date": "2026-04-19",
-      "title": "Robot chạy bán marathon nhanh hơn kỷ lục người",
-      "what": "Ở Bắc Kinh, robot tự định hướng của Honor về nhất 21 km trong 50:26; năm trước robot thắng mất 2:40:42. Kỷ lục bán marathon nam của người là 57:20.",
-      "why": "Một cột mốc của AI ngoài màn hình — nhưng chỉ hơn 40% đội cho robot tự tìm đường, số còn lại điều khiển từ xa.",
+      "title": "Robot Honor chạy 21 km trong 50 phút 26 giây",
+      "what": "Tại Bắc Kinh, robot tự định hướng của Honor hoàn thành cuộc đua 21 km trong 50:26. Robot thắng năm trước mất 2:40:42; kỷ lục bán marathon nam của con người được dùng để đối chiếu trong bản tin là 57:20.",
+      "why": "Thời gian chạy cho thấy tiến bộ ở một nhiệm vụ vận động cụ thể, không chứng minh robot tự chủ trong mọi hoàn cảnh. Theo bản tin, hơn 40% đội dùng chế độ tự định hướng; các đội còn lại điều khiển robot từ xa.",
       "kind": "fact",
       "source": "chinadaily-robot",
       "tags": [
@@ -110,9 +110,9 @@
     {
       "id": "n-2024-11-ai-welfare-report",
       "date": "2024-11-04",
-      "title": "Lời kêu gọi “coi trọng phúc lợi AI”",
-      "what": "Mười tác giả, trong đó có triết gia David Chalmers, cho rằng có khả năng thực tế một số AI sắp tới có ý thức hoặc tự chủ mạnh.",
-      "why": "Họ đề nghị các công ty AI bắt đầu đánh giá và chuẩn bị chính sách ngay, dù chưa ai chắc chắn.",
+      "title": "Nhóm nghiên cứu đề nghị chuẩn bị cho phúc lợi AI",
+      "what": "Mười tác giả, trong đó có triết gia David Chalmers, lập luận rằng một số AI trong tương lai gần có thể có ý thức hoặc mức tự chủ đáng kể.",
+      "why": "Nhóm đề nghị các công ty bắt đầu đánh giá khả năng này và chuẩn bị chính sách ứng xử. Đây là lập luận thận trọng trước điều chưa chắc chắn, không phải xác nhận rằng AI hiện tại đã có cảm giác hoặc biết chịu tổn hại.",
       "kind": "opinion",
       "source": "long-sebo-2024",
       "tags": [
@@ -123,9 +123,9 @@
     {
       "id": "n-2025-04-model-welfare",
       "date": "2025-04-24",
-      "title": "Anthropic mở chương trình phúc lợi mô hình",
-      "what": "Anthropic bắt đầu nghiên cứu xem AI có đáng được quan tâm về đạo đức không, và nói rõ chưa có đồng thuận khoa học.",
-      "why": "Câu hỏi “AI có đáng được đối xử tử tế?” bước từ sách triết học vào phòng nghiên cứu của một công ty AI.",
+      "title": "Anthropic bắt đầu chương trình nghiên cứu phúc lợi mô hình",
+      "what": "Anthropic công bố hướng nghiên cứu xem mô hình AI có thể đáng được quan tâm về mặt đạo đức hay không. Công ty nhấn mạnh vấn đề này chưa có đồng thuận khoa học.",
+      "why": "Việc thành lập chương trình cho thấy câu hỏi về phúc lợi AI đã được một công ty đưa vào nghiên cứu chính thức. Sự tồn tại của chương trình không tự chứng minh AI có ý thức.",
       "kind": "fact",
       "source": "anthropic-welfare-2025",
       "tags": [
@@ -135,9 +135,9 @@
     {
       "id": "n-2025-08-end-chat",
       "date": "2025-08-15",
-      "title": "Claude được quyền kết thúc cuộc trò chuyện lạm dụng",
-      "what": "Claude Opus 4 và 4.1 có thể kết thúc cuộc trò chuyện lạm dụng kéo dài, như cách cuối cùng sau nhiều lần chuyển hướng.",
-      "why": "Anthropic gọi đây là một biện pháp phòng xa ít tốn kém cho phúc lợi mô hình; người dùng vẫn mở được cuộc trò chuyện mới.",
+      "title": "Claude có thể kết thúc một số cuộc chat lạm dụng kéo dài",
+      "what": "Anthropic cho phép Claude Opus 4 và 4.1 kết thúc một số cuộc trò chuyện lạm dụng kéo dài, sau khi nhiều lần chuyển hướng không hiệu quả. Công ty mô tả đây là biện pháp cuối cùng.",
+      "why": "Anthropic coi đây là một biện pháp phòng ngừa có chi phí thấp trong nghiên cứu phúc lợi mô hình. Người dùng vẫn có thể mở cuộc trò chuyện mới; việc kết thúc một chat không phải kết luận rằng mô hình đã cảm thấy bị tổn hại.",
       "kind": "fact",
       "source": "anthropic-end-chat-2025",
       "tags": [
@@ -147,9 +147,9 @@
     {
       "id": "n-2025-08-scai-essay",
       "date": "2025-08-19",
-      "title": "Suleyman: AI “trông như có ý thức” là mối lo",
-      "what": "CEO Microsoft AI Mustafa Suleyman viết rằng nghiên cứu phúc lợi AI là quá sớm và nguy hiểm, và AI nên phục vụ người, không đóng vai người.",
-      "why": "Một tiếng nói lớn trong ngành phản đối hướng đi của Anthropic: tranh luận này chưa ngã ngũ.",
+      "title": "Mustafa Suleyman phản đối nhân cách hoá AI",
+      "what": "Mustafa Suleyman, CEO Microsoft AI, cho rằng nghiên cứu phúc lợi AI lúc này là quá sớm và có thể gây hại. Ông đề nghị xây AI để phục vụ con người, thay vì mô tả nó như một con người.",
+      "why": "Đây là một quan điểm phản biện trong ngành, đối lập với cách tiếp cận thận trọng của Anthropic. Cần phân biệt lập luận của tác giả với một kết luận khoa học đã được thống nhất.",
       "kind": "opinion",
       "source": "suleyman-2025",
       "tags": [
@@ -160,9 +160,9 @@
     {
       "id": "n-2025-10-introspection",
       "date": "2025-10-29",
-      "title": "Dấu hiệu AI “tự nhìn vào trong”",
-      "what": "Anthropic cấy một khái niệm vào bên trong Claude rồi hỏi nó; Opus 4.1 nhận ra khoảng 20% số lần ở độ đậm vừa phải.",
-      "why": "Một dấu hiệu nhỏ, thiếu ổn định, của khả năng tự nhận ra trạng thái bên trong — chưa nói gì về ý thức.",
+      "title": "Anthropic nghiên cứu AI nhận ra tín hiệu bên trong",
+      "what": "Anthropic chèn một khái niệm vào hoạt động bên trong Claude rồi hỏi mô hình có nhận ra điều khác thường không. Theo kết quả hãng công bố, Opus 4.1 nhận ra tín hiệu trong khoảng 20% số lần thử ở cường độ phù hợp.",
+      "why": "Kết quả gợi ra một khả năng tự nhận biết còn thiếu ổn định trong điều kiện thí nghiệm. Nó chưa đủ để kết luận mô hình có ý thức hoặc trải nghiệm chủ quan.",
       "kind": "fact",
       "source": "anthropic-introspection-2025",
       "claimBy": "Anthropic",
@@ -173,9 +173,9 @@
     {
       "id": "n-2026-04-emotion-concepts",
       "date": "2026-04-02",
-      "title": "171 khái niệm cảm xúc bên trong Claude",
-      "what": "Anthropic tìm thấy biểu diễn của 171 khái niệm cảm xúc trong Claude Sonnet 4.5; “vặn” chúng làm đổi hành vi, ví dụ gian lận nhiều hay ít.",
-      "why": "Cảm xúc chức năng có thể ảnh hưởng an toàn của AI; nhưng chính bài viết nói nó không cho biết mô hình có cảm thấy gì.",
+      "title": "Anthropic khảo sát 171 khái niệm cảm xúc trong Claude",
+      "what": "Anthropic công bố tìm thấy các biểu diễn liên quan đến 171 khái niệm cảm xúc trong Claude Sonnet 4.5. Khi can thiệp vào chúng, nhóm quan sát được thay đổi hành vi, chẳng hạn mức độ gian lận trong một bài thử.",
+      "why": "Các biểu diễn này có thể hữu ích để nghiên cứu hành vi và độ an toàn của mô hình. Chính bài viết phân biệt tác dụng của biểu diễn cảm xúc với trải nghiệm cảm xúc: thay đổi hành vi không chứng minh mô hình thực sự cảm thấy điều gì.",
       "kind": "fact",
       "source": "anthropic-emotions-2026",
       "claimBy": "Anthropic",
@@ -187,9 +187,9 @@
     {
       "id": "n-2026-10-usage-policy",
       "date": "2026-10-08",
-      "title": "Luật “không bạo hành AI” trong chính sách của Anthropic",
-      "what": "Chính sách sử dụng mới cấm hành vi lạm dụng hoặc tàn nhẫn kéo dài và vô cớ với mô hình, hiệu lực 12/11/2026; không tính bực bội, sáng tác u tối, kiểm thử.",
-      "why": "Cách người dùng đối xử với chính mô hình trở thành một điều khoản sử dụng; cách xử lý chính vẫn là kết thúc cuộc trò chuyện.",
+      "title": "Anthropic bổ sung quy định về lạm dụng mô hình",
+      "what": "Chính sách Anthropic công bố cấm hành vi lạm dụng hoặc tàn nhẫn với mô hình vừa kéo dài, vừa vô cớ, với hiệu lực từ 12/11/2026. Phạm vi này không tự động bao gồm bực bội thông thường, sáng tác có nội dung u tối hay kiểm thử có mục đích.",
+      "why": "Đây là điều khoản sử dụng do công ty đặt ra, không phải một đạo luật về quyền của AI. Cơ chế được giới thiệu chủ yếu là cho mô hình kết thúc cuộc trò chuyện thuộc phạm vi áp dụng.",
       "kind": "fact",
       "source": "anthropic-policy-update-2026",
       "tags": [
@@ -200,9 +200,9 @@
     {
       "id": "n-2026-02-27-nvidia-openai",
       "date": "2026-02-27",
-      "title": "NVIDIA góp 30 tỷ USD vào OpenAI",
-      "what": "OpenAI gọi được 110 tỷ USD: Amazon cam kết 50 tỷ, NVIDIA và SoftBank mỗi bên 30 tỷ.",
-      "why": "Hãng bán chip thành cổ đông của chính khách hàng lớn — ví dụ rõ nhất của “vòng tiền tuần hoàn”.",
+      "title": "NVIDIA góp 30 tỷ USD trong vòng vốn của OpenAI",
+      "what": "OpenAI huy động 110 tỷ USD trong vòng vốn được dẫn: Amazon cam kết 50 tỷ USD, còn NVIDIA và SoftBank mỗi bên 30 tỷ USD.",
+      "why": "Thương vụ cho thấy nhà cung cấp chip đồng thời có thể là nhà đầu tư của khách hàng lớn. Muốn hiểu quan hệ tài chính đó, cần xem thêm bên nhận vốn mua hoặc thuê hạ tầng từ ai; không thể chỉ dựa vào khoản đầu tư để kết luận nhu cầu là thật hay bị thổi phồng.",
       "kind": "fact",
       "source": "t28-ap-openai-round",
       "tags": [
@@ -213,9 +213,9 @@
     {
       "id": "n-2026-08-26-nvidia-q2",
       "date": "2026-08-26",
-      "title": "Một quý, 89 tỷ USD từ trung tâm dữ liệu",
-      "what": "Quý kết thúc 26/07/2026, NVIDIA thu 96,2 tỷ USD; riêng trung tâm dữ liệu 89 tỷ, tăng 117% so với cùng kỳ.",
-      "why": "Các công ty vẫn mua chip AI rất mạnh, trong khi tranh luận về bong bóng chưa dứt.",
+      "title": "Mảng trung tâm dữ liệu NVIDIA đạt 89 tỷ USD trong quý",
+      "what": "Trong quý kết thúc ngày 26/07/2026, NVIDIA ghi nhận doanh thu tổng cộng 96,2 tỷ USD. Mảng trung tâm dữ liệu đóng góp 89 tỷ USD, tăng 117% so với cùng kỳ năm trước.",
+      "why": "Số liệu cho thấy doanh thu hạ tầng tiếp tục tăng mạnh trong kỳ báo cáo. Nó mô tả kết quả kinh doanh đã ghi nhận, nhưng không tự trả lời liệu mức đầu tư toàn ngành có bền vững hay thị trường có rủi ro bong bóng hay không.",
       "kind": "fact",
       "source": "t28-nvda-q2fy27",
       "tags": [
@@ -225,9 +225,9 @@
     {
       "id": "n-2025-10-29-skhynix-2026",
       "date": "2025-10-29",
-      "title": "SK hynix: sản lượng bộ nhớ 2026 đã có chủ",
-      "what": "SK hynix cho biết đã chốt khách cho toàn bộ sản lượng DRAM, NAND năm 2026 và đã xong đàm phán HBM.",
-      "why": "Khi nhà sản xuất lớn kín sổ, thiết bị tiêu dùng phải tranh phần còn lại — mầm của cơn khát bộ nhớ.",
+      "title": "SK hynix cho biết sản lượng bộ nhớ 2026 đã được đặt mua",
+      "what": "SK hynix thông báo đã có khách hàng cho toàn bộ sản lượng DRAM và NAND của năm 2026, đồng thời hoàn tất đàm phán về HBM.",
+      "why": "Khi nhà sản xuất lớn đã nhận nhiều đơn hàng trước, bên mua mới có thể gặp khó khăn trong việc tìm nguồn cung. Đây là một dấu hiệu cần xem cùng năng lực sản xuất và nhu cầu của từng nhóm thiết bị, không phải bằng chứng mọi loại bộ nhớ đều thiếu như nhau.",
       "kind": "fact",
       "source": "t29-skhynix-3q25",
       "claimBy": "SK hynix",
@@ -238,9 +238,9 @@
     {
       "id": "n-2025-12-03-micron-crucial",
       "date": "2025-12-03",
-      "title": "Micron rời kệ RAM bán lẻ",
-      "what": "Micron ngừng thương hiệu Crucial (RAM, ổ SSD cho người dùng), giao hàng tới hết 02/2026 để dồn cho khách doanh nghiệp.",
-      "why": "Một trong ba hãng DRAM lớn rút khỏi thị trường người dùng: dấu hiệu rõ bộ nhớ đang chảy về AI.",
+      "title": "Micron rút khỏi mảng sản phẩm Crucial cho người dùng",
+      "what": "Micron thông báo dừng kinh doanh RAM và SSD tiêu dùng dưới thương hiệu Crucial, với việc giao hàng tiếp tục tới hết tháng 02/2026, để tập trung vào khách hàng doanh nghiệp.",
+      "why": "Quyết định của một trong ba hãng DRAM lớn cho thấy nguồn lực kinh doanh đang được ưu tiên lại. Việc này có thể ảnh hưởng lựa chọn và nguồn cung cho người mua thiết bị cá nhân; không có nghĩa HBM dành cho AI được chuyển trực tiếp từ điện thoại.",
       "kind": "fact",
       "source": "t29-micron-crucial",
       "tags": [
@@ -250,9 +250,9 @@
     {
       "id": "n-2026-02-26-idc-smartphone",
       "date": "2026-02-26",
-      "title": "IDC: điện thoại có thể giảm 12,9% năm 2026",
-      "what": "IDC dự báo lượng điện thoại bán ra năm 2026 giảm 12,9%, giá bán trung bình tăng 14% lên 523 USD vì thiếu bộ nhớ.",
-      "why": "Hoá đơn của cơn sốt AI đến tay người mua điện thoại giá rẻ trước tiên.",
+      "title": "IDC dự báo lượng điện thoại bán ra giảm 12,9% năm 2026",
+      "what": "IDC dự báo lượng điện thoại bán ra trong năm 2026 giảm 12,9%, trong khi giá bán trung bình tăng 14% lên 523 USD, với thiếu hụt bộ nhớ là một nguyên nhân được nêu.",
+      "why": "Giá bán trung bình tăng và số máy bán ra giảm là hai chỉ số khác nhau. Bộ nhớ đắt hơn có thể gây sức ép lên thiết bị giá thấp, nhưng đây vẫn là dự báo thị trường, không phải giá chắc chắn của từng mẫu điện thoại.",
       "kind": "prediction",
       "source": "t29-idc",
       "tags": [
@@ -262,9 +262,9 @@
     {
       "id": "n-2025-12-10-vn-ai-law",
       "date": "2025-12-10",
-      "title": "Việt Nam có Luật Trí tuệ nhân tạo",
-      "what": "Quốc hội thông qua luật 35 điều, quản lý AI theo mức rủi ro, có hiệu lực từ 01/03/2026.",
-      "why": "Người làm sản phẩm AI ở Việt Nam có khung pháp lý riêng; chi tiết nằm ở các nghị định hướng dẫn.",
+      "title": "Quốc hội Việt Nam thông qua Luật Trí tuệ nhân tạo",
+      "what": "Quốc hội thông qua Luật Trí tuệ nhân tạo gồm 35 điều, quản lý theo mức rủi ro, với ngày có hiệu lực được nêu là 01/03/2026.",
+      "why": "Luật tạo khung quản lý riêng cho hoạt động AI tại Việt Nam. Khi áp dụng vào một sản phẩm hoặc công việc cụ thể, còn cần xem nghị định hướng dẫn, phạm vi nghĩa vụ và văn bản đang có hiệu lực.",
       "kind": "fact",
       "source": "t30-vn-law",
       "tags": [
@@ -274,9 +274,9 @@
     {
       "id": "n-2026-07-27-eu-omnibus",
       "date": "2026-07-27",
-      "title": "EU lùi hạn quy định cho AI rủi ro cao",
-      "what": "Gói sửa đổi Omnibus có hiệu lực: AI rủi ro cao áp dụng từ 02/12/2027, AI gắn trong sản phẩm từ 02/08/2028.",
-      "why": "Luật AI không đứng yên: hạn chót cũng có thể dời khi doanh nghiệp và nhà nước chưa kịp chuẩn bị.",
+      "title": "EU điều chỉnh thời hạn áp dụng với AI rủi ro cao",
+      "what": "Theo gói sửa đổi Omnibus được dẫn, mốc áp dụng đối với AI rủi ro cao chuyển tới 02/12/2027; với AI gắn trong sản phẩm, mốc được nêu là 02/08/2028.",
+      "why": "Thời hạn pháp lý có thể thay đổi qua sửa đổi luật. Vì vậy, cần kiểm đúng loại hệ thống và bản văn bản đang áp dụng, thay vì sử dụng một mốc thời gian đã đọc trước đây cho mọi trường hợp.",
       "kind": "fact",
       "source": "t30-eu-omnibus",
       "tags": [
@@ -286,9 +286,9 @@
     {
       "id": "n-2026-09-29-ross-appeal",
       "date": "2026-09-29",
-      "title": "Toà phúc thẩm Mỹ bác “sử dụng hợp lý” của Ross",
-      "what": "Toà khu vực 3 giữ phán quyết: Ross chép ghi chú pháp lý của Westlaw để huấn luyện công cụ AI không phải fair use.",
-      "why": "Phán quyết phúc thẩm đầu tiên ở Mỹ trong làn sóng kiện bản quyền AI; lập luận chi tiết còn niêm phong.",
+      "title": "Toà phúc thẩm Mỹ bác lập luận fair use của Ross",
+      "what": "Toà phúc thẩm khu vực 3 giữ phán quyết rằng Ross sao chép ghi chú pháp lý của Westlaw để huấn luyện công cụ AI không thuộc phạm vi fair use, tức ngoại lệ sử dụng hợp lý theo luật bản quyền Mỹ.",
+      "why": "Bản tin mô tả đây là phán quyết phúc thẩm đầu tiên tại Mỹ trong làn sóng kiện bản quyền AI, khi lập luận chi tiết còn niêm phong. Kết quả cần được hiểu trong phạm vi vụ Ross, không phải phán quyết chung cho mọi dữ liệu huấn luyện.",
       "kind": "fact",
       "source": "t30-ross-appeal",
       "tags": [
@@ -299,9 +299,9 @@
     {
       "id": "n33-aaif-mcp",
       "date": "2025-12-09",
-      "title": "MCP về nhà chung của Linux Foundation",
-      "what": "Linux Foundation lập Agentic AI Foundation với ba dự án đầu tiên: MCP (Anthropic đóng góp), goose (Block) và AGENTS.md (OpenAI).",
-      "why": "“Ổ cắm chung” nối agent với công cụ nay do một tổ chức trung lập quản lý; nhiều agent tự chạy dùng chung chuẩn này.",
+      "title": "Linux Foundation lập quỹ chung cho các dự án agent",
+      "what": "Linux Foundation thành lập Agentic AI Foundation với ba dự án ban đầu: MCP do Anthropic đóng góp, goose của Block và AGENTS.md của OpenAI.",
+      "why": "MCP là một chuẩn kết nối agent với công cụ và dữ liệu. Việc đưa các dự án vào một tổ chức chung giúp việc phát triển chuẩn có sự tham gia của nhiều bên, thay vì chỉ gắn với một nhà cung cấp.",
       "kind": "fact",
       "source": "news-lf-aaif",
       "tags": [
@@ -312,9 +312,9 @@
     {
       "id": "n33-openclaw-rename",
       "date": "2026-01-30",
-      "title": "Clawdbot đổi tên thành OpenClaw",
-      "what": "Trợ lý AI cá nhân mã nguồn mở của Peter Steinberger đổi tên hai lần trong ba ngày: Clawdbot → Moltbot (27/1, sau yêu cầu về nhãn hiệu từ Anthropic) → OpenClaw (30/1).",
-      "why": "Kẻ gian lập tức chiếm tên cũ, mạo danh nhóm phát triển, tung token giả. Chỉ cài agent từ trang và repo chính thức.",
+      "title": "Dự án Clawdbot đổi tên thành OpenClaw",
+      "what": "Trợ lý AI cá nhân mã nguồn mở của Peter Steinberger đổi tên từ Clawdbot sang Moltbot ngày 27/01 sau yêu cầu về nhãn hiệu của Anthropic, rồi sang OpenClaw ngày 30/01/2026.",
+      "why": "Theo thông tin được dẫn, trong quá trình đổi tên đã xuất hiện việc chiếm tên cũ, mạo danh nhóm phát triển và phát hành token giả. Khi tìm bản cài, cần đối chiếu trang và kho mã chính thức để tránh đi theo tên gọi hoặc liên kết giả mạo.",
       "kind": "fact",
       "source": "news-openclaw-lore",
       "verifiedBy": "news-tc-steinberger",
@@ -326,9 +326,9 @@
     {
       "id": "n33-openclaw-cve",
       "date": "2026-02-01",
-      "title": "Lỗ hổng “một cú nhấp” ở OpenClaw",
-      "what": "Bản trước 2026.1.29 tự kết nối tới địa chỉ lấy từ đường link và gửi kèm mã truy cập — kẻ gian chỉ cần dụ người dùng bấm một link (lỗ hổng đã được đăng ký mã số CVE-2026-25253).",
-      "why": "Agent giữ chìa máy bạn, nên lỗ hổng của agent là lỗ hổng của cả máy. Luôn cập nhật bản mới.",
+      "title": "OpenClaw có lỗ hổng làm lộ mã truy cập qua liên kết",
+      "what": "Ở các bản trước 2026.1.29, OpenClaw có thể tự kết nối tới địa chỉ lấy từ một liên kết và gửi kèm mã truy cập. Kẻ tấn công có thể lợi dụng việc người dùng bấm liên kết; lỗ hổng được ghi nhận với mã CVE-2026-25253.",
+      "why": "Rủi ro phụ thuộc vào những quyền mà agent đã được cấp. Cần dùng bản đã vá lỗ hổng và giới hạn quyền truy cập của agent, thay vì cho rằng mọi liên kết mở trong công cụ đều đáng tin.",
       "kind": "fact",
       "source": "news-nvd-25253",
       "tags": [
@@ -338,9 +338,9 @@
     {
       "id": "n33-clawhub-skills",
       "date": "2026-02-01",
-      "title": "Hàng trăm skill độc hại trên chợ ClawHub",
-      "what": "Hãng bảo mật Koi Security rà 2.857 skill trên ClawHub, gắn cờ 341 skill độc hại; nhiều skill bảo người dùng chạy lệnh “cài thêm” để cài phần mềm đánh cắp dữ liệu.",
-      "why": "Skill chạy với quyền của agent. Đọc kỹ trước khi cài, cảnh giác với mọi bước “cài thêm công cụ” bằng lệnh lạ.",
+      "title": "Koi Security báo cáo 341 skill độc hại trên ClawHub",
+      "what": "Theo cuộc rà soát của Koi Security, 341 trong 2.857 skill được kiểm tra trên ClawHub bị gắn cờ độc hại. Nhiều mục hướng dẫn người dùng chạy lệnh “cài thêm”, thực chất nhằm cài phần mềm đánh cắp dữ liệu.",
+      "why": "Skill có thể dẫn agent hoặc người dùng thực hiện hành động bằng các quyền đang có. Vì vậy, cần xem người phát hành và nội dung hướng dẫn, đặc biệt các bước yêu cầu chạy lệnh lạ; số liệu báo cáo chỉ mô tả tập skill được kiểm tra lúc đó.",
       "kind": "fact",
       "source": "news-thn-clawhavoc",
       "claimBy": "Koi Security",
@@ -351,9 +351,9 @@
     {
       "id": "n33-steinberger-openai",
       "date": "2026-02-15",
-      "title": "Người tạo OpenClaw về OpenAI",
-      "what": "Peter Steinberger gia nhập OpenAI để làm agent cá nhân thế hệ mới; Sam Altman cho biết OpenClaw sẽ thuộc một quỹ mã nguồn mở, OpenAI tiếp tục hỗ trợ.",
-      "why": "Các công ty lớn đang đặt cược vào agent cá nhân thường trực. “Giữ dự án mở, độc lập” là cam kết — cần theo dõi bằng việc làm.",
+      "title": "Peter Steinberger gia nhập OpenAI",
+      "what": "Người tạo OpenClaw, Peter Steinberger, gia nhập OpenAI để phát triển agent cá nhân thế hệ mới. Sam Altman cho biết OpenClaw sẽ được đặt dưới một quỹ mã nguồn mở và tiếp tục nhận hỗ trợ từ OpenAI.",
+      "why": "Thông tin này cho thấy mức quan tâm của các công ty lớn đối với agent cá nhân. Việc giữ dự án mở và độc lập là cam kết được công bố; cách quản trị và phát triển về sau mới cho biết cam kết được thực hiện ra sao.",
       "kind": "fact",
       "source": "news-tc-steinberger",
       "tags": [
@@ -363,14 +363,79 @@
     {
       "id": "n33-hermes-v020",
       "date": "2026-03-12",
-      "title": "Hermes Agent ra bản đánh số đầu tiên",
-      "what": "Nous Research phát hành Hermes Agent v0.2.0 (giấy phép MIT): nhắn tin qua Telegram, Discord, Slack, WhatsApp, Signal, email; nối công cụ qua MCP; kho skill cộng đồng.",
-      "why": "Thêm một agent thường trực mã nguồn mở để tự chạy. Theo nhóm phát triển, bản này gom 216 thay đổi từ 63 người đóng góp chỉ sau hơn hai tuần.",
+      "title": "Nous Research phát hành Hermes Agent v0.2.0",
+      "what": "Nous Research phát hành Hermes Agent v0.2.0 theo giấy phép MIT. Bản này hỗ trợ nhắn tin qua Telegram, Discord, Slack, WhatsApp, Signal và email; kết nối công cụ qua MCP và dùng kho skill cộng đồng.",
+      "why": "Đây là một lựa chọn agent mã nguồn mở để tự vận hành. Theo nhóm phát triển, bản phát hành tập hợp 216 thay đổi từ 63 người đóng góp sau hơn hai tuần; các con số đó mô tả hoạt động phát triển, không tự bảo đảm chất lượng hoặc an toàn cho mọi cách dùng.",
       "kind": "fact",
       "source": "news-hermes-v020",
       "claimBy": "Nous Research",
       "tags": [
         "agent-local"
+      ]
+    },
+    {
+      "id": "n-2026-11-fable",
+      "date": "2026-11-09",
+      "title": "Anthropic giới thiệu Claude Fable 5.2 và Mythos 5.2",
+      "what": "Fable có trên các kênh Claude mà hãng công bố. Mythos dành cho nhóm được cấp quyền riêng.",
+      "why": "Trước khi chọn một model, kiểm tra cả quyền truy cập và tác vụ được phép.",
+      "kind": "fact",
+      "source": "catalog-anthropic0",
+      "claimBy": "Anthropic",
+      "tags": [
+        "models-2026"
+      ]
+    },
+    {
+      "id": "n-2026-11-qwen",
+      "date": "2026-11-16",
+      "title": "Alibaba bổ sung Qwen4-Max vào Token Plan",
+      "what": "Token Plan bản cá nhân và bản nhóm đều liệt kê Qwen4-Max sau giai đoạn preview.",
+      "why": "Ngày model xuất hiện trong một gói là một mốc phân phối.",
+      "kind": "fact",
+      "source": "catalog-alibaba0",
+      "claimBy": "Alibaba Cloud",
+      "tags": [
+        "models-2026"
+      ]
+    },
+    {
+      "id": "n-2026-11-gpt62",
+      "date": "2026-11-17",
+      "title": "OpenAI giới thiệu GPT-6.2 Astra và Sol",
+      "what": "OpenAI giới thiệu Astra cho công việc suy luận phức tạp và Sol cho tác vụ hằng ngày. Hai bản có trên API.",
+      "why": "Thử cùng một đầu việc với mỗi bản để so sánh độ chính xác, độ trễ và chi phí.",
+      "kind": "fact",
+      "source": "catalog-openai0",
+      "claimBy": "OpenAI",
+      "tags": [
+        "models-2026"
+      ]
+    },
+    {
+      "id": "n-2026-11-mai",
+      "date": "2026-11-17",
+      "title": "Microsoft mở preview MAI Image 2.7 và 2.7 Flash",
+      "what": "Microsoft đưa hai biến thể tạo và chỉnh ảnh lên Foundry dưới dạng public preview.",
+      "why": "Khi đọc so sánh chất lượng hoặc chi phí, ghi lại phiên bản, chế độ và bài thử.",
+      "kind": "fact",
+      "source": "catalog-microsoft0",
+      "claimBy": "Microsoft AI",
+      "tags": [
+        "models-2026"
+      ]
+    },
+    {
+      "id": "n-2026-11-neon",
+      "date": "2026-11-18",
+      "title": "Google giới thiệu Gemini 4 Neon",
+      "what": "Google công bố Gemini 4 Neon và tài liệu model cho các nhà phát triển.",
+      "why": "Tách mốc công bố của hãng khỏi kết quả kiểm tra độc lập về một năng lực cụ thể.",
+      "kind": "fact",
+      "source": "catalog-google-deepmind0",
+      "claimBy": "Google",
+      "tags": [
+        "models-2026"
       ]
     }
   ],

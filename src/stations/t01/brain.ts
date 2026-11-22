@@ -703,7 +703,13 @@ function* garden(ctx: SceneCtx, c: BrainCopy, onCleanup: (fn: () => void) => voi
       }
     })(), { sync: ctx.reduced })
   }
-  const offPrefs = onPrefs(() => (applyTheme(), repaint()))
+  let renderedTheme = prefs.theme
+  const offPrefs = onPrefs(() => {
+    if (renderedTheme === prefs.theme) return
+    renderedTheme = prefs.theme
+    applyTheme()
+    repaint()
+  })
 
   // ── Camera: looking down onto the raked garden at first, settling to eye level as the brain gathers.
   let dist0 = VIEW0.dist, dist1 = 5, lift = 0

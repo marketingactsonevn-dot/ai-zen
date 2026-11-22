@@ -8,11 +8,15 @@ const mqReduce = matchMedia('(prefers-reduced-motion: reduce)')
 const coarse = matchMedia('(pointer: coarse)').matches
 const weakDevice = coarse || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) < 4
 
+// Saved preferences can outlive older versions or contain manually edited/invalid JSON values.
+const storedTheme = load<unknown>('theme', 'auto')
+const storedQuality = load<unknown>('quality', null)
 const state = {
-  theme: load<Theme | 'auto'>('theme', 'auto'),
-  sound: load<boolean>('sound', false), // muted by default
+  theme: (storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'auto') as Theme | 'auto',
+  sound: load<unknown>('sound', false) === true, // muted by default
+  reduceMotion: load<unknown>('reduceMotion', false) === true,
   /** null = the viewer never chose; the device decides, and auto-low (spec A.8) may lower it for this session */
-  quality: load<Quality | null>('quality', null),
+  quality: (storedQuality === 'high' || storedQuality === 'low' ? storedQuality : null) as Quality | null,
 }
 let autoLow = (() => {
   try {
@@ -23,6 +27,7 @@ let autoLow = (() => {
 })()
 
 const listeners = new Set<() => void>()
+const motionListeners = new Set<() => void>()
 
 export const prefs = {
   get theme(): Theme {
@@ -39,7 +44,10 @@ export const prefs = {
     return state.quality != null
   },
   get reduced() {
-    return mqReduce.matches
+    return state.reduceMotion || mqReduce.matches
+  },
+  get motionReducedByUser() {
+    return state.reduceMotion
   },
   /** Calm motion (touch screens, quality=low): transitions use opacity + transform only, never filters. */
   get calm() {
@@ -57,6 +65,21 @@ export function setSound(on: boolean) {
   save('sound', on)
   apply()
 }
+export function setReduceMotion(on: boolean) {
+  state.reduceMotion = on
+  save('reduceMotion', on)
+  syncMotion()
+}
+
+export function onMotionPreference(fn: () => void) {
+  motionListeners.add(fn)
+  return () => void motionListeners.delete(fn)
+}
+
+function syncMotion() {
+  document.documentElement.dataset.motion = prefs.reduced ? 'reduced' : 'standard'
+  motionListeners.forEach(fn => fn())
+}
 const choiceListeners = new Set<() => void>()
 export function setQuality(q: Quality) {
   state.quality = q
@@ -69,7 +92,7 @@ export function onQualityChoice(fn: () => void) {
   choiceListeners.add(fn)
   return () => void choiceListeners.delete(fn)
 }
-/** The device struggled (spec A.8): light version for the rest of the session, from the next scene on. */
+/** The device struggled: lower CSS effects and active canvas DPR now; rebuild lighter geometry on the next scene. */
 export function setAutoLow(): boolean {
   if (state.quality != null || autoLow) return false
   autoLow = true
@@ -92,10 +115,12 @@ export function apply() {
   const d = document.documentElement.dataset
   d.theme = prefs.theme
   d.quality = prefs.quality
+  d.motion = prefs.reduced ? 'reduced' : 'standard'
   listeners.forEach((f) => f())
 }
 
 mqDark.addEventListener('change', apply)
+mqReduce.addEventListener('change', syncMotion)
 
 /** Read a design token, e.g. cssVar('--moss'). */
 export function cssVar(name: string, el: Element = document.documentElement): string {

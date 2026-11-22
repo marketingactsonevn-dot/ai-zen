@@ -1,38 +1,57 @@
 {
   "id": 21,
-  "kicker": "Con cá không đọc sách về nước — nó bơi. Robot cũng vậy: phải tự tập, đọc thôi chưa đủ.",
-  "summary": "Robot đã chạy nhanh hơn người — nhưng tự tìm đường và cầm một chén trà vẫn còn khó.",
+  "kicker": "Robot cần học cách tương tác với thế giới thật: giữ thăng bằng, tìm đường và điều khiển bàn tay. Hiểu lời hướng dẫn chưa có nghĩa là thực hiện được các thao tác đó.",
+  "summary": "Robot đã đạt những kết quả ấn tượng trên đường đua, nhưng tốc độ, khả năng tự định hướng và sự khéo léo của bàn tay là những năng lực khác nhau. Khi xem một màn trình diễn, hãy kiểm tra robot tự làm phần nào và được con người hỗ trợ ra sao.",
   "newsTags": [
     "robots"
   ],
-  "takeaways": ["t21-xem-video-robot"],
+  "takeaways": [
+    "t21-xem-video-robot"
+  ],
   "quiz": {
-    "q": "Robot hiểu lệnh “cầm chén trà” ngay, nhưng tay vẫn trượt. Vì sao?",
+    "q": "Trong minh hoạ vừa xem, robot nhận đúng lệnh nhưng vẫn cầm chén bị trượt. Cảnh này muốn làm rõ khó khăn nào?",
     "options": [
-      "Dữ liệu cầm nắm thật để robot học còn ít",
-      "Động cơ trong bàn tay robot vẫn còn quá yếu",
-      "Câu lệnh viết cho robot chưa đủ rõ",
-      "Chén trà quá nặng so với tay robot"
+      "Thiếu dữ liệu về thao tác cầm nắm trong thực tế",
+      "Động cơ bàn tay của robot không đủ lực để cầm chén",
+      "Câu lệnh cho robot chưa mô tả rõ việc cần làm",
+      "Khối lượng của chén vượt quá khả năng của robot"
     ],
     "answer": 0,
-    "explain": "Đầu học từ núi chữ trên mạng. Tay phải học từ những lần cầm nắm thật — loại dữ liệu đó rất hiếm."
+    "explain": "Cảnh này minh hoạ rằng dữ liệu từ các thao tác thực tế là một khó khăn trong việc dạy robot sử dụng bàn tay. Đây chỉ là một nguyên nhân cần xem xét: phần cứng, cách điều khiển và điều kiện môi trường cũng ảnh hưởng đến khả năng thực hiện thao tác.",
+    "wrongExplain": [
+      "Đúng với ý của cảnh minh hoạ: robot cần dữ liệu để học cách thao tác trong thực tế. Tuy nhiên, cảnh này không chứng minh rằng mọi lần cầm trượt đều do thiếu dữ liệu.",
+      "Động cơ yếu có thể khiến robot khó thực hiện một thao tác, nhưng cảnh này không đo lực động cơ. Minh hoạ đang tập trung vào dữ liệu dùng để học thao tác.",
+      "Trong minh hoạ, robot đã nhận đúng lệnh. Khó khăn được thể hiện nằm ở việc biến lệnh đó thành chuyển động của bàn tay.",
+      "Cảnh này không đưa ra bằng chứng rằng chén quá nặng. Điều được minh hoạ là nhu cầu học từ dữ liệu thao tác thực tế."
+    ]
   },
   "scenes": {
     "race": {
-      "label": "Vạch đích tới gần",
+      "readMilestone": "Đọc mốc này",
+      "closeMilestone": "Thu gọn",
+      "label": "Robot đã chạy nhanh đến đâu?",
       "art": "Máy quay chạy thấp sau lưng một robot mực trên đường đua uốn quanh hồ trăng; thông và đèn đá lướt qua bên phải, lan can tre ngăn làn của người. Kéo trăng qua các mùa đua: năm 2025 robot loạng choạng rồi ngã, một robot khác nằm trên đường; tháng 3/2026 một bóng người trắng sương lập kỷ lục ở làn bên; tháng 4/2026 robot sải đều, vượt bóng người, dải lụa đỏ đứt ngang ngực, hai vạch đích nằm lại trên đường ở hai độ sâu. Hôm nay máy quay cẩu lên, thung lũng sau hồ lấm tấm đèn nhà máy.",
-      "prompt": "Kéo trăng sang trái qua các mùa đua",
-      "next": "Kéo tiếp tới hôm nay",
-      "ticks": ["2025", "03/2026", "04/2026", "nay"],
-      "road": ["2:41", "0:57", "0:50"],
+      "prompt": "Kéo vầng trăng qua các mốc để so thời gian chạy của robot và kỷ lục của con người.",
+      "next": "Kéo tiếp đến mốc cập nhật cuối cùng.",
+      "ticks": [
+        "2025",
+        "03/2026",
+        "04/2026",
+        "Nhà máy"
+      ],
+      "road": [
+        "2:41",
+        "0:57",
+        "0:50"
+      ],
       "moonAria": "Kéo vầng trăng, hoặc dùng phím ← → để đi qua các mốc",
       "tide": {
         "milestones": [
           {
             "date": "2025-04-19",
-            "label": "Lần đầu · Bắc Kinh",
+            "label": "Giải robot đầu tiên tại Bắc Kinh",
             "fact": {
-              "text": "Ở giải bán marathon robot đầu tiên, robot thắng (Tiangong Ultra) mất 2 giờ 40 phút 42 giây; nhiều robot ngã hoặc bỏ cuộc.",
+              "text": "Tại giải bán marathon robot đầu tiên ở Bắc Kinh, Tiangong Ultra về nhất với thời gian 2 giờ 40 phút 42 giây. Nhiều robot khác ngã hoặc bỏ cuộc trong quá trình thi đấu.",
               "asOf": "2026-10-15",
               "source": "ap-robot-2026"
             }
@@ -41,16 +60,16 @@
             "date": "2026-03",
             "label": "Kỷ lục của người",
             "fact": {
-              "text": "Vận động viên Jacob Kiplimo (Uganda) lập kỷ lục bán marathon nam: 57 phút 20 giây, tại Lisbon.",
+              "text": "Vận động viên Jacob Kiplimo của Uganda lập kỷ lục bán marathon nam tại Lisbon với thời gian 57 phút 20 giây.",
               "asOf": "2026-10-15",
               "source": "chinadaily-robot"
             }
           },
           {
             "date": "2026-04-19",
-            "label": "Lần hai · Bắc Kinh",
+            "label": "Giải robot lần hai tại Bắc Kinh",
             "fact": {
-              "text": "Robot tự định hướng “Tia Chớp” (Shandian) của Honor về nhất 21 km trong 50 phút 26 giây — nhanh hơn kỷ lục người gần 7 phút.",
+              "text": "Robot tự định hướng Shandian, hay “Tia Chớp”, của Honor về nhất quãng đường 21 km trong 50 phút 26 giây. Thời gian này nhanh hơn kỷ lục bán marathon của con người gần bảy phút.",
               "asOf": "2026-10-15",
               "source": "chinadaily-robot"
             },
@@ -58,148 +77,161 @@
               "before": "2 giờ 41 phút",
               "after": "50 phút",
               "ratio": 0.31,
-              "beforeLabel": "Robot thắng · 2025",
-              "afterLabel": "Robot thắng · 2026"
+              "beforeLabel": "Robot về nhất · 2025",
+              "afterLabel": "Robot về nhất · 2026"
             }
           },
           {
             "date": "2026-10-15",
-            "label": "Hôm nay"
+            "label": "Bức tranh năm 2025"
           }
         ],
         "horizon": {
-          "text": "Chạy nhanh đã đến; tự làm việc nhà vẫn là câu hỏi mở — và dự đoán về thời điểm khác nhau rất xa.",
+          "text": "Tiến bộ về tốc độ chạy chưa trả lời được câu hỏi khi nào robot có thể tự làm việc nhà. Các dự đoán về thời điểm đạt được khả năng này vẫn khác nhau rất nhiều.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
       "insight": {
-        "text": "Chỉ một năm, robot về đích nhanh gấp ba: từ 2 giờ 41 phút xuống 50 phút — nhanh hơn kỷ lục người.",
-        "asOf": "2026-10-15",
-        "source": "chinadaily-robot"
+        "text": "Ở hai mùa giải Bắc Kinh, thành tích tốt nhất giảm từ khoảng 2 giờ 41 phút xuống 50 phút 26 giây. Khi so robot, cần xem cự ly, cách tính thành tích và chế độ điều khiển.",
+        "asOf": "2026-11-21",
+        "source": "beijing-gov-robot",
+        "kind": "fact"
       },
       "detail": {
-        "text": "Robot và người chạy hai làn riêng: đây là so thời gian, không phải một cuộc đua chung.",
+        "text": "Robot và con người chạy trên hai làn riêng. Các con số ở đây dùng để so sánh thời gian hoàn thành, không mô tả một cuộc đua trực tiếp giữa người và robot trên cùng làn.",
         "asOf": "2026-10-15",
         "source": "aljazeera-robot"
       }
     },
     "strings": {
-      "label": "Tự đi hay được giật dây",
+      "label": "Tự định hướng hay điều khiển từ xa?",
       "art": "Đứng thấp ở vạch đích: hai robot mực giống hệt nhau chạy về phía ta, trăng sau lưng chúng. Trên cành thông, một người đội nón lá cầm thanh điều khiển và một ngọn đèn nhỏ. Robot bên phải tự soi đường bằng mắt đèn; robot bên trái mắt tối. Giật thanh điều khiển: những sợi tơ căng từ thanh xuống đầu, tay, gối robot trái và bắt ánh trăng. Kéo ngang để đi vòng: nhìn chính diện dây gần như biến mất, nhìn nghiêng dây sáng lên.",
-      "prompt": "Chạm robot bên trái: ai đang điều khiển nó?",
-      "steps": ["Kéo ngang để nhìn dây từ bên hông"],
-      "toggle": "Dây điều khiển",
-      "toggleAria": "Bật hoặc tắt dây điều khiển từ xa",
-      "turnAria": "Xoay quanh vạch đích: kéo ngang hoặc dùng phím ← →",
-      "turnValue": "lệch {n} độ",
-      "remoteLabel": "Có người điều khiển",
-      "autoLabel": "Tự tìm đường",
+      "prompt": "Chạm robot bên trái để xem nó có nhận điều khiển từ con người hay không.",
+      "steps": [
+        "Kéo ngang để quan sát các dây điều khiển từ bên hông."
+      ],
+      "toggle": "Hiện dây điều khiển",
+      "toggleLabel": "Hiện cách điều khiển",
+      "hideLabel": "Ẩn dây điều khiển",
+      "pauseLabel": "Tạm dừng chuyển động",
+      "playLabel": "Tiếp tục chạy",
+      "toggleAria": "Hiện hoặc ẩn các dây minh hoạ việc điều khiển robot từ xa",
+      "turnAria": "Kéo ngang hoặc dùng phím trái, phải để xoay góc nhìn quanh hai robot",
+      "turnValue": "Góc nhìn lệch {n} độ",
+      "remoteLabel": "Điều khiển từ xa",
+      "autoLabel": "Tự định hướng",
       "remoteTime": "48:19",
-      "remoteNote": "về đích trước · tính thành 57:59",
+      "remoteNote": "48:19 × 1,2 = 57:59 khi xếp hạng",
       "autoTime": "50:26",
-      "autoNote": "vô địch",
+      "autoNote": "Thành tích vô địch",
       "facts": [
         {
-          "text": "Luật đua: robot có người điều khiển bị nhân thời gian 1,2 lần — 48:19 thành 57:59.",
+          "text": "Theo luật cuộc đua, thời gian của robot được điều khiển từ xa phải nhân hệ số 1,2 trước khi xếp hạng. Vì vậy, thành tích 48 phút 19 giây được tính thành 57 phút 59 giây.",
           "asOf": "2026-10-15",
           "source": "beijing-gov-robot"
         }
       ],
       "detail": {
-        "text": "Chỉ hơn 40% số đội để robot tự tìm đường; số còn lại điều khiển từ xa.",
+        "text": "Hơn 40% đội thi để robot tự định hướng. Các đội còn lại sử dụng phương thức điều khiển từ xa.",
         "asOf": "2026-10-15",
         "source": "chinadaily-robot"
       },
       "insight": {
-        "text": "“Đi được” khác “tự biết đi”: robot có người điều khiển có thể nhanh hơn, nhưng việc nhìn đường vẫn do người làm.",
+        "text": "Một robot có thể chạy nhanh nhờ nhận điều khiển từ xa, còn robot khác phải tự tìm đường. Vì đây là hai khả năng khác nhau, khi so thành tích cần xem cả thời gian hoàn thành lẫn mức độ hỗ trợ của con người.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "teacup": {
-      "label": "Núi chữ và giỏ cử động",
-      "art": "Bàn trà đá dưới đèn lồng giấy: chén men ngọc, ấm đất, một giỏ tre nhỏ đựng vài cuộn giấy “dữ liệu bàn tay”. Cánh tay robot nhiều khớp vươn vào từ bên phải, đầu robot là một chiếc đèn lồng. Phía sau, mờ trong sương, một núi gáy sách dâng vào mây. Rút một thẻ tre: đầu sáng lên ngay, còn bàn tay run, trượt, thử lại.",
-      "prompt": "Rút một thẻ tre để ra lệnh",
+      "label": "Robot học thao tác bằng tay",
+      "art": "Bàn trà đá dưới đèn lồng giấy: chén men ngọc, ấm đất, một giỏ tre nhỏ đựng vài cuộn giấy “dữ liệu bàn tay”. Cánh tay robot men xanh gắn trên đế bên phải bàn trà, hai ngón kẹp khép quanh quai ấm. Phía sau, mờ trong sương, một núi gáy sách dâng vào mây. Rút một thẻ tre, đèn trên đế cánh tay sáng lên khi nhận lệnh. Bàn tay vẫn run và phải thử lại.",
+      "prompt": "Chạm một thẻ tre để ra lệnh cho robot. Bạn cũng có thể chạm trực tiếp vào chén hoặc ấm trà.",
       "commands": [
         {
           "label": "Cầm chén trà lên",
-          "aria": "Ra lệnh: cầm chén trà lên"
+          "aria": "Ra lệnh: cầm chén trà lên",
+          "shortLabel": "Nhấc chén"
         },
         {
           "label": "Rót trà vào chén",
-          "aria": "Ra lệnh: rót trà vào chén"
+          "aria": "Ra lệnh: rót trà vào chén",
+          "shortLabel": "Rót trà"
         },
         {
           "label": "Đưa chén cho khách",
-          "aria": "Ra lệnh: đưa chén trà cho khách"
+          "aria": "Ra lệnh: đưa chén trà cho khách",
+          "shortLabel": "Đưa chén"
         }
       ],
-      "head": "Đầu: hiểu lệnh ngay",
-      "hand": "Tay: run, trượt, thử lại",
-      "scaleTitle": "Núi chữ và giỏ cử động",
-      "scaleAria": "So lượng dữ liệu chữ với dữ liệu thao tác của robot",
-      "pullPrompt": "Kéo quả nặng xuống để lùi xa",
-      "pullValue": "lùi xa {n}%",
-      "textLabel": "núi chữ",
-      "robotLabel": "giỏ cử động",
+      "head": "Robot nhận đúng lệnh",
+      "hand": "Bàn tay vẫn run và cầm trượt",
+      "compareLabel": "So sánh dữ liệu học",
+      "returnLabel": "Quay lại bàn thao tác",
+      "scaleTitle": "Dữ liệu văn bản và dữ liệu thao tác",
+      "scaleAria": "So sánh hai loại dữ liệu dùng để học: văn bản và thao tác của robot",
+      "pullPrompt": "Chạm hoặc kéo hạt gỗ ở cuối dây đèn xuống để so sánh hai loại dữ liệu học. Chạm lần nữa để trở về bàn trà.",
+      "pullValue": "Đã kéo lùi góc nhìn {n}%",
+      "textLabel": "Dữ liệu văn bản · token",
+      "robotLabel": "Dữ liệu robot · lượt thao tác",
       "insight": {
-        "text": "Đầu robot hiểu lệnh ngay. Bàn tay thì run và trượt: nó chưa được tập đủ.",
+        "text": "Trong minh hoạ này, robot nhận đúng yêu cầu nhưng bàn tay vẫn run và cầm trượt. Để thực hiện một thao tác, robot cần học cách điều khiển chuyển động từ dữ liệu thực tế; chỉ có khả năng hiểu câu lệnh là chưa đủ.",
         "asOf": "2026-10-15",
         "source": "gemini-robotics"
       },
       "data": [
         {
-          "text": "Cử động để robot học: kho Open X-Embodiment gom hơn 1 triệu lần thao tác",
+          "text": "Kho dữ liệu Open X-Embodiment tập hợp hơn một triệu lượt thao tác để phục vụ việc học của robot.",
           "asOf": "2026-10-15",
           "source": "oxe-2023"
         },
         {
-          "text": "Chữ để AI học: Llama 3 đã đọc hơn 15 nghìn tỷ mẩu chữ (token)",
+          "text": "Meta cho biết Llama 3 được huấn luyện ban đầu trên hơn 15 nghìn tỷ token, tức các đơn vị mà mô hình dùng để xử lý văn bản.",
           "asOf": "2026-10-15",
           "source": "meta-llama3"
         }
       ],
       "insight2": {
-        "text": "Cái khó nằm ở “tay” hơn ở “đầu”: chữ trên mạng nhiều như núi, còn dữ liệu cầm nắm thật thì hiếm.",
+        "text": "Việc thu thập dữ liệu thao tác thực tế là một khó khăn trong huấn luyện robot. Dù có dữ liệu, khả năng thực hiện công việc vẫn còn phụ thuộc vào phần cứng, cách điều khiển và môi trường xung quanh.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "common": "Hai thứ khác đơn vị — nhưng một bên là núi, một bên là giỏ.",
-      "detail": "Chén mờ bạn vừa thấy là robot tự đoán: chén sẽ đổ nếu nghiêng quá tay. Loại AI tập đoán như vậy gọi là “mô hình thế giới”."
+      "common": "Token văn bản và lượt thao tác robot là hai đơn vị khác nhau. Không thể lấy hai con số này chia cho nhau để kết luận loại dữ liệu nào nhiều hơn bao nhiêu lần.",
+      "detail": "Hình chén mờ minh hoạ dự đoán của robot về điều có thể xảy ra nếu nó nghiêng chén quá mức. Một mô hình học để dự đoán diễn biến của môi trường như vậy được gọi là “mô hình thế giới”.",
+      "readingHint": "Cuộn phần chữ để đọc đủ hai loại dữ liệu ↓"
     },
     "circle": {
-      "label": "Có cần hình người?",
+      "label": "Robot có cần mang hình người?",
       "art": "Đứng sát mép nước nhìn ra hồ trăng: bốn tảng đá bằng nhau đứng trong chỗ nước nông, mỗi tảng có một đường hàn vàng. Chạm từng tảng: đá nứt theo đường hàn, hai nửa mở ra như vỏ hạt, ngọn đèn nhỏ bên trong soi một hình khắc: dáng người, cánh tay nhà máy, bậc thang gãy đi xuống, chiếc ghế trống trong khung cửa.",
-      "prompt": "Chạm từng hòn đá",
+      "prompt": "Chạm từng hòn đá để đọc các góc nhìn về hình dạng robot, việc làm và an toàn.",
       "stoneAria": "Nghe góc nhìn của {who}",
       "perspectives": {
         "stones": [
           {
             "who": "Figure AI · công ty làm robot hình người (2022)",
             "view": {
-              "text": "Thế giới được xây cho con người, nên robot đa năng mang hình người là lối đi có tác động lớn nhất.",
+              "text": "Figure AI cho rằng môi trường sống đã được thiết kế cho con người, nên robot đa năng mang hình người có thể tạo ra tác động lớn nhất. Đây là quan điểm của một công ty đang phát triển loại robot này.",
               "asOf": "2026-10-15",
               "source": "figure-master-plan",
               "kind": "opinion"
             }
           },
           {
-            "who": "Phe robot chuyên dụng · số robot từ IFR (09/2026)",
+            "who": "Góc nhìn về robot chuyên dụng · số liệu IFR (09/2026)",
             "view": {
-              "text": "Khoảng 5 triệu robot đang làm việc trong nhà máy (số liệu IFR) — không con nào có chân. Phe này nói: việc lặp lại cần máy chuyên dụng.",
-              "asOf": "2026-10-15",
+              "text": "Theo World Robotics 2026 của IFR, khoảng năm triệu robot công nghiệp hoạt động trong các nhà máy trên toàn cầu vào năm 2025. Với việc lặp lại, có thể so một robot chuyên dụng với phương án hình người.",
+              "asOf": "2026-11-21",
               "source": "ifr-2026",
               "kind": "opinion"
             }
           },
           {
-            "who": "Người lo việc làm · nhà kinh tế Acemoglu & Restrepo",
+            "who": "Góc nhìn về việc làm · các nhà kinh tế Acemoglu và Restrepo",
             "view": {
-              "text": "Nghiên cứu ở Mỹ (1990–2007, robot nhà máy): thêm 1 robot cho mỗi 1.000 công nhân thì cứ 1.000 người lại có thêm khoảng 2–3 người không có việc.",
+              "text": "Nghiên cứu về robot công nghiệp tại Mỹ giai đoạn 1990–2007 ước tính rằng khi thêm một robot trên mỗi 1.000 công nhân, số người không có việc tăng khoảng hai đến ba người trên mỗi 1.000 người. Phạm vi nghiên cứu là robot nhà máy, không phải robot hình người hiện nay.",
               "asOf": "2026-10-15",
               "source": "nber-robots"
             }
@@ -207,7 +239,7 @@
           {
             "who": "Rodney Brooks · nhà robot học, đồng sáng lập iRobot (09/2025)",
             "view": {
-              "text": "Robot hình người cỡ người thật chưa an toàn khi đứng gần; ông khuyên giữ cách 3 mét, và đoán còn hơn 10 năm nữa chúng mới có lãi.",
+              "text": "Rodney Brooks cho rằng robot đi bộ cỡ người hiện nay chưa an toàn khi ở gần con người và khuyên giữ khoảng cách ba mét. Ông cũng dự đoán còn hơn mười năm nữa loại robot này mới có thể sinh lời. Đây là đánh giá và dự đoán của cá nhân ông.",
               "asOf": "2026-10-15",
               "source": "brooks-2025",
               "kind": "prediction"
@@ -215,12 +247,18 @@
           }
         ],
         "common": {
-          "text": "Chạy nhanh trên đường đua chưa phải làm việc trong nhà. Câu hỏi còn lại: robot vào đời ta với hình dạng nào?",
+          "text": "Thành tích trên đường đua chưa cho biết robot có làm việc hiệu quả và an toàn trong nhà hay không. Việc chọn robot hình người hay robot chuyên dụng cần gắn với công việc cụ thể, điều kiện sử dụng và ảnh hưởng đến con người.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
-      }
+      },
+      "voiceLabels": [
+        "Hình người",
+        "Chuyên dụng",
+        "Việc làm",
+        "An toàn"
+      ]
     }
   },
   "sources": {
@@ -229,56 +267,56 @@
       "publisher": "AP (đăng lại trên Michigan Public)",
       "url": "https://www.michiganpublic.org/2026-04-20/a-humanoid-robot-sprints-past-the-human-half-marathon-world-record-in-beijing-race",
       "date": "2026-04-20",
-      "note": "Bài AP nhắc lại giải 2025: robot thắng mất 2:40:42, nhiều robot ngã hoặc không về đích. Trang chặn công cụ tra cứu; nội dung đối chiếu qua bản đăng lại của KUOW và Interesting Engineering."
+      "note": "Bài AP nhắc lại giải năm 2025: robot về nhất mất 2 giờ 40 phút 42 giây, còn nhiều robot ngã hoặc không về đích. Trang chặn công cụ tra cứu nên nội dung được đối chiếu qua bản đăng lại của KUOW và Interesting Engineering."
     },
     "chinadaily-robot": {
       "title": "Robots outrun humans at Beijing half marathon",
       "publisher": "China Daily (Yang Cheng, Li Wei)",
       "url": "https://mobile.chinadaily.com.cn/html5/2026-04/20/content_001_69e52c8eed50be540e72ebd7.htm",
       "date": "2026-04-20",
-      "note": "Robot “Flash” của Honor về nhất hạng tự định hướng trong 50:26; hơn 40% đội thi tự định hướng; hơn 100 đội (năm 2025 gần 20). Kỷ lục người 57:20 của Jacob Kiplimo lập tại Lisbon tháng 3."
+      "note": "Bài viết ghi nhận robot “Flash” của Honor về nhất hạng tự định hướng trong 50 phút 26 giây. Hơn 40% trong hơn 100 đội thi sử dụng robot tự định hướng; năm 2025 có gần 20 đội. Kỷ lục của Jacob Kiplimo là 57 phút 20 giây, lập tại Lisbon vào tháng 3."
     },
     "ie-robot": {
       "title": "Humanoid robot surpasses human world record",
       "publisher": "Interesting Engineering (Christopher McFadden)",
       "url": "https://interestingengineering.com/innovation/humanoid-robot-surpasses-human-world-record",
       "date": "2026-04-19",
-      "note": "Một phiên bản điều khiển từ xa của cùng robot về đích trong 48:19; robot thắng tên “Lightning”. Tên robot khác nhau giữa các báo (Lightning / Flash / Shandian 闪电)."
+      "note": "Một phiên bản điều khiển từ xa của cùng robot hoàn thành trong 48 phút 19 giây. Các báo dùng những tên dịch khác nhau cho robot: Lightning, Flash hoặc Shandian (闪电)."
     },
     "beijing-gov-robot": {
       "title": "Who is Winner? Champion Crowned for Humanoid Robot Half Marathon",
       "publisher": "Beijing Municipal Government (english.beijing.gov.cn)",
       "url": "https://english.beijing.gov.cn/latest/news/202604/t20260419_4593508.html",
       "date": "2026-04-19",
-      "note": "Thông tin chính thức: robot “Shandian” (闪电) của đội Monkey King thắng với 50:26; thời gian robot điều khiển từ xa nhân hệ số 1,2."
+      "note": "Thông tin chính thức ghi nhận Shandian (闪电) của đội Monkey King vô địch với thời gian 50 phút 26 giây. Khi xếp hạng, thời gian của robot điều khiển từ xa được nhân hệ số 1,2."
     },
     "aljazeera-robot": {
       "title": "Humanoid robot breaks half marathon world record in Beijing",
       "publisher": "Al Jazeera",
       "url": "https://www.aljazeera.com/amp/sports/2026/4/19/humanoid-robot-breaks-half-marathon-world-record-in-beijing",
       "date": "2026-04-19",
-      "note": "Người và robot chạy trên hai làn riêng để tránh va chạm; theo CCTV, robot thắng chạy trung bình khoảng 25 km/h."
+      "note": "Người và robot chạy trên hai làn riêng để tránh va chạm. Bài viết dẫn CCTV cho biết robot về nhất đạt tốc độ trung bình khoảng 25 km/h."
     },
     "ifr-2026": {
       "title": "Five Million Robots Now Operate in Factories Globally",
       "publisher": "International Federation of Robotics (IFR)",
-      "url": "https://ifr.org/ifr-press-releases/five-million-robots-now-operate-in-factories-globally",
+      "url": "https://ifr.org/news/five-million-robots-now-operate-in-factories-globally/1",
       "date": "2026-09-24",
-      "note": "Báo cáo World Robotics 2026 (số liệu năm 2025): 5 triệu robot công nghiệp đang hoạt động, hơn 600.000 robot lắp mới trong năm."
+      "note": "Báo cáo World Robotics 2026 sử dụng số liệu năm 2025: có khoảng năm triệu robot công nghiệp đang hoạt động và hơn 600.000 robot được lắp mới trong năm."
     },
     "gemini-robotics": {
       "title": "Gemini Robotics brings AI into the physical world",
       "publisher": "Google DeepMind",
       "url": "https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/",
       "date": "2025-03-12",
-      "note": "Mô hình thị giác–ngôn ngữ–hành động (VLA) dựng trên Gemini 2.0, thêm cử động vật lý làm đầu ra."
+      "note": "Mô hình thị giác–ngôn ngữ–hành động (VLA) được xây dựng trên Gemini 2.0, với đầu ra bổ sung là các hành động vật lý."
     },
     "oxe-2023": {
       "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
       "publisher": "Open X-Embodiment Collaboration (arXiv 2310.08864)",
       "url": "https://arxiv.org/abs/2310.08864",
       "date": "2023-10",
-      "note": "Hơn 1 triệu lượt thao tác từ 22 loại robot, do 21 tổ chức góp dữ liệu."
+      "note": "Kho dữ liệu tập hợp hơn một triệu lượt thao tác của 22 loại robot, do 21 tổ chức đóng góp."
     },
     "meta-llama3": {
       "title": "Introducing Meta Llama 3",
@@ -292,7 +330,7 @@
       "publisher": "Figure AI",
       "url": "https://www.figure.ai/master-plan",
       "date": "2022-05-20",
-      "note": "Quan điểm của chính công ty làm robot hình người."
+      "note": "Đây là quan điểm của Figure AI, công ty đang phát triển robot hình người."
     },
     "nber-robots": {
       "title": "Robots and Jobs: Evidence from US Labor Markets",
@@ -306,7 +344,7 @@
       "publisher": "Rodney Brooks",
       "url": "https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/",
       "date": "2025-09-26",
-      "note": "Bài luận cá nhân: thiếu cảm giác chạm và lực nên robot khó khéo tay; khuyên không đứng gần robot đi bộ cỡ người dưới 3 mét."
+      "note": "Trong bài luận cá nhân này, Rodney Brooks cho rằng việc thiếu cảm giác chạm và lực khiến robot khó thao tác khéo léo. Ông khuyên không đứng trong phạm vi ba mét quanh robot đi bộ cỡ người."
     }
   }
 }

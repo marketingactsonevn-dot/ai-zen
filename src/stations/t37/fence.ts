@@ -717,7 +717,7 @@ export function fenceScene(ctx: SceneCtx) {
     for (let i = 0; i < N; i++) {
       // (a tall frame: further round toward you, so the pile is in the narrow view)
       const a = YAW0 + (tall ? 20 + i * 8 : 40 + i * 8) * (Math.PI / 180)
-      const R = (tall ? 4.25 : 4.5) + (i % 2) * 0.3
+      const R = (tall ? 3.72 : 3.65) + (i % 2) * 0.18
       const x = Math.sin(a) * R, z = Math.cos(a) * R
       const g = new THREE.Group()
       g.position.set(x, 0, z)

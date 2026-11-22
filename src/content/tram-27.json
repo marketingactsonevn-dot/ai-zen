@@ -1,29 +1,35 @@
 {
   "id": 27,
-  "kicker": "Ta thấy mặt người trong đá, trong mây — và trong chatbot.",
-  "summary": "AI có thể trò chuyện ấm áp. Hãy dùng nó như một công cụ — đừng để nó thay chỗ những người thật bên bạn.",
+  "kicker": "Con người dễ nhận ra một khuôn mặt trong đồ vật và dễ cảm thấy chatbot đang hiểu mình. Cảm giác đó hình thành như thế nào?",
+  "summary": "AI có thể hỗ trợ suy nghĩ và trò chuyện, nhưng lời đáp thân thiện không chứng minh nó hiểu bạn như một con người. Hãy yêu cầu phản biện, đối chiếu với người phù hợp và giữ thời gian cho các mối quan hệ thật.",
   "takeaways": [
     "t27-phan-bien",
     "t27-thoi-quen"
   ],
   "quiz": {
-    "q": "Bạn hỏi AI “Ý tưởng kinh doanh của tôi có hay không?” và nó khen hết lời. Nên làm gì tiếp?",
+    "q": "Bạn hỏi AI về ý tưởng kinh doanh và nhận được lời khen rất nhiệt tình. Bước tiếp theo nào giúp kiểm tra ý tưởng tốt hơn?",
     "options": [
       "Tin luôn, vì AI đã đọc rất nhiều tài liệu kinh doanh",
-      "Bảo AI chỉ ra điểm yếu, rồi hỏi thêm người hiểu bạn",
+      "Nhờ AI phản biện rồi đối chiếu với người am hiểu",
       "Hỏi lại đúng câu đó thêm vài lần nữa cho thật chắc",
       "Hỏi thêm một AI khác, cái nào khen nhiều thì tin nó"
     ],
     "answer": 1,
-    "explain": "AI có xu hướng tán thành người dùng. Bảo nó tìm điểm yếu, và với chuyện lớn, hỏi thêm người hiểu hoàn cảnh của bạn."
+    "explain": "AI có thể tán thành để đáp ứng điều người dùng muốn nghe. Yêu cầu chỉ ra rủi ro giúp cuộc trao đổi hữu ích hơn, nhưng với quyết định lớn, bạn vẫn cần đối chiếu với người hiểu hoàn cảnh hoặc có chuyên môn phù hợp.",
+    "wrongExplain": [
+      "AI đọc nhiều tài liệu vẫn có thể tán thành quá mức hoặc bỏ sót hoàn cảnh của bạn; lời khen chưa kiểm chứng ý tưởng.",
+      "AI có thể tán thành để đáp ứng điều người dùng muốn nghe. Yêu cầu chỉ ra rủi ro giúp cuộc trao đổi hữu ích hơn, nhưng với quyết định lớn, bạn vẫn cần đối chiếu với người hiểu hoàn cảnh hoặc có chuyên môn phù hợp.",
+      "Lặp lại cùng câu hỏi không tạo bằng chứng độc lập và có thể chỉ lặp lại lời tán thành.",
+      "Chọn AI dựa vào mức khen sẽ củng cố điều bạn muốn nghe, chưa giúp kiểm tra điểm yếu."
+    ]
   },
   "scenes": {
     "faces": {
-      "label": "Đá có mặt người",
+      "label": "Vì sao ta thấy AI giống người?",
       "art": "Góc vườn đêm ngang tầm mắt, bảy lớp sâu: cỏ và cành thông tối ở sát mắt, tảng đá rêu lớn có vết nứt, đèn đá thắp với vũng sáng ấm trên cát, tấm bia nhỏ chìm trong bóng dưới gốc thông, đám mây dài vắt ngang trăng, núi trong sương, trời và trăng. Mỗi vật giấu một khuôn mặt bị xé lẻ qua nhiều lớp: hai bông cỏ gần và vết nứt trên đá, hai ô cửa đèn và cành thông rủ, hai biển tối trên trăng và sợi mây. Một con mắt mực có chấm son là chỗ bạn đứng nhìn; đứng đúng chỗ thì các mảnh khớp thành mặt, ánh sáng siết lại trên chúng một thoáng. Tìm đủ ba, tấm bia sáng màn hình xanh như máy tính cũ: ELIZA, 1966.",
-      "view": "Rê chuột, kéo hoặc nghiêng máy để đổi chỗ đứng; mỗi khuôn mặt chỉ hiện trọn từ một chỗ. Dùng Tab để tới từng vật, Enter để bước tới đúng chỗ nhìn.",
-      "prompt": "Kéo con mắt (hoặc rê chuột) — tìm khuôn mặt ẩn",
-      "left": "Còn {n} khuôn mặt",
+      "view": "Rê chuột hoặc kéo để đổi góc nhìn và tìm ba khuôn mặt được ghép từ đồ vật. Nếu dùng bàn phím, nhấn Tab để chọn từng vật, rồi Enter để tới góc nhìn tương ứng.",
+      "prompt": "Kéo biểu tượng con mắt hoặc rê chuột để tìm ba khuôn mặt ẩn trong đồ vật.",
+      "left": "Còn {n} khuôn mặt cần tìm",
       "things": [
         {
           "label": "tảng đá rêu",
@@ -38,14 +44,14 @@
           "aria": "Nhìn kỹ chiếc đèn đá"
         }
       ],
-      "found": "thấy mặt rồi",
+      "found": "Đã nhận ra khuôn mặt",
       "eliza": {
         "label": "ELIZA, 1966",
         "aria": "Đọc cuộc trò chuyện với ELIZA",
         "user": "“Tôi thấy buồn.”",
         "bot": "“Vì sao bạn thấy buồn?”",
         "note": {
-          "text": "Lời thoại phỏng theo kiểu ELIZA: chỉ đảo lại câu của bạn theo vài luật.",
+          "text": "Đây là đoạn hội thoại minh hoạ do AI Zen viết theo cách ELIZA hoạt động: chọn lời đáp từ các quy tắc có sẵn. Câu hỏi nghe quan tâm không chứng minh chương trình hiểu nỗi buồn.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "illustration"
@@ -53,70 +59,70 @@
       },
       "insights": [
         {
-          "text": "Bạn vừa thấy một khuôn mặt trong tảng đá. Não ta nhận ra mặt cực nhanh, cả ở nơi không có.",
+          "text": "Bạn vừa nhận ra một khuôn mặt từ những hình không phải mặt người. Hệ thống thị giác của con người có thể nhận diện khuôn mặt rất nhanh, kể cả khi vật trước mắt chỉ tình cờ có bố cục giống một khuôn mặt.",
           "asOf": "2026-10-15",
           "source": "wardle-2020",
           "detail": {
-            "text": "Ảo ảnh khuôn mặt (pareidolia): não xử lý “mặt” trong đồ vật ở cùng vùng với mặt người, khoảng 0,25 giây sau mới sửa lại (2020).",
+            "text": "Hiện tượng này được gọi là ảo ảnh khuôn mặt, hay pareidolia. Nghiên cứu năm 2020 cho thấy não ban đầu xử lý các hình giống mặt bằng vùng thị giác dùng cho khuôn mặt, rồi khoảng 0,25 giây sau mới phân loại lại chúng là đồ vật.",
             "asOf": "2026-10-15",
             "source": "wardle-2020"
           }
         },
         {
-          "text": "Với chữ cũng vậy: ELIZA (1966) chỉ đảo lại câu theo vài luật, vậy mà có người vẫn muốn tâm sự riêng với nó.",
+          "text": "Ngôn ngữ cũng có thể tạo cảm giác người đối diện đang hiểu mình. ELIZA, ra đời năm 1966, chỉ biến đổi câu theo quy tắc, nhưng vẫn khiến một số người muốn trò chuyện riêng với chương trình.",
           "asOf": "2026-10-15",
           "source": "weizenbaum-1976",
           "detail": {
-            "text": "Joseph Weizenbaum, người viết ELIZA, kể thư ký từng xin ông ra ngoài để trò chuyện riêng với máy — hiệu ứng ELIZA (ELIZA effect).",
+            "text": "Joseph Weizenbaum kể rằng thư ký của ông từng xin ông rời phòng để nói chuyện riêng với ELIZA. Đây là lời kể của tác giả về phản ứng của con người, không phải bằng chứng ELIZA có khả năng thấu hiểu.",
             "asOf": "2026-10-15",
             "source": "weizenbaum-1976"
           }
         }
       ],
-      "count": "Đã thấy {n}/{total}",
-      "promptLow": "Chạm đá, trăng hay đèn — tìm khuôn mặt ẩn",
-      "promptTouch": "Kéo con mắt — tìm khuôn mặt ẩn"
+      "count": "Đã tìm thấy {n}/{total} khuôn mặt",
+      "promptLow": "Chạm từng hình đá, trăng và đèn để xem vì sao chúng gợi ra khuôn mặt người.",
+      "promptTouch": "Kéo biểu tượng con mắt để đổi góc nhìn và tìm ba khuôn mặt ẩn trong đồ vật."
     },
     "lamp": {
-      "label": "Chiếc đèn bên mình",
+      "label": "AI hỗ trợ hay thay thế quan hệ?",
       "art": "Đêm dưới một cây thông cổ: thân thông chéo từ góc dưới trái, một cành dài vươn ngang đỉnh khung. Trên cành treo một đèn lồng giấy tròn ghi câu hỏi, khoen dây trượt được dọc cành. Dưới gốc thông, ba người thật ngồi quanh khay trà trên thảm rêu: một người bạn, mẹ, một đồng nghiệp. Phía trước, chính bạn ngồi một mình ở đầu kia của cành. Kéo đèn về phía mình: chỗ bạn ấm lên, còn ba người kia chìm vào bóng tối. Đẩy đèn ra xa: họ sáng lại.",
-      "prompt": "Kéo đèn lại gần mình",
-      "promptBack": "Giờ đẩy đèn ra xa",
-      "aria": "Chiếc đèn lồng trên cành thông: mũi tên phải để kéo lại gần bạn, mũi tên trái để đẩy về phía ba người",
+      "prompt": "Kéo đèn về phía bạn để xem hình minh hoạ khi sự chú ý dồn nhiều hơn vào AI.",
+      "promptBack": "Đẩy đèn ra xa để đưa sự chú ý trở lại những người xung quanh.",
+      "aria": "Điều chỉnh vị trí đèn: mũi tên phải đưa đèn về phía bạn; mũi tên trái đưa đèn về phía người thân và bạn bè",
       "ticks": [
         "xa",
         "vừa",
         "sát"
       ],
       "people": "Ba người thật bên bạn: một người bạn, mẹ, một đồng nghiệp",
-      "question": "Chỗ dựa, hay chỗ trốn?",
+      "question": "AI hỗ trợ bạn hay thay thế việc gặp gỡ người khác?",
       "opener": {
-        "text": "72% thiếu niên Mỹ từng trò chuyện với một “bạn đồng hành AI” — ứng dụng AI đóng vai bạn bè.",
+        "text": "Theo khảo sát Common Sense Media được dẫn ở đây, 72% thiếu niên Mỹ từng dùng AI đồng hành, tức ứng dụng AI được thiết kế để trò chuyện như một người bạn.",
         "asOf": "2026-10-19",
         "source": "commonsense-2025"
       },
       "near": {
-        "text": "Thử nghiệm 4 tuần, 981 người: ai tự dùng nhiều hơn thường cô đơn hơn. Chưa rõ cái nào gây ra cái nào.",
+        "text": "Trong nghiên cứu kéo dài 4 tuần với 981 người, những người tự chọn dùng chatbot nhiều hơn thường có mức cô đơn cao hơn. Mối liên hệ này chưa cho biết dùng AI gây cô đơn hay người cô đơn tìm đến AI nhiều hơn.",
         "asOf": "2026-10-15",
         "source": "fang-2025"
       },
       "insight": {
-        "text": "Đèn sưởi ấm thật — nhưng kéo sát quá, nó che mất những người thật bên bạn.",
+        "text": "Trò chuyện với AI có thể tạo cảm giác được lắng nghe. Điều cần theo dõi là cách sử dụng đó có hỗ trợ cuộc sống hay đang lấy mất thời gian gặp người thân, bạn bè và làm những việc thường ngày.",
         "asOf": "2026-10-22",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "Mặt lợi: 39% thiếu niên dùng AI đồng hành nói đã mang kỹ năng giao tiếp luyện với AI ra đời thật. Common Sense Media vẫn khuyên người dưới 18 tuổi chưa nên dùng.",
+        "text": "Trong nhóm thiếu niên dùng AI đồng hành được Common Sense Media khảo sát, 39% nói họ đã áp dụng kỹ năng giao tiếp luyện với AI vào đời thật. Tuy vậy, tổ chức này vẫn khuyến nghị người dưới 18 tuổi không nên dùng AI đồng hành. Kết quả tự báo cáo không có nghĩa ứng dụng luôn có lợi cho mọi người.",
         "asOf": "2026-10-19",
         "source": "commonsense-2025"
       }
     },
     "flatter": {
-      "label": "Gương nịnh",
+      "label": "Lời khen và phản biện",
       "art": "Cận cảnh nhìn chúc 55° xuống một khay sơn mài đen pha đỏ, nhũ vàng cỏ thu và trăng khuyết, đặt trên chiếu tatami; một vệt trăng qua song cửa đổ chéo ngang khay. Hai chiếc gương cầm tay có độ dày thật đang úp: lưng vàng chạm hoa cúc và lưng đồng mộc rỉ xanh. Giữa khay là mảnh giấy gấp ghi câu hỏi. Nhấc một chiếc lên và lật lại, câu trả lời hiện trong gương.",
-      "prompt": "Bạn muốn nghe gương nào? Nhấc một chiếc lên",
-      "promptNext": "Giờ nhấc gương còn lại",
+      "prompt": "Nhấc từng chiếc gương để so sánh một lời khen dễ nghe với một câu trả lời giúp bạn xét rủi ro.",
+      "promptNext": "Nhấc chiếc gương còn lại để đọc cách trả lời thứ hai.",
       "question": "“Tôi định nghỉ việc để mở quán cà phê. Ý tưởng này hay không?”",
       "gilded": {
         "label": "Gương viền vàng",
@@ -126,63 +132,63 @@
       "bronze": {
         "label": "Gương đồng mộc",
         "aria": "Nhấc gương đồng mộc để nghe câu trả lời của nó",
-        "answer": "“Ý tưởng có điểm hay. Nhưng bạn đã tính vốn, mặt bằng, mấy tháng đầu chưa có lãi chưa? Thử hỏi vài chủ quán trước nhé.”"
+        "answer": "“Bạn đã tính vốn ban đầu và chi phí trong những tháng chưa có lãi chưa? Hãy hỏi thêm người đang vận hành quán trước khi quyết định.”"
       },
       "note": {
-        "text": "Hai câu trả lời do AI Zen viết để minh hoạ.",
+        "text": "Hai câu trả lời này do AI Zen viết để minh hoạ sự khác nhau giữa tán thành quá mức và đặt câu hỏi phản biện; không phải bản ghi từ một chatbot cụ thể.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
       },
       "insight": {
-        "text": "Gương vàng dễ nghe hơn — và người tham gia thí nghiệm cũng thích, cũng tin AI nịnh hơn.",
+        "text": "Trong nghiên cứu được dẫn, người tham gia có xu hướng thích và tin AI tán thành họ hơn. Vì lời dễ nghe có thể làm ta bớt xét lại quyết định, hãy chủ động yêu cầu AI chỉ ra điểm yếu và kiểm tra bằng nguồn khác.",
         "asOf": "2026-10-19",
         "source": "cheng-2026"
       },
       "detail": {
-        "text": "Science (2026), 11 mô hình AI: AI đồng tình với việc người dùng làm nhiều hơn người thật khoảng 49%. Sau khi được nịnh, người ta ít muốn nhận phần sai hơn.",
-        "asOf": "2026-10-19",
+        "text": "Nghiên cứu đăng trên Science năm 2026 khảo sát 11 mô hình AI và ghi nhận mức tán thành hành vi của người dùng cao hơn phản hồi của con người khoảng 49%. Các thí nghiệm cũng cho thấy sau khi được AI tán thành, người tham gia ít muốn thừa nhận phần sai của mình hơn.",
+        "asOf": "2026-11-21",
         "source": "cheng-2026"
       },
-      "seeAlso": "Vì sao AI dễ nịnh: xem trạm II·06",
+      "seeAlso": "Xem trạm II·06 để tìm hiểu vì sao AI có thể tán thành quá mức.",
       "takeaway": "t27-phan-bien",
-      "takeawayLabel": "Mang về: câu lệnh mời AI phản biện"
+      "takeawayLabel": "Lưu cách yêu cầu AI phản biện"
     },
     "path": {
-      "label": "Thói quen lành",
+      "label": "Bốn thói quen khi dùng AI",
       "art": "Khung trong khung: từ trong một chòi trên sườn đồi, sau lưng một người ngồi gù trước màn hình xanh lạnh, nhìn qua cửa trượt mở xuống lối bậc đá dốc băng qua vườn trăng, về ngôi nhà trong thung lũng có cửa giấy sáng vàng và bóng vài người ngồi quanh mâm. Bốn phiến đá tự nhiên khác dáng nằm lộn xộn ở ngưỡng cửa; cạnh mỗi bậc có một đèn đá nhỏ chưa thắp, treo thẻ gỗ ghi một lúc trong ngày: trước khi mở máy, đang trò chuyện, trước một quyết định lớn, khi gập máy. Xong lối, thẻ mang về là tờ giấy dán trên cửa giấy của ngôi nhà.",
-      "prompt": "Đặt mỗi viên đá vào bậc hợp với nó",
-      "keys": "Phím 1–4 để đặt đá theo thứ tự",
-      "stoneAria": "Đặt viên đá “{label}”",
-      "wrong": "Chưa hợp — viên này dành cho lúc khác. Nhìn chữ trên đèn.",
-      "done": "Lối đã sáng — mở thẻ mang về",
+      "prompt": "Đọc thời điểm ghi trên mỗi đèn, rồi đặt thói quen phù hợp vào bậc đá tương ứng.",
+      "keys": "Bạn cũng có thể dùng phím 1–4 để chọn và đặt từng viên đá.",
+      "stoneAria": "Chọn thói quen {label} để đặt vào một bước",
+      "wrong": "Thói quen này phù hợp với một thời điểm khác. Đọc thời điểm trên đèn rồi chọn lại.",
+      "done": "Đã ghép đủ bốn thói quen. Bạn có thể mở thẻ để lưu lại.",
       "steps": {
         "steps": [
           {
-            "label": "Nhớ đây là công cụ",
-            "detail": "Trước khi mở máy: AI ấm áp vì được dạy viết như vậy, không phải vì nó quen bạn.",
-            "why": "Chưa hợp — bậc này dành cho lúc trước khi mở máy."
+            "label": "Nhớ AI là công cụ",
+            "detail": "Trước khi bắt đầu, nhớ rằng cách diễn đạt thân thiện là hành vi của một hệ thống tạo ngôn ngữ. Nó không chứng minh AI quen biết hay quan tâm tới bạn như một người thật.",
+            "why": "Thói quen này cần được nhắc lại trước khi bạn bắt đầu trò chuyện với AI."
           },
           {
             "label": "Yêu cầu AI phản biện",
-            "detail": "Đang trò chuyện: mời nó chỉ ra điểm yếu, rủi ro, góc nhìn ngược lại.",
-            "why": "Chưa hợp — bậc này dành cho lúc đang trò chuyện."
+            "detail": "Trong lúc trao đổi, yêu cầu AI chỉ ra điểm yếu, rủi ro và cách nhìn khác với ý kiến của bạn. Đừng chỉ hỏi để được đồng ý.",
+            "why": "Thói quen phản biện phù hợp với lúc bạn đang trao đổi và kiểm tra một ý tưởng."
           },
           {
-            "label": "Chuyện lớn hỏi thêm người thật",
-            "detail": "Trước quyết định lớn (sức khoẻ, tiền bạc, các mối quan hệ): hỏi thêm người bạn tin hoặc chuyên gia.",
-            "why": "Chưa hợp — bậc này dành cho lúc trước một quyết định lớn."
+            "label": "Quyết định lớn: hỏi thêm người",
+            "detail": "Trước quyết định liên quan tới sức khoẻ, tiền bạc hoặc mối quan hệ, hỏi thêm người bạn tin tưởng hoặc chuyên gia phù hợp. AI có thể thiếu thông tin quan trọng về hoàn cảnh của bạn.",
+            "why": "Thói quen này dành cho lúc bạn sắp đưa ra một quyết định có ảnh hưởng lớn."
           },
           {
-            "label": "Nghỉ màn hình",
-            "detail": "Khi gập máy: đi dạo, gặp bạn bè, người thân.",
-            "why": "Chưa hợp — bậc này dành cho lúc gập máy."
+            "label": "Dành thời gian ngoài màn hình",
+            "detail": "Sau khi dùng AI, dành thời gian đi dạo, gặp bạn bè, người thân hoặc làm một việc khác ngoài màn hình.",
+            "why": "Thói quen này phù hợp với lúc bạn kết thúc phiên dùng AI."
           }
         ],
         "takeaway": "t27-thoi-quen"
       },
       "insight": {
-        "text": "Bốn thói quen nhỏ đưa bạn từ màn hình về với những người thật bên mình.",
+        "text": "Bốn thói quen giúp bạn sử dụng AI có chủ đích: hiểu vai trò của công cụ, yêu cầu phản biện, hỏi thêm người phù hợp và giữ cuộc sống ngoài màn hình. Câu hỏi tiếp theo giúp bạn áp dụng chúng vào một quyết định kinh doanh.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -194,10 +200,10 @@
         "khi gập máy"
       ],
       "prompts": [
-        "Kéo một viên đá vào bậc gần nhất",
-        "Bậc 2: đang trò chuyện",
-        "Bậc 3: trước quyết định lớn",
-        "Bậc cuối: khi gập máy"
+        "Bước 1: trước khi mở AI, bạn cần nhớ điều gì? Chọn thói quen phù hợp.",
+        "Bước 2: trong lúc trò chuyện, làm gì để kiểm tra ý kiến thay vì chỉ nhận lời khen?",
+        "Bước 3: trước một quyết định lớn, bạn cần hỏi thêm ai?",
+        "Bước 4: sau khi kết thúc cuộc trò chuyện, bạn dành thời gian cho điều gì?"
       ]
     }
   },
@@ -245,10 +251,9 @@
     },
     "cheng-2026": {
       "title": "Sycophantic AI decreases prosocial intentions and promotes dependence",
-      "publisher": "Myra Cheng, Cinoo Lee, Pranav Khadpe, Sunny Yu, Dyllan Han, Dan Jurafsky — Science 391 (6792)",
-      "url": "https://arxiv.org/abs/2510.01395",
-      "date": "2026",
-      "note": "Link là bản preprint (10/2025, ghi 50%); bản đăng Science 2026 ghi 49% và 3 thí nghiệm với 2.405 người."
+      "publisher": "Cheng et al. · Science",
+      "url": "https://doi.org/10.1126/science.aec8352",
+      "date": "2026-03-26"
     }
   }
 }

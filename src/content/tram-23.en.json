@@ -1,27 +1,39 @@
 {
   "id": 23,
   "kicker": "Inside an AI are billions of numbers no one can read directly. Researchers are lowering lanterns to look.",
-  "summary": "Researchers can now see concepts and thinking steps inside an AI — but only a small part so far.",
+  "summary": "Researchers have found some concepts and paths of influence inside an AI — but only a small part so far.",
   "quiz": {
-    "q": "How can you tell an AI really thinks through “Texas” before answering “Austin”?",
+    "q": "How can you test whether the “Texas” representation contributes to the answer “Austin”?",
     "options": [
       "Ask the AI which steps it took, then simply trust what it tells you",
-      "Swap “Texas” for “California” inside and see if the answer changes",
+      "Replace the Texas representation with California and retest",
       "Time whether the AI answers quickly or slowly",
       "Count how many neurons inside light up at the same time"
     ],
     "answer": 1,
-    "explain": "What an AI says about itself may not be true; changing something inside and watching the result is evidence."
+    "explain": "In this experiment, changing an intermediate representation and seeing the answer change is evidence of its influence. The AI's own account is not enough.",
+    "wrongExplain": [
+      "A self-report may not match the internal process. Change a representation and check its effect on the answer.",
+      "In this experiment, changing an intermediate representation and seeing the answer change is evidence of its influence. The AI's own account is not enough.",
+      "Answering time does not tell you whether the Texas representation contributes to Austin.",
+      "Neurons being active together shows co-occurrence. An intervention helps test their influence on the answer."
+    ]
   },
   "scenes": {
     "bridge": {
       "label": "The concept stone",
       "art": "Looking almost straight down into a round pond held by a thick ring of mossy stones, like a koi painting. Under the clear water a slab on the bottom is carved with a suspension bridge. A paper lantern hangs from a bamboo pole right above it; pull the lantern down toward the water and its pool of light closes in on the slab, the carving glows vermilion, the koi leave their free swim to hold the cable and then parade along it, and two vermilion towers appear in the reflection though nothing stands above the pond.",
-      "prompt": "Drag the lantern down toward the water",
+      "prompt": "Increase the Golden Gate Bridge activation: pull the lantern down",
       "prompt2": "Pull further, to the last notch",
-      "levels": ["light", "strong", "very strong"],
-      "fish": "Koi = the ideas swimming in the AI's head",
-      "slider": "The dial: how strong the “Golden Gate Bridge” concept is",
+      "levels": [
+        "light",
+        "strong",
+        "very strong"
+      ],
+      "fish": "Koi illustrate content appearing in the answer",
+      "slider": "Golden Gate Bridge concept activation",
+      "before": "Before the increase",
+      "after": "With increased activation",
       "stone": "The carved stone = a concept already sitting inside the AI",
       "sliderAria": "Drag to turn up the “Golden Gate Bridge” concept inside the model (← → keys)",
       "valueText": "Level {n}/{total}",
@@ -51,16 +63,18 @@
         "text": "Anthropic found millions of such concepts in Claude 3 Sonnet (called features), then opened “Golden Gate Claude” for anyone to try for about 24 hours.",
         "asOf": "2026-10-15",
         "source": "anthropic-mapping-mind"
-      }
+      },
+      "interactionHint": "Choose an activation level, then compare the answers below. The pond illustrates how changing an internal feature can affect a model’s response."
     },
     "lotus": {
       "label": "One stem, many petals",
       "art": "The camera sits right on the night water; the moon is out of frame, only its road runs toward us. In the middle of that road stands a large white lotus bud: five petals closed into one bud on one stem, which dives into the water, where it is written “one neuron”. Flick the water and ripples spread, the petals sway and close again; with enough energy the bud bursts, and the five petals drift away as five small flowers at different distances, each carrying an ink mark and its meaning: DNA, Hebrew letters, legal text, a web request, a nutrition label. Under the water, silver threads still tie all five to one stem.",
-      "prompt": "Flick the water a few times to split the bud",
-      "prompt2": "Flick again — the bud is about to open",
+      "prompt": "Flick the water 3 times to see the patterns separate",
+      "prompt2": "Keep going — each flick opens another part",
+      "progress": "{n}/3 flicks",
       "shakeAria": "Stir the water to separate the stacked meanings (or press Space)",
-      "neuron": "one neuron — a tiny point inside an AI that lights up when it meets something it recognises",
-      "decode": "Flicking = how researchers pull the meanings apart",
+      "neuron": "A neuron is a unit of computation; it can participate in several different patterns.",
+      "decode": "Flicking is an illustration: researchers use computational methods to separate overlapping patterns.",
       "meanings": [
         "DNA sequences",
         "Hebrew script",
@@ -80,7 +94,7 @@
         "source": "anthropic-monosemanticity"
       },
       "insight": {
-        "text": "One neuron lights up for DNA, Hebrew script and legal text alike: an AI holds more ideas than it has neurons.",
+        "text": "One neuron can participate in several patterns. Once a concept is identified, the next scene explores increasing its activation.",
         "asOf": "2026-10-15",
         "source": "anthropic-monosemanticity"
       },
@@ -88,37 +102,76 @@
         "text": "This is called superposition. In 2023 Anthropic split 512 neurons of a small model into more than 4,000 separate concepts — the same way the “carved stone” on the next slide was found.",
         "asOf": "2026-10-15",
         "source": "toy-superposition"
-      }
+      },
+      "actionLabel": "Tap to open the lotus"
     },
     "stream": {
       "label": "Following the water",
       "art": "Standing at the top of a terraced cascade under the moon, looking down into the valley. Nearest are two springs breaking from rocks carved “Dallas” and “capital”; on the middle step lies the pool “Texas” with a carved weir stone; far below in the valley, the small pool “Austin” holds the moon. Lift the sluice stones one by one and the water runs: Dallas pours into Texas, Texas spills down into Austin, the “capital” spring runs straight down to Austin in a bamboo flume, and a thin stream takes a fainter shortcut. Swap the Texas stone for the California stone and the last pool reads “Sacramento”, while the mist thickens over three other falls.",
       "prompt": "Tilt the bamboo trough to pour the question in",
+      "flowing": "Revealing the path… wait for the water to reach the answer",
+      "stages": [
+        "1 · Question",
+        "2 · Intermediate state",
+        "3 · Answer"
+      ],
       "pourAria": "Tilt the bamboo trough: pour the question into the water",
       "lift": "Drag the “Texas” slab out of the pool",
       "liftAria": "Lift the Texas slab out of the middle pool",
       "drop": "Drop “California” into the gap",
       "dropWrong": "Drop “California” into the middle pool, inside the dashed line",
-      "decode": "Water = a thought flowing inside the AI · middle pool = one step of thinking",
+      "decode": "Water illustrates paths of influence inside the model; the middle pool is an intermediate representation.",
       "question": "“The capital of the state that contains Dallas is…”",
       "nodes": [
-        { "id": "dallas", "label": "Dallas", "tier": 0, "aria": "Spring: the word Dallas" },
-        { "id": "capital", "label": "capital", "tier": 0, "aria": "Spring: the word capital" },
-        { "id": "texas", "label": "Texas", "tier": 1, "aria": "Middle pool: the idea Texas" },
-        { "id": "austin", "label": "Austin", "tier": 2, "aria": "Last pool: the answer Austin" }
+        {
+          "id": "dallas",
+          "label": "Dallas",
+          "tier": 0,
+          "aria": "Spring: the word Dallas"
+        },
+        {
+          "id": "capital",
+          "label": "capital",
+          "tier": 0,
+          "aria": "Spring: the word capital"
+        },
+        {
+          "id": "texas",
+          "label": "Texas",
+          "tier": 1,
+          "aria": "Middle pool: the idea Texas"
+        },
+        {
+          "id": "austin",
+          "label": "Austin",
+          "tier": 2,
+          "aria": "Last pool: the answer Austin"
+        }
       ],
       "edges": [
-        ["dallas", "texas"],
-        ["texas", "austin"],
-        ["capital", "austin"],
-        ["dallas", "austin"]
+        [
+          "dallas",
+          "texas"
+        ],
+        [
+          "texas",
+          "austin"
+        ],
+        [
+          "capital",
+          "austin"
+        ],
+        [
+          "dallas",
+          "austin"
+        ]
       ],
       "shortcut": "shortcut Dallas → Austin (weaker)",
       "swapAria": "Replace the idea Texas with California inside the model",
       "swapTo": "California",
       "swapResult": "Sacramento",
       "insight": {
-        "text": "Swap “Texas” for “California” inside and the answer changes from Austin to Sacramento: the AI really does think through the middle step.",
+        "text": "In this experiment, changing an intermediate representation changed the answer. It influenced the result; this does not reveal the whole model.",
         "asOf": "2026-10-15",
         "source": "anthropic-biology"
       },
@@ -136,7 +189,7 @@
     "circle": {
       "label": "Stone circle by the pond",
       "art": "A round black lacquer tray on low legs stands on a wooden table under the moon. On its turning top are four stones of four shapes: tall and upright, lying long, covered in moss, carved with a vermilion seal; in the middle, water holds the moon in fine rings; the question is carved round the tray's side. Drag to turn the tray: the stone that stops in front speaks, its words unrolling on a paper strip in front of the tray, and the moon's reflection leans toward it; once all four are heard the rings still and the reflection becomes one quiet circle.",
-      "prompt": "Turn the tray or touch each stone to listen",
+      "prompt": "Choose a perspective: is seeing part of the model enough to trust it?",
       "question": "Can we see inside AI before it grows more powerful?",
       "decode": "Looking inside = reading which concepts an AI is using as it answers",
       "left1": "1 stone left",
@@ -188,7 +241,7 @@
         }
       },
       "insight": {
-        "text": "Where they differ is speed: Anthropic’s CEO aims for 2027, while a DeepMind researcher thinks looking inside will never be enough on its own.",
+        "text": "They differ in their expectations for progress and in whether this approach can be reliable enough when used on its own.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"

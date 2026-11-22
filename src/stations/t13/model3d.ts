@@ -6,7 +6,7 @@ import { gsap } from '../../core/anim'
 import { createStage } from '../../core/three-stage'
 import { createLoop } from '../../core/loop'
 import { sliced } from '../../core/chunk'
-import { cssVar, onPrefs } from '../../core/prefs'
+import { cssVar, onPrefs, prefs } from '../../core/prefs'
 import type { SceneCtx } from '../types'
 import { C } from './data'
 import { blob, rng, stroke } from './ink'
@@ -283,12 +283,14 @@ function buildArt(k: Kit): ArtApi {
       sg.arc(128, 128, 128, 0, Math.PI * 2)
       sg.fill()
       sg.lineWidth = 1.6
+      const rake = cssVar('--rake') || 'rgba(0,0,0,.15)'
+      const rakeHi = cssVar('--rake-hi') || 'rgba(255,255,255,.6)'
       for (let rr = 18; rr < 128; rr += 9) {
-        sg.strokeStyle = cssVar('--rake') || 'rgba(0,0,0,.15)'
+        sg.strokeStyle = rake
         sg.beginPath()
         sg.arc(128, 128, rr, 0, Math.PI * 2)
         sg.stroke()
-        sg.strokeStyle = cssVar('--rake-hi') || 'rgba(255,255,255,.6)'
+        sg.strokeStyle = rakeHi
         sg.beginPath()
         sg.arc(128, 128, rr + 1.6, 0, Math.PI * 2)
         sg.stroke()
@@ -314,7 +316,13 @@ function buildArt(k: Kit): ArtApi {
       stage!.render()
     }
     readColors()
-    const offPrefs = onPrefs(readColors) // before the yield, so a theme change between the slices still lands
+    let renderedTheme = prefs.theme
+    // Before the yield, so a theme change between the slices still lands; sound does not repaint textures.
+    const offPrefs = onPrefs(() => {
+      if (renderedTheme === prefs.theme) return
+      renderedTheme = prefs.theme
+      readColors()
+    })
     dispose3d = () => (offPrefs(), stage.dispose())
     yield
 

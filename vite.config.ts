@@ -26,7 +26,7 @@ const localeContent = (): Plugin => ({
 
 export default defineConfig({
   base: './',
-  define: { __LOCALE__: JSON.stringify(locale) },
+  define: { __LOCALE__: JSON.stringify(locale), __OFFLINE_LOGOS__: 'null' },
   build: { chunkSizeWarningLimit: 900 },
   plugins: [
     localeContent(),

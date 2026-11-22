@@ -183,7 +183,7 @@ export function marketScene(ctx: SceneCtx) {
     post = H * (wide ? 0.2 : 0.12)
     board = wide ? (() => {
       const [x, y] = gunAt(-1, 0.62)
-      return [x, y - H * 0.05] as Pt
+      return [x, Math.min(y - H * 0.05, H - 12)] as Pt
     })() : [W * 0.82, H * 0.585]
     root.style.setProperty('--t34m-h', `${H.toFixed(0)}px`)
     // the floating lanterns: a loose curve from beside the bow out across the water, near ones big, far ones small
@@ -207,7 +207,7 @@ export function marketScene(ctx: SceneCtx) {
   const rings = stalls.map((st) => G.drop(st.foot))
   rings.forEach((r) => r.el.classList.add('t34m-ring'))
   const lift = (on: boolean) => rings.forEach((r) => r.lift(on))
-  const count = G.count(K.count, lans.length, () => [bow[0], bow[1] + (wide ? H * 0.075 : H * 0.07)])
+  const count = G.count(K.count, lans.length, () => [bow[0], Math.min(bow[1] + H * .07, H - 14)])
   count.el.classList.add('t34m-count') // carved into the bow's foredeck
   // H7: after 6 s still, the next lantern drifts a little out from the boat toward the stalls and back
   const idle = () => {
@@ -749,7 +749,11 @@ export function marketScene(ctx: SceneCtx) {
       lans[p].focus({ preventScroll: true })
     }
   }
+  // one pending close for the band a drop opened: a stall the player opens or closes themself cancels it
+  let shut = 0
+  ctx.onCleanup(() => clearTimeout(shut))
   function openStall(i: number) {
+    clearTimeout(shut)
     stalls.forEach((st, k) => st.el.classList.toggle('open', k === i && !st.el.classList.contains('open')))
   }
   const later = (fn: () => void, ms: number) => {
@@ -810,7 +814,8 @@ export function marketScene(ctx: SceneCtx) {
       }
       if (wide && placed.size < lans.length) {
         stalls.forEach((x, k) => x.el.classList.toggle('open', k === si))
-        later(() => S.el.classList.remove('open'), 7000)
+        clearTimeout(shut)
+        shut = window.setTimeout(() => S.el.classList.remove('open'), still ? 0 : 7000)
       } else stalls.forEach((x) => x.el.classList.remove('open'))
       speak(si, ...kids)
       // a ghost lantern drifts toward the hub, which could have done it too (dimly), and fades

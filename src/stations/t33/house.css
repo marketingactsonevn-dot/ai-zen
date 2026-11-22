@@ -332,3 +332,82 @@
 }
 /* the dark seat under each ridge log where it rests on the ridge */
 .t33h-seat { fill: var(--umbra); opacity: 0.55; }
+/* Painted 3D planes must not cover the persistent room buttons or become scroll containers. */
+.t33h, .t33h-stage { overflow: clip; }
+.t33h-f, .t33h-moth { pointer-events: none; }
+
+/* The static camera keeps one composite for the garden and one for the house.
+   Each lantern reveals only its own painted light on top of the base print. */
+.t33h.low {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: linear-gradient(180deg, var(--paper) 18%, var(--mist) 57%, var(--paper-2) 90%);
+}
+.t33h.low .t33h-stage {
+  position: relative;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-height: 0;
+}
+.t33h-print {
+  position: relative;
+  width: min(94%, 133cqh, 1040px);
+  aspect-ratio: 1110 / 801;
+}
+.t33h-print-light, .t33h-print-thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.t33h-print-light { opacity: var(--on, 0); }
+.t33h-flat-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.t33-flat-roof { fill: color-mix(in srgb,var(--ink) 45%,var(--paper-2)); }
+.t33-flat-wall { fill: color-mix(in srgb,var(--wood) 56%,var(--paper-2)); }
+.t33-flat-floor { fill: color-mix(in srgb,var(--wood) 40%,var(--paper)); }
+.t33-flat-plinth { fill: var(--rock-mid); opacity: .42; }
+.t33-flat-foundation { fill: var(--rock-lo); opacity: .42; }
+.t33-flat-chamber { fill: color-mix(in srgb,var(--wood) 49%,var(--paper)); }
+.t33-flat-eave, .t33-flat-beam, .t33-flat-grain, .t33-flat-furniture { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.t33-flat-eave { stroke-width: 4; opacity: .65; }
+.t33-flat-beam { stroke-width: 3; opacity: .68; }
+.t33-flat-grain { stroke-width: 1.2; opacity: .21; }
+.t33-flat-furniture { stroke-width: 2; opacity: .83; }
+.t33-flat-lit { fill: var(--lantern); opacity: .34; }
+.t33-flat-glow { fill: var(--lantern); stroke: var(--paper); stroke-width: 1; }
+.t33h-print-lamp { position: absolute; width: 1px; height: 1px; pointer-events: none; }
+.t33h-print .t33h-bay {
+  z-index: 1;
+  translate: -50% -50%;
+  min-height: 36px;
+  height: 14%;
+  display: grid;
+  place-items: start center;
+  background: transparent;
+}
+.t33h-print-name {
+  max-width: 100%;
+  padding: 2px 5px;
+  color: #f8ecd2;
+  background: linear-gradient(#493f36, #312a25);
+  border-block: 1px solid #8b785e;
+  box-shadow: 0 2px 2px #1c171533;
+  rotate: -8deg;
+  font: 500 clamp(11px, 1.15cqw, 16px)/1.15 var(--serif);
+  text-align: center;
+}
+.t33h-print .t33h-bay:is(:hover, :focus-visible, [aria-pressed=true]) .t33h-print-name {
+  color: #fff2cb;
+  border-color: #dfae65;
+  background: linear-gradient(#715639, #473423);
+}
+.t33h-print-thread { display: none; }
+.t33h-print-thread path { fill: none; stroke: var(--lantern); stroke-width: .35; stroke-linecap: round; }
+.t33h.all .t33h-print-thread { display: block; }
+.t33h.low .t33h-foot {
+  position: static;
+  grid-row: 2;
+  transform: none;
+  gap: 3px;
+  align-self: end;
+  justify-self: center;
+  padding: 4px max(2%, 8px) 8px;
+}
+.t33h-print-count { margin: 0; color: var(--ink-2); font: 500 .8rem/1.45 var(--sans); }

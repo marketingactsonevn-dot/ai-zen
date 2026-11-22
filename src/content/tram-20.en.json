@@ -11,19 +11,25 @@
   "quiz": {
     "q": "A solution has been checked by a machine step by step. Why do people still need to look again?",
     "options": [
-      "The machine can't tell if its problem matches the real one",
+      "Does the formal statement match the original problem?",
       "The machine often gets the harder steps of a solution wrong",
       "The machine only checks spelling and punctuation",
       "The machine checks many times slower than people"
     ],
     "answer": 0,
-    "explain": "The machine checks each step very reliably. But if the problem written for it drifts from the real one, it still says yes."
+    "explain": "The machine checks each step very reliably. But if the problem written for it drifts from the real one, it still says yes.",
+    "wrongExplain": [
+      "The entered statement still needs checking against the real problem.",
+      "The example does not show a checker missing a difficult step; the entered problem is different.",
+      "A proof checker checks formal reasoning, not just spelling.",
+      "Speed does not fix a mismatch between the entered problem and the original."
+    ]
   },
   "scenes": {
     "well": {
       "label": "The pebble well",
       "art": "Looking down into an old stone well with moss and ferns, a bucket hanging from a wooden beam; the moon runs an arc along the top and its beam lights the well's wall. Drag the moon over each pebble on the rim: it flips and drops to a ledge, 2025 high, 2026 deeper; Navier–Stokes hits the water and breaks the moon's reflection, the 722 drafts fall like rain, today the water stills with a carved ring, and mist lies at the bottom.",
-      "prompt": "Drag the moon: drop the pebbles one by one",
+      "prompt": "Who checked an AI math result? Move the moon through the milestones.",
       "moonAria": "Drag the moon, or use the ← → keys to move through the milestones",
       "tide": {
         "milestones": [
@@ -36,7 +42,7 @@
               "source": "willison-openai-imo",
               "claimBy": "OpenAI"
             },
-            "short": "IMO · OpenAI"
+            "short": "Contest · OpenAI"
           },
           {
             "date": "2025-07-21",
@@ -47,18 +53,18 @@
               "source": "deepmind-imo-2025",
               "verifiedBy": "IMO organisers"
             },
-            "short": "IMO · DeepMind"
+            "short": "Contest · DeepMind"
           },
           {
             "date": "2026-07-20",
             "label": "Jacobian conjecture",
             "fact": {
-              "text": "Mathematician Levent Alpöge (Anthropic), helped by the AI Claude, found an example showing the Jacobian conjecture (posed in 1939) is false.",
-              "asOf": "2026-10-15",
+              "text": "The Isabelle formalization verifies an explicit counterexample to the Jacobian conjecture in dimension three and higher. The dimension restriction is part of the result.",
+              "asOf": "2026-11-21",
               "source": "afp-jacobian",
-              "verifiedBy": "Archive of Formal Proofs (checked in Isabelle)"
+              "kind": "fact"
             },
-            "short": "Jacobian"
+            "short": "Research · Jacobian"
           },
           {
             "date": "2026-09-08",
@@ -69,7 +75,7 @@
               "source": "quanta-ns",
               "claimBy": "OpenAI"
             },
-            "short": "Navier–Stokes"
+            "short": "Research · fluid flow"
           },
           {
             "date": "2026-10-06",
@@ -80,17 +86,18 @@
               "source": "aa-openai-math",
               "claimBy": "OpenAI"
             },
-            "short": "722 manuscripts"
+            "short": "Draft solutions"
           },
           {
-            "date": "2026-10-15",
-            "label": "Today",
+            "date": "2026-11-21",
+            "label": "Check the manuscript catalog",
             "fact": {
-              "text": "The Clay Institute only considers a prize once a solution is published in a qualifying outlet, at least two years have passed, and mathematicians broadly accept it.",
-              "asOf": "2026-10-15",
-              "source": "clay-rules"
+              "text": "Checked on November 21, 2026, openai/math lists 721 manuscripts in 373 result families. Verification status varies by manuscript.",
+              "asOf": "2026-11-21",
+              "source": "t20-openai-math",
+              "kind": "fact"
             },
-            "short": "Today"
+            "short": "Independent review"
           }
         ],
         "horizon": {
@@ -110,7 +117,7 @@
     "vortex": {
       "label": "Water that blows up",
       "art": "A round pond under the moon seen three-quarter, a ring of mossy stones on raked sand, fireflies circling the bank — each one an AI copy running on its own (an agent). Swirl the pond and let go: the water calms by itself. Release the swarm: they spread out trying swirls, one tightens by itself into a funnel and the camera sinks toward the water until the far ridges rise; at the bottom the core flares into one point, a shockwave runs out and the agents line up into a stair of light climbing out of the pond.",
-      "prompt": "Swirl the pond, then let go",
+      "prompt": "How is a candidate solution found? Turn the pond one full circle, then release.",
       "stirAria": "Swirl the pond: drag in a circle or hold an arrow key, then let go",
       "steps": [
         "Release the AI swarm to search"
@@ -124,21 +131,22 @@
       ],
       "fireflies": "Each firefly: one AI copy running on its own (an agent). About 10,000 copies, 88 hours.",
       "insight": {
-        "text": "Can smooth water “blow up” by itself? OpenAI says 10,000 AI copies searched for 88 hours and found a way it can.",
+        "text": "“Blow-up” is a limit in a mathematical model, not water exploding. OpenAI says 10,000 AI copies searched for 88 hours and found a candidate. Finding it and checking it are different jobs.",
         "asOf": "2026-10-15",
         "source": "quanta-ns",
         "claimBy": "OpenAI"
       },
       "detail": {
-        "text": "Another team (Buckmaster, NYU, and Alpöge, Anthropic) posted a near-identical result about 12 hours earlier. Both built on the approach of Córdoba and Martínez-Zoroa (2023). The Clay Institute has not awarded the prize.",
-        "asOf": "2026-10-15",
-        "source": "quanta-ns"
+        "text": "Clay’s September statement places the announcements within the review process for the Millennium Prize. A team’s announcement and the award decision are distinct milestones.",
+        "asOf": "2026-11-21",
+        "source": "t20-clay-news",
+        "kind": "fact"
       }
     },
     "mason": {
       "label": "The mason who tests every step",
       "art": "A stone stair climbs the moonlit hillside, one step of the solution written for the machine cut into each stair; tapped in order, the old stonemason climbs to it and strikes it with his hammer. On the landing, under a paper lantern, a wooden sign carries the problem as written for the machine; from a pine bough nearby hangs the scroll with the original problem, to drag up and compare.",
-      "prompt": "Tap the first step",
+      "prompt": "Finding a solution is not enough. Tap the first step to check it.",
       "steps": [
         "Tap the next step ({n}/{total})",
         "Drag the original scroll up to the sign"
@@ -158,7 +166,7 @@
       "signWord": "even",
       "originalWord": "odd",
       "original": "Original: the sum of two odd numbers is even",
-      "mismatch": "The original says odd numbers; the problem for the machine says even. The machine checked correctly — but a different problem.",
+      "mismatch": "Original: odd numbers. Entered statement: even numbers.",
       "codeNote": {
         "text": "The steps are a small example AI Zen wrote for illustration, not taken from a real proof.",
         "asOf": "2026-10-15",
@@ -172,7 +180,7 @@
           "source": "lean-lang"
         },
         {
-          "text": "The machine can check every step. Whether the problem itself is right, a person has to check.",
+          "text": "The checker verifies steps for the statement it receives. A person must check that this statement matches the original problem.",
           "asOf": "2026-10-15",
           "source": "quanta-ns"
         }
@@ -187,7 +195,7 @@
     "circle": {
       "label": "Four chimes",
       "art": "A stone well with a thick curb, the moon in its water; above it a square frame of wooden posts, four polished black stone chimes hanging from its front and back beams. Strike a chime and it swings, rings and sends a train of ripples across the well; the speaker's words appear at the foot of the well. When all four have rung, the ripples meet in the middle and cancel, the water stills and holds the whole moon.",
-      "prompt": "Strike each stone chime",
+      "prompt": "Beyond correctness: hear the four views on results, mistakes, cost and human work.",
       "stoneAria": "Hear the view of {who}",
       "perspectives": {
         "stones": [
@@ -234,7 +242,13 @@
           "source": "editorial",
           "kind": "opinion"
         }
-      }
+      },
+      "voiceLabels": [
+        "Results",
+        "Mistakes",
+        "Cost",
+        "Human role"
+      ]
     }
   },
   "sources": {
@@ -291,6 +305,17 @@
       "url": "https://simonwillison.net/2025/Jul/19/openai-gold-medal-math-olympiad/",
       "date": "2025-07-19",
       "note": "Summary of Alexander Wei's (OpenAI) announcement: an experimental model, 5 of 6 problems, graded by three former IMO medallists; OpenAI's own assessment, not official IMO grading."
+    },
+    "t20-openai-math": {
+      "title": "Mathematics manuscript catalog",
+      "publisher": "OpenAI",
+      "url": "https://github.com/openai/math"
+    },
+    "t20-clay-news": {
+      "title": "Navier-Stokes Announcement",
+      "publisher": "Clay Mathematics Institute",
+      "url": "https://www.claymath.org/news/navier-stokes-announcement/",
+      "date": "2026-09-11"
     }
   }
 }

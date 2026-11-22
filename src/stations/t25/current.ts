@@ -313,7 +313,7 @@ export function currentScene(ctx: SceneCtx) {
   // the grip's place in the lever's box follows the arm (CSS by mood): the guide's dot rides on it
   const knob = h('i', { class: 't25c-knob', 'aria-hidden': 'true' })
   const lever = h('div', { class: 't25c-lever', role: 'slider', tabindex: '0', 'aria-label': K.dialAria, 'aria-valuemin': '0', 'aria-valuemax': '2' }, knob)
-  // the lever stands in the foreground on the near bank: its art and its hit box share one box pinned to the spot
+  // Keep the existing wooden lever on the near bank, outside the moving camera projection.
   const levArt = s('svg', { class: 't25c-levart', 'aria-hidden': 'true' })
   const levBox = h('div', { class: 't25c-levbox' }, levArt, lever)
   let PL = 98 // half the plinth's length in lever units (room for the notches' words)
@@ -323,10 +323,13 @@ export function currentScene(ctx: SceneCtx) {
     knob.style.left = `${(((PL + 2 + Math.sin(a) * 66) / (2 * PL + 4)) * 100).toFixed(1)}%`
     knob.style.top = `${(((106 - 24 - Math.cos(a) * 66) / 108) * 100).toFixed(1)}%`
   }
-  const note = h('div', { class: 't25c-note', hidden: true }, ctx.fact(F(K.illustration), 'p'))
+  const note = h('div', { class: 't25c-note' }, ctx.fact(F(K.illustration), 'p'))
   // the illustration note: a quiet caption up in the sky, off the stream and its banks (the dial's own words are carved
   // on the lever's quadrant)
-  const cap = h('div', { class: 't25c-cap' }, note)
+  const cap = h('div', { class: 't25c-cap' }, h('p', { class: 't25c-task' }, K.task), note)
+  const value = h('p', { class: 't25c-value', 'aria-live': 'polite' })
+  const reset = h('button', { class: 't25c-reset', type: 'button', onClick: () => setTilt(A0) }, K.resetView)
+  const controls = h('div', { class: 't25c-controls' }, value, levBox, reset)
   // the AI's calm sentence is written on the hero boat's paper sail
   const strip = h('div', { class: 't25c-strip' }, h('p', null, K.said))
   const hero = h('div', { class: 't25c-boat t25c-hero', role: 'img', 'aria-label': K.boat })
@@ -335,7 +338,6 @@ export function currentScene(ctx: SceneCtx) {
   // ax / ay: which point of the element sits on its spot (0 … 1); flip: hangs to the left of its pole near the right edge
   type Pin = { el: HTMLElement; p: Pt; up: number; ax: number; ay: number; w: number; flip?: boolean }
   const pins: Pin[] = []
-  const boardEl = h('div', { class: 't25c-board' }, h('p', null, K.task), h('i', { class: 't25c-stake' }))
   const lanternEl = h('div', { class: 't25c-lantern' },
     s('svg', { class: 't25c-lhead', viewBox: '-42 -66 84 68', 'aria-hidden': 'true' }, ...lanternHead()),
     h('i', { class: 't25c-post', 'aria-hidden': 'true' }),
@@ -348,14 +350,14 @@ export function currentScene(ctx: SceneCtx) {
   const flagEls = [banner]
   // how many boats came in at each landing for the notch now set (counted afresh at every notch)
   const tallies = [0, 1].map(() => h('p', { class: 't25c-tally', 'aria-hidden': 'true' }))
-  tags.append(boardEl, lanternEl, banner, h('p', { class: 'visually-hidden' }, K.shortcut), ...tallies, levBox)
+  tags.append(lanternEl, banner, h('p', { class: 'visually-hidden' }, K.shortcut), ...tallies)
   const boats: { el: HTMLElement; ride: 0 | 1; d: number; v: number }[] = []
   const parked: HTMLElement[][] = [[], []]
   let spawn = 0 // boats still to release
   let clock = 0
 
   const root = frame(ctx, 't25c', K.art, K.insights, layout)
-  root.append(soil, back, view, near, tags, tiltEl, cap)
+  root.append(soil, back, view, near, tags, tiltEl, cap, controls)
   /** the soil's painting as steps (sliced on the first layout; all at once on a theme change) */
   function* repaintSoil() {
     if (!G || !scol) return
@@ -375,24 +377,32 @@ export function currentScene(ctx: SceneCtx) {
   const cic = window.cancelIdleCallback ?? window.clearTimeout
   let idle = 0
   let gone = false
+  let tileVersion = 0
+  let pendingTiles: [string, string] = ['', '']
   tokens(['wash', 'mist'] as const, ctx, (c) => {
+    const version = ++tileVersion
+    cic(idle)
+    pendingTiles.forEach((t) => t && URL.revokeObjectURL(t))
     const col = document.documentElement.dataset.theme === 'dark' ? c.mist : c.wash
     const out: [string, string] = ['', '']
+    pendingTiles = out
     const bake = (i: number) => (idle = ric(() => fibreTile(col, i === 1, 2551 + i, (u) => {
-      if (gone) return URL.revokeObjectURL(u)
+      // toBlob may finish after a theme change or unmount; only the current pair may publish its URLs.
+      if (gone || version !== tileVersion) return URL.revokeObjectURL(u)
       out[i] = u
       if (i === 0) return bake(1)
       tiles.forEach((t) => t && URL.revokeObjectURL(t))
       tiles = out
+      pendingTiles = ['', ''] // ownership moves to the visible pair only after both tiles finish
       plane.style.setProperty('--t25c-calm', `url(${out[0]})`)
       plane.style.setProperty('--t25c-rough', `url(${out[1]})`)
     })))
-    cic(idle)
     bake(0)
   })
   ctx.onCleanup(() => {
     gone = true
     cic(idle)
+    pendingTiles.forEach((t) => t && URL.revokeObjectURL(t))
     tiles.forEach((t) => t && URL.revokeObjectURL(t))
     flows.forEach((l) => l.forEach((an) => an.cancel()))
   })
@@ -402,6 +412,7 @@ export function currentScene(ctx: SceneCtx) {
     m = clamp(Math.round(m), 0, 2)
     lever.setAttribute('aria-valuenow', String(m))
     lever.setAttribute('aria-valuetext', fill(K.valueText, { name: names[m] }))
+    value.textContent = fill(K.valueText, { name: names[m] })
     if (m === mood) return
     mood = m
     root.dataset.mood = String(m)
@@ -480,7 +491,7 @@ export function currentScene(ctx: SceneCtx) {
   const twoFrames = ctx.quality === 'low' || ctx.reduced
   let tg0: { y: number; a: number; id: number } | null = null
   root.addEventListener('pointerdown', (e) => {
-    if ((e.target as Element).closest('.t25c-lever, .t25c-cap')) return
+    if ((e.target as Element).closest('.t25c-controls, .t25c-cap')) return
     tg0 = { y: e.clientY, a: tgt, id: e.pointerId }
     root.setPointerCapture(e.pointerId)
   })
@@ -997,9 +1008,8 @@ export function currentScene(ctx: SceneCtx) {
     armEl = arm
     // words pinned to their things (screen layer: never hidden behind a reed, never smaller than they can be read)
     pins.length = 0
-    pins.push({ el: boardEl, p: board, up: 0, ax: 0.5, ay: 1, w: 0 }, { el: lanternEl, p: lamp, up: 0, ax: 0.5, ay: 1, w: 0 })
+    pins.push({ el: lanternEl, p: lamp, up: 0, ax: 0.5, ay: 1, w: 0 })
     stakes.forEach((p, i) => pins.push({ el: flagEls[i], p, up: stakeH[i] * 0.97, ax: 0, ay: 0, w: 0, flip: true }))
-    pins.push({ el: levBox, p: lev, up: 0, ax: 0.5, ay: 0.985, w: 0 })
     // the counts float just above the moored boats at each landing
     g.landing.forEach((p, i) => pins.push({ el: tallies[i], p, up: 0, ax: 0.5, ay: 0, w: 0 }))
     // the boat that carries the AI's calm sentence, moored above the fork (its words hang from the mooring post)

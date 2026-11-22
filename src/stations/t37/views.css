@@ -158,6 +158,8 @@ html[data-quality='low'] .t37v-plane {
 .t37v.planet.quiet .p2c-card.t37v-slip {
   opacity: 0;
   pointer-events: none;
+  /* gone for the keyboard too: its ◆ / ⓘ must not take focus while invisible */
+  visibility: hidden;
 }
 .t37v-tall .p2c-card.t37v-slip {
   padding: 10px 16px 8px;
@@ -197,7 +199,7 @@ html[data-quality='low'] .t37v-plane {
   /* the ink compass: four dots N E S W on a brushed arc (a smile), heard = vermilion, where you face = a halo. Each is a
      ≥ 44 px touch target; foot of the water, left of the faced stone */
   position: absolute;
-  z-index: 4;
+  z-index: 6;
   left: 4%;
   bottom: 5%;
   display: flex;

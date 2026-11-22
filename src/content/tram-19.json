@@ -1,80 +1,88 @@
 {
   "id": 19,
-  "kicker": "Mỗi tuần một đỉnh núi mới mọc lên. Ai đã đo chiều cao của nó?",
-  "summary": "Tin AI đến mỗi tuần, và có mô hình chưa mở cho mọi người. Gặp tin mới, hỏi: ai đo, ai đã kiểm lại?",
+  "kicker": "Các hãng liên tục giới thiệu mô hình AI mới. Trước một tuyên bố về năng lực, hãy xem ai đã đo và ai đã kiểm chứng kết quả.",
+  "summary": "Để đọc tin AI, cần phân biệt tuyên bố của nhà phát triển với kết quả đã được bên ngoài kiểm chứng. Một kết quả được xác nhận chỉ chứng minh phần đã được kiểm, không tự động xác nhận mọi tuyên bố về mô hình.",
   "newsTags": ["models-2026", "gated-release"],
   "takeaways": ["t19-doc-tin-ai"],
   "quiz": {
-    "q": "Một hãng nói mô hình mới của họ giỏi tới mức chưa mở cho mọi người. Bạn nên hỏi gì trước?",
+    "q": "Một hãng nói mô hình mới có năng lực rất mạnh nên chưa phát hành rộng rãi. Bạn nên hỏi điều gì trước khi tin tuyên bố đó?",
     "options": [
-      "Ai bên ngoài đã kiểm lời đó chưa?",
-      "Mô hình mới có to hơn bản trước không?",
-      "Video demo của hãng có ấn tượng không?",
-      "Có nhiều chuyên gia lên tiếng khen không?"
+      "Ai đã kiểm chứng độc lập tuyên bố cụ thể ấy?",
+      "Mô hình mới có quy mô lớn hơn bản trước không?",
+      "Video giới thiệu của hãng có gây ấn tượng không?",
+      "Có nhiều chuyên gia khen mô hình mới không?"
     ],
     "answer": 0,
-    "explain": "“Giỏi tới mức phải rào” là lời hãng tự nói. To hơn, demo đẹp, chuyên gia khen đều chưa phải bằng chứng; Mozilla vá 271 lỗi mới là kiểm từ bên ngoài."
+    "explain": "Quy mô mô hình, video trình diễn và lời khen đều chưa thay thế được kiểm chứng độc lập. Chẳng hạn, việc Mozilla xác nhận đã vá các lỗi do mô hình tìm ra là bằng chứng cho những kết quả tìm lỗi ấy, không phải cho mọi bảng điểm hay tuyên bố của hãng.",
+    "wrongExplain": [
+      "Cần tìm kết quả kiểm chứng độc lập cho đúng tuyên bố đang xét. Việc xác nhận một khả năng cụ thể không có nghĩa là mọi khả năng khác cũng đã được xác nhận.",
+      "Quy mô lớn hơn cho biết mô hình được xây dựng ở quy mô nào; điều đó chưa chứng minh tuyên bố về năng lực đã được kiểm chứng.",
+      "Video trình diễn có thể sử dụng một tình huống được chọn trước. Một lần làm tốt chưa đủ để chứng minh mô hình làm tốt trong mọi điều kiện.",
+      "Lời khen chỉ có giá trị tham khảo khi biết người đánh giá đã thử gì và thử như thế nào. Số người khen không thay thế được phương pháp, dữ liệu và kiểm chứng độc lập."
+    ]
   },
   "scenes": {
     "peaks": {
-      "label": "Các đỉnh núi",
+      "label": "Đọc tin về mô hình AI mới",
       "art": "Đứng trên một sống đá phủ rêu, nhìn qua biển mây đầy thung lũng. Trăng to vừa mọc bên phải. Năm ngọn núi đá nhọn nhô khỏi biển mây trên một vòng cung, bóng đổ dài sang trái trên mặt mây. Trên mỗi chóp có một phiến bia thấp khắc tin ra mắt mô hình, xếp theo ngày từ trái sang phải, nối nhau bằng một nét mực mảnh đứt quãng. Từ chỗ đứng này năm đỉnh cao bằng nhau. Bên trái là cây thông nghiêng, bên phải là một ngọn đèn đá.",
-      "prompt": "Chạm một bia, rồi thắp đèn đá",
-      "steps": ["Thắp đèn đá: chỉ giữ điều đã kiểm", "Tắt đèn để xem lại, hoặc sang cảnh sau"],
-      "hint": "Kéo để nhìn quanh. Chạm một đỉnh để lật bia, chạm đèn đá để chỉ giữ điều đã có người ngoài kiểm, nhấn Esc để quay về.",
-      "sky": "Mỗi đỉnh: một mô hình AI ra mắt năm 2026",
+      "prompt": "Chạm một bia để đọc tin, rồi thắp đèn đá để xem phần đã được kiểm chứng.",
+      "steps": ["Thắp đèn đá để xem phần đã được bên ngoài kiểm chứng.", "Tắt đèn để xem lại đầy đủ các tin, hoặc chuyển sang cảnh tiếp theo."],
+      "hint": "Kéo để nhìn quanh và chạm một đỉnh núi để đọc bia tin. Chạm đèn đá để lọc phần đã được bên ngoài kiểm chứng; nhấn Esc để quay lại.",
+      "sky": "Mỗi đỉnh núi đại diện cho một mô hình AI ra mắt trong năm 2026.",
       "count": "Đã đọc {n}/{total} bia",
-      "group": "Bia đá các mô hình mới, xếp theo ngày ra mắt",
+      "group": "Các bia giới thiệu mô hình AI, được xếp theo ngày ra mắt",
       "stoneAria": "Lật bia: {title}, ngày {date}",
-      "order": "Xếp theo ngày, không xếp hạng",
+      "order": "Các bia được xếp theo ngày ra mắt, không phải theo năng lực.",
       "short": {
         "n-2026-04-glasswing": "Claude Mythos",
         "n-2026-04-deepseek-v4": "DeepSeek V4",
         "n-2026-07-gemini-3-6-flash": "Gemini 3.6 Flash",
         "n-2026-09-gpt-6-astra": "GPT-6 Astra",
-        "n-2026-09-opus-5-5": "Claude Opus 5.5"
+        "n-2026-09-opus-5-5": "Claude Opus 5.5",
+        "n-2026-11-fable": "Fable / Mythos 5.2",
+        "n-2026-11-qwen": "Qwen4-Max",
+        "n-2026-11-gpt62": "GPT-6.2",
+        "n-2026-11-mai": "MAI Image 2.7",
+        "n-2026-11-neon": "Gemini 4 Neon"
       },
-      "verifiedOnly": "Thắp đèn: chỉ giữ điều đã có người ngoài kiểm",
-      "verifiedOnlyAria": "Thắp đèn đá: chỉ giữ những gì đã có người ngoài kiểm lại",
-      "litNote": "Phần lớn con số trên bia do chính hãng tự đo — chưa ai bên ngoài đo lại.",
+      "verifiedOnly": "Thắp đèn: xem phần đã được kiểm chứng",
+      "verifiedOnlyAria": "Thắp đèn đá để chỉ xem phần thông tin đã được bên ngoài kiểm chứng",
+      "litNote": "Ở năm tin này, đèn chưa có phép đo độc lập để đối chiếu. Có thể mở nguồn hãng của từng tin.",
+      "partialNote": "Ở năm tin này, đèn chưa có phép đo độc lập để đối chiếu. Có thể mở nguồn hãng của từng tin.",
       "checked": {
-        "n-2026-04-glasswing": "Mozilla đã vá 271 lỗi nó tìm ra",
-        "n-2026-04-deepseek-v4": "Mở trọng số: ai cũng tải về kiểm được"
+        "n-2026-04-glasswing": "Mozilla xác nhận đã vá 271 lỗi do Mythos tìm ra."
       },
       "insight": {
-        "text": "Năm hãng ra mô hình mới chỉ trong vài tháng. Bia chỉ ghi ngày và nguồn, vì chưa ai bên ngoài đo xem ai giỏi hơn.",
-        "asOf": "2026-10-15",
+        "text": "Năm bia là năm tin mới nhất có nguồn trong nhóm này. Ngày ra mắt, điều kiện truy cập và bài kiểm tra năng lực trả lời ba câu hỏi khác nhau.",
+        "asOf": "2026-11-21",
         "source": "editorial",
-        "kind": "opinion"
+        "kind": "fact"
       },
-      "detail": "Grok (xAI), Qwen (Alibaba), Mistral cũng ra mô hình lớn; AI Zen chưa kịp kiểm bản mới nhất nên chưa dựng bia."
+      "detail": "Một thông báo chính thức xác nhận hãng đã công bố sản phẩm. Các điểm benchmark được hãng báo cáo cần phép thử độc lập trước khi khái quát."
     },
     "gate": {
-      "label": "Đỉnh núi có rào",
+      "label": "Vì sao một mô hình chưa được mở rộng rãi?",
       "art": "Đứng sát hàng rào tre trên đỉnh núi cao nhất, ngang tầm mắt. Vài thân tre mờ ở mép khung; giữa rào là cổng gỗ hai cánh mắt cáo, cài một then gỗ ngang. Qua mắt cáo thấy ánh đèn bên trong: một bức tường xây bằng những dòng mã, một vết nứt đỏ, hai người thợ đang trát, hai đèn đá, mười hai ngọn đèn nhỏ dọc tường và xa hơn một dải đèn mờ. Sau tường là đỉnh núi, trăng và sương. Bên trái, trước một cổng nhỏ trên rào, một người cầm đèn lồng đứng chờ. Bên phải, trên rào treo ba thẻ gỗ khắc dấu: một vết vữa mới, một khấc, một vòng rào nhỏ.",
-      "prompt": "Thử kéo then cửa sang phải",
+      "prompt": "Một mô hình đã được công bố vẫn có thể bị giới hạn người dùng. Kéo then cửa sang phải để khám phá lý do.",
       "gateAria": "Thử kéo then cửa sang phải để mở cổng (hoặc nhấn Enter)",
-      "jammed": "Cổng này chưa mở cho bạn.",
-      "steps": [
-        "Nhìn sang cổng nhỏ: ai được vào?",
-        "Chạm từng thẻ khắc trên rào: ai nói gì?"
-      ],
+      "jammed": "Cổng này chưa mở cho mọi người. Hãy xem cổng nhỏ để biết những tổ chức nào được dùng trước.",
+      "steps": ["Chạm cổng nhỏ để xem ai được dùng mô hình trước.", "Chạm từng thẻ trên hàng rào để đọc lời công bố và ý kiến kiểm chứng."],
       "keeper": "Người vá lỗi phần mềm",
-      "keeperAria": "Người cầm đèn đứng ở cổng nhỏ: xem ai được vào",
-      "allowed": "Được vào trước: Apple, AWS, Linux Foundation và hơn 40 tổ chức giữ phần mềm quan trọng",
-      "reasonTitle": "Vì sao có rào",
+      "keeperAria": "Xem những tổ chức được tiếp cận mô hình trước tại cổng nhỏ",
+      "allowed": "Apple, AWS, Linux Foundation và hơn 40 tổ chức bảo vệ các phần mềm quan trọng được tiếp cận trước.",
+      "reasonTitle": "Lý do giới hạn quyền truy cập",
       "reason": {
-        "text": "Anthropic nói Mythos tìm lỗ hổng phần mềm giỏi đến mức kẻ xấu cũng dùng được, nên trao trước cho người vá lỗi.",
+        "text": "Anthropic cho rằng khả năng tìm lỗ hổng phần mềm của Mythos có thể bị lợi dụng để tấn công. Vì vậy, hãng cho các tổ chức tìm và vá lỗi tiếp cận trước thay vì phát hành rộng rãi.",
         "asOf": "2026-10-15",
         "source": "anthropic-glasswing",
         "claimBy": "Anthropic"
       },
-      "markAria": "Thẻ khắc trên rào: nghe {who}",
+      "markAria": "Đọc góc nhìn của {who} trên thẻ ở hàng rào",
       "voices": [
         {
-          "who": "Mozilla · làm trình duyệt Firefox (05/2026)",
+          "who": "Mozilla · nhà phát triển Firefox (05/2026)",
           "view": {
-            "text": "Mozilla xác nhận: đã vá 271 lỗi do Mythos tìm ra, 180 lỗi cần vá gấp.",
+            "text": "Mozilla xác nhận đã vá 271 lỗi do Mythos tìm ra, trong đó có 180 lỗi cần được xử lý khẩn cấp. Đây là xác nhận về các kết quả tìm lỗi cụ thể.",
             "asOf": "2026-10-15",
             "source": "mozilla-mythos"
           }
@@ -82,16 +90,16 @@
         {
           "who": "VulnCheck · công ty dữ liệu lỗ hổng (04/2026)",
           "view": {
-            "text": "Giữa tháng 4, trước báo cáo của Mozilla, VulnCheck mới đếm được 1 lỗi được công bố chính thức gắn với dự án.",
+            "text": "Vào giữa tháng 4, VulnCheck mới đếm được một lỗ hổng được công bố chính thức có liên quan đến dự án. Đánh giá này được đưa ra trước báo cáo tháng 5 của Mozilla, nên cần đọc cùng thời điểm của nó.",
             "asOf": "2026-10-15",
             "source": "cso-glasswing",
             "kind": "opinion"
           }
         },
         {
-          "who": "OpenAI · một hãng khác (09/2026)",
+          "who": "OpenAI · nhà phát triển GPT-6 Astra (09/2026)",
           "view": {
-            "text": "OpenAI cũng chỉ mở GPT-6 Astra dần, trước hết cho khách hàng chọn lọc, vì lo năng lực tấn công mạng của nó.",
+            "text": "OpenAI cũng cho biết họ mở quyền dùng GPT-6 Astra theo từng đợt, bắt đầu từ một nhóm khách hàng được chọn. Hãng nêu lo ngại về khả năng mô hình được dùng để tấn công mạng.",
             "asOf": "2026-10-15",
             "source": "bleeping-gpt6",
             "claimBy": "OpenAI"
@@ -99,33 +107,39 @@
         }
       ],
       "insight": {
-        "text": "Ai cũng thấy AI tìm lỗi đã rất giỏi. Câu còn cãi: ai được dùng trước, và ai kiểm lời hãng.",
+        "text": "Báo cáo của Mozilla xác nhận những kết quả tìm lỗi cụ thể, nhưng không xác nhận mọi tuyên bố của nhà phát triển. Khi đọc tin về một mô hình bị giới hạn truy cập, hãy tách hai câu hỏi: ai được dùng mô hình, và năng lực nào của nó đã được kiểm chứng?",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": [
         {
-          "text": "04/2026: Anthropic nói Mythos tìm ra hàng nghìn lỗ hổng chưa ai biết, trong mọi hệ điều hành và trình duyệt lớn.",
+          "text": "Trong tháng 4/2026, Anthropic tuyên bố Mythos đã tìm ra hàng nghìn lỗ hổng chưa được biết đến trên mọi hệ điều hành và trình duyệt lớn. Đây là tuyên bố của hãng.",
           "asOf": "2026-10-15",
           "source": "anthropic-glasswing",
           "claimBy": "Anthropic"
         },
         {
-          "text": "Dự án tên Glasswing, công bố 07/04/2026. Các con số lỗ hổng do hãng và đối tác tự nêu.",
+          "text": "Dự án Glasswing được công bố ngày 07/04/2026. Các con số về lỗ hổng trong công bố ban đầu do Anthropic và các đối tác tự cung cấp.",
           "asOf": "2026-10-15",
           "source": "anthropic-glasswing"
         }
+      ],
+      "voiceLabels": [
+        "Mozilla",
+        "VulnCheck",
+        "OpenAI"
       ]
     },
     "stele": {
-      "label": "Đọc bia đá không bị lừa",
+      "readMore": "Đọc phần còn lại ↓",
+      "label": "Kiểm tra một thông cáo ra mắt",
       "art": "Một tấm bia đá lớn dưới mái đình, khắc một thông cáo giả lập toàn chữ to. Người xem cầm đèn lồng rê qua mặt bia: dưới ánh đèn, năm vết khắc mờ hiện ra cạnh những câu nói to nhất.",
-      "prompt": "Soi đèn vào từng câu quảng cáo",
-      "lanternAria": "Rê đèn lồng trên bia, hoặc dùng phím Tab đi qua từng câu rồi nhấn Enter",
+      "prompt": "Soi đèn vào năm dòng của thông cáo để tìm những thông tin còn cần hỏi thêm.",
+      "lanternAria": "Rê đèn lồng trên thông cáo, hoặc dùng Tab để chọn từng câu rồi nhấn Enter",
       "mockTitle": "THÔNG CÁO · Ra mắt mô hình Sao Băng",
       "mockNote": {
-        "text": "Thông cáo và mô hình “Sao Băng” là giả lập do AI Zen viết để luyện đọc tin.",
+        "text": "AI Zen tự viết thông cáo và tên mô hình “Sao Băng” để minh hoạ cách đọc tin. Đây không phải thông cáo của một mô hình có thật.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "illustration"
@@ -134,65 +148,65 @@
         {
           "text": "Sao Băng vượt MỌI đối thủ trên 12 bài kiểm tra!",
           "sign": "Ai đo?",
-          "question": "Điểm do chính hãng tự đo hay bên ngoài đo? Bằng bài kiểm tra nào, điều kiện ra sao?",
+          "question": "Ai thực hiện phép đo: chính hãng hay một bên độc lập? Họ dùng bài kiểm tra nào, với dữ liệu và điều kiện ra sao?",
           "aria": "Soi câu: vượt mọi đối thủ trên 12 bài kiểm tra"
         },
         {
           "text": "Xem video: Sao Băng dựng xong một ứng dụng trong 30 giây.",
           "sign": "Demo có chọn lọc?",
-          "question": "Video là lần chạy đẹp nhất trong bao nhiêu lần? Bạn đã thử trên việc của chính mình chưa?",
+          "question": "Đoạn video này được chọn từ bao nhiêu lần chạy? Kết quả có còn tốt khi bạn thử với công việc và dữ liệu của mình không?",
           "aria": "Soi câu: video dựng ứng dụng trong 30 giây"
         },
         {
           "text": "Chi tiết kỹ thuật sẽ được công bố sau.",
           "sign": "Có báo cáo không?",
-          "question": "Hãng có đăng tài liệu nói rõ mô hình yếu ở đâu, rủi ro gì không?",
+          "question": "Hãng đã công bố tài liệu nào về cách đánh giá mô hình, những điểm yếu và rủi ro còn tồn tại chưa?",
           "aria": "Soi câu: chi tiết kỹ thuật sẽ công bố sau"
         },
         {
           "text": "Sẵn sàng cho mọi người từ hôm nay*  (*gói cao cấp, giới hạn lượt dùng)",
-          "sign": "Giá & giới hạn?",
-          "question": "Ai được dùng thật, bao nhiêu tiền, mỗi ngày được bao nhiêu lượt?",
+          "sign": "Giá và giới hạn sử dụng?",
+          "question": "Những ai thực sự được dùng mô hình? Họ phải trả bao nhiêu và bị giới hạn số lượt sử dụng như thế nào?",
           "aria": "Soi câu: sẵn sàng cho mọi người từ hôm nay, có dấu sao nhỏ"
         },
         {
           "text": "Các chuyên gia đánh giá rất cao.",
           "sign": "Bên độc lập nói gì?",
-          "question": "Chuyên gia nào, có tên không? Đã có nhà nghiên cứu, báo uy tín hay người dùng thật kiểm lại chưa?",
+          "question": "Những chuyên gia đó là ai và họ đã kiểm tra điều gì? Có kết quả kiểm chứng từ nhà nghiên cứu, cơ quan báo chí hay người dùng độc lập hay chưa?",
           "aria": "Soi câu: các chuyên gia đánh giá rất cao"
         }
       ],
-      "found": "Đã bắt được {n}/5 chỗ giấu",
-      "done": "Đủ 5 chỗ giấu — lấy thẻ mang về ở bệ bia",
+      "found": "Đã xem {n}/5 điểm cần hỏi thêm",
+      "done": "Bạn đã xem đủ năm điểm. Hãy lấy thẻ hướng dẫn ở chân bia để dùng khi đọc tin khác.",
       "takeaway": "t19-doc-tin-ai",
       "insight": {
-        "text": "Câu to nhất là câu hãng muốn bạn nhớ. Dòng nhỏ mới cho biết ai đo, giá bao nhiêu, ai đã kiểm.",
+        "text": "Một thông cáo thường làm nổi bật kết quả gây ấn tượng nhất. Muốn hiểu kết quả ấy có ý nghĩa gì với mình, hãy đọc cả phương pháp đánh giá, điều kiện sử dụng, chi phí và bằng chứng kiểm chứng độc lập.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": {
-        "text": "Ngay khi ra Claude Opus 5.5, Anthropic cũng viết: dùng thật, khoảng cách với một mô hình khác của hãng nhỏ hơn bảng điểm cho thấy. Bảng điểm (benchmark) không kể hết chuyện.",
+        "text": "Khi ra mắt Claude Opus 5.5, Anthropic lưu ý rằng trong sử dụng thực tế, khoảng cách với một mô hình khác của hãng nhỏ hơn khoảng cách trên bảng điểm. Ví dụ này cho thấy điểm của bài kiểm tra chuẩn hoá, hay benchmark, không mô tả đầy đủ trải nghiệm sử dụng.",
         "asOf": "2026-10-15",
         "source": "anthropic-opus-5-5",
         "claimBy": "Anthropic"
       }
     },
     "tide": {
-      "label": "Thuỷ triều ra mắt",
+      "label": "Mô hình AI lớn đang tăng nhanh ra sao?",
       "art": "Nằm sát mép nước ở đầu một bãi triều dài chạy chéo vào sâu, tới một ngọn núi có mây quấn đỉnh: thời gian chạy vào chiều sâu. Triều đang lên, mặt nước phủ cả bãi, đường trăng vỡ chạy về phía người xem. Kéo vầng trăng trên trời thì nước rút về phía núi, từng hòn đá nổi lên theo ngày: gần thì thưa, tới chân núi thì chen nhau rồi leo sườn như bậc thang.",
-      "prompt": "Kéo trăng sang phải",
-      "promptToday": "Nhìn lên đỉnh núi trong mây",
+      "prompt": "Kéo vầng trăng qua các mốc để xem số lượng mô hình AI lớn đã tăng như thế nào.",
+      "promptToday": "Xem phần dự đoán ở phía trên đỉnh núi.",
       "moonAria": "Kéo vầng trăng, hoặc dùng phím ← → để đi qua các mốc",
-      "ticks": ["2022", "2023", "2024", "2025", "04/2026", "nay"],
-      "stones": "Mỗi hòn đá: một mô hình AI cỡ GPT-4 trở lên (Epoch AI đếm)",
+      "ticks": ["2022", "2023", "2024", "2025", "04/2026", "11/2026"],
+      "stones": "Trong nhóm 2023–2025, mỗi hòn đá đại diện cho một mô hình. Epoch AI xác định “cỡ GPT-4” bằng lượng tính toán dùng khi huấn luyện.",
       "tide": {
         "milestones": [
           {
             "date": "2022-11-30",
             "label": "ChatGPT",
             "fact": {
-              "text": "OpenAI giới thiệu ChatGPT, mở cho mọi người trò chuyện thử với một mô hình ngôn ngữ lớn.",
+              "text": "Ngày 30/11/2022, OpenAI giới thiệu ChatGPT và mở cho mọi người dùng thử cách trò chuyện với một mô hình ngôn ngữ lớn.",
               "asOf": "2026-10-15",
               "source": "openai-chatgpt"
             }
@@ -201,7 +215,7 @@
             "date": "2023-03",
             "label": "GPT-4",
             "fact": {
-              "text": "GPT-4 (03/2023) là mô hình đầu tiên được luyện bằng lượng tính toán khổng lồ — Epoch AI lấy nó làm mốc “cỡ lớn”.",
+              "text": "Epoch AI dùng lượng tính toán để huấn luyện GPT-4, mô hình ra mắt tháng 3/2023, làm mốc để đếm các mô hình ở quy mô lớn tương đương hoặc cao hơn.",
               "asOf": "2026-10-15",
               "source": "epoch-1e25"
             }
@@ -210,7 +224,7 @@
             "date": "2024",
             "label": "Hai mô hình mỗi tháng",
             "fact": {
-              "text": "Suốt năm 2024, trung bình khoảng hai mô hình ở quy mô ấy được công bố mỗi tháng.",
+              "text": "Trong năm 2024, trung bình mỗi tháng có khoảng hai mô hình được công bố với lượng tính toán huấn luyện ở quy mô này.",
               "asOf": "2026-10-15",
               "source": "epoch-1e25"
             }
@@ -219,7 +233,7 @@
             "date": "2025-06",
             "label": "Hơn 30 mô hình",
             "fact": {
-              "text": "Tới 06/2025, Epoch AI đếm được hơn 30 mô hình ở quy mô GPT-4 trở lên, của 12 nhà phát triển.",
+              "text": "Đến tháng 6/2025, Epoch AI đếm được hơn 30 mô hình của 12 nhà phát triển có lượng tính toán huấn luyện ở mức GPT-4 trở lên.",
               "asOf": "2026-10-15",
               "source": "epoch-1e25"
             },
@@ -232,38 +246,39 @@
           },
           {
             "date": "2026-04-07",
-            "label": "Mô hình có rào",
+            "label": "Mô hình được giới hạn truy cập",
             "fact": {
-              "text": "Anthropic công bố Claude Mythos Preview nhưng không phát hành rộng, chỉ trao cho các tổ chức tìm và vá lỗ hổng.",
+              "text": "Anthropic công bố Claude Mythos Preview nhưng chưa phát hành rộng rãi. Hãng chỉ cho các tổ chức tìm và vá lỗ hổng phần mềm tiếp cận mô hình.",
               "asOf": "2026-10-15",
               "source": "anthropic-glasswing"
             }
           },
           {
-            "date": "2026-10-15",
-            "label": "Hôm nay",
+            "date": "2026-11-18",
+            "label": "Gemini 4 Neon",
             "fact": {
-              "text": "Từ 21/07 đến 28/09/2026, Google, OpenAI và Anthropic ra bốn mô hình mới — chưa tới mười tuần.",
-              "asOf": "2026-10-15",
-              "source": "news-g07"
+              "text": "Google công bố Gemini 4 Neon ngày 18/11/2026. Đây là ngày công bố, không phải thứ hạng năng lực.",
+              "asOf": "2026-11-21",
+              "source": "catalog-google-deepmind0",
+              "kind": "fact"
             }
           }
         ],
         "horizon": {
-          "text": "Nhịp ra mắt có lẽ còn dày thêm — nhưng đó là phỏng đoán; mây trên đỉnh chưa ai nhìn thấu.",
+          "text": "Nhịp ra mắt mô hình có thể còn tăng, nhưng đây là dự đoán chứ chưa phải điều đã được xác nhận. Các mốc trong hình chỉ cho biết những gì đã được ghi nhận đến thời điểm cập nhật.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "prediction"
         }
       },
       "insight": {
-        "text": "Đầu 2023 chỉ có 1 mô hình cỡ GPT-4. Giữa 2025 đã hơn 30, của 12 hãng.",
+        "text": "Theo số liệu của Epoch AI, số mô hình có lượng tính toán huấn luyện ở quy mô GPT-4 trở lên tăng từ một vào đầu năm 2023 lên hơn 30 vào giữa năm 2025. Những mô hình này đến từ 12 nhà phát triển.",
         "asOf": "2026-10-15",
         "source": "epoch-1e25"
       },
       "detail": [
-        "Lớn chưa chắc giỏi. Nhưng càng nhiều hãng làm được mô hình lớn, tin “vượt mọi đối thủ” càng dày.",
-        "Chưa có nguồn đáng tin đếm số lần ra mắt theo từng quý, nên các hòn đá dùng số đếm mô hình cỡ lớn của Epoch AI (đo bằng lượng tính toán lúc luyện, FLOP)."
+        "Quy mô huấn luyện lớn không tự động đồng nghĩa với năng lực tốt hơn. Tuy nhiên, khi nhiều hãng có thể xây dựng mô hình lớn, người đọc càng cần kiểm tra kỹ những tuyên bố như “vượt mọi đối thủ”.",
+        "AI Zen chưa có nguồn đáng tin cậy đếm số lần ra mắt theo từng quý. Vì vậy, các hòn đá ở đây biểu thị số mô hình quy mô lớn theo Epoch AI, được phân loại bằng lượng tính toán khi huấn luyện, đo bằng FLOP."
       ]
     }
   },
@@ -273,14 +288,14 @@
       "publisher": "Anthropic",
       "url": "https://www.anthropic.com/glasswing",
       "date": "2026-04-07",
-      "note": "Trang chính thức: Claude Mythos Preview chỉ trao cho đối tác phòng thủ, không định phát hành rộng. Các con số lỗ hổng là hãng và đối tác tự công bố."
+      "note": "Trang chính thức cho biết Claude Mythos Preview được giới thiệu cho các đối tác phòng thủ và chưa có kế hoạch phát hành rộng rãi. Các con số về lỗ hổng do Anthropic và đối tác tự công bố."
     },
     "anthropic-opus-5-5": {
       "title": "Introducing Claude Opus 5.5",
       "publisher": "Anthropic",
       "url": "https://www.anthropic.com/news/claude-opus-5-5",
       "date": "2026-09-22",
-      "note": "Bài ra mắt của chính hãng; so sánh hiệu năng và chi phí là hãng tự đo."
+      "note": "Đây là bài giới thiệu của nhà phát triển. Các so sánh về hiệu năng và chi phí trong bài do Anthropic tự thực hiện."
     },
     "anthropic-sonnet-5-5": {
       "title": "Introducing Claude Sonnet 5.5",
@@ -300,34 +315,34 @@
       "publisher": "Epoch AI",
       "url": "https://epoch.ai/data-insights/models-over-1e25-flop",
       "date": "2025-06-06",
-      "note": "Số liệu chụp tháng 06/2025 (bản cập nhật lớn ngày 06/06/2025); con số hiện nay có lẽ đã cao hơn."
+      "note": "Số liệu được ghi nhận trong tháng 6/2025, với bản cập nhật lớn ngày 06/06/2025. Không nên coi đây là số đếm tại thời điểm hiện tại."
     },
     "mozilla-mythos": {
       "title": "Behind the Scenes Hardening Firefox with Claude Mythos Preview",
       "publisher": "Mozilla Hacks",
       "url": "https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/",
       "date": "2026-05-07",
-      "note": "Mozilla là bên dùng, không phải hãng làm mô hình. Firefox 150 vá 271 lỗi do Mythos Preview tìm ra: 180 mức cao, 80 trung bình, 11 thấp. Mozilla lưu ý mức độ là độ khẩn cấp, không phải bằng chứng đã bị khai thác."
+      "note": "Mozilla là tổ chức sử dụng mô hình, không phải nhà phát triển mô hình. Firefox 150 đã vá 271 lỗi do Mythos Preview tìm ra, gồm 180 lỗi mức cao, 80 lỗi mức trung bình và 11 lỗi mức thấp. Mozilla lưu ý rằng mức độ này thể hiện tính khẩn cấp của việc vá lỗi, không phải bằng chứng lỗi đã bị khai thác."
     },
     "cso-glasswing": {
       "title": "Behind the Mythos hype, Glasswing has just one confirmed CVE",
       "publisher": "CSO Online",
       "url": "https://www.csoonline.com/article/4159617/behind-the-mythos-hype-glasswing-has-just-one-confirmed-cve.html",
       "date": "2026-04-16",
-      "note": "Dẫn phân tích của VulnCheck (Patrick Garrity). Viết trước báo cáo của Mozilla ngày 07/05/2026."
+      "note": "Bài viết dẫn phân tích của Patrick Garrity thuộc VulnCheck. Bài được đăng trước báo cáo ngày 07/05/2026 của Mozilla."
     },
     "bleeping-gpt6": {
       "title": "OpenAI says GPT-6 Astra can find zero-days, but is also harder to monitor",
       "publisher": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-says-gpt-6-astra-can-find-zero-days-but-is-also-harder-to-monitor/",
       "date": "2026-09-08",
-      "note": "Trích system card của OpenAI: GPT-6 Astra đạt ngưỡng “Critical” về an ninh mạng theo khung đánh giá của chính hãng. Trang gốc của OpenAI chặn công cụ tra cứu nên chưa mở trực tiếp."
+      "note": "Bài báo dẫn tài liệu mô tả và đánh giá mô hình (system card) của OpenAI: GPT-6 Astra đạt ngưỡng “Critical” về an ninh mạng theo khung đánh giá của chính hãng. Trang gốc của OpenAI chặn công cụ tra cứu nên AI Zen chưa đọc được trực tiếp."
     },
     "news-g07": {
       "title": "Bảng tin trên đá · Vườn 7",
       "publisher": "AI Zen",
       "date": "2026-10-15",
-      "note": "Câu tóm tắt nhiều bia đá cùng lúc. Nguồn gốc của từng tin ghi ở mặt sau mỗi bia (news.json)."
+      "note": "Thông tin này tổng hợp nhiều bia tin trong Vườn 7. Nguồn gốc của từng tin được ghi ở mặt sau bia tương ứng và trong tệp news.json."
     }
   }
 }

@@ -59,9 +59,10 @@ export function wheelScene(ctx: SceneCtx) {
   const near = s('svg', { class: 't28w-near', 'aria-hidden': 'true' })
   // the step's line and its fact, cut into one wet wooden board staked in the shallows (not a card over the painting)
   const plank = h('p', { class: 't28w-plank' })
+  const history = h('ol', { class: 't28w-history' })
   const slip = h('div', { class: 't28w-slip', 'aria-live': 'polite' })
   // a wet plank on two stakes driven into the shallows: the face carries the words, the stakes and ripples stand below
-  const board = h('div', { class: 't28w-board' }, h('div', { class: 't28w-face' }, plank, slip), h('i', { class: 't28w-wet', 'aria-hidden': 'true' }))
+  const board = h('div', { class: 't28w-board' }, h('div', { class: 't28w-face' }, history, plank, slip), h('i', { class: 't28w-wet', 'aria-hidden': 'true' }))
   const wheel = h('div', { class: 't28w-hit', role: 'slider', tabindex: '0', 'aria-label': G.flowLabel, 'aria-valuemin': '0', 'aria-valuemax': String(G.flow.length), 'aria-valuenow': '0', 'aria-description': G.wheelAria })
   const islandTags = G.islands.map((n) => h('span', { class: 't28w-isle', 'data-t': n }, n)) // written on the water, with its reflection
   // once the wheel turns by itself: the two halves of the lake below it tilt it that way
@@ -103,6 +104,8 @@ export function wheelScene(ctx: SceneCtx) {
     segs[k]?.classList.add('lit')
     root.classList.add(`s${step}`)
     plank.textContent = G.flow[k]
+    history.replaceChildren(...G.flow.slice(Math.max(0, k - 2), k).map((text) => h('li', null, text)))
+    history.start = Math.max(1, k - 1)
     board.classList.remove('in')
     void board.offsetWidth
     board.classList.add('in')
@@ -149,6 +152,7 @@ export function wheelScene(ctx: SceneCtx) {
     root.classList.toggle('tilt-r', k === 1)
     if (boardAt[k]) Object.assign(board.style, boardAt[k])
     const sd = G.sides[k]
+    history.replaceChildren()
     plank.textContent = sd.name
     slip.replaceChildren(...sd.voices.map((v) => h('p', { class: 't28w-fact t28w-voice' }, h('span', { class: 't28w-who' }, `${v.who}: `), ctx.fact(v.view as Fact, 'span'))))
     slip.classList.add('open')
@@ -165,25 +169,10 @@ export function wheelScene(ctx: SceneCtx) {
       if (!sideDots[1 - k]) sideDots[1 - k] = sideDot(1 - k)
       return void ctx.prompt(G.tiltNext[k])
     }
-    // time to read the second side's two voices, then the board steps out of the pond and the insight is the one text
-    // (~2.8 s; any tap or key shows it at once; reduced motion: at once)
-    let t = 0
-    const sum = () => {
-      if (!t) return
-      clearTimeout(t)
-      t = 0
-      unhook()
-      const out = () => side === k && board.classList.remove('in') // a tilt meanwhile brings it back: leave it
-      if (ctx.reduced) out()
-      else board.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-out' }).onfinish = out
-      ctx.insight(G.insight as Fact, G.detail as Detail)
-      ctx.chime('ok')
-    }
-    const unhook = () => (ctx.el.removeEventListener('pointerdown', sum, true), window.removeEventListener('keydown', sum, true))
-    t = window.setTimeout(sum, ctx.reduced ? 0 : 2800)
-    ctx.el.addEventListener('pointerdown', sum, true)
-    window.addEventListener('keydown', sum, true)
-    ctx.onCleanup(() => (clearTimeout(t), (t = 0), unhook()))
+    // Keep both sourced voices available until another bank is chosen.
+    // The existing stable-height frame reserves the summary below the painting.
+    ctx.insight(G.insight as Fact, G.detail as Detail)
+    ctx.chime('ok')
   }
 
   // ── one loop: the wheel eases to its target, then (after a round) turns by itself, faster each round, for a while

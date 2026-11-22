@@ -672,8 +672,10 @@ export function wellsScene(ctx: SceneCtx) {
   })
   bucket.addEventListener('keydown', (e) => {
     const k = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 0, ArrowDown: 1, '1': 0, '2': 1 }[e.key]
-    if (k == null || busy) return
+    if (k == null) return
+    // the bucket's own key, even mid-drop: consumed here so the station's arrow navigation never sees it
     e.preventDefault()
+    if (busy) return
     sel = k
     chosen = true
     showItem()

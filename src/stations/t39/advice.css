@@ -15,8 +15,8 @@
   --t39v-g1: color-mix(in srgb, var(--rock-lo) 80%, var(--rock-mid));
   --t39v-g2: color-mix(in srgb, var(--lantern) 28%, var(--rock-mid));
   position: absolute;
-  left: calc(-1 * var(--gutter));
-  right: calc(-1 * var(--gutter));
+  left: 0px;
+  right: 0px;
   top: calc(-1 * var(--top));
   bottom: -24px;
   overflow: hidden;
@@ -460,6 +460,12 @@
 .t39v.t39v-star .p2c-card {
   opacity: 0;
   pointer-events: none;
+  /* gone for focus too once faded: its ◆/ⓘ must not stay in the tab order invisible */
+  visibility: hidden;
+  transition: opacity 0.8s, visibility 0s linear 0.8s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .t39v.t39v-star .p2c-card { transition: none; }
 }
 
 /* the insight on the clear moss right of the puddle, a little lower than the zone's default */
@@ -476,3 +482,7 @@
   font-size: 0.92rem;
   line-height: 1.3;
 }
+
+/* Keep long study explanations legible against the detailed moss painting. */
+.t39v .p2c-card { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--paper) 96%, transparent) 46%, transparent 80%); border: 0; border-radius: 0; scrollbar-width: thin; overscroll-behavior: contain; }
+.t39v :is(.p2c-who, .p2c-view, .p2-question, .p2c-count) { text-shadow: none; }

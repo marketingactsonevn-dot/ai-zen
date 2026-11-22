@@ -1,0 +1,68 @@
+.garden-scenery {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 73% 20%, #fae9c7 0%, transparent 59%),
+    linear-gradient(145deg, #eae8d8 12%, #d7d9ca 66%, #aebc9f);
+  --mist-tone: #ede7d9;
+}
+.garden-scenery[data-part='2'] {
+  background: radial-gradient(ellipse at 82% 23%, #eadbbb 0%, transparent 50%),
+    linear-gradient(155deg, #dadfe6 16%, #bdc8d9 65%, #8498b3);
+  --mist-tone: #dbe1ed;
+}
+:root[data-theme='dark'] .garden-scenery {
+  background: radial-gradient(ellipse at 68% 24%, #3c4639 0%, transparent 52%),
+    linear-gradient(145deg, #171f1c 12%, #353e37 65%, #415346);
+  --mist-tone: #1c2621;
+}
+:root[data-theme='dark'] .garden-scenery[data-part='2'] {
+  background: radial-gradient(ellipse at 83% 22%, #3b4058 0%, transparent 49%),
+    linear-gradient(152deg, #121a2c 14%, #29354e 62%, #334761);
+  --mist-tone: #192338;
+}
+.garden-scenery[data-clearing='3'], .garden-scenery[data-clearing='6'] {
+  background: radial-gradient(ellipse at 80% 19%, #f6d6a0 0%, transparent 55%),
+    linear-gradient(145deg, #f0eddb 12%, #ddcdb4 75%, #bdac83);
+  --mist-tone: #e6d8c3;
+}
+.garden-scenery[data-clearing='7'] {
+  background: radial-gradient(ellipse at 80% 19%, #f7e5c5 0%, transparent 46%),
+    linear-gradient(155deg, #dfe5ef 12%, #bbc6d9 75%, #9eabc1);
+}
+:root[data-theme='dark'] .garden-scenery[data-clearing='8'] {
+  background: radial-gradient(ellipse at 80% 30%, #424b63 0%, transparent 49%),
+    linear-gradient(152deg, #192431 14%, #1b293e 62%, #2e4158);
+}
+:root[data-theme='dark'] .garden-scenery[data-clearing='13'] {
+  background: radial-gradient(ellipse at 70% 42%, #66524d 0%, transparent 64%),
+    linear-gradient(157deg, #161b2a 12%, #293343 70%, #435363);
+}
+.garden-scenery-art, .garden-scenery-mist { position: absolute; inset: 0; width: 100%; height: 100%; }
+.garden-scenery-mist {
+  background:
+    radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--mist-tone) 87%, transparent) 0%, transparent 55%),
+    linear-gradient(0deg, color-mix(in srgb, var(--mist-tone) 75%, transparent) 0%, transparent 15%),
+    linear-gradient(0deg, transparent 33%, color-mix(in srgb, var(--mist-tone) 23%, transparent) 52%, transparent 72%);
+}
+.garden-scenery-firefly { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme='dark'][data-quality='high'] .garden-scenery-firefly {
+    display: block;
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #f1ce8f;
+    box-shadow: 0 0 11px #f1ce8f;
+    animation: garden-light-drift 8.5s ease-in-out var(--phase) infinite;
+  }
+}
+@keyframes garden-light-drift {
+  0%, 100% { opacity: 0; transform: translate(0, 4px); }
+  48% { opacity: .7; }
+  75% { opacity: .09; transform: translate(16px, -17px); }
+}

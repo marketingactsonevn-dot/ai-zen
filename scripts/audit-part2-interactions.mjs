@@ -1,0 +1,37 @@
+/** Focused Part 2 interaction regressions. Start Vite, then run node scripts/audit-part2-interactions.mjs.
+ * BASE_URL and OUT override the local app and evidence directory. Shared-helper checks use the dev-only demo.
+ */
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+const base = process.env.BASE_URL || 'http://localhost:5179/'
+const out = process.env.OUT || 'artifacts/qa/part2-interactions'
+fs.mkdirSync(out,{recursive:true})
+const browser = await chromium.launch({args:process.platform==='darwin'?['--use-angle=metal']:[]})
+const rows=[]
+const only=process.env.ONLY?.split(',')
+const selected=name=>!only||only.includes(name)
+for (const [view,viewport] of [['desktop',{width:1440,height:900}],['phone',{width:375,height:812}]]) {
+ const context=await browser.newContext({viewport,hasTouch:view==='phone',isMobile:view==='phone',reducedMotion:'no-preference',colorScheme:view==='phone'?'light':'dark'})
+ await context.addInitScript(()=>{localStorage.setItem('aizen:quality',JSON.stringify('high'));localStorage.setItem('aizen:progress',JSON.stringify({visited:[],passed:[],hints:['part2-advice']}))})
+ const p=await context.newPage();p.setDefaultTimeout(12000)
+ let errors=[];p.on('pageerror',e=>errors.push(e.message))
+ const click=async l=>view==='phone'?l.tap():l.click()
+ async function test(name,route,run){if(!selected(name))return;errors=[];const row={view,name,route};try{await p.goto(base+route);await p.waitForSelector('.rail-dot');await p.waitForTimeout(1000);await run();assert.deepEqual(errors,[]);row.pass=true}catch(e){row.pass=false;row.error=String(e);await p.screenshot({path:path.join(out,`${view}-${name}.png`)}).catch(()=>{})}rows.push(row);console.log(JSON.stringify(row))}
+ await test('three-dimensional-tap','#/tram/19/1',async()=>{await p.waitForSelector('.p2s3-hit');await p.waitForTimeout(3000);const r=await p.locator('.p2s3-hit').first().boundingBox();assert.ok(r&&r.width>0);const x=r.x+r.width/2,y=r.y+r.height/2;if(view==='phone')await p.touchscreen.tap(x,y);else await p.mouse.click(x,y);await p.waitForSelector('.p2s3-hit[aria-expanded="true"]')})
+ await test('viewpoint-choices','#/tram/25/4',async()=>{for(let i=0;i<4;i++){await click(p.locator('.t25o-choices button').nth(i));await p.waitForTimeout(1100)}await p.waitForSelector('.rail-btn.next.ready')})
+ await test('physical-credit-controls','#/tram/34/2',async()=>{await p.locator('.t34c-go').focus();await p.keyboard.press('Enter');await p.waitForFunction(()=>/95/.test(document.querySelector('.t34c .visually-hidden[aria-live]')?.textContent??''));await p.locator('.t34c-go').blur();for(const i of [1,3,5])await click(p.locator('.t34c-hit').nth(i));await p.locator('.t34c-go').focus();await p.keyboard.press('Enter');await p.waitForFunction(()=>/62/.test(document.querySelector('.t34c .visually-hidden[aria-live]')?.textContent??''));assert.match(await p.locator('.t34c .visually-hidden[aria-live]').innerText(),/1080p/)})
+ await test('seven-layer-buttons','#/tram/36/4',async()=>{for(let i=0;i<7;i++){await click(p.locator('.t36g-label').nth(i));await p.waitForTimeout(900)}await p.waitForSelector('.rail-btn.next.ready')})
+ await test('scenario-and-source-buttons','#/tram/38/3',async()=>{const lv=p.locator('.t38f-lever');for(const [i,key] of [[0,'End'],[1,'End'],[2,'Home']]){await lv.nth(i).focus();await p.keyboard.press(key);await p.waitForTimeout(1500)}await p.waitForSelector('.t38f-mists-on');for(let i=0;i<3;i++){const m=p.locator('.t38f-mist-btn').nth(i);if(i>=await p.locator('.t38f-mist-btn').count())break;await click(m);assert.equal(await m.getAttribute('aria-expanded'),'true');const src=p.locator('.t38f-strip:not([hidden]) .src-btn').first();if(await src.count()){await click(src);await p.waitForSelector('.p2-source-pop[data-open]');await p.keyboard.press('Escape')}await click(m)}})
+ await context.close()
+}
+// Deterministic helper checks: motion off to isolate input semantics and idle layout work.
+const c=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'})
+await c.addInitScript(()=>{localStorage.setItem('aizen:quality',JSON.stringify('low'));localStorage.setItem('aizen:progress',JSON.stringify({visited:[],passed:[],hints:['part2-advice']}))})
+const p=await c.newPage();p.setDefaultTimeout(10000)
+async function helper(name,route,run){if(!selected(name))return;const row={view:'helper',name,route};try{await p.goto(base+route);await p.waitForSelector('.rail-dot');await p.waitForTimeout(500);await run();row.pass=true}catch(e){row.pass=false;row.error=String(e)}rows.push(row);console.log(JSON.stringify(row))}
+await helper('cancelled-3d-tap','#/tram/99/6',async()=>{await p.waitForSelector('.p2s3-hit');await p.waitForTimeout(800);let r=await p.locator('.p2s3-hit').first().boundingBox();const pt={x:r.x+r.width/2,y:r.y+r.height/2};await p.mouse.move(pt.x,pt.y);await p.mouse.down();await p.locator('.p2s3').dispatchEvent('pointercancel',{pointerId:1,clientX:pt.x,clientY:pt.y,button:0,bubbles:true});assert.equal(await p.locator('.scene-insight').count(),0,'cancel must not select a 3D object');await p.mouse.up();await p.mouse.click(pt.x,pt.y);await p.waitForSelector('.scene-insight')})
+await helper('cancelled-step-drag','#/tram/99/3',async()=>{const data=JSON.parse(fs.readFileSync(new URL('../src/ui/part2/demo-data.json',import.meta.url)));const stone=p.locator('.p2s-stone').filter({hasText:data.scenes.path.steps.steps[0].label});const a=await stone.boundingBox(),b=await p.locator('.p2s-slot').first().boundingBox();await p.mouse.move(a.x+a.width/2,a.y+a.height/2);await p.mouse.down();await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:6});await stone.dispatchEvent('pointercancel',{pointerId:1,clientX:b.x+b.width/2,clientY:b.y+b.height/2,button:0,bubbles:true});assert.equal(await p.locator('.p2s-stone.placed').count(),0,'cancel must not place a step');await p.mouse.up();await stone.click();assert.equal(await p.locator('.p2s-stone.placed').count(),1,'next real click still places step')})
+await helper('popover-idle-position-cleanup','#/tram/99/2',async()=>{const src=p.locator('.scene .src-btn').first();await src.click();const pop=p.locator('.p2-source-pop[data-open]');await pop.waitFor();await p.waitForTimeout(200);await p.evaluate(()=>{window.__sourceReads=0;const original=Element.prototype.getBoundingClientRect;window.__restoreRect=()=>{Element.prototype.getBoundingClientRect=original};Element.prototype.getBoundingClientRect=function(){if(this.matches('.src-btn,.p2-source-pop'))window.__sourceReads++;return original.call(this)}});await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>window.__sourceReads),0,'still popover must not measure every frame');const before=await pop.boundingBox();await src.evaluate(el=>el.style.transform='translateX(70px)');await p.waitForTimeout(100);const after=await pop.boundingBox();assert.ok(Math.abs(after.x-before.x)>20,'popover follows anchor transform');await p.evaluate(()=>window.__restoreRect());await p.locator('.rail-btn.next').click();await p.waitForTimeout(100);assert.equal(await pop.count(),0,'popover removed with its scene')})
+await c.close();await browser.close();const resultFile=path.join(out,'results.json');const previous=only&&fs.existsSync(resultFile)?JSON.parse(fs.readFileSync(resultFile,'utf8')):[];const final=previous.filter(old=>!rows.some(r=>r.view===old.view&&r.name===old.name)).concat(rows);fs.writeFileSync(resultFile,JSON.stringify(final,null,2));if(rows.some(r=>!r.pass))process.exitCode=1

@@ -1,18 +1,24 @@
 {
   "id": 32,
   "kicker": "Run AI right on your own machine — like lighting a lamp at home, no need to borrow fire from the neighbours.",
-  "summary": "A 16 GB laptop can already run a compressed 8B model — your data stays on the machine, no internet needed.",
+  "summary": "Once downloaded, a compressed 8B model can be a starting point on a 16 GB machine; processed locally, your questions need not go online.",
   "takeaways": ["t32-ram-table", "t32-lmstudio-start", "t32-ollama-commands"],
   "quiz": {
-    "q": "Your computer has 16 GB of RAM. You need to draft a contract with customer details. Which way fits best?",
+    "q": "Your computer has 16 GB of RAM. You want AI help with documents that contain customer details. Which first step makes most sense?",
     "options": [
-      "Paste it into a cloud chatbot, it's quicker",
-      "Run an 8B 4-bit model on your machine",
-      "Run a full-size 32B model locally for quality",
-      "Run a full-size 3B model to be sure it fits"
+      "Paste the real documents into any chatbot for a quick try",
+      "Try an 8B 4-bit model locally with dummy data, check RAM and the output",
+      "Run a 32B 16-bit model straight away, assuming a big model is always right",
+      "Pick a 3B just because the B is small, skipping the model card and a test run"
     ],
     "answer": 1,
-    "explain": "Customer data should stay on your machine. The compressed 8B weighs about 4.5 GB, under half your RAM; the full 32B is about 64 GB and won't run. The full 3B fits but is weaker and nearly as heavy."
+    "explain": "In this example, an 8B 4-bit model (about 4.5 GB) is a starting point to try on a 16 GB machine: use dummy data, check RAM and the output. A 3B can fit too if it passes your tests; a contract still needs a person to read it.",
+    "wrongExplain": [
+      "Pasting real customer data into any service skips checking whether you may share it and how it is handled. Try with dummy data first.",
+      "In this example, an 8B 4-bit model (about 4.5 GB) is a starting point to try on a 16 GB machine: use dummy data, check RAM and the output. A 3B can fit too if it passes your tests; a contract still needs a person to read it.",
+      "In this example the 32B 16-bit version is about 64 GB, more than 16 GB of RAM. A bigger model doesn't guarantee correct content either.",
+      "A 3B model isn't wrong in itself. The mistake is choosing by the B count alone and skipping the source, the license and a test on your real task."
+    ]
   },
   "scenes": {
     "scale": {
@@ -26,7 +32,7 @@
       ],
       "weights": [
         { "id": "privacy", "label": "Privacy", "side": "local", "why": "Your questions and documents can stay on your machine." },
-        { "id": "offline", "label": "Works offline", "side": "local", "why": "Download the model once; after that you don't need the internet." },
+        { "id": "offline", "label": "Works offline", "side": "local", "why": "Once the model is downloaded, it runs without the internet." },
         { "id": "fee", "label": "No per-use fees", "side": "local", "why": "You pay for the machine and the electricity, not for how many words the AI writes." },
         { "id": "quality", "label": "Top quality", "side": "cloud", "why": "The largest models usually live only in the cloud, or need a very powerful machine." },
         { "id": "light", "label": "Works on weak machines", "side": "cloud", "why": "The server does the heavy lifting; your machine just sends and receives text." },
@@ -35,14 +41,20 @@
       "weightAria": "Put the “{label}” weight on the {side} pan",
       "stonesLabel": "Six stone weights in the water: drag the weight that matters for the hanging job onto a pan, or pick it and press Enter",
       "right": "Right side.",
-      "wrong": "For this job, that isn't the main reason.",
+      "wrong": "That may matter too, but in this example it isn't the main reason.",
       "insight": {
-        "text": "Sensitive customer data: run it on your machine; when you need the very best quality: send it to the cloud.",
+        "text": "Weigh the data, quality, the machine you have and cost. If you go local, the first limit is memory — the next scene puts a model on the RAM table.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": [
+        {
+          "text": "Running locally keeps processing on your machine; with a service, check how the provider handles and stores your data.",
+          "asOf": "2026-10-23",
+          "source": "editorial",
+          "kind": "opinion"
+        },
         {
           "text": "Running on your machine means no internet needed once the model is downloaded; in return the machine must be strong enough — the next scene shows how strong is enough.",
           "asOf": "2026-10-15",
@@ -56,16 +68,16 @@
         }
       ],
       "tasks": [
-        { "label": "Draft a contract with customers' phone numbers", "short": "a contract with customer data", "need": ["privacy"], "verdict": "→ Run it on your machine" },
-        { "label": "Write the slogan for a big campaign", "short": "a big campaign slogan", "need": ["quality"], "verdict": "→ Send it to the cloud" },
-        { "label": "Write 300 captions a day", "short": "300 captions a day", "need": ["fee"], "verdict": "→ On your machine, to save fees" }
+        { "label": "Draft a contract with customers' phone numbers", "short": "a contract with customer data", "need": ["privacy"], "verdict": "Prefer keeping the data on your machine; the contract still needs checking" },
+        { "label": "Write the slogan for a big campaign", "short": "a big campaign slogan", "need": ["quality"], "verdict": "You can try a stronger service, then compare the results" },
+        { "label": "Write 300 captions a day", "short": "300 captions a day", "need": ["fee"], "verdict": "If your machine copes, local can cut per-use fees" }
       ],
-      "taskTpl": "Job {n}/{total}: {task} — drag the reason that matters onto a pan",
+      "taskTpl": "Job {n}/{total}: {task} — drag the main reason in this example onto a pan",
       "taskCount": "Job {n}/{total}"
     },
     "table": {
       "label": "A model that fits the table",
-      "art": "A tatami room at night. Behind a long, low tea table, a round window holds a pine bough and the moon; the moonlight throws a bright ellipse on the tabletop — the space still free. The table's length is your computer's RAM; its right quarter always belongs to the tea set (the system and the apps you have open). On the wall shelf lie five tied bundles of paper scrolls, each bundle a model, in its 4-bit compressed version. Set one on the table: if it fits, moonlight still lies around it; if it is tight, it covers the moonlight and pushes the tea set; if it is too big, scrolls roll off the edge onto the mat. Slide the table's end board to change the RAM; touch the wooden press to see how heavy the original is.",
+      "art": "A tatami room at night. Behind a long, low tea table, a round window holds a pine bough and the moon; the moonlight throws a bright ellipse on the tabletop — the space still free. The table's length is your computer's RAM; its right quarter always belongs to the tea set (the system and the apps you have open). On the wall shelf lie five tied bundles of paper scrolls, each bundle a model, in its 4-bit compressed version. Set one on the table: if it fits, moonlight still lies around it; if it is tight, it covers the moonlight and pushes the tea set; if it is too big, scrolls roll off the edge onto the mat. Slide the table's end board to change the RAM; touch the wooden press to see how heavy the 16-bit version is.",
       "prompt": "Drag a bundle of scrolls (a model) from the shelf onto the table",
       "aria": "Simulation: put a model on the RAM table to see whether it fits or spills",
       "ramLabel": "Table length = your RAM",
@@ -77,11 +89,11 @@
       ],
       "ramText": "{n} GB",
       "bitsLabel": "Version",
-      "pressAria": "The press: touch to switch between the 4-bit compressed version and the 16-bit original",
+      "pressAria": "The press: touch to switch between the 4-bit compressed version and the 16-bit version",
       "bits": [
         {
           "id": "b16",
-          "label": "Full 16-bit"
+          "label": "16-bit"
         },
         {
           "id": "q4",
@@ -135,6 +147,7 @@
         "spill": "Spills over — very slow, or won't run at all"
       },
       "sizeText": "≈ {gb} GB",
+      "sizeTag": "est. ≈ {gb} GB",
       "modelAria": "Put the {label} model ({gb} GB) on a {ram} GB table",
       "modelsLabel": "Scroll shelf: each bundle is a model, drag or tap it onto the table",
       "rule": {
@@ -144,6 +157,12 @@
         "kind": "opinion"
       },
       "detail": [
+        {
+          "text": "RAM is also used by the system, the context and your apps; how much quality drops depends on the compression. Try questions you already know the answer to. Once the file fits, you need software to run it — the next scene shows three options.",
+          "asOf": "2026-10-23",
+          "source": "editorial",
+          "kind": "opinion"
+        },
         "If your machine has a separate graphics card, also check the card's own memory; Macs with Apple chips share one RAM for everything.",
         {
           "text": "Running a small model yourself shows you first-hand: AI is a file, with a size, a speed and limits.",
@@ -155,17 +174,17 @@
       "prompts": [
         "Drag the 8B bundle onto the table",
         "Drag the table's end board: how much RAM does your machine have?",
-        "Touch the press to see how heavy the original is"
+        "Touch the press to see how heavy the 16-bit version is"
       ],
-      "sizeDecode": "{label} = {n} billion parameters, the model's size",
+      "sizeDecode": "{label} = {n} billion parameters, not GB",
       "insightFit": {
-        "text": "A model should take less than half the table: a 16 GB machine runs a compressed 8B model with ease.",
+        "text": "A 4-bit 8B model (≈ 4.5 GB) is a starting point to try on 16 GB; the rest of the RAM is for the system and apps.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "insightPress": {
-        "text": "The 4-bit compressed version is about 3.5 times lighter than the original and only a little less accurate — like compressing a photo.",
+        "text": "The 4-bit version here is about 3.5 times lighter; quality loss depends on the model and the task.",
         "asOf": "2026-10-15",
         "source": "t32-hf-gguf"
       },
@@ -174,7 +193,7 @@
     "lamps": {
       "label": "Three lamps",
       "art": "A dark room, one long wooden shelf running away from you. Nearest, a ribbed paper lantern (LM Studio), its candle and wick showing through the paper; midway, an oil lamp (Ollama); at the far end, a bare flame in a glass chimney (llama.cpp) — at first the only light — beside a ceramic oil jar sealed GGUF — the oil is a GGUF model file. Carry fire from the far flame to the nearer lamps: the light and the shadows on the bamboo wall follow your hand. With all three lit, golden threads of oil run from the GGUF jar to every flame.",
-      "prompt": "Touch each lamp to bring the fire to it",
+      "prompt": "Prefer a window, the command line or hands-on tuning? Touch a lamp to see which tool fits.",
       "aria": "Three tools for running AI on your machine: LM Studio, Ollama, llama.cpp",
       "lampAria": "Light the {name} lamp",
       "wickAria": "Brass knob that raises the Ollama lamp's wick",
@@ -184,6 +203,7 @@
         {
           "id": "lmstudio",
           "name": "LM Studio",
+          "badge": "start here",
           "kind": "An app with a window",
           "what": "Find and download models inside the app (via Hugging Face), chat, attach documents, and switch on a local server for other apps to call.",
           "fit": "Good for beginners who'd rather click than type commands.",
@@ -193,7 +213,7 @@
             "asOf": "2026-10-15",
             "source": "t32-lmstudio-docs"
           },
-          "line": "An app you click to run — good for beginners"
+          "line": "Start with a window — good for beginners"
         },
         {
           "id": "ollama",
@@ -207,7 +227,7 @@
             "asOf": "2026-10-15",
             "source": "t32-ollama-quickstart"
           },
-          "line": "One command — good for connecting AI to other apps"
+          "line": "Command line / local API — connect AI to other apps"
         },
         {
           "id": "llamacpp",
@@ -227,7 +247,7 @@
             "source": "t32-hf-ggml",
             "claimBy": "Hugging Face"
           },
-          "line": "The shared engine inside many apps"
+          "line": "For hands-on tuning; the engine inside many apps"
         }
       ],
       "steps": {
@@ -244,7 +264,7 @@
           },
           {
             "label": "Download it once",
-            "detail": "Wait for it to finish; from then on it runs without the internet.",
+            "detail": "Wait for it to finish; after that you can chat even without the internet.",
             "why": "The model lives entirely on your machine."
           },
           {
@@ -256,13 +276,13 @@
         "takeaway": "t32-lmstudio-start"
       },
       "stepsLabel": "Lighting the first lamp",
-      "stepsPrompt": "Build the lamp from base to roof — each tier is one step",
+      "stepsPrompt": "Follow 4 steps: get the app → pick a model → download it → ask a test question. Build the lamp in that order.",
       "stepsArt": "An empty stone footing in a bed of moss under the moon; far off in the mist, your little house, its window still dark. The four parts of a stone lantern lie about — base, shaft, firebox, roof — each carved with its tier and one step. Build it from the base up to the roof and the lantern rises; once the roof is on, the firebox lights, and so does the window of the house far away.",
       "stepPrompts": [
-        "Build the lamp from base to roof — each tier is one step",
-        "Place tier 2: the shaft",
-        "Place tier 3: the firebox",
-        "Place tier 4: the roof"
+        "Follow 4 steps: get the app → pick a model → download it → ask a test question. Build the lamp in that order.",
+        "Step 2: pick a model that fits your RAM",
+        "Step 3: download the model",
+        "Step 4: ask something you know the answer to"
       ],
       "tiers": [
         "Base",
@@ -270,10 +290,11 @@
         "Firebox",
         "Roof"
       ],
-      "tierCount": "Tier {n}/{total}",
-      "stepWrong": "This tier sits higher up — place the one below first ({tier}).",
+      "tierCount": "Step {n}/{total}",
+      "stepNo": "Step {n}",
+      "stepWrong": "Not this step yet — do step {n} first (the {tier}).",
       "stepsInsight": {
-        "text": "Four steps, no typing commands: get the app, pick a small model, download it once, ask it something.",
+        "text": "Four steps, no typing commands: get the app, pick a small model, download it once, ask it something. Prefer the command line? The next scene shows another way, with Ollama — you don't need both.",
         "asOf": "2026-10-15",
         "source": "t32-lmstudio-docs"
       },
@@ -287,7 +308,7 @@
       "wrongHint": "Not this step yet — a lamp needs the right order.",
       "done": "The lamp is lit.",
       "insight": {
-        "text": "One GGUF file runs in all three; if you're just starting, choose LM Studio.",
+        "text": "One GGUF file runs in all three; if you're just starting, choose LM Studio — the next scene is four steps with it.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -304,10 +325,10 @@
     },
     "scroll": {
       "label": "The command scroll",
-      "art": "A close view of a tokonoma alcove: a hanging calligraphy scroll with a heavy, tasselled lower rod. A small oil lamp on the floor lights it from below, the scroll's shadow faint on the wall; beside it, a pottery vase with one flowering branch. On the paper there is only one command, “ollama run”, and a blank. Drag the name slip of a small model into the blank: the oil lamp flares up, a chat written in ink appears on the paper with the model's greeting, beside a crossed-out wifi sign — the machine is offline and it still runs. In the alcove's side wall is a small back door marked localhost:11434.",
-      "prompt": "Drag a model's name into the blank on the scroll",
+      "art": "A close view of a tokonoma alcove: a hanging calligraphy scroll with a heavy, tasselled lower rod. A small oil lamp on the floor lights it from below, the scroll's shadow faint on the wall; beside it, a pottery vase with one flowering branch. On the paper there is only one command, “ollama run”, and a blank. Drag the name slip of a small model into the blank: the oil lamp flares up, a chat written in ink appears on the paper with the model's greeting, beside a crossed-out wifi sign — the model is downloaded, so you can chat offline. In the alcove's side wall is a small door marked localhost:11434 — the local API address.",
+      "prompt": "Prefer the command line? Drag a model's name into the blank on the scroll",
       "aria": "The command scroll: one Ollama command to run a model right on your machine",
-      "typeHere": "Type this line into a command window (Terminal on Mac, PowerShell on Windows).",
+      "typeHere": "After installing Ollama, type this line in Terminal (Mac) or PowerShell (Windows). The first run needs the internet to download the model.",
       "cmd": "ollama run",
       "blankAria": "The blank after the command: a model's name",
       "models": [
@@ -325,22 +346,22 @@
         "you": "Hello",
         "ai": "Hi! I'm running right here on this machine."
       },
-      "offline": "Offline and still running",
+      "offline": "Model downloaded: you can chat offline",
       "door": "localhost:11434",
-      "doorAria": "The back door localhost:11434: touch to see what it is for",
-      "doorNote": "Other apps on your machine knock here to use the model — no API password needed.",
+      "doorAria": "The local API address localhost:11434: touch to see how other apps call the model",
+      "doorNote": "The local API: other apps on the same machine send requests here to use the model, no API key needed.",
       "modelNote": {
         "text": "From the Ollama library: llama3.2 weighs about 2 GB, gemma3:1b about 0.8 GB. Model names change over time; look up the current name in the library before running it.",
         "asOf": "2026-10-15",
         "source": "t32-ollama-library"
       },
       "insight": {
-        "text": "One command: Ollama downloads the model by itself, then opens a chat right on your machine.",
+        "text": "An alternative to LM Studio: one command, and Ollama downloads the model, then opens a chat right on your machine.",
         "asOf": "2026-10-15",
         "source": "t32-ollama-quickstart"
       },
       "detail": {
-        "text": "The first time it needs the internet to download; after that it runs even offline.",
+        "text": "The first time it needs the internet to download; once the model is downloaded you can chat offline.",
         "asOf": "2026-10-15",
         "source": "t32-ollama-quickstart"
       },

@@ -1,7 +1,7 @@
 import raw from '../../content/tram-17.json'
 import type { Fact, StationContent } from '../../core/content'
 import { fill, viDate } from '../../core/dom'
-import { COMPANIES, COMPANY_DATA, type Category, type Company, type Model } from '../../ui/logo'
+import { COMPANY_DATA, type Category, type Company, type Model } from '../../ui/logo'
 
 export type Region = 'us' | 'cn' | 'other'
 export type Lens = 'closed' | 'open'
@@ -47,8 +47,6 @@ export const badgeText = () => fill(C.badge, { date: viDate(ASOF) })
 
 export const regionOf = (c: Company): Region => (c.country === 'cn' ? 'cn' : c.country === 'us' || c.country === 'uk-us' ? 'us' : 'other')
 export const ORDER: Region[] = ['us', 'cn', 'other']
-export const byRegion = (r: Region) => COMPANIES.filter((c) => regionOf(c) === r)
-
 /** Short motto: the company's own, else the shared philosophy of its region (from the brief). */
 export const motto = (c: Company): Fact | undefined => C.companies[c.id]?.motto ?? C.regionMotto[c.country ?? '']
 export const fitOf = (c: Company): Fact | undefined => C.companies[c.id]?.fit

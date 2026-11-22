@@ -220,7 +220,7 @@
   bottom: 1.5%;
   width: min(400px, 62%);
   padding: 0.7em 1.15em 0.75em;
-  transform: translateX(-50%) perspective(600px) rotateX(24deg);
+  transform: translateX(-50%);
   transform-origin: 50% 100%;
   border-radius: 44% 56% 38% 50% / 30% 34% 24% 28%;
   /* the lit top plane, the stone's thickness below its edge, its shadow on the sand */
@@ -249,8 +249,17 @@
 .t25o:not(.wide) .p2c-body-text:not(:empty) { width: 80%; bottom: 2%; }
 /* wide: the slab lies on the near bank in the right third, the near stone looms in the left */
 .t25o.wide .p2c-body-text:not(:empty) { left: 73%; width: min(380px, 40%); }
-/* all heard: the slab clears away under the ensō */
-.t25o.is-all .p2c-body-text:not(:empty) { opacity: calc(1 - var(--down, 0) * 1.6); pointer-events: none; }
+/* The camera may rise; the selected viewpoint remains available to read and reopen. */
+.t25o.is-all .p2c-body-text:not(:empty) { opacity: 1; pointer-events: auto; }
+.t25o .p2c-body-text:not(:empty) { border-radius: 16px 22px 18px 12px; max-height: 40%; overflow: auto; }
+.t25o :is(.p2c-who, .p2c-view) { text-shadow: none; }
+.t25o .p2c-view { font-size: 14px; line-height: 1.5; }
+.t25o-choices { position: absolute; top: 15%; right: 7%; width: min(380px, 38%); display: grid; grid-template-columns: 1fr 1fr; gap: 5px; z-index: 220; }
+.t25o-choices button { min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--paper) 92%, transparent); color: var(--ink); font: 400 13px/1.35 var(--sans); }
+.t25o-choices button[aria-pressed='true'] { border-color: var(--vermilion); }
+.t25o-choices button:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+.t25o:not(.wide) .t25o-choices { left: 7%; right: 7%; top: 16%; width: auto; }
+.t25o:not(.wide) .p2c-body-text:not(:empty) { width: 86%; }
 
 /* the empty slab at our feet (portrait), where the first words will land: same stone as the card's, quiet, gone once
    anyone has spoken */

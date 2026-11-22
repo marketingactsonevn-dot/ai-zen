@@ -1166,19 +1166,6 @@
 .t17l:not(.wide) .t17l-aside {
   text-align: center;
 }
-.t17l-legend {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-}
-/* a short landscape screen: the facts column reaches the floor, so the key moves under the scale */
-@media (max-height: 520px) {
-  .t17l.wide .t17l-legend {
-    right: auto;
-    left: 0;
-  }
-}
 .t17l:not(.wide) .t17l-say {
   text-align: center;
 }
@@ -1444,3 +1431,4 @@
   backdrop-filter: none;
   background-color: color-mix(in srgb, var(--paper) 72%, transparent);
 }
+.t17l-status { display: inline-block; margin-inline-start: .4em; padding: .13em .42em; border-radius: 3px; background: var(--card); color: var(--ink-2); border: 1px solid var(--line); font: 500 .67rem/1.25 var(--sans); vertical-align: middle; }

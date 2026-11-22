@@ -162,6 +162,8 @@
   animation: g8l2-call 2.8s ease-out infinite;
 }
 /* the reading, written on the open water at the clause break; its reflection broken by ripples, faint */
+.g8l2-sentence { position: absolute; z-index: 4; top: 6px; left: 5%; right: 5%; margin: 0; color: var(--ink); text-align: center; font: 400 1rem/1.6 var(--serif); text-shadow: 0 0 8px var(--paper); }
+.g8l2-sentence button { color: var(--vermilion); border: 0; border-bottom: 1px solid var(--vermilion); background: color-mix(in srgb, var(--paper) 85%, transparent); font: inherit; padding: 3px 6px; min-height: 44px; }
 .g8l2-says { position: absolute; left: 0; top: 0; translate: -50% -32%; pointer-events: none; font-size: 24px; }
 .g8l2-read {
   margin: 0; display: grid; justify-items: center;
@@ -182,8 +184,9 @@
 .g8l2-note { position: absolute; left: 5%; top: 5%; width: min(30ch, 42%); text-align: left; transition: opacity 1s 1.4s; }
 .g8l2-note .g8-note { margin: 0; text-shadow: 0 0 6px var(--paper), 0 0 6px var(--paper); }
 @media (max-width: 600px) {
-  .g8l2-note { left: 5%; top: 3%; width: 52%; }
-  .g8l2-note .g8-note { font-size: 11.5px; }
+  .g8l2-note { left: 16px; right: 16px; top: 92px; width: auto; padding: 6px 8px; background: color-mix(in srgb, var(--paper) 92%, transparent); }
+  .g8l2-note .g8-note { font-size: 14px; line-height: 1.4; }
+  .g8l2-note .g8l2-decode { display: none; }
 }
 
 /* ── scene 3 (2.5D, CSS 3D): the pond cut out like a block, floating in the night */
@@ -381,7 +384,7 @@
 .g8y3-mark:nth-of-type(n+2):nth-of-type(-n+4)::before { content: ''; position: absolute; left: -11px; top: -4px; width: 12px; height: 8px; background: color-mix(in srgb, var(--umbra) 70%, transparent); clip-path: polygon(0 50%, 100% 0, 100% 100%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--moon) 40%, transparent); }
 @media (max-width: 720px) {
   .g8y3-sentence { font-size: 16px; }
-  .g8y3-read p { font-size: 14px; }
+  .g8y3-read p { font-size: 16px; line-height: 1.45; }
   .g8y3-read { left: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .g8y3-read p, .g8y3-notch { transition: none; } }

@@ -50,7 +50,8 @@ export function incenseScene(ctx: SceneCtx) {
   let v = 1
   let done = false
   const quick = ctx.reduced || ctx.quality === 'low'
-  const { root } = stage(ctx, 't24i', K.art, [K.insight], draw, true)
+  const { root } = stage(ctx, 't24i', K.art, [], draw)
+  const check = h('p', { class: 't24i-check', hidden: true, 'aria-live': 'polite' }, K.check)
   const bg = h('canvas', { class: 't24i-bg', 'aria-hidden': 'true' })
   const embers = h('canvas', { class: 't24i-embers', 'aria-hidden': 'true' })
   const moonBox = s('svg', { class: 't24i-moon', viewBox: '-60 -60 120 120', 'aria-hidden': 'true' })
@@ -69,11 +70,12 @@ export function incenseScene(ctx: SceneCtx) {
       s('path', { class: 't24i-b-band', d: 'M-6.5 -20h13v7h-13Z' }),
       s('path', { class: 't24i-b-band-hi', d: 'M-6 -19.5h12v1.4h-12Z' })))
   // the bridge from learning to thinking and what a stick stands for (top left, until the insight takes that corner)
-  const top = h('div', { class: 't24i-top' }, h('p', { class: 't24i-bridge' }, K.bridge), h('p', { class: 't24i-decode' }, K.decode))
+  const top = h('details', { class: 't24i-top' }, h('summary', null, K.label), h('p', { class: 't24i-bridge' }, K.bridge), h('p', { class: 't24i-decode' }, K.decode))
   const note = h('div', { class: 't24i-pnote-box' }, ctx.fact(K.puzzleNote, 'p', 't24i-pnote'))
   const puzzle = h('div', { class: 't24i-puzzle' }, h('p', { class: 't24i-pq' }, K.puzzle),
     h('p', { class: 't24i-pa', 'aria-live': 'polite' }, h('s', { class: 't24i-quick' }, K.quick), h('b', { class: 't24i-right' }, K.right)))
-  root.append(bg, embers, road, moonBox, smoke, figSvg, nearSvg, ...notches, ...ends, puzzle, bundle, top, note)
+  top.append(note)
+  root.append(check, bg, embers, road, moonBox, smoke, figSvg, nearSvg, ...notches, ...ends, puzzle, bundle, top)
   root.dataset.v = '1'
   ctx.prompt(K.prompt)
   const g = guide(ctx)
@@ -105,17 +107,18 @@ export function incenseScene(ctx: SceneCtx) {
   }))
 
   function* draw(W: number, H: number) {
-    const wide = W / H >= 1.05
+    const wide = W >= 600 && W / H >= 1.05
+    root.classList.toggle('narrow', !wide)
     const dpr = Math.min(devicePixelRatio || 1, ctx.quality === 'low' ? 1 : 1.5)
     const u = wide ? Math.min(H * 0.3, W * 0.19) : Math.min(H * 0.24, W * 0.33) // tall: the censer, rail and stele a size larger (they sat small under the words)
-    const ix = W * (wide ? 0.5 : 0.44), iy = H * (wide ? 0.86 : 0.85)
+    const ix = W * (wide ? 0.5 : 0.29), iy = H * (wide ? 0.86 : 0.85)
     Object.assign(G, { W, H, dpr, wide, u, ix, iy, hz: H * (wide ? 0.43 : 0.36), sy: H * (wide ? 0.67 : 0.62), stick: u * 0.42, gx: ix + u * (wide ? 0.5 : 0.5) })
     // the groove's four notches, 60 px apart, the first at the bundle's resting place
     const g0 = iy - u * 0.12
-    G.notch = Array.from({ length: N }, (_, i) => g0 - i * STEP)
+    G.notch = Array.from({ length: N }, (_, i) => g0 - i * Math.min(STEP, H * 0.13))
     // the stele in the right third, at least 40 % of the frame high
-    const sw = wide ? u * 0.82 : Math.min(W - (ix + u * 0.9) - 8, u * 1.02)
-    const x0 = wide ? ix + u * 1.24 : W - sw - 8
+    const sw = wide ? u * 1.08 : Math.min(W * 0.43, u * 1.55)
+    const x0 = wide ? ix + u * 1.1 : W - sw - 8
     const sh = Math.max(H * (wide ? 0.45 : 0.42), u * 1.4)
     G.st = { x0, sw, sh, base: H * (wide ? 0.93 : 0.95) }
     // the moon crosses the sky behind the smoke as the sticks burn: right of the column → left of it
@@ -449,7 +452,7 @@ export function incenseScene(ctx: SceneCtx) {
    * The puzzle and its answer are HTML carved into the face (sunk letters catching the moon).
    */
   function stele(): SVGElement[] {
-    const { u, wide } = G
+    const { u } = G
     const { x0, sw, sh, base } = G.st
     const r = rng(2445)
     const nY = [base - sh * 0.2, base - sh * 0.33] // 75.7 % · 87.5 %
@@ -468,7 +471,7 @@ export function incenseScene(ctx: SceneCtx) {
     const notchInk = nY.map((y) => `M${f1(x0 - 1)} ${f1(y - u * 0.03)}L${f1(x0 + sw * 0.1)} ${f1(y)}L${f1(x0 - 1)} ${f1(y + u * 0.004)}Z`).join('')
     // the face's flat dressed panel where the words are cut (a slightly paler, smoother field)
     const fx0 = x0 + sw * 0.13, fx1 = x0 + sw * 0.9, fy0 = base - sh * 0.9, fy1 = base - sh * 0.42
-    Object.assign(puzzle.style, { left: `${f1(fx0 + 6)}px`, top: `${f1(fy0 + 8)}px`, width: `${f1(fx1 - fx0 - 12)}px`, fontSize: `${f1(clamp(sw * (wide ? 0.085 : 0.11), 12, 15))}px` })
+    Object.assign(puzzle.style, { left: `${f1(fx0 + 6)}px`, top: `${f1(fy0 + 8)}px`, width: `${f1(fx1 - fx0 - 12)}px`, fontSize: `${f1(clamp(sw * 0.16, 22, 30))}px` })
     notches.forEach((el, i) => Object.assign(el.style, { left: `${f1(x0 + sw * 0.16)}px`, top: `${f1(nY[i] - 9)}px`, maxWidth: `${f1(sw * 0.82)}px` }))
     const rim = stroke([[x0 + sw * 0.03, base - sh * 0.9], [x0 + sw * 0.14, base - sh * 0.99], [x0 + sw * 0.42, base - sh * 1.02], [x0 + sw * 0.66, base - sh * 0.99]], Math.max(1.6, u * 0.012), 0.2, 0.3, 0.2)
     return [
@@ -599,15 +602,7 @@ export function incenseScene(ctx: SceneCtx) {
       Object.assign(ends[0].style, { left: `${f1(G.gx)}px`, top: `${f1(G.iy + G.u * 0.16)}px`, translate: '-50% 0' })
       Object.assign(ends[1].style, { left: `${f1(G.gx)}px`, top: `${f1(hi - G.u * 0.22 - 22)}px`, translate: '-50% 0' })
     }
-    // the puzzle's note sits on the ground right of the stele (desk) / under the top lines (phone)
-    const { x0, sw, base } = G.st
-    if (wide) {
-      if (note.parentElement !== root) root.append(note)
-      Object.assign(note.style, { left: `${f1(Math.min(x0 + sw + 18, W - 230))}px`, top: `${f1(base - 46)}px`, width: `${f1(Math.min(240, W - x0 - sw - 30))}px` })
-    } else {
-      if (note.parentElement !== top) top.append(note)
-      Object.assign(note.style, { left: '', top: '', width: '' })
-    }
+    void W
     void H
     g.refresh()
   }
@@ -616,11 +611,12 @@ export function incenseScene(ctx: SceneCtx) {
     n = clamp(Math.round(n), 1, N)
     if (n === v) return
     v = n
+    check.hidden = v < N
     place()
     paintSmoke(phase)
     ctx.chime(v === N ? 'ok' : 'tap')
     if (v === 2 && !done) ctx.prompt(K.prompt2)
-    if (v >= 3 && !done) {
+    if (v === N && !done) {
       done = true
       dot?.done()
       dot = null
@@ -645,17 +641,19 @@ export function incenseScene(ctx: SceneCtx) {
   bundle.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return
     if (Math.abs(drag.y - e.clientY) > 6) drag.moved = true
-    set(drag.v + (drag.y - e.clientY) / STEP)
+    set(drag.v + (drag.y - e.clientY) / (G.notch[0] - G.notch[1] || STEP))
   })
   const up = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.id) return
-    if (!drag.moved) set(v === N ? 1 : v + 1)
+    if (e.type === 'pointerup' && !drag.moved) set(v === N ? 1 : v + 1)
     drag = null
+    if (bundle.hasPointerCapture(e.pointerId)) bundle.releasePointerCapture(e.pointerId)
     root.classList.remove('held')
     loop.stop()
   }
   bundle.addEventListener('pointerup', up)
   bundle.addEventListener('pointercancel', up)
+  bundle.addEventListener('lostpointercapture', up)
   bundle.addEventListener('keydown', (e) => {
     const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]
     if (d) set(v + d)

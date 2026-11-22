@@ -1,22 +1,28 @@
 {
   "id": 35,
   "kicker": "Good carvers don't remember everything — they hang each tool in its place.",
-  "summary": "Teach AI once with a skill, automate only as far as needed, and keep the places that need your approval for yourself.",
+  "summary": "Save a method as a skill to reuse it; automate the repeated part and keep the steps that need your approval.",
   "takeaways": [
     "t35-skill-template",
     "t35-skill-checklist",
     "t35-skill-from-win"
   ],
   "quiz": {
-    "q": "Every Monday you retype the same long instructions so AI writes the weekly report. What is the most sensible upgrade?",
+    "q": "You use a tool that supports skills. Every Monday you retype the same long instructions so AI writes the weekly report. What is the most sensible upgrade?",
     "options": [
       "Save the instructions in a note, paste them each week",
       "Let an agent write and send it by itself, no need to check",
-      "Package them as a skill with a clear “when to use”",
+      "Create a skill with instructions and conditions for use",
       "Write even longer, more detailed instructions to be safe"
     ],
     "answer": 2,
-    "explain": "A skill keeps the instructions in one place, and AI opens it when the task fits. Sending things out should still wait for your approval."
+    "explain": "A skill keeps the instructions in one place for the tool to find and reuse. Test it; sending the report still waits for your approval.",
+    "wrongExplain": [
+      "Saving and re-pasting a prompt still helps. In a tool that supports skills, a steady repeated job fits better as instructions with a clear “when to use”.",
+      "Letting it send the report gives it more power to act; it doesn’t save the method. Sending things out still needs your approval.",
+      "A skill keeps the instructions in one place for the tool to find and reuse. Test it; sending the report still waits for your approval.",
+      "Longer instructions aren’t necessarily clearer, and you’d still retype them every week. Save a method with a goal, an output and a way to check it."
+    ]
   },
   "scenes": {
     "ladder": {
@@ -25,6 +31,7 @@
       "prompt": "Drag ‘Write 1 caption’ up a terrace",
       "task": "Carry each task scroll up to the lowest rung that can do it",
       "rungAria": "Rung {n}: {name} — put the task scroll here",
+      "legendAria": "Four rungs of automation",
       "rollAria": "Task scroll: {task}",
       "sealAria": "Vermilion seal: approve so the workflow runs on",
       "count": "{n}/{total} tasks placed",
@@ -51,12 +58,14 @@
         {
           "id": "prompt",
           "name": "Prompt",
+          "short": "once",
           "what": "You say it once, in the chat box.",
           "low": "This rung forgets once the chat is over — next week you explain it all again."
         },
         {
           "id": "skill",
           "name": "Skill",
+          "short": "repeat the same way",
           "what": "Your instructions, packaged; the AI opens them when a task fits.",
           "low": "A skill remembers how, but won't walk the steps in order and stop for your OK.",
           "high": "A one-off job doesn't need packaging as a skill — saying it in the chat is enough."
@@ -64,12 +73,14 @@
         {
           "id": "workflow",
           "name": "Workflow",
+          "short": "several steps",
           "what": "Steps laid out in advance, run in order, with a check for your OK.",
           "high": "This job doesn't need laid-out steps and checkpoints — more steps, more work."
         },
         {
           "id": "agent",
           "name": "Agent",
+          "short": "picks its own steps within granted permissions",
           "what": "The AI picks its own steps and tools.",
           "high": "A simple job left for the AI to decide everything — hard to check, and nobody sees the mistakes."
         }
@@ -93,7 +104,7 @@
         }
       ],
       "insight": {
-        "text": "Choose the lowest rung that does the job. Higher up is more convenient, but the less you see of what the AI is doing.",
+        "text": "Choose the lowest rung that does the job. Higher up is more convenient, but the less you see of what the AI is doing. A job with several steps and approval points fits a workflow: let’s assemble a content line.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -151,14 +162,14 @@
           "kind": "fact"
         },
         {
-          "text": "At first AI reads only the name and description of every skill; it opens the whole scroll only when a task fits.",
+          "text": "A tool that supports skills first loads only each skill’s name and description; it reads the instructions when a task fits.",
           "asOf": "2026-10-15",
           "source": "t35-agentskills-spec",
           "kind": "fact"
         }
       ],
       "insight": {
-        "text": "AI reads only the description line to choose a scroll. Describe it vaguely and the right scroll still gets skipped.",
+        "text": "A tool that supports skills uses the name and description to find the right skill, then reads the instructions when it uses it. A clear description helps it pick the right job. Before saving a skill, make the method inside it clear.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -171,7 +182,7 @@
     "moons": {
       "label": "From habit to standard",
       "art": "Ink painting: a rolling moss field under the moon seen from above at a slant; a worn trail enters at the bottom-left corner, swings in an S past six carved stone posts and fades into the mist in the middle of the horizon. Drag the moon along its ink arc: it waxes, the posts’ long shadows swing with it, and at each milestone a post lights up, the trail paves itself stone by stone and the words appear on the moss; today, many walk it with lanterns.",
-      "prompt": "Drag the moon past the milestones",
+      "prompt": "Can a skill move to another tool? Drag the moon past the milestones.",
       "sliderAria": "Timeline, at milestone {n} of {total}: {label}",
       "count": "Milestone {n}/{total}",
       "left": "{n} more to go — keep dragging the moon",
@@ -216,7 +227,7 @@
         }
       },
       "insight": {
-        "text": "The same skill scroll opens in many AI tools: teach once, take it with you, never locked into one app.",
+        "text": "You can take a skill’s content to a tool that supports the same format. Before reusing it, check permissions, bundled resources and run a test.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -224,10 +235,10 @@
       "detail": "Skills became an open standard on 18 December 2025; agentskills.io (the standard's own site) lists 40+ supporting products. Support differs from tool to tool."
     },
     "spec": {
-      "label": "Describe first, code after",
+      "label": "Make the method clear before saving a skill",
       "art": "Ink painting: a thick plank workbench under a paper lamp, seen from above; a washi blueprint lies in the warm pool, its corners held by stones, eight pencil rings round its margin. Eight pebbles carved with the steps lie along the near edge; each one set in its ring changes the sheet: a sketch of the feeling, question marks, a block of spec, cut lines, then the pieces fold up into a paper workshop, a pine and a fence by a pond, with real shadows; at last it folds flat and rolls up into a skill hung on a hook.",
-      "prompt": "Tap the stones in the order you'd do them",
-      "pathAria": "An eight-stone path: from the description to a skill",
+      "prompt": "Order eight steps that turn a product-copy request into a method you can reuse.",
+      "pathAria": "An eight-stone path: from the request to a skill",
       "stoneAria": "Stone: {label}",
       "slotAria": "Empty spot {n} on the path",
       "keys": "Tap in turn, or use number keys 1 to 8.",
@@ -236,44 +247,44 @@
       "steps": {
         "steps": [
           {
-            "label": "Describe the feel you want",
-            "detail": "Tell it like you'd tell a friend: who uses it, what they see, how it should feel.",
-            "why": "AI needs to know the destination before choosing the road."
+            "label": "Name the output",
+            "detail": "Pick one product, its readers and where it will be posted. For example: three short captions for the same product.",
+            "why": "One clear output means you and AI work on the same job."
           },
           {
-            "label": "Let AI ask back",
-            "detail": "Say: “ask me until it's clear; don't write code yet”.",
-            "why": "AI's questions expose what you haven't thought of."
+            "label": "Fill in the gaps",
+            "detail": "Ask AI to question you if product facts, tone of voice or things not to say are missing.",
+            "why": "Asking first avoids rewriting after a misunderstanding."
           },
           {
-            "label": "Write the description to a file",
-            "detail": "Collect the answers in one file (the spec): goals, rules, limits, what counts as done.",
-            "why": "The description is one shared page; you and AI read the same sheet."
+            "label": "Write down the brief and criteria",
+            "detail": "Note the facts to use, the length, the tone, and how to tell a caption meets the brief.",
+            "why": "With criteria you can check the result."
           },
           {
-            "label": "Split into phases",
-            "detail": "Cut it into small tasks, each one checkable on its own.",
-            "why": "Small tasks are easy to check; mistakes stay small."
+            "label": "Split into small steps",
+            "detail": "Keep reading the facts, writing the draft and self-checking as separate steps.",
+            "why": "When something is wrong, you fix that step only."
           },
           {
-            "label": "Hand each part to an AI coder",
-            "detail": "An AI coding tool (such as Claude Code or Codex) does one phase at a time.",
-            "why": "One task at a time keeps the AI on track."
+            "label": "Do one sample run",
+            "detail": "Have AI write a draft from the agreed facts. Don’t let it post anything.",
+            "why": "You need one real run before saving it as a reusable method."
           },
           {
-            "label": "Check with screenshots and numbers",
-            "detail": "Take screenshots, measure speed, click through it like a user.",
-            "why": "What you can see and measure needn't be guessed."
+            "label": "Check the draft against the criteria",
+            "detail": "Check the product facts, tone, length, and any line without evidence.",
+            "why": "Sounding good isn’t enough; the copy must meet the brief."
           },
           {
-            "label": "Fix the exact spot",
-            "detail": "Say clearly: what you expected, what you saw, on which screen.",
-            "why": "A clear bug report lets AI fix it without breaking other things."
+            "label": "Fix and try again",
+            "detail": "Point at the wrong line, say what you expected, and ask to fix just that part.",
+            "why": "Targeted fixes keep what already works."
           },
           {
-            "label": "Save it as a skill",
-            "detail": "A method that worked well → write it up as a SKILL.md.",
-            "why": "Next time call the skill instead of explaining from scratch."
+            "label": "Save the tested method",
+            "detail": "Write the method as a SKILL.md if your tool supports it, then try it on three new inputs.",
+            "why": "A useful method must work beyond the first example."
           }
         ],
         "takeaway": "t35-skill-from-win",
@@ -290,18 +301,18 @@
         }
       ],
       "insight": {
-        "text": "Say clearly what you want first, AI builds part by part, you check each part; once it works, save the method as a skill.",
+        "text": "A skill should save a method that has been checked. With a clear output, limits and criteria, the next run is easier to check. The method is clear; now pick just enough automation.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
-      "detail": "Spec = a description of the job, written to a file you and AI both read. Tool names are only examples; this works with any AI coding tool.",
+      "detail": "Spec = a written description of the job that you and AI both read. The same approach works when AI writes code, as in the next station.",
       "count": "{n}/{total} steps placed"
     },
     "line": {
       "label": "The workshop line",
       "art": "Ink painting: a long plank corridor in the workshop at night, converging on the far door open to a bright moon garden. Eight paper lanterns hang on an ink cord, near ones large and warm, far ones small and cool, each throwing a pool of light on the floor and the paper walls; each station’s name is written on its lantern. In front, a low table with a bowl of vermilion stones and a brush resting on an inkstone. Join the lanterns with a brush stroke and set vermilion stones under the ones that need a person.",
-      "prompt": "Join the 8 lanterns, set red stones where you must approve",
+      "prompt": "Join the eight content steps in order.",
       "task": "Example: a new product goes on the shelf",
       "lineAria": "An eight-station marketing line",
       "stationAria": "Station {n}: {name}",
@@ -355,7 +366,7 @@
         }
       ],
       "extraStone": "The machine can do this on its own — a red stone here only makes you wait.",
-      "done": "The boat is out of the door.",
+      "done": "Simulation done: the work passed every approval point (nothing was really posted).",
       "facts": [
         {
           "text": "Anthropic's guidance: agents should pause at checkpoints for human feedback; human review stays very important.",
@@ -365,16 +376,18 @@
         }
       ],
       "insight": {
-        "text": "The machine runs the repetitive part. You keep three places: picking the version that needs taste, checking image rights, and pressing publish — because a post is hard to take back.",
+        "text": "The machine runs the repetitive part. You keep three places: picking the version that needs taste, checking image rights, and pressing publish — because a post is hard to take back. To take a workflow to another tool, check the formats and permissions that tool supports.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "detail": "Sending, paying, deleting data: always have the agent stop and ask you (see station I·15).",
-      "stonesPrompt": "Set red stones where you must approve",
+      "stonesPrompt": "Set the points you must approve before the work goes on.",
+      "nextLamp": "Next step · lantern {n}: {name}",
       "releasePrompt": "Tap the boat at the first lantern to launch it",
       "sailPrompt": "The boat is sailing — wait for the next red stone",
       "waitPrompt": "Tap the red stone to let the boat on",
+      "waitFor": "Waiting for your approval: {name}.",
       "release": "Launch the boat",
       "bowlLabel": "Red stone = you approve before it goes on",
       "lampCount": "Lanterns {n}/{total}",

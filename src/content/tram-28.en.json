@@ -1,7 +1,7 @@
 {
   "id": 28,
   "kicker": "In a gold rush, the shovel sellers get rich first. The AI boom is the same, and the shovels here are chips.",
-  "summary": "Every question you ask AI runs on chips, mostly NVIDIA chips. The chip seller gets paid first, then puts money back into the very customers who buy its chips.",
+  "summary": "Chip sales and a software ecosystem give NVIDIA an advantage. Chips also need memory — how does AI demand affect your devices?",
   "newsTags": [
     "nvidia",
     "dau-tu"
@@ -10,33 +10,39 @@
     "q": "Other companies already have powerful chips. Why is NVIDIA still hard to replace?",
     "options": [
       "NVIDIA chips are 10 times faster than any rival's",
-      "AI code is written on CUDA; switching means rewriting",
+      "Software relies on CUDA; switching chips may need code changes and testing",
       "NVIDIA owns more chip factories than anyone in the world",
       "AI companies signed contracts to buy only NVIDIA chips ever"
     ],
     "answer": 1,
-    "explain": "NVIDIA doesn't win through factories (TSMC makes its chips) but through CUDA: programming tools that run only on NVIDIA chips, which the whole industry has written code on since 2006."
+    "explain": "NVIDIA also benefits from CUDA and the software built around it. Moving to other chips may require changing libraries, adapting code, optimizing and testing; the work varies by system.",
+    "wrongExplain": [
+      "Speed is not always higher than every rival by a fixed factor; software switching costs also matter.",
+      "NVIDIA also benefits from CUDA and the software built around it. Moving to other chips may require changing libraries, adapting code, optimizing and testing; the work varies by system.",
+      "Owning the most factories is not the advantage shown here; partners manufacture NVIDIA chips.",
+      "Companies can use multiple kinds of chips. The lesson gives no evidence that all companies buy only NVIDIA."
+    ]
   },
   "scenes": {
     "gardeners": {
       "label": "A thousand spouts",
       "art": "A terraced hill like a bonsai tray under a low full moon: 25 curved rows of 40 moss beds each, a bamboo gutter along every lip with a little spout over every bed. Front left, a paper gardener stands on a stepping stone by a stone lantern, his watering can on a rock beside him; on the crest, the bamboo valve at the head of the gutters meets the spring.",
       "hint": "Drag to turn the tray. Touch the watering can, then pull the bamboo valve on the crest.",
-      "group": "Two ways to water the same garden",
+      "group": "Two ways to process the same task — illustration",
       "one": "1 watering can · CPU",
       "oneAria": "Water with one can (CPU): a few strong cores doing one job after another",
       "many": "1,000 bamboo spouts · GPU",
-      "manyAria": "Water with a thousand bamboo spouts (GPU): each spout is a small core, a thousand working at once",
+      "manyAria": "Water with many spouts (GPU): process small parallel tasks together",
       "rows": "{n}/1,000 beds watered",
       "sep": ",",
       "done": "The whole garden is soaked",
       "insight": {
-        "text": "Each bamboo spout is one GPU core: a thousand water together, so AI's billions of tiny sums finish very fast.",
+        "text": "Many GPU cores work on small calculations in parallel. The 1,000 spouts illustrate the idea, not the configuration of every GPU.",
         "asOf": "2026-10-15",
         "source": "t28-cuda-guide"
       },
       "detail": {
-        "text": "The CPU is a computer's main chip: few cores, each good at complex work, so it still coordinates. GPUs were made to draw game graphics. AI's work is multiplying and adding huge tables of numbers, which splits into small pieces, so it suits a GPU.",
+        "text": "CPUs have fewer cores suited to complex work and coordination. GPUs suit multiplications and additions that can run in parallel. This illustrates a method, not a real-chip benchmark. With GPUs available, should we add compute or allocate it differently?",
         "asOf": "2026-10-15",
         "source": "t28-cuda-guide"
       },
@@ -50,8 +56,8 @@
       "label": "More shovels, steady growth",
       "art": "A long stone seesaw resting on a mossy boulder, a jar standing on each end: Data on the left, Model size on the right. A sapling stands in the middle of the seesaw against the moon; a bamboo pipe with a turning handle lets a thread of silver drops fall to its foot. Beyond the mist, Gopher, a thick-trunked tree with a thin crown, stands on a knoll: its Model size jar overflows, its Data jar is nearly dry.",
       "prompts": [
-        "Turn the bamboo tap to add compute",
-        "Tilt the seesaw until both jars are even"
+        "Step 1: turn the tap to add compute and see progress.",
+        "Step 2: with the same compute, balance data and model size."
       ],
       "compute": "Compute · chips × hours running",
       "tapAria": "Bamboo tap handle: each turn multiplies compute by 10",
@@ -76,21 +82,21 @@
       "valueText": "Data {data}%, model size {size}%",
       "level": "level",
       "lopsided": "The {name} jar is short: lower that end",
-      "gopher": "Gopher",
+      "gopher": "Less data",
       "insights": [
         {
-          "text": "Each tenfold of compute raises the tree one even step. With results that predictable, companies keep buying more chips.",
+          "text": "Illustration: more compute brings progress, but not in the same proportion. How should that compute be allocated?",
           "asOf": "2026-10-15",
           "source": "t28-kaplan"
         },
         {
-          "text": "With the same water, the tree that splits it evenly grows taller than the one that pours it all into size: a moderate model that reads more is more efficient.",
+          "text": "With the same compute, model size needs to suit the amount of data. Balanced jars do not mean that 50/50 is always optimal.",
           "asOf": "2026-10-15",
           "source": "t28-chinchilla"
         }
       ],
       "detail": {
-        "text": "In 2022 DeepMind tested it: Chinchilla, a model 4 times smaller that read more text, beat Gopher on the same compute. The AI world calls these “scaling laws”.",
+        "text": "In 2022, Chinchilla was four times smaller than Gopher but read more data and performed better at the same compute budget. Scaling laws help allocation choices. Strong chips are not enough: software can make switching suppliers costly.",
         "asOf": "2026-10-15",
         "source": "t28-chinchilla"
       }
@@ -100,15 +106,15 @@
       "art": "Seen from high above, a round disc floating in the night: in the middle, NVIDIA's three-roofed stone castle on its island; round it, a black moat crossed by bamboo bridges you can count, out to a village. One village house is tied to the castle wall by five bridges. On the far lake, three boats with paper lanterns, Google's, Amazon's and AMD's, wait by three canals.",
       "prompts": [
         "Drag a house to a rival's boat",
-        "Tap each bridge to cut it",
+        "Tap each bridge: migrate libraries, adapt code or test.",
         "Drop the house on the boat"
       ],
       "castle": "NVIDIA",
-      "moatLabel": "CUDA · programming tools that run only on NVIDIA chips",
+      "moatLabel": "CUDA · a software ecosystem for NVIDIA GPUs",
       "houseAria": "A village house, that is an AI programming team: drag it to a rival's boat",
-      "cutAria": "Cut tying bridge {n}",
+      "cutAria": "Address the software dependency on bridge {n}",
       "countTpl": "{n} bridges still tied",
-      "rewrite": "rewrite the code",
+      "rewrite": "adapt code & test",
       "boats": [
         {
           "id": "google",
@@ -124,7 +130,7 @@
         }
       ],
       "insight": {
-        "text": "Each bridge is code already written for CUDA, programming tools that run only on NVIDIA chips. Switching chips means tearing down the bridges and writing it again.",
+        "text": "The bridges represent software built around CUDA. Switching chips may require library migration, code changes and testing; the work varies by system.",
         "asOf": "2026-10-15",
         "source": "t28-cuda-guide"
       },
@@ -152,12 +158,19 @@
           "source": "t28-amd-openai",
           "claimBy": "AMD, OpenAI"
         }
+      ],
+      "bridgeTasks": [
+        "Migrate a library",
+        "Adapt a compute kernel",
+        "Change build tools",
+        "Optimize performance",
+        "Test the result"
       ]
     },
     "goldrush": {
       "label": "Gold-rush season",
       "art": "A long black ridge cut from paper runs across the lower part, a giant moon behind it that you drag through the years. Each milestone is a lamp post on the ridge; diggers with lanterns, the AI companies, climb in ever greater numbers toward NVIDIA's tent on the summit, where it sells the shovels (chips); beside it two heaps of gold stand in true proportion.",
-      "prompt": "Drag the moon through the years",
+      "prompt": "Drag the moon to the year you want to explore.",
       "sliderAria": "Drag the moon through NVIDIA's years",
       "tide": {
         "milestones": [
@@ -172,7 +185,7 @@
           },
           {
             "date": "2025-10-29",
-            "label": "The $5 trillion mark",
+            "label": "Market value: $5 trillion",
             "fact": {
               "text": "NVIDIA becomes the first company worth more than $5 trillion on the stock market.",
               "asOf": "2026-10-15",
@@ -195,12 +208,13 @@
             }
           },
           {
-            "date": "2026-10-15",
-            "label": "Today",
+            "date": "2026-11-17",
+            "label": "Q3 fiscal 2027",
             "fact": {
-              "text": "The latest quarter alone (report of 26 Aug 2026): $89 billion, more than double the same quarter a year before.",
-              "asOf": "2026-10-15",
-              "source": "t28-nvda-q2fy27"
+              "text": "On November 17, 2026, NVIDIA reported $115.8 billion in Q3 fiscal 2027 revenue. Its Data Center segment accounted for $107.6 billion of that total.",
+              "asOf": "2026-11-21",
+              "source": "t28-q3fy27",
+              "kind": "fact"
             }
           }
         ],
@@ -219,7 +233,7 @@
       "crowd": "AI companies digging for gold",
       "seller": "NVIDIA sells the shovels (chips)",
       "detail": {
-        "text": "In fiscal 2026 about 9 in 10 dollars of NVIDIA's revenue came from chips for data centres.",
+        "text": "Sales revenue differs from stock-market value. In fiscal 2026, data centers accounted for about 9/10 of NVIDIA revenue. Why do AI companies need so many chips?",
         "asOf": "2026-10-15",
         "source": "t28-nvda-fy26"
       }
@@ -227,7 +241,7 @@
     "loop": {
       "label": "The money loop",
       "art": "Looking up from below the axle at a great wooden waterwheel beside NVIDIA's stone mill, against the moon. A stone flume carries water, the money, from the wheel's tail round the lake past the AI company's island (a pavilion with a lamp) and the data centre's (a row of stone lanterns), then over the mill roof back onto the wheel. At the last step two water marks appear on the mill wall: $22 and $51 billion. Once the wheel turns by itself, tilt the lake: to the left the water curls into a bright moat round the NVIDIA mill; to the right it swells into a trembling dome, the moon stretched on it. On each side the plank in the water carries two comments.",
-      "prompt": "Tap or drag the waterwheel round, the way the arrow points",
+      "prompt": "Follow who pays whom. Turn the wheel along the arrow.",
       "flowLabel": "Money flowing in a loop",
       "wheelAria": "The waterwheel: tap it, drag it round its axle, or press Enter, to turn it a quarter",
       "islands": [
@@ -236,10 +250,10 @@
         "Data centre"
       ],
       "flow": [
-        "NVIDIA invests in an AI company",
-        "The AI company builds data centres",
-        "The data centres buy NVIDIA chips",
-        "NVIDIA's revenue rises, so it has more to invest"
+        "NVIDIA → AI company: invests capital",
+        "AI company → data center: pays for compute",
+        "Data center → NVIDIA: buys chips",
+        "NVIDIA: revenue funds further investment"
       ],
       "flowAria": "Step {n} of the money loop: {text}",
       "facts": [
@@ -429,6 +443,12 @@
       "publisher": "Bank of England",
       "date": "2025-10-08",
       "url": "https://www.bankofengland.co.uk/financial-policy-committee-record/2025/october-2025"
+    },
+    "t28-q3fy27": {
+      "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+      "publisher": "NVIDIA",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+      "date": "2026-11-17"
     }
   }
 }

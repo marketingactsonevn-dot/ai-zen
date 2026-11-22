@@ -3,7 +3,7 @@ import { fill, h, s } from '../../core/dom'
 import { createLoop } from '../../core/loop'
 import { sliced } from '../../core/chunk'
 import { blob, clamp, curve, onSize, rng, stroke, type Pt } from '../../ui/part2/ink'
-import { mist, moon, pine } from '../../ui/part2/paint'
+import { hills, mist, moon, pine } from '../../ui/part2/paint'
 import { codeScroll } from '../../ui/part2/code'
 import type { CodeScroll } from '../../ui/part2/types'
 import type { SceneCtx } from '../types'
@@ -50,7 +50,7 @@ export function scrollScene(ctx: SceneCtx) {
       : h('span', { class: 't35s-tag', 'aria-hidden': 'true' }, tagArt)
     const el = readable
       ? h('button', { class: 't35s-roll read', type: 'button', 'aria-label': K.codeAria, 'aria-expanded': 'false', 'aria-controls': 't35s-maki', onClick: open }, art, tag)
-      : h('div', { class: 't35s-roll', 'aria-hidden': 'true', onClick: () => nope(k) }, art, tag)
+      : h('button', { class: 't35s-roll', type: 'button', 'aria-label': fill(K.lampValue, { n: k + 1, total: N }), onClick: () => nope(k) }, art, tag)
     // three tiers on their cords, neighbours never on the same tier; the lowest tier hangs nearest the wall's front
     const row = k % 3
     const depth = 2 - row
@@ -60,7 +60,7 @@ export function scrollScene(ctx: SceneCtx) {
   scrolls[READ].d = 1.1
   /** A tap on a scroll whose tag can't be read: its tassel swings, and the prompt says what to do. */
   function nope(k: number) {
-    if (opened || found) return
+    if (opened) return
     const el = scrolls[k].el
     el.classList.remove('nope')
     void el.offsetWidth // restart the swing
@@ -199,6 +199,8 @@ export function scrollScene(ctx: SceneCtx) {
     if (opened) return
     opened = true
     root.classList.add('is-open')
+    for (const layer of layers) layer.inert = true
+    lamp.inert = true
     scrolls[READ].el.setAttribute('aria-expanded', 'true')
     maki.hidden = false
     ctx.chime('soft')
@@ -231,7 +233,8 @@ export function scrollScene(ctx: SceneCtx) {
     W = root.clientWidth
     H = root.clientHeight
     if (W < 60 || H < 60) return
-    port = W < H * 0.8
+    port = W < H * .8 || (W < 600 && matchMedia('(orientation: portrait)').matches)
+    root.classList.toggle('tight', H < 365)
     root.classList.toggle('port', port)
     job?.cancel()
     job = sliced(paint(), { sync: ctx.reduced || !first })
@@ -258,7 +261,7 @@ export function scrollScene(ctx: SceneCtx) {
       x += w - bw
     }
     const notches = s('path', { class: 't35s-notch' })
-    const wx = port ? W * 0.2 : W * 0.15, wy = port ? H * 0.1 : H * 0.25, wr = port ? W * 0.13 : Math.min(W * 0.095, H * 0.17)
+    const wx = port ? W * 0.2 : W * 0.15, wy = port ? H * 0.1 : H * 0.25, wr = port ? W * 0.13 : Math.min(W * 0.112, H * 0.19)
     const ring = (rad: number) => Array.from({ length: 61 }, (_, i) => { const a = (i / 60) * Math.PI * 2; return [wx + Math.cos(a) * rad, wy + Math.sin(a) * rad] as Pt })
     // the shaft: from the window down across the boards to the ledge, wide and soft, a little dust in it
     const ly = port ? H * 0.86 : H * 0.85
@@ -269,6 +272,7 @@ export function scrollScene(ctx: SceneCtx) {
       const x = wx + (W * 0.05 + W * 0.18 * t) * (0.4 + rr()), y = wy + (ly - wy) * t
       dust += blob(x, y, 0.8 + rr() * 1.4, 0.8 + rr() * 1.4, 3700 + k, 0.1, 6)
     }
+    const sx0 = port ? W * 0.035 : W * 0.275, sx1 = W * 0.985
     wall.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     wall.replaceChildren(
       s('path', { class: 't35s-board b0', d: tones[0] }), s('path', { class: 't35s-board b1', d: tones[1] }),
@@ -279,11 +283,11 @@ export function scrollScene(ctx: SceneCtx) {
       s('path', { class: 't35s-floor', d: `M0 ${f1(ly + H * 0.03)}H${f1(W)}V${f1(H)}H0Z` }),
       s('path', { class: 't35s-floorline', d: floorLines(W, H, ly + H * 0.03) }),
       // the ledge: its top catches the light, its front face is in shade, a soft shadow under it
-      s('rect', { class: 't35s-ledge-sh', x: 0, y: f1(ly + H * 0.03), width: f1(W), height: f1(H * 0.05) }),
-      woodG([wood([-10, ly + H * 0.016], [W + 10, ly + H * 0.016 + 1], clamp(H * 0.03, 10, 22), 3690)], 't35s-sill'),
-      s('rect', { class: 't35s-sill-top', x: 0, y: f1(ly - 2), width: f1(W), height: 3 }),
+      s('ellipse', { class: 't35s-ledge-sh', cx: f1((sx0 + sx1) / 2), cy: f1(ly + H * 0.032), rx: f1((sx1 - sx0) / 2), ry: f1(H * 0.012) }),
+      woodG([wood([sx0, ly + H * 0.012], [sx1, ly + H * 0.012 + 1], clamp(H * 0.013, 5, 10), 3690)], 't35s-sill'),
+
       // the groove the lantern's stick rides in, a notch under every scroll
-      s('path', { class: 't35s-groove', d: `M0 ${f1(ly + 2)}H${f1(W)}`, id: 't35s-groove' }),
+      s('path', { class: 't35s-groove', d: `M${f1(sx0 + 3)} ${f1(ly + 2)}H${f1(sx1 - 3)}`, id: 't35s-groove' }),
       notches)
     win.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     win.replaceChildren(
@@ -291,9 +295,11 @@ export function scrollScene(ctx: SceneCtx) {
       s('clipPath', { id: 't35s-winclip' }, s('circle', { cx: f1(wx), cy: f1(wy), r: f1(wr) })),
       s('circle', { class: 't35s-sky', cx: f1(wx), cy: f1(wy), r: f1(wr) }),
       s('g', { 'clip-path': 'url(#t35s-winclip)' },
+        hills(wx - wr * 1.2, wx + wr * 1.2, wy + wr * .78, wr * .32, 352, .77, 5),
+        pine(wx + wr * .38, wy + wr * 1.04, wr * 1.25, 353, -1),
         moon(wx + wr * 0.28, wy - wr * 0.22, wr * 0.26, 355, false),
         mist(wx, wy + wr * 0.75, wr * 1.3, wr * 0.32),
-        s('g', { class: 't35s-bough' }, pine(wx - wr * 0.95, wy + wr * 1.6, wr * 2.3, 356, 1)),
+
         ink(stroke([[wx - wr * 0.34, wy - wr], [wx - wr * 0.34, wy + wr]], Math.max(2, wr * 0.035), 0.02, 0.02, 0.8) + stroke([[wx + wr * 0.34, wy - wr], [wx + wr * 0.34, wy + wr]], Math.max(2, wr * 0.035), 0.02, 0.02, 0.8), 't35s-bars', 'rough')),
       ink(stroke(ring(wr * 1.02), Math.max(3, wr * 0.045), 0.01, 0.01, 0.9), 't35s-frame', 'rough'),
       ink(stroke(ring(wr * 0.97).slice(32, 52), Math.max(1.2, wr * 0.02), 0.2, 0.3, 0.1), 't35s-moonrim'),
@@ -301,8 +307,8 @@ export function scrollScene(ctx: SceneCtx) {
       s('path', { class: 't35s-dust', d: dust }))
     yield
     // the rack: a bamboo rail on two pegs; nine scrolls on hooks
-    const x0 = port ? W * 0.06 : W * 0.31, x1 = port ? W * 0.94 : W * 0.95
-    const by = port ? H * 0.34 : H * 0.27
+    const x0 = port ? W * 0.09 : W * 0.31, x1 = port ? W * 0.91 : W * 0.95
+    const by = port ? H * 0.29 : H * 0.23
     rail.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     const step = (x1 - x0) / N
     const tier = port ? H * 0.115 : H * 0.11 // phone: the three rows spread down the wall (its lower third was bare)
@@ -323,7 +329,12 @@ export function scrollScene(ctx: SceneCtx) {
       const drop = tier * (0.6 + sc.row) + (k * 7 % 5) * 2
       const z = [1, 0.93, 0.86][sc.depth]
       const w = len + d * 1.2, hh = drop + d * 1.9
-      Object.assign(sc.el.style, { left: `${f1(x - w / 2)}px`, top: `${f1(by + 2)}px`, width: `${f1(w)}px`, height: `${f1(hh)}px`, transform: `scale(${z})` })
+      // Only the silk roll and its label catch the pointer. Long cords pass
+      // harmlessly behind the shorter rolls, leaving all three rows reachable.
+      const hit = Math.max(44 / z, d + 10), offset = drop + d / 2 - hit / 2
+      Object.assign(sc.el.style, { left: `${f1(x - w / 2)}px`, top: `${f1(by + 2 + offset * z)}px`, width: `${f1(w)}px`, height: `${f1(hit)}px`, transform: `scale(${z})` })
+      Object.assign(sc.art.style, { top: `${f1(-offset)}px`, height: `${f1(hh)}px` })
+      sc.tag.style.top = `${f1(hh - offset)}px`
       sc.el.className = sc.el.className.replace(/ ?(silk|knob)\d/g, '') + ` silk${sc.silk} knob${sc.knob}`
       sc.art.setAttribute('viewBox', `0 0 ${f1(w)} ${f1(hh)}`)
       sc.art.replaceChildren(...rolled(w, hh, drop, d, len, sc.silk, 3720 + k))
@@ -413,14 +424,35 @@ function rolled(w: number, hh: number, drop: number, d: number, len: number, sil
   }
   else for (let k = 0; k < 7; k++) weave += blob(x0 + len * (0.1 + r() * 0.8), y0 + d * (0.25 + r() * 0.5), d * 0.09, d * 0.09, seed + 40 + k, 0.2, 6)
   const tieX = cx + len * (r() - 0.5) * 0.2
-  const knob = (x: number, dir: number) =>
-    `M${f1(x)} ${f1(ym - d * 0.12)}h${f1(dir * d * 0.18)}v${f1(d * 0.24)}h${f1(-dir * d * 0.18)}Z` +
-    blob(x + dir * d * 0.36, ym, d * 0.2, d * 0.3, seed + (dir > 0 ? 7 : 8), 0.08, 12)
+  function spindle(x: number, direction: number) {
+    // The turned wooden core runs inside its silk sleeve. Two flanges and a
+    // round-ended grip share a continuous silhouette.
+    const end = (t: number) => f1(x + direction * d * t)
+    return `M${end(-.13)} ${f1(ym-d*.13)}H${end(.15)}Q${end(.21)} ${f1(ym-d*.15)} ${end(.23)} ${f1(ym-d*.27)}
+      Q${end(.29)} ${f1(ym-d*.34)} ${end(.36)} ${f1(ym-d*.27)}L${end(.42)} ${f1(ym-d*.19)}
+      Q${end(.53)} ${f1(ym)} ${end(.42)} ${f1(ym+d*.19)}L${end(.36)} ${f1(ym+d*.27)}
+      Q${end(.29)} ${f1(ym+d*.34)} ${end(.23)} ${f1(ym+d*.27)}Q${end(.21)} ${f1(ym+d*.15)} ${end(.15)} ${f1(ym+d*.13)}H${end(-.13)}Z`
+  }
+  // Gold thread near the hem: overlapping fans on one silk and paired
+  // herringbone on the next, following the curvature of the roll.
+  let brocade = ''
+  const pitch = d * .65
+  for (let x = x0 + e * 2; x < x1 - e - pitch; x += pitch) {
+    if (silk % 2) {
+      for (const f of [.95, .62, .29]) {
+        const y = y0 + d * .69, radius = pitch * .47 * f
+        brocade += `M${f1(x+pitch*.5-radius)} ${f1(y)}q${f1(radius)} ${f1(-radius*1.27)} ${f1(radius*2)} 0`
+      }
+    } else {
+      brocade += `M${f1(x)} ${f1(ym)}l${f1(pitch*.36)} ${f1(-d*.19)}l${f1(pitch*.36)} ${f1(d*.19)}l${f1(-pitch*.36)} ${f1(d*.19)}Z`
+    }
+  }
   return [
     // the cord: from the peg down both sides of the roll and round under it
     s('path', { class: 't35s-cord', d: `M${f1(cx)} 0L${f1(x0 + len * 0.22)} ${f1(y0 + d * 0.2)}M${f1(cx)} 0L${f1(x1 - len * 0.22)} ${f1(y0 + d * 0.2)}` }),
     s('path', { class: 't35s-silk', d: body }),
     s('path', { class: 't35s-weave', d: weave }),
+    s('path', { class: 't35s-brocade', d: brocade }),
     s('path', { d: body, fill: 'url(#t35k-cylh)' }),
     // the paper's end face, wound in a spiral, at the left end
     s('ellipse', { class: 't35s-paper', cx: f1(x0 + e * 0.6), cy: f1(ym), rx: f1(d * 0.17), ry: f1(d * 0.46) }),
@@ -428,7 +460,7 @@ function rolled(w: number, hh: number, drop: number, d: number, len: number, sil
     ink(stroke([[x0 + e, y1 - 0.5], [cx, y1 + 0.4], [x1 - e, y1 - 0.5]], Math.max(1.2, d * 0.11), 0.1, 0.1, 0.4), 't35k-edge', 'rough'),
     ink(stroke([[x0 + e * 2, y0 + d * 0.22], [cx, y0 + d * 0.14], [x1 - e * 2, y0 + d * 0.22]], Math.max(0.8, d * 0.08), 0.3, 0.3, 0.1), 't35k-rim'),
     // the rod's ends and their turned knobs
-    ink(knob(x0 - e * 0.2, -1) + knob(x1 + e * 0.2, 1), 't35s-knob', 'rough'),
+    ink(spindle(x0, -1) + spindle(x1, 1), 't35s-knob', 'rough'),
     // the loop of cord passing under the roll, then the red tie and its tassel
     s('path', { class: 't35s-cord', d: `M${f1(x0 + len * 0.22)} ${f1(y0 + d * 0.2)}V${f1(y1)}M${f1(x1 - len * 0.22)} ${f1(y0 + d * 0.2)}V${f1(y1)}` }),
     ink(stroke([[tieX - d * 0.06, y0 - 0.5], [tieX + d * 0.04, ym], [tieX - d * 0.04, y1 + 0.5]], Math.max(2, d * 0.2), 0.05, 0.05, 0.6), 't35s-cordred', 'rough'),

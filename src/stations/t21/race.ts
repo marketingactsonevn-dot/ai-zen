@@ -6,7 +6,7 @@ import { sliced } from '../../core/chunk'
 import { onPrefs } from '../../core/prefs'
 import type { SceneDef } from '../types'
 import { clamp, onSize, p2Defs, rng, stableHeight, type Pt } from '../../ui/part2/ink'
-import { grass, hills, mist, moon as moonArt, pine, reeds, toro } from '../../ui/part2/paint'
+import { grass, hills, mist, moon as moonArt, reeds, toro } from '../../ui/part2/paint'
 import { guide } from '../../ui/part2/guide'
 import { BACK, HUMAN, bake, bamboo, col, figure, fit, glow, mix, palette, pick, pose, ramp, toneRamp, veil, type Pal, type Sprite, type Tones } from './cv'
 
@@ -46,7 +46,7 @@ type Prop = { kind: 0 | 1 | 2 | 3; s: number; u: number; hm: number; v: number }
 const PROPS: Prop[] = (() => {
   const r = rng(2121)
   const out: Prop[] = []
-  for (let s0 = 9; s0 < LOOP; s0 += 9 + r() * 8) out.push({ kind: 0, s: s0, u: 6.4 + r() * 4.5, hm: 6.2 + r() * 2.8, v: Math.floor(r() * 3) })
+  for (let s0 = 14; s0 < LOOP; s0 += 17 + r() * 13) out.push({ kind: 0, s: s0, u: 8 + r() * 6.5, hm: 3.5 + r() * 2.7, v: Math.floor(r() * 3) })
   // stone lanterns on the verge beyond the human lane, a few small ones between the track and the water
   for (let s0 = 6; s0 < LOOP; s0 += 13 + r() * 5) out.push({ kind: 1, s: s0, u: 5.05, hm: 1.75, v: 0 })
   for (let s0 = 21; s0 < LOOP; s0 += 34 + r() * 8) out.push({ kind: 1, s: s0, u: -2.1, hm: 1.25, v: 0 })
@@ -99,6 +99,40 @@ const DUR = [4.8, 3.9, 4.6, 3.6]
 // 04/2026: metres run since the season began — 7.5 m/s until the ribbon (3.2 s), then a hard, short stop
 const run2 = (x: number) => (x < 3.2 ? 7.5 * x : 24 + (7.5 / 30) * (1 - Math.exp(-(x - 3.2) * 30)))
 
+// Bent shore pines have bare lower trunks and patches of needles separated by sky.
+function shorePine(seed: number, side: number) {
+  const random = rng(seed)
+  const bend = (38 + random() * 65) * side
+  const centre = (t: number) => bend * t * t + 18 * Math.sin(t * 6) * side
+  const height = 354 + random() * 45
+  let limbs = `M-7 0Q${centre(.28)} ${-height*.29} ${centre(.52)} ${-height*.52}T${bend} ${-height}Q${centre(.6)+8} ${-height*.58} 8 0Z`
+  let foliage = '', needles = ''
+  for (let tier = 0; tier < 8; tier++) {
+    const t = .38 + tier * .084
+    const x = centre(t), y = -height*t
+    const direction = (tier % 2 ? -1 : 1)*side
+    const reach = (112 - tier*9)*(1 + random()*.34)
+    const rise = 9 + random()*31
+    limbs += `M${x} ${y}q${direction*reach*.52} 11 ${direction*reach} ${-rise}q${-direction*reach*.44} ${rise+16} ${-direction*reach} ${rise+4}Z`
+    for (let twig = 0; twig < 7; twig++) {
+      const u = .24 + twig*.12
+      const bx = x + direction*reach*u, by = y - rise*u*u - random()*7
+      const radius = 10 + random()*16
+      let d = `M${bx-radius} ${by}`
+      for (let lobe = 0; lobe < 5; lobe++) {
+        const lx = bx - radius + (2*lobe+1)*radius/5
+        d += `Q${lx} ${by-5-random()*12} ${lx+radius/5} ${by-2-random()*6}`
+      }
+      foliage += d + `Q${bx+3} ${by+5} ${bx-radius} ${by}Z`
+      for (let tuft = 0; tuft < 5; tuft++) {
+        const nx = bx + (random()-.5)*radius*1.7
+        needles += `M${nx} ${by+1}l${-5+random()*12} ${-8-random()*11}l2 10Z`
+      }
+    }
+  }
+  return s('g', {}, s('path', {class:'p2p-trunk',d:limbs}), s('path', {class:'p2p-pad',d:foliage}), s('path',{class:'p2p-needle',d:needles}))
+}
+
 /**
  * ★ Scene 1 · Vạch đích lùi dần — CHASE, canvas. A low camera runs behind an ink robot on a track that curves round a
  * moonlit lake into the mist; pines and stone lanterns slide past on the right, a bamboo rail keeps the human lane.
@@ -131,7 +165,18 @@ export const raceScene: SceneDef = {
       class: 't21r-moon', role: 'slider', tabindex: '0', 'aria-label': S.moonAria,
       'aria-valuemin': '0', 'aria-valuemax': String(N), 'aria-valuenow': '0', 'aria-valuetext': valueText(0),
     }, disc)
-    const textCol = h('div', { class: 't21r-text' }, read, hz)
+    const noteDate = h('span')
+    const note = h('button', { class: 't21r-note', type:'button', 'aria-expanded':'false' }, noteDate, h('span',{class:'t21r-note-action'},S.readMilestone))
+    const textCol = h('div', { class: 't21r-text' }, note, read, hz)
+    const setNote = (open: boolean) => {
+      textCol.classList.toggle('expanded', open)
+      note.setAttribute('aria-expanded', String(open))
+      note.lastElementChild!.textContent = open ? S.closeMilestone : S.readMilestone
+    }
+    note.addEventListener('click', () => setNote(!textCol.classList.contains('expanded')))
+    textCol.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && textCol.classList.contains('expanded')) { setNote(false); note.focus() }
+    })
     const root = h('div', { class: 't21r' }, h('p', { class: 'visually-hidden' }, S.art), sky, cv, fade, tagFar, tagNear, textCol, moon)
     ctx.art.append(root)
     ctx.prompt(S.prompt)
@@ -148,6 +193,7 @@ export const raceScene: SceneDef = {
 
     // ── layout (CSS px)
     let W = 0, H = 0, F = 1, cx = 0, hy0 = 0, port = false, camX = -1.7, ZR = 5.2
+    let readingHeight = 0, compact = false
     let ready = false
     let pal: Pal, ton: Tones[] = []
     let c2: CanvasRenderingContext2D | null = null
@@ -193,7 +239,7 @@ export const raceScene: SceneDef = {
         } else {
           // up again, but only just: knees bent, arms out, leaning
           const u = sm((t - 3.8) / 0.9)
-          P.run = 0.32 * (1 - u); P.lean = 0.05 * Math.sin(t * 4) * (1 - u) + 0.1 * u; P.arms = 0.65 + 0.2 * u; P.bend = 0.3 + 0.05 * u
+          P.run = 0.32 - 0.16 * u; P.lean = 0.05 * Math.sin(t * 4) * (1 - u) + 0.1 * u; P.arms = 0.65 - 0.12 * u; P.bend = 0.3 + 0.05 * u
           st.dist = 1.65 + 0.7 * Math.min(t - 3.8, 0.9)
         }
         st.down = 1
@@ -251,7 +297,7 @@ export const raceScene: SceneDef = {
       const mdx = (st.mx - cx) / F
       const alt = Math.max(0.14, (hy - st.my) / F)
       const sl = 1 / Math.hypot(mdx, 1)
-      const shx = -mdx * sl / alt, shz = -sl / alt // ground offset per metre of height
+      const shx = -mdx * sl / alt, shz = -sl / Math.max(alt, 0.37) // ground offset per metre of height
 
       // the sky thickens into mist toward the horizon across the whole width: no edge where the ground begins
       if (spr.veil) {
@@ -771,7 +817,7 @@ export const raceScene: SceneDef = {
     // ── the moon's path across the sky: low over the hills on the right (garden 7's low moon, long shadows), climbing
     // leftward over the lake through the seasons
     const arc = (t: number): Pt => port
-      ? [W * (0.84 - 0.14 * t), hy0 - H * (0.1 + 0.23 * t ** 0.85)]
+      ? [W * (0.85 - 0.7 * t), readingHeight + 60 + (1 - t) * Math.min(20, H * 0.04)]
       : [W * (0.82 - 0.36 * t), hy0 - hy0 * (0.34 + 0.46 * t ** 0.85)]
     const SAMP = new Float32Array(97 * 2)
     function setMoon(t: number) {
@@ -789,6 +835,8 @@ export const raceScene: SceneDef = {
       moon.setAttribute('aria-valuenow', String(i))
       moon.setAttribute('aria-valuetext', valueText(i))
       const m = MS[i]
+      noteDate.textContent = `${viDate(m.date)} · ${m.label}`
+      setNote(false)
       // "today" has no fact of its own: the camera cranes up, and the forecast in the mist says the rest
       read.replaceChildren(h('p', { class: 'p2-eyebrow' }, `${viDate(m.date)} · ${m.label}`), 'fact' in m && m.fact ? ctx.fact(m.fact as Fact, 'p', 't21r-fact') : '')
       read.classList.remove('in')
@@ -801,8 +849,8 @@ export const raceScene: SceneDef = {
       const first = shown < 0
       stop = i
       tt = i / N
-      setMoon(tt)
       showText(i)
+      refreshOrbit()
       from.camH = st.camH; from.hyK = st.hyK; from.lamps = st.lamps
       if (!first) crossfade()
       tau = still ? 99 : 0
@@ -817,10 +865,7 @@ export const raceScene: SceneDef = {
         ctx.insight(S.insight as Fact, S.detail as Fact)
         if (i < N) ctx.prompt(S.next)
       }
-      if (i === N) {
-        way.done()
-        if (reached) ctx.complete() // today reached: "drag on to today" is done
-      }
+      if (i === N && reached) ctx.complete() // Keep the painted dates available for a return trip.
     }
     function crossfade() {
       // the new season cuts in over a fading copy of the last frame (one drawImage, then an opacity tween)
@@ -883,8 +928,8 @@ export const raceScene: SceneDef = {
     root.addEventListener('pointerup', end)
     root.addEventListener('pointercancel', end)
     moon.addEventListener('keydown', (e) => {
-      // the moon crosses the sky leftward through the seasons, so ← goes forward in time (as the prompt says), → back
-      const k = ({ ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 } as Record<string, number>)[e.key]
+      // Keyboard steps use chronological order, independently of the painted orbit.
+      const k = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key]
       const to = k ? clamp(stop + k, 0, N) : e.key === 'Home' ? 0 : e.key === 'End' ? N : -1
       if (to < 0) return
       e.preventDefault()
@@ -896,10 +941,10 @@ export const raceScene: SceneDef = {
       pal = palette()
       ton = toneRamp(pal, true)
       const p = pal
-      const groundNear = p.dark ? mix(p.paper, p.rockLo, 0.55) : mix(p.paper2, p.rockMid, 0.32)
+      const groundNear = p.dark ? mix(p.paper, p.rockLo, 0.55) : mix(p.paper2, p.moss, 0.14)
       rGround = ramp(groundNear, p.fog)
-      rRoad = ramp(p.dark ? mix(p.stepLo, p.paper, 0.2) : mix(p.stepHi, p.stepMid, 0.3), p.fog)
-      rLane = ramp(p.dark ? mix(p.stepLo, p.paper, 0.45) : mix(p.stepHi, p.stepMid, 0.62), p.fog)
+      rRoad = ramp(p.dark ? mix(p.stepLo, p.paper, 0.2) : mix(p.paper, p.lantern, 0.115), p.fog)
+      rLane = ramp(p.dark ? mix(p.stepLo, p.paper, 0.45) : mix(p.paper2, p.moss, 0.21), p.fog)
       rWater = ramp(p.dark ? mix(p.fog, p.water, 0.4) : mix(p.fog, p.water, 0.3), p.dark ? mix(p.water, p.fog, 0.3) : mix(p.water, p.wash, 0.18))
       rEdge = ramp(p.dark ? mix(p.ink3, p.paper, 0.35) : p.wash, p.fog, 24, p.dark ? 0.75 : 0.62)
       // bamboo: a yellowed green culm, dark node rings, a soft moonlit edge (not chrome)
@@ -916,7 +961,7 @@ export const raceScene: SceneDef = {
       cStreak = p.dark ? col(p.moon, 0.07) : col(p.wash, 0.1)
       cRips = [0.5, 0.8, 1.2].map((k) => (p.dark ? col(p.moon, 0.14 * k) : `rgba(255,255,255,${(0.4 * k).toFixed(2)})`))
       cGlint = p.dark ? col(p.moon, 0.8) : 'rgba(255,255,255,0.85)'
-      cShadow = p.dark ? 'rgba(0,0,0,0.42)' : col(p.umbra, 0.15)
+      cShadow = p.dark ? 'rgba(0,0,0,0.25)' : col(p.umbra, 0.09)
       cRibbon = col(p.vermilion, 0.95)
       cRibbonOld = p.dark ? col(p.ink3, 0.75) : col(p.ink3, 0.6)
       cRibbonEdge = col(p.dark ? p.ink3 : p.wash, 0.6)
@@ -939,7 +984,7 @@ export const raceScene: SceneDef = {
         : null
       spr.pine = []
       for (let v = 0; v < 3; v++) {
-        spr.pine.push(bake(pine(0, 0, 400, 2140 + v * 7, v === 1 ? -1 : 1), { x: -320, y: -540, w: 660, h: 560 }, scale, treePaint))
+        spr.pine.push(bake(shorePine(2140 + v * 7, v === 1 ? -1 : 1), { x: -320, y: -540, w: 660, h: 560 }, scale, treePaint))
         yield
       }
       const toroPaint = (lit: boolean) => (cls: string, g: CanvasRenderingContext2D) => {
@@ -1023,10 +1068,10 @@ export const raceScene: SceneDef = {
       root.style.height = `${hh.toFixed(1)}px`
       W = w
       H = hh
-      port = H > aw * 1.05
+      port = W <= 520 || H > aw * 1.05
       // CHASE: the camera rides behind the robot, which stands in the lower third, centred, its feet on the track
       F = port ? W * 1.0 : Math.min(W * 0.62, H * 1.45)
-      const robotPx = H * (port ? 0.22 : 0.32), footY = H * (port ? 0.84 : 0.87)
+      const robotPx = H * (port ? 0.31 : 0.4), footY = H * (port ? 0.84 : 0.87)
       ZR = (1.62 * F) / robotPx
       hy0 = Math.round(footY - (CAM0 * robotPx) / 1.62)
       camX = xc(ZR)
@@ -1034,20 +1079,31 @@ export const raceScene: SceneDef = {
       const r = fit(cv, W, H, low ? 1 : 1.75)
       c2 = r.c
       dpr = r.d
+      root.classList.toggle('port', port)
+      compact = W <= 520 && (H < 350 || window.innerHeight < 680)
+      root.classList.toggle('compact', compact)
+      refreshOrbit()
+      root.style.setProperty('--hy', `${hy0}px`)
+      backdrop()
+      if (ready) frame()
+    }
+
+    function refreshOrbit() {
+      if (port && !drag) {
+        const measured = (compact ? note : shown === N ? hz : read).getBoundingClientRect().bottom - root.getBoundingClientRect().top
+        readingHeight = compact ? measured - 15 : Math.max(82, measured)
+      }
       for (let k = 0; k < 97; k++) {
         const [x, y] = arc(k / 96)
         SAMP[k * 2] = x
         SAMP[k * 2 + 1] = y
       }
-      root.classList.toggle('port', port)
-      root.style.setProperty('--hy', `${hy0}px`)
-      backdrop()
       setMoon(tt)
-      if (ready) frame()
+      gd.refresh()
     }
 
     colours()
-    ctx.onCleanup(onSize(ctx.art, () => (layout(), gd.refresh()))) // the moon's path is known only after layout
+    ctx.onCleanup(onSize(ctx.art, layout)) // the moon's path is known only after layout
     const offPrefs = onPrefs(() => {
       const before = pal
       colours()
@@ -1066,7 +1122,7 @@ export const raceScene: SceneDef = {
       root.classList.add('ready')
       // the station's opening card covers the first season: hold the stumble until it has dissolved
       const card = ctx.el.closest('.player')?.querySelector(':scope > .chapter')
-      if (!card || still) return go(0)
+      if (!card || still) return go(stop)
       episode(0, 0)
       frame()
       const mo = new MutationObserver(() => {

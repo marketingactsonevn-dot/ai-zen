@@ -75,6 +75,11 @@ export function askScene(ctx: SceneCtx) {
     h('span', { class: 't39a-n' }, fill(K.progress, { n: i + 1 }))))
   const docks = Q.map(() => h('div', { class: 't39a-dock', 'aria-hidden': 'true' }, s('svg', { class: 't39a-pad-art', viewBox: '-50 -50 100 100' })))
   const group = h('div', { class: 't39a-pads', role: 'group' })
+  const stepNumber = h('p', { class:'t39a-step-number' })
+  const stepQuestion = h('h2', { class:'t39a-step-title' })
+  const mobileChoices = h('div')
+  const mobileStones = h('div', {class:'t39a-edit-answers', role:'group', 'aria-label': K.change})
+  const mobileGuide = h('div', {class:'t39a-mobile-guide'}, stepNumber, stepQuestion, mobileChoices, mobileStones, h('p', {class:'t39a-private'}, K.privacy))
   const top = h('div', { class: 't39a-top' }, streak, lamp, ...docks, ...stones, rings, group)
   const cam = h('div', { class: 't39a-cam' }, bed, stShades, shades, koi, film, spec, top)
   const view = h('div', { class: 't39a-view' }, cam)
@@ -82,7 +87,7 @@ export function askScene(ctx: SceneCtx) {
   const sky = h('div', { class: 't39a-sky', 'aria-hidden': 'true' })
   // nearest of all: the near bank at the foot of the frame, out of focus, the post standing in it
   const near = s('svg', { class: 't39a-near', 'aria-hidden': 'true' })
-  const root = h('div', { class: `t39a${still ? ' is-still' : ''}` }, h('p', { class: 'visually-hidden' }, K.art), view, sky, near, post)
+  const root = h('div', { class: `t39a${still ? ' is-still' : ''}` }, h('p', { class: 'visually-hidden' }, K.art), view, sky, near, post, mobileGuide)
   ctx.art.append(root)
   idle(ctx, root)
 
@@ -138,6 +143,8 @@ export function askScene(ctx: SceneCtx) {
     root.style.removeProperty('--k')
     lamp.classList.toggle('lit', false)
     const it = Q[i]
+    stepNumber.textContent = fill(K.progress, { n: i + 1 })
+    stepQuestion.textContent = it.q
     const [sx, sy] = G.S[i]
     docks[i].classList.remove('on')
     const r = rng(3900 + i * 17)
@@ -212,6 +219,8 @@ export function askScene(ctx: SceneCtx) {
     cur = -1
     drop()
     root.classList.add('is-done')
+    stepNumber.textContent = ''
+    stepQuestion.textContent = K.change
     lamp.classList.add('lit')
     if (G) {
       // pull back over the whole path, its far lantern included: the box from the first stone to the lamp fits the free
@@ -227,11 +236,12 @@ export function askScene(ctx: SceneCtx) {
       look(cx, cy, G.P * (1 - 1 / sc))
     }
     paint()
+    // the insight says back what was answered — again after a changed answer, so it never shows the old one: the basket
+    // on the next slide is sorted by exactly these four
+    const say = (k: keyof Answers) => Q.find((q) => q.id === k)?.options.find((o) => o.id === ans[k])?.say ?? ''
+    ctx.insight({ ...K.insight, text: fill(K.insight.text, { role: say('role'), goal: say('goal'), device: say('device'), budget: say('budget') }) })
     if (!told) {
       told = true
-      // the insight says back what was answered: the basket on the next slide is sorted by exactly these four
-      const say = (k: keyof Answers) => Q.find((q) => q.id === k)?.options.find((o) => o.id === ans[k])?.say ?? ''
-      ctx.insight({ ...K.insight, text: fill(K.insight.text, { role: say('role'), goal: say('goal'), device: say('device'), budget: say('budget') }) })
       ctx.chime('ok')
     }
   }
@@ -276,6 +286,16 @@ export function askScene(ctx: SceneCtx) {
     // goes on under the prompt and the rail). All reads first, then the writes.
     const W = root.clientWidth, H = ctx.el.clientHeight, T0 = -root.offsetTop, artH = ctx.art.clientHeight
     root.style.height = `${H}px`
+    const compact = W <= 600 || artH < 360
+    root.classList.toggle('compact', compact)
+    if (compact && group.parentElement !== mobileChoices) {
+      mobileChoices.append(group)
+      mobileStones.append(...stones)
+    } else if (!compact && group.parentElement !== top) {
+      top.append(...stones, rings, group)
+    }
+    root.style.setProperty('--ask-top', `${T0}px`)
+    root.style.setProperty('--ask-room', `${artH}px`)
     const wide = W > Ha * 1.1
     const sw = wide ? clamp(W * 0.15, 190, 232) : 142, sh = Math.round(sw * 0.74)
     const wall = Math.round(sh * 0.2)
@@ -346,8 +366,11 @@ export function askScene(ctx: SceneCtx) {
     job = sliced(paintWorld(), { sync: ctx.reduced || !firstLay })
     firstLay = false
     const f = first()
-    if (cur === -1 || f < 0) (f >= 0 ? open(f) : finish())
-    else open(cur >= 0 ? cur : f)
+    if (cur >= 0) open(cur)
+    else if (cur !== -2) {
+      if (f >= 0) open(f)
+      else finish()
+    }
   }
 
   function* paintWorld(): Generator {

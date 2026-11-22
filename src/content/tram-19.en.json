@@ -7,13 +7,19 @@
   "quiz": {
     "q": "A company says its new model is so capable it is not being released to everyone. What should you ask first?",
     "options": [
-      "Has anyone outside checked that claim?",
+      "Who independently checked that specific claim?",
       "Is the new model bigger than the last one?",
       "Is the company's demo video impressive?",
       "Are lots of experts speaking up to praise it?"
     ],
     "answer": 0,
-    "explain": "“So capable it needs a fence” is the company's own word. Bigger, a nice demo, praising experts are not proof; Mozilla fixing 271 bugs is a check from outside."
+    "explain": "Company size, demos and praise are not independent checks. Mozilla fixing the reported bugs verifies those findings, not every benchmark or claim about the model.",
+    "wrongExplain": [
+      "Look for an independent check of the specific claim.",
+      "Size describes scale; it does not verify this claim.",
+      "A selected demo can succeed without proving the broader claim.",
+      "The number of people praising a model does not replace methods, data and independent checks."
+    ]
   },
   "scenes": {
     "peaks": {
@@ -32,33 +38,35 @@
         "n-2026-04-deepseek-v4": "DeepSeek V4",
         "n-2026-07-gemini-3-6-flash": "Gemini 3.6 Flash",
         "n-2026-09-gpt-6-astra": "GPT-6 Astra",
-        "n-2026-09-opus-5-5": "Claude Opus 5.5"
+        "n-2026-09-opus-5-5": "Claude Opus 5.5",
+        "n-2026-11-fable": "Fable / Mythos 5.2",
+        "n-2026-11-qwen": "Qwen4-Max",
+        "n-2026-11-gpt62": "GPT-6.2",
+        "n-2026-11-mai": "MAI Image 2.7",
+        "n-2026-11-neon": "Gemini 4 Neon"
       },
       "verifiedOnly": "Light it: keep only what outsiders have checked",
       "verifiedOnlyAria": "Light the stone lantern: keep only what someone outside has checked",
-      "litNote": "Most numbers on these steles were measured by the makers themselves — nobody outside has measured them again.",
+      "litNote": "These five items have no linked independent measurements. Open each item to inspect the vendor source.",
+      "partialNote": "These five items have no linked independent measurements. Open each item to inspect the vendor source.",
       "checked": {
-        "n-2026-04-glasswing": "Mozilla fixed 271 bugs it found",
-        "n-2026-04-deepseek-v4": "Open weights: anyone can download and test it"
+        "n-2026-04-glasswing": "Mozilla fixed 271 bugs it found"
       },
       "insight": {
-        "text": "Five companies launched new models within a few months. The steles give only date and source, because nobody outside has measured who is better.",
-        "asOf": "2026-10-15",
+        "text": "The five stones show the five most recent sourced items in this group. Release date, access conditions and capability tests answer different questions.",
+        "asOf": "2026-11-21",
         "source": "editorial",
-        "kind": "opinion"
+        "kind": "fact"
       },
-      "detail": "Grok (xAI), Qwen (Alibaba) and Mistral have big models too; AI Zen has not yet checked their latest releases, so no steles stand for them."
+      "detail": "A release confirms a vendor announced a product. Benchmark claims need an independent test before generalizing."
     },
     "gate": {
       "label": "The fenced summit",
       "art": "Eye level, right against the bamboo fence on the highest summit. A few blurred bamboo stalks at the edges; in the middle a gate of two latticed wooden doors, barred by a wooden bolt. Through the lattice, lamplight inside: a wall laid in lines of code, a red crack, two workers patching it, two stone lanterns, twelve small lamps along the wall and, further off, a faint band of lights. Behind the wall rise the summit, the moon and the mist. On the left, by a small wicket in the fence, a man with a lantern waits. On the right, three carved wooden tags hang on the fence: a fresh seam of mortar, a single notch, a small fenced ring.",
-      "prompt": "Try sliding the bolt to the right",
+      "prompt": "Many models launch, but access can be restricted. Try sliding the bolt to the right.",
       "gateAria": "Try sliding the wooden bolt to the right to open the gate (or press Enter)",
-      "jammed": "This gate is not open to you.",
-      "steps": [
-        "Look at the small gate: who gets in?",
-        "Touch each carved tag on the fence: who says what?"
-      ],
+      "jammed": "This gate is not open to everyone. Look at the small gate: who gets in first?",
+      "steps": ["Look at the small gate: who gets in?", "Touch each carved tag on the fence: who says what?"],
       "keeper": "A software fixer",
       "keeperAria": "The man with the lantern at the small gate: see who gets in",
       "allowed": "In first: Apple, AWS, the Linux Foundation and more than 40 organisations that maintain critical software",
@@ -99,7 +107,7 @@
         }
       ],
       "insight": {
-        "text": "Everyone sees AI has become very good at finding flaws. Still argued: who gets to use it first, and who checks the company's word.",
+        "text": "Mozilla confirmed specific bug findings. That does not verify every company claim: ask who gets access and who checks the claims.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
@@ -116,12 +124,18 @@
           "asOf": "2026-10-15",
           "source": "anthropic-glasswing"
         }
+      ],
+      "voiceLabels": [
+        "Mozilla",
+        "VulnCheck",
+        "OpenAI"
       ]
     },
     "stele": {
+      "readMore": "Read the rest ↓",
       "label": "Reading the stele without being fooled",
       "art": "A large stone stele under a pavilion roof, carved with a mock press release in big letters. The visitor sweeps a paper lantern across it: in the lantern light, five faint carvings appear beside the loudest sentences.",
-      "prompt": "Shine the lantern on each advertising line",
+      "prompt": "What is missing from a bold claim? Shine the light on all five lines.",
       "lanternAria": "Sweep the lantern over the stele, or use Tab to move through each sentence and press Enter",
       "mockTitle": "PRESS RELEASE · Launching the Shooting Star model",
       "mockNote": {
@@ -181,11 +195,11 @@
     "tide": {
       "label": "The release tide",
       "art": "Lying at the water’s edge at one end of a long tidal flat that runs diagonally into the distance, to a mountain with cloud round its summit: time runs into depth. The tide is in, water covers the flat and the moon’s broken road runs toward you. Drag the moon across the sky and the water draws back toward the mountain while the stones rise in date order: far apart near you, crowding at the mountain’s foot and climbing its flank like steps.",
-      "prompt": "Drag the moon to the right",
+      "prompt": "How quickly are large models multiplying? Move the moon along the timeline.",
       "promptToday": "Look up at the summit in the cloud",
       "moonAria": "Drag the moon, or use the ← → keys to move through the milestones",
-      "ticks": ["2022", "2023", "2024", "2025", "04/2026", "now"],
-      "stones": "Each stone: one AI model at GPT-4 size or larger (as counted by Epoch AI)",
+      "ticks": ["2022", "2023", "2024", "2025", "04/2026", "Nov 2026"],
+      "stones": "2023–2025 group: each stone = one model. ‘GPT-4 scale’ refers to training compute (Epoch AI).",
       "tide": {
         "milestones": [
           {
@@ -240,12 +254,13 @@
             }
           },
           {
-            "date": "2026-10-15",
-            "label": "Today",
+            "date": "2026-11-18",
+            "label": "Gemini 4 Neon",
             "fact": {
-              "text": "Between 21 July and 28 September 2026, Google, OpenAI and Anthropic released four new models — in under ten weeks.",
-              "asOf": "2026-10-15",
-              "source": "news-g07"
+              "text": "Google announced Gemini 4 Neon on November 18, 2026. This is a release date, not a capability ranking.",
+              "asOf": "2026-11-21",
+              "source": "catalog-google-deepmind0",
+              "kind": "fact"
             }
           }
         ],

@@ -30,6 +30,7 @@ let token = 0
 async function route() {
   const my = ++token
   const stale = () => my !== token
+  const fromRegion = Number(document.documentElement.dataset.garden) || undefined
   cleanup?.()
   cleanup = null
   main.replaceChildren()
@@ -64,13 +65,13 @@ async function route() {
     if (!stale()) cleanup = renderLogos(main)
   } else {
     // '#/' = home (title in the mist, then into the garden); '#/vuon' = the garden map directly; '#/vuon-trang' = Part 2
-    cleanup = renderMap(main, { part, withIntro: part === 1 && location.hash !== '#/vuon' })
+    cleanup = renderMap(main, { part, fromRegion, withIntro: part === 1 && location.hash !== '#/vuon' })
   }
-  if (part === 2 && !stale()) partTwoAdvice()
+  if (location.hash === '#/vuon-trang' && !stale()) partTwoAdvice()
 }
 
 addEventListener('hashchange', route)
 // Re-mount the current scene when the viewer changes quality (renderer DPR, particle counts…).
-// Auto-low (spec A.8) only switches data-quality and applies from the next scene.
+// Auto-low updates CSS and active WebGL DPR without remounting; geometry detail changes from the next scene.
 onQualityChoice(route)
 route()

@@ -11,7 +11,7 @@ export interface T22 extends StationContent {
     heads: {
       label: string; art: string; aria: string; hint: string; prompt: string; orbit: string; decode: string; words: string[]
       heads: { name: string; relation: string; aria: string; links: [number, number][] }[]
-      allLit: string; headsNote: Fact; insight: Fact; detail: Fact; detail2: Fact
+      allLit: string; viewLow: string; viewReset: string; headsNote: Fact; insight: Fact; detail: Fact; detail2: Fact
     }
     layers: {
       label: string; art: string; prompt: string; sentence: string; word: string; slider: string; ruler: string; sliderAria: string; valueText: string

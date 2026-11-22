@@ -254,14 +254,16 @@
   cursor: pointer;
   border-radius: 30px;
   transition: transform 0.6s var(--ease, ease);
+  transform-origin: 13% 40%;
   touch-action: manipulation;
 }
+.t25m.turning .t25m-ladle { transition: none; }
 .t25m-ladle:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; }
 .t25m-ladle[aria-disabled='true'] { cursor: default; }
 /* the cup's place in the ladle's box: the guide's dot rides on it */
-.t25m-cupdot { position: absolute; left: 87%; top: 42%; width: 0; height: 0; }
-.t25m-ladle-art { width: 100%; height: 100%; overflow: visible; }
-.t25m-ladle:hover .t25m-ladle-art { transform: translateY(-2px); }
+.t25m-cupdot { position: absolute; left: 13%; top: 40%; width: 0; height: 0; }
+.t25m-ladle-art { width: 100%; height: 100%; overflow: visible; transform: scaleX(-1); }
+.t25m:not(.turning) .t25m-ladle:hover .t25m-ladle-art { transform: scaleX(-1) translateY(-2px); }
 .t25m-ladle-sh { fill: var(--umbra); opacity: 0.28; }
 :root[data-theme='dark'] .t25m-ladle-sh { opacity: 0.6; }
 .t25m-cup { fill: color-mix(in srgb, var(--moss-b) 62%, var(--lantern)); }
@@ -289,3 +291,16 @@
 .t25m:not(.land) .t25m-user { font-size: 14.5px; }
 .t25m:not(.land) .t25m-ai p { font-size: 15px; }
 .t25m:not(.land) .t25m-arcword { font-size: 14px; }
+.t25m-reading { position: absolute; top: 5%; left: 6%; max-width: 26em; z-index: 5; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--paper) 94%, transparent); color: var(--ink); font: 400 14px/1.5 var(--sans); }
+.t25m-reading summary { cursor: pointer; min-height: 32px; align-content: center; }
+.t25m-reading p { margin: 4px 0; }
+.t25m-reading summary:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; }
+.t25m:not(.land) .t25m-reading { left: 7%; right: 7%; max-width: none; }
+
+
+/* Kneel over the basin; the question is breath on the near lip, the answer in water. */
+.t25m-reading { top: auto; bottom: 5%; left: 6%; max-width: min(25em, 40%); background: transparent; padding: 0; border-radius: 0; }
+.t25m-reading[open] { max-height: 25%; overflow-y: auto; padding: 10px 14px; background: color-mix(in srgb, var(--paper) 90%, transparent); }
+.t25m:not(.land) .t25m-reading { left: 8%; right: 8%; bottom: 4%; max-width: none; font-size: 12px; }
+.t25m:not(.land) :is(.t25m-arcword,.t25m-arcsrc) { display: none; }
+.t25m:not(.land) .t25m-ai p { font-size: 14px; line-height: 1.4; }

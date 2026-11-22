@@ -1,7 +1,7 @@
 {
   "id": 39,
-  "kicker": "Đến lượt bạn: chọn đồ nghề và lộ trình 30 ngày cho riêng mình.",
-  "summary": "Công cụ AI ai cũng dùng được; khác biệt là cách bạn giao việc, kiểm chứng và tập mỗi ngày.",
+  "kicker": "Bắt đầu từ nhu cầu thật, thiết bị và ngân sách của bạn. Sau đó dùng kế hoạch bốn tuần để luyện cách giao việc, kiểm kết quả và lưu lại cách làm hữu ích.",
+  "summary": "Chọn một việc thật, mô tả rõ đầu ra, kiểm lại kết quả và lưu cách làm để dùng cho lần sau.",
   "quiz": {
     "q": "Bạn mới bắt đầu, dùng laptop thường, chưa muốn tốn tiền. Bước đầu hợp lý nhất là gì?",
     "options": [
@@ -11,14 +11,26 @@
       "Đăng ký thử ba nền tảng AI cùng một lúc"
     ],
     "answer": 1,
-    "explain": "Giao việc rõ và kiểm chứng là kỹ năng nền, dùng được với mọi công cụ. Thêm đồ nghề khi đã biết mình cần gì."
+    "explain": "Bạn có thể bắt đầu bằng một trợ lý chat miễn phí để luyện hai việc: giao yêu cầu rõ và kiểm lại kết quả. Sau khi biết công việc nào thực sự cần hỗ trợ thêm, hãy cân nhắc công cụ hoặc gói trả phí phù hợp.",
+    "wrongExplain": [
+      "Chưa biết nhu cầu thực tế thì gói cao có thể tốn tiền mà không giúp học nền tảng nhanh hơn. Bắt đầu miễn phí và kiểm nhu cầu trước.",
+      "Trợ lý chat miễn phí đủ để bắt đầu luyện cách giao việc và kiểm kết quả. Đây là kỹ năng dùng được với nhiều công cụ, giúp bạn xác định nhu cầu trước khi trả phí.",
+      "AI chạy cục bộ cần thiết bị và công sức thiết lập; chưa phải bước đầu phù hợp cho laptop thường và mục tiêu hiện tại.",
+      "Thử nhiều nền tảng cùng lúc dễ phân tán thời gian. Tập giao việc và kiểm chứng bằng một công cụ trước sẽ dễ so tiến bộ hơn."
+    ]
   },
-  "takeaways": ["t39-week1", "t39-week2", "t39-week3", "t39-week4", "t39-30days"],
+  "takeaways": [
+    "t39-week1",
+    "t39-week2",
+    "t39-week3",
+    "t39-week4",
+    "t39-30days"
+  ],
   "scenes": {
     "ask": {
-      "label": "Bốn câu hỏi bên hồ",
+      "label": "Xác định nhu cầu trước khi chọn công cụ",
       "art": "Nhìn gần như thẳng xuống một hồ nước lúc rạng đông: bốn viên đá bước chạy chéo qua hồ tới ngọn đèn đá bên bờ xa, dưới đáy có sỏi và bóng hai con cá koi. Mỗi viên đá khắc một câu hỏi, các câu trả lời nổi quanh đá như lá sen. Chọn một lá, lá trôi vào đá, gợn sóng lan ra và viên đá kế trồi lên khỏi mặt nước. Đủ bốn câu, khung hình lùi xa thấy cả lối và ngọn đèn bờ xa sáng lên.",
-      "prompt": "Chạm một lá sen để trả lời — câu {n}/4",
+      "prompt": "Chạm lá sen có câu trả lời phù hợp nhất với bạn, ở câu hỏi {n}/4.",
       "progress": "Câu {n}/4",
       "optionAria": "{q} — {label}",
       "change": "Đổi câu trả lời",
@@ -30,7 +42,7 @@
           "options": [
             {
               "id": "creative",
-              "label": "Sáng tạo: thiết kế, video, viết",
+              "label": "Thiết kế, làm video hoặc viết nội dung",
               "say": "làm sáng tạo"
             },
             {
@@ -71,8 +83,8 @@
             },
             {
               "id": "new",
-              "label": "Làm được thứ mới",
-              "say": "làm được thứ mới"
+              "label": "Thử một công việc trước đây chưa làm",
+              "say": "thử một công việc trước đây chưa làm"
             },
             {
               "id": "understand",
@@ -83,7 +95,7 @@
         },
         {
           "id": "device",
-          "q": "Bạn dùng máy nào?",
+          "q": "Bạn sẽ chủ yếu dùng AI trên thiết bị nào?",
           "options": [
             {
               "id": "phone",
@@ -104,7 +116,7 @@
         },
         {
           "id": "budget",
-          "q": "Ngân sách mỗi tháng?",
+          "q": "Bạn muốn dành mức ngân sách nào mỗi tháng cho công cụ AI?",
           "options": [
             {
               "id": "free",
@@ -113,41 +125,41 @@
             },
             {
               "id": "mid",
-              "label": "Trả cho một công cụ",
-              "say": "trả cho một công cụ"
+              "label": "Có thể trả phí cho một công cụ",
+              "say": "có thể trả phí cho một công cụ"
             },
             {
               "id": "invest",
-              "label": "Trả cho vài công cụ",
-              "say": "trả cho vài công cụ"
+              "label": "Có thể trả phí cho vài công cụ",
+              "say": "có thể trả phí cho vài công cụ"
             }
           ]
         }
       ],
       "insight": {
-        "text": "Bạn {role}, muốn {goal}, dùng {device}, {budget}. Giỏ đồ nghề sẽ xếp theo đúng bốn điều này.",
+        "text": "Bạn {role}, muốn {goal}, dùng {device} và {budget}. Cảnh tiếp theo sẽ gợi ý nhóm công cụ theo những lựa chọn này. Nếu cần sửa, hãy chạm lại viên đá của câu hỏi tương ứng.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "kit": {
-      "label": "Bộ đồ nghề gợi ý",
+      "label": "Những nhóm công cụ phù hợp với bạn",
       "art": "Cận cảnh chiếc giỏ mây có nắp trên bàn gỗ ngoài hiên, tia nắng đầu chiếu ngang từ bên phải, giỏ đổ bóng dài sang trái. Nhấc nắp lên, đồ nghề hợp với câu trả lời bên hồ nổi lên trong giỏ: cây bút lông, hộp màu có thỏi mực và bánh màu son, ngọn đèn dầu nhỏ, cái bào gỗ, cuộn giấy buộc dây. Món không hợp nằm ngoài trên bàn, mờ như bóng trăng. Chạm một món, nó bay về phía bạn và thẻ giấy của nó mở ra.",
-      "prompt": "Chạm nắp để mở giỏ",
-      "next": "Chạm từng món để xem nó làm gì ({n}/{total})",
+      "prompt": "Chạm nắp giỏ để xem các nhóm công cụ được gợi ý từ câu trả lời của bạn.",
+      "next": "Chạm từng món để đọc công dụng và cách bắt đầu ({n}/{total}).",
       "later": "Khi cần",
       "open": "Mở giỏ",
-      "empty": "Trả lời bốn câu hỏi bên hồ để giỏ tự xếp đồ.",
+      "empty": "Hãy trả lời bốn câu hỏi ở cảnh trước để xem gợi ý phù hợp với nhu cầu của bạn.",
       "revisit": "Nên xem lại",
       "stationLink": "Trạm {n}",
-      "examplesLabel": "Ví dụ, không xếp hạng",
+      "examplesLabel": "Ví dụ tham khảo, không phải bảng xếp hạng",
       "docsLabel": "Trang chính thức",
       "types": [
         {
           "id": "chat",
           "name": "Trợ lý chat",
-          "what": "Hỏi, viết, tóm tắt, lên ý tưởng. Nền của mọi bộ đồ nghề.",
+          "what": "Trợ lý chat hỗ trợ viết, tóm tắt, hỏi đáp và phát triển ý tưởng. Hãy bắt đầu bằng một công việc cụ thể, nói rõ dạng kết quả cần nhận rồi tự kiểm ít nhất một chi tiết quan trọng.",
           "examples": [
             {
               "name": "ChatGPT",
@@ -171,7 +183,7 @@
         {
           "id": "media",
           "name": "Công cụ ảnh & video",
-          "what": "Tạo, sửa ảnh, dựng video ngắn. Thường trả theo lượt tạo (credit).",
+          "what": "Nhóm công cụ này hỗ trợ tạo hoặc chỉnh ảnh và video. Nhiều dịch vụ tính mức sử dụng bằng credit. Hãy thử một bản nháp ít tốn phí trước khi làm bản hoàn thiện.",
           "examples": [
             {
               "name": "Higgsfield",
@@ -199,7 +211,7 @@
         {
           "id": "local",
           "name": "AI chạy trên máy",
-          "what": "Tải một AI miễn phí về chạy ngay trên máy; dữ liệu không rời máy. Cần máy khoẻ.",
+          "what": "Bạn tải model về và chạy bằng phần mềm trên máy của mình. Dữ liệu có thể được xử lý tại máy nếu model và các công cụ liên quan không gửi ra dịch vụ ngoài. Hãy kiểm yêu cầu phần cứng trước khi cài.",
           "examples": [
             {
               "name": "Ollama",
@@ -218,7 +230,7 @@
         {
           "id": "code",
           "name": "Agent lập trình",
-          "what": "Bạn tả bằng lời; AI tự viết, chạy thử và sửa code.",
+          "what": "Agent lập trình có thể đọc mã nguồn, sửa file và chạy công cụ theo yêu cầu. Hãy bắt đầu với một thay đổi nhỏ, yêu cầu giải thích và kiểm lại kết quả chạy thử.",
           "examples": [
             {
               "name": "Claude Code",
@@ -241,7 +253,7 @@
         {
           "id": "skill",
           "name": "Skill",
-          "what": "Ghi cách làm một việc lặp lại thành bản hướng dẫn để AI dùng lại mỗi lần.",
+          "what": "Skill là bộ hướng dẫn được lưu cho một loại công việc, để ứng dụng AI hỗ trợ skill tìm và dùng lại. Hãy ghi cách làm cùng tiêu chí kiểm của một việc lặp hàng tuần, rồi thử trên vài đầu vào khác nhau.",
           "examples": [
             {
               "name": "Chuẩn mở Agent Skills",
@@ -327,17 +339,17 @@
               "local",
               "code"
             ],
-            "note": "Điện thoại: dùng app trợ lý chat và app ảnh, video là đủ."
+            "note": "Với điện thoại, hãy bắt đầu bằng ứng dụng trợ lý chat. Chỉ thêm công cụ ảnh hoặc video khi công việc của bạn cần tới."
           },
           "laptop": {
             "drop": [],
-            "note": "Laptop thường: AI trên máy chỉ chạy bản nhỏ, chưa cần lúc đầu."
+            "note": "Với laptop thông thường, việc chạy AI tại máy có thể bị giới hạn bởi cấu hình. Bạn chưa cần bắt đầu bằng lựa chọn này."
           },
           "strong": {
             "add": [
               "local"
             ],
-            "note": "Máy mạnh: thử tải một AI về chạy ngay trên máy, dữ liệu không rời máy."
+            "note": "Máy có cấu hình phù hợp cho phép bạn thử AI chạy tại máy. Vẫn cần kiểm các kết nối và công cụ để biết dữ liệu có được gửi ra ngoài hay không."
           }
         },
         "budget": {
@@ -346,61 +358,66 @@
               "chat",
               "skill"
             ],
-            "note": "Chưa muốn trả tiền: dùng bản miễn phí của trợ lý chat trước, món này để sau."
+            "note": "Nếu chưa muốn trả phí, hãy dùng bản miễn phí của trợ lý chat trước. Nhóm công cụ này có thể cân nhắc sau khi nhu cầu rõ hơn."
           },
           "mid": {
-            "note": "Trả phí cho một công cụ bạn dùng nhiều nhất; tránh đăng ký tràn lan."
+            "note": "Ưu tiên công cụ phục vụ công việc bạn làm thường xuyên nhất, rồi đánh giá hiệu quả trước khi đăng ký thêm."
           },
           "invest": {
-            "note": "Đầu tư vào công cụ cho việc chính và vào thời gian học; theo dõi credit mỗi tháng."
+            "note": "Dành ngân sách cho công việc chính và thời gian học cách sử dụng. Với dịch vụ tính credit, hãy theo dõi mức dùng thực tế mỗi tháng."
           }
         }
       },
       "priceNote": {
-        "text": "Giá & tính năng thay đổi thường xuyên; luôn kiểm tra trang chính thức trước khi trả tiền.",
+        "text": "Giá, giới hạn sử dụng và tính năng có thể thay đổi. Hãy đọc trang chính thức của dịch vụ trước khi đăng ký trả phí.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       },
       "insight": {
-        "text": "Giỏ này xếp theo việc bạn làm, không theo tên đang nổi. Tên công cụ đổi theo tháng; loại việc thì ít đổi.",
+        "text": "Các nhóm được gợi ý cho bạn là: {tools}. Đây là gợi ý theo bốn câu trả lời, không phải khẳng định bạn cần mua tất cả. Hãy thử nhóm phục vụ công việc chính trước và đánh giá bằng kết quả thực tế.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "path": {
-      "label": "Lộ trình 30 ngày",
+      "label": "Khung thực hành bốn tuần",
       "art": "Đứng ở bậc hiên nhìn lên một dốc rêu ngược sáng: lối sỏi dẫn tới cổng vườn trên đường chân trời, mặt trời sắp mọc sau cổng, trăng mỏng còn ở góc trời. Dọc lối có bốn hốc trống, càng xa càng nhỏ; bốn viên đá tuần nằm trên sàn hiên, mỗi viên khắc một vật: chén trà, khung ảnh, cuộn giấy, hộp gỗ. Mỗi viên đứng trên viên trước; đặt đủ, mặt trời lên khỏi cổng và một tia nắng chạy dọc lối đánh thức từng viên.",
-      "prompt": "Kéo viên làm nền lên hốc thấp nhất (1/4)",
-      "next": "Kéo viên kế tiếp lên hốc thứ {n} ({n}/{total})",
-      "shorts": ["Giao việc rõ", "Làm trọn sản phẩm", "Ghi cách làm", "Làm app nhỏ"],
+      "prompt": "Kéo viên của tuần đầu vào hốc thấp nhất để bắt đầu xếp kế hoạch thực hành (1/4).",
+      "next": "Kéo viên của tuần tiếp theo vào hốc thứ {n} ({n}/{total}).",
+      "shorts": [
+        "Giao việc rõ",
+        "Làm trọn đầu ra",
+        "Ghi cách làm",
+        "Cải thiện một việc"
+      ],
       "keys": "Bấm phím 1 đến 4 để đặt viên của tuần 1 đến tuần 4",
       "stoneAria": "Tuần {n}: {label}",
-      "wrong": "Viên này cần viên “{prev}” nằm dưới làm nền.",
-      "wrongFirst": "Viên này là nền: đặt nó vào hốc thấp nhất.",
-      "done": "Lối đã sáng. Chạm cuộn giấy để lấy thẻ của từng tuần.",
+      "wrong": "Hãy hoàn thành bước “{prev}” trước, rồi đặt viên của tuần này.",
+      "wrongFirst": "Đây là bước bắt đầu. Hãy đặt viên này vào hốc thấp nhất.",
+      "done": "Bạn đã xếp đủ kế hoạch bốn tuần. Mở thẻ của từng tuần và chọn công việc thật để thực hành.",
       "steps": {
         "steps": [
           {
             "label": "Giao việc rõ, tự kiểm chứng",
-            "detail": "Mỗi ngày giao cho trợ lý chat một việc thật: nói rõ vai trò, bối cảnh, đầu ra; luôn kiểm chứng một chi tiết.",
-            "why": "Giao việc rõ và kiểm chứng là nền cho mọi công cụ khác."
+            "detail": "Mỗi ngày chọn một việc thật và mô tả mục tiêu, bối cảnh cùng dạng đầu ra cần nhận. Sau khi AI trả lời, đối chiếu ít nhất một chi tiết quan trọng với nguồn hoặc yêu cầu ban đầu.",
+            "why": "Giao việc rõ giúp AI hiểu nhiệm vụ; tự kiểm giúp bạn nhận ra lỗi thay vì mặc nhiên tin kết quả."
           },
           {
-            "label": "Làm trọn một sản phẩm (ảnh, video, bài đăng)",
-            "detail": "Làm trọn một sản phẩm: ảnh, video ngắn hay bài đăng. Từ brief, nháp nhiều phương án, chọn, chỉnh, tới kiểm quyền và gắn nhãn AI.",
-            "why": "Đi hết một vòng mới thấy chỗ AI giúp được và chỗ cần tay bạn."
+            "label": "Hoàn thành một đầu ra hữu ích",
+            "detail": "Chọn một bài đăng, ảnh, video, báo cáo ngắn hoặc tài liệu học. Làm từ yêu cầu tới bản hoàn thiện và kiểm thông tin, định dạng cùng quyền sử dụng nếu có.",
+            "why": "Hoàn thành cả quá trình giúp bạn thấy AI tiết kiệm công ở bước nào và bước nào vẫn cần bạn xử lý."
           },
           {
-            "label": "Ghi cách làm thành bản hướng dẫn cho AI (skill)",
-            "detail": "Chọn một việc bạn làm hằng tuần, ghi lại các bước từ một lần làm tốt, nhờ AI viết thành SKILL.md, chạy thử ba lần.",
-            "why": "Từ đây AI nhớ cách làm của bạn, bạn không phải dặn lại mỗi ngày."
+            "label": "Lưu cách làm để dùng lại",
+            "detail": "Chọn một việc lặp lại rồi ghi các bước, đầu vào, đầu ra và cách kiểm. Lưu thành prompt mẫu hoặc SKILL.md nếu công cụ hỗ trợ, sau đó thử với ba đầu vào mới.",
+            "why": "Bản hướng dẫn được lưu giúp bạn dùng lại có hệ thống, thay vì trông chờ AI tự nhớ cách làm từ cuộc trò chuyện trước."
           },
           {
-            "label": "Cùng AI làm một app nhỏ",
-            "detail": "Viết spec một trang cho một app hay game nhỏ, nhờ agent lập trình dựng từng phần, chạy thử, sửa từng lỗi.",
-            "why": "Bạn dùng lại mọi thứ đã học: mô tả rõ, chia nhỏ, kiểm chứng, lưu lại."
+            "label": "Cải thiện một việc thật",
+            "detail": "Chọn một bước còn tốn thời gian hoặc hay sai trong các tuần trước. Điều chỉnh cách giao việc, công cụ hoặc tiêu chí kiểm rồi so lại kết quả. Nếu phù hợp, thử làm một công cụ nhỏ phục vụ bước đó.",
+            "why": "Bạn dùng kinh nghiệm đã có để giải quyết một điểm vướng thực tế, đồng thời luyện lại cách mô tả, chia nhỏ, kiểm và lưu quy trình."
           }
         ],
         "takeaway": "t39-30days"
@@ -412,18 +429,18 @@
         "t39-week4"
       ],
       "insight": {
-        "text": "Mỗi tuần đứng trên tuần trước: giao việc rõ, làm trọn một sản phẩm, ghi lại cách làm, rồi tự làm công cụ.",
+        "text": "Kế hoạch đi từ giao việc rõ tới hoàn thành sản phẩm, lưu quy trình rồi cải thiện một công việc thật. Bạn có thể điều chỉnh tốc độ, nhưng nên giữ việc kiểm kết quả ở mọi giai đoạn.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "advice": {
-      "label": "Học cho bền",
+      "label": "Học cùng AI mà vẫn tự suy nghĩ",
       "art": "Máy quay nằm sát mặt rêu: một vũng nước mưa soi trời rạng đông, ba ngọn đèn đá đứng quanh, đèn gần bên trái, đèn bên phải, đèn xa bên kia vũng. Mỗi đèn soi một nêm sáng trên mặt nước. Một chiếc lá phong đỏ nổi giữa vũng với ba bóng mềm toả về ba phía. Kéo lá ghé đèn nào, đèn ấy sáng hơn, bóng ngắn lại và lời của đèn hiện ra. Nghe đủ ba đèn, thả lá vào giữa vũng: ba bóng dài bằng nhau.",
-      "prompt": "Kéo chiếc lá ghé từng ngọn đèn ({n}/{total})",
-      "drop": "Thả lá vào vòng giữa vũng",
-      "legend": "Mỗi ngọn đèn là một lời khuyên hay một nghiên cứu về cách học cùng AI. Chiếc lá là bạn.",
+      "prompt": "Kéo chiếc lá tới từng ngọn đèn để đọc lời khuyên và nghiên cứu về cách học cùng AI ({n}/{total}).",
+      "drop": "Sau khi đọc đủ ba đèn, thả chiếc lá vào vòng giữa hồ để kết thúc.",
+      "legend": "Mỗi ngọn đèn mở một lời khuyên hoặc kết quả nghiên cứu. Di chuyển chiếc lá giúp bạn lần lượt xem và so sánh các nội dung đó.",
       "lampAria": "Ngọn đèn {n}",
       "leafAria": "Chiếc lá là bạn: Enter để ghé ngọn đèn kế tiếp, nghe đủ ba đèn thì Enter để thả vào giữa vũng",
       "group": "Ba góc nhìn về cách học cùng AI",
@@ -431,7 +448,7 @@
       "perspectives": {
         "stones": [
           {
-            "who": "Ethan Mollick · giáo sư Wharton, 2023",
+            "who": "Thử để biết giới hạn · Ethan Mollick, giáo sư Wharton, 2023",
             "view": {
               "text": "Cứ đưa AI vào mọi phần công việc để tự thấy nó giỏi ở đâu, dở ở đâu; nhớ tôn trọng quy định, đạo đức và quyền riêng tư.",
               "asOf": "2026-10-15",
@@ -440,49 +457,49 @@
             }
           },
           {
-            "who": "Microsoft Research · khảo sát 319 người, 2025",
+            "who": "Niềm tin vào AI và việc tự kiểm · Microsoft Research, khảo sát 319 người, 2025",
             "view": {
-              "text": "Khảo sát 319 người đi làm: ai càng tin AI thì càng ít tự kiểm lại kết quả. Đây là điều họ tự kể, chưa chứng minh AI là nguyên nhân.",
+              "text": "Trong khảo sát 319 người đi làm, những người báo cáo tin AI nhiều hơn cũng báo cáo ít tự kiểm kết quả hơn. Dữ liệu do người tham gia tự kể cho thấy mối liên hệ, chưa chứng minh AI là nguyên nhân.",
               "asOf": "2026-10-15",
               "source": "t39-chi"
             }
           },
           {
-            "who": "MIT Media Lab · thí nghiệm 54 người, 2025",
+            "who": "Đo não khi viết bằng AI · MIT Media Lab, thí nghiệm 54 người, 2025",
             "view": {
-              "text": "Thí nghiệm 54 người: nhóm viết bài bằng ChatGPT có não hoạt động ít liên kết nhất (đo bằng điện não EEG). Nghiên cứu nhỏ, chưa được chuyên gia khác thẩm định.",
+              "text": "Thí nghiệm với 54 người ghi nhận nhóm viết bài bằng ChatGPT có mức kết nối hoạt động não thấp nhất theo phép đo EEG. Đây là nghiên cứu nhỏ, chưa được bình duyệt; kết quả không đủ để kết luận mọi cách dùng AI đều gây tác động như vậy.",
               "asOf": "2026-10-15",
               "source": "t39-mit"
             }
           }
         ],
         "common": {
-          "text": "Ba ngọn đèn cùng soi một ý: tự nghĩ trước, hỏi AI sau, rồi tự kiểm lại.",
+          "text": "Một cách thực hành là tự viết hướng giải quyết trước, dùng AI để bổ sung hoặc phản biện, rồi kiểm lại phần mình chấp nhận. Cách này giúp bạn nhận hỗ trợ mà vẫn chủ động suy nghĩ và đánh giá.",
           "asOf": "2026-10-15",
           "source": "editorial",
           "kind": "opinion"
         }
       },
       "detail": {
-        "text": "Dùng AI nhiều để học nhanh là tốt, miễn phần suy nghĩ và kiểm chứng vẫn là của bạn.",
+        "text": "Thử với một việc nhỏ: ghi bản nháp của bạn trước khi xem gợi ý AI, sau đó so hai bản và giải thích vì sao giữ hoặc sửa từng ý. Mục tiêu là hiểu thêm cách làm, không chỉ nhận được kết quả nhanh hơn.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"
       }
     },
     "enso": {
-      "label": "Ensō của bạn",
+      "label": "Nhìn lại những nội dung đã khám phá",
       "art": "Bình minh trên một khu vườn cát cào, nhìn từ sát mặt cát. Vẽ một vòng ensō bằng một nét theo đường chấm, nắng bừng lên và máy quay cẩu lên trên khu vườn: mỗi trạm Vườn Trăng bạn đã ghé trồi lên thành một hòn đá trong vòng, trạm chưa ghé là một hốc cát cào đang chờ. Ở miệng vòng là tờ giấy đếm số trạm đã đi.",
       "legend": "Ensō: vòng tròn thiền vẽ bằng một nét, cố ý để hở.",
-      "prompt": "Đặt ngón tay ở chấm son, vẽ một vòng theo đường chấm",
-      "more": "Vẽ tiếp từ đây",
+      "prompt": "Bắt đầu ở chấm đỏ và vẽ theo đường chấm để mở phần tổng kết các trạm đã ghé.",
+      "more": "Tiếp tục vẽ từ vị trí này.",
       "draw": "Vẽ ensō",
       "drawAria": "Vẽ vòng ensō tổng kết hành trình",
       "visited": "{n}/21 trạm Vườn Trăng đã ghé",
       "visitedAll": "{n}/39 trạm của cả hai khu vườn",
       "copied": "{n} thẻ mang về đã sao chép",
       "insight": {
-        "text": "Mỗi hòn đá là một trạm bạn đã đi. Hốc trống là trạm còn chờ bạn.",
+        "text": "Mỗi hòn đá đánh dấu một trạm bạn đã mở, không chứng minh bạn đã hiểu toàn bộ nội dung. Hãy chọn một điều có thể áp dụng vào công việc và dùng câu hỏi cuối để tự kiểm lại.",
         "asOf": "2026-10-15",
         "source": "editorial",
         "kind": "opinion"

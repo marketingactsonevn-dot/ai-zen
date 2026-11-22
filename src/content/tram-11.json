@@ -127,7 +127,7 @@
       "tabs": "Loại AI",
       "stones": "Các model trong nhóm {lane}",
       "stoneAria": "{model}, của {maker}, {status}",
-      "asOf": "Cập nhật đến 12/10/2026",
+      "asOf": "Đối chiếu ngày 21/11/2026",
       "rows": {
         "maker": "Hãng",
         "strengths": "Thế mạnh",
@@ -154,9 +154,10 @@
         "kind": "opinion"
       },
       "detail": {
-        "text": "Danh sách và thế mạnh ghi đến 12/10/2026; AI đổi theo tuần, nên kiểm tra lại trước khi chọn.",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Các model được nhóm theo đầu ra. Mở nguồn của từng thẻ để xem phiên bản, kênh truy cập và quyền sử dụng.",
+        "asOf": "2026-11-21",
+        "source": "editorial",
+        "kind": "illustration"
       },
       "lanes": [
         {
@@ -166,24 +167,19 @@
             {
               "company": "openai",
               "models": [
-                "GPT-6 Astra"
+                "GPT-6.2 Astra"
               ]
             },
             {
               "company": "anthropic",
               "models": [
-                "Claude Fable 5.1"
-              ],
-              "note": {
-                "text": "Bậc cao nhất của Claude",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              }
+                "Claude Fable 5.2"
+              ]
             },
             {
               "company": "google-deepmind",
               "models": [
-                "Gemini 3.8 Flash"
+                "Gemini 4 Neon"
               ]
             },
             {
@@ -201,7 +197,7 @@
             {
               "company": "meta",
               "models": [
-                "Muse Spark 1.1"
+                "Muse Spark 1.3"
               ]
             },
             {
@@ -213,25 +209,25 @@
             {
               "company": "alibaba",
               "models": [
-                "Qwen3.8-Max"
+                "Qwen4-Max"
               ]
             },
             {
               "company": "moonshot",
               "models": [
-                "Kimi K3"
+                "Kimi K3.1 Pro"
               ]
             },
             {
               "company": "zhipu",
               "models": [
-                "GLM-5.3"
+                "GLM-5.3-Flash"
               ]
             },
             {
               "company": "minimax",
               "models": [
-                "MiniMax M3"
+                "MiniMax M3.1 Flash"
               ]
             }
           ]
@@ -243,16 +239,16 @@
             {
               "company": "openai",
               "models": [
-                "GPT Image 2"
+                "GPT-Image-2.6 Sunburst"
               ]
             },
             {
               "company": "google-deepmind",
               "models": [
-                "Nano Banana 2",
+                "Nano Banana 2.1",
                 "Nano Banana Pro"
               ],
-              "name": "Nano Banana 2 / Pro"
+              "name": "Nano Banana 2.1 / Pro"
             },
             {
               "company": "midjourney",
@@ -263,19 +259,15 @@
             {
               "company": "black-forest-labs",
               "models": [
-                "Flux 2"
+                "FLUX 3 Image Klein"
               ],
-              "weights": {
-                "text": "Có bản mở",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              },
+              "name": "FLUX 3 Image Klein",
               "open": true
             },
             {
               "company": "bytedance",
               "models": [
-                "Seedream 5.0"
+                "Seedream 5.5"
               ]
             },
             {
@@ -287,7 +279,7 @@
             {
               "company": "microsoft",
               "models": [
-                "MAI-Image-2.5"
+                "MAI Image 2.7"
               ]
             },
             {
@@ -311,27 +303,22 @@
             {
               "company": "google-deepmind",
               "models": [
-                "Gemini Omni Flash"
+                "Gemini Omni 1.2 Flash"
               ]
             },
             {
               "company": "kuaishou",
               "models": [
-                "Kling 3.0",
-                "Kling 3.0 Turbo"
+                "Kling 4.0",
+                "Kling 4.0 Flash"
               ],
-              "name": "Kling 3.0 / Turbo"
+              "name": "Kling 4.0 / Flash"
             },
             {
               "company": "bytedance",
               "models": [
                 "Seedance 2.5"
-              ],
-              "access": {
-                "text": "Truy cập giới hạn",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              }
+              ]
             },
             {
               "company": "alibaba",
@@ -342,7 +329,7 @@
             {
               "company": "minimax",
               "models": [
-                "Hailuo 3.0 (H3)"
+                "MiniMax H3"
               ]
             },
             {
@@ -354,7 +341,7 @@
             {
               "company": "luma",
               "models": [
-                "Luma Ray3.14"
+                "Luma Ray3.2"
               ]
             },
             {
@@ -373,12 +360,7 @@
               "company": "openai",
               "models": [
                 "Sora"
-              ],
-              "access": {
-                "text": "Đã ngừng hoạt động: app từ 26/04/2026, API từ 24/09/2026",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              }
+              ]
             }
           ]
         },
@@ -389,57 +371,32 @@
             {
               "company": "meshy",
               "models": [
-                "Meshy 7"
-              ],
-              "access": {
-                "text": "Dùng online",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              }
+                "Meshy 7.1"
+              ]
             },
             {
               "company": "hyper3d",
               "models": [
                 "Rodin Gen-2.5"
-              ],
-              "access": {
-                "text": "Trả phí",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              }
+              ]
             },
             {
               "company": "tripo",
               "models": [
-                "Tripo P1.0 / H3.1"
+                "Tripo H3.1"
               ]
             },
             {
               "company": "tencent",
               "models": [
                 "Hunyuan 3D 3.1"
-              ],
-              "access": {
-                "text": "Chỉ có bản online",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              }
+              ]
             },
             {
               "company": "microsoft",
               "models": [
                 "TRELLIS.2"
-              ],
-              "access": {
-                "text": "Tải về, chạy trên máy của bạn",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              },
-              "weights": {
-                "text": "Mã nguồn mở, giấy phép MIT",
-                "asOf": "2026-10-12",
-                "source": "brief-2026-10-12"
-              }
+              ]
             },
             {
               "company": "tencent",
@@ -455,11 +412,20 @@
           "items": [
             {
               "company": "elevenlabs",
-              "models": []
+              "models": [
+                "Eleven v4",
+                "Eleven v4 Turbo"
+              ],
+              "name": "Eleven v4 / Turbo"
             },
             {
               "company": "suno",
-              "models": []
+              "models": [
+                "v6",
+                "v6-wild",
+                "v6-mini"
+              ],
+              "name": "Suno v6"
             }
           ]
         }

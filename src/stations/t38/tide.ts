@@ -1,6 +1,5 @@
 import './tide.css'
 import { fill, h, viDate } from '../../core/dom'
-import { L } from '../../core/content'
 import { createLoop } from '../../core/loop'
 import { onPrefs } from '../../core/prefs'
 import { sliced } from '../../core/chunk'
@@ -16,18 +15,21 @@ const N = MS.length // stops 0…N−1 milestones, N = the moon on the horizon (
 const f1 = (n: number) => n.toFixed(1)
 
 /**
- * Where the shadow's tip lies at each stop, along a bamboo rule marked evenly in hours (u = hours / 4, so 16 h is u = 4;
- * audit 38-2: a linear rule, so the leap from 2 h to 16 h shows): METR's 1 h, 2 h 17, ≥ 16 h (its 8.5–55 h interval
- * is the penumbra), then the moon on the horizon: the shadow runs on past the broken end of the rule. `peg` = leaves a
- * tag on the stake. The results with no length (IMO gold) are not on the rule: the detail tells them.
+ * Where the shadow's tip lies at each stop, along a bamboo rule marked evenly in expert hours (u = hours / 4, so 16 h is
+ * u = 4): METR's two measured marks, 1 h and 2 h 17 (`peg` = leaves a tag on the stake); then the limit of the measure
+ * (F10): the shadow fades out toward the 16 h stake, where METR says estimates stop being reliable, with no tag and no
+ * number; then the moon on the horizon: the shadow stays there and only the mist says the rest is unknown (no geometric
+ * run-on to a projected length). The results with no length (IMO gold) are not on the rule: the detail tells them.
  */
 const U = (hours: number) => hours / 4
 const STOPS = [
   { u: U(1), peg: true },
   { u: U(2.28), peg: true },
-  { u: U(16), peg: true, lo: U(8.5), hi: U(55) },
-  { u: 30 },
-] as { u: number; peg?: boolean; lo?: number; hi?: number }[]
+  { u: U(16) },
+  { u: U(16) },
+] as { u: number; peg?: boolean }[]
+/** past the last measured mark the shadow is drawn fading out: not a measured length */
+const U_MEASURED = STOPS[1].u
 /** the stakes that pin the rule down and get their hours written once the shadow reaches them (T.hours, same order) */
 const MARKS = [1, 2, 4, 8, 16].map(U)
 const U_MAX = U(18.4) // the length the rule is laid out for
@@ -252,7 +254,7 @@ export const tideScene: SceneDef = {
     const low = ctx.quality === 'low'
     const back = canvas('t38m-cv')
     const live = canvas('t38m-cv')
-    const valueText = (i: number) => (i < N ? fill(T.valueText, { date: viDate(MS[i].date), label: MS[i].label }) : L.horizon)
+    const valueText = (i: number) => (i < N ? fill(T.valueText, { date: viDate(MS[i].date), label: MS[i].label }) : T.horizonLabel)
     const moon = h('div', {
       class: 't38m-moon', role: 'slider', tabindex: '0', 'aria-label': T.slider,
       'aria-valuemin': '0', 'aria-valuemax': String(N), 'aria-valuenow': '0', 'aria-valuetext': valueText(0),
@@ -291,10 +293,9 @@ export const tideScene: SceneDef = {
       moon.setAttribute('aria-valuetext', valueText(i))
       if (i > reached && i === 2 && i < N) ctx.prompt(T.next) // past the third mark: on to the horizon
       reached = Math.max(reached, i)
-      root.classList.toggle('is-cmp', reached >= 2)
       root.classList.toggle('is-end', i === N)
       root.classList.toggle('is-moved', reached > 0)
-      tag.textContent = i < N ? viDate(MS[i].date) : L.today
+      tag.textContent = i < N ? viDate(MS[i].date) : T.horizonLabel
       if (i < N) {
         eyebrow.textContent = `${viDate(MS[i].date)} · ${MS[i].label}`
         factBox.replaceChildren(ctx.fact(MS[i].fact, 'p', 't38m-fact'))
@@ -444,7 +445,7 @@ export const tideScene: SceneDef = {
       g.beginPath()
       g.rect(0, R.hz + R.H * 0.02, R.W, R.H)
       g.clip()
-      // 03/2025 stays on the sand as a pale ghost once the moon has gone past 08/2025: the 16 × is two shadows side by side
+      // 03/2025 stays on the sand as a pale ghost once the moon has gone past 08/2025: the two measured marks side by side
       const ghost = clamp(shown * N - 1.2, 0, 1)
       if (ghost > 0) {
         shadow(tip(0), 0.7 * ghost, 1)
@@ -462,21 +463,12 @@ export const tideScene: SceneDef = {
         g.stroke()
         g.setLineDash([])
       }
-      // the shadow now; past the rule's end (today) it runs on out of the frame into the ground mist
-      const to = tip(Math.min(u, 40))
-      const [ux, uy, len] = shadow(to, 1, u > U_SLAT + 0.2 ? 0 : 0.6)
-      // at 03/2026 its tip blurs into the 8.5–55 h interval (the penumbra)
-      const s3 = STOPS[2]
-      const near3 = clamp(1 - Math.abs(shown * N - 2) * 1.6, 0, 1)
-      if (near3 > 0) {
-        const a = tip(s3.lo!), b = tip(Math.min(s3.hi!, U_MAX + 1.6))
-        const m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-        g.save()
-        g.translate(m[0], m[1])
-        g.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]))
-        glow(g, 0, 0, Math.hypot(b[0] - a[0], b[1] - a[1]) / 2, pw * 2.4, ink, 0.32 * k * near3, 0.5)
-        g.restore()
-      }
+      // the shadow now: dark up to the last measured mark; past it only a pale haze fading out toward the limit of the
+      // measure (F10: not a measured length)
+      const to = tip(u)
+      const beyond = u > U_MEASURED + 0.05
+      if (beyond) shadow(to, 0.35, 0)
+      const [ux, uy, len] = shadow(beyond ? tip(U_MEASURED) : to, 1, 0.6)
       g.restore()
       // the stakes at 1, 2, 4, 8, 16 h, driven in beside the rule, each throwing its own small shadow the same way as the
       // pole's; the shadow reaching one writes its hours beside it

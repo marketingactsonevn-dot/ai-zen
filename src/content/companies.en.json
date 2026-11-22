@@ -1,10 +1,11 @@
 {
-  "asOf": "2026-10-12",
+  "asOf": "2026-11-21",
   "regionPhilosophy": {
     "cn": {
-      "text": "Low cost, high efficiency, mostly open-weight (anyone can download and use them), so they spread fast worldwide.",
-      "asOf": "2026-10-12",
-      "source": "brief-2026-10-12"
+      "text": "Vendors use different licenses. Check the exact model version for weight downloads and commercial use.",
+      "asOf": "2026-11-21",
+      "source": "editorial",
+      "kind": "opinion"
     }
   },
   "companies": [
@@ -24,56 +25,82 @@
       ],
       "models": [
         {
-          "name": "GPT-6 Astra",
+          "name": "GPT-6.2 Astra",
           "kind": "text",
-          "date": "2026-09-03",
-          "note": "Most powerful model, context of about 1 million tokens",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
-        },
-        {
-          "name": "GPT-6 Sol",
-          "kind": "text",
-          "date": "2026-09-22",
-          "note": "Built for code and agents, cheaper",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
-        },
-        {
-          "name": "GPT-6 Luna",
-          "kind": "text",
-          "date": "2026-09-22",
-          "note": "Fast, economical",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
-        },
-        {
-          "name": "GPT-6.1 Sol",
-          "kind": "text",
-          "date": "2026-09-29",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
-        },
-        {
-          "name": "GPT Image 2",
-          "kind": "image",
+          "date": "2026-11-17",
           "strengths": {
-            "text": "Understands long, complex prompts, good text in images, editing through conversation.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Reasoning and multi-step professional work.",
+            "asOf": "2026-11-21",
+            "source": "catalog-openai0",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-openai0"
+        },
+        {
+          "name": "GPT-6.2 Sol",
+          "kind": "text",
+          "date": "2026-11-17",
+          "strengths": {
+            "text": "An efficient variant for everyday tasks and coding.",
+            "asOf": "2026-11-21",
+            "source": "catalog-openai0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-openai0"
+        },
+        {
+          "name": "GPT-6.1 Terra",
+          "kind": "text",
+          "date": "2026-10-26",
+          "strengths": {
+            "text": "Visual reasoning and computer use.",
+            "asOf": "2026-11-21",
+            "source": "catalog-openai-rel",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-openai-rel"
+        },
+        {
+          "name": "GPT-Image-2.6 Sunburst",
+          "kind": "image",
+          "date": "2026-11-04",
+          "strengths": {
+            "text": "API image generation and editing with a focus on quality.",
+            "asOf": "2026-11-21",
+            "source": "catalog-openai1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-openai1"
+        },
+        {
+          "name": "GPT-Image-2.6 Flare",
+          "kind": "image",
+          "date": "2026-11-04",
+          "strengths": {
+            "text": "A faster image model for iterative generation and editing.",
+            "asOf": "2026-11-21",
+            "source": "catalog-openai1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-openai1"
         },
         {
           "name": "Sora",
           "kind": "video",
           "status": "discontinued",
-          "note": "Shut down: app on Apr 26, 2026, API on Sep 24, 2026",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "The app and web service closed on April 26, 2026. The API closed on September 24.",
+            "asOf": "2026-11-21",
+            "source": "catalog-openai2",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-openai2"
         }
       ],
       "logo": {
@@ -95,34 +122,67 @@
       ],
       "models": [
         {
-          "name": "Claude Fable 5.1",
+          "name": "Claude Fable 5.2",
           "kind": "text",
-          "date": "2026-09-01",
-          "note": "Top tier; the Mythos line is only for vetted organizations",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "date": "2026-11-09",
+          "strengths": {
+            "text": "Available through Claude and the API channels named in the release.",
+            "asOf": "2026-11-21",
+            "source": "catalog-anthropic0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-anthropic0"
+        },
+        {
+          "name": "Claude Mythos 5.2",
+          "kind": "text",
+          "date": "2026-11-09",
+          "strengths": {
+            "text": "Offered through a restricted access program.",
+            "asOf": "2026-11-21",
+            "source": "catalog-anthropic0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-anthropic0"
         },
         {
           "name": "Claude Opus 5.5",
           "kind": "text",
-          "date": "2026-09-22",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "A Claude model family for demanding work.",
+            "asOf": "2026-11-21",
+            "source": "catalog-anthropic-small",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-anthropic-small"
         },
         {
           "name": "Claude Sonnet 5.5",
           "kind": "text",
           "date": "2026-09-28",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "Part of the Sonnet family in the Claude API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-anthropic-small",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-anthropic-small"
         },
         {
           "name": "Claude Haiku 5.5",
           "kind": "text",
-          "date": "2026-10-07",
-          "note": "Fast, cheapest",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "A Haiku-family option for latency-sensitive tasks.",
+            "asOf": "2026-11-21",
+            "source": "catalog-anthropic-small",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-anthropic-small"
         }
       ],
       "logo": {
@@ -146,84 +206,114 @@
       ],
       "models": [
         {
-          "name": "Gemini 4 Argon",
+          "name": "Gemini 4 Neon",
           "kind": "text",
-          "date": "2026-09-30",
-          "note": "Most powerful; for now open only to cybersecurity partners (the Fairwind program)",
-          "openWeights": false,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "date": "2026-11-18",
+          "strengths": {
+            "text": "A Gemini 4 model for questions, reasoning and tool use.",
+            "asOf": "2026-11-21",
+            "source": "catalog-google-deepmind0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-google-deepmind0"
         },
         {
-          "name": "Gemini 3.8 Flash",
+          "name": "Gemini 4 Carbon",
           "kind": "text",
-          "date": "2026-09-02",
-          "note": "The mainstream version",
-          "openWeights": false,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "Its model card was updated on November 10, 2026.",
+            "asOf": "2026-11-21",
+            "source": "catalog-cards",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-cards"
+        },
+        {
+          "name": "Gemini 4 Hydrogen",
+          "kind": "text",
+          "strengths": {
+            "text": "Its model card was updated on November 12, 2026.",
+            "asOf": "2026-11-21",
+            "source": "catalog-cards",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-cards"
+        },
+        {
+          "name": "Gemini 4 Argon",
+          "kind": "text",
+          "strengths": {
+            "text": "Google expanded access in October through eligible app and API plans.",
+            "asOf": "2026-11-21",
+            "source": "catalog-google-deepmind2",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-google-deepmind2"
         },
         {
           "name": "Gemma 4",
           "kind": "text",
-          "date": "2026-04-02",
-          "note": "Open weights",
           "openWeights": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "An open-weight family with variants for different hardware.",
+            "asOf": "2026-11-21",
+            "source": "catalog-gemma",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-gemma"
         },
         {
-          "name": "Nano Banana 2",
+          "name": "Nano Banana 2.1",
           "kind": "image",
-          "date": "2026-02-26",
-          "note": "Technical name: Gemini 3.1 Flash Image",
           "strengths": {
-            "text": "Image editing, keeps characters/products consistent, combines several reference images.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Accepts images and text for image generation and editing.",
+            "asOf": "2026-11-21",
+            "source": "catalog-banana",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-banana"
         },
         {
           "name": "Nano Banana Pro",
           "kind": "image",
-          "note": "Technical name: Gemini 3 Pro Image",
           "strengths": {
-            "text": "Image editing, keeps characters/products consistent, combines several reference images.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Image generation and editing with composition and detail controls.",
+            "asOf": "2026-11-21",
+            "source": "catalog-nano-pro",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-nano-pro"
         },
         {
           "name": "Veo 3.1",
           "kind": "video",
           "strengths": {
-            "text": "Realistic, with sound, easy to access.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Generates video with sound.",
+            "asOf": "2026-11-21",
+            "source": "catalog-veo",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-veo"
         },
         {
-          "name": "Gemini Omni Flash",
+          "name": "Gemini Omni 1.2 Flash",
           "kind": "video",
-          "date": "2026-06-30",
-          "verify": true,
           "strengths": {
-            "text": "Edit video by chatting.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Instruction-based video generation and editing, with clips up to 15 seconds.",
+            "asOf": "2026-11-21",
+            "source": "catalog-google-deepmind1",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-google-deepmind1"
         }
       ],
       "logo": {
@@ -249,39 +339,50 @@
         {
           "name": "Grok 4.7",
           "kind": "text",
-          "date": "2026-09-21",
-          "note": "Most powerful right now",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
-        },
-        {
-          "name": "Grok 4.6",
-          "kind": "text",
-          "date": "2026-08-12",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
-        },
-        {
-          "name": "Grok 5",
-          "kind": "text",
-          "status": "unreleased",
-          "note": "Not yet released",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "A Grok model available through the API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-xai0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-xai0"
         },
         {
           "name": "Grok Imagine Image 2.0",
           "kind": "image",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "Image generation and reference-based editing.",
+            "asOf": "2026-11-21",
+            "source": "catalog-xai0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-xai0"
         },
         {
           "name": "Grok Imagine Video 1.5",
           "kind": "video",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "Video generation through the Imagine API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-xai1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-xai1"
+        },
+        {
+          "name": "Grok Imagine Video 1.5 Lite",
+          "kind": "video",
+          "strengths": {
+            "text": "The Lite variant for video generation.",
+            "asOf": "2026-11-21",
+            "source": "catalog-xai0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-xai0"
         }
       ],
       "logo": {}
@@ -308,32 +409,68 @@
       ],
       "models": [
         {
-          "name": "Muse Spark",
+          "name": "Muse Spark 1.3",
           "kind": "text",
-          "date": "2026-04",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "date": "2026-09-02",
+          "strengths": {
+            "text": "Coding and agent tasks through Muse Code and the Meta Model API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-meta0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-meta0"
         },
         {
-          "name": "Muse Spark 1.1",
+          "name": "Muse Wonder",
           "kind": "text",
-          "date": "2026-07-09",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "date": "2026-10-12",
+          "strengths": {
+            "text": "Muse family for personal and professional agents.",
+            "asOf": "2026-11-21",
+            "source": "catalog-meta1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-meta1"
+        },
+        {
+          "name": "Muse Wonder Full",
+          "kind": "text",
+          "date": "2026-10-12",
+          "strengths": {
+            "text": "The Full variant of the Muse Wonder family.",
+            "asOf": "2026-11-21",
+            "source": "catalog-meta1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-meta1"
         },
         {
           "name": "Muse Image",
           "kind": "image",
-          "date": "2026-07",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "date": "2026-07-07",
+          "strengths": {
+            "text": "Creates and edits images in supported Meta products.",
+            "asOf": "2026-11-21",
+            "source": "catalog-meta2",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-meta2"
         },
         {
           "name": "Muse Video",
           "kind": "video",
-          "date": "2026-07",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "Meta previewed the model in its July 7, 2026 announcement.",
+            "asOf": "2026-11-21",
+            "source": "catalog-meta2",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-meta2"
         }
       ],
       "logo": {
@@ -348,30 +485,72 @@
       "weights": "unknown",
       "categories": [
         "image",
-        "3d"
+        "3d",
+        "text"
       ],
       "models": [
         {
-          "name": "MAI-Image-2.5",
+          "name": "MAI Image 2.7",
           "kind": "image",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "date": "2026-11-17",
+          "strengths": {
+            "text": "Image generation and editing in public preview on Microsoft Foundry.",
+            "asOf": "2026-11-21",
+            "source": "catalog-microsoft0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-microsoft0"
+        },
+        {
+          "name": "MAI Image 2.7 Flash",
+          "kind": "image",
+          "date": "2026-11-17",
+          "strengths": {
+            "text": "The Flash variant of the 2.7 image family on Foundry.",
+            "asOf": "2026-11-21",
+            "source": "catalog-microsoft0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-microsoft0"
+        },
+        {
+          "name": "MAI Code 2",
+          "kind": "text",
+          "strengths": {
+            "text": "A software engineering model for work in code repositories.",
+            "asOf": "2026-11-21",
+            "source": "catalog-microsoft1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-microsoft1"
+        },
+        {
+          "name": "MAI Code 2 Flash",
+          "kind": "text",
+          "strengths": {
+            "text": "A variant for coding tasks that need quicker responses.",
+            "asOf": "2026-11-21",
+            "source": "catalog-microsoft1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-microsoft1"
         },
         {
           "name": "TRELLIS.2",
           "kind": "3d",
-          "date": "2025-12",
-          "note": "Open source, MIT license",
           "openWeights": true,
           "strengths": {
-            "text": "Open; download it and run it on your own machine.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Image-to-3D generation with weights published by Microsoft.",
+            "asOf": "2026-11-21",
+            "source": "catalog-trellis",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-trellis"
         }
       ],
       "logo": {}
@@ -389,18 +568,27 @@
         {
           "name": "DeepSeek V4 Pro",
           "kind": "text",
-          "date": "2026-08-13",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "The Pro line in the DeepSeek V4 family.",
+            "asOf": "2026-11-21",
+            "source": "catalog-deepseek0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-deepseek0"
         },
         {
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek-V4.1-Flash-1017",
           "kind": "text",
-          "date": "2026-09-10",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "date": "2026-10-17",
+          "strengths": {
+            "text": "An update to V4.1 Flash, served under the deepseek-flash API name.",
+            "asOf": "2026-11-21",
+            "source": "catalog-deepseek0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-deepseek0"
         }
       ],
       "logo": {
@@ -412,34 +600,48 @@
       "name": "Alibaba",
       "country": "cn",
       "philosophy": null,
-      "weights": "unknown",
+      "weights": "mixed",
       "categories": [
         "text",
         "video"
       ],
       "models": [
         {
-          "name": "Qwen3.8-Max",
+          "name": "Qwen4-Max",
           "kind": "text",
-          "date": "2026-09-02",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "Supported in Alibaba Cloud Token Plan from November 16, 2026.",
+            "asOf": "2026-11-21",
+            "source": "catalog-alibaba0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-alibaba0"
         },
         {
           "name": "Wan 3.0",
           "kind": "video",
-          "date": "2026-08-24",
-          "verify": true,
+          "strengths": {
+            "text": "Model Studio offers multimodal reference, audio and video editing.",
+            "asOf": "2026-11-21",
+            "source": "catalog-alibaba1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-alibaba1"
+        },
+        {
+          "name": "Wan2.2-T2V-A14B",
+          "kind": "video",
           "openWeights": true,
           "strengths": {
-            "text": "Open weights, with sound.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Text-to-video checkpoint distributed by Wan-AI.",
+            "asOf": "2026-11-21",
+            "source": "catalog-wan22",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-wan22"
         }
       ],
       "logo": {
@@ -457,12 +659,28 @@
       ],
       "models": [
         {
-          "name": "Kimi K3",
+          "name": "Kimi K3.1 Pro",
           "kind": "text",
-          "date": "2026-07-16",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "A coding model offered in Kimi Code.",
+            "asOf": "2026-11-21",
+            "source": "catalog-moonshot0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-moonshot0"
+        },
+        {
+          "name": "Kimi K3.1 Highspeed",
+          "kind": "text",
+          "strengths": {
+            "text": "The high-speed variant in Kimi Code.",
+            "asOf": "2026-11-21",
+            "source": "catalog-moonshot0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-moonshot0"
         }
       ],
       "logo": {
@@ -480,12 +698,17 @@
       ],
       "models": [
         {
-          "name": "GLM-5.3",
+          "name": "GLM-5.3-Flash",
           "kind": "text",
-          "date": "2026-08-18",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "openWeights": true,
+          "strengths": {
+            "text": "A multimodal model with published weights and a model card.",
+            "asOf": "2026-11-21",
+            "source": "catalog-glm",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-glm"
         }
       ],
       "logo": {
@@ -497,33 +720,53 @@
       "name": "MiniMax",
       "country": "cn",
       "philosophy": null,
-      "weights": "unknown",
+      "weights": "mixed",
       "categories": [
         "text",
-        "video"
+        "video",
+        "image"
       ],
       "models": [
         {
-          "name": "MiniMax M3",
+          "name": "MiniMax M3.1 Flash",
           "kind": "text",
-          "date": "2026-06-01",
-          "verify": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "date": "2026-10-19",
+          "strengths": {
+            "text": "Coding and tasks involving tools.",
+            "asOf": "2026-11-21",
+            "source": "catalog-minimax0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-minimax0"
         },
         {
-          "name": "Hailuo 3.0 (H3)",
-          "kind": "video",
-          "date": "2026-07-31",
-          "verify": true,
+          "name": "MiniMax H3-Image",
+          "kind": "image",
+          "date": "2026-11-11",
+          "openWeights": true,
           "strengths": {
-            "text": "2K video, human motion.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Image generation and reference-based image editing.",
+            "asOf": "2026-11-21",
+            "source": "catalog-minimax1",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-minimax1"
+        },
+        {
+          "name": "MiniMax H3",
+          "kind": "video",
+          "date": "2026-08-03",
+          "openWeights": true,
+          "strengths": {
+            "text": "Video checkpoints are available under the MiniMax community license.",
+            "asOf": "2026-11-21",
+            "source": "catalog-h3",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-h3"
         }
       ],
       "logo": {
@@ -542,31 +785,41 @@
       ],
       "models": [
         {
-          "name": "Seedream 5.0",
+          "name": "Seedream 5.5",
           "kind": "image",
+          "date": "2026-11-09",
           "strengths": {
-            "text": "High quality, competitive cost.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Image generation and iterative instruction-based editing.",
+            "asOf": "2026-11-21",
+            "source": "catalog-bytedance0",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-bytedance0"
         },
         {
           "name": "Seedance 2.5",
           "kind": "video",
-          "date": "2026-07-31",
-          "verify": true,
-          "note": "Limited access",
           "strengths": {
-            "text": "Up to 30-second 4K video, works with several reference images.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "A ByteDance video model listed in the Runway API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-bytedance1",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-bytedance1"
+        },
+        {
+          "name": "Seedance 2.5 Flash",
+          "kind": "video",
+          "strengths": {
+            "text": "The Flash variant listed in the Runway API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-bytedance1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-bytedance1"
         }
       ],
       "logo": {
@@ -584,32 +837,29 @@
       ],
       "models": [
         {
-          "name": "Kling 3.0",
+          "name": "Kling 4.0",
           "kind": "video",
-          "date": "2026-02-05",
-          "verify": true,
+          "date": "2026-10-17",
           "strengths": {
-            "text": "Good human motion, fair price.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Kling AI’s 4.0 video generation family.",
+            "asOf": "2026-11-21",
+            "source": "catalog-kuaishou0",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-kuaishou0"
         },
         {
-          "name": "Kling 3.0 Turbo",
+          "name": "Kling 4.0 Flash",
           "kind": "video",
-          "date": "2026-06-17",
-          "verify": true,
           "strengths": {
-            "text": "Good human motion, fair price.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "The Flash variant listed in the Runway API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-kuaishou1",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-kuaishou1"
         }
       ],
       "logo": {
@@ -629,21 +879,27 @@
         {
           "name": "Hunyuan 3D 3.1",
           "kind": "3d",
-          "date": "2026-01-28",
-          "verify": true,
-          "note": "Online only",
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "3D generation in Tencent Cloud’s Hunyuan To 3D Pro API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-tencent0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-tencent0"
         },
         {
           "name": "Pixal3D",
           "kind": "3d",
-          "date": "2026-05",
-          "verify": true,
-          "note": "From Tencent ARC; open source, MIT license",
           "openWeights": true,
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "strengths": {
+            "text": "Image-to-3D model. Check the project's terms for allowed uses.",
+            "asOf": "2026-11-21",
+            "source": "catalog-tencent1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-tencent1"
         }
       ],
       "logo": {}
@@ -661,15 +917,14 @@
         {
           "name": "Midjourney V8.2",
           "kind": "image",
-          "note": "Default version since Jul 24, 2026",
           "strengths": {
-            "text": "Aesthetics, art direction (the overall visual look), moodboards.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "The default since July 24, 2026, according to the version guide.",
+            "asOf": "2026-11-21",
+            "source": "catalog-midjourney0",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-midjourney0"
         }
       ],
       "logo": {}
@@ -681,21 +936,58 @@
       "philosophy": null,
       "weights": "mixed",
       "categories": [
-        "image"
+        "image",
+        "video"
       ],
       "models": [
         {
-          "name": "Flux 2",
+          "name": "FLUX 3 Image",
           "kind": "image",
-          "note": "Pro, Max and Flex versions",
           "strengths": {
-            "text": "Good control, fits professional workflows; has an open version.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Composition control, image generation and editing.",
+            "asOf": "2026-11-21",
+            "source": "catalog-black-forest-labs0",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-black-forest-labs0"
+        },
+        {
+          "name": "FLUX 3 Image Klein",
+          "kind": "image",
+          "openWeights": true,
+          "strengths": {
+            "text": "The open-weight image variant of the FLUX 3 family.",
+            "asOf": "2026-11-21",
+            "source": "catalog-black-forest-labs0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-black-forest-labs0"
+        },
+        {
+          "name": "FLUX 3 Video",
+          "kind": "video",
+          "strengths": {
+            "text": "Video generation with native audio.",
+            "asOf": "2026-11-21",
+            "source": "catalog-black-forest-labs0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-black-forest-labs0"
+        },
+        {
+          "name": "FLUX 3 Max",
+          "kind": "video",
+          "strengths": {
+            "text": "A video variant listed in the BFL API catalog.",
+            "asOf": "2026-11-21",
+            "source": "catalog-black-forest-labs0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-black-forest-labs0"
         }
       ],
       "logo": {}
@@ -714,13 +1006,25 @@
           "name": "Runway Gen-4.5",
           "kind": "video",
           "strengths": {
-            "text": "Camera control, fits professional workflows.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Text-to-video and image-to-video generation.",
+            "asOf": "2026-11-21",
+            "source": "catalog-runway0",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-runway0"
+        },
+        {
+          "name": "Aleph 2.0",
+          "kind": "video",
+          "strengths": {
+            "text": "Edits existing video footage.",
+            "asOf": "2026-11-21",
+            "source": "catalog-runway0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-runway0"
         }
       ],
       "logo": {}
@@ -736,16 +1040,17 @@
       ],
       "models": [
         {
-          "name": "Luma Ray3.14",
+          "name": "Luma Ray3.2",
           "kind": "video",
+          "date": "2026-06-09",
           "strengths": {
-            "text": "Cinematic mood, strong at image-to-video (turning a still image into video).",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "A Luma video model for control and editing of shots.",
+            "asOf": "2026-11-21",
+            "source": "catalog-luma0",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-luma0"
         }
       ],
       "logo": {}
@@ -761,17 +1066,16 @@
       ],
       "models": [
         {
-          "name": "Meshy 7",
+          "name": "Meshy 7.1",
           "kind": "3d",
-          "date": "2026-08-12",
           "strengths": {
-            "text": "Works online, beautiful textures (surface materials).",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Generates 3D geometry. Texture generation has a separate model choice.",
+            "asOf": "2026-11-21",
+            "source": "catalog-meshy1",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-meshy1"
         }
       ],
       "logo": {}
@@ -789,15 +1093,14 @@
         {
           "name": "Rodin Gen-2.5",
           "kind": "3d",
-          "date": "2026-05-26",
           "strengths": {
-            "text": "High quality, paid.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "Generates 3D assets through the Rodin API.",
+            "asOf": "2026-11-21",
+            "source": "catalog-hyper3d1",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-hyper3d1"
         }
       ],
       "logo": {}
@@ -813,17 +1116,28 @@
       ],
       "models": [
         {
-          "name": "Tripo P1.0 / H3.1",
+          "name": "Tripo H3.1",
           "kind": "3d",
-          "date": "2026-03-09",
           "strengths": {
-            "text": "Fast.",
-            "asOf": "2026-10-12",
-            "source": "brief-2026-10-12",
-            "kind": "opinion"
+            "text": "H series for detailed geometry.",
+            "asOf": "2026-11-21",
+            "source": "catalog-tripo0",
+            "kind": "fact"
           },
-          "asOf": "2026-10-12",
-          "source": "brief-2026-10-12"
+          "asOf": "2026-11-21",
+          "source": "catalog-tripo0"
+        },
+        {
+          "name": "Tripo P2",
+          "kind": "3d",
+          "strengths": {
+            "text": "P series for quad meshes in game pipelines.",
+            "asOf": "2026-11-21",
+            "source": "catalog-tripo0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-tripo0"
         }
       ],
       "logo": {}
@@ -834,15 +1148,53 @@
       "country": null,
       "philosophy": null,
       "focus": {
-        "text": "AI-generated voices.",
-        "asOf": "2026-10-12",
-        "source": "brief-2026-10-12"
+        "text": "Eleven v4 is a speech synthesis family. Eleven Music is a separate music family.",
+        "asOf": "2026-11-21",
+        "source": "catalog-elevenlabs0",
+        "kind": "fact"
       },
       "weights": "unknown",
       "categories": [
         "audio"
       ],
-      "models": [],
+      "models": [
+        {
+          "name": "Eleven v4",
+          "kind": "audio",
+          "strengths": {
+            "text": "Expressive text-to-speech.",
+            "asOf": "2026-11-21",
+            "source": "catalog-elevenlabs0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-elevenlabs0"
+        },
+        {
+          "name": "Eleven v4 Turbo",
+          "kind": "audio",
+          "strengths": {
+            "text": "Low-latency text-to-speech.",
+            "asOf": "2026-11-21",
+            "source": "catalog-elevenlabs0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-elevenlabs0"
+        },
+        {
+          "name": "Music v2.5",
+          "kind": "audio",
+          "strengths": {
+            "text": "Generates music from descriptions in Eleven Music.",
+            "asOf": "2026-11-21",
+            "source": "catalog-elevenlabs1",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-elevenlabs1"
+        }
+      ],
       "logo": {
         "simpleIcons": "elevenlabs"
       }
@@ -861,7 +1213,44 @@
       "categories": [
         "audio"
       ],
-      "models": [],
+      "models": [
+        {
+          "name": "v6",
+          "kind": "audio",
+          "strengths": {
+            "text": "Song generation for Pro and Premier subscribers per the v6 guide.",
+            "asOf": "2026-11-21",
+            "source": "catalog-suno0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-suno0"
+        },
+        {
+          "name": "v6-wild",
+          "kind": "audio",
+          "strengths": {
+            "text": "An experimental variant for Pro and Premier subscribers.",
+            "asOf": "2026-11-21",
+            "source": "catalog-suno0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-suno0"
+        },
+        {
+          "name": "v6-mini",
+          "kind": "audio",
+          "strengths": {
+            "text": "A lighter variant available on all plans per the v6 guide.",
+            "asOf": "2026-11-21",
+            "source": "catalog-suno0",
+            "kind": "fact"
+          },
+          "asOf": "2026-11-21",
+          "source": "catalog-suno0"
+        }
+      ],
       "logo": {
         "simpleIcons": "suno"
       }
