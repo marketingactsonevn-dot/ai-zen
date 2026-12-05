@@ -16,10 +16,6 @@
 .t31f4-svg {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
   /* the painting melts into the paper at the sides and the foot: no box edge */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 96%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 96%, transparent);
-  mask-composite: intersect;
 }
 .t31f4-basin .p2-stone-rim { opacity: 0.5; }
 .t31f4-tuft { opacity: 0.35; }

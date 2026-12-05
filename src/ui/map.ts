@@ -4,13 +4,15 @@ import { ALL_STATIONS, L, PARTS, SITE, displayNo, gardensOfPart, stationsOfPart 
 import type { StationMeta } from '../core/content'
 import { STATIONS } from '../stations/registry'
 import { progress } from '../core/progress'
-import { cssVar, onPrefs, prefs } from '../core/prefs'
+import { cssVar, onMotionPreference, onPrefs, prefs } from '../core/prefs'
 import { gsap } from '../core/anim'
 import { createLoop } from '../core/loop'
-import { lightNet, prefetchStation, prefetchThree, whenIdle } from './prefetch'
+import { chime } from '../core/sound'
+import { prefetchStation, whenIdle } from './prefetch'
 import { icon } from './icons'
-import { bridgeLink } from './moon-garden'
+import { bridgeLink, crossBridge } from './moon-garden'
 import { gardenScenery, touchedGround } from './garden-scenery'
+import { computeIntroLayout, createIntroMotes, isInIntroSand, paintIntroBackdrop, paintIntroGarden, paintIntroLiveAccents, type IntroLayout } from './intro-art'
 import './map-page.css'
 
 type Point = { x: number; y: number }
@@ -34,11 +36,18 @@ function trailMarker(moon: boolean) {
     ? 'M11 17q13 3 28 0M21 33h8m-6 6h5M17 43h16M25 10v2'
     : 'M18 13l10-5m5 1l-3 4-1 24m3-5l2-9m-15 2l1 11m1 6l8-1'
   return s('svg', { class: 'walk-marker', viewBox: '0 0 50 50', 'aria-hidden': 'true' },
+    s('ellipse', { class: 'walk-marker-ring', cx: 25, cy: 44, rx: 21, ry: 4.6 }),
     s('ellipse', { class: 'walk-marker-shadow', cx: 25, cy: 44, rx: 19, ry: 3 }),
     s('path', { class: 'walk-marker-body', d: body }),
+    s('path', { class: 'walk-marker-facet', d: moon
+      ? 'M25 13Q33 17 42 17L40 20L27 19ZM28 20H33V31L28 33ZM27 35l2 5 7 2-9 1Z'
+      : 'M30 9L33 7L36 15L34 41L27 43L29 27L27 22Z' }),
+    s('path', { class: 'walk-marker-glint', d: moon
+      ? 'M10 17Q20 15 24 11M16 42l7-2M19 31l5 2'
+      : 'M16 17l2-5 10-5M18 33l1 6m1 3 5-1' }),
     s('path', { class: 'walk-marker-cut', d: etching }),
     s('path', { class: 'walk-marker-light', d: moon ? 'M20 21h10v9H20Z' : 'M21 19l5-2-.7 6-4.8 2z' }),
-    s('path', { class: 'walk-marker-cut', d: moon ? 'M25 21v9' : 'M22 23l3-4' }))
+    s('path', { class: 'walk-marker-cut', d: moon ? 'M25 21v9m-5-5h10' : 'M22 23l3-4' }))
 }
 
 function trailSign() {
@@ -57,16 +66,29 @@ function gardenGesture(terrain: 'sky' | 'sand' | 'water', moon: boolean, x: numb
       s('path', { class: 'walk-koi-patch', d: 'M54 7q-6 4-3 11l7-1q4-7-4-10ZM34 10q-4 5-1 9l7-1q-3-3 1-8Z' }),
       s('path', { class: 'walk-koi-fin', d: 'M46 8q-2 5-1 10m-26-2q9-6 18-5' }),
       s('circle', { cx: 58, cy: 11, r: 1.1, class: 'walk-koi-eye' }))
-    trail.append(carp, h('i', { class: 'walk-water-ring' }), h('i', { class: 'walk-water-ring second' }))
+    trail.append(carp, h('i', { class: 'walk-water-ring' }), h('i', { class: 'walk-water-ring second' }), h('i', { class: 'walk-water-ring third' }))
   } else if (terrain === 'sand') {
-    trail.append(s('svg', { class: 'walk-sand-arc', viewBox: '0 0 100 38' },
-      ...[9,14,19,24].map(dy => s('path', { d: `M4 ${dy+9}Q48 ${dy-10} 96 ${dy+3}` }))))
+    trail.append(
+      s('svg', { class: 'walk-sand-arc', viewBox: '0 0 112 44' },
+        ...[7, 13, 19, 25, 31].map(dy => s('path', { d: `M4 ${dy + 9}Q54 ${dy - 11} 108 ${dy + 4}` }))),
+      h('i', { class: 'walk-sand-ring' }),
+    )
+  } else if (moon) {
+    // Cluster of luminous moonlit firefly glints drifting skyward
+    trail.append(s('svg', { class: 'walk-air', viewBox: '0 0 78 48' },
+      s('circle', { cx: 24, cy: 30, r: 2.3 }),
+      s('circle', { cx: 42, cy: 18, r: 1.8, opacity: '.86' }),
+      s('circle', { cx: 14, cy: 16, r: 1.3, opacity: '.72' }),
+      s('circle', { cx: 56, cy: 26, r: 1.5, opacity: '.78' }),
+      s('path', { d: 'M32 23l1.6-4.2L35.2 23l4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6Z', opacity: '.92' })))
   } else {
-    const silhouette = moon ? 'M-2 0L0-3L2 0L0 3Z' : 'M-11 1Q-6-3-1 0Q3-7 10-7Q4-3 1 3Q-4 1-11 1Z'
-    trail.append(s('svg', { class: 'walk-air', viewBox: '0 0 66 40' },
-      s('path', { d: silhouette, transform: 'translate(25,24)' }),
-      s('path', { d: silhouette, transform: 'translate(44,14) scale(.72)' }),
-      s('path', { d: silhouette, transform: 'translate(13,13) scale(.48)' })))
+    // Graceful swallows & a vermilion blossom petal lifting across the Day sky
+    const bird = 'M-11 1Q-6-3-1 0Q3-7 10-7Q4-3 1 3Q-4 1-11 1Z'
+    trail.append(s('svg', { class: 'walk-air', viewBox: '0 0 74 44' },
+      s('path', { d: bird, transform: 'translate(26,26)' }),
+      s('path', { d: bird, transform: 'translate(48,15) scale(.72)' }),
+      s('path', { d: bird, transform: 'translate(14,14) scale(.48)' }),
+      s('ellipse', { class: 'walk-air-petal', cx: 36, cy: 32, rx: 3.1, ry: 1.6, transform: 'rotate(-24 36 32)' })))
   }
   trail.onanimationend = event => { if (event.target === trail) trail.remove() }
   return trail
@@ -92,9 +114,15 @@ export function renderMap(root: HTMLElement, { part, withIntro, fromRegion }: { 
   const footer = h('footer', { class: 'walk-footer' })
   const regionNav = h('nav', { class: 'walk-regions', 'aria-label': mapCopy.itinerary })
   const navigation = regions.map((region, n) => {
-    const b = h('button', { class: 'walk-region', type: 'button', 'data-region': region.id,
+    const done = region.stations.filter(st => progress.isPassed(st.id)).length
+    const seen = region.stations.filter(st => progress.isVisited(st.id)).length
+    const regState = done === region.stations.length ? 'done' : seen > 0 ? 'part' : 'new'
+    const b = h('button', { class: 'walk-region', type: 'button', 'data-region': region.id, 'data-state': regState,
       'aria-label': `${fill(L.gardenOf, { n: region.id })} · ${region.name}` },
-      h('span', { class: 'walk-region-no', 'aria-hidden': 'true' }, String(n + 1).padStart(2, '0')), h('span', { class: 'walk-region-name' }, region.name))
+      h('span', { class: 'walk-region-no', 'aria-hidden': 'true' },
+        String(n + 1).padStart(2, '0'),
+        h('i', { class: 'walk-region-dot', 'aria-hidden': 'true' })),
+      h('span', { class: 'walk-region-name' }, region.name))
     b.addEventListener('click', () => {
       drawRegion(n)
       if (garden.scrollTop) { garden.scrollTop = 0; place.focus({ preventScroll: true }) }
@@ -172,10 +200,15 @@ export function renderMap(root: HTMLElement, { part, withIntro, fromRegion }: { 
       h('strong', null, st.title))
     const info = h('button', { class: 'walk-info', type: 'button', 'aria-label': fill(mapCopy.details, { title: st.title }),
       'aria-controls': tip.id, 'aria-expanded': 'false' }, h('span', { 'aria-hidden': 'true' }, 'i'))
-    const group = h('div', { class: 'walk-waypoint', 'data-next': st.id === next.id }, anchor, info)
+    const group = h('div', {
+      class: 'walk-waypoint',
+      'data-next': st.id === next.id,
+      'data-passed': passed,
+      'data-visited': seen && !passed,
+    }, anchor, info)
     anchor.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(anchor, st) })
     anchor.addEventListener('focus', () => { if (anchor.matches(':focus-visible')) showTip(anchor, st) })
-    for (const type of ['pointerenter', 'focus']) anchor.addEventListener(type, () => { if (!lightNet()) prefetchStation(st.id) })
+    for (const type of ['pointerenter', 'focus']) anchor.addEventListener(type, () => prefetchStation(st.id))
     group.addEventListener('pointerleave', () => { if (!locked && tipAnchor === anchor) hideTip() })
     group.addEventListener('focusout', e => { if (!group.contains(e.relatedTarget as Node | null)) hideTip() })
     info.addEventListener('click', () => showTip(info, st, true))
@@ -259,6 +292,15 @@ export function renderMap(root: HTMLElement, { part, withIntro, fromRegion }: { 
     }
   }
 
+  const offMotion = onMotionPreference(() => {
+    if (!prefs.reduced) return
+    entrance?.cancel()
+    disposeLayer(departing)
+    departing = null
+    footprints.replaceChildren()
+    canvas.querySelectorAll('.walk-touch').forEach(effect => effect.remove())
+  })
+
   function walkIntoView(direction: number) {
     footprints.replaceChildren()
     if (!direction || prefs.reduced) return
@@ -327,13 +369,14 @@ export function renderMap(root: HTMLElement, { part, withIntro, fromRegion }: { 
     const gestures = canvas.querySelectorAll('.walk-touch')
     if (gestures.length >= 3) gestures[0].remove()
     canvas.append(gardenGesture(terrain, part === 2, x, y))
+    if (prefs.sound) chime('soft')
   })
   const escape = (e: KeyboardEvent) => { if(e.key==='Escape') hideTip() }
   garden.addEventListener('keydown', escape)
   garden.addEventListener('scroll', positionTip, { passive: true })
   const observer = new ResizeObserver(layout)
   for (const el of [canvas, heading, footer]) observer.observe(el)
-  const cancelIdle = whenIdle(() => { if (!lightNet()) { prefetchStation(next.id); prefetchThree() } })
+  const cancelIdle = whenIdle(() => prefetchStation(next.id))
   let closeIntro: (() => void) | undefined
   const ctx = gsap.context(() => {
     if (withIntro) {
@@ -342,6 +385,7 @@ export function renderMap(root: HTMLElement, { part, withIntro, fromRegion }: { 
     }
   }, root)
   return () => {
+    offMotion()
     observer.disconnect()
     entrance?.cancel()
     disposeLayer(departing)
@@ -446,136 +490,222 @@ function stationDirectory(part: number) {
 }
 
 /**
- * First arrival. Dawn mist; a single vermilion drop falls and becomes the dot of "AI Zen.";
- * its ripple rakes the sand into rings while the letters bleed in like ink. Stepping in sends
- * one wide ripple across the garden and the mist lifts.
+ * First arrival. Pure Kyoto Karesansui dry-stone garden & Shakkei panorama:
+ * luminous washi sky, distant misty hills, low Ryōan-ji garden wall, granite Tōrō lantern,
+ * perspective-raked white gravel sea, and sculpted volcanic basalt islands.
+ * Minimalist editorial UI with zero boxed clutter; visitors can rake/ripple the sand or enter either garden.
  */
 function intro(garden: HTMLElement, then: () => void): () => void {
   const fx = h('canvas', { class: 'intro-fx', 'aria-hidden': 'true' })
+  const kicker = h('p', { class: 'intro-kicker' },
+    h('span', { class: 'intro-kicker-dot', 'aria-hidden': 'true' }),
+    h('span', null, SITE.hero.kicker))
   const letters = [...SITE.title].map((ch) => h('span', { class: 'intro-ch', 'aria-hidden': 'true' }, ch === ' ' ? ' ' : ch))
   const dot = h('span', { class: 'dot', 'aria-hidden': 'true' })
   const title = h('h1', { class: 'intro-title', tabindex: '-1', 'aria-label': SITE.title }, ...letters, dot)
   const tag = h('p', { class: 'intro-tag' }, SITE.hero.tagline)
-  const btn = h('button', { class: 'btn primary intro-btn', type: 'button' }, SITE.hero.enter)
+  const btn = h('button', { class: 'btn primary intro-btn', type: 'button' }, h('span', null, SITE.hero.enter), icon('arrowR', 'icon sm'))
+
+  const moonStations = stationsOfPart(2)
+  const moonVisited = moonStations.filter((st) => progress.isVisited(st.id)).length
+  const moonName = PARTS[1].name.split(' · ')[1] ?? L.partTwo
+  const moonAlt = h('button', { class: 'intro-alt', type: 'button' },
+    icon('moon', 'icon sm'),
+    h('span', null, moonName),
+    moonVisited ? h('span', { class: 'intro-alt-stat' }, `${moonVisited}/${moonStations.length}`) : null,
+    icon('arrowR', 'icon sm intro-alt-go'))
+  const actions = h('div', { class: 'intro-actions' }, btn, moonAlt)
+
+  const hint = h('p', { class: 'intro-hint' }, SITE.hero.sandHint)
   const drop = h('span', { class: 'intro-drop', 'aria-hidden': 'true' })
-  const mists = [1, 2, 3].map((i) => h('div', { class: `mist m${i}` }))
-  const veil = h('div', { class: 'intro' }, fx, ...mists, h('div', { class: 'intro-copy' }, title, tag, btn), drop)
+  const veil = h('div', { class: 'intro' },
+    fx,
+    h('div', { class: 'intro-copy' }, kicker, title, tag, actions),
+    hint, drop)
   garden.append(veil)
   title.focus({ preventScroll: true })
 
-  // ── canvas: rings raked around the dot (revealed by the ripple), passing ripples, drifting dust ──
+  // ── offscreen pre-rendered layers (painted only on resize/theme change) + lightweight rAF overlay ──
   const ctx2 = fx.getContext('2d')!
-  const rake = document.createElement('canvas')
+  const backdrop = document.createElement('canvas')
+  const gardenArt = document.createElement('canvas')
   const state = { reveal: 0 }
-  const ripples: { t: number; big: boolean }[] = []
-  const motes = Array.from({ length: prefs.quality === 'high' ? 70 : 34 }, (_, i) => ({
-    x: Math.random(), y: Math.random(), v: 4 + Math.random() * 10, r: 0.6 + Math.random() * 1.4, ph: i * 1.7,
-  }))
-  let W = 1, H = 1, d = 1, cx = 0, cy = 0, Rr = 200
-  let ink = '', ver = '' // read in size() and on prefs change, never per frame
+  const ripples: { x: number; y: number; t: number; big: boolean; user?: boolean; sand?: boolean }[] = []
+  const trail: { x: number; y: number; t: number }[] = []
+  const motes = createIntroMotes(prefs.quality === 'high')
+  let layout: IntroLayout | null = null
+  let W = 1, H = 1, d = 1, cx = 0, cy = 0, fullR = 600
+  let paintedTheme = '', paintedQuality = ''
+  let idleSeconds = 0
+  let settled = false
+  let leaving = false
+  let touchedSand = false
 
   function size() {
     const vr = veil.getBoundingClientRect()
-    W = Math.max(1, vr.width)
-    H = Math.max(1, vr.height)
-    d = Math.min(devicePixelRatio, prefs.quality === 'high' ? 2 : 1)
-    fx.width = W * d
-    fx.height = H * d
+    const width = Math.max(1, vr.width), height = Math.max(1, vr.height)
+    const density = Math.min(devicePixelRatio || 1, prefs.quality === 'high' ? 2 : 1)
     const dr = dot.getBoundingClientRect()
-    cx = dr.left - vr.left + dr.width / 2
-    cy = dr.top - vr.top + dr.height / 2
-    Rr = Math.min(W, H) * 0.46
+    const centerX = dr.left - vr.left + dr.width / 2, centerY = dr.top - vr.top + dr.height / 2
+    if (
+      width === W && height === H && density === d &&
+      Math.abs(centerX - cx) < 0.5 && Math.abs(centerY - cy) < 0.5 &&
+      paintedTheme === prefs.theme && paintedQuality === prefs.quality
+    ) return
+    W = width
+    H = height
+    d = density
+    cx = centerX
+    cy = centerY
+    paintedTheme = prefs.theme
+    paintedQuality = prefs.quality
+    fx.width = Math.round(W * d)
+    fx.height = Math.round(H * d)
+    fullR = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 24
+    if (settled) state.reveal = fullR
     drop.style.left = `${cx}px`
     drop.style.top = `${cy}px`
-    // pre-render the raked pattern once: rings around the dot, straight rows beyond
-    rake.width = W * d
-    rake.height = H * d
-    ink = cssVar('--ink')
-    ver = cssVar('--vermilion')
-    const c = rake.getContext('2d')!
-    c.setTransform(d, 0, 0, d, 0, 0)
-    const gap = Math.max(8, Math.min(12, Math.min(W, H) / 70))
-    const r0 = dr.width * 1.6
-    for (const [col, dy] of [[cssVar('--rake-hi'), -0.9], [cssVar('--rake'), 0]] as const) {
-      c.strokeStyle = col
-      c.lineWidth = 1.05
-      c.beginPath()
-      for (let r = r0; r < Rr; r += gap) {
-        c.moveTo(cx + r, cy + dy)
-        c.arc(cx, cy + dy, r, 0, Math.PI * 2)
-      }
-      for (let y = gap * 0.5; y < H; y += gap) {
-        let pen = false
-        for (let x = 0; x <= W + 4; x += 4) {
-          const yy = y + dy + Math.sin(x / 200 + y / 41) * 0.8
-          if (Math.hypot(x - cx, yy - cy) > Rr + gap * 0.4) {
-            if (pen) c.lineTo(x, yy)
-            else c.moveTo(x, yy)
-            pen = true
-          } else pen = false
-        }
-      }
-      c.stroke()
-    }
+
+    layout = computeIntroLayout(W, H, d, prefs.theme === 'dark', {
+      ink: cssVar('--ink'),
+      ver: cssVar('--vermilion'),
+      moss: cssVar('--moss'),
+      rake: cssVar('--rake'),
+      rakeHi: cssVar('--rake-hi'),
+    })
+    paintIntroBackdrop(backdrop, layout)
+    paintIntroGarden(gardenArt, layout)
   }
 
-  // dust drifts while motion is allowed; under reduced motion the loop only draws on wake()
+  // Lightweight interactive rAF loop: composites cached canvases + lantern breath, motes, rake wake & sand ripples
   const loop = createLoop(veil, (_t, dt) => {
+    if (!layout) return
+    const L0 = layout
     const now = performance.now()
+    if (settled && !leaving && !prefs.reduced) {
+      idleSeconds += dt
+      if (idleSeconds >= 6.4) {
+        ripples.push({ x: L0.islandX, y: L0.islandY + 6 * L0.islandS, t: now, big: false, sand: true })
+        idleSeconds = 0
+      }
+    }
     ctx2.setTransform(d, 0, 0, d, 0, 0)
     ctx2.clearRect(0, 0, W, H)
+    ctx2.drawImage(backdrop, 0, 0, W, H)
+
     if (state.reveal > 0) {
-      ctx2.save()
-      ctx2.beginPath()
-      ctx2.arc(cx, cy, state.reveal, 0, Math.PI * 2)
-      ctx2.clip()
-      ctx2.drawImage(rake, 0, 0, W, H)
-      ctx2.restore()
+      if (state.reveal >= fullR - 2) {
+        ctx2.drawImage(gardenArt, 0, 0, W, H)
+      } else {
+        ctx2.save()
+        ctx2.beginPath()
+        ctx2.arc(cx, cy, state.reveal, 0, Math.PI * 2)
+        ctx2.clip()
+        ctx2.drawImage(gardenArt, 0, 0, W, H)
+        ctx2.restore()
+      }
     }
+
+    if (state.reveal > fullR * 0.35 || settled) {
+      paintIntroLiveAccents(ctx2, L0, now, prefs.reduced ? 0 : dt, motes, prefs.quality === 'high')
+    }
+
+    // Delicate 3-prong bamboo kumade rake wake across the Karesansui sand plane
+    if (trail.length > 1) {
+      const life = 1100
+      while (trail.length && now - trail[0].t > life) trail.shift()
+      if (trail.length > 1) {
+        ctx2.save()
+        ctx2.beginPath()
+        ctx2.rect(0, L0.sandTop, W, H - L0.sandTop)
+        ctx2.clip()
+        ctx2.lineCap = 'round'
+        for (let i = 1; i < trail.length; i++) {
+          const p0 = trail[i - 1], p1 = trail[i]
+          const age = (now - p1.t) / life
+          if (age >= 1) continue
+          const fade = (1 - age) * (1 - age)
+          ctx2.globalAlpha = fade * (L0.isDark ? 0.24 : 0.22)
+          ctx2.strokeStyle = L0.isDark ? '#bcd3e8' : L0.ink
+          ctx2.lineWidth = 0.95
+          ctx2.beginPath()
+          for (const dy of [-4.5, 0, 4.5]) {
+            ctx2.moveTo(p0.x, p0.y + dy)
+            ctx2.lineTo(p1.x, p1.y + dy)
+          }
+          ctx2.stroke()
+        }
+        ctx2.restore()
+      }
+    }
+
+    // Ripples (perspective elliptical sand waves on gravel; quiet circular drop on opening title dot)
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i]
-      const life = rp.big ? 2.2 : 3.4
+      const life = rp.big ? 1.5 : rp.user ? 2.1 : 2.2
       const age = (now - rp.t) / 1000 / life
       if (age >= 1) {
         ripples.splice(i, 1)
         continue
       }
-      const reach = rp.big ? Math.hypot(W, H) : Rr * 1.05
-      for (let k = 0; k < 3; k++) {
-        const a = age - k * 0.08
+      const reach = rp.big
+        ? Math.hypot(W, H)
+        : rp.sand
+          ? Math.min(W, H) * (rp.user ? 0.20 : 0.26)
+          : Math.min(W, H) * 0.18
+      const rings = rp.user || rp.sand ? 3 : 2
+      for (let k = 0; k < rings; k++) {
+        const a = age - k * 0.11
         if (a <= 0) continue
-        const ease = 1 - Math.pow(1 - a, 2.2)
-        ctx2.globalAlpha = (1 - a) * (k === 0 ? 0.5 : 0.25)
-        ctx2.strokeStyle = k === 0 ? ver : ink
-        ctx2.lineWidth = k === 0 ? 1.6 : 1
+        const ease = 1 - Math.pow(1 - a, 2.3)
+        const rad = (rp.sand && !rp.user ? 84 * L0.islandS : 5) + ease * reach
+        ctx2.globalAlpha = (1 - a) * (1 - a) * (k === 0 ? (rp.user ? 0.48 : 0.26) : 0.14)
+        ctx2.strokeStyle = rp.sand
+          ? (L0.isDark ? '#d8c7a0' : (k === 0 ? L0.ver : L0.ink))
+          : (k === 0 ? L0.ver : L0.ink)
+        ctx2.lineWidth = k === 0 ? (rp.user ? 1.25 : 0.95) : 0.7
         ctx2.beginPath()
-        ctx2.arc(cx, cy, 6 + ease * reach, 0, Math.PI * 2)
+        if (rp.sand) ctx2.ellipse(rp.x, rp.y, rad, rad * 0.32, 0, 0, Math.PI * 2)
+        else ctx2.arc(rp.x, rp.y, rad, 0, Math.PI * 2)
         ctx2.stroke()
       }
     }
     ctx2.globalAlpha = 1
-    // dust in dawn light, rising very slowly
-    ctx2.fillStyle = ink
-    for (const m of motes) {
-      m.y -= (m.v * dt) / H
-      if (m.y < -0.02) m.y = 1.02
-      const x = m.x * W + Math.sin(now / 2400 + m.ph) * 12
-      ctx2.globalAlpha = 0.16 * (0.5 + 0.5 * Math.sin(now / 1300 + m.ph))
-      ctx2.beginPath()
-      ctx2.arc(x, m.y * H, m.r, 0, Math.PI * 2)
-      ctx2.fill()
-    }
-    ctx2.globalAlpha = 1
   })
   const kick = () => (prefs.reduced ? loop.wake() : loop.start())
-  const offPrefs = onPrefs(() => {
-    ink = cssVar('--ink')
-    ver = cssVar('--vermilion')
-  })
-  const ripple = (big = false) => {
-    ripples.push({ t: performance.now(), big })
+  const offPrefs = onPrefs(() => { size(); kick() })
+  const ripple = (big = false, x = cx, y = cy, user = false, sand = false) => {
+    if (ripples.length > 8) ripples.shift()
+    ripples.push({ x, y, t: performance.now(), big, user, sand })
     kick()
   }
+
+  // Direct garden interactivity: tap or glide across the Karesansui sand to rake & ripple
+  veil.addEventListener('pointerdown', (e) => {
+    if (leaving || prefs.reduced || !layout) return
+    if ((e.target as Element).closest('button, a')) return
+    const vr = veil.getBoundingClientRect()
+    const x = e.clientX - vr.left, y = e.clientY - vr.top
+    const onSand = isInIntroSand(layout, x, y)
+    ripple(false, x, y, true, onSand)
+    if (prefs.sound) chime(onSand ? 'soft' : 'tap')
+    if (!touchedSand) {
+      touchedSand = true
+      hint.classList.add('is-quiet')
+    }
+  })
+  veil.addEventListener('pointermove', (e) => {
+    if (leaving || prefs.reduced || prefs.quality === 'low' || !layout) return
+    if (e.pointerType === 'touch' && !e.buttons) return
+    const vr = veil.getBoundingClientRect()
+    const x = e.clientX - vr.left, y = e.clientY - vr.top
+    if (!isInIntroSand(layout, x, y)) return
+    const prev = trail.at(-1)
+    if (prev && Math.hypot(x - prev.x, y - prev.y) < 14) return
+    if (trail.length >= 22) trail.shift()
+    trail.push({ x, y, t: performance.now() })
+    kick()
+  }, { passive: true })
 
   size()
   const ro = new ResizeObserver(() => {
@@ -583,59 +713,83 @@ function intro(garden: HTMLElement, then: () => void): () => void {
     kick()
   })
   ro.observe(veil)
+  ro.observe(title)
 
-  let idle: gsap.core.Tween | null = null
-  if (prefs.reduced) {
-    state.reveal = Rr * 1.2
+  let opening: gsap.core.Timeline | undefined
+  let closing: gsap.core.Timeline | undefined
+  function settle() {
+    opening?.progress(1, true).kill()
+    opening = undefined
+    settled = true
+    state.reveal = fullR
+    ripples.length = 0
+    trail.length = 0
+    idleSeconds = 0
     kick()
+  }
+  const offMotion = onMotionPreference(() => {
+    if (prefs.reduced && closing) { closing.progress(1); return }
+    if (prefs.reduced) settle()
+    else kick()
+  })
+  if (prefs.reduced) {
+    settle()
   } else {
-    const tl = gsap.timeline()
-    tl.from(mists, { opacity: 0, duration: 2.4, stagger: 0.2 }, 0)
-      .fromTo(drop, { y: -cy - 60, scaleY: 2.2, scaleX: 0.7, opacity: 1 }, { y: 0, scaleY: 1, scaleX: 1, duration: 0.95, ease: 'power2.in' }, 0.35)
-      .set(drop, { opacity: 0 }, 1.3)
-      .fromTo(dot, { scale: 0 }, { scale: 1, duration: 1.1, ease: 'elastic.out(1, 0.45)' }, 1.3)
-      .add(() => ripple(), 1.3)
-      .to(state, { reveal: Rr * 1.2, duration: 3.2, ease: 'power2.out' }, 1.3)
-      .from(letters, { opacity: 0, filter: 'blur(14px)', y: 12, stagger: 0.08, duration: 1.5, ease: 'power3.out' }, 1.45)
-      .from(tag, { opacity: 0, y: 10, filter: 'blur(6px)', duration: 1.3, ease: 'power3.out' }, 2.3)
-      .from(btn, { opacity: 0, y: 10, duration: 1.1, ease: 'power3.out' }, 2.8)
-      .add(() => {
-        idle = gsap.delayedCall(4.6, function again() {
-          ripple()
-          idle = gsap.delayedCall(4.6, again)
-        })
-      })
+    opening = gsap.timeline({ onComplete: () => { settled = true; state.reveal = fullR } })
+    opening
+      .fromTo(drop, { y: -cy - 60, scaleY: 2.2, scaleX: 0.7, opacity: 1 }, { y: 0, scaleY: 1, scaleX: 1, duration: 0.72, ease: 'power2.in' }, 0.2)
+      .set(drop, { opacity: 0 }, 0.92)
+      .fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.85, ease: 'elastic.out(1, 0.45)', clearProps: 'transform' }, 0.92)
+      .add(() => ripple(), 0.92)
+      .to(state, { reveal: fullR, duration: 2.1, ease: 'power2.out' }, 0.92)
+      .fromTo(kicker, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.65)
+      .fromTo(letters, { opacity: 0, y: 8 }, { opacity: 1, y: 0, stagger: 0.052, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.75)
+      .fromTo(tag, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }, 1.02)
+      .fromTo(actions, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }, 1.18)
+      .fromTo(hint, { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out', clearProps: 'transform,opacity' }, 1.48)
     kick()
   }
 
-  btn.addEventListener('click', () => {
-    idle?.kill()
-    ripple(true)
-    const tl = gsap.timeline({
-      onComplete: () => {
-        loop.dispose()
-        offPrefs()
-        ro.disconnect()
-        veil.remove()
-        then()
-      },
-    })
-    if (prefs.reduced) {
-      tl.to(veil, { opacity: 0, duration: 0.01 })
-    } else {
-      tl.to(letters.concat(dot), { opacity: 0, y: -16, filter: 'blur(10px)', stagger: 0.04, duration: 0.8, ease: 'power2.in' }, 0)
-        .to([tag, btn], { opacity: 0, y: -10, duration: 0.6, ease: 'power2.in' }, 0)
-        .to(mists, { scale: 1.6, opacity: 0, duration: 1.8, stagger: 0.1, ease: 'power2.out' }, 0.2)
-        .to(veil, { backgroundColor: 'transparent', duration: 1.6 }, 0.35)
-        .to(fx, { opacity: 0, duration: 1.4 }, 0.7)
-    }
+  function enterDay() {
+    if (leaving) return
+    leaving = true
+    settle()
     history.pushState(null, '', '#/vuon') // back button returns to the title; no re-render now
-  }, { once: true })
+    if (prefs.reduced) { finish(); return }
+    ripple(true)
+    closing = gsap.timeline({ onComplete: finish })
+      .to([kicker, ...letters, dot], { opacity: 0, y: -8, stagger: 0.02, duration: 0.34, ease: 'power2.in' }, 0)
+      .to([tag, actions, hint], { opacity: 0, y: -5, duration: 0.3 }, 0)
+      .to(veil, { opacity: 0, duration: 0.52, ease: 'sine.inOut' }, 0.16)
+  }
 
-  return () => {
-    idle?.kill()
+  btn.addEventListener('click', enterDay)
+  moonAlt.addEventListener('click', () => {
+    if (leaving) return
+    leaving = true
+    settle()
+    if (prefs.reduced) {
+      dispose()
+      veil.remove()
+      location.hash = '#/vuon-trang'
+      return
+    }
+    ripple(true)
+    crossBridge('#/vuon-trang', 2, false)
+  })
+
+  function finish() {
+    dispose()
+    veil.remove()
+    then()
+  }
+  function dispose() {
+    closing?.kill()
+    opening?.kill()
+    offMotion()
     loop.dispose()
     offPrefs()
     ro.disconnect()
   }
+  return dispose
 }

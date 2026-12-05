@@ -61,7 +61,7 @@
     0 0 calc(var(--ls-size) * 0.3) 0 color-mix(in srgb, var(--moss) 12%, transparent);
 }
 
-/* raked sand floats in mist: it fades out toward every edge of the scene */
+/* Full-bleed raked sand spanning 100% viewport edge-to-edge */
 .t17-sandsvg {
   position: absolute;
   inset: 0;
@@ -69,8 +69,6 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 54%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 64% at 50% 54%, #000 62%, transparent 100%);
 }
 
 /* the far shore at dusk: ridges and a low sun (a pale moon at night) */
@@ -107,8 +105,8 @@
 /* small sans pill: the data date */
 .t17-badge {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: var(--gutter);
+  bottom: 10px;
   margin: 0;
   padding: 3px 10px;
   border-radius: 999px;
@@ -226,8 +224,7 @@
   stroke-width: 1;
 }
 .t17m-sand {
-  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 52%, #000 56%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 62% at 50% 52%, #000 56%, transparent 100%);
+  /* Full-bleed edge-to-edge sand */
 }
 .t17m-g {
   transition: opacity 1.1s var(--ease-soft);
@@ -421,8 +418,8 @@
 .t17m-foot {
   position: absolute;
   z-index: 4;
-  right: 0;
-  bottom: 0;
+  right: var(--gutter);
+  bottom: 10px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1147,16 +1144,18 @@
   z-index: 3;
   display: grid;
   gap: 6px;
+  text-align: center;
 }
 .t17l-say-t {
   margin: 0;
   font: 300 clamp(1rem, 1.6vw, 1.22rem)/1.45 var(--serif);
   color: var(--ink);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .t17l-aside {
   position: absolute;
   z-index: 3;
+  text-align: center;
 }
 .t17l-aside-t {
   margin: 0;

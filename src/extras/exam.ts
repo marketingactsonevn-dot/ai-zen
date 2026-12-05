@@ -690,15 +690,15 @@ function gateArt(w: number, hh: number, portrait: boolean, drawn: boolean, floor
     return g
   }
   const pw = gW * 0.062
-  const pillars = [-1, 1].map((sd, i) => stroke([[vx + sd * gW * 0.315, gy - gH * 0.93], [vx + sd * gW * 0.323, gy - gH * 0.45], [vx + sd * gW * 0.33, gy]], pw, 0.05, 0.08, 0.82, 0.4 + i * 0.22, 1.0, true))
+  const pillars = [-1, 1].map((sd, i) => stroke([[vx + sd * gW * 0.315, gy - gH * 0.93], [vx + sd * gW * 0.323, gy - gH * 0.45], [vx + sd * gW * 0.33, gy]], pw, 0.05, 0.08, 0.82, 0.14 + i * 0.16, 0.62, true))
   const shadows = [-1, 1].map((sd) => {
     const bx = vx + sd * gW * 0.33
     const L = gH * 0.3, dx = sd * gW * 0.07
     return s('path', { class: 'g-shadow', d: `M${f1(bx - pw / 2)} ${f1(gy)}L${f1(bx + pw / 2)} ${f1(gy)}L${f1(bx + dx + pw * 0.9)} ${f1(gy + L)}L${f1(bx + dx - pw * 0.7)} ${f1(gy + L)}Z` })
   })
-  const kasagi = stroke([[vx - gW * 0.63, gy - gH * 1.05], [vx - gW * 0.42, gy - gH * 0.992], [vx, gy - gH * 0.978], [vx + gW * 0.42, gy - gH * 0.992], [vx + gW * 0.63, gy - gH * 1.05]], gH * 0.072, 0.1, 0.16, 0.38, 1.0, 1.1, true)
-  const shimaki = stroke([[vx - gW * 0.53, gy - gH * 0.922], [vx + gW * 0.53, gy - gH * 0.918]], gH * 0.034, 0.04, 0.06, 0.78, 1.55, 0.8)
-  const nuki = stroke([[vx - gW * 0.47, gy - gH * 0.728], [vx + gW * 0.47, gy - gH * 0.722]], gH * 0.042, 0.04, 0.06, 0.82, 1.8, 0.9, true)
+  const kasagi = stroke([[vx - gW * 0.63, gy - gH * 1.05], [vx - gW * 0.42, gy - gH * 0.992], [vx, gy - gH * 0.978], [vx + gW * 0.42, gy - gH * 0.992], [vx + gW * 0.63, gy - gH * 1.05]], gH * 0.072, 0.1, 0.16, 0.38, 0.42, 0.66, true)
+  const shimaki = stroke([[vx - gW * 0.53, gy - gH * 0.922], [vx + gW * 0.53, gy - gH * 0.918]], gH * 0.034, 0.04, 0.06, 0.78, 0.66, 0.52)
+  const nuki = stroke([[vx - gW * 0.47, gy - gH * 0.728], [vx + gW * 0.47, gy - gH * 0.722]], gH * 0.042, 0.04, 0.06, 0.82, 0.78, 0.56, true)
   const ph = gH * 0.12, pW = gW * 0.08
   const pcy = gy - gH * 0.823
   const plaque = s('g', { class: 'g-plaque' },
@@ -1430,17 +1430,17 @@ export function render(root: HTMLElement, { part = 1 }: { part?: number } = {}):
           .from(mists, { opacity: 0, duration: 2.6, stagger: 0.25 }, 0)
           .from(sand, { opacity: 0, duration: 2.2 }, 0.2)
         a.draw.forEach((d) => tl.to(d.reveal, { attr: { 'stroke-dashoffset': 0 }, duration: d.dur, ease: 'power2.inOut' }, d.at))
-        tl.from(a.plaque, { opacity: 0, duration: 1, stagger: 0.08 }, 2.1)
-          .from(a.plaque[0], { scale: 0.6, transformOrigin: '50% 50%', duration: 0.9, ease: 'back.out(2.4)' }, 2.1)
+        tl.from(a.plaque, { opacity: 0, duration: 0.75, stagger: 0.06 }, 1.05)
+          .from(a.plaque[0], { scale: 0.6, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(2.2)' }, 1.05)
         a.stones.forEach((st, i) => {
-          const t = 2.0 + i * 0.13
-          tl.from(st.g, { opacity: 0, y: -8 / st.z, duration: 0.8, ease: 'power3.out' }, t)
-            .call(() => ripple(st.x, st.y, st.rx, st.ry, cssVar('--ink'), { k: st.ry / st.rx, life: 2.2, reach: 70 / st.z }), [], t + 0.25)
+          const t = 1.0 + i * 0.09
+          tl.from(st.g, { opacity: 0, y: -8 / st.z, duration: 0.65, ease: 'power3.out' }, t)
+            .call(() => ripple(st.x, st.y, st.rx, st.ry, cssVar('--ink'), { k: st.ry / st.rx, life: 2.2, reach: 70 / st.z }), [], t + 0.18)
         })
         tl.call(() => {
           settled = true
           resandSoon()
-        }, [], 2.0 + (a.stones.length - 1) * 0.13 + 0.7)
+        }, [], 1.0 + (a.stones.length - 1) * 0.09 + 0.55)
         tl.from([title, meta, line, actions], { opacity: .6, y: 7, stagger: .055, duration: .34, ease: 'power3.out', clearProps: 'opacity,transform' }, 0)
           .add(() => {
             if (prefs.reduced) return

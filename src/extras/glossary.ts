@@ -327,52 +327,56 @@ const poly = (pts: Pt[]) => `M${pts.map(P).join('L')}`
 const rimOf = (pts: Pt[], u: number, a0 = -0.55, a1 = Math.PI - 0.1) =>
   `${poly(along(pts, a0, a1, () => 0.3))}L${along(pts, a0, a1, (t) => -(0.3 + 2.3 * u * Math.sin(Math.PI * Math.min(1, t * 1.12)) ** 0.7)).reverse().map(P).join('L')}Z`
 
-/** Stone lantern (tōrō) in sumi-e brushwork, drawn in a 120×220 box. */
+/** Sculpted Kawase Hasui Kasuga-dōrō stone lantern in crisp woodblock masonry, 120×220 box. */
 function lanternArt(cls: string): SVGSVGElement {
-  const wash = [
-    'M60 9C66 16 69 22 67 28C65 33 55 33 53 28C51 22 54 16 60 9Z',
-    'M60 29C78 41 96 52 118 56L113 68L7 68L2 56C24 52 42 41 60 29Z',
-    'M35 70L85 70L86 116L34 116Z',
-    'M17 117L103 117L93 135L27 135Z',
-    'M48 135L72 135L74 199L46 199Z',
-    'M13 199L107 199L111 213L9 213Z',
-  ]
-  const strokes = [
-    brush([[60, 31], [44, 42], [24, 53], [7, 59], [1, 54]], 8.5, 0.08, 0.55, 0.18),
-    brush([[60, 31], [76, 42], [96, 53], [113, 59], [119, 54]], 9.5, 0.08, 0.55, 0.18),
-    brush([[5, 64], [38, 69], [82, 69], [115, 64]], 5.5, 0.1, 0.5, 0.3),
-    brush([[57, 31], [60, 26], [63, 31]], 4, 0.3, 0.9, 0.4),
-    brush([[37, 71], [37.6, 94], [37, 116]], 7, 0.1, 0.35, 0.45),
-    brush([[83, 71], [83.4, 94], [83.8, 116]], 8.5, 0.1, 0.35, 0.45),
-    brush([[32, 74], [60, 72.5], [88, 74]], 4.5, 0.1, 0.6, 0.3),
-    brush([[31, 114], [60, 115.5], [89, 114]], 5.5, 0.1, 0.6, 0.3),
-    brush([[15, 118], [60, 116], [105, 118]], 6, 0.08, 0.5, 0.3),
-    brush([[27, 134], [60, 135.5], [93, 134]], 4, 0.1, 0.6, 0.3),
-    brush([[16, 120], [27, 133]], 3, 0.2, 0.6, 0.3),
-    brush([[104, 120], [93, 133]], 4.5, 0.2, 0.6, 0.3),
-    brush([[49.5, 137], [48, 168], [47, 198]], 4, 0.1, 0.4, 0.3),
-    brush([[70.5, 137], [72.5, 168], [73.5, 198]], 6, 0.1, 0.4, 0.3),
-    brush([[47.5, 165], [60, 163.5], [72.5, 165]], 3.5, 0.2, 0.7, 0.3),
-    brush([[13, 200], [60, 198], [107, 200]], 5, 0.08, 0.5, 0.3),
-    brush([[7, 212], [60, 214.5], [113, 212]], 7, 0.06, 0.45, 0.3),
-    brush([[108, 201], [111, 211]], 4, 0.2, 0.6, 0.4),
-  ]
-  const jewel = 'M60 8C65 15 69 21 67 27C65 32 55 32 53 27C51 21 55 15 60 8Z'
-  const grass = [
-    [[12, 213], [9, 200], [3, 191]],
-    [[16, 213], [17, 198], [23, 187]],
-    [[21, 214], [25, 204], [32, 198]],
-    [[99, 214], [102, 203], [109, 195]],
-    [[104, 213], [105, 200], [102, 190]],
-  ].map((p) => brush(p as Pt[], 2.8, 0.15, 0.9, 0.1))
   return s('svg', { class: `gl-lantern ${cls}`, viewBox: '0 0 120 220', 'aria-hidden': 'true' },
-    s('g', { class: 'gl-lg-wrap' }, s('circle', { class: 'gl-lg', cx: 60, cy: 94, r: 92, fill: 'url(#gl-glow)' })),
-    s('ellipse', { class: 'gl-lt-ground', cx: 60, cy: 214, rx: 64, ry: 7, filter: 'url(#ink-wash)' }),
-    s('path', { class: 'gl-lt-win', d: 'M43 79C53 78 67 78 77 79L77 110C67 111 53 111 43 110Z', fill: 'url(#gl-win)' }),
-    s('g', { class: 'gl-lt-wash', filter: 'url(#ink-wash)' }, ...wash.map((d) => s('path', { d }))),
-    s('path', { class: 'gl-lt-roof', d: wash[1], filter: 'url(#ink-wash)' }),
-    s('g', { class: 'gl-lt-ink', filter: 'url(#ink-rough)' }, s('path', { d: jewel }), ...strokes.map((d) => s('path', { d }))),
-    s('g', { class: 'gl-lt-grass' }, ...grass.map((d) => s('path', { d }))))
+    s('g', { class: 'gl-lg-wrap' }, s('circle', { class: 'gl-lg', cx: 60, cy: 94, r: 96, fill: 'url(#gl-glow)' })),
+    s('ellipse', { class: 'gl-lt-ground', cx: 60, cy: 214, rx: 58, ry: 6 }),
+    // Glowing inner hearth behind carved lattice
+    s('path', { class: 'gl-lt-win', d: 'M42 75H78V113H42Z', fill: 'url(#gl-win)' }),
+    // Lit stone planes (light face + shaded right facet for crisp 3D granite carving)
+    s('g', { class: 'gl-lt-wash' },
+      // Hōju lotus-bud finial + collar
+      s('path', { d: 'M60 9C66 16 68 23 65 28H55C52 23 54 16 60 9Z' }),
+      s('path', { d: 'M49 28H71L74 33H46Z' }),
+      // Kasa swept hexagonal eaves
+      s('path', { d: 'M46 33H74C88 45 103 52 116 54L112 67H8L4 54C17 52 32 45 46 33Z' }),
+      // Hibukuro firebox frame pillars & lintels
+      s('path', { d: 'M32 67H88V75H32ZM32 113H88V120H32ZM34 75H43V113H34ZM77 75H86V113H77Z' }),
+      // Chūdai stepped middle lotus platform
+      s('path', { d: 'M18 120H102L91 136H29Z' }),
+      // Sao tapered granite column with central band
+      s('path', { d: 'M47 136H73L76 198H44Z' }),
+      // Kiso stepped octagonal plinth
+      s('path', { d: 'M22 198H98L108 212H12Z' }),
+    ),
+    // Right-hand shadow bevel planes
+    s('g', { class: 'gl-lt-roof' },
+      s('path', { d: 'M60 9C66 16 68 23 65 28H60Z' }),
+      s('path', { d: 'M68 33H74C88 45 103 52 116 54L112 67H76Z' }),
+      s('path', { d: 'M77 75H86V113H77ZM70 120H102L91 136H68Z' }),
+      s('path', { d: 'M63 136H73L76 198H64Z' }),
+      s('path', { d: 'M68 198H98L108 212H72Z' }),
+    ),
+    // Crisp woodblock sumi-sen outlines, lattice bars, and stone joint seams
+    s('g', { class: 'gl-lt-line' },
+      s('path', { d: 'M60 9C66 16 68 23 65 28H55C52 23 54 16 60 9ZM49 28H71L74 33H46Z' }),
+      s('path', { d: 'M46 33C32 45 17 52 4 54L8 67H112L116 54C103 52 88 45 74 33' }),
+      s('path', { d: 'M12 61Q60 65 108 61M52 34L36 62M68 34L84 62' }),
+      s('path', { d: 'M32 67H88V75H32ZM32 113H88V120H32ZM34 75V113M43 75V113M77 75V113M86 75V113' }),
+      // Fine wooden kumiko lattice across glowing hearth
+      s('path', { d: 'M54 75V113M66 75V113M43 88H77M43 101H77' }),
+      s('path', { d: 'M18 120H102L91 136H29ZM25 127H95' }),
+      s('path', { d: 'M47 136L44 198M73 136L76 198M45 164H75M45 168H75' }),
+      s('path', { d: 'M22 198H98L108 212H12ZM17 206H103' }),
+    ),
+    // Delicate mossy tufts & fern blades hugging the granite plinth
+    s('g', { class: 'gl-lt-grass' },
+      s('path', { d: 'M16 212Q22 204 34 206Q40 209 36 212Z' }),
+      s('path', { d: 'M84 212Q92 205 104 207Q109 210 105 212Z' }),
+      s('path', { d: 'M22 212Q16 200 10 192Q18 198 25 210Z' }),
+      s('path', { d: 'M98 212Q103 199 111 193Q106 202 101 212Z' }),
+    ))
 }
 
 /** Rice paper for the reading card: hand-cut sides, a deckled bottom, hung from a scroll rod. */

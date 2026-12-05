@@ -403,14 +403,14 @@ export function scrollScene(ctx: SceneCtx) {
     // the lamp stands on the floor board left of the scroll (a phone: a low one under its corner)
     lamp = [tall ? W * 0.1 : sx - W * 0.1, floorY - H * (tall ? 0.07 : 0.12)]
     Object.assign(flame.style, { left: `${lamp[0]}px`, top: `${lamp[1] + 1}px` })
-    // the name slips lie on the floor board under the scroll, in reach of the blank (a phone: right of the lamp)
+    // the name slips lie on the floor board under the scroll, comfortably above the bottom prompt
     const bh = H * 0.065
     Object.assign(tray.style, tall
-      ? { left: `${W * 0.2}px`, right: '8px', top: `${floorY + bh * 0.5 - 24}px`, width: 'auto' }
-      : { left: `${sx + sw / 2 - 160}px`, right: 'auto', top: `${floorY + bh * 0.5 - 26}px`, width: '320px' })
+      ? { left: `${W * 0.2}px`, right: '8px', top: `${floorY + bh * 0.5 - 26}px`, width: 'auto' }
+      : { left: `${sx + sw / 2 - 160}px`, right: 'auto', top: `${floorY + bh * 0.5 - 42}px`, width: '320px' })
     // the back door stands on the floor: in the side wall (wide), a low hatch under the scroll's right corner (a phone)
     Object.assign(door.style, tall
-      ? { left: 'auto', right: '10px', top: `${floorY - 50}px`, height: '48px', width: '' }
+      ? { left: 'auto', right: '10px', top: `${floorY - 62}px`, height: '44px', width: '' }
       : { left: `${W * 0.885}px`, right: 'auto', top: `${floorY - H * 0.4}px`, height: `${H * 0.4 + bh * 0.3}px`, width: `${Math.max(48, W * 0.05)}px` })
     Object.assign(fold.style, { left: `${tall ? W * .1 : W * .62}px`, top: `${Math.min(floorY + bh * .42 - 25, readingH - 64)}px`, width: `${tall ? W * .8 : W * .32}px` })
     const c = fit(cv, W, H, ctx.quality === 'low')

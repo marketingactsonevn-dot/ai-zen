@@ -5,64 +5,68 @@
   isolation: isolate;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at 73% 20%, #fae9c7 0%, transparent 59%),
-    linear-gradient(145deg, #eae8d8 12%, #d7d9ca 66%, #aebc9f);
-  --mist-tone: #ede7d9;
+  background: linear-gradient(180deg, #f2ecde 0%, #ebe1cc 48%, #e7decb 100%);
+  --mist-tone: #f0e7d5;
 }
 .garden-scenery[data-part='2'] {
-  background: radial-gradient(ellipse at 82% 23%, #eadbbb 0%, transparent 50%),
-    linear-gradient(155deg, #dadfe6 16%, #bdc8d9 65%, #8498b3);
-  --mist-tone: #dbe1ed;
+  background: linear-gradient(180deg, #d5dfe9 0%, #e3eaf2 48%, #d5dce3 100%);
+  --mist-tone: #e5ecf3;
 }
 :root[data-theme='dark'] .garden-scenery {
-  background: radial-gradient(ellipse at 68% 24%, #3c4639 0%, transparent 52%),
-    linear-gradient(145deg, #171f1c 12%, #353e37 65%, #415346);
-  --mist-tone: #1c2621;
+  background: linear-gradient(180deg, #08111a 0%, #101f2d 48%, #13202a 100%);
+  --mist-tone: #0c1722;
 }
 :root[data-theme='dark'] .garden-scenery[data-part='2'] {
-  background: radial-gradient(ellipse at 83% 22%, #3b4058 0%, transparent 49%),
-    linear-gradient(152deg, #121a2c 14%, #29354e 62%, #334761);
-  --mist-tone: #192338;
-}
-.garden-scenery[data-clearing='3'], .garden-scenery[data-clearing='6'] {
-  background: radial-gradient(ellipse at 80% 19%, #f6d6a0 0%, transparent 55%),
-    linear-gradient(145deg, #f0eddb 12%, #ddcdb4 75%, #bdac83);
-  --mist-tone: #e6d8c3;
-}
-.garden-scenery[data-clearing='7'] {
-  background: radial-gradient(ellipse at 80% 19%, #f7e5c5 0%, transparent 46%),
-    linear-gradient(155deg, #dfe5ef 12%, #bbc6d9 75%, #9eabc1);
-}
-:root[data-theme='dark'] .garden-scenery[data-clearing='8'] {
-  background: radial-gradient(ellipse at 80% 30%, #424b63 0%, transparent 49%),
-    linear-gradient(152deg, #192431 14%, #1b293e 62%, #2e4158);
-}
-:root[data-theme='dark'] .garden-scenery[data-clearing='13'] {
-  background: radial-gradient(ellipse at 70% 42%, #66524d 0%, transparent 64%),
-    linear-gradient(157deg, #161b2a 12%, #293343 70%, #435363);
+  background: linear-gradient(180deg, #060e1c 0%, #0d1c36 48%, #101e33 100%);
+  --mist-tone: #0a162b;
 }
 .garden-scenery-art, .garden-scenery-mist { position: absolute; inset: 0; width: 100%; height: 100%; }
 .garden-scenery-mist {
+  /* Subtle top-left atmospheric glow & bottom readability band without washing out Shin-hanga ink colors */
   background:
-    radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--mist-tone) 87%, transparent) 0%, transparent 55%),
-    linear-gradient(0deg, color-mix(in srgb, var(--mist-tone) 75%, transparent) 0%, transparent 15%),
-    linear-gradient(0deg, transparent 33%, color-mix(in srgb, var(--mist-tone) 23%, transparent) 52%, transparent 72%);
+    radial-gradient(ellipse at 12% 14%, color-mix(in srgb, var(--mist-tone) 46%, transparent) 0%, transparent 46%),
+    linear-gradient(0deg, color-mix(in srgb, var(--mist-tone) 56%, transparent) 0%, transparent 16%);
 }
-.garden-scenery-firefly { display: none; }
+.garden-scenery-firefly,
+.garden-scenery-petal { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-theme='dark'][data-quality='high'] .garden-scenery-firefly {
     display: block;
     position: absolute;
-    width: 3px;
-    height: 3px;
+    width: var(--sz, 3px);
+    height: var(--sz, 3px);
     border-radius: 50%;
-    background: #f1ce8f;
-    box-shadow: 0 0 11px #f1ce8f;
-    animation: garden-light-drift 8.5s ease-in-out var(--phase) infinite;
+    background: #fff4c8;
+    box-shadow: 0 0 6px 1px #f1ce8f, 0 0 14px 2px rgba(241, 206, 143, 0.52);
+    animation: garden-light-drift var(--dur, 8.5s) ease-in-out var(--phase) infinite;
+    will-change: transform, opacity;
+  }
+  :root[data-motion='standard'][data-quality='high'] .garden-scenery-petal {
+    display: block;
+    position: absolute;
+    width: var(--sz, 6px);
+    height: calc(var(--sz, 6px) * 0.58);
+    border-radius: 75% 25% 70% 30% / 60% 40% 60% 40%;
+    background: color-mix(in srgb, #cf836b 68%, #f8e4d4);
+    animation: garden-petal-drift var(--dur, 14s) ease-in-out var(--phase) infinite;
+    will-change: transform, opacity;
+  }
+  :root[data-theme='dark'][data-motion='standard'][data-quality='high'] .garden-scenery-petal {
+    background: color-mix(in srgb, #e2bb78 58%, #98a98a);
+    box-shadow: 0 0 6px rgba(226, 187, 120, 0.25);
   }
 }
 @keyframes garden-light-drift {
-  0%, 100% { opacity: 0; transform: translate(0, 4px); }
-  48% { opacity: .7; }
-  75% { opacity: .09; transform: translate(16px, -17px); }
+  0%, 100% { opacity: 0; transform: translate(0, 6px) scale(.65); }
+  22% { opacity: .68; transform: translate(calc(var(--dx, 16px) * .35), calc(var(--dy, -17px) * .28)) scale(1.1); }
+  48% { opacity: .22; transform: translate(calc(var(--dx, 16px) * .68), calc(var(--dy, -17px) * .65)) scale(.82); }
+  74% { opacity: .82; transform: translate(var(--dx, 16px), var(--dy, -17px)) scale(1.15); }
+  92% { opacity: .08; transform: translate(calc(var(--dx, 16px) * 1.15), calc(var(--dy, -17px) * 1.12)) scale(.6); }
+}
+@keyframes garden-petal-drift {
+  0% { opacity: 0; transform: translate(-18px, -16px) rotate(0deg) scale(.75); }
+  14% { opacity: .52; }
+  50% { opacity: .44; transform: translate(calc(var(--dx, 70px) * .48), calc(var(--dy, 80px) * .45)) rotate(calc(var(--rot, 160deg) * .5)) scale(1); }
+  84% { opacity: .36; }
+  100% { opacity: 0; transform: translate(var(--dx, 70px), var(--dy, 80px)) rotate(var(--rot, 160deg)) scale(.8); }
 }

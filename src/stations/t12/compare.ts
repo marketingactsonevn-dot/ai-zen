@@ -86,11 +86,11 @@ function vignette(uid: string, stones: number, lowQ: boolean) {
     s('rect', { x: -40, y: 0, width: VB.w + 80, height: VB.h + 40, fill: '#fff' }),
     s('ellipse', { cx: LX, cy: LY, rx: isle * 1.5, ry: isle * 1.5 * 0.3, fill: '#000' }))))
   svg.append(s('g', { mask: `url(#${fadeId})` }, s('g', { mask: `url(#${holeId})` }, rakeLines(-30, VB.w + 30, 150, VB.h + 4, 0.55, 7))))
-  const rings = s('g', { filter: lowQ ? null : 'url(#ink-rough)' })
+  const rings = s('g', null)
   for (let k = 1; k <= 3; k++) rings.append(s('path', { class: 't12-ring', d: ring(LX, LY, isle * (1 + k * 0.14), isle * (1 + k * 0.14) * 0.3, lerp(0.9, 1.3, k / 3), 70 + k) }))
   svg.append(rings, mossIsland(LX + 3, LY + 1, isle * 0.92, isle * 0.92 * 0.3, lowQ), ...light.under, lant.g, ...light.over)
   // the stepping stones of this prompt, coming towards the lantern from the near left
-  const g = s('g', { filter: lowQ ? null : 'url(#ink-rough)' })
+  const g = s('g', null)
   // six stones: a zigzag (chidori) path that recedes from the near left to the lantern's moss island
   const path: [number, number, number][] = [[24, 222, 20], [56, 211, 18.5], [82, 223.5, 17], [104, 210.5, 15.5], [122, 220, 14.5], [136, 208.5, 13.5]]
   // (the vague prompt has a single stone, lost halfway: no path leads to its lantern)

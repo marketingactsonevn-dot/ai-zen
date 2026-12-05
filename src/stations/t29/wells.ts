@@ -132,6 +132,7 @@ export function wellsScene(ctx: SceneCtx) {
 
   let g: Geo | null = null
   let waters: SVGGElement[] = []
+  let wellLevels: SVGTextElement[] = []
   let rows: SVGElement[][] = []
   let lakeG: SVGGElement | null = null
 
@@ -140,6 +141,7 @@ export function wellsScene(ctx: SceneCtx) {
     if (!g) return
     const t = 1 - LEVELS[lv] / 10
     waters.forEach((el) => (el.style.transform = `translateY(${f1(-Number(el.dataset.ry) * 0.62 * t)}px) scale(${(1 - 0.62 * t).toFixed(3)})`))
+    wellLevels.forEach((el) => (el.textContent = `${LEVELS[lv]}/10`))
     root.classList.toggle('is-dry', lv === LEVELS.length - 1)
     rows.forEach((r, i) => r.forEach((el) => el.classList.toggle('on', i <= lv)))
     if (lakeG) lakeG.style.transform = `scale(${(1 + lv * 0.035).toFixed(3)}, ${(1 + lv * 0.06).toFixed(3)})`
@@ -265,6 +267,7 @@ export function wellsScene(ctx: SceneCtx) {
     const n = nearArt(g)
     nearFront.replaceChildren(...n.els)
     waters = n.waters
+    wellLevels = n.levels
     set()
     gd.refresh()
   }
@@ -349,7 +352,7 @@ function valleyArt(g: Geo): { els: SVGElement[]; rows: SVGElement[][]; lake: SVG
   const stack = `M${f1(fx0 + F.w * 0.84)} ${f1(F.y - fh * 0.9)}v${f1(-fh * 0.75)}h${f1(F.w * 0.045)}v${f1(fh * 0.75)}Z`
   let fwins = ''
   for (let i = 0; i < 10; i++) if (q() > 0.25) fwins += `M${f1(fx0 + F.w * (0.05 + i * 0.095))} ${f1(F.y - fh * 0.6)}h${f1(F.w * 0.035)}v${f1(fh * (0.08 + q() * 0.06))}h${f1(-F.w * 0.035)}Z`
-  const fs = clamp(F.w * (wide ? 0.068 : 0.075), 10, 15)
+  const fs = clamp(F.w * (wide ? 0.076 : 0.082), 11.5, 16.5)
   // the run comes over the brow (the far slope hides it) and out of the bank as a spout pouring into the lake
   const sp = g.run[g.run.length - 1], spw = Math.max(3, H * 0.007)
   const arc = (cx: number, cy: number, rx: number, ry: number, a0: number, a1: number): Pt[] => Array.from({ length: 13 }, (_, i) => {
@@ -436,8 +439,8 @@ function groundArt(g: Geo): SVGElement[] {
     swathes += blob(x, y, W * (0.08 + q() * 0.1), H * (0.02 + q() * 0.03), 2945 + i, 0.3, 16)
   }
   // the stone that names the lake, on the brow above it, its name carved on its face
-  const sg = g.sign, sh0 = sg.w * 0.3
-  const fs = clamp(sg.w * (g.wide ? 0.075 : 0.07), 11, 16)
+  const sg = g.sign, sh0 = sg.w * 0.32
+  const fs = clamp(sg.w * (g.wide ? 0.084 : 0.078), 12.5, 17.5)
   const sign = s('g', { class: 't29w-sign' },
     s('ellipse', { class: 't29w-contact', cx: f1(sg.x + sg.w * 0.06), cy: f1(sg.y + 1), rx: f1(sg.w * 0.56), ry: f1(sh0 * 0.16) }),
     s('g', { transform: `translate(${f1(sg.x)} ${f1(sg.y)})` }, stoneArt(sg.w, sh0, 2964)),
@@ -547,7 +550,7 @@ function resample(pts: Pt[], n: number): Pt[] {
 
 /** In front of the slab: the stone basin, the kakehi from each well (jointed, stepping down at each joint onto the next,
  *  on crossed stakes that grow taller as the ground falls toward the gate), the wells themselves, the near grass. */
-function nearArt(g: Geo): { els: SVGElement[]; waters: SVGGElement[] } {
+function nearArt(g: Geo): { els: SVGElement[]; waters: SVGGElement[]; levels: SVGTextElement[] } {
   const { W, H, gate } = g
   const q = rng(2980)
   const bw = gate.w * 2.1, bh = gate.h * 0.42, bd = gate.h * 0.34
@@ -563,6 +566,7 @@ function nearArt(g: Geo): { els: SVGElement[]; waters: SVGGElement[] } {
     s('path', { class: 't29w-ink', d: stroke([[bx - bw / 2 - bd * 0.3, by + bd], [bx + bw / 2 + bd * 0.3, by + bd]], Math.max(1.4, bh * 0.08), 0.05, 0.05, 0.5), filter: 'url(#ink-rough)' }),
   ]
   const waters: SVGGElement[] = []
+  const levels: SVGTextElement[] = []
   // the wells from the back to the front; each one's pipe first (it lies on the ground behind the well)
   const order = [...g.wells].sort((a, b) => a.cy - b.cy)
   const pipes: SVGElement[] = []
@@ -611,18 +615,19 @@ function nearArt(g: Geo): { els: SVGElement[]; waters: SVGGElement[] } {
     const r = drawWell(w, q)
     els.push(...r.els)
     waters.push(r.water)
+    levels.push(r.level)
   }
   els.push(
     grass(W * 0.03, H * 1.01, H * 0.09, 2990),
     grass(W * 0.97, H * 1.01, H * 0.08, 2991),
     grass(W * (g.wide ? 0.34 : 0.04), H * (g.wide ? 0.97 : 0.8), H * 0.05, 2992))
-  return { els, waters }
+  return { els, waters, levels }
 }
 
 /** A stone well seen from above and behind: a curb of fitted blocks (top ring, a front face in courses), the dark shaft with
  *  its far wall in courses, the water disc with the moon on it (the group that sinks), moss at the bottom; the name carved
  *  small on the front of the curb. */
-function drawWell(w: Well, q: () => number): { els: SVGElement[]; water: SVGGElement } {
+function drawWell(w: Well, q: () => number): { els: SVGElement[]; water: SVGGElement; level: SVGTextElement } {
   const { cx, cy, rx, ry, hc } = w
   const ri = rx * 0.78, riy = ry * 0.74
   const id = `t29w-m${w.i}`
@@ -658,12 +663,14 @@ function drawWell(w: Well, q: () => number): { els: SVGElement[]; water: SVGGEle
     s('ellipse', { class: 't29w-wmoon', cx: f1(cx + ri * 0.22), cy: f1(wy - riy * 0.12), rx: f1(ri * 0.15), ry: f1(riy * 0.17) }),
     s('path', { class: 't29w-wripple', d: stroke(arc(ri * 0.62, riy * 0.5, 200, 330, riy * 0.12, 12), Math.max(0.8, ri * 0.02), 0.3, 0.3, 0.2) }))
   const name = G.wells[w.i].name
-  // carved small into the front of the rim, following its curve
-  const fs = clamp((ry - riy) * 0.62, 9.5, 14)
-  const rr = (ry + riy) / 2 + fs * 0.34, rrx = (rx + ri) / 2
-  const rimPath = `M${arc(rrx, rr, 150, 30, 0, 24).map(P).join('L')}`
+  // carved cleanly into the front of the rim, following its curve, with a live numeric water-level reading on the curb face
+  const fs = clamp((ry - riy) * 0.76, 12, 16.5)
+  const rr = (ry + riy) / 2 + fs * 0.36, rrx = (rx + ri) / 2
+  const rimPath = `M${arc(rrx, rr, 158, 22, 0, 24).map(P).join('L')}`
+  const level = s('text', { class: 't29w-level', x: f1(cx), y: f1(cy + ry + hc * 0.66), 'text-anchor': 'middle', 'font-size': f1(clamp(hc * 0.44, 10, 13.5)) }, '10/10') as SVGTextElement
   return {
     water,
+    level,
     els: [
       s('ellipse', { class: 't29w-contact', cx: f1(cx + rx * 0.12), cy: f1(cy + ry * 0.55 + hc), rx: f1(rx * 1.18), ry: f1(ry * 0.62) }),
       s('defs', null, s('clipPath', { id }, s('ellipse', { cx: f1(cx), cy: f1(cy), rx: f1(ri), ry: f1(riy) }))),
@@ -678,10 +685,11 @@ function drawWell(w: Well, q: () => number): { els: SVGElement[]; water: SVGGEle
       s('path', { class: 't29w-joint', d: joints + courses }),
       s('path', { class: 't29w-ink', d: stroke(arc(rx, ry, 8, 172, hc), Math.max(1.6, rx * 0.018), 0.15, 0.15, 0.3) + stroke(arc(ri, riy, 185, 355), Math.max(1.2, rx * 0.012), 0.2, 0.2, 0.3), filter: 'url(#ink-rough)' }),
       s('path', { class: 't29w-rim', d: stroke(arc(rx * 0.99, ry * 0.98, 200, 340), Math.max(1.2, rx * 0.014), 0.25, 0.25, 0.2) + stroke(arc(ri * 1.02, riy * 1.03, 20, 160), Math.max(1, rx * 0.01), 0.3, 0.3, 0.2) }),
-      // carved: a light lip below each stroke, the cut itself dark
+      // carved: a crisp shadow lip below each stroke, clear lettering on the stone rim
       s('path', { id: `${id}-rim`, d: rimPath, fill: 'none' }),
       s('text', { class: 't29w-carve-lip', 'font-size': f1(fs), transform: 'translate(0 1)' }, s('textPath', { href: `#${id}-rim`, startOffset: '50%', 'text-anchor': 'middle' }, name)),
       s('text', { class: 't29w-carve', 'font-size': f1(fs) }, s('textPath', { href: `#${id}-rim`, startOffset: '50%', 'text-anchor': 'middle' }, name)),
+      level,
       grass(cx - rx * 1.02, cy + ry * 0.4 + hc, rx * 0.3, 2996 + w.i * 3),
       grass(cx + rx * 0.98, cy + ry * 0.5 + hc, rx * 0.22, 2997 + w.i * 3),
     ],

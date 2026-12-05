@@ -24,6 +24,8 @@ Mở `npm run dev -- --port 5179` trong một cửa sổ terminal riêng.
 | Tranh, chữ và nút ở ba trang trong mỗi trạm | `node scripts/audit-station-prints.mjs --base http://127.0.0.1:5179/` |
 | Vòng đời WebGL và chất lượng đồ họa | `node scripts/audit-core-runtime.mjs` |
 
+Sau khi đóng gói HTML, `node scripts/audit-painted-scenes.mjs` kiểm ba cảnh tranh tương tác mới và thay đổi Giảm chuyển động trên Chromium và WebKit, cho cả VI/EN khi offline.
+
 Với trang Vào trạm, Câu hỏi nhỏ và Tóm lại trên Safari mô phỏng, dùng `--engine webkit --profiles phone,compact,landscape,tablet` khi chạy `audit-station-prints.mjs`. Báo cáo đi vào `artifacts/qa/` hoặc vị trí chỉ định bằng `--out` hay biến `OUT` ở công cụ hỗ trợ.
 
 ## Chuyển động và bản HTML

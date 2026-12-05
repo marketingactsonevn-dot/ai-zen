@@ -32,7 +32,7 @@ export function mistScene(ctx: SceneCtx) {
     g.append(s('path', { d: 'M-10 240H310V310H-10Z', class: 'f2' }))
     const pn = pine(r, [[324, 66], [288, 84], [258, 80], [226, 100], [190, 96]], 10)
     const pads = s('g', { class: 'sh', filter: 'url(#ink-wash)' }, ...pn.pads.map((d) => s('path', { d, 'fill-opacity': 0.12 })))
-    const ink = s('g', { class: 'sh', filter: 'url(#ink-rough)' }, s('path', { d: pn.bough, 'fill-opacity': 0.8 }), ...pn.twigs.map((d) => s('path', { d, 'fill-opacity': 0.7 })), ...pn.needles.map((d) => s('path', { d, 'fill-opacity': 0.55 })))
+    const ink = s('g', { class: 'sh' }, s('path', { d: pn.bough, 'fill-opacity': 0.8 }), ...pn.twigs.map((d) => s('path', { d, 'fill-opacity': 0.7 })), ...pn.needles.map((d) => s('path', { d, 'fill-opacity': 0.55 })))
     veiled.append(g, pads, ink)
   }
   const moon = h('div', { class: 't3f-moon' }, pic, cover)
@@ -119,7 +119,7 @@ export function mistScene(ctx: SceneCtx) {
     bg.append(s('circle', { cx: mc[0], cy: mc[1], r: mr * 1.34, fill: 'url(#t3f-sky)' }))
     // the moon window's frame: one brush ring, heavy at the start, lifting off before it closes.
     // At rest the moon is only a soft wash in the mist; the ring is brushed in when the first stone is touched.
-    frame = s('path', { class: 'k', 'fill-opacity': 0.42, opacity: cleared.size ? 1 : 0, d: brush(arc(mc[0], mc[1], mr * 0.985, mr * 0.985, -84, 262, 96), mr * 0.03, { a: 0.06, b: 0.45, min: 0.2, wob: 0.14 }).d, filter: 'url(#ink-rough)' })
+    frame = s('path', { class: 'k', 'fill-opacity': 0.42, opacity: cleared.size ? 1 : 0, d: brush(arc(mc[0], mc[1], mr * 0.985, mr * 0.985, -84, 262, 96), mr * 0.03, { a: 0.06, b: 0.45, min: 0.2, wob: 0.14 }).d })
     bg.append(frame)
     // three pebbles lead in from the scroll, smallest first
     const g0 = geo[0]
@@ -128,7 +128,7 @@ export function mistScene(ctx: SceneCtx) {
       const py = wide ? g0.y + g0.ry * (2.1 - f * 0.9) : g0.y + g0.ry * (2.6 - f * 1.2)
       const pr = base * (0.06 + k * 0.035)
       bg.append(
-        s('path', { class: 'st', d: ell(px, py, pr * 1.3, pr * 0.6), filter: 'url(#ink-rough)' }),
+        s('path', { class: 'st', d: ell(px, py, pr * 1.3, pr * 0.6) }),
         s('path', { class: 'sh', 'fill-opacity': 0.75, d: brush([[px - pr * 1.3, py], [px, py + pr * 0.62], [px + pr * 1.3, py - pr * 0.05]], Math.max(1, pr * 0.3), { a: 0.2, b: 0.3 }).d }))
     }
     // stepping stones, far first so the near ones overlap them: a flat top, a dark flank, a shadow on the ground
@@ -151,13 +151,13 @@ export function mistScene(ctx: SceneCtx) {
       const flank = `M${lower.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join('L')}L${under.slice().reverse().map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join('L')}Z`
       g.append(
         s('path', { class: 'sh', 'fill-opacity': 0.16, d: ell(x + rx * 0.1, y + ry * 0.8, rx * 1.12, ry * 0.85), filter: 'url(#ink-wash)' }),
-        s('path', { class: 'st-f', d: flank, filter: 'url(#ink-rough)' }),
-        s('path', { d: top, fill: 'url(#t3f-stone)', filter: 'url(#ink-rough)' }),
-        s('path', { class: 'sh', d: brush(under.slice(1), Math.max(1.8, rx * 0.075), { a: 0.12, b: 0.45 }).d, filter: 'url(#ink-rough)' }),
+        s('path', { class: 'st-f', d: flank }),
+        s('path', { d: top, fill: 'url(#t3f-stone)' }),
+        s('path', { class: 'sh', d: brush(under.slice(1), Math.max(1.8, rx * 0.075), { a: 0.12, b: 0.45 }).d }),
         s('path', { class: 'sh', 'fill-opacity': 0.55, d: brush(lower.slice(4, 13), Math.max(1, rx * 0.025), { a: 0.3, b: 0.3 }).d }),
         s('path', { class: 'rim', d: brush(pts.slice(14, 22), Math.max(1.2, rx * 0.05), { a: 0.25, b: 0.4 }).d }))
       if (i === 0) {
-        const mg = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+        const mg = s('g', { class: 'm' })
         // moss creeping over the near-left edge: many small dabs, denser at the rim
         for (let k = 0; k < 14; k++) {
           const a = Math.PI * (0.62 + r() * 0.5)

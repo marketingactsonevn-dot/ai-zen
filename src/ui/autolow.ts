@@ -33,13 +33,18 @@ export function watchScene(el: HTMLElement): () => void {
 }
 
 function toast() {
+  document.querySelector('.toast.autolow-toast')?.remove()
   const keep = h('button', { class: 'btn ghost', type: 'button' }, L.keepRich)
-  const note = h('div', { class: 'toast', role: 'status' }, h('span', null, L.autoLowToast), keep)
-  const close = () => note.remove()
+  const note = h('div', { class: 'toast autolow-toast', role: 'status' }, h('span', null, L.autoLowToast), keep)
+  let timer = 0
+  const close = () => {
+    clearTimeout(timer)
+    note.remove()
+  }
   keep.addEventListener('click', () => {
     close()
     setQuality('high') // the viewer's choice: re-mounts the scene in high quality
   })
   document.body.append(note)
-  setTimeout(close, 9000)
+  timer = window.setTimeout(close, 9000)
 }

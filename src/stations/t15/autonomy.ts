@@ -219,7 +219,7 @@ export function autonomyScene(ctx: SceneCtx) {
     sky.append(
       s('circle', { class: 't15a-sunhalo', cx: f1(sun[0]), cy: f1(sun[1]), r: f1(sunR * 2.6), fill: `url(#${id.pool})` }),
       s('path', { class: 't15a-sun', d: ell(sun[0], sun[1], sunR), filter: ctx.quality === 'low' ? null : 'url(#ink-wash)' }),
-      s('path', { class: 'k3', 'fill-opacity': 0.22, d: brush(arc(sun[0], sun[1], sunR * 1.02, sunR * 1.02, 120, 330, 30), Math.max(1, sunR * 0.05), { a: 0.3, b: 0.4, min: 0.1 }).d, filter: 'url(#ink-rough)' }))
+      s('path', { class: 'k3', 'fill-opacity': 0.22, d: brush(arc(sun[0], sun[1], sunR * 1.02, sunR * 1.02, 120, 330, 30), Math.max(1, sunR * 0.05), { a: 0.3, b: 0.4, min: 0.1 }).d }))
     if (!wide) {
       // portrait has a tall sky: two far ranges rise out of the mist behind the garden
       for (const [h0, h1, op] of [[0.4, 0.6, 0.07], [0.2, 0.34, 0.1]]) {
@@ -252,7 +252,7 @@ export function autonomyScene(ctx: SceneCtx) {
     }
     ridge.append(s('path', { d: `M${peak.map((p) => p.map(f1).join(' ')).join('L')}Z`, fill: `url(#${fade})`, 'fill-opacity': 0.16 }))
     svg.append(ridge)
-    svg.append(s('path', { class: 'k', 'fill-opacity': 0.35, d: brush(peak.slice(5, 14), Math.max(1, gh * 0.012), { a: 0.25, b: 0.35 }).d, filter: 'url(#ink-rough)' }))
+    svg.append(s('path', { class: 'k', 'fill-opacity': 0.35, d: brush(peak.slice(5, 14), Math.max(1, gh * 0.012), { a: 0.25, b: 0.35 }).d }))
     const goal = s('g', { class: 't15a-goal', opacity: 0 },
       s('circle', { class: 'v', cx: f1(gx), cy: f1(horizon - gh - 9), r: 3 }),
       s('text', { class: 'lab', x: f1(gx), y: f1(horizon - gh - 18), 'text-anchor': gx > W - 50 ? 'end' : 'middle' }, A.goal))
@@ -314,7 +314,7 @@ export function autonomyScene(ctx: SceneCtx) {
     svg.append(s('path', { class: 'k3', 'fill-opacity': 0.4, d: brush([[W * 0.04, sandBot - 1], [W * 0.5, sandBot], [W * 0.96, sandBot - 1.5]], 3, { a: 0.1, b: 0.2, min: 0.3 }).d, filter: `url(#${id.dryH})` }))
     svg.append(s('path', { d: ell(lx + LH * 0.25, ground + 2, LH * 0.8, LH * 0.13), fill: `url(#${id.pool})` }))
     // moss creeping between the stepping stones, thinning out into the distance
-    const dabs = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+    const dabs = s('g', { class: 'm' })
     for (let n = 0; n < 70; n++) {
       const k = 0.7 + r() * 2.6
       const [x, y0] = path(k, false)
@@ -326,7 +326,7 @@ export function autonomyScene(ctx: SceneCtx) {
     }
     svg.append(dabs)
     // grass tufts at the lantern's foot
-    const tufts = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+    const tufts = s('g', { class: 'm' })
     for (const [dx, n0] of [[-0.24, 5], [0.2, 4], [0.32, 3]]) {
       const bx = lx + dx * LH
       for (let n = 0; n < n0; n++) {
@@ -410,10 +410,10 @@ export function autonomyScene(ctx: SceneCtx) {
     const clipId = nextId('t15c')
     const clipR = s('rect', { x: 0, y: f1(-shh / 2 - 2), width: 1, height: f1(shh + 4) })
     const paper = s('g', { 'clip-path': `url(#${clipId})` },
-      s('path', { class: 'card', d: `M0 ${f1(-shh / 2)}L${f1(sw)} ${f1(-shh / 2 + 1)}L${f1(sw)} ${f1(shh / 2)}L0 ${f1(shh / 2 - 0.5)}Z`, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'card', d: `M0 ${f1(-shh / 2)}L${f1(sw)} ${f1(-shh / 2 + 1)}L${f1(sw)} ${f1(shh / 2)}L0 ${f1(shh / 2 - 0.5)}Z` }),
       s('path', { class: 'k3', 'fill-opacity': 0.5, d: brush([[sw * 0.06, -shh / 2 + 1], [sw * 0.94, -shh / 2 + 1.6]], Math.max(1, sw * 0.012), { straight: true, a: 0.2, b: 0.2 }).d }),
       ...[0, 1, 2].map((i) => s('path', { class: 'k2', 'fill-opacity': 0.75, d: brush(cursive(sw * 0.16, -shh * 0.2 + i * shh * 0.22, sw * (0.16 + [0.58, 0.46, 0.34][i]), Math.max(1, shh * 0.06), i * 2), Math.max(0.9, sw * 0.016), { a: 0.05, b: 0.2, min: 0.4 }).d })),
-      s('path', { class: 'v', d: `M${f1(sw * 0.74)} ${f1(shh * 0.12)}h${f1(sw * 0.1)}v${f1(sw * 0.1)}h${f1(-sw * 0.1)}Z`, filter: 'url(#ink-rough)' }))
+      s('path', { class: 'v', d: `M${f1(sw * 0.74)} ${f1(shh * 0.12)}h${f1(sw * 0.1)}v${f1(sw * 0.1)}h${f1(-sw * 0.1)}Z` }))
     const roller = (len: number) => s('path', { class: 'k', 'fill-opacity': 0.85, d: brush([[0, -len / 2], [0, len / 2]], Math.max(2, sw * 0.07), { straight: true, a: 0.06, b: 0.06, min: 0.8 }).d })
     const rollR = s('g', null, roller(shh * 1.22))
     const scrollLab = s('text', { class: 'lab', x: f1(sw / 2), y: f1(-shh / 2 - 8), 'text-anchor': 'middle', opacity: 0 }, A.report)
@@ -454,8 +454,8 @@ export function autonomyScene(ctx: SceneCtx) {
     const cy0 = -ch2
     const loop: Pt[] = [[4, cy0 + 1], [cw2 * 0.5, cy0 - 1], [cw2 - 2, cy0 + 1.5], [cw2 + 1, cy0 + ch2 * 0.5], [cw2 - 3, -1], [cw2 * 0.4, 0.5], [12, 0], [2, 7], [5, -1], [-1, cy0 + ch2 * 0.5], [5, cy0 + 0.5]]
     askIn.prepend(
-      s('path', { class: 'card', d: `M${loop.map((p) => p.map(f1).join(' ')).join('L')}Z`, filter: 'url(#ink-rough)' }),
-      s('path', { class: 'k2', 'fill-opacity': 0.8, d: brush(loop, Math.max(1, fs * 0.09), { a: 0.04, b: 0.08, min: 0.4 }).d, filter: 'url(#ink-rough)' }))
+      s('path', { class: 'card', d: `M${loop.map((p) => p.map(f1).join(' ')).join('L')}Z` }),
+      s('path', { class: 'k2', 'fill-opacity': 0.8, d: brush(loop, Math.max(1, fs * 0.09), { a: 0.04, b: 0.08, min: 0.4 }).d }))
     P = { orb: o, thread, glow: L.glow, win: L.win, foot, trace, check, branch, bTrace, sugg, speech, ripples, goal, ask, askIn, scroll, scrollHome, unroll, scrollLab, you, youHome, youOn }
 
     // mist over the far end of the path: the agent at level 5 walks into it

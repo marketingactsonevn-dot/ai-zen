@@ -227,7 +227,7 @@ export function pebble(x: number, y: number, rx: number, ry: number, seed: numbe
   const g = s('g', { class: 't17-peb' })
   g.append(
     s('path', { class: 'sh', 'fill-opacity': 0.18, d: ell(x + rx * 0.06, y + ry * 0.04, rx * 1.02, ry * 0.26), filter: 'url(#ink-wash)' }),
-    s('g', { filter: 'url(#ink-rough)' },
+    s('g', null,
       s('path', { d: body, fill: `url(#${id.stone})` }),
       s('path', { class: 'sh', 'fill-opacity': 0.2, d: brush(lower.slice(1, 15), ry * 0.9, { a: 0.3, b: 0.3, min: 0.3 }) }),
       s('path', { class: 'sh', 'fill-opacity': 0.75, d: brush(lower.slice(0, 16), Math.max(1.4, ry * 0.12), { a: 0.2, b: 0.25 }) }),
@@ -248,7 +248,7 @@ export function pebble(x: number, y: number, rx: number, ry: number, seed: numbe
     return gg
   }
   if (o.moss) {
-    const mg = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+    const mg = s('g', { class: 'm' })
     // a little moss in the shadow at the foot of the lowest stone
     for (let i = 0; i < 7; i++) {
       const t = Math.PI * (0.6 + r() * 0.3)
@@ -282,10 +282,10 @@ export function isle(x: number, y: number, rx: number, ry: number, seed: number)
     s('path', { class: 'm', 'fill-opacity': 0.22, d: blob(outer), filter: 'url(#ink-wash)' }),
     s('path', { class: 'm', 'fill-opacity': 0.26, d: blob(shape(0.8, 0.7, 0.3, -rx * 0.04, -ry * 0.1)), filter: 'url(#ink-wash)' }),
     s('path', { class: 'm', 'fill-opacity': 0.3, d: blob(shape(0.5, 0.45, 0.35, rx * 0.06, -ry * 0.2)), filter: 'url(#ink-wash)' }),
-    s('path', { class: 'sh', 'fill-opacity': 0.55, d: brush(front.map(([a, b]) => [a, b + ry * 0.06] as Pt), Math.max(1.4, ry * 0.12), { a: 0.25, b: 0.35 }), filter: 'url(#ink-rough)' }))
+    s('path', { class: 'sh', 'fill-opacity': 0.55, d: brush(front.map(([a, b]) => [a, b + ry * 0.06] as Pt), Math.max(1.4, ry * 0.12), { a: 0.25, b: 0.35 }) }))
   // moss dabs: thick at the heart, scattering toward the rim
   // a few tufts at the rim where the moss meets the sand
-  const mg = s('g', { class: 'm dabs', filter: 'url(#ink-rough)' })
+  const mg = s('g', { class: 'm dabs' })
   const nm = 5 + Math.round(rx / 14)
   for (let i = 0; i < nm; i++) {
     const t = Math.PI * (0.1 + r() * 0.8) + (r() < 0.35 ? Math.PI : 0)

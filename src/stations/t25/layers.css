@@ -3,8 +3,6 @@
 .t25l {
   left: calc(50% - 50vw);
   right: calc(50% - 50vw);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 86%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 86%, transparent);
 }
 .t25l-world {
   position: absolute;

@@ -102,19 +102,21 @@
 }
 
 /* ── the lantern's light is the key: dark all round it, a warm pool under it */
-.t35s-dark,
+.t35s-dark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle var(--dr, 1200px) at var(--lx, 50%) var(--ly, 65%), transparent 0, transparent 9%, color-mix(in srgb, var(--wash) 24%, transparent) 22%, color-mix(in srgb, var(--wash) 46%, transparent) 40%);
+}
+:root[data-theme='dark'] .t35s-dark {
+  background: radial-gradient(circle var(--dr, 1200px) at var(--lx, 50%) var(--ly, 65%), transparent 0, transparent 8%, rgba(0, 0, 6, 0.5) 20%, rgba(0, 0, 6, 0.74) 38%);
+}
 .t35s-pool {
   position: absolute;
   left: 0;
   top: 0;
   border-radius: 50%;
   pointer-events: none;
-}
-.t35s-dark {
-  background: radial-gradient(closest-side, transparent 0, transparent 9%, color-mix(in srgb, var(--wash) 24%, transparent) 22%, color-mix(in srgb, var(--wash) 46%, transparent) 40%);
-}
-:root[data-theme='dark'] .t35s-dark {
-  background: radial-gradient(closest-side, transparent 0, transparent 8%, rgba(0, 0, 6, 0.5) 20%, rgba(0, 0, 6, 0.74) 38%);
 }
 .t35s-pool {
   background: radial-gradient(closest-side, color-mix(in srgb, var(--lantern) 55%, transparent), color-mix(in srgb, var(--lantern) 20%, transparent) 38%, transparent 72%);
@@ -430,7 +432,7 @@
   border-bottom: 11px solid color-mix(in srgb, var(--lantern) 26%, var(--wash));
   padding: 12px clamp(14px, 3%, 28px) 10px 104px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .25 .45 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     linear-gradient(180deg, color-mix(in srgb, var(--lantern) 7%, var(--card)), var(--card));
 }
 :root[data-theme='dark'] .t35s-inner .p2x-paper {
@@ -834,9 +836,6 @@
 .t35s { overflow: clip; }
 /* The reusable skill card is a reading surface above the illustrated shelf. */
 .t35s-ledge .p2k-fold { pointer-events: auto; }
-.t35s-ledge:has(.p2k-fold.open) { display: block; z-index: 30; inset: auto 4% 24px auto; left: auto !important; bottom: 24px !important; width: min(560px, 92%) !important; max-height: calc(100% - 48px); padding: 4px; border: 0; background: transparent; overflow-y: auto; touch-action: pan-y; user-select: text; }
-.t35s-ledge:has(.p2k-fold.open) .t35s-pouch-slip { display: none; }
-.t35s-ledge:has(.p2k-fold.open) .p2k-fold { width: 100%; min-height: 0; max-height: none; }
 
 /* A tokonoma lit through an open round window. Bleached cedar dissolves into
    the paper ground. The hanging silk and its red cords carry the dark notes. */
@@ -859,8 +858,8 @@
 .t35s .t35s-groove { stroke: var(--alcove-ink); stroke-width: 1.3; opacity: .65; }
 .t35s .t35s-notch { fill: var(--alcove-ink); opacity: .55; }
 .t35s::before { background: linear-gradient(0deg,var(--paper),transparent 7%,transparent 92%,color-mix(in srgb,var(--paper) 65%,transparent)); }
-.t35s .t35s-dark { background: radial-gradient(closest-side, transparent 10%, color-mix(in srgb,var(--alcove-ink) 6%,transparent) 28%, color-mix(in srgb,var(--alcove-ink) 13%,transparent) 42%); }
-:root[data-theme='dark'] .t35s .t35s-dark { background: radial-gradient(closest-side,transparent 9%,#05090e33 27%,#04090e63 42%); }
+.t35s .t35s-dark { background: radial-gradient(circle var(--dr, 1200px) at var(--lx, 50%) var(--ly, 65%), transparent 10%, color-mix(in srgb,var(--alcove-ink) 6%,transparent) 28%, color-mix(in srgb,var(--alcove-ink) 13%,transparent) 42%); }
+:root[data-theme='dark'] .t35s .t35s-dark { background: radial-gradient(circle var(--dr, 1200px) at var(--lx, 50%) var(--ly, 65%), transparent 9%, #05090e33 27%, #04090e63 42%); }
 .t35s .t35s-beam { opacity: .10; }
 .t35s .t35s-bars { opacity: .4; }
 .t35s .t35s-moonrim { opacity: .9; }
@@ -900,7 +899,7 @@
 .t35s.tight:not(.port) .t35s-inner .p2x-paper { padding: 4px 12px 5px 92px; border-block-width: 5px; }
 .t35s.tight:not(.port) .t35s-seal { left: 29px; bottom: 8px; }
 .t35s.tight:not(.port) .t35s-seal .p2x-copy { width: 50px; }
-.t35s.tight.is-open:not(.port) .t35s-ledge:not(:has(.p2k-fold.open)) {
+.t35s.tight.is-open:not(.port) .t35s-ledge {
   bottom: 8% !important; left: 75% !important; width: 23% !important;
 }
 .t35s.tight.is-open:not(.port) .t35s-lamp { opacity: 0; pointer-events: none; }
@@ -916,6 +915,6 @@
 .t35s.tight.port .t35s-seal { position: absolute; top: 4px; right: 6px; bottom: auto; left: auto; min-height: 40px; padding: 0; border: 0; background: transparent; }
 .t35s.tight.port .t35s-seal .p2x-copy { width: 48px; gap: 1px; font-size: 10px; }
 .t35s.tight.port .t35s-seal .p2x-copy::before { width: 22px; height: 22px; }
-.t35s.tight.port.is-open .t35s-ledge:not(:has(.p2k-fold.open)) { bottom: 4px !important; left: 5% !important; }
+.t35s.tight.port.is-open .t35s-ledge { bottom: 4px !important; left: 5% !important; }
 .t35s.tight.port .t35s-ledge:has(.t35s-pouch-slip:not([hidden])) .p2k-fold { display: none; }
 .t35s.tight.port .t35s-pouch { width: 36px; right: -35px; }

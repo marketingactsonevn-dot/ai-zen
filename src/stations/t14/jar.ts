@@ -130,9 +130,9 @@ function mount(ctx: SceneCtx) {
     svg.append(s('g', { transform: T(jx, jy, k) }, jar.base, glassIn))
     // arms (behind the brain, above the tools): one calligraphic stroke each, ending in a brush tip that touches
     const washG = s('g', { filter: 'url(#ink-wash)' })
-    const armG = s('g', { class: 't14-arms', filter: 'url(#ink-rough)' })
+    const armG = s('g', { class: 't14-arms' })
     const hairG = s('g', { opacity: 0.7 })
-    const handG = s('g', { filter: 'url(#ink-rough)' })
+    const handG = s('g')
     const aw = 11.5 * k
     const arms = built.map(({ sc }, i) => {
       const [tx, ty] = tools[i]

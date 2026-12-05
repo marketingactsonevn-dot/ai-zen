@@ -625,7 +625,7 @@ export function houseScene(ctx: SceneCtx) {
         s('path', { class: 't33h-seam', d: lines([[0, 2, w, 2]], 1.4) }),
         s('path', { class: 't33h-moss', d: blob(w * 0.2, hh, w * 0.12, hh * 0.5, Math.round(w), 0.3, 12), filter: 'url(#ink-wash)' }))
       cam.append(
-        plane('t33h-groundbed', Wp * 3, Dp * 3.4, [0, T + 1, 0], FLAT, null),
+        plane('t33h-groundbed', Wp * 1.55, Dp * 1.9, [0, T + 1, 0], FLAT, null),
         plane('t33h-contactbed', Wp + B * 0.5, Dp + B * 0.5, [B * 0.08, T, B * 0.06], FLAT, null),
         plane('t33h-sand', Wp, Dp, [0, 0, 0], FLAT, UP, [sand(Wp, Dp, B, houseRect, rocks, Wp / 2 + bx(4), 3346)], false, 0.5),
         plinthFront = plane('t33h-pl', Wp, T, [0, T / 2, Dp / 2], '', FRONT, [plinthSide(Wp, T)]),

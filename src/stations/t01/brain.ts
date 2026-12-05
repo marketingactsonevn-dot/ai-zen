@@ -315,15 +315,6 @@ function* garden(ctx: SceneCtx, c: BrainCopy, onCleanup: (fn: () => void) => voi
   const helpId = nextId('t1-help')
   const host = h('div', { class: 't1-brain', tabindex: '0', role: 'button', 'aria-label': c.aria, 'aria-describedby': helpId })
   const halo = h('div', { class: 't1-halo', 'aria-hidden': 'true' })
-  // dawn sun (a pale moon at night) rising behind the garden, where the brain will form; it fades as the grains gather
-  const sunId = nextId('t1-sun')
-  const sun = s('svg', { class: 't1-sun', viewBox: '0 0 100 100', 'aria-hidden': 'true' },
-    s('defs', null, s('radialGradient', { id: sunId },
-      s('stop', { offset: '0', 'stop-color': 'currentColor', 'stop-opacity': 0.8 }),
-      s('stop', { offset: '0.86', 'stop-color': 'currentColor', 'stop-opacity': 1 }),
-      s('stop', { offset: '0.95', 'stop-color': 'currentColor', 'stop-opacity': 0.6 }),
-      s('stop', { offset: '1', 'stop-color': 'currentColor', 'stop-opacity': 0 }))),
-    s('circle', { cx: 50, cy: 50, r: 50, fill: `url(#${sunId})` }))
   const mist = h('div', { class: 't1-mist', 'aria-hidden': 'true' })
   const ring = s('svg', { class: 't1-hold', viewBox: '0 0 80 80', 'aria-hidden': 'true' },
     s('circle', { class: 't1-hold-wash', cx: 40, cy: 40, r: 30 }),
@@ -331,7 +322,7 @@ function* garden(ctx: SceneCtx, c: BrainCopy, onCleanup: (fn: () => void) => voi
     s('circle', { class: 't1-hold-ring', cx: 40, cy: 40, r: 30, pathLength: 1, transform: 'rotate(-90 40 40)' }))
   const help = h('p', { class: 'visually-hidden', id: helpId }, c.help)
   const live = h('p', { class: 'visually-hidden', 'aria-live': 'polite' })
-  host.append(sun, halo, mist, ring, help, live)
+  host.append(halo, mist, ring, help, live)
 
   // The sand ⟷ brain track: grains on the left thicken into one thread on the right; the pebble marks where you are.
   const scrubIn = h('input', { class: 't1-scrub-input', type: 'range', min: '0', max: '1', step: 'any', value: '0', 'aria-label': c.scrub.label })
@@ -716,7 +707,6 @@ function* garden(ctx: SceneCtx, c: BrainCopy, onCleanup: (fn: () => void) => voi
   const camPos = new THREE.Vector3()
   const look = new THREE.Vector3()
   let camE = 0
-  const sunP = new THREE.Vector3()
   const frame = (w: number, hgt: number) => {
     const tall = Math.max(1, (1.2 * hgt) / w)
     dist1 = 5.8 * Math.pow(tall, 0.6) // narrow screens: pull back, but keep the brain large
@@ -729,14 +719,6 @@ function* garden(ctx: SceneCtx, c: BrainCopy, onCleanup: (fn: () => void) => voi
     scrub.classList.toggle('is-vertical', hgt < 300) // short strip: the track stands at the right edge, sand below, brain above
     lift = Math.min(0.6, (tall - 1) * 0.5) // portrait: lift the final aim so the brain sits mid-frame
     U.uScale.value = (hgt / 600) * 5 * renderer.getPixelRatio()
-    // the low sun hangs just above the garden's far edge, over where the brain will gather
-    placeCamera(0)
-    camera.updateMatrixWorld()
-    sunP.set(0, SAND_Y, -3.4).project(camera)
-    const d = w > hgt ? Math.min(0.24 * w, 0.4 * hgt) : 0.46 * w
-    const cy = Math.max(d * 0.56, ((1 - sunP.y) / 2) * hgt - d * 0.22)
-    host.style.setProperty('--sy', `${Math.round(cy)}px`)
-    host.style.setProperty('--sd', `${Math.round(d)}px`)
     placeCamera(camE)
   }
   function placeCamera(e: number) {

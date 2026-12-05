@@ -217,7 +217,7 @@ export function powerScene(ctx: SceneCtx) {
   const more = s('g', { class: 't18p-more', opacity: 0 })
   svg.append(more)
   {
-    const g = { body: s('g', low ? null : { filter: 'url(#ink-wash)' }), dry: s('g', low ? null : { filter: 'url(#ink-dry)' }), ink: s('g', low ? null : { filter: 'url(#ink-rough)' }), thin: s('g') }
+    const g = { body: s('g', low ? null : { filter: 'url(#ink-wash)' }), dry: s('g', low ? null : { filter: 'url(#ink-dry)' }), ink: s('g', low ? null : null), thin: s('g') }
     more.append(g.body, g.dry, g.ink, g.thin)
     hall(388, 604, 244, 300, 22, g)
     racks(398, 594, 254, 292, 6, g, r)
@@ -256,7 +256,7 @@ export function powerScene(ctx: SceneCtx) {
       }
     }
   }
-  const water = s('g', low ? null : { filter: 'url(#ink-rough)' })
+  const water = s('g', low ? null : null)
   pond.append(water)
   for (let i = 0; i < 16; i++) {
     const x = 290 + r() * 480
@@ -505,11 +505,11 @@ export function powerScene(ctx: SceneCtx) {
     const l24 = (L * 415) / 1000
     bar24.replaceChildren(
       s('path', { class: 'k', 'fill-opacity': 0.12, d: brush([[3, 13], [l24 * 0.5, 12.4], [l24, 12.8]], 15, { a: 0.04, b: 0.18, min: 0.4 }).d, filter: 'url(#ink-wash)' }),
-      s('path', { class: 'k b-ink', 'fill-opacity': 0.82, d: brush([[3, 12], [l24 * 0.5, 11.6], [l24, 12.2]], 9, { a: 0.05, b: 0.3, min: 0.3, wob: 0.06 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'k b-ink', 'fill-opacity': 0.82, d: brush([[3, 12], [l24 * 0.5, 11.6], [l24, 12.2]], 9, { a: 0.05, b: 0.3, min: 0.3, wob: 0.06 }).d }),
     )
     bar30.replaceChildren(
       s('path', { class: 'k b-guide', d: brush([[3, 12], [L, 12]], 1, { straight: true, a: 0.01, b: 0.01, min: 1, wob: 0 }).d }),
-      s('path', { class: 'k b-ink', 'fill-opacity': 0.42, d: brush([[3, 12], [L * 0.5, 11.4], [L, 12.4]], 11, { a: 0.03, b: 0.3, min: 0.25, wob: 0.08 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'k b-ink', 'fill-opacity': 0.42, d: brush([[3, 12], [L * 0.5, 11.4], [L, 12.4]], 11, { a: 0.03, b: 0.3, min: 0.25, wob: 0.08 }).d }),
     )
     syncBars(false)
   }
@@ -650,10 +650,10 @@ export function powerScene(ctx: SceneCtx) {
   })
   ctx.prompt(S.prompt)
 
-  // the picture unrolls like a handscroll
+  // the picture unrolls crisply like a Kyoto handscroll
   if (!ctx.reduced) {
-    gsap.fromTo(stage, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 2.4, ease: 'power2.inOut', delay: 0.3, clearProps: 'clipPath' })
-    gsap.from([ridges, sky], { opacity: 0, duration: 2.2, delay: 0.6, ease: 'power1.out' })
+    gsap.fromTo(stage, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.25, ease: 'power2.out', delay: 0.08, clearProps: 'clipPath' })
+    gsap.from([ridges, sky], { opacity: 0, duration: 1.2, delay: 0.16, ease: 'power1.out' })
   }
   gsap.set(labs, { opacity: 0 })
 

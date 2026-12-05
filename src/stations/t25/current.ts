@@ -269,10 +269,10 @@ function plan(W: number, H: number): Geo {
   }
   const rel = { head: smooth(D.head).map(un), lg: smooth(D.long).map(un), sh: smooth(D.short).map(un) }
   const ww = land ? Math.max(70, W * 0.085) : Math.max(56, W * 0.22)
-  // the plane: the stream plus a margin of bank (kept small: every px of it is rasterised)
+  // the plane: the stream plus a compact margin of bank (kept tight: every px of it is rasterised)
   const all = [...rel.head, ...rel.lg, ...rel.sh]
-  const x0 = Math.min(...all.map((p) => p[0])) - ww * 2.6, x1 = Math.max(...all.map((p) => p[0])) + ww * 2.6
-  const y0 = Math.min(...all.map((p) => p[1])) - ww * 3.6, y1 = Math.max(...all.map((p) => p[1])) + ww * 1.6
+  const x0 = Math.min(...all.map((p) => p[0])) - ww * 1.5, x1 = Math.max(...all.map((p) => p[0])) + ww * 1.5
+  const y0 = Math.min(...all.map((p) => p[1])) - ww * 1.9, y1 = Math.max(...all.map((p) => p[1])) + ww * 1.1
   const E = (p: Pt): Pt => [p[0] - x0, p[1] - y0]
   const head = rel.head.map(E), lg = rel.lg.map(E), sh = rel.sh.map(E)
   const join = (b: Pt[]) => along([...head.slice(0, -2), ...b])

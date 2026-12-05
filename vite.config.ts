@@ -31,6 +31,15 @@ export default defineConfig({
   plugins: [
     localeContent(),
     {
+      // Both formats contain the same glyphs. All browsers that can run the app support WOFF2.
+      name: 'fontsource-woff2',
+      enforce: 'pre',
+      transform(css, id) {
+        if (!id.includes('/@fontsource/') || !id.endsWith('.css')) return
+        return css.replace(/(format\('woff2'\)),\s*url\([^)]+\.woff\) format\('woff'\)/g, '$1')
+      },
+    },
+    {
       // Many stations are edited in parallel during development: edits to one station must not
       // full-reload every open tab. Station/extras files are invalidated but not pushed; reload to see them.
       name: 'quiet-station-hmr',

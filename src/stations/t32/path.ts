@@ -44,23 +44,27 @@ function slots(g: SlotGeo): Pt[] {
   G.row = row
   G.unit = w
   G.boxH = bh
-  // the camera low: a big lantern at the lower third, the steps' stone behind it to the left, the house far off on the other side
-  G.S = row ? 1.75 : 1.05 // a desk: the built lantern stands ~45 % of the frame's height, the hero
+  // the camera low: a big lantern slightly right of center, a broad stele to its left, the house far off right
+  G.S = row ? 1.72 : 1.05 // a desk: the built lantern stands ~45 % of the frame's height, the hero
   G.hz = g.top + H * (row ? 0.42 : 0.22)
-  const x = row ? g.w * 0.5 : g.w * 0.68
-  const ground = g.top + H * (row ? 0.78 : 0.58)
+  const x = row ? g.w * 0.54 : g.w * 0.68
+  const ground = g.top + H * (row ? 0.79 : 0.58)
   G.foot = [x, ground]
+  const steleW = row ? clamp(g.w * 0.255, 276, 348) : Math.min(156, x - G.S * w * 0.46 - 14)
+  const steleH = row ? clamp(H * 0.54, 304, 360) : Math.max(154, H * 0.28)
   G.stele = row
-    ? { x: g.w * 0.27 - 95, y: g.top + H * 0.6 - 236, w: 190, h: 236 }
-    : { x: 10, y: g.top + H * 0.3, w: Math.min(132, x - G.S * w * 0.49 - 16), h: Math.max(136, H * 0.25) }
-  G.house = row ? [g.w * 0.8, G.hz + 6, 112] : [g.w * 0.2, G.hz + 4, 64]
-  let y = ground
-  G.slot = Array.from({ length: g.n }, (_, i) => {
-    const hh = PH[i] * G.S * w
-    const c: Pt = [x, y - hh / 2]
-    y -= hh * 0.97
-    return c
-  })
+    ? { x: Math.max(20, Math.min(g.w * 0.075, x - G.S * w * 0.55 - steleW - 28)), y: Math.max(g.top + 20, ground - steleH - H * 0.045), w: steleW, h: steleH }
+    : { x: 10, y: g.top + H * 0.26, w: steleW, h: steleH }
+  G.house = row ? [g.w * 0.82, G.hz + 6, 112] : [g.w * 0.2, G.hz + 4, 64]
+  // Seat each tier snugly into the hexagonal perspective plane of the tier below (no floating cap gap)
+  const u = G.S * w
+  const hs = PH.map((p) => p * u)
+  const c0 = ground - hs[0] * 0.5
+  const c1 = c0 - hs[0] * 0.36 - hs[1] * 0.44
+  const c2 = c1 - hs[1] * 0.44 - hs[2] * 0.39
+  const c3 = c2 - hs[2] * 0.44 - hs[3] * 0.21
+  const cyList = [c0, c1, c2, c3]
+  G.slot = Array.from({ length: g.n }, (_, i) => [x, cyList[i] ?? ground] as Pt)
   // a resize: the steps already carved follow their stone
   document.querySelectorAll<HTMLElement>('.t32p .p2s-stone.placed').forEach((el) => {
     const k = PARTS.findIndex((c) => el.querySelector(`.${c}`))
@@ -85,14 +89,15 @@ function pile(g: SlotGeo): Pt[] {
 /** a step set in the lantern: its tag is carved on the standing stone, base at the foot of the stone, roof at its top */
 function carve(el: HTMLElement, k: number) {
   const { x, y, w, h } = G.stele
-  const pad = G.row ? 16 : 9
-  const head = G.row ? 40 : 30 // the tier count is carved across the stone's crown
-  const line = (h - head - pad) / 4
+  const padX = G.row ? Math.max(22, Math.round(w * 0.1)) : 10
+  const footPad = G.row ? 18 : 10
+  const head = G.row ? 50 : 32 // the tier count is carved across the stone's crown
+  const line = (h - head - footPad) / 4
   const [sx, sy] = G.slot[k] ?? [0, 0]
   const bx = sx - G.unit / 2, by = sy - G.boxH / 2 // the part's box, where its tag lives
-  el.style.setProperty('--lx', `${f1(x + pad - bx)}px`)
+  el.style.setProperty('--lx', `${f1(x + padX - bx)}px`)
   el.style.setProperty('--ly', `${f1(y + head + (3 - k) * line - by)}px`)
-  el.style.setProperty('--lw', `${f1(w - pad * 2)}px`)
+  el.style.setProperty('--lw', `${f1(w - padX * 2)}px`)
   el.style.setProperty('--lh', `${f1(line)}px`)
 }
 
@@ -152,7 +157,7 @@ function piece(i: number, { w, h, seed }: { w: number; h: number; seed: number }
     body.append(
       ...faces(hb), ...faces(hs),
       s('path', { class: 't32p-grain', d: speckle(r, cx - pw / 2, y0 + ph * 0.4, pw, ph * 0.55, 40) }),
-      s('path', { class: 't32p-ink', d: stroke(hb.edge, 1.6, 0.1, 0.1, 0.4) + stroke(hs.edge, 1.2, 0.1, 0.1, 0.4), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't32p-ink', d: stroke(hb.edge, 1.6, 0.1, 0.1, 0.4) + stroke(hs.edge, 1.2, 0.1, 0.1, 0.4) }),
       s('path', { class: 't32p-rim', d: stroke(hb.rim, 1.2, 0.2, 0.3, 0.2) + stroke(hs.rim, 1, 0.2, 0.3, 0.2) }),
       s('path', { class: 't32p-moss', d: blob(cx - pw * 0.3, y1 - ph * 0.08, pw * 0.16, ph * 0.1, seed + 3, 0.35) + blob(cx + pw * 0.28, y1 - ph * 0.04, pw * 0.1, ph * 0.08, seed + 4, 0.35) + blob(cx - pw * 0.05, y0 + ph * 0.42, pw * 0.12, ph * 0.05, seed + 5, 0.3) }))
   } else if (i === 1) {
@@ -169,28 +174,32 @@ function piece(i: number, { w, h, seed }: { w: number; h: number; seed: number }
       s('ellipse', { class: 't32p-top', cx: f1(cx), cy: f1(y0 + ry), rx: f1(rw), ry: f1(ry) }),
       s('path', { class: 't32p-grain', d: speckle(r, cx - rw, y0 + ry, rw * 2, ph - ry * 2, 34) }),
       s('path', { class: 't32p-band', d: band(cy - 2) + band(cy + 2) }),
-      s('path', { class: 't32p-ink', d: stroke([[cx + rw, y0 + ry], [cx + sw, cy], [cx + rw, y1 - ry]], 1.5, 0.1, 0.1, 0.4) + stroke(curve([cx - rw, y1 - ry], [cx, y1 + ry * 0.9], [cx + rw, y1 - ry], 8), 1.6, 0.1, 0.1, 0.4), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't32p-ink', d: stroke([[cx + rw, y0 + ry], [cx + sw, cy], [cx + rw, y1 - ry]], 1.5, 0.1, 0.1, 0.4) + stroke(curve([cx - rw, y1 - ry], [cx, y1 + ry * 0.9], [cx + rw, y1 - ry], 8), 1.6, 0.1, 0.1, 0.4) }),
       s('path', { class: 't32p-rim', d: stroke(curve([cx - rw + 1, y0 + ry], [cx - rw * 0.3, y0 - ry * 0.2], [cx + rw * 0.4, y0 + ry * 0.1], 8), 1.1, 0.2, 0.3, 0.2) }),
       s('path', { class: 't32p-moss', d: blob(cx - rw * 0.4, y1 - ph * 0.12, rw * 0.35, ph * 0.04, seed + 6, 0.35) }))
   } else if (i === 2) {
     // the platform (chūdai), then the fire box (hibukuro) on it: hexagonal, a window cut through its front, a round moon
     // window and a crescent in its sides; a halo for when it burns
-    const ch = ph * 0.26, bh = ph * 0.62
-    const plat = hexBlock(cx, y1 - ch * 0.9, pw / 2, ch * 0.7, tilt)
-    const box = hexBlock(cx, y0 + ph * 0.06, pw * 0.36, bh, tilt)
-    const cap = hexBlock(cx, y0, pw * 0.4, ph * 0.08, tilt)
+    const ch = ph * 0.26, bh = ph * 0.6
+    const plat = hexBlock(cx, y1 - ch * 0.92, pw / 2, ch * 0.68, tilt)
+    const box = hexBlock(cx, y0 + ph * 0.1, pw * 0.36, bh, tilt)
+    const cap = hexBlock(cx, y0 + ph * 0.04, pw * 0.365, ph * 0.08, tilt)
     const win = (f: Pt[], u0: number, u1: number, v0: number, v1: number) => `M${[onFace(f, u0, v0), onFace(f, u1, v0), onFace(f, u1, v1), onFace(f, u0, v1)].map((q) => `${f1(q[0])} ${f1(q[1])}`).join('L')}Z`
-    const mc = onFace(box.q.lit, 0.5, 0.48)
+    const mc = onFace(box.q.lit, 0.56, 0.5)
+    const fl = onFace(box.q.mid, 0.5, 0.58)
+    const fr = onFace(box.q.dim, 0.5, 0.58)
+    const flameD = (p: Pt, r0: number) => `M${f1(p[0])} ${f1(p[1] - r0 * 1.6)}Q${f1(p[0] + r0 * 0.9)} ${f1(p[1])} ${f1(p[0])} ${f1(p[1] + r0 * 0.95)}Q${f1(p[0] - r0 * 0.9)} ${f1(p[1])} ${f1(p[0])} ${f1(p[1] - r0 * 1.6)}Z`
     g.append(cast(pw / 2, y1))
     body.append(
-      s('circle', { class: 't32p-halo', cx: f1(cx), cy: f1(y0 + ph * 0.35), r: f1(pw * 1.1), fill: 'url(#p2-lamp)' }),
+      s('circle', { class: 't32p-halo', cx: f1(cx), cy: f1(y0 + ph * 0.42), r: f1(pw * 1.05), fill: 'url(#p2-lamp)' }),
       ...faces(plat), ...faces(box).slice(0, 4),
-      s('path', { class: 't32p-win', d: win(box.q.mid, 0.2, 0.8, 0.16, 0.84) }),
-      s('path', { class: 't32p-win', d: win(box.q.dim, 0.3, 0.7, 0.24, 0.76) }),
-      s('ellipse', { class: 't32p-win', cx: f1(mc[0]), cy: f1(mc[1]), rx: f1(pw * 0.045), ry: f1(bh * 0.16) }),
+      s('path', { class: 't32p-win', d: win(box.q.mid, 0.2, 0.8, 0.18, 0.84) }),
+      s('path', { class: 't32p-win', d: win(box.q.dim, 0.24, 0.76, 0.22, 0.8) }),
+      s('ellipse', { class: 't32p-win', cx: f1(mc[0]), cy: f1(mc[1]), rx: f1(pw * 0.022), ry: f1(bh * 0.14) }),
+      s('path', { class: 't32p-flame', d: flameD(fl, pw * 0.036) + flameD(fr, pw * 0.028) }),
       ...faces(cap),
       s('path', { class: 't32p-grain', d: speckle(r, cx - pw / 2, y0, pw, ph, 40) }),
-      s('path', { class: 't32p-ink', d: stroke(plat.edge, 1.5, 0.1, 0.1, 0.4) + stroke(box.edge, 1.3, 0.1, 0.1, 0.4) + stroke(cap.edge, 1.1, 0.1, 0.1, 0.4), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't32p-ink', d: stroke(plat.edge, 1.5, 0.1, 0.1, 0.4) + stroke(box.edge, 1.3, 0.1, 0.1, 0.4) + stroke(cap.edge, 1.1, 0.1, 0.1, 0.4) }),
       s('path', { class: 't32p-rim', d: stroke(plat.rim, 1.1, 0.2, 0.3, 0.2) + stroke(cap.rim, 1, 0.2, 0.3, 0.2) }),
       s('path', { class: 't32p-moss', d: blob(cx + pw * 0.3, y1 - ch * 0.5, pw * 0.1, ch * 0.18, seed + 7, 0.35) }))
   } else {
@@ -211,7 +220,7 @@ function piece(i: number, { w, h, seed }: { w: number; h: number; seed: number }
       s('path', { class: 't32p-shade', d: `M${f1(eave[3][0])} ${f1(eave[3][1])}L${f1(eave[4][0])} ${f1(eave[4][1])}L${f1(eave[5][0])} ${f1(eave[5][1])}L${f1(eave[6][0])} ${f1(eave[6][1])}Q${f1(cx + rw * 0.55)} ${f1(ey - ph * 0.18)} ${f1(cx + rw * 0.2)} ${f1(peak[1] + ph * 0.06)}L${f1(cx + rw * 0.05)} ${f1(peak[1] + ph * 0.07)}Z` }),
       s('path', { class: 't32p-grain', d: speckle(r, cx - rw * 0.7, peak[1] + ph * 0.1, rw * 1.4, ph * 0.3, 40) }),
       s('path', { class: 't32p-ink', d: ridge(eave[3]) + ridge(eave[1]) + ridge(eave[5]) }),
-      s('path', { class: 't32p-ink', d: stroke(eave, 2, 0.06, 0.06, 0.45), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't32p-ink', d: stroke(eave, 2, 0.06, 0.06, 0.45) }),
       s('ellipse', { class: 't32p-top', cx: f1(cx), cy: f1(peak[1] + ph * 0.05), rx: f1(pw * 0.1), ry: f1(pw * 0.025) }),
       s('path', { class: 't32p-face', d: `M${f1(cx - pw * 0.09)} ${f1(peak[1] + ph * 0.05)}Q${f1(cx)} ${f1(peak[1] - ph * 0.08)} ${f1(cx + pw * 0.09)} ${f1(peak[1] + ph * 0.05)}Z` }),
       s('path', { class: 't32p-face', d: hoju }),
@@ -267,11 +276,11 @@ function steleArt(seed: number): SVGElement {
   const { x, y, w, h } = G.stele
   const r = rng(seed)
   const b = y + h, t = Math.max(8, w * 0.06) // its foot on the ground, the side's thickness
-  // a natural upright boulder (not a dressed slab): wider at its foot, a crown sloping off to the right with a notch
-  const F: [number, number][] = [[0, 1], [-0.04, 0.78], [0.0, 0.5], [0.05, 0.24], [0.14, 0.08], [0.3, 0.0], [0.47, 0.03], [0.56, 0.0], [0.7, 0.07], [0.84, 0.15], [0.97, 0.34], [1.02, 0.62], [1.05, 0.86], [1.04, 1]]
+  // broad natural upright temple stele: generous upper shoulders so all 4 carved lines stay cleanly inside the stone
+  const F: [number, number][] = [[0, 1], [-0.025, 0.78], [-0.01, 0.5], [0.015, 0.22], [0.055, 0.09], [0.22, 0.02], [0.46, 0.0], [0.68, 0.015], [0.87, 0.06], [0.955, 0.14], [0.99, 0.34], [1.01, 0.62], [1.03, 0.86], [1.02, 1]]
   const face: Pt[] = F.map(([u, v]) => [x + u * w, y + v * h])
-  const jit = face.map(([px, py], i): Pt => (i && i < face.length - 1 ? [px + (r() - 0.5) * 2.4, py + (r() - 0.5) * 2.4] : [px, py]))
-  const side = `M${f1(x + w * 0.97)} ${f1(y + h * 0.34)}L${f1(x + w * 1.02 + t)} ${f1(y + h * 0.42)}L${f1(x + w * 1.05 + t)} ${f1(b - 3)}L${f1(x + w * 1.04)} ${f1(b)}Z`
+  const jit = face.map(([px, py], i): Pt => (i && i < face.length - 1 ? [px + (r() - 0.5) * 2.2, py + (r() - 0.5) * 2.2] : [px, py]))
+  const side = `M${f1(x + w * 0.955)} ${f1(y + h * 0.14)}L${f1(x + w * 0.99 + t)} ${f1(y + h * 0.24)}L${f1(x + w * 1.03 + t)} ${f1(b - 3)}L${f1(x + w * 1.02)} ${f1(b)}Z`
   const cracks = stroke([[x + w * 0.7, y + h * 0.05], [x + w * 0.74, y + h * 0.16], [x + w * 0.69, y + h * 0.24]], 1.2, 0.1, 0.4, 0.2) + stroke([[x + w * 0.08, b - h * 0.25], [x + w * 0.14, b - h * 0.18]], 1, 0.1, 0.4, 0.2)
   return s('g', { class: 't32p-stele' },
     wash(blob(x + w * 0.75, b + 3, w * 0.75, Math.max(6, w * 0.07), seed + 2, 0.2), 0.42),
@@ -281,7 +290,7 @@ function steleArt(seed: number): SVGElement {
     s('path', { class: 't32p-stele-foot', d: `M${f1(x - w * 0.04)} ${f1(y + h * 0.78)}Q${f1(x + w * 0.5)} ${f1(y + h * 0.72)} ${f1(x + w * 1.05)} ${f1(y + h * 0.86)}L${f1(x + w * 1.04)} ${f1(b)}L${f1(x)} ${f1(b)}Z` }),
     s('path', { class: 't32p-strata', d: [0.2, 0.47, 0.7, 0.9].map((v, i) => stroke([[x + w * (0.04 + r() * 0.1), y + h * v], [x + w * 0.5, y + h * (v + (r() - 0.5) * 0.04)], [x + w * (0.86 + r() * 0.1), y + h * (v + 0.02 + (r() - 0.5) * 0.03)]], 1.6 + i * 0.3, 0.3, 0.4, 0.1)).join('') }),
     s('path', { class: 't32p-grain', d: speckle(r, x + 4, y + 10, w - 8, h - 14, 70) }),
-    s('path', { class: 't32p-ink', d: stroke(jit.slice(8), 1.8, 0.05, 0.1, 0.4) + cracks, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't32p-ink', d: stroke(jit.slice(8), 1.8, 0.05, 0.1, 0.4) + cracks }),
     s('path', { class: 't32p-rim', d: stroke(jit.slice(1, 8), 1.3, 0.2, 0.3, 0.15) }),
     s('path', { class: 't32p-moss', d: blob(x + w * 0.3, b - 3, w * 0.32, 5, seed + 3, 0.35) + blob(x + w * 0.82, b - 2, w * 0.2, 4, seed + 4, 0.35) + blob(x + w * 0.3, y + h * 0.03, w * 0.16, 4, seed + 5, 0.3) + blob(x + w * 0.1, y + h * 0.16, w * 0.06, 6, seed + 8, 0.3) }),
     grass(x - 4, b + 2, 26, seed + 6), grass(x + w + t + 2, b + 1, 20, seed + 7))
@@ -374,7 +383,7 @@ function art(g: PathGeo): SVGElement[] {
     s('path', { class: 't32p-footing', d: ftop }),
     s('path', { class: 't32p-footing-lit', d: blob(fx - fw * 0.35, fy - fw * 0.03, fw * 0.5, fw * 0.08, seed + 42, 0.15, 16) }),
     s('path', { class: 't32p-moss', d: blob(fx + fw * 0.7, fy + ft * 0.6, fw * 0.18, ft * 0.45, seed + 43, 0.35) + blob(fx - fw * 0.8, fy + ft * 0.4, fw * 0.12, ft * 0.35, seed + 44, 0.35) }),
-    s('path', { class: 't32p-ink', d: stroke(curve([fx - fw, fy + 2], [fx, fy + fw * 0.2 + ft], [fx + fw, fy + 2], 14), 2, 0.1, 0.1, 0.3), filter: 'url(#ink-rough)' }),
+    s('path', { class: 't32p-ink', d: stroke(curve([fx - fw, fy + 2], [fx, fy + fw * 0.2 + ft], [fx + fw, fy + 2], 14), 2, 0.1, 0.1, 0.3) }),
     s('path', { class: 't32p-near', d: near, filter: 'url(#ink-wash)' }),
     ...(row ? [wash(blob(w * 0.985, h - 6, w * 0.06, 34, seed + 80, 0.3), 0.75, 't32p-nearrock')] : []),
     grass(w * 0.03, h - 4, row ? 70 : 44, seed + 8),
@@ -430,7 +439,7 @@ export function firstLamp(): SceneDef {
       // the guide after the path: its marks lay out after the path has placed the lantern's footing
       const g = guide(ctx)
       const step = g.steps(K.stepPrompts)
-      const count = g.count(K.tierCount, n, () => [G.stele.x + G.stele.w / 2, G.stele.y + (G.row ? 24 : 18)]) // carved across the steps' stone's crown
+      const count = g.count(K.tierCount, n, () => [G.stele.x + G.stele.w / 2, G.stele.y + (G.row ? 28 : 20)]) // carved across the steps' stone's crown
       // each part's tag leads with its step ("Bước 1 · …") and names the tier it builds after the action
       K.steps.steps.forEach((_, i) => {
         const label = stoneOf(i)?.querySelector('.p2s-label')

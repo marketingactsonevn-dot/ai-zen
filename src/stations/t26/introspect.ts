@@ -695,26 +695,26 @@ export function introspectScene(ctx: SceneCtx) {
     const Hs = stable(Hraw)
     D = Math.min(devicePixelRatio || 1, low ? 1 : 1.5)
     land = W / Hs > 1.05
-    hz = Hs * (land ? 0.42 : 0.34)
-    et = Math.min(land ? Hs * 0.44 : Hs * 0.3, W * (land ? 0.3 : 0.56))
-    ex = W * (land ? 0.68 : 0.72)
-    fy = hz + (Hs - hz) * (land ? 0.17 : 0.1)
-    mx0 = W * (land ? 0.4 : 0.22)
-    my0 = hz * (land ? 0.42 : 0.6)
+    hz = Hs * (land ? 0.42 : 0.4)
+    et = Math.min(land ? Hs * 0.43 : Hs * 0.27, W * (land ? 0.29 : 0.52))
+    ex = W * (land ? 0.7 : 0.73)
+    fy = hz + (Hs - hz) * (land ? 0.17 : 0.14)
+    mx0 = W * (land ? 0.48 : 0.22)
+    my0 = hz * (land ? 0.44 : 0.64)
     if (!night) moon = [mx0, my0]
     tx = W * (land ? 0.25 : 0.33)
     ty = hz + (Hs - hz) * (land ? 0.04 : 0.06)
     target = [ex - et * 0.02, fy + et * 0.36]
     // the arm, hand and brush come to about a sixth of the frame
-    arm = clamp(land ? Math.min(W * 0.15, Hs * 0.34) : W * 0.34, 80, 220)
+    arm = clamp(land ? Math.min(W * 0.15, Hs * 0.34) : W * 0.32, 80, 220)
     // wide: the bank rises at the left into a ledge right under the brush, the inkstone on it (audit v3 26-2: hand → drop →
     // reflection → pebbles down the bank, one diagonal)
-    bank = land ? { x1: W * 0.5, y0: Hs * 0.6, y1: Hs * 0.96 } : { x1: W * 0.76, y0: Hs * 0.76, y1: Hs * 0.88 } // tall: clear of the prompt pill at the art's foot
+    bank = land ? { x1: W * 0.52, y0: Hs * 0.61, y1: Hs * 0.96 } : { x1: W * 0.82, y0: Hs * 0.74, y1: Hs * 0.88 } // tall: clear of the prompt pill at the art's foot
     const bankTop = (x: number) => bank.y0 + (bank.y1 - bank.y0) * Math.max(0, x / bank.x1) ** 1.6
-    stone = land ? { x: W * 0.16, y: bankTop(W * 0.16) + Hs * 0.035, w: clamp(W * 0.13, 130, 200) } : { x: W * 0.25, y: Hs * 0.82, w: clamp(W * 0.36, 112, 150) }
+    stone = land ? { x: W * 0.16, y: bankTop(W * 0.16) + Hs * 0.04, w: clamp(W * 0.135, 136, 200) } : { x: W * 0.28, y: Hs * 0.8, w: clamp(W * 0.36, 120, 152) }
     // five pebbles on the bank beside the inkstone keep the score of the five nights
     const pr = Math.max(6, Math.min(W, H) * 0.012)
-    const p0 = stone.x + stone.w * 0.62 + pr * 2, p1 = bank.x1 * (land ? 0.9 : 0.94)
+    const p0 = stone.x + stone.w * 0.74 + pr * 2, p1 = bank.x1 * (land ? 0.92 : 0.94)
     pebbles = Array.from({ length: NIGHTS }, (_, i) => {
       const x = p0 + ((p1 - p0) * i) / (NIGHTS - 1)
       return [x, bank.y0 + (bank.y1 - bank.y0) * Math.max(0, x / bank.x1) ** 1.6 + pr * (1.6 + (i % 2) * 0.5)] as Pt
@@ -722,18 +722,20 @@ export function introspectScene(ctx: SceneCtx) {
     blots.length = 0
     const r = rng(2650)
     for (let i = 0; i < 14; i++) blots.push([r() * W, hz + (H - hz) * r(), 40 + r() * W * 0.12])
-    // words and controls
-    const cw = Math.min(W - 32, 420)
-    Object.assign(concept.style, { left: `${(land ? W * 0.6 : W / 2) - cw / 2}px`, top: `${land ? Hs * 0.05 : 6}px`, width: `${cw}px` })
+    // words and controls: keep concept card upper-left sky (zero collision with egret or moon!)
+    const cw = land ? Math.min(360, W * 0.34) : W - 28
+    Object.assign(concept.style, { left: `${land ? clamp(W * 0.03, 18, 40) : 14}px`, top: `${land ? Math.max(10, Hs * 0.03) : 4}px`, width: `${cw}px` })
+    concept.classList.toggle('wide', land)
     Object.assign(egretBtn.style, { left: `${ex - et * 0.32}px`, top: `${fy - et * 0.86}px`, width: `${et * 0.62}px`, height: `${et * 0.88}px` })
     Object.assign(tip.style, { left: `${tx - 26}px`, top: `${ty - 30}px` })
-    // the three strengths are three drops lying on the inkstone's flat
-    Object.assign(levels.style, { left: `${stone.x - stone.w * 0.16}px`, top: `${stone.y - stone.w * 0.15 - 14}px`, width: `${stone.w * 0.64}px` })
-    // the words said lie on open water: left of the egret on a wide screen; on a tall one below where its reflection fades
-    const sw = land ? Math.min(ex - et * 0.36 - W * 0.37, 380) : W - 32
-    Object.assign(said.style, { left: `${land ? W * 0.37 : 16}px`, top: `${land ? fy + 10 : fy + et * 0.6}px`, width: `${sw}px` })
-    Object.assign(flash.style, { left: `${ex - 160}px`, top: `${fy + et * 0.3}px`, width: '320px' })
-    Object.assign(tally.style, { left: `${(p0 + p1) / 2 - 110}px`, top: `${Math.max(...pebbles.map((q) => q[1])) + pr * 2.2}px`, width: '220px' })
+    // the three strengths sit cleanly spaced just above the inkstone flat so buttons never collide
+    const lvW = Math.max(198, stone.w * 1.24)
+    Object.assign(levels.style, { left: `${clamp(stone.x - lvW / 2, 10, W - lvW - 10)}px`, top: `${stone.y - stone.w * 0.25 - 26}px`, width: `${lvW}px` })
+    // the words said lie on open water: left of the egret on a wide screen; on a tall one cleanly between brush and bank
+    const sw = land ? Math.min(ex - et * 0.36 - W * 0.35, 390) : W - 28
+    Object.assign(said.style, { left: `${land ? W * 0.35 : 14}px`, top: `${land ? fy + 10 : fy + et * 0.42}px`, width: `${sw}px` })
+    Object.assign(flash.style, { left: `${ex - 160}px`, top: `${fy + et * 0.28}px`, width: '320px' })
+    Object.assign(tally.style, { left: `${clamp((p0 + p1) / 2 - 110, 12, W - 232)}px`, top: `${Math.max(...pebbles.map((q) => q[1])) + pr * 2.5}px`, width: '220px' })
     for (const cv of [fx, pebCv]) size(cv)
     job?.cancel()
     const steps = (function* () {
@@ -822,7 +824,7 @@ export function introspectScene(ctx: SceneCtx) {
   const dot = gd.dot(lvBtns[1], { dir: [0, -1] })
   const ring = gd.gesture('hold', tip, { r: 30 })
   ring.el.append(s3('svg', { class: 't26i-ticks', viewBox: '-42 -42 84 84', 'aria-hidden': 'true' }, s3('path', { d: [0, 1, 2].map((k) => { const a = -Math.PI / 2 + ((k + 1) / 3) * Math.PI * 2; return `M${(Math.cos(a) * 26).toFixed(1)} ${(Math.sin(a) * 26).toFixed(1)}L${(Math.cos(a) * 35).toFixed(1)} ${(Math.sin(a) * 35).toFixed(1)}` }).join('') })))
-  const tried = gd.count(K.count, 3, () => [stone.x + par[0], stone.y + stone.w * 0.2 + 16])
+  const tried = gd.count(K.count, 3, () => [stone.x + par[0], stone.y + stone.w * 0.28 + 20])
   const aim = gd.drop(() => [target[0], target[1]], { w: 76, h: 22 })
   // show the level reached while holding (on the three words under the brush)
   let shown = -1
@@ -863,12 +865,16 @@ export function introspectScene(ctx: SceneCtx) {
     const f = fall
     fall = null
     if (!f) return
-    if (f.lv > 0) rings.push({ x: target[0], y: target[1], u: still ? 0.35 : 0, k: f.lv === 2 ? 1.4 : 1 })
-    else rings.push({ x: target[0] - 30, y: target[1] - 12, u: still ? 0.6 : 0.3, k: 0.35 })
+    if (f.lv > 0) {
+      rings.push({ x: target[0], y: target[1], u: still ? 0.35 : 0, k: f.lv === 2 ? 1.4 : 1 })
+      // show the injected concept rippling visibly in the egret's water reflection
+      if (!f.auto) flash.classList.add('on')
+    } else rings.push({ x: target[0] - 30, y: target[1] - 12, u: still ? 0.6 : 0.3, k: 0.35 })
     if (f.lv === 2) murkTo = 1
     if (f.auto) return
     if (queued >= 0) return runQueued()
     egretBtn.setAttribute('aria-disabled', 'false')
+    root.classList.remove('asked')
     root.classList.add('dropped')
     dot.at(egretBtn)
     ctx.prompt(K.ask)
@@ -877,7 +883,9 @@ export function introspectScene(ctx: SceneCtx) {
   // ── asking the egret
   // Keep the observed answer available for reading until another strength is chosen.
   function ask() {
-    if (lastLv < 0 || fall || night) return
+    if (fall || night) return
+    // never leave clicking the egret dead before a strength is chosen: drop the middle strength cleanly first
+    if (lastLv < 0) return drop(1)
     const lv = lastLv
     said.hidden = false
     said.classList.remove('faded')

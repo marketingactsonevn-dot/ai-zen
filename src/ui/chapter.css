@@ -1,8 +1,16 @@
 .chapter {
   position: absolute; inset: 0; z-index: 40; isolation: isolate;
   display: grid; align-items: safe center; justify-items: center;
-  overflow: auto; color: var(--ink); background: var(--paper);
+  overflow: auto; color: var(--ink);
+  background:
+    radial-gradient(ellipse 68% 48% at 78% 18%, color-mix(in srgb, #f4c88c 22%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, #e6ddca 36%, var(--paper)), var(--paper) 54%);
   padding: calc(var(--top) + clamp(12px,3vh,38px)) max(5vw,24px) max(4.5vh,20px);
+}
+:root[data-theme='dark'] .chapter {
+  background:
+    radial-gradient(ellipse 64% 48% at 78% 18%, rgba(255, 212, 134, 0.09), transparent 58%),
+    linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, #183254 22%, var(--paper)) 46%, var(--paper));
 }
 .chapter-folio {
   --art-width: min(100%, 1040px, 85dvh);
@@ -24,14 +32,22 @@
 .chapter-title { margin:0; font:400 clamp(2rem,3.2vw,3.75rem)/1.16 var(--serif); letter-spacing:-.045em; overflow-wrap:anywhere; text-wrap:balance; }
 .chapter-kicker { margin:0; color:var(--ink-2); font:400 clamp(.95rem,1.13vw,1.16rem)/1.55 var(--serif); text-wrap:pretty; }
 .chapter-skip {
-  display:inline-flex; align-items:center; gap:12px; min-height:44px; margin:.45rem 0 0; padding:0;
-  border:0; color:var(--ink); background:transparent; font:600 .9rem/1.3 var(--sans);
+  display:inline-flex; align-items:center; gap:11px; min-height:44px; margin:.85rem 0 0; padding:0 18px 0 20px;
+  border:1px solid color-mix(in srgb, var(--line-2) 85%, transparent); border-radius:999px;
+  color:var(--ink); background:color-mix(in srgb, var(--card) 72%, transparent);
+  box-shadow:var(--shadow-1); font:550 .9rem/1.3 var(--sans);
+  transition:border-color .22s var(--ease), background-color .22s var(--ease), transform .24s var(--ease), box-shadow .24s var(--ease);
 }
-.chapter-skip .icon { width:26px; height:20px; color:var(--vermilion); }
-.chapter-skip:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
+.chapter-skip .icon { width:22px; height:18px; color:var(--vermilion); }
+.chapter-skip:is(:hover,:focus-visible) {
+  border-color:color-mix(in srgb, var(--vermilion) 70%, var(--line-2));
+  background:var(--card); box-shadow:var(--shadow-2); transform:translateY(-1px);
+  text-decoration:none;
+}
+.chapter-skip:focus-visible { outline:2px solid color-mix(in srgb, var(--vermilion) 65%, transparent); outline-offset:3px; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .chapter-skip .icon { transition:transform 150ms ease-out; }
-  .chapter-skip:hover .icon { transform:translateX(3px); }
+  .chapter-skip .icon { transition:transform 180ms var(--ease); }
+  .chapter-skip:hover .icon { transform:translateX(4px); }
 }
 body:has(.chapter) .topbar .crumb { visibility:hidden; }
 .station-player:has(.chapter) > .scenes { isolation:isolate; }

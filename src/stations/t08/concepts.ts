@@ -19,7 +19,7 @@ export function conceptsScene(ctx: SceneCtx) {
     stage, frame)
   // the screen's frame: four brush strokes that overlap at the corners, like a mounted painting
   const r = rng(4)
-  const side = (a: Pt, b: Pt, w: number) => path(brush([a, [(a[0] + b[0]) / 2 + (r() - 0.5), (a[1] + b[1]) / 2 + (r() - 0.5)], b], w, { a: 0.03, b: 0.08, min: 0.55 }), 'k2', { filter: ctx.quality === 'low' ? null : 'url(#ink-rough)' })
+  const side = (a: Pt, b: Pt, w: number) => path(brush([a, [(a[0] + b[0]) / 2 + (r() - 0.5), (a[1] + b[1]) / 2 + (r() - 0.5)], b], w, { a: 0.03, b: 0.08, min: 0.55 }), 'k2')
   frame.append(side([-2, 0], [SW + 2, 0.3], 1.5), side([SW, -1], [SW - 0.3, SH + 1.5], 1.3), side([SW + 2, SH], [-1, SH - 0.3], 1.8), side([0, SH + 1], [0.3, -1.5], 1.3))
   const title = h('p', { class: 't08c-title' })
   const term = h('span', { class: 't08c-term' })

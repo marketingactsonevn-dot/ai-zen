@@ -4,10 +4,6 @@
   --t25c-fib: var(--wash);
   touch-action: none;
   cursor: ns-resize;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 93%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 93%, transparent);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t25c { --t25c-fib: var(--mist); }
 .t25c-soil {
@@ -250,13 +246,13 @@
 .t25c-levsh { fill: var(--umbra); opacity: 0.22; }
 :root[data-theme='dark'] .t25c-levsh { opacity: 0.6; }
 .t25c-carve {
-  font: 500 11px var(--serif);
+  font: 600 11.5px var(--serif);
   letter-spacing: 0.02em;
   fill: var(--stone-text, var(--ink-2));
-  opacity: 0.55;
+  opacity: 0.72;
   transition: opacity 0.6s, fill 0.6s;
 }
-:root[data-theme='dark'] .t25c-carve { fill: #0b0f1c; }
+:root[data-theme='dark'] .t25c-carve { fill: color-mix(in srgb, var(--ink) 88%, var(--moon)); }
 .t25c[data-mood='0'] .t25c-carve-0,
 .t25c[data-mood='1'] .t25c-carve-1,
 .t25c[data-mood='2'] .t25c-carve-2 { opacity: 1; }
@@ -291,8 +287,10 @@
 .t25c-mast { fill: color-mix(in srgb, var(--umbra) 55%, var(--lantern)); }
 .t25c-boat .top { transform: rotate(var(--ang, 0rad)); }
 .t25c-paper2 { fill: color-mix(in srgb, var(--card) 70%, var(--rock-mid)); }
-.t25c-fold { fill: none; stroke: var(--ink-3); stroke-width: 0.6; stroke-linejoin: round; opacity: 0.8; }
-.t25c-boat-sh { fill: var(--umbra); opacity: 0.3; }
+.t25c-fold { fill: none; stroke: var(--ink-3); stroke-width: 0.65; stroke-linejoin: round; opacity: 0.85; }
+.t25c-boat-sh { fill: var(--umbra); opacity: 0.28; }
+.t25c-wake { fill: none; stroke: #fff; stroke-width: 0.8; stroke-linecap: round; opacity: 0.42; }
+:root[data-theme='dark'] .t25c-wake { stroke: var(--moon); opacity: 0.34; }
 .t25c-rope { fill: color-mix(in srgb, var(--umbra) 50%, var(--lantern)); opacity: 0.7; }
 .t25c-hero .t25c-paper { stroke: var(--ink-2); }
 
@@ -406,9 +404,10 @@
 :root[data-theme='dark'] .t25c-roofrim { stroke: var(--moon); opacity: 0.6; }
 .t25c-box { fill: var(--rock-mid); stroke: var(--ink); stroke-opacity: 0.25; stroke-width: 0.8; }
 .t25c-boxdk { fill: var(--rock-lo); }
-.t25c-win { fill: var(--lantern); opacity: 0.75; }
-.t25c-lglow { opacity: 0.7; }
-.t25c-winbar { stroke: color-mix(in srgb, var(--umbra) 60%, var(--lantern)); stroke-width: 1; }
+.t25c-win { fill: var(--lantern); opacity: 0.86; }
+.t25c-flame { fill: #fff9e4; opacity: 0.72; }
+.t25c-lglow { opacity: 0.76; }
+.t25c-winbar { stroke: color-mix(in srgb, var(--umbra) 68%, var(--lantern)); stroke-width: 0.85; opacity: 0.75; }
 .t25c-lantern { position: relative; }
 .t25c-lantern > .t25c-post {
   display: block;
@@ -496,13 +495,15 @@
 /* The task and illustration caption remain readable when the camera looks down. */
 .t25c-cap {
   position: absolute;
-  left: 35%;
-  top: 7%;
-  max-width: min(27em, 38%);
+  left: 3.5%;
+  top: 6%;
+  max-width: min(24em, 33%);
   pointer-events: auto;
-  padding: 8px 12px;
+  padding: 9px 13px;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line-2) 68%, transparent);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  box-shadow: 0 6px 20px -10px color-mix(in srgb, var(--umbra) 35%, transparent);
   z-index: 3;
 }
 .t25c-task { margin: 0 0 4px; font: 500 14px/1.4 var(--sans); color: var(--ink); }
@@ -527,5 +528,5 @@
 .t25c-value { grid-column: 2; margin: 0; max-width: 23em; font: 500 13px/1.4 var(--sans); color: var(--ink); text-shadow: 0 0 5px var(--paper), 0 0 10px var(--paper); }
 .t25c-reset { grid-column: 2; min-height: 44px; margin-top: 5px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); color: var(--ink); font: 400 13px/1.3 var(--sans); }
 .t25c-reset:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
-.t25c:not(.land) .t25c-controls { left: 7%; right: 7%; bottom: 20%; }
+.t25c:not(.land) .t25c-controls { left: 7%; right: 7%; bottom: 4%; }
 .t25c:not(.land) .t25c-value { background: color-mix(in srgb, var(--paper) 94%, transparent); padding: 5px; border-radius: 6px; }

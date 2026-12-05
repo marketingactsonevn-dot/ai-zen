@@ -95,7 +95,8 @@ export function mountCut(ctx: SceneCtx) {
     stage.append(bed, note, h('div', { class: 't5-rowwrap' }, row, ownNote), slash, brush)
     root.querySelector('.t5-card')?.remove()
     root.append(card)
-    requestAnimationFrame(() => (restBrush(), paintBed()))
+    cancelAnimationFrame(bedRaf)
+    bedRaf = requestAnimationFrame(() => (restBrush(), paintBed()))
     trailPath.setAttribute('d', '')
     note.addEventListener('click', () => doCut(null))
     note.addEventListener('keydown', (e) => {
@@ -448,8 +449,10 @@ export function mountCut(ctx: SceneCtx) {
   })
   ro.observe(stage)
 
+  let bedRaf = 0
   build()
   return () => {
+    cancelAnimationFrame(bedRaf)
     timers.forEach(clearTimeout)
     ro.disconnect()
     document.removeEventListener('pointerdown', onDoc)

@@ -77,33 +77,33 @@ function geom(W: number, H: number, A: number): Geo {
     return Array.from({ length: N }, (_, k) => [x0 + ((x1 - x0) * (k + 0.5)) / N + (k - 2.5) * 1.5, y0 + th * 0.27] as Pt)
   }
   if (wide) {
-    const back = H * 0.5, front = H * 0.86
-    const bw = clamp(W * 0.3, 240, 440)
-    const tray: [number, number, number, number] = [W * 0.2, W * 0.62, front - H * 0.095, front - H * 0.014]
+    const back = H * 0.455, front = H * 0.87
+    const bw = clamp(W * 0.305, 240, 445)
+    const tray: [number, number, number, number] = [W * 0.19, W * 0.61, front - H * 0.095, front - H * 0.014]
     return {
       W, H, A, wide, back, front, edge: Math.min(A, front + H * 0.075),
       door: [W * 0.5, H * 0.03, W * 0.42, back - H * 0.03],
-      blk: { x: W * 0.705, y: H * 0.27, w: bw, h: bw * 0.36 }, foot: back + H * 0.05,
+      blk: { x: W * 0.705, y: back - bw * 0.085, w: bw, h: bw * 0.355 }, foot: back + H * 0.145,
       rail: [W * 0.12, W * 0.48, H * 0.022], lampX: W * 0.36,
-      board: [W * 0.03, back - H * 0.36, clamp(W * 0.18, 170, 260), H * 0.36],
-      scroll: [W * 0.045, back + H * 0.045, clamp(W * 0.12, 110, 170)],
+      board: [W * 0.03, back - H * 0.355, clamp(W * 0.185, 174, 264), H * 0.355],
+      scroll: [W * 0.045, back + H * 0.06, clamp(W * 0.125, 115, 176)],
       sheet: [W * 0.02, H * 0.03, Math.min(W * 0.44, 540), front - H * 0.05],
-      mallet: [W * 0.4, back + (front - back) * 0.38, clamp(W * 0.17, 170, 250)],
+      mallet: [W * 0.37, back + (front - back) * 0.44, clamp(W * 0.185, 185, 265)],
       tray, hollows: hollowsOf(tray),
     }
   }
-  const back = H * 0.47, front = H * 0.9
-  const bw = W * 0.6
+  const back = H * 0.445, front = H * 0.9
+  const bw = W * 0.59
   const tray: [number, number, number, number] = [W * 0.04, W * 0.96, front - H * 0.085, front - H * 0.012]
   return {
     W, H, A, wide, back, front, edge: Math.min(A, H * 0.955),
     door: [W * 0.4, H * 0.02, W * 0.58, back - H * 0.02],
-    blk: { x: W * 0.665, y: H * 0.235, w: bw, h: bw * 0.36 }, foot: back + H * 0.035,
+    blk: { x: W * 0.67, y: back - bw * 0.07, w: bw, h: bw * 0.355 }, foot: back + H * 0.11,
     rail: [W * 0.04, W * 0.36, 3], lampX: W * 0.2,
-    board: [W * 0.025, back - H * 0.31, W * 0.33, H * 0.31],
-    scroll: [W * 0.05, back + H * 0.045, W * 0.28],
+    board: [W * 0.025, back - H * 0.315, W * 0.34, H * 0.315],
+    scroll: [W * 0.05, back + H * 0.06, W * 0.28],
     sheet: [0, back - H * 0.02, W, H - back + H * 0.02],
-    mallet: [W * 0.56, back + (front - back) * 0.42, W * 0.42],
+    mallet: [W * 0.55, back + (front - back) * 0.48, W * 0.44],
     tray, hollows: hollowsOf(tray),
   }
 }
@@ -566,48 +566,79 @@ function paintCarving(g: G, n: number, kind: 'base' | 'rake', w: number, bw: num
     g.clip('nonzero')
   }
   if (kind === 'base') {
-    // ── the carving horse: two splayed legs each side, a rail, a padded cradle; dark against the door, rimmed
-    const leg = mix(Wd.lo, P.wash, P.dark ? 0.55 : 0.35)
+    // ── the carving horse in grounded 3/4 perspective: rear legs stand slightly further back on the bench,
+    // front legs splay forward with cast shadows, joined by side struts and a beveled cradle rail
+    const legBack = mix(Wd.lo, P.wash, P.dark ? 0.68 : 0.48)
+    const legFront = mix(Wd.lo, P.wash, P.dark ? 0.46 : 0.26)
+    const top = at(0, 0.82)[1] + bh * 0.05
+    const footBack = foot - Math.min(bh * 0.28, (foot - top) * 0.28)
+    // grounded floor shadow pool spanning under the sawhorse on the workbench
+    const shGrad = g.createRadialGradient(cx + bh * 0.06, (foot + footBack) * 0.5 + 2, bh * 0.08, cx + bh * 0.06, (foot + footBack) * 0.5 + 2, bw * 0.58)
+    shGrad.addColorStop(0, rgba(P.umbra, P.dark ? 0.46 : 0.22))
+    shGrad.addColorStop(1, rgba(P.umbra, 0))
+    g.fillStyle = shGrad
+    g.beginPath()
+    g.ellipse(cx + bh * 0.06, (foot + footBack) * 0.5 + 3, bw * 0.56, Math.max(8, (foot - footBack) * 0.72), 0, 0, TAU)
+    g.fill()
+    // contact shadows under rear & front feet
+    g.fillStyle = rgba(P.umbra, P.dark ? 0.65 : 0.34)
+    for (const [b, fy] of [[-0.24, footBack], [0.22, footBack], [-0.46, foot], [0.46, foot]] as const) {
+      g.beginPath()
+      g.ellipse(cx + b * bw + bh * 0.05, fy + 1.5, bh * 0.14, bh * 0.036, 0, 0, TAU)
+      g.fill()
+    }
+    // rear legs + rear stretcher
     g.lineCap = 'round'
-    g.strokeStyle = leg
-    g.lineWidth = Math.max(4, bh * 0.11)
-    const top = at(0, 0.82)[1] + bh * 0.06
-    for (const [a, b] of [[-0.34, -0.46], [-0.34, -0.22], [0.32, 0.2], [0.32, 0.46]]) {
+    g.strokeStyle = legBack
+    g.lineWidth = Math.max(3.4, bh * 0.085)
+    for (const [a, b] of [[-0.31, -0.24], [0.3, 0.22]]) {
+      g.beginPath()
+      g.moveTo(cx + a * bw, top)
+      g.lineTo(cx + b * bw, footBack)
+      g.stroke()
+    }
+    g.lineWidth = Math.max(2.6, bh * 0.065)
+    g.beginPath()
+    g.moveTo(cx - 0.27 * bw, top + (footBack - top) * 0.52)
+    g.lineTo(cx + 0.26 * bw, top + (footBack - top) * 0.52)
+    g.stroke()
+    // front legs + front stretcher
+    g.strokeStyle = legFront
+    g.lineWidth = Math.max(4.5, bh * 0.11)
+    for (const [a, b] of [[-0.35, -0.46], [0.34, 0.46]]) {
       g.beginPath()
       g.moveTo(cx + a * bw, top)
       g.lineTo(cx + b * bw, foot)
       g.stroke()
     }
-    g.lineWidth = Math.max(3, bh * 0.09)
+    g.lineWidth = Math.max(3.2, bh * 0.082)
     g.beginPath()
-    g.moveTo(cx - 0.42 * bw, top + (foot - top) * 0.45)
-    g.lineTo(cx + 0.42 * bw, top + (foot - top) * 0.45)
+    g.moveTo(cx - 0.42 * bw, top + (foot - top) * 0.54)
+    g.lineTo(cx + 0.42 * bw, top + (foot - top) * 0.54)
     g.stroke()
-    g.fillStyle = leg
-    g.fillRect(cx - 0.42 * bw, top - bh * 0.06, 0.84 * bw, bh * 0.12)
-    g.strokeStyle = rgba(P.moon, P.dark ? 0.55 : 0.75)
+    // cradle beam with beveled top & lamp-lit left edge
+    g.fillStyle = legFront
+    g.beginPath()
+    g.roundRect(cx - 0.44 * bw, top - bh * 0.065, 0.88 * bw, bh * 0.13, 2)
+    g.fill()
+    g.fillStyle = mix(Wd.mid, legFront, 0.55)
+    g.fillRect(cx - 0.44 * bw, top - bh * 0.065, 0.88 * bw, bh * 0.036)
+    g.strokeStyle = rgba(P.moon, P.dark ? 0.5 : 0.72)
     g.lineWidth = 1.2
     g.beginPath()
-    g.moveTo(cx - 0.42 * bw, top - bh * 0.06)
-    g.lineTo(cx + 0.42 * bw, top - bh * 0.06)
-    for (const [a, b] of [[-0.34, -0.46], [0.32, 0.46]]) {
+    g.moveTo(cx - 0.43 * bw, top - bh * 0.065)
+    g.lineTo(cx + 0.43 * bw, top - bh * 0.065)
+    for (const [a, b] of [[-0.35, -0.46], [0.34, 0.46]]) {
       g.moveTo(cx + a * bw + 2, top)
       g.lineTo(cx + b * bw + 2, foot)
     }
     g.stroke()
-    // the horse's feet on the bench: a soft contact shadow under each, falling away from the door's light
-    g.fillStyle = rgba(P.umbra, P.dark ? 0.55 : 0.3)
-    for (const b of [-0.46, -0.22, 0.2, 0.46]) {
-      g.beginPath()
-      g.ellipse(cx + b * bw + bh * 0.06, foot + 1.5, bh * 0.14, bh * 0.035, 0, 0, TAU)
-      g.fill()
-    }
     // the chips fallen so far: pale curls on the bench round the feet
     g.fillStyle = Wd.hi
     for (let i = 0; i < Math.min(70, (n - 1) * 12); i++) {
       g.globalAlpha = 0.45 + r() * 0.45
       g.save()
-      g.translate(cx + (r() - 0.5) * bw * 1.25, foot - r() * 5)
+      g.translate(cx + (r() - 0.5) * bw * 1.25, foot - r() * 7)
       g.rotate(r() * TAU)
       const k = 1.6 + r() * 3
       g.beginPath()
@@ -1142,19 +1173,21 @@ function* paintShop(cv: HTMLCanvasElement, o: Geo, P: Pal) {
     g.fillRect(x + tilt * bb, topY, wdt, 2)
   }
   yield
-  // ── the bench top: planks running across, nearer ones wider; the door's light lies across it toward us
+  // ── the bench top: planks running across with foreshortened perspective seams & baseboard trim
   const top = g.createLinearGradient(0, bb, 0, bf)
-  top.addColorStop(0, mix(Wd.mid, P.wash, P.dark ? 0.58 : 0.3))
-  top.addColorStop(1, mix(Wd.mid, P.wash, P.dark ? 0.42 : 0.16))
+  top.addColorStop(0, mix(Wd.mid, P.wash, P.dark ? 0.62 : 0.32))
+  top.addColorStop(0.55, mix(Wd.mid, P.wash, P.dark ? 0.48 : 0.2))
+  top.addColorStop(1, mix(Wd.mid, P.wash, P.dark ? 0.36 : 0.12))
   g.fillStyle = top
   g.fillRect(0, bb, W, bf - bb)
   let y = bb
+  const vpX = W * 0.56, vpY = bb - (bf - bb) * 1.45
   for (let k = 0; k < 6; k++) {
     const t = (k + 1) / 6
-    const ny = bb + (bf - bb) * (t * t * 0.55 + t * 0.45)
-    g.fillStyle = rgba(r() < 0.5 ? P.umbra : P.lantern, 0.04 + r() * 0.05)
+    const ny = bb + (bf - bb) * (t * t * 0.62 + t * 0.38)
+    g.fillStyle = rgba(r() < 0.5 ? P.umbra : P.lantern, 0.035 + r() * 0.045)
     g.fillRect(0, y, W, ny - y)
-    g.strokeStyle = rgba(mix(Wd.lo, P.wash, 0.5), 0.2)
+    g.strokeStyle = rgba(mix(Wd.lo, P.wash, 0.5), 0.18)
     g.lineWidth = 0.7
     for (let q = 0; q < 3; q++) {
       const gy = y + (ny - y) * (0.2 + r() * 0.6), x0 = r() * W * 0.6
@@ -1163,24 +1196,43 @@ function* paintShop(cv: HTMLCanvasElement, o: Geo, P: Pal) {
       g.bezierCurveTo(x0 + W * 0.15, gy + (r() - 0.5) * 3, x0 + W * 0.3, gy + (r() - 0.5) * 3, x0 + W * (0.4 + r() * 0.3), gy)
       g.stroke()
     }
+    // subtle perspective plank end-joint converging toward vanishing point
+    const jxTop = W * (0.14 + ((k * 37) % 72) / 100)
+    const jxBot = vpX + ((jxTop - vpX) * (ny - vpY)) / (y - vpY)
+    g.strokeStyle = rgba(P.umbra, P.dark ? 0.34 : 0.15)
+    g.lineWidth = 1
+    g.beginPath()
+    g.moveTo(jxTop, y)
+    g.lineTo(jxBot, ny)
+    g.stroke()
     if (k < 5) {
-      g.fillStyle = rgba(P.umbra, P.dark ? 0.5 : 0.22)
+      g.fillStyle = rgba(P.umbra, P.dark ? 0.48 : 0.2)
       g.fillRect(0, ny - 0.6, W, 1.2)
     }
     y = ny
   }
-  // the wall meets the bench: a soft contact shadow, a moonlit lip from the door
-  const cs = g.createLinearGradient(0, bb, 0, bb + (bf - bb) * 0.12)
-  cs.addColorStop(0, rgba(P.umbra, P.dark ? 0.5 : 0.22))
+  // cedar wall-to-bench rail molding + soft grounded shadow
+  g.fillStyle = mix(Wd.lo, P.wash, P.dark ? 0.68 : 0.42)
+  g.fillRect(0, bb - 6, dx - fw, 7)
+  g.fillRect(dx + dw + fw, bb - 6, W - (dx + dw + fw), 7)
+  g.fillStyle = rgba(P.lantern, P.dark ? 0.24 : 0.32)
+  g.fillRect(0, bb - 6, dx - fw, 1.2)
+  const cs = g.createLinearGradient(0, bb, 0, bb + (bf - bb) * 0.14)
+  cs.addColorStop(0, rgba(P.umbra, P.dark ? 0.56 : 0.26))
   cs.addColorStop(1, rgba(P.umbra, 0))
   g.fillStyle = cs
-  g.fillRect(0, bb, W, (bf - bb) * 0.12)
-  g.fillStyle = rgba(P.moon, P.dark ? 0.14 : 0.3)
+  g.fillRect(0, bb, W, (bf - bb) * 0.14)
+  // angled soft moonlit sheen pouring through the open shoji doorway onto the bench
+  const mSpill = g.createLinearGradient(dx + dw * 0.5, bb, dx + dw * 0.35, bf)
+  mSpill.addColorStop(0, rgba(P.moon, P.dark ? 0.18 : 0.34))
+  mSpill.addColorStop(0.6, rgba(P.moon, P.dark ? 0.08 : 0.16))
+  mSpill.addColorStop(1, rgba(P.moon, 0))
+  g.fillStyle = mSpill
   g.beginPath()
   g.moveTo(dx, bb)
   g.lineTo(dx + dw, bb)
-  g.lineTo(dx + dw * 1.15, bf)
-  g.lineTo(dx - dw * 0.15, bf)
+  g.lineTo(dx + dw * 1.18, bf)
+  g.lineTo(dx - dw * 0.28, bf)
   g.closePath()
   g.fill()
   // the board's foot rests on the bench: its contact shadow, thrown away from the lamp

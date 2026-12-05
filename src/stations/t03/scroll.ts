@@ -173,11 +173,11 @@ export function scrollScene(ctx: SceneCtx) {
         }
       }
       svg.append(g, rg)
-      // mist where the mountains meet the land
+      // soft horizon mist where the handscroll mountains dissolve cleanly into the washi paper
       const mg = `${gid}m`
       svg.append(s('defs', null, s('linearGradient', { id: mg, x1: 0, y1: 0, x2: 0, y2: 1 },
         s('stop', { offset: 0, style: 'stop-color:var(--paper);stop-opacity:0' }),
-        s('stop', { offset: 1, style: 'stop-color:var(--paper);stop-opacity:.9' }))))
+        s('stop', { offset: 1, style: 'stop-color:var(--paper);stop-opacity:.78' }))))
       svg.append(s('rect', { x: 0, y: base - V * 0.22, width, height: V * 0.24, fill: `url(#${mg})` }))
     }
     mountains(far, W + span * 0.35 + 40, groundY - V * 0.12, 0.3, 0.62, 0.075, false)
@@ -209,7 +209,7 @@ export function scrollScene(ctx: SceneCtx) {
     // the far bank: one faint hairline, broken more often
     const farPts = riverPts.map(([a, b]) => [a, b - V * 0.032 + V * 0.004 * Math.sin(a / 97)] as Pt)
     near.append(s('path', { class: 'k3', 'fill-opacity': 0.55, filter: dryH, d: brush(farPts, V * 0.0055, { a: 0.02, b: 0.1, wob: 0, min: 0, wf: (_, p) => lift(p[0] + D * 0.5) * lift(p[0] - D * 0.21) * (0.6 + 0.4 * Math.sin(p[0] / 53)) }).d }))
-    const bank = s('g', { class: 'k', 'fill-opacity': 0.32, filter: lowQ ? null : 'url(#ink-rough)' })
+    const bank = s('g', { class: 'k', 'fill-opacity': 0.32 })
     const tr = rng(5)
     for (let i = 0; i < N - 1; i++) {
       const gx = X(i) + vigOff + D * 0.5
@@ -241,7 +241,7 @@ export function scrollScene(ctx: SceneCtx) {
     })
 
     // the first stepping stones of "Phía trước", already disappearing into the mist
-    const st = s('g', { filter: lowQ ? null : 'url(#ink-rough)' })
+    const st = s('g', null)
     for (let k2 = 0; k2 < 4; k2++) {
       const sx = X(N - 1) + vigOff + V * (0.62 + k2 * 0.3)
       const sy = groundY + V * (0.05 - k2 * 0.03)

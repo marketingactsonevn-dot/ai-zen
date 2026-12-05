@@ -93,8 +93,8 @@ function pad(cx: number, cy: number, rx: number, ry: number, seed: number) {
     else fanD += d
   }
   g.append(wash, hi,
-    s('path', { class: 'md', 'fill-opacity': 0.8, d: fanD, filter: 'url(#ink-rough)' }),
-    s('path', { class: 'md', 'fill-opacity': 0.85, d: dryD, filter: 'url(#ink-dry)' }))
+    s('path', { class: 'md', 'fill-opacity': 0.86, d: fanD }),
+    s('path', { class: 'md', 'fill-opacity': 0.9, d: dryD, filter: 'url(#ink-dry)' }))
   return g
 }
 
@@ -104,35 +104,35 @@ function mound(grad: string) {
   const top = spline(topPts)
   const d = `M${top.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}Q258 352 204 352.5Q150 352 104 347Z`
   const r = rng(8)
-  const moss = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+  const moss = s('g', { class: 'm' })
   for (let k = 0; k < 34; k++) {
     const x = 150 + r() * 112
     const yTop = 318 + ((x - 205) / 100) ** 2 * 26
-    moss.append(s('path', { d: ell(x, yTop + 1 + r() * 4, 1.2 + r() * 2.6, 0.8 + r() * 1.2), 'fill-opacity': (0.45 + r() * 0.45).toFixed(2) }))
+    moss.append(s('path', { d: ell(x, yTop + 1 + r() * 4, 1.3 + r() * 2.8, 0.9 + r() * 1.3), 'fill-opacity': (0.55 + r() * 0.42).toFixed(2) }))
   }
   return s('g', null,
-    s('path', { class: 't6-sh', 'fill-opacity': 0.16, d: ell(206, 350, 116, 7), filter: 'url(#ink-wash)' }),
-    s('path', { d, fill: `url(#${grad})`, filter: 'url(#ink-rough)' }),
-    s('path', { class: 't6-sh', 'fill-opacity': 0.1, d: blob(206, 346, 92, 6, 2, 0.15), filter: 'url(#ink-wash)' }),
-    s('path', { class: 't6-sh', 'fill-opacity': 0.16, d: blob(266, 339, 40, 10, 3, 0.2), filter: 'url(#ink-wash)' }),
-    s('path', { class: 't6-sh', 'fill-opacity': 0.07, d: blob(146, 340, 30, 7, 6, 0.2), filter: 'url(#ink-wash)' }),
-    s('g', { class: 't6-sh', 'fill-opacity': 0.5, filter: 'url(#ink-dry)' },
+    s('path', { class: 't6-sh', 'fill-opacity': 0.18, d: ell(206, 350, 116, 7), filter: 'url(#ink-wash)' }),
+    s('path', { d, fill: `url(#${grad})` }),
+    s('path', { class: 't6-sh', 'fill-opacity': 0.12, d: blob(206, 346, 92, 6, 2, 0.15), filter: 'url(#ink-wash)' }),
+    s('path', { class: 't6-sh', 'fill-opacity': 0.2, d: blob(266, 339, 40, 10, 3, 0.2), filter: 'url(#ink-wash)' }),
+    s('path', { class: 't6-sh', 'fill-opacity': 0.08, d: blob(146, 340, 30, 7, 6, 0.2), filter: 'url(#ink-wash)' }),
+    s('g', { class: 't6-sh', 'fill-opacity': 0.56, filter: 'url(#ink-dry)' },
       s('path', { d: brush([[132, 336], [156, 331], [176, 333]], 3.2, { a: 0.2, b: 0.5 }).d }),
       s('path', { d: brush([[232, 330], [254, 335], [274, 343]], 3.6, { a: 0.2, b: 0.5 }).d }),
       s('path', { d: brush([[178, 344], [206, 345], [236, 343]], 2.6, { a: 0.3, b: 0.4 }).d })),
-    s('path', { class: 't6-sh', 'fill-opacity': 0.62, d: brush(top.slice(0, Math.round(top.length * 0.62)), 2.8, { a: 0.06, b: 0.5 }).d, filter: 'url(#ink-rough)' }),
-    s('path', { class: 't6-sh', 'fill-opacity': 0.5, d: brush([[112, 348], [160, 352.4], [214, 352.8], [262, 351], [300, 347.5]], 2.2, { a: 0.1, b: 0.3 }).d }),
+    s('path', { class: 't6-sh', 'fill-opacity': 0.68, d: brush(top.slice(0, Math.round(top.length * 0.62)), 2.8, { a: 0.06, b: 0.5 }).d }),
+    s('path', { class: 't6-sh', 'fill-opacity': 0.55, d: brush([[112, 348], [160, 352.4], [214, 352.8], [262, 351], [300, 347.5]], 2.2, { a: 0.1, b: 0.3 }).d }),
     moss)
 }
 
 /** Hand shears in ink, pivot at (0, 0), blades pointing +x. Returns the group and the two blades. */
 function shears() {
   const bladeA = s('g', null,
-    s('path', { class: 'k', d: 'M0 -1.2Q16 -7 34 -2.2Q20 1 0 1.4Z', filter: 'url(#ink-rough)' }),
+    s('path', { class: 'k', d: 'M0 -1.2Q16 -7 34 -2.2Q20 1 0 1.4Z' }),
     s('path', { class: 'k', d: brush([[-2, 0], [-10, -6], [-20, -10]], 3).d }),
     s('path', { class: 'k', 'fill-opacity': 0.85, d: brush([[-20, -10], [-30, -17], [-34, -10], [-26, -4], [-20, -10]], 2.6, { a: 0.1, b: 0.1, min: 0.6 }).d }))
   const bladeB = s('g', null,
-    s('path', { class: 'k2', d: 'M0 1.2Q16 7 34 2.2Q20 -1 0 -1.4Z', filter: 'url(#ink-rough)' }),
+    s('path', { class: 'k2', d: 'M0 1.2Q16 7 34 2.2Q20 -1 0 -1.4Z' }),
     s('path', { class: 'k2', d: brush([[-2, 0], [-10, 6], [-20, 10]], 3).d }),
     s('path', { class: 'k2', 'fill-opacity': 0.85, d: brush([[-20, 10], [-30, 17], [-34, 10], [-26, 4], [-20, 10]], 2.6, { a: 0.1, b: 0.1, min: 0.6 }).d }))
   const g = s('g', { class: 't6l-shears' }, bladeB, bladeA, s('circle', { class: 'v', r: 2 }))
@@ -189,8 +189,8 @@ export function lifeScene(ctx: SceneCtx) {
   const grow = s('g')
   const woodMask = s('mask', { id: nextId('t6lm'), maskUnits: 'userSpaceOnUse', x: -60, y: -60, width: 520, height: 520 })
   const wood = s('g', { mask: `url(#${woodMask.id})` })
-  const woodInk = s('g', { filter: 'url(#ink-rough)' })
-  const woodDry = s('g', { filter: 'url(#ink-rough)' })
+  const woodInk = s('g')
+  const woodDry = s('g')
   const bark = s('g', { class: 'hl', 'fill-opacity': 0.38, filter: 'url(#ink-dry)' })
   const woodWash = s('g', { class: 'w2', 'fill-opacity': 0.26, filter: 'url(#ink-wash)' })
   wood.append(woodWash, woodInk, woodDry, bark)
@@ -223,7 +223,7 @@ export function lifeScene(ctx: SceneCtx) {
   const shootEls = SHOOTS.map((sh, i) => {
     const mask = s('mask', { id: nextId('t6ls'), maskUnits: 'userSpaceOnUse', x: -60, y: -60, width: 520, height: 520 })
     const inner = s('g', { mask: `url(#${mask.id})` })
-    const ink = s('g', { filter: 'url(#ink-rough)' })
+    const ink = s('g')
     const b = brush(sh.pts, 4.2, { a: 0.05, b: 0.7, min: 0.2 })
     ink.append(s('path', { class: 'w2', d: b.d }))
     // the reveal runs a little past the tip, so the end tuft is never cut off
@@ -258,10 +258,10 @@ export function lifeScene(ctx: SceneCtx) {
   grow.append(...shootEls.map((x) => x.wrap), woodMask, wood, ...pads.map((x) => x.el), blossoms, light, bead)
 
   // sapling: what the visitor sees before it rains
-  const sapling = s('g', { filter: 'url(#ink-rough)' },
-    s('path', { class: 'w2', d: brush([[198, 326], [197, 312], [200, 300]], 3.4, { a: 0.05, b: 0.6 }).d }),
-    s('path', { class: 'm', d: blob(191, 302, 8, 3.4, 3, 0.1), transform: 'rotate(-22 191 302)' }),
-    s('path', { class: 'm', 'fill-opacity': 0.8, d: blob(207, 297, 7.5, 3.2, 4, 0.1), transform: 'rotate(24 207 297)' }))
+  const sapling = s('g', null,
+    s('path', { class: 'w2', d: brush([[198, 326], [197, 312], [200, 300]], 3.6, { a: 0.05, b: 0.6 }).d }),
+    s('path', { class: 'm', d: blob(191, 302, 8.6, 3.8, 3, 0.1), transform: 'rotate(-22 191 302)' }),
+    s('path', { class: 'm', 'fill-opacity': 0.88, d: blob(207, 297, 8, 3.5, 4, 0.1), transform: 'rotate(24 207 297)' }))
 
   // the question stone (stage 3)
   const askStone = s('g', { opacity: 0 }, stone(ASK_AT[0], ASK_AT[1], 24, 9, g.stone, 21, 7),
@@ -283,14 +283,14 @@ export function lifeScene(ctx: SceneCtx) {
     s('text', { class: 'k3 t6l-head', x: 60, y: 38, 'text-anchor': 'middle', 'font-size': 14 }, L.scroll),
     s('path', { class: 'k3', 'fill-opacity': 0.6, d: brush([[42, 47], [60, 45.5], [78, 47]], 1.2, { a: 0.3, b: 0.4 }).d }),
     ...ruleEls,
-    s('rect', { class: 'v', x: 86, y: 140, width: 11, height: 11, rx: 1.5, 'fill-opacity': 0.85, filter: 'url(#ink-rough)' }))
-  const bottomRod = s('g', { class: 'w2' }, s('path', { d: brush([[4, 160], [116, 160]], 7, { a: 0.04, b: 0.04, min: 0.7 }).d, filter: 'url(#ink-rough)' }),
+    s('rect', { class: 'v', x: 86, y: 140, width: 11, height: 11, rx: 1.5, 'fill-opacity': 0.88 }))
+  const bottomRod = s('g', { class: 'w2' }, s('path', { d: brush([[4, 160], [116, 160]], 7, { a: 0.04, b: 0.04, min: 0.7 }).d }),
     s('path', { d: ell(3, 160, 4.2, 5) }), s('path', { d: ell(117, 160, 4.2, 5) }))
   const scroll = s('g', { opacity: 0 },
     s('defs', null, s('clipPath', { id: clipId }, clipRect)),
     s('path', { class: 'k2', d: brush([[34, 6], [60, -14], [86, 6]], 1.3, { a: 0.1, b: 0.1, min: 0.7 }).d }),
     scrollBody, bottomRod,
-    s('path', { class: 'w2', d: brush([[4, 7], [116, 7]], 6, { a: 0.04, b: 0.04, min: 0.7 }).d, filter: 'url(#ink-rough)' }),
+    s('path', { class: 'w2', d: brush([[4, 7], [116, 7]], 6, { a: 0.04, b: 0.04, min: 0.7 }).d }),
     s('path', { class: 'w2', d: ell(3, 7, 4, 4.6) }), s('path', { class: 'w2', d: ell(117, 7, 4, 4.6) }))
   // the answer's thread (stage 3)
   const thread = s('path', { class: 't6l-thread', pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 })

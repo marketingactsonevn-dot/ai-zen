@@ -2,10 +2,6 @@
 .t25m {
   --swirl: 0;
   /* the ground runs out under a soft feathered edge (no island: it fills the frame) */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
-  mask-composite: intersect;
 }
 .t25m-ground {
   position: absolute;
@@ -304,3 +300,4 @@
 .t25m:not(.land) .t25m-reading { left: 8%; right: 8%; bottom: 4%; max-width: none; font-size: 12px; }
 .t25m:not(.land) :is(.t25m-arcword,.t25m-arcsrc) { display: none; }
 .t25m:not(.land) .t25m-ai p { font-size: 14px; line-height: 1.4; }
+.t25m:not(.land) .t25m-ladle-word { left: auto; right: 10%; font-size: 12px; }

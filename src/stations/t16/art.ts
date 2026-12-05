@@ -61,84 +61,97 @@ export interface Lantern {
   top: number
 }
 
-/** Kasuga-style stone lantern, base centre at 0,0, about 230 units tall. Light from the upper left. */
+/** Architectural Kasuga-dōrō stone lantern (Kyoto granite woodblock craft), base centre 0,0, ~230u tall. */
 export function lantern(p: Pen, o: LanternOpt = {}): Lantern {
   const t = o.tall ?? 1
   const rw = o.roof ?? 1
   const Y = (y: number) => (y < -24 ? -24 + (y + 24) * (y < -98 ? 1 : t) - (y < -98 ? 74 * (t - 1) : 0) : y)
   const P = (pts: Pt[]) => pts.map(([x, y]) => [x, Y(y)] as Pt)
   const R = (pts: Pt[]) => pts.map(([x, y]) => [x * rw, Y(y)] as Pt)
-  const base: Pt[] = [[-48, 0], [48, 0], [46, -10], [36, -14], [30, -24], [-30, -24], [-36, -14], [-46, -10]]
-  const pillar: Pt[] = [[-13, -24], [13, -24], [11, -61], [13, -98], [-13, -98], [-11, -61]]
-  const plat: Pt[] = [[-15, -98], [15, -98], [38, -108], [42, -116], [-42, -116], [-38, -108]]
-  const box: Pt[] = [[-30, -116], [30, -116], [28, -164], [-28, -164]]
-  const roof: Pt[] = [[-14, -194], [14, -194], [50, -175], [64, -176], [71, -183], [69, -172], [58, -165], [-58, -165], [-69, -172], [-71, -183], [-64, -176], [-50, -175]]
-  const jy = Y(-197)
-  const jewel = `M-12 ${jy}C-17 ${jy - 10} -8 ${jy - 22} 0 ${jy - 33}C8 ${jy - 22} 17 ${jy - 10} 12 ${jy}Z`
-  // stone bodies: one soft wash each, edges bleeding a little into the paper
-  p.wash(ell(6, 1, 64, 7), 0.16, 'sh')
-  for (const pts of [base, pillar, plat, box]) p.wash(poly(P(pts)), 1, 'stn')
-  p.wash(poly(R(roof)), 1, 'stn')
-  p.wash(ell(0, jy, 17, 4.5), 1, 'stn')
-  p.wash(jewel, 1, 'stn')
-  // shadow faces with dry-brush grain
-  p.dry(poly(P([[4, -24], [13, -24], [11, -61], [13, -98], [5, -98], [3, -61]])), 0.42, 'sh')
-  p.dry(poly(P([[16, -116], [30, -116], [28, -164], [16, -164]])), 0.36, 'sh')
-  p.dry(poly(R([[14, -194], [50, -175], [64, -176], [69, -172], [58, -165], [20, -165], [6, -192]])), 0.38, 'sh')
-  p.dry(poly(P([[8, -24], [30, -24], [36, -14], [46, -10], [48, 0], [16, 0]])), 0.3, 'sh')
-  p.dry(poly(P([[10, -98], [15, -98], [38, -108], [42, -116], [16, -116]])), 0.32, 'sh')
-  // the window: dark opening, and the light that fills it
+  const K = { ...S, a: 0.04, b: 0.08, min: 0.58, wob: 0.025 }
+  const base: Pt[] = [[-48, 0], [48, 0], [45, -10], [35, -14], [29, -24], [-29, -24], [-35, -14], [-45, -10]]
+  const pillar: Pt[] = [[-12.5, -24], [12.5, -24], [10.5, -61], [12.5, -98], [-12.5, -98], [-10.5, -61]]
+  const plat: Pt[] = [[-14.5, -98], [14.5, -98], [38, -108], [42, -116], [-42, -116], [-38, -108]]
+  const box: Pt[] = [[-29, -116], [29, -116], [27, -164], [-27, -164]]
+  const roof: Pt[] = [[-14, -195], [14, -195], [50, -176], [64, -177], [72, -184], [69, -172], [58, -165], [-58, -165], [-69, -172], [-72, -184], [-64, -177], [-50, -176]]
+  const jy = Y(-198)
+  const jewel = `M-11 ${jy}C-16 ${jy - 10} -8 ${jy - 22} 0 ${jy - 33}C8 ${jy - 22} 16 ${jy - 10} 11 ${jy}Z`
+  // Soft ground shadow + crisp sculpted stone masonry bodies
+  p.wash(ell(6, 2, 64, 7.5), 0.2, 'sh')
+  for (const pts of [base, pillar, plat, box]) p.solid(poly(P(pts)), 'stn')
+  p.solid(poly(R(roof)), 'stn')
+  p.solid(ell(0, jy, 17, 4.5), 'stn')
+  p.solid(jewel, 'stn')
+  // Lit upper-left architectural granite planes (chiseled sunlight bevels)
+  p.solid(poly(P([[-45, -10], [-35, -14], [-29, -24], [2, -24], [-2, -14], [-10, -10]])), 'rim').setAttribute('fill-opacity', '0.32')
+  p.solid(poly(P([[-12.5, -24], [-4, -24], [-3, -98], [-12.5, -98]])), 'rim').setAttribute('fill-opacity', '0.26')
+  p.solid(poly(P([[-42, -116], [-38, -108], [-14.5, -98], [-2, -98], [-6, -116]])), 'rim').setAttribute('fill-opacity', '0.32')
+  p.solid(poly(P([[-29, -116], [-14, -116], [-14, -164], [-27, -164]])), 'rim').setAttribute('fill-opacity', '0.28')
+  p.solid(poly(R([[-14, -195], [0, -195], [-16, -166], [-58, -165], [-69, -172], [-64, -177], [-50, -176]])), 'rim').setAttribute('fill-opacity', '0.34')
+  // Sculpted cool right-side granite shadow facets + overhanging eaves shadow
+  p.solid(poly(P([[3.5, -24], [12.5, -24], [10.5, -61], [12.5, -98], [4.5, -98], [2.5, -61]])), 'sh').setAttribute('fill-opacity', '0.26')
+  p.solid(poly(P([[15, -116], [29, -116], [27, -164], [15, -164]])), 'sh').setAttribute('fill-opacity', '0.26')
+  p.solid(poly(R([[14, -195], [50, -176], [64, -177], [69, -172], [58, -165], [14, -165], [4, -193]])), 'sh').setAttribute('fill-opacity', '0.28')
+  p.solid(poly(P([[8, -24], [29, -24], [35, -14], [45, -10], [48, 0], [16, 0]])), 'sh').setAttribute('fill-opacity', '0.22')
+  p.solid(poly(P([[10, -98], [14.5, -98], [38, -108], [42, -116], [16, -116]])), 'sh').setAttribute('fill-opacity', '0.24')
+  p.solid(poly(P([[-28, -164], [28, -164], [28, -158], [-28, -158]])), 'sh').setAttribute('fill-opacity', '0.3')
+  // Subtle dry-brush chisel grain
+  p.dry(poly(P([[4, -24], [12, -24], [10, -61], [12, -98], [5, -98]])), 0.22, 'sh')
+  // Firebox window: dark recessed hearth + warm amber light & animated flame
   const wTop = Y(-156)
   const wBot = Y(-124)
-  const win = p.solid(rrD(-12, wTop, 24, wBot - wTop, 2), 'win')
+  const win = p.solid(rrD(-12, wTop, 24, wBot - wTop, 2.5), 'win')
   const lit = p.group()
   const wy = (wTop + wBot) / 2
   const flame = s('path', { class: 'flame', d: `M0 ${wy + 9}C-6 ${wy + 9} -6.5 ${wy + 1} 0 ${wy - 10}C6.5 ${wy + 1} 6 ${wy + 9} 0 ${wy + 9}Z` })
-  // light spilling out of the opening onto the stone, a warm wash inside it, and the flame
   lit.append(
-    s('ellipse', { class: 'bloom', cx: 0, cy: wy, rx: 44, ry: 40 }),
-    s('path', { class: 'lit', d: rrD(-10.6, wTop + 1.4, 21.2, wBot - wTop - 2.8, 1.5) }),
+    s('ellipse', { class: 'bloom', cx: 0, cy: wy, rx: 48, ry: 42 }),
+    s('path', { class: 'lit', d: rrD(-10.6, wTop + 1.4, 21.2, wBot - wTop - 2.8, 1.8) }),
     flame)
-  p.line(arc(-21, Y(-141), 4.2, 4.2, -80, 260, 14), 1.1, { a: 0.2, b: 0.3, cls: 'k3' })
-  p.line(arc(21, Y(-141), 4.2, 4.2, 100, 440, 14), 1.4, { a: 0.2, b: 0.3, cls: 'k2' })
+  // Carved sun & moon emblems flanking the firebox
+  p.line(arc(-20.5, Y(-141), 3.8, 3.8, -80, 260, 14), 1.0, { a: 0.1, b: 0.2, wob: 0.02, cls: 'k3' })
+  p.line(arc(20.5, Y(-141), 3.8, 3.8, 100, 440, 14), 1.1, { a: 0.1, b: 0.2, wob: 0.02, cls: 'k2' })
   lit.setAttribute('opacity', '0')
-  // outlines: thin and grey where the light falls, heavy on the shadow side
-  p.line(P([[-46, -10], [-36, -14], [-30, -24]]), 2.2, { a: 0.1, b: 0.2, cls: 'k2' })
-  p.line(P([[30, -24], [36, -14], [46, -10]]), 3, { a: 0.1, b: 0.2 , cls: 'e' })
-  p.line(P([[-50, 0], [50, 0]]), 3.6, { ...S, a: 0.05, b: 0.12 , cls: 'e' })
-  p.line(P([[47, -10], [48, -1]]), 3, { ...S, a: 0.1, b: 0.2 , cls: 'e' })
-  p.line(P([[-13, -25], [-11, -61], [-13, -97]]), 1.8, { a: 0.1, b: 0.2, cls: 'k2' })
-  p.line(P([[13, -25], [11, -61], [13, -97]]), 3.6, { a: 0.08, b: 0.15 , cls: 'e' })
-  p.line(P([[-14, -58], [14, -58]]), 2.4, { ...S, a: 0.1, b: 0.2 , cls: 'e' })
-  p.line(P([[-13, -64], [13, -64]]), 1.4, { ...S, a: 0.1, b: 0.2, cls: 'k2' })
-  p.line(P([[-15, -98], [-38, -108], [-42, -116]]), 2, { a: 0.1, b: 0.1, cls: 'k2' })
-  p.line(P([[15, -98], [38, -108], [42, -116]]), 3, { a: 0.1, b: 0.1 , cls: 'e' })
-  p.line(P([[-43, -116], [43, -116]]), 2.6, { ...S, a: 0.05, b: 0.1 , cls: 'e' })
-  for (const x of [-26, -9, 9, 26]) p.line(P([[x - 7, -103], [x, -111], [x + 7, -103]]), 1.2, { a: 0.2, b: 0.3, cls: 'k3' })
-  p.line(P([[-30, -117], [-28, -163]]), 1.8, { ...S, a: 0.1, b: 0.1, cls: 'k2' })
-  p.line(P([[30, -117], [28, -163]]), 3.4, { ...S, a: 0.1, b: 0.1 , cls: 'e' })
-  p.line(P([[-21, -118], [-20, -162]]), 1.2, { ...S, a: 0.2, b: 0.2, cls: 'k3' })
-  p.line(P([[21, -118], [20, -162]]), 1.2, { ...S, a: 0.2, b: 0.2, cls: 'k3' })
-  p.line(rrPts(-12, wTop, 24, wBot - wTop, 2), 2.2, { a: 0.05, b: 0.1 , cls: 'e' })
-  p.line(R([[-14, -194], [-50, -175], [-64, -176], [-71, -183]]), 2.8, { a: 0.05, b: 0.35 , cls: 'e' })
-  p.line(R([[14, -194], [50, -175], [64, -176], [71, -183]]), 4, { a: 0.05, b: 0.35 , cls: 'e' })
-  p.line(R([[-69, -172], [-58, -165], [58, -165], [69, -172]]), 2.4, { a: 0.1, b: 0.1 , cls: 'e' })
-  p.line(R([[-6, -193], [-28, -167]]), 1.2, { ...S, a: 0.1, b: 0.5, cls: 'k3' })
-  p.line(R([[7, -193], [30, -167]]), 1.6, { ...S, a: 0.1, b: 0.5, cls: 'k2' })
-  p.line(arc(0, jy, 17, 4.5, 0, 180, 12), 2, { a: 0.1, b: 0.2 , cls: 'e' })
-  p.line([[-12, jy - 1], [-15, jy - 9], [-8, jy - 21], [0, jy - 33]], 1.8, { a: 0.05, b: 0.1, cls: 'k2' })
-  p.line([[0, jy - 33], [8, jy - 21], [15, jy - 9], [12, jy - 1]], 3, { a: 0.1, b: 0.1 , cls: 'e' })
-  // moss on the roof's shoulder and the base
+  // Crisp woodblock architectural keylines (refined weights — never heavy cartoon loops)
+  p.line(P([[-45, -10], [-35, -14], [-29, -24]]), 1.4, { ...K, cls: 'k2' })
+  p.line(P([[29, -24], [35, -14], [45, -10]]), 1.9, { ...K, cls: 'e' })
+  p.line(P([[-49, 0], [49, 0]]), 2.2, { ...K, cls: 'e' })
+  p.line(P([[-45, -10], [-48, 0]]), 1.4, { ...K, cls: 'k2' })
+  p.line(P([[45, -10], [48, 0]]), 1.9, { ...K, cls: 'e' })
+  p.line(P([[-12.5, -24], [-10.5, -61], [-12.5, -98]]), 1.3, { ...K, cls: 'k2' })
+  p.line(P([[12.5, -24], [10.5, -61], [12.5, -98]]), 2.1, { ...K, cls: 'e' })
+  // Pillar waist collar ring (fushi)
+  p.solid(poly(P([[-13.5, -58], [13.5, -58], [13.5, -63.5], [-13.5, -63.5]])), 'stn')
+  p.line(P([[-13.5, -58], [13.5, -58]]), 1.5, { ...K, cls: 'e' })
+  p.line(P([[-13.5, -63.5], [13.5, -63.5]]), 1.1, { ...K, cls: 'k2' })
+  p.line(P([[-14.5, -98], [-38, -108], [-42, -116]]), 1.4, { ...K, cls: 'k2' })
+  p.line(P([[14.5, -98], [38, -108], [42, -116]]), 1.9, { ...K, cls: 'e' })
+  p.line(P([[-42, -116], [42, -116]]), 1.8, { ...K, cls: 'e' })
+  for (const x of [-25, -8.5, 8.5, 25]) p.line(P([[x - 6.5, -103], [x, -111], [x + 6.5, -103]]), 1.0, { a: 0.15, b: 0.2, wob: 0.02, cls: 'k3' })
+  p.line(P([[-29, -116], [-27, -164]]), 1.4, { ...K, cls: 'k2' })
+  p.line(P([[29, -116], [27, -164]]), 2.0, { ...K, cls: 'e' })
+  p.line(P([[-20, -118], [-19.5, -162]]), 0.9, { ...K, cls: 'k3' })
+  p.line(P([[20, -118], [19.5, -162]]), 0.9, { ...K, cls: 'k3' })
+  p.line(rrPts(-12, wTop, 24, wBot - wTop, 2.5), 1.5, { ...K, cls: 'e' })
+  // Sweeping Kasuga roof ridges & curled corner eaves
+  p.line(R([[-14, -195], [-50, -176], [-64, -177], [-72, -184]]), 1.8, { a: 0.04, b: 0.25, min: 0.45, wob: 0.02, cls: 'e' })
+  p.line(R([[14, -195], [50, -176], [64, -177], [72, -184]]), 2.3, { a: 0.04, b: 0.25, min: 0.45, wob: 0.02, cls: 'e' })
+  p.line(R([[-69, -172], [-58, -165], [58, -165], [69, -172]]), 1.9, { ...K, cls: 'e' })
+  p.line(R([[-6, -194], [-28, -166]]), 1.0, { ...K, cls: 'k3' })
+  p.line(R([[7, -194], [30, -166]]), 1.3, { ...K, cls: 'k2' })
+  p.line(arc(0, jy, 17, 4.5, 0, 180, 14), 1.4, { a: 0.06, b: 0.12, wob: 0.02, cls: 'e' })
+  p.line([[-11, jy - 1], [-14, jy - 9], [-8, jy - 21], [0, jy - 33]], 1.3, { a: 0.05, b: 0.1, wob: 0.02, cls: 'k2' })
+  p.line([[0, jy - 33], [8, jy - 21], [14, jy - 9], [11, jy - 1]], 1.9, { a: 0.06, b: 0.1, wob: 0.02, cls: 'e' })
+  // Lush moss cushions along the weathered roof eaves and plinth
   const r = rng(Math.round((o.moss ?? 1) * 17))
-  for (let k = 0; k < 9; k++) p.solid(ell(-58 + r() * 34, Y(-170 - r() * 8), 1.6 + r() * 2.6, 1 + r() * 1.4), 'm').setAttribute('fill-opacity', (0.5 + r() * 0.45).toFixed(2))
-  for (let k = 0; k < 8; k++) p.solid(ell(-46 + r() * 30, -2 - r() * 7, 1.6 + r() * 2.4, 1 + r() * 1.2), 'm').setAttribute('fill-opacity', (0.5 + r() * 0.45).toFixed(2))
-  // the light lives outside the filtered layers: a flickering flame must not re-run the ink filters every frame
+  for (let k = 0; k < 10; k++) p.solid(ell(-56 + r() * 36, Y(-170 - r() * 8), 1.8 + r() * 2.8, 1.1 + r() * 1.4), 'm').setAttribute('fill-opacity', (0.55 + r() * 0.4).toFixed(2))
+  for (let k = 0; k < 9; k++) p.solid(ell(-44 + r() * 32, -2 - r() * 7, 1.8 + r() * 2.5, 1.0 + r() * 1.3), 'm').setAttribute('fill-opacity', (0.55 + r() * 0.4).toFixed(2))
   ;(lit.parentNode?.parentNode as SVGGElement | null)?.append(lit)
   return { win, lit, flame, wy, top: jy - 33 }
 }
 
 // ───────────────────────── a river stone (an app) ─────────────────────────
-/** A rounded boulder centred on 0,0 (its foot at y ≈ 0.48r). Returns the foot height for labels. */
+/** A sculpted Kyoto granite river boulder centred on 0,0 (its foot at y ≈ 0.48r). */
 export function boulder(p: Pen, r: number, seed: number, sx = 1.1, sy = 0.8) {
   const q = rng(seed)
   const s1 = q() * 6
@@ -146,21 +159,23 @@ export function boulder(p: Pen, r: number, seed: number, sx = 1.1, sy = 0.8) {
   const f = sy / 0.8
   const pt = (deg: number): Pt => {
     const t = (deg * Math.PI) / 180
-    const k = 1 + 0.05 * Math.sin(2 * t + s1) + 0.04 * Math.sin(3 * t + s2)
+    const k = 1 + 0.042 * Math.sin(2 * t + s1) + 0.032 * Math.sin(3 * t + s2)
     let y = Math.sin(t) * r * k * sy - r * 0.06 * f
     if (y > r * 0.42 * f) y = r * 0.42 * f + (y - r * 0.42 * f) * 0.25
     return [Math.cos(t) * r * k * sx, y]
   }
   const ring = (a0: number, a1: number, n = 20) => Array.from({ length: n + 1 }, (_, i) => pt(a0 + ((a1 - a0) * i) / n))
-  p.wash(ell(r * 0.2, r * 0.48 * f, r * 1.14 * sx, r * 0.16), 0.24, 'sh')
-  p.wash(poly(ring(0, 360, 36)), 1, 'stn')
-  p.dry(brush(ring(-30, 130, 16).map(([x, y]) => [x * 0.86, y * 0.86] as Pt), r * 0.34, { a: 0.2, b: 0.3 }).d, 0.32, 'sh')
-  p.line(ring(-34, 150, 22), Math.max(1.6, r * 0.085), { a: 0.12, b: 0.3, wob: 0.16 , cls: 'e' })
-  p.line(ring(170, 300, 16), Math.max(1, r * 0.035), { a: 0.25, b: 0.35, cls: 'k2' })
-  p.line(ring(205, 255, 8).map(([x, y]) => [x * 0.82, y * 0.78] as Pt), Math.max(1, r * 0.05), { a: 0.3, b: 0.4, cls: 'rim' })
+  p.wash(ell(r * 0.18, r * 0.48 * f, r * 1.14 * sx, r * 0.16), 0.24, 'sh')
+  p.solid(poly(ring(0, 360, 36)), 'stn')
+  // Upper-left lit stone facet + soft cool lower-right granite shadow
+  p.solid(poly(ring(195, 310, 14).map(([x, y]) => [x * 0.86, y * 0.82] as Pt).concat([[0, -r * 0.08 * f]])), 'rim').setAttribute('fill-opacity', '0.32')
+  p.solid(poly(ring(-15, 145, 16).concat(ring(145, -15, 10).map(([x, y]) => [x * 0.68, y * 0.56] as Pt))), 'sh').setAttribute('fill-opacity', '0.18')
+  p.line(ring(-34, 150, 22), Math.max(1.2, r * 0.048), { a: 0.1, b: 0.24, wob: 0.04, cls: 'e' })
+  p.line(ring(170, 300, 16), Math.max(0.9, r * 0.025), { a: 0.2, b: 0.25, wob: 0.03, cls: 'k2' })
+  p.line(ring(205, 255, 8).map(([x, y]) => [x * 0.82, y * 0.78] as Pt), Math.max(0.9, r * 0.038), { a: 0.25, b: 0.35, wob: 0.02, cls: 'rim' })
   for (let k = 0; k < 6; k++) {
     const [x, y] = pt(120 + q() * 60)
-    p.solid(ell(x * (0.85 + q() * 0.2), y * (0.9 + q() * 0.15), r * (0.03 + q() * 0.04) + 0.6, r * (0.02 + q() * 0.03) + 0.5), 'm').setAttribute('fill-opacity', (0.5 + q() * 0.4).toFixed(2))
+    p.solid(ell(x * (0.85 + q() * 0.2), y * (0.9 + q() * 0.15), r * (0.03 + q() * 0.04) + 0.6, r * (0.02 + q() * 0.03) + 0.5), 'm').setAttribute('fill-opacity', (0.55 + q() * 0.4).toFixed(2))
   }
   return r * 0.48 * f
 }
@@ -205,41 +220,45 @@ export function appIcon(p: Pen, id: AppId, w = 2.2, cls = 'k') {
 }
 
 // ───────────────────────── plug & port ─────────────────────────
-/** The one plug shape every app shares (a pill, like USB-C). Centre 0,0, pointing right. */
+/** Sleek crafted bronze-and-lacquer universal MCP connector pill. Centre 0,0, pointing right. */
 export function plugShape(k = 1) {
   const g = s('g', { class: 't16-plug' })
   g.append(
-    s('path', { class: 'plug-tip', d: rrD(-13 * k, -3 * k, 5 * k, 6 * k, 1.5 * k) }),
-    s('path', { class: 'plug-tip', d: rrD(2 * k, -3.3 * k, 10 * k, 6.6 * k, 3.3 * k) }),
-    s('path', { class: 'plug-body', d: rrD(-10 * k, -5.5 * k, 14 * k, 11 * k, 4 * k) }),
-    s('path', { class: 'plug-line', d: rrD(6 * k, -0.7 * k, 4 * k, 1.4 * k, 0.7 * k) }))
+    s('path', { class: 'plug-tip', d: rrD(-13 * k, -2.6 * k, 5 * k, 5.2 * k, 1.5 * k) }),
+    s('path', { class: 'plug-tip', d: rrD(2 * k, -3.1 * k, 10.5 * k, 6.2 * k, 3.1 * k) }),
+    s('path', { class: 'plug-body', d: rrD(-10 * k, -5.2 * k, 14 * k, 10.4 * k, 3.6 * k) }),
+    s('path', { class: 'rim', d: rrD(-8.5 * k, -3.6 * k, 10 * k, 1.8 * k, 0.9 * k), 'fill-opacity': 0.55 }),
+    s('path', { class: 'v', d: rrD(-3.6 * k, -4.4 * k, 1.8 * k, 8.8 * k, 0.9 * k), 'fill-opacity': 0.85 }),
+    s('path', { class: 'plug-line', d: rrD(5.8 * k, -0.7 * k, 4.4 * k, 1.4 * k, 0.7 * k) }))
   return g
 }
 
-/** A low, wide river stone with the universal socket carved in its face. Centre of the socket = 0,0. */
+/** A sculpted low Kyoto granite pedestal stone with the universal MCP socket carved in its face. */
 export function portStone(p: Pen, w = 70) {
   const q = rng(5)
   const pt = (deg: number): Pt => {
     const t = (deg * Math.PI) / 180
-    const k = 1 + 0.04 * Math.sin(2 * t + 1.3) + 0.03 * Math.sin(3 * t + 0.4)
+    const k = 1 + 0.032 * Math.sin(2 * t + 1.3) + 0.024 * Math.sin(3 * t + 0.4)
     let y = Math.sin(t) * w * 0.36 * k - w * 0.02
     if (y > w * 0.24) y = w * 0.24 + (y - w * 0.24) * 0.25
     return [Math.cos(t) * w * 0.56 * k, y]
   }
   const ring = (a0: number, a1: number, n = 20) => Array.from({ length: n + 1 }, (_, i) => pt(a0 + ((a1 - a0) * i) / n))
   p.wash(ell(w * 0.08, w * 0.27, w * 0.66, w * 0.09), 0.26, 'sh')
-  p.wash(poly(ring(0, 360, 40)), 1, 'stn')
-  p.dry(brush(ring(-20, 120, 16).map(([x, y]) => [x * 0.84, y * 0.8] as Pt), w * 0.16, { a: 0.2, b: 0.3 }).d, 0.3, 'sh')
-  p.line(ring(-30, 160, 24), Math.max(1.8, w * 0.045), { a: 0.12, b: 0.3, wob: 0.14 , cls: 'e' })
-  p.line(ring(175, 300, 14), Math.max(1, w * 0.02), { a: 0.25, b: 0.35, cls: 'k2' })
+  p.solid(poly(ring(0, 360, 40)), 'stn')
+  p.solid(poly(ring(195, 315, 14).map(([x, y]) => [x * 0.86, y * 0.8] as Pt).concat([[0, -w * 0.04]])), 'rim').setAttribute('fill-opacity', '0.32')
+  p.solid(poly(ring(-10, 150, 16).concat(ring(150, -10, 10).map(([x, y]) => [x * 0.72, y * 0.56] as Pt))), 'sh').setAttribute('fill-opacity', '0.2')
+  p.line(ring(-30, 160, 24), Math.max(1.3, w * 0.028), { a: 0.1, b: 0.24, wob: 0.04, cls: 'e' })
+  p.line(ring(175, 300, 14), Math.max(0.9, w * 0.016), { a: 0.2, b: 0.3, wob: 0.03, cls: 'k2' })
   for (let k = 0; k < 7; k++) {
     const [x, y] = pt(150 + q() * 50)
-    p.solid(ell(x * (0.85 + q() * 0.2), y * (0.9 + q() * 0.1), w * 0.012 + 0.8 + q() * 1.4, w * 0.008 + 0.6 + q()), 'm').setAttribute('fill-opacity', (0.5 + q() * 0.4).toFixed(2))
+    p.solid(ell(x * (0.85 + q() * 0.2), y * (0.9 + q() * 0.1), w * 0.012 + 0.8 + q() * 1.4, w * 0.008 + 0.6 + q()), 'm').setAttribute('fill-opacity', (0.55 + q() * 0.4).toFixed(2))
   }
-  // the socket: a carved pill with its tongue
+  // Recessed bronze-rimmed universal socket slot
+  p.solid(rrD(-w * 0.205, -w * 0.082, w * 0.41, w * 0.164, w * 0.082), 'v').setAttribute('fill-opacity', '0.28')
   p.solid(rrD(-w * 0.19, -w * 0.07, w * 0.38, w * 0.14, w * 0.07), 'k')
   p.solid(rrD(-w * 0.115, -w * 0.016, w * 0.23, w * 0.032, w * 0.016), 'stn')
-  p.line(arc(0, 0, w * 0.215, w * 0.095, 200, 340, 10), Math.max(1, w * 0.018), { a: 0.3, b: 0.3, cls: 'rim' })
+  p.line(arc(0, 0, w * 0.215, w * 0.095, 200, 340, 10), Math.max(1, w * 0.018), { a: 0.25, b: 0.25, wob: 0.02, cls: 'rim' })
 }
 
 // ───────────────────────── raked sand ─────────────────────────

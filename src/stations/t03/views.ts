@@ -107,7 +107,7 @@ export function viewsScene(ctx: SceneCtx) {
       const pn = pine(wr, [[W + 24, top - H * 0.3], [W - 0.7 * u, top - H * 0.24], [W - 1.4 * u, top - H * 0.27], [W - 2 * u, top - H * 0.17], [W - 2.5 * u, top - H * 0.19]], 7 * sc0, 4)
       sand.append(wall,
         s('g', { class: 'k2', filter: 'url(#ink-wash)' }, ...pn.pads.map((d) => s('path', { d, 'fill-opacity': 0.1 }))),
-        s('g', { class: 'k2', filter: 'url(#ink-rough)' }, s('path', { d: pn.bough, 'fill-opacity': 0.85 }), ...pn.twigs.map((d) => s('path', { d, 'fill-opacity': 0.75 })), ...pn.needles.map((d) => s('path', { d, 'fill-opacity': 0.6 }))))
+        s('g', { class: 'k2' }, s('path', { d: pn.bough, 'fill-opacity': 0.85 }), ...pn.twigs.map((d) => s('path', { d, 'fill-opacity': 0.75 })), ...pn.needles.map((d) => s('path', { d, 'fill-opacity': 0.6 }))))
     }
     // straight rakes, wider apart as they come closer
     const rk = s('g', { mask: 'url(#t3v-mask)' })
@@ -128,7 +128,7 @@ export function viewsScene(ctx: SceneCtx) {
     }
     // moss gathering at the foot of each stone
     const mr = rng(9)
-    const moss = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+    const moss = s('g', { class: 'm' })
     for (const [i, q] of P.entries()) {
       const hw = Math.max(...SHAPES[i].map((v) => Math.abs(v[0]))) * q.sc
       for (let k = 0; k < 9; k++) {
@@ -147,10 +147,10 @@ export function viewsScene(ctx: SceneCtx) {
       const body = brush(pts, 0.01, { straight: false }).c + 'Z'
       const mid = Math.ceil(pts.length / 2)
       g.append(
-        s('path', { d: body, fill: 'url(#t3v-stone)', filter: 'url(#ink-rough)' }),
+        s('path', { d: body, fill: 'url(#t3v-stone)' }),
         s('path', { d: `${brush(pts.slice(mid - 1), 0.01).c}L${x} ${baseY}Z`, class: 'sh', 'fill-opacity': 0.16, filter: 'url(#ink-wash)' }),
-        s('path', { d: brush(pts.slice(mid - 1), 5.5 * sc + 1.2, { a: 0.08, b: 0.25 }).d, class: 'sh', filter: 'url(#ink-rough)' }),
-        s('path', { d: brush(pts.slice(0, mid), 2 * sc + 0.8, { a: 0.3, b: 0.2 }).d, class: 'edge', 'fill-opacity': 0.75, filter: 'url(#ink-rough)' }),
+        s('path', { d: brush(pts.slice(mid - 1), 5.5 * sc + 1.2, { a: 0.08, b: 0.25 }).d, class: 'sh' }),
+        s('path', { d: brush(pts.slice(0, mid), 2 * sc + 0.8, { a: 0.3, b: 0.2 }).d, class: 'edge', 'fill-opacity': 0.75 }),
         s('path', { d: brush(pts.slice(1, mid - 1).map(([a, b]) => [a + 3.5 * sc, b + 2.5 * sc] as Pt), 2.2 * sc + 0.6, { a: 0.3, b: 0.4 }).d, class: 'rim' }),
         s('path', { d: brush([pts[0], pts[pts.length - 1]], 2.4 * sc + 1, { a: 0.1, b: 0.1 }).d, class: 'sh', 'fill-opacity': 0.5 }),
         s('g', { filter: 'url(#ink-dry)', class: 'sh', 'fill-opacity': 0.4 },
@@ -158,7 +158,7 @@ export function viewsScene(ctx: SceneCtx) {
             const p = pts[Math.floor(f * (pts.length - 1))]
             return s('path', { d: brush([[p[0] * 0.75 + x * 0.25, p[1] * 0.7 + baseY * 0.3], [p[0] * 0.6 + x * 0.4 + 6 * sc, p[1] * 0.45 + baseY * 0.55 + 4 * sc]], (3 + k) * sc, { a: 0.2, b: 0.5 }).d })
           })),
-        s('g', { class: 'm', filter: 'url(#ink-rough)' }, ...MOSS[i].map(([mx, my], k) => s('path', { d: ell(x + mx * sc, baseY + my * sc, (2.6 - k * 0.2) * sc + 0.6) }))))
+        s('g', { class: 'm' }, ...MOSS[i].map(([mx, my], k) => s('path', { d: ell(x + mx * sc, baseY + my * sc, (2.6 - k * 0.2) * sc + 0.6) }))))
       const hgt = -Math.min(...SHAPES[i].map((p) => p[1])) * sc
       const bw = Math.max(60, r.r0 * 1.7)
       const bh = hgt + 12 + r.r0 * 0.34 + 36

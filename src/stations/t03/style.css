@@ -66,11 +66,9 @@
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
-  /* soft side edges, and past the last milestone the whole scroll fades into the paper: mist */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(90deg, #000 var(--mist, 200vw), rgba(0, 0, 0, 0.08) calc(var(--mist, 200vw) + var(--ramp, 400px)), transparent calc(var(--mist, 200vw) + var(--ramp, 400px) * 1.5));
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(90deg, #000 var(--mist, 200vw), rgba(0, 0, 0, 0.08) calc(var(--mist, 200vw) + var(--ramp, 400px)), transparent calc(var(--mist, 200vw) + var(--ramp, 400px) * 1.5));
-  mask-composite: intersect;
+  /* past the last milestone the scroll fades into the paper: mist (full-bleed on the left) */
+  -webkit-mask-image: linear-gradient(90deg, #000 var(--mist, 200vw), rgba(0, 0, 0, 0.08) calc(var(--mist, 200vw) + var(--ramp, 400px)), transparent calc(var(--mist, 200vw) + var(--ramp, 400px) * 1.5));
+  mask-image: linear-gradient(90deg, #000 var(--mist, 200vw), rgba(0, 0, 0, 0.08) calc(var(--mist, 200vw) + var(--ramp, 400px)), transparent calc(var(--mist, 200vw) + var(--ramp, 400px) * 1.5));
 }
 .t3s-view.dragging {
   cursor: grabbing;
@@ -144,18 +142,18 @@
   font: 300 1em/1 var(--serif);
   letter-spacing: -0.02em;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--ink) 15%, transparent);
+  color: color-mix(in srgb, var(--ink) 28%, transparent);
   pointer-events: none;
 }
 /* "1974 · 1987": the separator stays quiet */
 .t3s-dot {
   margin: 0 0.12em;
-  opacity: 0.5;
+  opacity: 0.55;
 }
 .t3s.side .t3s-year {
   position: static;
   margin-bottom: 0.08em;
-  color: color-mix(in srgb, var(--ink) 30%, transparent);
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
 }
 .t3s-title {
   margin: 0 0 0.25em;
@@ -407,8 +405,7 @@
   100% { transform: scale(1.6); opacity: 0; }
 }
 .t3f-ridges {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  width: 100%;
 }
 .t3f-ring {
   fill: none;
@@ -422,10 +419,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, #000 92%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, #000 92%, transparent);
-  mask-composite: intersect;
 }
 .t3v {
   /* the glow under a lifted stone: dawn light by day, moonlight at night */

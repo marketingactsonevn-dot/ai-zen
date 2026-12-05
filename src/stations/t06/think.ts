@@ -17,6 +17,9 @@ interface Parts {
   len: number
   mark: SVGPathElement
   rest: Pt
+  rot: number
+  cx: number
+  cy: number
 }
 interface Col {
   key: 'fast' | 'slow'
@@ -24,6 +27,10 @@ interface Col {
   g: SVGGElement
   fude: SVGGElement
   lines: string[]
+  /** per-line normalized reveal progress 0..1 (persists across any resize/rebuild mid-stroke) */
+  lineP: number[]
+  /** normalized pebble drop progress 0..1 */
+  pebP: number
   /** pebbles dropped into the dish (tokens) and incense burnt (time) by the end — illustrative */
   pebbles: number
   burn: number
@@ -63,7 +70,7 @@ export function thinkScene(ctx: SceneCtx) {
   ctx.art.append(root)
 
   const mk = (key: 'fast' | 'slow', label: string, aria: string, lines: string[], pebbles: number, burn: number): Col => ({
-    key, lines, pebbles, burn, state: 'idle', burnNow: 0, g: s('g'), fude: fude(),
+    key, lines, lineP: lines.map(() => 0), pebP: 0, pebbles, burn, state: 'idle', burnNow: 0, g: s('g'), fude: fude(),
     btn: h('button', { class: 't6-btn', type: 'button', 'aria-label': aria }, label),
     labs: [T.time, T.cost].map((t) => h('span', { class: 't6-lab t6t-lab', 'aria-hidden': 'true' }, t)),
   })
@@ -81,13 +88,25 @@ export function thinkScene(ctx: SceneCtx) {
   let W = 1
   let fk = 1
   let inset = 0
+  let lastLayoutKey = ''
+  let fontGen = 0
   const pen = (c: Col, x: number, y: number, rot: number) => c.fude.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${fk.toFixed(3)})`)
+  /** Map a point inside the rotated paper back into unrotated SVG coordinates so the brush tip tracks the ink stroke exactly. */
+  const paperToSvg = (p: Parts, x: number, y: number): Pt => {
+    const a = (p.rot * Math.PI) / 180
+    const ca = Math.cos(a), sa = Math.sin(a)
+    const dx = x - p.cx, dy = y - p.cy
+    return [p.cx + dx * ca - dy * sa, p.cy + dx * sa + dy * ca]
+  }
 
   function layout() {
     W = root.clientWidth
     const Hraw = root.clientHeight
     if (!W || !Hraw) return
     const H = stable.H(Hraw)
+    const key = `${W}|${Hraw}|${Math.round(H)}|${fontGen}`
+    if (key === lastLayoutKey) return
+    lastLayoutKey = key
     svg.setAttribute('viewBox', `0 0 ${W} ${Hraw}`)
     const land = W / H > 1.1
     // short landscape: the pills sit on the papers' top edge and the trays stand beside the papers
@@ -172,7 +191,7 @@ export function thinkScene(ctx: SceneCtx) {
     const r = rng(14)
     const topD = `M${x0 + d} ${yTop}L${x1 - d} ${yTop}L${x1} ${yFront}L${x0} ${yFront}Z`
     // wood grain: long thin strokes that swell and taper, a knot with rings
-    const grain = s('g', { class: 'w1', filter: 'url(#ink-rough)' })
+    const grain = s('g', { class: 'w1' })
     for (let i = 0; i < 9; i++) {
       const t = (i + 0.3 + r() * 0.4) / 9
       const y = yTop + (yFront - yTop) * t
@@ -185,11 +204,11 @@ export function thinkScene(ctx: SceneCtx) {
     for (let k = 1; k <= 3; k++) grain.append(s('path', { 'fill-opacity': 0.16, d: brush([[kx - k * 9, ky], [kx, ky - k * 2.4], [kx + k * 9, ky]], 0.9, { a: 0.3, b: 0.3, min: 0.3 }).d }))
     board.replaceChildren(
       s('path', { class: 't6-sh', 'fill-opacity': 0.1, d: blob((x0 + x1) / 2, yFront + edge + 4, (x1 - x0) * 0.52, edge * 1.1 + 4, 3, 0.05), filter: 'url(#ink-wash)' }),
-      s('path', { class: 't6t-board', d: topD, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't6t-board', d: topD }),
       s('path', { class: 'k', 'fill-opacity': 0.05, d: blob(x0 + (x1 - x0) * 0.62, (yTop + yFront) / 2, (x1 - x0) * 0.3, (yFront - yTop) * 0.4, 7, 0.2), filter: 'url(#ink-wash)' }),
       grain,
-      s('path', { class: 't6t-edge', d: `M${x0} ${yFront}L${x1} ${yFront}L${x1 - 2} ${yFront + edge}L${x0 + 2} ${yFront + edge}Z`, filter: 'url(#ink-rough)' }),
-      s('path', { class: 'k', 'fill-opacity': 0.55, d: brush([[x0 - 2, yFront], [(x0 + x1) / 2, yFront + 0.6], [x1 + 2, yFront]], Math.max(1.6, edge * 0.24), { a: 0.04, b: 0.2, min: 0.3 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't6t-edge', d: `M${x0} ${yFront}L${x1} ${yFront}L${x1 - 2} ${yFront + edge}L${x0 + 2} ${yFront + edge}Z` }),
+      s('path', { class: 'k', 'fill-opacity': 0.55, d: brush([[x0 - 2, yFront], [(x0 + x1) / 2, yFront + 0.6], [x1 + 2, yFront]], Math.max(1.6, edge * 0.24), { a: 0.04, b: 0.2, min: 0.3 }).d }),
       s('path', { class: 'k', 'fill-opacity': 0.22, d: brush([[x0 + d + 4, yTop], [x1 - d - 4, yTop]], 1.2, { a: 0.2, b: 0.2, min: 0.3 }).d }),
     )
   }
@@ -207,7 +226,7 @@ export function thinkScene(ctx: SceneCtx) {
       s('path', { class: 't6t-paper', d: sheet(x, y, w, hh, isFast ? 4 : 9) }),
       // a paperweight holds the sheet down
       s('path', { class: 't6-sh', 'fill-opacity': 0.14, d: brush([[x + w * 0.12, y + 4], [x + w * 0.12 + fs * 3.2, y + 4]], fs * 0.55, { a: 0.1, b: 0.1, min: 0.6, wob: 0 }).d, filter: 'url(#ink-wash)' }),
-      s('path', { class: 'w2', 'fill-opacity': 0.9, d: brush([[x + w * 0.1, y + 1], [x + w * 0.1 + fs * 3.2, y + 1]], fs * 0.5, { a: 0.04, b: 0.04, min: 0.8, wob: 0 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'w2', 'fill-opacity': 0.9, d: brush([[x + w * 0.1, y + 1], [x + w * 0.1 + fs * 3.2, y + 1]], fs * 0.5, { a: 0.04, b: 0.04, min: 0.8, wob: 0 }).d }),
       s('path', { class: 'p', 'fill-opacity': 0.35, d: brush([[x + w * 0.1 + fs * 0.3, y - fs * 0.08], [x + w * 0.1 + fs * 2.4, y - fs * 0.1]], fs * 0.1, { a: 0.2, b: 0.4, min: 0.3 }).d }),
     )
     const texts = c.lines.map((line, i) => {
@@ -218,18 +237,20 @@ export function thinkScene(ctx: SceneCtx) {
       const tw = measure(line, size, wt)
       const tx = isFast ? x + w / 2 - tw / 2 : x + padX
       const id = nextId('t6tc')
-      const clip = s('rect', { x: tx - 3, y: ty - size * 1.2, width: c.state === 'done' ? tw + 8 : 0, height: size * 1.7 })
+      const fullW = tw + 12
+      const initW = c.state === 'done' ? fullW : fullW * (c.lineP[i] ?? 0)
+      const clip = s('rect', { x: tx - 3, y: ty - size * 1.25, width: initW.toFixed(1), height: size * 1.8 })
       defs.append(s('clipPath', { id }, clip))
       const el = s('text', { class: last ? 't6t-ans' : 'k2', x: tx, y: ty, 'font-size': size.toFixed(1), 'clip-path': `url(#${id})` }, line)
       paper.append(el)
-      return { el, clip, w: tw + 8, x0: tx - 3, y: ty - size * 0.28 }
+      return { el, clip, w: fullW, x0: tx - 3, y: ty - size * 0.24 }
     })
     // the answer's mark: a teacher's vermilion strike (wrong) or a moss swash under it (right)
     const a = texts[texts.length - 1]
     const ax = a.x0 + 3, ay = Number(a.el.getAttribute('y')), aw = a.w - 8
     const mark = isFast
-      ? s('path', { class: 'v', 'fill-opacity': 0.9, d: brush([[ax - 8, ay - fs * 0.22], [ax + aw * 0.5, ay - fs * 0.36], [ax + aw + 10, ay - fs * 0.56]], Math.max(2.4, fs * 0.18), { a: 0.08, b: 0.4 }).d, filter: 'url(#ink-rough)', opacity: 0 })
-      : s('path', { class: 'm', 'fill-opacity': 0.9, d: brush([[ax - 4, ay + fs * 0.34], [ax + aw * 0.45, ay + fs * 0.44], [ax + aw + 6, ay + fs * 0.24], [ax + aw + 14, ay - fs * 0.5]], Math.max(2.2, fs * 0.16), { a: 0.06, b: 0.5 }).d, filter: 'url(#ink-rough)', opacity: 0 })
+      ? s('path', { class: 'v', 'fill-opacity': 0.9, d: brush([[ax - 8, ay - fs * 0.22], [ax + aw * 0.5, ay - fs * 0.36], [ax + aw + 10, ay - fs * 0.56]], Math.max(2.4, fs * 0.18), { a: 0.08, b: 0.4 }).d, opacity: 0 })
+      : s('path', { class: 'm', 'fill-opacity': 0.9, d: brush([[ax - 4, ay + fs * 0.34], [ax + aw * 0.45, ay + fs * 0.44], [ax + aw + 6, ay + fs * 0.24], [ax + aw + 14, ay - fs * 0.5]], Math.max(2.2, fs * 0.16), { a: 0.06, b: 0.5 }).d, opacity: 0 })
     paper.append(mark)
     // the brush lies on the board just in front of its paper, inside the art
     const rest: Pt = [clamp(x + w * 0.4, 6, W - 92 * fk), Math.min(y + hh + 3 * fk, groundY - 2)]
@@ -251,11 +272,11 @@ export function thinkScene(ctx: SceneCtx) {
     c.g.append(
       s('path', { class: 't6-sh', 'fill-opacity': 0.14, d: ell(bx + bw * 0.06, groundY - 1, bw * 0.62, bw * 0.1), filter: 'url(#ink-wash)' }),
       s('path', { class: 't6t-bronze', d: `M${bx - bw * 0.3} ${by + bw * 0.2}L${bx - bw * 0.34} ${groundY}L${bx - bw * 0.24} ${groundY}Z M${bx + bw * 0.3} ${by + bw * 0.2}L${bx + bw * 0.34} ${groundY}L${bx + bw * 0.24} ${groundY}Z` }),
-      s('path', { class: 't6t-bronze', d: bowl, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't6t-bronze', d: bowl }),
       s('path', { class: 't6-sh', 'fill-opacity': 0.22, d: `M${bx + bw * 0.12} ${by - bw * 0.16}Q${bx + bw * 0.46} ${by - bw * 0.1} ${bx + bw * 0.46} ${by - bw * 0.16}Q${bx + bw * 0.44} ${by + bw * 0.22} ${bx + bw * 0.04} ${by + bw * 0.26}Z`, filter: 'url(#ink-wash)' }),
       s('path', { class: 't6-rim', 'fill-opacity': 0.5, d: brush([[bx - bw * 0.42, by - bw * 0.06], [bx - bw * 0.38, by + bw * 0.1], [bx - bw * 0.22, by + bw * 0.2]], Math.max(1.2, bw * 0.05), { a: 0.2, b: 0.4 }).d }),
       s('path', { class: 't6t-sand', d: ell(bx, by - bw * 0.2, bw * 0.48, bw * 0.09) }),
-      s('path', { class: 'k', 'fill-opacity': 0.6, d: brush([[bx - bw * 0.5, by - bw * 0.2], [bx - bw * 0.44, by + bw * 0.1], [bx, by + bw * 0.27], [bx + bw * 0.44, by + bw * 0.1], [bx + bw * 0.5, by - bw * 0.2]], Math.max(1.3, bw * 0.045), { a: 0.1, b: 0.3 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'k', 'fill-opacity': 0.6, d: brush([[bx - bw * 0.5, by - bw * 0.2], [bx - bw * 0.44, by + bw * 0.1], [bx, by + bw * 0.27], [bx + bw * 0.44, by + bw * 0.1], [bx + bw * 0.5, by - bw * 0.2]], Math.max(1.3, bw * 0.045), { a: 0.1, b: 0.3 }).d }),
       s('path', { class: 'k', 'fill-opacity': 0.35, d: brush([[bx - bw * 0.48, by - bw * 0.21], [bx, by - bw * 0.3], [bx + bw * 0.48, by - bw * 0.21]], Math.max(1, bw * 0.03), { a: 0.2, b: 0.3 }).d }),
       s('path', { class: 't6t-ashc', d: ashC.join('') }),
     )
@@ -273,11 +294,11 @@ export function thinkScene(ctx: SceneCtx) {
     dishAt[c.key] = [dx, dy]
     c.g.append(
       s('path', { class: 't6-sh', 'fill-opacity': 0.14, d: ell(dx + drx * 0.06, groundY - 1, drx * 1.02, dry * 0.4), filter: 'url(#ink-wash)' }),
-      s('path', { class: 't6t-glaze', d: `M${dx - drx} ${dy}Q${dx - drx * 0.86} ${dy + dry * 1.1} ${dx} ${dy + dry * 1.05}Q${dx + drx * 0.86} ${dy + dry * 1.1} ${dx + drx} ${dy}Z`, filter: 'url(#ink-rough)' }),
-      s('path', { class: 't6t-glaze', d: ell(dx, dy, drx, dry), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't6t-glaze', d: `M${dx - drx} ${dy}Q${dx - drx * 0.86} ${dy + dry * 1.1} ${dx} ${dy + dry * 1.05}Q${dx + drx * 0.86} ${dy + dry * 1.1} ${dx + drx} ${dy}Z` }),
+      s('path', { class: 't6t-glaze', d: ell(dx, dy, drx, dry) }),
       s('path', { class: 't6t-glaze2', d: ell(dx, dy + dry * 0.12, drx * 0.84, dry * 0.68), filter: 'url(#ink-wash)' }),
       s('path', { class: 't6-rim', 'fill-opacity': 0.75, d: brush([[dx - drx * 0.9, dy - dry * 0.3], [dx - drx * 0.4, dy - dry * 0.95], [dx + drx * 0.2, dy - dry * 0.98]], Math.max(1.2, dry * 0.12), { a: 0.2, b: 0.5 }).d }),
-      s('path', { class: 'k', 'fill-opacity': 0.5, d: brush([[dx - drx, dy], [dx - drx * 0.62, dy + dry * 0.98], [dx + drx * 0.5, dy + dry * 1.0], [dx + drx, dy]], Math.max(1.2, drx * 0.028), { a: 0.1, b: 0.3 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'k', 'fill-opacity': 0.5, d: brush([[dx - drx, dy], [dx - drx * 0.62, dy + dry * 0.98], [dx + drx * 0.5, dy + dry * 1.0], [dx + drx, dy]], Math.max(1.2, drx * 0.028), { a: 0.1, b: 0.3 }).d }),
     )
     // pebbles heap up from the middle of the dish
     const pr = Math.max(2.8, drx * 0.085)
@@ -289,13 +310,13 @@ export function thinkScene(ctx: SceneCtx) {
       const px = dx + Math.cos(a2) * drx * rad * 0.78
       const py = dy + Math.sin(a2) * dry * rad * 0.6 - (1 - rad) * pr * 1.4
       const k = 0.8 + r() * 0.45
-      pebbles.push(s('g', { opacity: c.state === 'done' ? 1 : 0 },
+      pebbles.push(s('g', { opacity: c.state === 'done' || (c.state === 'running' && i / c.pebbles <= c.pebP) ? 1 : 0 },
         s('path', { class: 't6-sh', 'fill-opacity': 0.25, d: ell(px + pr * 0.15, py + pr * 0.45, pr * k, pr * k * 0.42) }),
         s('path', { class: cls[i % 3], d: blob(px, py, pr * k, pr * k * 0.68, i + 1, 0.12, 10) }),
         s('path', { class: 't6-rim', 'fill-opacity': 0.7, d: ell(px - pr * k * 0.25, py - pr * k * 0.25, pr * k * 0.32, pr * k * 0.16) })))
     }
     c.g.append(...pebbles)
-    c.parts = { texts, pebbles, stick, ember, ash, smoke, base, len, mark, rest }
+    c.parts = { texts, pebbles, stick, ember, ash, smoke, base, len, mark, rest, rot, cx: x + w / 2, cy: y + hh / 2 }
     setBurn(c, c.burnNow)
     if (c.state === 'done') gsap.set(mark, { opacity: !isFast || cols[1].state === 'done' ? 1 : 0 })
   }
@@ -342,26 +363,34 @@ export function thinkScene(ctx: SceneCtx) {
   function run(c: Col) {
     if (c.state === 'running') return
     c.tl?.kill()
-    const p = c.parts!
+    const p0 = c.parts!
     c.state = 'running'
+    c.lineP = c.lines.map(() => 0)
+    c.pebP = 0
     c.btn.classList.remove('done')
     c.btn.classList.add('on')
     ctx.chime('soft')
-    p.texts.forEach((t) => t.clip.setAttribute('width', '0'))
-    gsap.set(p.pebbles, { opacity: 0 })
-    gsap.set(p.mark, { opacity: 0 })
+    p0.texts.forEach((t) => t.clip.setAttribute('width', '0'))
+    gsap.set(p0.pebbles, { opacity: 0 })
+    gsap.set(p0.mark, { opacity: 0 })
     setBurn(c, 0)
     const done = () => {
       c.state = 'done'
+      c.lineP = c.lines.map(() => 1)
+      c.pebP = 1
+      c.parts?.texts.forEach((t) => t.clip.setAttribute('width', t.w.toFixed(1)))
+      if (c.parts) gsap.set(c.parts.pebbles, { opacity: 1 })
       c.btn.classList.remove('on')
       c.btn.classList.add('done')
       after()
     }
     if (ctx.reduced) {
-      p.texts.forEach((t) => t.clip.setAttribute('width', String(t.w)))
-      gsap.set(p.pebbles, { opacity: 1 })
+      c.lineP = c.lines.map(() => 1)
+      c.pebP = 1
+      p0.texts.forEach((t) => t.clip.setAttribute('width', String(t.w)))
+      gsap.set(p0.pebbles, { opacity: 1 })
       setBurn(c, c.burn)
-      if (c.key === 'slow') gsap.set(p.mark, { opacity: 1 })
+      if (c.key === 'slow') gsap.set(p0.mark, { opacity: 1 })
       done()
       return
     }
@@ -369,31 +398,71 @@ export function thinkScene(ctx: SceneCtx) {
       const tl = gsap.timeline({ onComplete: done })
       c.tl = tl
       const per = c.key === 'fast' ? 0.65 : 0.95
-      const total = p.texts.length * per + 0.5
+      const total = c.lines.length * per + 0.5
       const burn = { b: 0 }
       tl.to(burn, { b: c.burn, duration: total, ease: 'none', onUpdate: () => setBurn(c, burn.b) }, 0)
-      // the brush rises from the board, writes each line, and is laid down again
-      const o = { x: p.rest[0], y: p.rest[1], r: REST_ROT }
+      // Live brush & clip reveal: ALWAYS read from live `c.parts` so a mid-stroke resize/font settle never detaches the writing
+      const o = { x: p0.rest[0], y: p0.rest[1], r: REST_ROT }
       const move = () => pen(c, o.x, o.y, o.r)
-      p.texts.forEach((t, i) => {
+      c.lines.forEach((_, i) => {
         const at = 0.3 + i * per
-        tl.to(o, { x: t.x0, y: t.y, r: 0, duration: i ? 0.18 : 0.3, ease: 'power2.inOut', onUpdate: move }, at - (i ? 0.18 : 0.3))
-        const wv = { w: 0 }
-        tl.to(wv, {
-          w: t.w, duration: per * 0.78, ease: 'power1.inOut',
+        const startPt = () => {
+          const lp = c.parts!
+          const lt = lp.texts[i]
+          return paperToSvg(lp, lt.x0, lt.y)
+        }
+        const [sx, sy] = startPt()
+        tl.to(o, {
+          x: sx, y: sy, r: -4, duration: i ? 0.18 : 0.3, ease: 'power2.inOut',
           onUpdate: () => {
-            t.clip.setAttribute('width', wv.w.toFixed(1))
-            o.x = t.x0 + wv.w
-            o.y = t.y
+            move()
+          },
+        }, at - (i ? 0.18 : 0.3))
+        const prog = { k: 0 }
+        tl.to(prog, {
+          k: 1, duration: per * 0.78, ease: 'power1.inOut',
+          onUpdate: () => {
+            c.lineP[i] = prog.k
+            const lp = c.parts
+            if (!lp) return
+            const lt = lp.texts[i]
+            const wNow = lt.w * prog.k
+            lt.clip.setAttribute('width', wNow.toFixed(1))
+            const [bx, by] = paperToSvg(lp, lt.x0 + wNow, lt.y + Math.sin(prog.k * 20) * 1.4)
+            o.x = bx
+            o.y = by
+            o.r = -4 + Math.sin(prog.k * 16) * 2.5
             move()
           },
         }, at)
       })
-      tl.to(o, { x: p.rest[0], y: p.rest[1], r: REST_ROT, duration: 0.6, ease: 'power2.inOut', onUpdate: move }, total - 0.3)
-      // tokens: one pebble after another drops into the dish while it writes
-      const n = p.pebbles.length
-      p.pebbles.forEach((pg, i) => tl.fromTo(pg, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: 'bounce.out' }, 0.25 + (i / n) * (total - 0.6)))
-      if (c.key === 'slow') tl.fromTo(p.mark, { opacity: 0 }, { opacity: 1, duration: 0.6 }, total - 0.2)
+      tl.to(o, {
+        x: p0.rest[0], y: p0.rest[1], r: REST_ROT, duration: 0.6, ease: 'power2.inOut',
+        onUpdate: () => {
+          move()
+        },
+      }, total - 0.3)
+      // tokens: pebbles drop progressively into the dish using live `c.parts.pebbles`
+      const pebAnim = { p: 0 }
+      let shownPeb = 0
+      tl.to(pebAnim, {
+        p: 1, duration: Math.max(0.4, total - 0.55), ease: 'none',
+        onUpdate: () => {
+          c.pebP = pebAnim.p
+          const lp = c.parts
+          if (!lp) return
+          const target = Math.min(lp.pebbles.length, Math.ceil(pebAnim.p * lp.pebbles.length))
+          while (shownPeb < target) {
+            const pg = lp.pebbles[shownPeb++]
+            if (pg) gsap.fromTo(pg, { opacity: 0, y: -9 }, { opacity: 1, y: 0, duration: 0.32, ease: 'bounce.out' })
+          }
+        },
+      }, 0.25)
+      if (c.key === 'slow') {
+        tl.call(() => {
+          if (c.parts) gsap.fromTo(c.parts.mark, { opacity: 0 }, { opacity: 1, duration: 0.6 })
+        }, [], total - 0.2)
+      }
     })
   }
 
@@ -419,7 +488,10 @@ export function thinkScene(ctx: SceneCtx) {
   const first = () => {
     layout()
     // after the first layout, so the fonts check also waits for every face that layout asked for (canvas measures too)
-    onSize(ctx, root, layout, stable.reset)
+    onSize(ctx, root, layout, () => {
+      stable.reset()
+      fontGen++
+    })
   }
   if (ctx.reduced) first()
   else {

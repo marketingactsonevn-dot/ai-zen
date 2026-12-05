@@ -89,7 +89,7 @@ function flagStone(cx: number, cy: number, rx: number, ry: number, edge: number,
   return s('g', { class: 'p2-stone t19g-step' },
     s('ellipse', { class: 'p2-stone-sh t19g-step-sh', cx: f1(cx + rx * 0.06), cy: f1(cy + edge + ry * 0.55), rx: f1(rx * 1.04), ry: f1(ry * 0.6 + edge * 0.5) }),
     s('path', { class: 't19g-step-edge', d: loop(edge) }),
-    s('path', { class: 'p2-stone-face', d: loop(0), fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+    s('path', { class: 'p2-stone-face', d: loop(0), fill: 'url(#p2-rock)' }),
     s('path', { class: 'p2-stone-flank', d: loop(0), fill: 'url(#p2-shade)' }),
     s('path', { class: 'p2-stone-rim', d: stroke(far, Math.max(1.2, ry * 0.12), 0.3, 0.4, 0.15) }))
 }
@@ -120,7 +120,7 @@ function wicketArt(kw: number, kh: number): SVGElement[] {
     s('g', { class: 't19g-wicket-door' },
       s('path', { class: 't19g-wicket-board', d: `M${f1(wx0)} ${f1(wy0)}H${f1(wx1)}V${f1(wy1)}H${f1(wx0)}Z` }),
       s('path', { class: 't19g-wicket-plank', d: planks })),
-    s('path', { class: 't19g-wicket-frame', d: frame + cap, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't19g-wicket-frame', d: frame + cap }),
     s('g', { class: 't19g-bearer' },
       s('ellipse', { class: 't19g-contact', cx: f1(bx + 2 * u), cy: f1(by - 1), rx: f1(14 * u), ry: f1(2.4 * u) }),
       s('path', { class: 't19g-worker', d: body + pole }),
@@ -152,7 +152,7 @@ function tagArt(i: number): SVGElement[] {
   }
   return [
     s('path', { class: 't19g-tag-cord', d: 'M0 0L-6 9M0 0L6 9M0 0V-8' }),
-    s('path', { class: 't19g-tag-wood', d: board, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't19g-tag-wood', d: board }),
     s('path', { class: 't19g-tag-grain', d: stroke([[-10, 16], [-11, 48]], 0.7, 0.3, 0.3, 0.2) + stroke([[7, 14], [8, 47]], 0.7, 0.3, 0.3, 0.2) }),
     s('path', { class: 't19g-tag-lit', d: stroke([[-14.6, 13.4], [-0.2, 6.2]], 1.2, 0.1, 0.1, 0.4) }),
     s('path', { class: 't19g-tag-lip', d: cut, transform: 'translate(0.7 0.9)' }),
@@ -410,10 +410,10 @@ export function gateScene(ctx: SceneCtx) {
       s('path', { class: 't19g-rake', d: rake }),
       shadow,
       leak,
-      s('g', { filter: low ? null : 'url(#ink-rough)' }, ...culms),
+      s('g', {  }, ...culms),
       s('path', { class: 't19g-node', d: nodes }),
       s('path', { class: 't19g-culm-rim', d: rims }),
-      s('path', { class: 't19g-rail', d: rails, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't19g-rail', d: rails }),
       s('path', { class: 't19g-knot', d: ties }),
       // both ends of the fence go into the mist
       mist(-W * 0.02, gy - FH * 0.45, W * 0.16, FH * 0.75),
@@ -429,7 +429,7 @@ export function gateScene(ctx: SceneCtx) {
       s('path', { class: 't19g-post-grain', d: stroke([[gpL - pw * 0.2, gTop + pw], [gpL - pw * 0.25, gy]], 1, 0.2, 0.2, 0.3) + stroke([[gpR + pw * 0.2, gTop + pw * 2], [gpR + pw * 0.15, gy - pw]], 1, 0.2, 0.2, 0.3) }),
       s('path', { class: 't19g-roof', d: roofD, filter: 'url(#ink-wash)' }),
       s('path', { class: 't19g-tiles', d: tiles }),
-      s('path', { class: 't19g-roof-ink', d: stroke([[gx - rw, gTop - pw * 0.7], [gx, gTop - pw * 1.75], [gx + rw, gTop - pw * 0.7]], 2.6, 0.05, 0.05, 0.4) + stroke([[gx - rw * 0.44, rTop], [gx + rw * 0.44, rTop]], pw * 0.5, 0.1, 0.1, 0.5), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't19g-roof-ink', d: stroke([[gx - rw, gTop - pw * 0.7], [gx, gTop - pw * 1.75], [gx + rw, gTop - pw * 0.7]], 2.6, 0.05, 0.05, 0.4) + stroke([[gx - rw * 0.44, rTop], [gx + rw * 0.44, rTop]], pw * 0.5, 0.1, 0.1, 0.5) }),
       s('path', { class: 't19g-beam', d: beam, fill: url('post') }))
     Object.assign(gate.style, { left: `${f1(gx - GW / 2)}px`, top: `${f1(gy - DH)}px`, width: `${f1(GW)}px`, height: `${f1(DH)}px` })
     const dw = GW / 2
@@ -623,7 +623,7 @@ export function gateScene(ctx: SceneCtx) {
       s('path', { class: 't19g-ground-in', d: `M0 ${f1(wBot - 6)}H${f1(W)}V${f1(H + 30)}H0Z` }),
       s('path', { class: 't19g-rake', d: rake }),
       s('path', { class: 't19g-joint-bed', d: `M${along(wTop)}L${along(wBot, true)}Z` }),
-      s('g', { filter: low ? null : 'url(#ink-rough)' },
+      s('g', {  },
         s('path', { class: 't19g-face', d: faceA, fill: url('wall') }),
         s('path', { class: 't19g-face', d: faceB, fill: url('wallB') }),
         s('path', { class: 't19g-face t19g-face-c', d: faceC, fill: url('wall') })),
@@ -634,7 +634,7 @@ export function gateScene(ctx: SceneCtx) {
       s('path', { class: 't19g-code', d: codeD }),
       s('path', { class: 't19g-coping', d: coping }),
       s('path', { class: 't19g-coping-top', d: copeTop }),
-      s('path', { class: 't19g-wall-ink', d: stroke(Array.from({ length: 13 }, (_, k) => { const x = wx0 + ((wx1 - wx0) * k) / 12; return [x, wy(x, wTop)] as Pt }), 2.4, 0.03, 0.03, 0.5), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't19g-wall-ink', d: stroke(Array.from({ length: 13 }, (_, k) => { const x = wx0 + ((wx1 - wx0) * k) / 12; return [x, wy(x, wTop)] as Pt }), 2.4, 0.03, 0.03, 0.5) }),
       s('path', { class: 't19g-wall-foot', d: stroke(Array.from({ length: 13 }, (_, k) => { const x = wx0 + ((wx1 - wx0) * k) / 12; return [x, wy(x, wBot)] as Pt }), 5, 0.03, 0.03, 0.5) }),
       mist(wx0 + W * 0.02, (wTop + wBot) / 2, W * 0.22, (wBot - wTop) * 0.8),
       mist(wx1 - W * 0.02, (wTop + wBot) / 2, W * 0.22, (wBot - wTop) * 0.8),
@@ -734,7 +734,7 @@ export function gateScene(ctx: SceneCtx) {
       s('path', { class: 't19g-frame', d: frameD, 'fill-rule': 'evenodd', fill: `url(#${wood})` }),
       s('path', { class: 't19g-frame-grain', d: stroke([[fr * 0.5, fr], [fr * 0.45, dh - fr]], 0.9, 0.2, 0.2, 0.3) + stroke([[dw - fr * 0.5, fr * 2], [dw - fr * 0.55, dh - fr * 2]], 0.9, 0.2, 0.2, 0.3) + stroke([[fr * 2, fr * 0.5], [dw - fr * 2, fr * 0.55]], 0.9, 0.2, 0.2, 0.3) }),
       s('path', { class: 't19g-frame-inner', d: inner }),
-      s('path', { class: 't19g-frame-ink', d: stroke([[0, 1], [dw, 1]], 2, 0.05, 0.05, 0.5) + stroke([[hingeX + (side === 'l' ? 1 : -1), 0], [hingeX + (side === 'l' ? 1 : -1), dh]], 2.2, 0.05, 0.05, 0.5) + stroke([[0, dh - 1], [dw, dh - 1]], 2.6, 0.05, 0.05, 0.5), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't19g-frame-ink', d: stroke([[0, 1], [dw, 1]], 2, 0.05, 0.05, 0.5) + stroke([[hingeX + (side === 'l' ? 1 : -1), 0], [hingeX + (side === 'l' ? 1 : -1), dh]], 2.2, 0.05, 0.05, 0.5) + stroke([[0, dh - 1], [dw, dh - 1]], 2.6, 0.05, 0.05, 0.5) }),
       s('path', { class: 't19g-strap', d: strap(fr * 1.6) + strap(dh - fr * 2.4) }),
       s('rect', { class: 't19g-bracket', x: f1(brx - dw * 0.07), y: f1(dh * 0.52 - bh / 2), width: f1(dw * 0.14), height: f1(bh), rx: 1.5 }),
       s('rect', { class: 't19g-moonlit', x: 0, y: 0, width: f1(dw), height: f1(dh), fill: `url(#${moonG})` }),

@@ -49,9 +49,9 @@ export function deskScene(ctx: SceneCtx) {
   const R = rig(ctx, root, {
     yaw: yaw0, pitch: pitch0, drag: 25, tilt: 1.4,
     onMove: (yaw, pitch) => {
-      // the far hills sit at infinity: they slide by the camera's turn; the near grass slides a little the other way
+      // the far hills sit at infinity: gentle parallax keeps the backdrop plane compact
       const r = Math.PI / 180, dx = Pd * Math.tan((yaw - yaw0) * r)
-      backWrap.style.transform = `translate3d(${f1(-dx)}px,${f1(-Pd * (Math.tan(pitch * r) - Math.tan(pitch0 * r)))}px,0)`
+      backWrap.style.transform = `translate3d(${f1(-dx * 0.34)}px,${f1(-Pd * 0.45 * (Math.tan(pitch * r) - Math.tan(pitch0 * r)))}px,0)`
       fg.style.transform = `translate3d(${f1(dx * 0.12)}px,0,0)`
     },
   })
@@ -76,7 +76,8 @@ export function deskScene(ctx: SceneCtx) {
   const railNotches = GB.map(() => s('g', { class: 't29d-notch' }))
   const msg = h('p', { class: 't29d-msg' })
   const foreMsg = h('div', { class: 't29d-strip t29d-stake t29d-fore' }, h('div', { class: 't29d-strip-paper' }))
-  const tower = h('div', { class: 't29d-hit', role: 'button', tabindex: '0', 'aria-expanded': 'false', 'aria-label': G.towerAria })
+  const tower = h('div', { class: 't29d-hit', role: 'button', tabindex: '0', 'aria-expanded': 'false', 'aria-label': G.towerAria },
+    h('span', { class: 't29d-hbm-cue', 'aria-hidden': 'true' }, 'HBM'))
   const tag = h('p', { class: 't29d-tag-text' }, G.stackLabel)
   const slip = h('button', { class: 't29d-slip', type: 'button', 'aria-label': `${L.takeaway}: ${card?.title ?? ''}`, hidden: true }, h('span', null, L.takeaway))
   const sheet = h('div', { class: 't29d-sheet', role: 'region', 'aria-label': L.takeaway, hidden: true })
@@ -86,10 +87,10 @@ export function deskScene(ctx: SceneCtx) {
   let deskFaces: { el: HTMLElement; t: (wd: number) => string }[] = []
   let scrolls: HTMLElement[] = []
   let plates: HTMLElement[] = []
-  let threads: HTMLElement[] = []
+  let threads: { el: HTMLElement; base: string }[] = []
   let boardAt: HTMLElement | null = null, slipAt: HTMLElement | null = null, hitCard: HTMLElement | null = null, tagAt: HTMLElement | null = null
   let wmin = 290, wmax = 780
-  let KURA = { x: -560, z: -1500 }
+  let KURA = { x: -20, z: -1120 }
 
   const wOf = (i: number) => wmin + ((wmax - wmin) * i) / (GB.length - 1)
   // where the papers lie: the sheet being written (back right of the inkstone), then the front row, then the back corners;
@@ -190,9 +191,11 @@ export function deskScene(ctx: SceneCtx) {
 
   function placeTower() {
     const g = open ? TOWER.open : TOWER.gap
-    plates.forEach((p, i) => (p.style.transform = at3(0, -(TOWER.base + i * g) * k, 0)))
+    const d = TOWER.r * 2 * k
+    plates.forEach((p, i) => (p.style.transform = planeT(0, -(TOWER.base + i * g) * k, 0, d, d)))
     const hh = (TOWER.base + (PLATES - 1) * g + 8) * k
-    threads.forEach((t) => (t.style.transform = `scaleY(${(hh / ((TOWER.base + (PLATES - 1) * TOWER.open + 8) * k)).toFixed(3)})`))
+    const sy = (hh / ((TOWER.base + (PLATES - 1) * TOWER.open + 8) * k)).toFixed(3)
+    threads.forEach((t) => (t.el.style.transform = `${t.base} scaleY(${sy})`))
     if (hitCard) {
       hitCard.style.height = `${f1(hh + 18 * k)}px`
       hitCard.style.top = `${f1(-hh - 12 * k)}px`
@@ -279,7 +282,7 @@ export function deskScene(ctx: SceneCtx) {
     root.style.height = `${f1(H)}px`
     wide = W / H > 1.15
     ;[wmin, wmax] = wide ? [290, 780] : [280, 470]
-    KURA = wide ? { x: -20, z: -1500 } : { x: -260, z: -1300 }
+    KURA = wide ? { x: -20, z: -1120 } : { x: -230, z: -1040 }
     yaw0 = wide ? -26 : -34
     pitch0 = wide ? 19 : 42 // phone: a higher eye, the moss bed and its sand fill the frame's height
     // frame what must be seen at home: the widest desk and its corner board, the rod and lantern, the scribe, the tower;
@@ -325,7 +328,7 @@ export function deskScene(ctx: SceneCtx) {
     drawFg()
     yield
     // ground: raked sand round a moss bed, the stepping stones to the store, the lantern's pool, the desk's shadow
-    const FW = 3600, Z0 = 760, Z1 = -2500
+    const FW = 1480, Z0 = 460, Z1 = -1140
     const floor = plane('t29d-floor', 0, 0, u((Z0 + Z1) / 2), u(FW), u(Z0 - Z1))
     floor.append(floorArt(FW, Z0, Z1))
     R.cam.append(floor)
@@ -337,10 +340,14 @@ export function deskScene(ctx: SceneCtx) {
     R.cam.append(plane('t29d-pool', u(LAMP.x + 20), -0.5, u(LAMP.z + 90), u(1000), u(760)), shadow)
     deskFaces.push({ el: shadow, t: shT })
     // the store at the end of the stones, in the mist; mist banks between
+    const kuraLbl = document.documentElement.lang === 'en' ? 'Storage' : 'Ổ lưu trữ'
     const [kAt, kCard] = billboard('t29d-kura', u(KURA.x), 0, u(KURA.z), u(380), u(300),
-      s('svg', { viewBox: `${f1(-u(190))} ${f1(-u(300))} ${f1(u(380))} ${f1(u(300))}`, 'aria-hidden': 'true' }, ...kura(u(380), u(300), 2931), mist(0, -u(14), u(320), u(110))))
+      s('svg', { viewBox: `${f1(-u(190))} ${f1(-u(300))} ${f1(u(380))} ${f1(u(300))}`, 'aria-hidden': 'true' },
+        ...kura(u(380), u(300), 2931),
+        s('text', { class: 't29d-kura-label', x: 0, y: f1(-u(182)), 'text-anchor': 'middle', 'font-size': f1(clamp(u(24), 15, 24)) }, kuraLbl),
+        mist(0, -u(14), u(320), u(110))))
     R.bill(kCard)
-    const mists = [[-300, -1150, 2600, 420], [-520, -1600, 1500, 420], [380, -1700, 3200, 760], [-1300, -2250, 2200, 520]].map(([x, z, w, hh]) => {
+    const mists = [[-220, -880, 980, 320], [280, -1100, 1020, 380]].map(([x, z, w, hh]) => {
       const [a, c] = billboard('t29d-mist', u(x), u(hh * 0.3), u(z), u(w), u(hh))
       R.bill(c)
       return a
@@ -390,23 +397,21 @@ export function deskScene(ctx: SceneCtx) {
     const tw = h('div', { class: 't29-group t29d-tower', style: `transform:${at3(u(TOWER.x), u(-HD), u(TOWER.z))}` })
     tw.append(planeEl('t29d-stand-top', 0, u(-TOWER.base + 2), 0, u(TOWER.r * 2.3), u(TOWER.r * 2.3)), standEl('t29d-stand-front', 0, 0, u(TOWER.r * 1.0), u(TOWER.r * 2.1), u(TOWER.base - 2)))
     plates = Array.from({ length: PLATES }, (_, i) => {
-      const p = h('div', { class: 't29-group t29d-plate', style: `--i:${i}` },
-        planeEl('t29d-plate-under', 0, u(2.6), 0, u(TOWER.r * 1.86), u(TOWER.r * 1.86)),
-        planeEl('t29d-plate-top', 0, 0, 0, u(TOWER.r * 2), u(TOWER.r * 2)))
+      const p = planeEl('t29d-plate t29d-plate-top', 0, 0, 0, u(TOWER.r * 2), u(TOWER.r * 2))
+      p.style.setProperty('--i', String(i))
       tw.append(p)
       return p
     })
     const span = (TOWER.base + (PLATES - 1) * TOWER.open + 8) * k
-    threads = [[-0.45, 0.3], [0.5, 0.25], [0.05, -0.55]].map(([dx, dz]) => {
-      const line = h('div', { class: 't29d-thread-line', style: `height:${f1(span)}px` })
-      const [a, c] = billboard('t29d-thread', u(TOWER.r * dx), u(-2), u(TOWER.r * dz), 2, span, line)
-      R.bill(c)
-      tw.append(a)
-      return line
+    threads = [[-0.45, 0.3, 26], [0.5, 0.25, -24], [0.05, -0.55, 6]].map(([dx, dz, ry]) => {
+      const base = standT(u(TOWER.r * dx), u(-2), u(TOWER.r * dz), 2, span, ` rotateY(${ry}deg)`)
+      const el = h('div', { class: 't29-face t29d-thread-line', style: `width:2px;height:${f1(span)}px;transform:${base}` })
+      tw.append(el)
+      return { el, base }
     })
     const seal = h('div', { class: 't29-face t29d-seal', style: `width:${f1(u(12))}px;height:${f1(u(10))}px;transform:${standT(u(TOWER.r * 0.55), u(-0.5), u(TOWER.r * 1.0) + 0.6, u(12), u(8))}` })
     tw.append(seal)
-    const [hitAt, hc] = billboard('t29d-hitcard', 0, 0, 0, u(TOWER.r * 2.6), u(90), tower)
+    const [hitAt, hc] = billboard('t29d-hitcard', 0, 0, u(TOWER.r * 1.05), u(TOWER.r * 2.6), u(90), tower)
     hitCard = hc
     R.bill(hc)
     const tagCard = h('div', { class: 't29d-tag' },
@@ -505,7 +510,7 @@ export function deskScene(ctx: SceneCtx) {
 
   // ── paintings
   function drawBack(fx: number, hz: number) {
-    const span = W + 2 * Pd * Math.tan((34 * Math.PI) / 180)
+    const span = W + 2 * Pd * 0.36 * Math.tan((30 * Math.PI) / 180)
     const x0 = (W - span) / 2
     Object.assign(backWrap.style, { width: `${f1(span)}px`, height: `${f1(H)}px`, left: `${f1(x0)}px` })
     back.setAttribute('viewBox', `0 0 ${f1(span)} ${f1(H)}`)
@@ -548,7 +553,7 @@ export function deskScene(ctx: SceneCtx) {
     // read as scan lines), then plain sand with a fine grain that thins into the distance
     const ex = wmax / 2 + 130, ez = DD / 2 + 120
     let rings = ''
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 5; i++) {
       const rx = ex + 26 + i * (30 + i * 4), rz = ez + 26 + i * (30 + i * 4)
       let a = r() * 30
       while (a < 360) {
@@ -560,8 +565,8 @@ export function deskScene(ctx: SceneCtx) {
       }
     }
     let grain = ''
-    for (let i = 0; i < 700; i++) {
-      const x = (r() - 0.5) * FW * 0.8, z = Z0 - Math.pow(r(), 1.6) * (Z0 + 1300)
+    for (let i = 0; i < 600; i++) {
+      const x = (r() - 0.5) * FW * 0.85, z = Z0 - Math.pow(r(), 1.45) * (Z0 - Z1 * 0.9)
       grain += `M${f1(X(x))} ${f1(Z(z))}h${f1(u(1.6 + r() * 2.4))}`
     }
     // moss: a soft bed with darker clumps and pale tips

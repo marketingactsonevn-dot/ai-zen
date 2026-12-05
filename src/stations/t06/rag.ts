@@ -8,7 +8,7 @@ const R = C.scenes.rag
 /** A kasuga stone lantern, base centre at (0, 0), ≈ 200 units tall. Returns the group and the window centre. */
 function lantern(glowId: string) {
   const g = s('g')
-  const fill = s('g', { filter: 'url(#ink-rough)' })
+  const fill = s('g', null)
   const P = (pts: Pt[]) => `M${pts.map((p) => p.join(' ')).join('L')}Z`
   fill.append(
     s('path', { class: 'st3', d: P([[-42, 0], [-36, -14], [36, -14], [42, 0]]) }),
@@ -18,17 +18,25 @@ function lantern(glowId: string) {
     s('path', { class: 'st3', d: 'M-60 -144Q-30 -150 -14 -170Q0 -180 14 -170Q30 -150 60 -144Q52 -140 46 -141Q20 -146 0 -146Q-20 -146 -46 -141Q-52 -140 -60 -144Z' }),
     s('path', { class: 'st3', d: 'M-7 -176Q-9 -186 0 -196Q9 -186 7 -176Z' }),
   )
-  // shading on the right of each block
-  const shade = s('g', { class: 'k', 'fill-opacity': 0.13, filter: 'url(#ink-wash)' },
-    s('path', { d: P([[14, 0], [12, -14], [36, -14], [42, 0]]) }),
+  // shading on the right of each block + recessed shadow under eaves
+  const shade = s('g', { class: 'k', 'fill-opacity': 0.18, filter: 'url(#ink-wash)' },
+    s('path', { d: P([[12, 0], [10, -14], [36, -14], [42, 0]]) }),
     s('path', { d: P([[2, -14], [2, -90], [9, -90], [11, -14]]) }),
+    s('path', { d: P([[-30, -90], [30, -90], [26, -86], [-26, -86]]) }),
     s('path', { d: P([[10, -104], [10, -146], [27, -146], [27, -104]]) }),
     s('path', { d: 'M14 -170Q30 -150 60 -144Q52 -140 46 -141Q24 -146 6 -146Z' }))
+  // weathered moss cushions hugging the lantern's base & roof slope
+  const mossCap = s('g', { class: 'm', 'fill-opacity': 0.42 },
+    s('path', { d: blob(-24, -152, 12, 4.2, 64, 0.2, 10) }),
+    s('path', { d: blob(-31, -8, 11, 3.8, 67, 0.22, 10) }),
+    s('path', { d: blob(28, -4, 8, 3, 71, 0.2, 10) }))
   const win = s('g', null,
     s('rect', { class: 't6r-win', x: -13, y: -138, width: 26, height: 28, rx: 2 }),
-    s('path', { class: 'v t6r-flame', d: 'M0 -113C-6 -116 -6 -123 -1 -131C0 -127 3 -126 3 -122C5 -120 5 -115 0 -113Z' }))
-  const glow = s('circle', { class: 't6r-glow', cx: 0, cy: -124, r: 70, fill: `url(#${glowId})` })
-  const ink = s('g', { class: 'k', filter: 'url(#ink-rough)' })
+    s('path', { class: 'v t6r-flame', d: 'M0 -113C-6 -116 -6 -123 -1 -131C0 -127 3 -126 3 -122C5 -120 5 -115 0 -113Z' }),
+    // delicate wooden kumiko lattice bars across the firebox window
+    s('path', { class: 'k', 'fill-opacity': 0.34, d: brush([[0, -138], [0, -110]], 1.1, { min: 0.7 }).d + brush([[-13, -124], [13, -124]], 1.1, { min: 0.7 }).d }))
+  const glow = s('circle', { class: 't6r-glow', cx: 0, cy: -124, r: 74, fill: `url(#${glowId})` })
+  const ink = s('g', { class: 'k' })
   const line = (pts: Pt[], w: number, op = 0.75) => ink.append(s('path', { 'fill-opacity': op, d: brush(pts, w, { a: 0.08, b: 0.3, min: 0.3 }).d }))
   line([[-42, 0], [-36, -14], [36, -14]], 2.4)
   line([[-48, 1], [48, 1]], 2.6, 0.6)
@@ -42,7 +50,7 @@ function lantern(glowId: string) {
   line([[-62, -144], [-30, -150], [-14, -170], [0, -179], [14, -170], [30, -150], [62, -144]], 3, 0.85)
   line([[-46, -141], [0, -146], [46, -141]], 1.4, 0.5)
   line([[-7, -176], [-9, -186], [0, -197]], 1.6, 0.7)
-  g.append(glow, fill, shade, win, ink)
+  g.append(glow, fill, shade, mossCap, win, ink)
   return { g, win, glow, center: [0, -124] as Pt }
 }
 
@@ -74,7 +82,7 @@ function pavilion() {
   const P = (pts: Pt[]) => `M${pts.map((p) => p.join(' ')).join('L')}Z`
   g.append(
     s('path', { class: 't6-sh', 'fill-opacity': 0.12, d: ell(0, 4, 118, 8), filter: 'url(#ink-wash)' }),
-    s('path', { class: 'st3', d: P([[-104, 0], [-98, -10], [98, -10], [104, 0]]), filter: 'url(#ink-rough)' }),
+    s('path', { class: 'st3', d: P([[-104, 0], [-98, -10], [98, -10], [104, 0]]) }),
     s('path', { class: 'card', 'fill-opacity': 0.75, d: P([[-80, -10], [-80, -98], [80, -98], [80, -10]]) }),
     s('path', { class: 'k', 'fill-opacity': 0.05, d: P([[-80, -10], [-80, -98], [80, -98], [80, -10]]), filter: 'url(#ink-wash)' }),
   )
@@ -102,23 +110,33 @@ function pavilion() {
     g.append(bay)
     return bay
   })
-  const ink = s('g', { class: 'k', filter: 'url(#ink-rough)' })
+  const ink = s('g', { class: 'k' })
   const line = (pts: Pt[], w: number, op = 0.8) => ink.append(s('path', { 'fill-opacity': op, d: brush(pts, w, { a: 0.06, b: 0.25, min: 0.3 }).d }))
   line([[-82, -8], [-82, -100]], 4.2)
   line([[82, -8], [82, -100]], 3.2, 0.7)
   line([[0, -12], [0, -96]], 1.6, 0.4)
   line([[-106, 0], [106, 0]], 2.2, 0.6)
   g.append(ink)
-  // the roof: a wide curve with lifted eaves
+  // the roof: sculptural Kyoto kyōzō curved tiled roof with ridge beam (mune), upturned finials & shaded rafters
   g.append(
-    s('path', { class: 'w1', 'fill-opacity': 0.42, d: 'M-128 -100Q-92 -104 -66 -124Q-34 -146 0 -148Q34 -146 66 -124Q92 -104 128 -100Q118 -94 104 -96Q60 -104 0 -106Q-60 -104 -104 -96Q-118 -94 -128 -100Z', filter: 'url(#ink-wash)' }),
-    // tile rows: near-vertical strokes from the ridge down to the eave
-    s('g', { class: 'k', 'fill-opacity': 0.3 }, ...[-96, -72, -48, -24, 0, 24, 48, 72, 96].map((x) => {
-      const top = -147 + 44 * (Math.abs(x) / 118) ** 1.7
-      return s('path', { d: brush([[x * 0.97, top + 4], [x * 1.04, -104 + Math.abs(x) * 0.03]], 1.1, { a: 0.2, b: 0.3, min: 0.4 }).d })
+    // dark under-eave shadow band grounding the roof onto the pavilion posts
+    s('path', { class: 'k', 'fill-opacity': 0.16, d: 'M-108 -96L108 -96L94 -88L-94 -88Z' }),
+    s('path', { class: 'w1', 'fill-opacity': 0.62, d: 'M-130 -100Q-92 -105 -64 -126Q-32 -148 0 -150Q32 -148 64 -126Q92 -105 130 -100Q118 -94 104 -96Q60 -104 0 -106Q-60 -104 -104 -96Q-118 -94 -130 -100Z', filter: 'url(#ink-wash)' }),
+    // prominent ridge beam + upturned onigawara ridge-end tiles
+    s('path', { class: 'k', 'fill-opacity': 0.68, d: 'M-52 -145Q0 -151 52 -145L56 -152Q48 -152 44 -149Q0 -155 -44 -149Q-48 -152 -56 -152Z' }),
+    // tile rows: crisp strokes descending from ridge to eave
+    s('g', { class: 'k', 'fill-opacity': 0.36 }, ...[-98, -76, -54, -32, -11, 11, 32, 54, 76, 98].map((x) => {
+      const top = -148 + 44 * (Math.abs(x) / 118) ** 1.7
+      return s('path', { d: brush([[x * 0.96, top + 3], [x * 1.04, -104 + Math.abs(x) * 0.03]], 1.2, { a: 0.2, b: 0.3, min: 0.4 }).d })
     })),
-    s('path', { class: 'k', 'fill-opacity': 0.85, d: brush([[-130, -100], [-92, -105], [-66, -125], [-34, -146], [0, -149], [34, -146], [66, -125], [92, -105], [130, -100]], 3, { a: 0.05, b: 0.08, min: 0.4 }).d, filter: 'url(#ink-rough)' }),
-    s('path', { class: 'k', 'fill-opacity': 0.4, d: brush([[-100, -98], [0, -106], [100, -98]], 1.6, { min: 0.4 }).d }),
+    s('path', { class: 'k', 'fill-opacity': 0.88, d: brush([[-132, -100], [-92, -106], [-64, -127], [-32, -148], [0, -151], [32, -148], [64, -127], [92, -106], [132, -100]], 3.2, { a: 0.05, b: 0.08, min: 0.4 }).d }),
+    s('path', { class: 'k', 'fill-opacity': 0.48, d: brush([[-102, -98], [0, -106], [102, -98]], 1.8, { min: 0.4 }).d }),
+    // small decorative hanging chōchin lantern tucked under the left eave
+    s('g', null,
+      s('path', { class: 'k', 'fill-opacity': 0.6, d: 'M-96 -96v8' }),
+      s('ellipse', { class: 'v', 'fill-opacity': 0.72, cx: -96, cy: -80, rx: 5.5, ry: 7.5 }),
+      s('rect', { class: 'k', 'fill-opacity': 0.75, x: -99, y: -88, width: 6, height: 1.6 }),
+      s('rect', { class: 'k', 'fill-opacity': 0.75, x: -99, y: -73, width: 6, height: 1.6 })),
   )
   return { g, bays }
 }

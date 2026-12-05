@@ -67,7 +67,7 @@ function ring(k: number): [SVGGElement, SVGGElement] {
   const part = (p: typeof half.far, cls: string) =>
     s('g', { class: `t37ff-ring ${cls}` },
       s('path', { class: 't37ff-shade', d: p.shade }),
-      s('path', { class: 't37ff-post', d: p.posts, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't37ff-post', d: p.posts }),
       s('path', { class: 't37ff-lit', d: p.lit }),
       s('path', { class: 't37ff-rail', d: p.rails }))
   return [part(half.far, 'far'), part(half.near, 'near')]
@@ -92,7 +92,7 @@ export function fenceFlat(ctx: SceneCtx, host: HTMLElement): () => void {
   const rings = K.layers.map((_, k) => ring(k))
   const flies = Array.from({ length: FLIES }, () => s('circle', { class: 't37ff-fly', r: 2.2 }))
   const sapling = s('g', null,
-    s('path', { class: 'g13-ink', d: stroke(curve([CX, CY + 2], [CX - 4, CY - 18], [CX + 2, CY - 38], 10), 3, 0.02, 0.5, 0.35) + stroke(curve([CX - 1, CY - 20], [CX - 8, CY - 26], [CX - 14, CY - 28], 6), 1.2, 0.05, 0.6, 0.2) + stroke(curve([CX + 1, CY - 28], [CX + 8, CY - 32], [CX + 12, CY - 38], 6), 1.1, 0.05, 0.6, 0.2), filter: 'url(#ink-rough)' }),
+    s('path', { class: 'g13-ink', d: stroke(curve([CX, CY + 2], [CX - 4, CY - 18], [CX + 2, CY - 38], 10), 3, 0.02, 0.5, 0.35) + stroke(curve([CX - 1, CY - 20], [CX - 8, CY - 26], [CX - 14, CY - 28], 6), 1.2, 0.05, 0.6, 0.2) + stroke(curve([CX + 1, CY - 28], [CX + 8, CY - 32], [CX + 12, CY - 38], 6), 1.1, 0.05, 0.6, 0.2) }),
     s('path', { class: 't37ff-leaf', d: leafD(CX - 15, CY - 29, 6, -20) + leafD(CX + 13, CY - 40, 5.5, 25) + leafD(CX + 2, CY - 42, 6.5, 0) + leafD(CX - 6, CY - 34, 4, -40) }))
   // the one line through every ring: from the near edge, through the slit, to the sapling
   const [sx, sy] = at(HOLES[N - 1][0], RR[N - 1] * U + 60)

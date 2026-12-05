@@ -248,12 +248,12 @@ type Plan = { maple: Spot; toro: Spot; dozer: Spot; screen: Spot; man: Spot; hut
 const WIDE: Plan = {
   maple: [0.02, 0.42, 0.3, 1.5], toro: [0.59, 0.5, 0.1, 0.37], dozer: [0.71, 0.52, 0.12, 0.2], screen: [0.8, 0.6, 0.14, 0.19],
   man: [0.32, 0.36, 0.12, 0.33], hut: [1.2, 0.78, 0.22, 0.38], man2: [1.1, 0.74, 0.08, 0.22], basket: [0.19, 0.3, 0.08, 0.08],
-  dry: [0.46, 0.18, 0.05, 0.18], log: [0.04, 0.435, 0.02, 0.12], pond: [-0.2, 0.62], moon: [0.1, 0.35, 0.045],
+  dry: [0.47, 0.28, 0.07, 0.2], log: [0.04, 0.435, 0.02, 0.12], pond: [-0.2, 0.62], moon: [0.1, 0.35, 0.045],
 }
 const TALL: Plan = {
   maple: [-0.03, 0.45, 0.4, 1.7], toro: [0.5, 0.5, 0.12, 0.28], dozer: [0.68, 0.56, 0.14, 0.15], screen: [0.77, 0.62, 0.16, 0.15],
   man: [0.21, 0.3, 0.16, 0.26], hut: [1.18, 0.8, 0.3, 0.31], man2: [1.06, 0.76, 0.1, 0.18], basket: [-0.04, 0.3, 0.1, 0.07],
-  dry: [0.6, 0.3, 0.06, 0.16], log: [-0.01, 0.465, 0.02, 0.13], pond: [0.62, 0.62], moon: [0.78, 0.15, 0.055],
+  dry: [0.58, 0.36, 0.08, 0.19], log: [-0.01, 0.465, 0.02, 0.13], pond: [0.62, 0.62], moon: [0.78, 0.15, 0.055],
 }
 
 /** the floor in top view: the path, its leaves, moss and scraped earth, the pond, light and shadow on the sand */
@@ -424,14 +424,22 @@ export function goalScene(ctx: SceneCtx) {
   ctx.onCleanup(() => clearTimeout(reMeasure))
   const cls = ['maple', 'toro', 'dozer', 'screen', 'man', 'hut', 'man2', 'basket', 'dry', 'log']
   props.forEach((p, i) => p.classList.add(`t37g-p-${cls[i]}`))
-  // the dry branch is a button laid over the branch (the diorama redraws its props, so it lives in the overlay)
+  // the dry branch is directly clickable AND has a guaranteed accessible overlay button so rewinding never fails
+  props[P.dry].addEventListener('click', reset)
   const retry = h('button', { class: 't37g-retry', type: 'button', 'aria-label': K.retry, onClick: reset }, h('span', { class: 't37g-retry-label', 'aria-hidden': 'true' }, K.retry))
   root.append(retry)
   retry.hidden = true
   const placeRetry = () => {
     if (retry.hidden) return
-    const a = props[P.dry].getBoundingClientRect(), b = root.getBoundingClientRect()
-    Object.assign(retry.style, { left: `${f1(a.left - b.left - 12)}px`, top: `${f1(a.top - b.top - 12)}px`, width: `${f1(a.width + 24)}px`, height: `${f1(a.height + 24)}px` })
+    const targetEl = props[P.dry].querySelector('svg') ?? props[P.dry]
+    const a = targetEl.getBoundingClientRect(), b = root.getBoundingClientRect()
+    const w = Math.max(72, a.width + 28)
+    const hgt = Math.max(76, a.height + 24)
+    const cx = a.width > 4 ? a.left - b.left + a.width / 2 : b.width * (tallAtMount ? 0.56 : 0.48)
+    const cy = a.height > 4 ? a.top - b.top + a.height / 2 : b.height * (tallAtMount ? 0.66 : 0.72)
+    const left = clamp(cx - w / 2, 16, Math.max(16, b.width - w - 16))
+    const top = clamp(cy - hgt / 2, 16, Math.max(16, b.height - hgt - 44))
+    Object.assign(retry.style, { left: `${f1(left)}px`, top: `${f1(top)}px`, width: `${f1(w)}px`, height: `${f1(hgt)}px` })
   }
 
   // ── L0: the near stone and its leaves bleeding off the bottom-left; the bough, out of focus, entering the top-left
@@ -636,6 +644,8 @@ export function goalScene(ctx: SceneCtx) {
       if (o.ok && card) kept.replaceChildren(foldedTakeaway([card], ctx.onCleanup))
       retry.hidden = false
       placeRetry()
+      requestAnimationFrame(() => (placeRetry(), g.refresh()))
+      later(() => (placeRetry(), g.refresh()), 160)
       // the insight only once the visitor has seen a morning go wrong (audit 37-1: never before the evidence); until
       // then, and after a careless order, the dry branch rewinds the night
       if (!o.ok && !told) {

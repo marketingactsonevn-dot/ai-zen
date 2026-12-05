@@ -40,7 +40,6 @@ export const C = raw as unknown as T6
 const f1 = (n: number) => (Math.round(n * 10) / 10).toString()
 const P = (p: Pt) => `${f1(p[0])} ${f1(p[1])}`
 export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
-export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 /** Deterministic PRNG (mulberry32): the art looks the same on every visit. */
 export function rng(seed: number) {
@@ -244,7 +243,7 @@ export function defs(svg: SVGSVGElement) {
 }
 
 /** A garden stone seen at an angle: shadow, dark flank, lit top, a brushed edge underneath and a pale back rim. */
-export function stone(cx: number, cy: number, rx: number, ry: number, grad: string, seed = 1, th = ry * 0.55, rough = true): SVGGElement {
+export function stone(cx: number, cy: number, rx: number, ry: number, grad: string, seed = 1, th = ry * 0.55, _rough = true): SVGGElement {
   const r = rng(seed)
   const pts: Pt[] = []
   for (let a = 0; a <= 360; a += 12) {
@@ -258,12 +257,11 @@ export function stone(cx: number, cy: number, rx: number, ry: number, grad: stri
   const under = lower.map(([x, y]) => [x, y + drop(x)] as Pt)
   const top = `M${pts.map(P).join('L')}Z`
   const flank = `M${lower.map(P).join('L')}L${under.slice().reverse().map(P).join('L')}Z`
-  const fx = rough ? { filter: 'url(#ink-rough)' } : null
   return s('g', null,
     s('path', { class: 't6-sh', 'fill-opacity': 0.14, d: ell(cx + rx * 0.08, cy + ry * 0.7 + th * 0.6, rx * 1.12, ry * 0.85), filter: 'url(#ink-wash)' }),
-    s('path', { class: 't6-flank', d: flank, ...fx }),
-    s('path', { d: top, fill: `url(#${grad})`, ...fx }),
-    s('path', { class: 't6-sh', 'fill-opacity': 0.6, d: brush(under.slice(1), Math.max(1.4, rx * 0.04), { a: 0.12, b: 0.45 }).d, ...fx }),
+    s('path', { class: 't6-flank', d: flank }),
+    s('path', { d: top, fill: `url(#${grad})` }),
+    s('path', { class: 't6-sh', 'fill-opacity': 0.6, d: brush(under.slice(1), Math.max(1.4, rx * 0.04), { a: 0.12, b: 0.45 }).d }),
     s('path', { class: 'k', 'fill-opacity': 0.5, d: brush(lower.slice(4, 15), Math.max(1, rx * 0.022), { a: 0.3, b: 0.3 }).d }),
     s('path', { class: 't6-rim', d: brush(pts.slice(17, 26), Math.max(1.2, rx * 0.045), { a: 0.25, b: 0.4 }).d }))
 }

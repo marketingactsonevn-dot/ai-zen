@@ -199,8 +199,7 @@
 }
 .t34c-tag:focus-visible,
 .t34c-refill:focus-visible,
-.t34c-tips-bar:focus-visible,
-.t34c-card:focus-visible {
+.t34c-tips-bar:focus-visible {
   outline: 2px solid var(--vermilion);
   outline-offset: 2px;
 }
@@ -236,7 +235,7 @@
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   border-radius: 6px;
 }
-.t34c.looking :is(.t34c-cord, .t34c-refill, .t34c-cost, .t34c-tips, .t34c-card, .t34c-empty) {
+.t34c.looking :is(.t34c-cord, .t34c-refill, .t34c-cost, .t34c-tips, .t34c-empty) {
   opacity: 0.15;
 }
 
@@ -440,34 +439,6 @@
   background: color-mix(in srgb, var(--moon) 90%, var(--lantern));
 }
 .t34c-facts:empty {
-  display: none;
-}
-/* the take-away: a paper tag tied to the ladle rack's crossbar */
-.t34c-card.g12-pill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  padding: 6px 10px 7px 16px;
-  font: 500 13px/1.2 var(--serif);
-  color: var(--ink);
-  background:
-    radial-gradient(circle at 8px 50%, var(--umbra) 2px, transparent 2.6px),
-    linear-gradient(175deg, var(--card), color-mix(in srgb, var(--card) 82%, var(--lantern)));
-  border: 0;
-  border-radius: 2px 6px 6px 2px;
-  clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 50%);
-  box-shadow: none;
-  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.4));
-  rotate: 4deg;
-  transform-origin: 0 50%;
-}
-:root[data-theme='dark'] .t34c-card.g12-pill {
-  color: var(--paper);
-  background:
-    radial-gradient(circle at 8px 50%, var(--umbra) 2px, transparent 2.6px),
-    linear-gradient(175deg, var(--moon), color-mix(in srgb, var(--moon) 80%, var(--lantern)));
-}
-.t34c-card.g12-pill[hidden] {
   display: none;
 }
 /* Keep the unit note and its citation together below the moving tools. */

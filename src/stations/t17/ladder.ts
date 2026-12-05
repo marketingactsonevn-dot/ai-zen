@@ -58,14 +58,19 @@ export function ladderScene(ctx: SceneCtx) {
     if (!W || !H) return
     const wide = W / H > 1.1
     root.classList.toggle('wide', wide)
-    const top = bar.offsetHeight + (wide ? 20 : 14)
-    // the tallest cairn (four stones) must fit between the picks and the sand's edge
-    const R = wide ? clamp(Math.min(W * 0.11, (H - top - 30) / 2.8), 40, 132) : clamp(Math.min(W * 0.17, (H - top - 120) / 3.3), 34, 70)
-    // narrow screens: the scale words hug the left edge (measured, so none spills out), names to the right
+    const top = bar.offsetHeight + (wide ? 24 : 14)
+    const availH = Math.max(180, H - top - (wide ? 96 : 112))
+    // Size the cairn generously and center it vertically & horizontally in the canvas
+    const R = wide ? clamp(Math.min(W * 0.105, availH / 2.65), 44, 128) : clamp(Math.min(W * 0.165, availH / 3.1), 34, 68)
+    tallK = wide ? 0.42 : 0.48
+    // Approximate height of a typical 3-stone cairn so its visual center sits squarely mid-screen (never sagging downward)
+    const typStackH = R * tallK * 4.25
     const sw0 = Math.max(...scale.map((el) => el.offsetWidth), 56)
-    const cx = wide ? W * 0.34 : sw0 + 30 + R * 1.25
-    const base = wide ? H - 18 - R * 0.12 : top + (H - top) * 0.84
-    tallK = wide ? 0.42 : 0.5
+    // Visual balance: left scale (~76px) + cairn + right model labels (~148px) => cairn center at W*0.475 puts the ensemble dead-center
+    const cx = wide ? W * 0.475 : Math.max(sw0 + 28 + R * 1.2, W * 0.44)
+    const base = wide
+      ? Math.round(top + (H - top - 72) * 0.52 + typStackH * 0.5)
+      : Math.round(top + (H - top) * 0.68)
     geo = { W, H, wide, cx, base, R, top }
     for (const v of [svg, sandL]) {
       v.replaceChildren()
@@ -73,14 +78,14 @@ export function ladderScene(ctx: SceneCtx) {
     }
     const id = defs(svg)
     ids = id
-    svg.append(s('ellipse', { cx, cy: base - R * 0.6, rx: W * 0.5, ry: H * 0.55, fill: `url(#${id.warm})` }))
-    sandL.append(sand(W, H, [{ x: cx, y: base - R * 0.05, r0: R * 1.25, n: wide ? 5 : 4 }], { top: top + (H - top) * 0.25, gap: wide ? 9 : 7, k: 0.3, fade: H * 0.2 }))
-    scaleLine = s('path', { class: 'k t17l-line', filter: 'url(#ink-rough)' })
+    svg.append(s('ellipse', { cx, cy: base - R * 0.6, rx: W * 0.55, ry: H * 0.58, fill: `url(#${id.warm})` }))
+    sandL.append(sand(W, H, [{ x: cx, y: base - R * 0.05, r0: R * 1.25, n: wide ? 5 : 4 }], { top: top + (H - top) * 0.08, gap: wide ? 9 : 7, k: 0.3, fade: H * 0.12 }))
+    scaleLine = s('path', { class: 'k t17l-line' })
     svg.append(scaleLine, stack)
-    const sw = Math.min(340, W * 0.3)
+    const sw = Math.min(540, W * (wide ? 0.62 : 0.92))
     Object.assign(say.style, wide
-      ? { left: `${Math.min(W - sw, Math.max(W * 0.66, cx + R * 1.1 + 220))}px`, top: `${Math.max(top + 8, Math.min(base - R * 2.5, H - 170))}px`, width: `${sw}px` }
-      : { left: '0px', top: `${top}px`, width: `${W}px` })
+      ? { left: `${(W - sw) / 2}px`, top: `${Math.min(H - 64, base + R * 0.34)}px`, width: `${sw}px` }
+      : { left: `${(W - sw) / 2}px`, top: `${Math.min(H - 64, base + R * 0.32)}px`, width: `${sw}px` })
     if (cur >= 0) build(cur, false)
   }
 
@@ -147,7 +152,7 @@ export function ladderScene(ctx: SceneCtx) {
     })
     const note = L.companies[i].note
     aside.replaceChildren(...(note ? [ctx.fact(note, 'p', 't17l-aside-t')] : []))
-    Object.assign(aside.style, geo.wide ? { left: say.style.left, top: 'auto', bottom: '2px', width: say.style.width } : { left: '0px', top: `${base + R * 0.2}px`, bottom: 'auto', width: `${W}px` })
+    Object.assign(aside.style, { left: say.style.left, top: 'auto', bottom: '6px', width: say.style.width })
 
     if (!animate || ctx.reduced) {
       old[0]?.g.parentElement?.remove()

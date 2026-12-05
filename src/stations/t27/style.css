@@ -56,10 +56,6 @@
   --t27-sand-near: color-mix(in srgb, var(--paper-2) 80%, var(--wash) 8%);
   --t27-phos: #5fd68f;
   --t27-phos-hi: #c9f7d8;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, #000 90%, transparent);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t27f {
   --t27-sand: color-mix(in srgb, var(--paper-2) 88%, var(--moon) 5%);
@@ -72,13 +68,16 @@
 .t27f.is-low .t27f-L { will-change: auto; }
 .t27f-svg, .t27f-fx { position: absolute; left: 0; top: 0; overflow: visible; }
 .t27f-fx { width: 100%; height: 100%; pointer-events: none; opacity: 0; will-change: transform, opacity; }
-.t27f-fx-warm { fill: var(--lantern); opacity: 0.9; }
+.t27f-fx-warm { fill: var(--lantern); opacity: 0.92; }
+.t27f-fx-ring { fill: none; stroke: var(--vermilion); stroke-width: 1.6; stroke-dasharray: 4 3; opacity: 0.65; }
+.t27f-fx-smile { fill: none; stroke: var(--vermilion); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 5 4; opacity: 0.6; }
+:root[data-theme='dark'] .t27f-fx-ring, :root[data-theme='dark'] .t27f-fx-smile { stroke: var(--lantern); opacity: 0.78; }
 .t27f-hits { position: absolute; inset: 0; pointer-events: none; }
 
 .t27f-skyglow { opacity: 0.55; }
 :root[data-theme='dark'] .t27f-skyglow { opacity: 1; }
-.t27f-maria { fill: var(--umbra); opacity: 0.12; }
-:root[data-theme='dark'] .t27f-maria { fill: var(--rock-lo); opacity: 0.34; }
+.t27f-maria { fill: var(--umbra); opacity: 0.26; }
+:root[data-theme='dark'] .t27f-maria { fill: var(--rock-lo); opacity: 0.48; }
 .t27f-crater { fill: var(--umbra); opacity: 0.08; }
 :root[data-theme='dark'] .t27f-crater { fill: var(--rock-lo); opacity: 0.22; }
 .t27f-halo { opacity: 0.7; }
@@ -101,8 +100,8 @@
 :root[data-theme='dark'] .t27f-cloud-top { fill: var(--moon); opacity: 0.5; }
 .t27f-cloud-ink { fill: var(--wash); opacity: 0.22; }
 :root[data-theme='dark'] .t27f-cloud-ink { fill: var(--umbra); opacity: 0.55; }
-.t27f-wisp { fill: var(--wash); opacity: 0.42; }
-:root[data-theme='dark'] .t27f-wisp { fill: color-mix(in srgb, var(--paper-2) 50%, var(--rock-lo)); opacity: 0.95; }
+.t27f-wisp { fill: var(--wash); opacity: 0.68; }
+:root[data-theme='dark'] .t27f-wisp { fill: color-mix(in srgb, var(--paper-2) 45%, var(--umbra)); opacity: 0.96; }
 
 .t27f-rake { fill: var(--rake); }
 .t27f-rake-hi { fill: var(--rake-hi); }
@@ -148,8 +147,8 @@
 .t27f-head { fill: var(--wash); opacity: 0.92; }
 :root[data-theme='dark'] :is(.t27f-blade, .t27f-bough, .t27f-pad, .t27f-needle, .t27f-head) { fill: color-mix(in srgb, var(--umbra) 40%, var(--paper)); }
 /* out of focus at the eye: soft and a little see-through, not black sticks (audit v3 27-1) */
-:root[data-theme='dark'] .t27f-blade { opacity: 0.55; }
-:root[data-theme='dark'] .t27f-head { opacity: 0.85; }
+:root[data-theme='dark'] .t27f-blade { opacity: 0.62; }
+:root[data-theme='dark'] .t27f-head { fill: color-mix(in srgb, var(--umbra) 78%, var(--paper)); opacity: 0.95; }
 .t27f-nearrim, .t27f-needlelit { fill: var(--moon); opacity: 0; }
 :root[data-theme='dark'] .t27f-needlelit { opacity: 0.35; }
 :root[data-theme='dark'] .t27f-nearrim { opacity: 0.4; }
@@ -268,10 +267,6 @@
 }
 .t27l-cv {
   /* night in both themes and full bleed (audit v3 27-2: no dark box floating in a light page) */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
-  mask-composite: intersect;
   --t27l-moon: color-mix(in srgb, var(--moon) 30%, transparent);
   background:
     radial-gradient(circle at 87% 12%, var(--t27l-moon), transparent 30%),
@@ -370,8 +365,7 @@
 .t27l ~ .scene-zone { --ink: #ece6d6; --ink-2: #ddd6c4; --ink-3: #bdb7a8; color: var(--ink); }
 .t27l ~ .scene-zone .insight-text { color: #ece6d6; text-shadow: 0 0 12px #0b0e1a, 0 0 3px #0b0e1a; }
 /* Reading surfaces keep their own ink; the night scene's pale lettering stays on the art. */
-:is(.t27l, .t27g) ~ .scene-zone .insight-detail,
-.t27g-fold .p2k-panel {
+:is(.t27l, .t27g) ~ .scene-zone .insight-detail {
   --ink: #242a3a;
   --ink-2: #394051;
   --ink-3: #525a68;
@@ -413,10 +407,6 @@
   --t27-wall: color-mix(in srgb, var(--wash) 55%, var(--paper));
   --t27-wall-hi: color-mix(in srgb, var(--wash) 40%, var(--paper));
   --t27-mat: color-mix(in srgb, #b9ad84 55%, var(--paper));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, #000 94%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, #000 94%, transparent);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t27g { --t27-wall: color-mix(in srgb, var(--paper) 70%, #000); --t27-wall-hi: color-mix(in srgb, var(--paper) 85%, var(--moon) 5%); --t27-mat: color-mix(in srgb, #8a8060 30%, var(--paper)); }
 .t27g-scene { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
@@ -469,8 +459,7 @@
 :root[data-reduced] .t27g :is(.t27g-m, .t27g-msh) { transition: none; }
 .t27g-m:focus-visible { outline: none; }
 .t27g-m:focus-visible .t27g-front, .t27g-m:focus-visible .t27g-rear { outline: 2px solid var(--vermilion); outline-offset: 4px; border-radius: 50% 50% 8px 8px; }
-.t27g-card { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-.t27g-front, .t27g-rear { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.t27g-front, .t27g-rear { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: none; }
 .t27g-rear { transform: rotateX(180deg); }
 .t27g-facesvg, .t27g-backsvg { position: absolute; left: 0; top: 0; width: var(--D); height: var(--D); }
 .t27g-rear .t27g-backsvg { top: var(--hd); }
@@ -527,7 +516,7 @@
   position: absolute;
   padding: 0.6em 0.75em 0.55em;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .05' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     linear-gradient(to bottom, #f3ecdc 0 49%, #e2d9c4 51% 100%);
   box-shadow: 0 8px 12px -8px rgba(0, 0, 0, 0.75), 2px 3px 0 -1px rgba(0, 0, 0, 0.25);
   clip-path: polygon(0 3%, 100% 0, 99% 97%, 1% 100%);
@@ -544,7 +533,6 @@
 .t27g-fold { position: absolute; z-index: 2; display: grid; justify-items: center; opacity: 0; visibility: hidden; transition: opacity 0.8s 0.6s, visibility 0s 0.6s; --ink: #f1ece0; --ink-2: #ddd6c4; --ink-3: #bdb7a8; --line-2: #f1ece055; }
 .t27g.fold-on .t27g-fold { opacity: 1; visibility: visible; }
 .t27g-fold .p2k-fold { flex-direction: column-reverse; }
-.t27g-fold .p2k-panel { position: absolute; bottom: 100%; width: min(560px, 92vw); max-height: 60vh; border-radius: 4px; }
 .t27g-fold .p2k-slip-title { color: #f1ece0; text-shadow: 0 1px 3px #000; white-space: normal; overflow: visible; text-overflow: clip; max-width: 20em; text-align: center; }
 .t27g-fold .p2-eyebrow { color: #ddd6c4; }
 /* the insight's zone lies on the dark lacquer: light words on a dark breath, in both themes */
@@ -559,6 +547,36 @@
 .t27g.drag ~ .p2g .p2g-track-box { opacity: 1; }
 .t27g ~ .p2g .p2g-groove { stroke: #f1ece0; }
 .t27g-see { margin: 0.1em 0 0; font: 400 0.74rem/1.3 var(--sans); color: #c9c2b0; text-shadow: 0 0 6px #000; }
+/* wooden-and-washi plaques naming each hand mirror clearly on the lacquer tray before you lift it */
+.t27g-plaque {
+  position: absolute;
+  z-index: 6;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #1a0c0c 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lantern) 35%, transparent);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.7);
+  color: #f3ecdc;
+  font: 500 0.82rem/1.2 var(--serif);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease), border-color 0.45s;
+}
+.t27g-plaque1 { border-color: color-mix(in srgb, #9ab4a6 45%, transparent); }
+.t27g-plaque-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--t27-gold-hi); box-shadow: 0 0 6px color-mix(in srgb, var(--lantern) 75%, transparent); }
+.t27g-plaque1 .t27g-plaque-dot { background: #8eb3a2; box-shadow: 0 0 6px rgba(142, 179, 162, 0.55); }
+.t27g-plaque.is-up { opacity: 0.72; }
+.t27g-up { position: absolute; width: 40px; height: 76px; pointer-events: none; z-index: 5; opacity: 0.78; transition: opacity 0.5s; }
+.t27g-up path { fill: color-mix(in srgb, #f5e9ce 86%, var(--lantern)); }
+.t27g-up.out { opacity: 0; }
+@media (max-width: 720px) {
+  .t27g-plaque { padding: 4px 9px; font-size: 0.74rem; gap: 5px; }
+}
 
 /* 4 · path: frame in frame — from inside a screen-lit hut, down the moonlit steps to a house where people sit together */
 .t27p { --t27-screen: #7fb2e8; --p: 0; }
@@ -567,9 +585,7 @@
 /* the painted layers melt at the frame's foot and sides instead of ending in a cut edge */
 .t27p-L, .t27p .p2s-scape {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent), linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-  -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent), linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-  mask-composite: intersect;
 }
 .t27p {
   --t27-hill: color-mix(in srgb, var(--moss-b) 40%, var(--paper-2));
@@ -714,8 +730,6 @@
 .t27p .p2s-sheet .p2k-slip { padding: 2px; min-height: 44px; min-width: 44px; }
 .t27p .p2s-sheet .p2k-slip-art { width: calc(var(--hh, 30px)); height: auto; }
 .t27p .p2s-sheet .p2k-slip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.t27p .p2s-sheet .p2k-panel { position: absolute; top: 100%; right: -40px; width: min(440px, 88vw); max-height: 60vh; background: var(--card); border-radius: 4px; box-shadow: 0 18px 40px -16px var(--umbra); }
-.t27p .p2s-close { z-index: 1; top: 2px; right: 2px; }
 
 
 /* A small unfolded note lies on the tatami beside the lifted mirror. */
@@ -724,14 +738,9 @@
 .t27g-reply b { font: 500 11px/1.3 var(--sans); color: #525a68; }
 .t27g-reply p { margin: 5px 0 10px; }
 .t27g-readpanel .t27g-note { max-height: none; opacity: 1; overflow: visible; text-align: left; font-size: 11px; line-height: 1.45; }
-.t27g-fold:has(.p2k-fold.open) { z-index: 60; }
-.t27g-fold .p2k-panel { color: #242a3a; background: #eee7d7; }
 @media (max-width:720px) { .t27g-readpanel { left: 7%; bottom: 4%; width: 86%; max-height: 29%; padding: 12px 15px; font-size: 14px; } }
 /* A just-placed stone leaves its explanation at the sill, away from loose pieces. */
 .t27p .p2s-note { max-height: 17%; overflow-y: auto; scrollbar-width: thin; padding: 8px 14px; background: linear-gradient(90deg,transparent,color-mix(in srgb,var(--paper) 88%,transparent) 10% 90%,transparent); }
-.t27p .p2s-sheet:has(.p2k-fold.open) { z-index: 60; }
-.t27p .p2s-sheet .p2k-fold.open .p2k-slip { position: relative; z-index: 0; }
-.t27p .p2s-sheet .p2k-panel { z-index: 1; }
 
 .t27g-readpanel .t27g-see { margin: 10px 0 0; color: #525a68; font: 400 11px/1.4 var(--sans); }
 @media (max-width:720px) {
@@ -740,17 +749,8 @@
   .t27g-fold { z-index: 16; }
 }
 
-/* Unfold the note over its own scene, with its lower edge safely on the stage. */
-:is(.t27g-fold, .t27p .p2s-sheet):has(.p2k-fold.open) { position: absolute; z-index: 1000; left: 50% !important; right: auto !important; top: auto !important; bottom: 20px !important; width: min(560px, calc(100% - 32px)) !important; max-height: calc(100% - 40px) !important; transform: translateX(-50%); padding: 4px; overflow-y: auto; overscroll-behavior: contain; background: none; }
-:is(.t27g-fold, .t27p .p2s-sheet):has(.p2k-fold.open) .p2k-fold { position: relative; inset: auto; display: block; max-height: none; width: 100%; }
-:is(.t27g-fold, .t27p .p2s-sheet) .p2k-fold.open > .p2k-panel { position: relative; inset: auto; width: 100%; max-height: none; overflow: visible; }
-:is(.t27g-fold, .t27p .p2s-sheet) .p2k-fold.open > .p2k-slip { display: none; }
-
-.t27g-fold .p2k-panel { --card: #eee7d7; --paper: #eee7d7; --paper-2: #e1d9ca; --ink: #242a3a; --ink-2: #394051; --ink-3: #525a68; --line-2: #242a3a33; }
-
 .t27g-readpanel[data-scroll-hint]::after { content: attr(data-scroll-hint); position: sticky; bottom: -12px; display: block; padding: 5px 0 0; margin: 5px 0 -12px; background: #eee7d7; color: #525a68; border-top: 1px solid #525a6833; font: 400 11px/1.4 var(--sans); }
 .t27g-readpanel:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -2px; }
-.t27g-fold .p2k-panel .p2-eyebrow { color: #525a68; }
 
 .scene-foot [data-step-feedback] { position: static; margin: 0 auto .35rem; width: min(52rem,100%) !important; padding: .35rem .8rem; max-height: 14vh; overflow-y: auto; background: var(--paper); color: var(--ink); text-align: center !important; text-shadow: none; pointer-events: auto; }
 .scene-foot [data-step-feedback]:empty { display: none; }

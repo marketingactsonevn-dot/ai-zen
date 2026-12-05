@@ -468,10 +468,10 @@ export function gateScene(ctx: SceneCtx) {
       const kids: (SVGElement | null)[] = [
         s('ellipse', { class: 't30-contact', cx: f1(w * 0.04), cy: 1, rx: f1(w * 0.56), ry: f1(Math.max(3, hh * 0.05)) }),
         s('path', { class: 't30g-wall-end', d: endFace }),
-        s('path', { class: `t30g-plaster${inner ? ' t30g-plaster-in' : ''}`, d: wall, filter: 'url(#ink-rough)' }),
+        s('path', { class: `t30g-plaster${inner ? ' t30g-plaster-in' : ''}`, d: wall }),
         s('path', { class: 't30g-lime', d: lime }),
         s('path', { class: 't30g-damp', d: damp, filter: 'url(#ink-wash)' }),
-        s('path', { class: 't30g-plinth', d: plinth, filter: 'url(#ink-rough)' }),
+        s('path', { class: 't30g-plinth', d: plinth }),
         s('path', { class: 't30g-joint', d: joints }),
         s('rect', { class: 't30g-eave-shade', x: f1(x0), y: f1(ey), width: f1(w), height: f1(wh * 0.3), fill: 'url(#t30g-eave)' }),
         s('circle', { class: 't30g-win-glow', cx: f1(wx), cy: f1(wy), r: f1(ws * 1.5), fill: 'url(#p2-lamp)' }),
@@ -481,11 +481,11 @@ export function gateScene(ctx: SceneCtx) {
         s('path', { class: 't30g-lattice', d: lattice }),
         inner ? null : shut(wx, wy, ws, -1), inner ? null : shut(wx, wy, ws, 1),
         branch(wx, wy, ws, inner),
-        s('path', { class: 't30g-slope', d: slope, filter: 'url(#ink-rough)' }),
+        s('path', { class: 't30g-slope', d: slope }),
         s('path', { class: 't30g-gutter', d: gutters }),
         s('path', { class: 't30g-crown', d: crowns }),
         s('path', { class: 't30g-tile-end', d: ends }),
-        s('path', { class: 't30g-ridge', d: cap, filter: 'url(#ink-rough)' }),
+        s('path', { class: 't30g-ridge', d: cap }),
         s('path', { class: 't30g-coping-rim', d: stroke([[x0 - ov * 0.5, ry - capH * 0.1], [x1 + ov * 0.6, ry - capH * 0.14], [x1 + ov, ry - capH * 0.4]], Math.max(1, capH * 0.1), 0.2, 0.1, 0.2) }),
         paperLantern((inner ? 1 : -1) * w * 0.3, ey + capH * 0.08, Math.max(4, hh * 0.07), seed + 9, hh * 0.06),
       ]
@@ -566,7 +566,7 @@ export function gateScene(ctx: SceneCtx) {
       const rail = (k: number) => stroke([at(0, k), at(1, k)], Math.max(1.4, bw * 0.34), 0.05, 0.05, 0.4)
       const brace = stroke([at(0.06, 0.24), at(0.94, 0.7)], Math.max(1.4, bw * 0.3), 0.05, 0.05, 0.4)
       return s('g', { class: 't30g-door' },
-        s('path', { class: 't30g-door-panel', d: panel, filter: 'url(#ink-rough)' }),
+        s('path', { class: 't30g-door-panel', d: panel }),
         s('path', { class: 't30g-door-seam', d: seams }),
         s('path', { class: 't30-culm-door', d: rail(0.24) + rail(0.7) + brace }),
         s('path', { class: 't30-culm-hi', d: stroke([at(1, 0.04), at(1, 0.96)], Math.max(1, bw * 0.2), 0.1, 0.1, 0.3) }))
@@ -722,7 +722,7 @@ export function gateScene(ctx: SceneCtx) {
     const reflect = `M${bot.map(P).join('L')}L${[...ring(thick + bh * 1.4, rp * 0.98)].reverse().map(P).join('L')}Z`
     return [
       s('path', { class: 't30g-base-refl', d: reflect }),
-      s('path', { class: 't30g-base', d: face, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30g-base', d: face }),
       s('path', { class: 't30g-base-shade', d: face, fill: 'url(#t30g-base-g)' }),
       s('path', { class: 't30g-base-joint', d: joints }),
       s('path', { class: 't30g-base-lip', d: stroke(lip, Math.max(2, bh * 0.12), 0.05, 0.05, 0.7) }),
@@ -781,7 +781,7 @@ export function gateScene(ctx: SceneCtx) {
     const rockD = blob(W * 1.02, H * 1.02, Math.min(W * 0.14, R * 0.6), R * 0.28, 3101, 0.12, 16)
     kids.push(
       reeds(W * 0.03, H * 1.01, Math.min(H * 0.22, R * 0.9), 3102, 9),
-      s('path', { class: 't30g-near-rock', d: rockD, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30g-near-rock', d: rockD }),
       s('path', { class: 't30g-near-rim', d: stroke(curve([W * 1.02 - Math.min(W * 0.13, R * 0.56), H * 1.0 - R * 0.05], [W * 0.97, H - R * 0.27], [W * 1.02, H - R * 0.26], 10), Math.max(1.5, R * 0.012), 0.2, 0.3, 0.1) }))
     fg.replaceChildren(...kids)
     carveFace()
@@ -824,7 +824,7 @@ function lampArt(seed: number): SVGSVGElement {
     s('g', { class: 't30g-lamp-mirror', transform: 'translate(0 9) scale(1 -0.42)' }, toro(0, 0, 60, true)),
     s('path', { class: 't30g-lamp-glint', d: glint }),
     s('ellipse', { class: 't30g-lamp-ring', cx: 0, cy: 7, rx: 21, ry: 3.6 }),
-    s('path', { class: 't30g-lamp-rock', d: blob(0, 4, 17, 6, seed, 0.18, 12), filter: 'url(#ink-rough)' }),
+    s('path', { class: 't30g-lamp-rock', d: blob(0, 4, 17, 6, seed, 0.18, 12) }),
     s('path', { class: 't30g-lamp-rock-hi', d: stroke([[2, -1], [10, -0.5], [15, 2.5]], 1.4, 0.3, 0.3, 0.2) }),
     toro(0, 0, 60, true))
 }

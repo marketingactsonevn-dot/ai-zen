@@ -5,6 +5,8 @@ export type Quality = 'high' | 'low'
 
 const mqDark = matchMedia('(prefers-color-scheme: dark)')
 const mqReduce = matchMedia('(prefers-reduced-motion: reduce)')
+// Read the live query on change. Frame loops can read this snapshot without polling MediaQueryList.
+let systemReduced = mqReduce.matches
 const coarse = matchMedia('(pointer: coarse)').matches
 const weakDevice = coarse || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) < 4
 
@@ -44,7 +46,7 @@ export const prefs = {
     return state.quality != null
   },
   get reduced() {
-    return state.reduceMotion || mqReduce.matches
+    return state.reduceMotion || systemReduced
   },
   get motionReducedByUser() {
     return state.reduceMotion
@@ -120,7 +122,10 @@ export function apply() {
 }
 
 mqDark.addEventListener('change', apply)
-mqReduce.addEventListener('change', syncMotion)
+mqReduce.addEventListener('change', event => {
+  systemReduced = event.matches
+  syncMotion()
+})
 
 /** Read a design token, e.g. cssVar('--moss'). */
 export function cssVar(name: string, el: Element = document.documentElement): string {

@@ -28,22 +28,35 @@ const K = C.scenes.real
  * perspectiveCircle keeps the stones, keys, aria and reading text; this file paints the lake and moves the words.
  */
 
-/** the model standing on (x, y), H tall, in brush strokes: [coat wash, ink strokes, vermilion scarf] (path data) */
+/** Graceful Shin-hanga woman standing atop the drum bridge, H tall: [flowing coat silhouette, ink contours & chignon hair, billowing vermilion silk scarf] */
 function model(x: number, y: number, H: number): [string, string, string] {
   const k = (a: number, b: number): Pt => [x + a * H, y - b * H]
   const P = (p: Pt) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`
-  const coat = `M${P(k(-0.085, 0.8))}Q${P(k(-0.11, 0.55))} ${P(k(-0.15, 0.31))}L${P(k(0.13, 0.3))}Q${P(k(0.1, 0.55))} ${P(k(0.085, 0.8))}Q${P(k(0, 0.835))} ${P(k(-0.085, 0.8))}Z`
+  // Sweeping tailored Kyoto winter haori/coat silhouette with cinched waist & wind-flared hem
+  const coat =
+    `M${P(k(-0.072, 0.81))}C${P(k(-0.105, 0.72))} ${P(k(-0.095, 0.58))} ${P(k(-0.165, 0.28))}` +
+    `Q${P(k(-0.02, 0.24))} ${P(k(0.145, 0.27))}` +
+    `C${P(k(0.105, 0.54))} ${P(k(0.115, 0.72))} ${P(k(0.075, 0.81))}` +
+    `Q${P(k(0, 0.84))} ${P(k(-0.072, 0.81))}Z`
   const strokes =
-    blob(x, y - H * 0.915, H * 0.052, H * 0.064, 7, 0.08, 10) +
-    stroke([k(-0.04, 0.3), k(-0.045, 0.15), k(-0.05, 0)], H * 0.032, 0.05, 0.2, 0.5) +
-    stroke([k(0.03, 0.3), k(0.045, 0.15), k(0.065, 0.005)], H * 0.032, 0.05, 0.2, 0.5) +
-    stroke([k(0.085, 0.78), k(0.16, 0.62), k(0.1, 0.5)], H * 0.026, 0.1, 0.3, 0.5) +
-    stroke([k(-0.08, 0.78), k(-0.11, 0.6), k(-0.12, 0.44)], H * 0.026, 0.1, 0.3, 0.5) +
-    stroke([k(-0.085, 0.8), k(-0.12, 0.56), k(-0.15, 0.31)], H * 0.02, 0.1, 0.1, 0.3) +
-    stroke([k(-0.15, 0.31), k(0, 0.29), k(0.13, 0.3)], H * 0.018, 0.1, 0.1, 0.3)
-  const scarf = stroke([k(-0.06, 0.83), k(0.02, 0.8), k(0.07, 0.83)], H * 0.04, 0.2, 0.2, 0.4) + stroke([k(0.05, 0.82), k(0.07, 0.7), k(0.05, 0.6)], H * 0.026, 0.1, 0.4, 0.3) +
-    // its long end lifted by the wind off the lake, streaming away behind her
-    stroke([k(-0.04, 0.82), k(-0.16, 0.86), k(-0.27, 0.8), k(-0.38, 0.84)], H * 0.034, 0.15, 0.6, 0.15)
+    // Poised oval head + traditional low chignon bun + slender neck
+    blob(x, y - H * 0.915, H * 0.048, H * 0.06, 7, 0.04, 12) +
+    blob(x - H * 0.045, y - H * 0.93, H * 0.028, H * 0.032, 11, 0.05, 10) +
+    `M${P(k(-0.02, 0.86))}L${P(k(0.02, 0.86))}L${P(k(0.026, 0.815))}L${P(k(-0.026, 0.815))}Z` +
+    // Natural standing legs & tabi slippers
+    stroke([k(-0.036, 0.28), k(-0.042, 0.14), k(-0.046, 0.005)], H * 0.028, 0.05, 0.2, 0.5) +
+    stroke([k(0.028, 0.28), k(0.042, 0.14), k(0.058, 0.005)], H * 0.028, 0.05, 0.2, 0.5) +
+    // Draped sleeves (one hand poised near her collar/scarf, other gently down)
+    stroke([k(0.075, 0.79), k(0.15, 0.64), k(0.095, 0.52)], H * 0.026, 0.1, 0.25, 0.45) +
+    stroke([k(-0.072, 0.79), k(-0.115, 0.61), k(-0.125, 0.44)], H * 0.025, 0.1, 0.25, 0.45) +
+    // Crisp coat lapel & wind-blown hem accents
+    stroke([k(-0.072, 0.81), k(-0.12, 0.56), k(-0.165, 0.28)], H * 0.016, 0.1, 0.1, 0.3) +
+    stroke([k(-0.165, 0.28), k(-0.01, 0.255), k(0.145, 0.27)], H * 0.016, 0.1, 0.1, 0.3)
+  const scarf =
+    stroke([k(-0.058, 0.825), k(0.01, 0.795), k(0.065, 0.825)], H * 0.038, 0.2, 0.2, 0.4) +
+    stroke([k(0.048, 0.815), k(0.072, 0.69), k(0.045, 0.57)], H * 0.025, 0.1, 0.4, 0.3) +
+    // Long flowing vermilion silk tail lifted gracefully by the night wind
+    stroke([k(-0.042, 0.82), k(-0.165, 0.875), k(-0.285, 0.81), k(-0.42, 0.855)], H * 0.036, 0.12, 0.62, 0.16)
   return [coat, strokes, scarf]
 }
 /** the same pose upside down from (x, y0) (feet at y0, head down): a faceted avatar — head as a hexagon, flat facets */
@@ -71,46 +84,46 @@ interface Geo {
 /** where everything stands in the art (px): the bridge on a slant, its crown, the reflection, the moon, the four stones */
 function compose(w: number, h: number): Geo {
   const wide = w / h > 1.15
-  const water = h * (wide ? 0.36 : 0.25)
-  const A: Pt = wide ? [w * 0.31, h * 0.72] : [w * 0.12, h * 0.5]
-  const B: Pt = wide ? [w * 0.69, h * 0.62] : [w * 0.88, h * 0.44]
+  const water = h * (wide ? 0.34 : 0.24)
+  const A: Pt = wide ? [w * 0.31, h * 0.65] : [w * 0.12, h * 0.48]
+  const B: Pt = wide ? [w * 0.69, h * 0.56] : [w * 0.88, h * 0.42]
   const span = Math.hypot(B[0] - A[0], B[1] - A[1])
-  const rise = Math.min(span * (wide ? 0.4 : 0.42), h * (wide ? 0.36 : 0.24))
+  const rise = Math.min(span * (wide ? 0.38 : 0.4), h * (wide ? 0.33 : 0.22))
   const mid: Pt = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]
   const apex: Pt = [mid[0], mid[1] - rise]
   // her reflection hangs under her inside the ring: feet at the water line, head toward the ring's bottom
-  const refl: Pt = [mid[0], mid[1] + rise * 0.06]
-  const figH = clamp(rise * (wide ? 0.78 : 0.8), 60, 190)
-  const moonR = clamp(figH * 0.22, 12, 38)
+  const refl: Pt = [mid[0], mid[1] + rise * 0.05]
+  const figH = clamp(rise * (wide ? 0.74 : 0.78), 58, 172)
+  const moonR = clamp(figH * 0.22, 12, 36)
   const s0 = clamp(w / 900, 0.62, 1.25)
-  const sw = Math.min(330, w * 0.24)
+  const sw = Math.min(340, w * 0.25)
   return {
     w, h, wide, water, A, B, rise, apex, refl, figH,
     moon: [apex[0] + figH * 0.16, Math.max(moonR * 1.5, apex[1] - figH * 0.78)], moonR,
-    // k clockwise: the far foot (top right), the near right bank, the near left bank (cut by the frame), the near foot
+    // k clockwise: the far foot (top right), the near right bank, the near left bank, the near foot
     stones: wide
       ? [
-          { x: B[0] + w * 0.06, y: B[1] + 8, s: 0.7 * s0, z: 1 },
+          { x: B[0] + w * 0.06, y: B[1] + 10, s: 0.7 * s0, z: 1 },
           // the near right one is the counterweight to the ring, low right; the left one has stepped back
-          { x: w * 0.86, y: h * 0.93, s: 1.45 * s0, z: 9 },
-          { x: w * 0.1, y: h * 0.82, s: 0.95 * s0, z: 3 },
+          { x: w * 0.86, y: h * 0.91, s: 1.4 * s0, z: 9 },
+          { x: w * 0.1, y: h * 0.81, s: 0.95 * s0, z: 3 },
           { x: A[0] - w * 0.05, y: A[1] + 14, s: 0.86 * s0, z: 2 },
         ]
       : [
-          { x: w * 0.88, y: B[1] + 26, s: 0.8, z: 1 },
-          { x: w * 0.83, y: h * 0.57, s: 0.92, z: 9 },
-          { x: w * 0.15, y: h * 0.57, s: 0.85, z: 3 },
-          { x: w * 0.09, y: A[1] + 30, s: 0.85, z: 2 },
+          { x: w * 0.88, y: B[1] + 24, s: 0.8, z: 1 },
+          { x: w * 0.83, y: h * 0.55, s: 0.92, z: 9 },
+          { x: w * 0.15, y: h * 0.55, s: 0.85, z: 3 },
+          { x: w * 0.09, y: A[1] + 28, s: 0.85, z: 2 },
         ],
-    // wide: on the open water beside the ring, over the stones of that side; phone: the foot band under the lake
+    // wide: upper open sky/lake flanks beside the arch, completely clear of stones, decode caption & foot; phone: foot band
     says: wide
       ? [
-          [w * 0.79, h * 0.36, Math.min(sw, w * 0.19)],
-          [w * 0.79, h * 0.36, Math.min(sw, w * 0.19)],
-          [w * 0.02, h * 0.4, Math.min(sw, w * 0.215)],
-          [w * 0.02, h * 0.4, Math.min(sw, w * 0.215)],
+          [w * 0.73, h * 0.14, Math.min(sw, w * 0.245)],
+          [w * 0.73, h * 0.14, Math.min(sw, w * 0.245)],
+          [w * 0.025, h * 0.14, Math.min(sw, w * 0.245)],
+          [w * 0.025, h * 0.14, Math.min(sw, w * 0.245)],
         ]
-      : Array.from({ length: 4 }, () => [w * 0.02, h * 0.64, w * 0.96] as [number, number, number]),
+      : Array.from({ length: 4 }, () => [w * 0.03, h * 0.64, w * 0.94] as [number, number, number]),
   }
 }
 
@@ -210,14 +223,14 @@ export function realScene(): SceneDef {
           // the stage takes the whole art: the bridge, the ring and the stones are laid out over it, words on the water
           Object.assign(stageEl!.style, { left: '0px', top: '0px', width: `${G.w}px`, height: `${G.h}px` })
           placeCard(-1)
-          // the line that decodes the reflection, written on the water just under it
-          // (phone: in the foot band where the sides' words will go, until the first is heard)
+          // the line that decodes the reflection: sits comfortably in the open water above scene-foot (never colliding!)
+          const decTop = G.wide ? Math.min(G.refl[1] + G.figH * 0.98, G.h - 78) : G.says[0][1]
           Object.assign(decode.style, G.wide
-            ? { left: `${G.refl[0].toFixed(1)}px`, top: `${(G.refl[1] + G.figH * 1.02).toFixed(1)}px`, width: `${Math.min(G.w * 0.8, 360).toFixed(0)}px` }
-            : { left: `${(G.w / 2).toFixed(1)}px`, top: `${G.says[0][1].toFixed(1)}px`, width: `${(G.w * 0.92).toFixed(0)}px` })
-          // the count, written on the near water: at the left (phone: between the near stones, under the ring)
+            ? { left: `${G.refl[0].toFixed(1)}px`, top: `${decTop.toFixed(1)}px`, width: `${Math.min(G.w * 0.46, 460).toFixed(0)}px` }
+            : { left: `${(G.w / 2).toFixed(1)}px`, top: `${decTop.toFixed(1)}px`, width: `${(G.w * 0.92).toFixed(0)}px` })
+          // the count, written on the near water: at the left (phone: centered cleanly above the reading band)
           const cnt = ctx.art.querySelector<HTMLElement>('.p2c-count-out')
-          if (cnt) Object.assign(cnt.style, G.wide ? { left: `${(G.w * 0.13).toFixed(1)}px`, top: `${(G.h * 0.9).toFixed(1)}px` } : { left: `${(G.w * 0.5).toFixed(1)}px`, top: `${(G.h * 0.605).toFixed(1)}px` })
+          if (cnt) Object.assign(cnt.style, G.wide ? { left: `${(G.w * 0.13).toFixed(1)}px`, top: `${(G.h * 0.91).toFixed(1)}px` } : { left: `${(G.w * 0.5).toFixed(1)}px`, top: `${(G.h * 0.585).toFixed(1)}px` })
           paint()
           GD?.refresh()
         })
@@ -277,16 +290,14 @@ export function realScene(): SceneDef {
       p2c.classList.add('t34r')
       const card = p2c.querySelector<HTMLElement>('.p2c-card')!
       card.append(mirror, slip)
-      slip.addEventListener('click', (event) => {
-        if ((event.target as Element).closest('.p2k-slip') && slip.querySelector('.p2k-fold.open')) card.scrollTop = 0
-      })
       let sayK = -1
       /** the words go on the water beside the stone just heard (phone: the foot band) */
       function placeCard(k: number) {
         if (!G) return
         if (k >= 0) sayK = k
         const [x, y, w] = G.says[Math.max(0, sayK)]
-        Object.assign(card.style, { left: `${x.toFixed(1)}px`, top: `${y.toFixed(1)}px`, width: `${w.toFixed(1)}px`, maxHeight: `${Math.max(80, G.h - y - 8).toFixed(1)}px`, transform: 'none' })
+        const maxH = G.wide ? Math.min(G.h * 0.48, G.h - y - 160) : Math.max(80, G.h - y - 10)
+        Object.assign(card.style, { left: `${x.toFixed(1)}px`, top: `${y.toFixed(1)}px`, width: `${w.toFixed(1)}px`, maxHeight: `${Math.max(96, maxH).toFixed(1)}px`, transform: 'none' })
         card.classList.toggle('t34r-right', G.wide && (sayK === 0 || sayK === 1))
       }
 

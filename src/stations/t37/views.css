@@ -6,10 +6,6 @@
   touch-action: pan-y;
   cursor: grab;
   outline: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 90%, transparent);
-  mask-composite: intersect;
 }
 .t37v-turn.grabbing {
   cursor: grabbing;
@@ -26,12 +22,17 @@
 }
 .t37v-plane {
   position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.t37v-svg {
+  position: absolute;
   left: 0;
   top: 0;
+  width: 100%;
   height: 100%;
-  will-change: transform;
+  overflow: hidden;
 }
-.t37v-svg,
 .t37v-own,
 .t37v-column,
 .t37v-planet {
@@ -54,7 +55,7 @@ html[data-quality='low'] .t37v-plane {
 /* the little planet takes over once all four are heard */
 .t37v-pl {
   opacity: 0;
-  transform: scale(1.8) rotate(-40deg);
+  transform: scale(1.18) rotate(-22deg);
   pointer-events: none;
 }
 .t37v.planet .t37v-pan {
@@ -120,22 +121,22 @@ html[data-quality='low'] .t37v-plane {
   opacity: 0.7;
 }
 .t37v-carve text {
-  font: 600 11px var(--serif);
-  letter-spacing: 0.02em;
+  font: 600 9.8px var(--serif);
+  letter-spacing: 0.01em;
 }
 .t37v-carve-lo {
   fill: var(--rake-hi);
   opacity: 0.9;
 }
 :root[data-theme='dark'] .t37v-carve-lo {
-  fill: var(--moon);
-  opacity: 0.4;
+  fill: var(--umbra);
+  opacity: 0.85;
 }
 .t37v-carve-hi {
   fill: color-mix(in srgb, var(--wash) 78%, var(--rock-lo));
 }
 :root[data-theme='dark'] .t37v-carve-hi {
-  fill: #0d1020;
+  fill: color-mix(in srgb, var(--ink) 88%, var(--moon));
 }
 
 .t37v .p2c-card.t37v-slip {
@@ -275,22 +276,56 @@ html[data-quality='low'] .t37v-plane {
 .t37v.planet .t37v-compass {
   display: none;
 }
-/* the little planet: each horizon's name */
+/* the little planet: each upright horizon's speaker name & motif caption */
 .t37v-pl-name {
   font-family: var(--serif);
+  font-weight: 600;
   fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.55s;
+}
+.t37v-pl-sub {
+  font-family: var(--sans);
+  font-weight: 500;
+  fill: var(--ink-2);
   paint-order: stroke;
   stroke: var(--paper);
   stroke-width: 4px;
   stroke-linejoin: round;
   opacity: 0;
-  transition: opacity 1s ease 1.2s;
+  transition: opacity 0.8s ease 0.65s;
 }
 .t37v.planet .t37v-pl-name {
+  opacity: 0.96;
+}
+.t37v.planet .t37v-pl-sub {
   opacity: 0.9;
 }
-.t37v.now .t37v-pl-name {
+.t37v.now :is(.t37v-pl-name, .t37v-pl-sub) {
   transition: none;
+}
+.t37v-pl-axis {
+  fill: none;
+  stroke: color-mix(in srgb, var(--moon) 34%, var(--ink-3));
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.45;
+}
+.t37v-pl-ground {
+  fill: var(--wash);
+  opacity: 0.32;
+}
+.t37v-pl-bolt {
+  fill: none;
+  stroke: var(--lantern);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px var(--lantern));
 }
 
 /* ── the water */

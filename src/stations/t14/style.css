@@ -37,14 +37,14 @@
 .t14 .rdg0 { stop-color: var(--ink); stop-opacity: 0.12; }
 .t14 .rdg1 { stop-color: var(--ink); stop-opacity: 0.025; }
 .t14 .mist0 { stop-color: var(--paper); stop-opacity: 0; }
-.t14 .mist1 { stop-color: var(--paper); stop-opacity: 0.92; }
-.t14 .hi { fill: #fff; fill-opacity: 0.85; }
-.t14 .glass { fill: var(--card); fill-opacity: 0.32; }
-.t14 .bfill { fill: color-mix(in srgb, var(--card) 70%, var(--vermilion-soft)); }
+.t14 .mist1 { stop-color: var(--paper); stop-opacity: 0.72; }
+.t14 .hi { fill: #fff; fill-opacity: 0.88; }
+.t14 .glass { fill: color-mix(in srgb, #cce0e2 48%, var(--card)); fill-opacity: 0.34; }
+.t14 .bfill { fill: color-mix(in srgb, #f5dec9 58%, var(--card)); }
 .t14 .st-t { fill: var(--stone-3); }
 .t14 .st-f { fill: var(--stone-2); }
 .t14 .stn { fill: var(--stone-2); }
-.t14 .wood { fill: color-mix(in srgb, var(--stone) 55%, var(--ink-2)); }
+.t14 .wood { fill: color-mix(in srgb, #4b2d22 76%, var(--ink)); }
 .t14 .lamp { fill: color-mix(in srgb, var(--card) 55%, var(--vermilion-soft)); }
 .t14 .lampwin { fill: color-mix(in srgb, var(--vermilion-soft) 70%, var(--card)); }
 .t14 .ring-v { fill: none; stroke: var(--vermilion); stroke-width: 2; }

@@ -59,7 +59,7 @@ const ember = (p: Pen, x: number, y: number, r: number) => {
 const offs = (els: (SVGPathElement | undefined)[]) => els.filter((e): e is SVGPathElement => !!e)
 /** A small vermilion seal (hanko), ragged-edged, with a pale mark cut into it. */
 const seal = (p: Pen, x: number, y: number, w: number) =>
-  p.top(s('g', { class: 't15v-seal', opacity: 0, filter: 'url(#ink-rough)' },
+  p.top(s('g', { class: 't15v-seal', opacity: 0 },
     s('path', { class: 'v', d: poly([[x - w / 2, y - w / 2], [x + w / 2, y - w / 2 + 0.6], [x + w / 2 - 0.4, y + w / 2], [x - w / 2 + 0.3, y + w / 2 - 0.5]]) }),
     s('path', { class: 'card', d: brush([[x - w * 0.22, y - w * 0.2], [x + w * 0.22, y - w * 0.2]], w * 0.12, S).d }),
     s('path', { class: 'card', d: brush([[x, y - w * 0.3], [x, y + w * 0.3]], w * 0.12, S).d }),

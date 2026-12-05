@@ -3,8 +3,12 @@
   "tagline": "Understand AI to use it well",
   "asOf": "2026-11-21",
   "hero": {
+    "kicker": "A Zen stone garden · 39 interactive stations",
     "tagline": "Understand AI to use it well",
-    "enter": "Enter the garden"
+    "enter": "Enter the garden",
+    "dayDesc": "18 stations · Foundations, generative AI & Agents",
+    "moonDesc": "21 stations · Inside AI, scale & hands-on craft",
+    "sandHint": "Tap or glide across the sand to stir a ripple"
   },
   "settings": {
     "title": "Preferences",

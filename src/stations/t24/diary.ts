@@ -55,13 +55,13 @@ export function diaryScene(ctx: SceneCtx) {
     // a desk keeps the bank at the lower left clear for the insight (text zone bl); the pond and diary a size larger so
     // the water reaches the lower fifth (the meadow under it was bare). The near bank runs to the frame's foot on a phone
     // too, under the data line (a bare paper band before)
-    const cx = W * (wide ? 0.5 : 0.5), cy = Hp * (wide ? 0.62 : 0.65), rx = W * (wide ? 0.4 : 0.48), ry = Hp * (wide ? 0.18 : 0.13)
+    const cx = W * (wide ? 0.5 : 0.5), cy = Hp * (wide ? 0.62 : 0.66), rx = W * (wide ? 0.42 : 0.48), ry = Hp * (wide ? 0.18 : 0.13)
     Object.assign(G, {
       W, H, Hp, wide, cx, cy, rx, ry, hz,
-      // the diary big in the middle of the water (its reflection right under it), the stele in the right third
-      bx: W * (wide ? 0.47 : 0.47), by: cy - ry * 0.12, pw: W * (wide ? 0.21 : 0.42), ph: Hp * (wide ? 0.34 : 0.35),
-      st: { x: W * (wide ? 0.84 : 0.83), y: Hp * (wide ? 0.93 : 0.92), h: Hp * (wide ? 0.42 : 0.31) },
-      mx: W * (wide ? 0.66 : 0.88), home: [W * (wide ? 0.13 : 0.13), Hp * (wide ? 0.86 : 0.9)],
+      // the open diary rests in true 3/4 perspective on the flat stone, forming a cohesive triangle with the pebble (near-left) and stele (right)
+      bx: W * (wide ? 0.46 : 0.48), by: cy - ry * 0.06, pw: W * (wide ? 0.215 : 0.41), ph: Hp * (wide ? 0.285 : 0.305),
+      st: { x: W * (wide ? 0.8 : 0.82), y: Hp * (wide ? 0.9 : 0.91), h: Hp * (wide ? 0.4 : 0.3) },
+      mx: W * (wide ? 0.66 : 0.86), home: [W * (wide ? 0.22 : 0.16), Hp * (wide ? 0.81 : 0.87)],
     })
     art.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     yield
@@ -75,9 +75,9 @@ export function diaryScene(ctx: SceneCtx) {
   function place() {
     const { W, wide, bx, by, pw, ph, st } = G
     const sw = st.h * 0.62
-    const fs = Math.max(12.5, Math.min(17, pw * 0.07))
-    Object.assign(text.style, { left: `${f1(bx + pw * 0.14)}px`, top: `${f1(by - ph * 0.86)}px`, width: `${f1(pw * 0.72)}px`, maxHeight: `${f1(ph * 0.76)}px`, fontSize: `${f1(fs)}px` })
-    Object.assign(flip.style, { left: `${f1(bx + pw * 0.9 - 30)}px`, top: `${f1(by - ph * 0.14 - 30)}px` })
+    const fs = Math.max(12.5, Math.min(16, pw * 0.064))
+    Object.assign(text.style, { left: `${f1(bx + pw * 0.1)}px`, top: `${f1(by - ph * 0.78)}px`, width: `${f1(pw * 0.72)}px`, maxHeight: `${f1(ph * 0.68)}px`, fontSize: `${f1(fs)}px` })
+    Object.assign(flip.style, { left: `${f1(bx + pw * 0.92 - 30)}px`, top: `${f1(by - ph * 0.1 - 30)}px` })
     // a phone: lower and narrower, where the leaning stone's face is wide enough for the carved words
     Object.assign(stele.style, { left: `${f1(st.x - sw * (wide ? 0.36 : 0.33))}px`, top: `${f1(st.y - st.h * (wide ? 0.7 : 0.58))}px`, width: `${f1(sw * (wide ? 0.72 : 0.64))}px` })
     const at = hinted ? bed() : G.home
@@ -194,19 +194,63 @@ export function diaryScene(ctx: SceneCtx) {
    */
   function drawBook() {
     const { bx, by, pw, ph } = G
-    const th = ph * 0.07 // the page block's thickness
-    const leaf = (d: number, lift = 0): Pt[] => [[bx, by - lift], ...curve([bx + d * pw * 0.1, by + ph * 0.03 - lift], [bx + d * pw * 0.6, by + ph * 0.09 - lift], [bx + d * pw, by - ph * 0.02 - lift], 8).slice(1), [bx + d * pw * 0.98, by - ph - lift * 0.4], ...curve([bx + d * pw * 0.98, by - ph - lift * 0.4], [bx + d * pw * 0.55, by - ph * 0.9], [bx, by - ph * 0.86], 8).slice(1)]
-    const Lp = deckle(leaf(-1), 2.4, 2571), Rp = deckle(leaf(1), 2.4, 2572)
-    // the cover under the pages (a dark board a little larger) and the stacked page edges along both lower sides
-    const cover = (d: number): Pt[] => [[bx, by + th * 1.2], ...curve([bx + d * pw * 0.1, by + ph * 0.03 + th * 1.3], [bx + d * pw * 0.6, by + ph * 0.09 + th * 1.3], [bx + d * pw * 1.03, by - ph * 0.02 + th], 8).slice(1), [bx + d * pw * 1.03, by - ph * 0.05], [bx + d * pw * 0.98, by - ph * 0.02], [bx, by]]
+    const th = ph * 0.11 // thick stitched dó page block resting on a bound hardcover
+    // true 3/4 open-book perspective: foreshortened far top edge (0.82 pw), wider near bottom edge (1.02 pw), arched seagull dome from deep central gutter
+    const topX = 0.83
+    const leaf = (d: number, lift = 0): Pt[] => [
+      [bx, by + ph * 0.02 - lift],
+      ...curve([bx + d * pw * 0.14, by - ph * 0.055 - lift], [bx + d * pw * 0.56, by - ph * 0.08 - lift], [bx + d * pw * 1.01, by + ph * 0.01 - lift], 10).slice(1),
+      [bx + d * pw * topX, by - ph * 0.88 - lift * 0.45],
+      ...curve([bx + d * pw * topX, by - ph * 0.88 - lift * 0.45], [bx + d * pw * 0.46, by - ph * 0.98 - lift * 0.4], [bx, by - ph * 0.82], 10).slice(1),
+    ]
+    const Lp = deckle(leaf(-1), 1.6, 2571), Rp = deckle(leaf(1), 1.6, 2572)
+    // visible outer hardcover board peeking neatly past the pages on near, outer, and top edges, plus a rounded cloth spine under the gutter
+    const cover = (d: number): Pt[] => [
+      [bx, by + ph * 0.03 + th * 1.28],
+      ...curve([bx + d * pw * 0.24, by + ph * 0.045 + th * 1.24], [bx + d * pw * 0.72, by + ph * 0.04 + th * 1.18], [bx + d * pw * 1.07, by + ph * 0.03 + th * 1.06], 10).slice(1),
+      [bx + d * pw * (topX + 0.06), by - ph * 0.9],
+      [bx + d * pw * topX, by - ph * 0.88],
+      [bx + d * pw * 1.01, by + ph * 0.01],
+      [bx, by + ph * 0.02],
+    ]
+    // thick pale page-block sides visible under both arched near edges AND slanted outer fore-edges
+    const blockFace = (d: number): Pt[] => [
+      [bx, by + ph * 0.02],
+      ...curve([bx + d * pw * 0.14, by - ph * 0.055], [bx + d * pw * 0.56, by - ph * 0.08], [bx + d * pw * 1.01, by + ph * 0.01], 10).slice(1),
+      [bx + d * pw * 1.03, by + ph * 0.025 + th],
+      ...curve([bx + d * pw * 1.03, by + ph * 0.025 + th], [bx + d * pw * 0.56, by + ph * 0.015 + th], [bx, by + ph * 0.03 + th * 0.92], 10).slice(1),
+    ]
     let edges = ''
-    for (let k = 1; k <= 4; k++) for (const d of [-1, 1]) edges += stroke(curve([bx + d * pw * 0.04, by + ph * 0.03 + (th * k) / 4.5], [bx + d * pw * 0.6, by + ph * 0.09 + (th * k) / 4.5], [bx + d * pw * 0.99, by - ph * 0.02 + (th * k) / 4.5], 10), 0.9, 0.1, 0.1, 0.4)
-    // the left page's handwriting (the right page's words are HTML)
+    for (let k = 1; k <= 5; k++) {
+      const f = k / 5.6
+      for (const d of [-1, 1]) {
+        const nearY = by + ph * 0.01 + th * f
+        edges += stroke(
+          curve(
+            [bx + d * pw * 0.04, by + ph * 0.022 + th * f * 0.92],
+            [bx + d * pw * 0.55, by - ph * (0.072 * (1 - f * 0.85)) + th * f],
+            [bx + d * pw * (1.01 + 0.02 * f), nearY],
+            12,
+          ),
+          0.85,
+          0.1,
+          0.1,
+          0.4,
+        )
+      }
+    }
+    // subtle red ribbon bookmark emerging from the bottom of the spine onto the stone
+    const ribbon = stroke([[bx, by + ph * 0.03 + th * 0.85], [bx - pw * 0.04, by + ph * 0.08 + th * 1.25], [bx - pw * 0.08, by + ph * 0.12 + th * 1.45]], Math.max(2.6, pw * 0.016), 0.1, 0.1, 0.4)
+    // perspective-slanted handwriting rows on the left page (narrower near the far top edge, wider near the bottom)
     let hand = ''
     for (let k = 0; k < 7; k++) {
-      const y = by - ph * (0.74 - k * 0.095) + Math.pow(k / 6, 2) * ph * 0.03
-      const x0 = bx - pw * 0.88, len = pw * (0.66 - (k === 6 ? 0.3 : 0) + Math.sin(k * 1.7) * 0.06)
-      hand += scribble(x0, y, len, ph * 0.045, 2580 + k, Math.max(0.9, ph * 0.006))
+      const t = k / 6 // 0 = top, 1 = bottom
+      const y = by - ph * (0.74 - t * 0.58)
+      const leftEdge = bx - pw * (topX + (1.01 - topX) * (0.14 + t * 0.72))
+      const x0 = leftEdge + pw * 0.1
+      const maxLen = bx - pw * 0.12 - x0
+      const len = maxLen * (k === 6 ? 0.58 : 0.86 + Math.sin(k * 1.7) * 0.08)
+      hand += scribble(x0, y, len, ph * 0.044, 2580 + k, Math.max(0.85, ph * 0.0065))
     }
     // the seal of the hint, as the water shows it: a rounded vermilion square with three carved strokes, wobbling
     const z = Math.max(16, pw * 0.13)
@@ -216,16 +260,16 @@ export function diaryScene(ctx: SceneCtx) {
     ]
     const r = rng(2573)
     // the diary lies open on a flat stone rising out of the pond: its top just under the cover, its wet foot at the water line wl
-    const sTop = by + th * 1.35, srx = pw * 1.18, sry = ph * 0.075, wl = by + ph * 0.17
-    const topD = blob(bx, sTop, srx, sry, 2574, 0.05, 30)
+    const sTop = by + ph * 0.04 + th * 1.32, srx = pw * 1.24, sry = ph * 0.09, wl = by + ph * 0.25
+    const topD = blob(bx, sTop, srx, sry, 2574, 0.045, 30)
     const lower: Pt[] = Array.from({ length: 17 }, (_, i) => { const a = (i / 16) * Math.PI; return [bx + Math.cos(a) * srx * 0.995, sTop + Math.sin(a) * sry] as Pt })
-    const front = `M${lower.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}L${f1(bx - srx * 0.96)} ${f1(wl)}Q${f1(bx)} ${f1(wl + ph * 0.02)} ${f1(bx + srx * 0.97)} ${f1(wl)}Z`
+    const front = `M${lower.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}L${f1(bx - srx * 0.96)} ${f1(wl)}Q${f1(bx)} ${f1(wl + ph * 0.025)} ${f1(bx + srx * 0.97)} ${f1(wl)}Z`
     // the reflection: everything mirrored about the water line at the stone's foot, flattened (y' = wl + 0.62 (wl - y))
     const mirror = `translate(0 ${f1(wl * 1.62)}) scale(1 -0.62)`
     const under = [...Array(N).keys()].map((v) => s('g', { class: `t24d-under p${v}` },
       s('g', { transform: mirror },
         s('path', { class: 't24d-mirror-paper', d: Z(Lp) + Z(Rp) }),
-        s('path', { class: 't24d-mirror-ink', d: hand + scribble(bx + pw * 0.14, by - ph * 0.72, pw * 0.7, ph * 0.045, 2600 + v, 1) + scribble(bx + pw * 0.14, by - ph * 0.6, pw * 0.6, ph * 0.045, 2610 + v, 1) })),
+        s('path', { class: 't24d-mirror-ink', d: hand + scribble(bx + pw * 0.12, by - ph * 0.68, pw * 0.65, ph * 0.042, 2600 + v, 1) + scribble(bx + pw * 0.12, by - ph * 0.54, pw * 0.58, ph * 0.042, 2610 + v, 1) })),
       s('g', { class: 't24d-hintseal' }, ...seal(bx + pw * (0.36 + (v % 2) * 0.1), wl + ph * (0.24 + (v % 3) * 0.04)))))
     let cuts = ''
     for (let k = 0; k < 7; k++) {
@@ -237,8 +281,14 @@ export function diaryScene(ctx: SceneCtx) {
       s('path', { class: 't24d-slab-mirror', d: front, transform: mirror }),
       ...under,
       s('path', { class: 't24d-cuts', d: cuts }))
-    // the gutter's shadow on both pages
-    const gut = (d: number): Pt[] => [[bx, by], [bx + d * pw * 0.13, by + ph * 0.04], [bx + d * pw * 0.13, by - ph * 0.87], [bx, by - ph * 0.86]]
+    // the gutter's shadow on both pages, curving along the real spine crease
+    const gut = (d: number): Pt[] => [[bx, by + ph * 0.02], [bx + d * pw * 0.18, by - ph * 0.045], [bx + d * pw * 0.15, by - ph * 0.89], [bx, by - ph * 0.82]]
+    // curled page-turn corner on the lower-right page so the book feels tactile and invites flipping
+    const dogEar: Pt[] = [
+      [bx + pw * 1.01, by + ph * 0.01],
+      [bx + pw * 0.89, by - ph * 0.015],
+      [bx + pw * 0.965, by - ph * 0.12],
+    ]
     book.replaceChildren(
       s('defs', null, s('linearGradient', { id: 't24d-gut', x1: 0, y1: 0, x2: 1, y2: 0 }, s('stop', { offset: 0, class: 't24d-g0' }), s('stop', { offset: 1, class: 't24d-g1' }))),
       // the stone: its face (wet and dark toward the water), its top, moss on its shoulders, a ripple ring at its foot
@@ -248,16 +298,20 @@ export function diaryScene(ctx: SceneCtx) {
       s('path', { class: 't24d-slab-top', d: topD, filter: 'url(#ink-rough)' }),
       s('path', { class: 't24d-slab-moss', d: blob(bx - srx * 0.8, sTop + sry * 0.5, srx * 0.14, sry * 0.45, 2575, 0.35, 12) + blob(bx + srx * 0.78, sTop + sry * 0.4, srx * 0.12, sry * 0.4, 2576, 0.35, 12) }),
       s('path', { class: 't24d-slab-ring', d: stroke(curve([bx - srx * 1.08, wl + 2], [bx, wl + ph * 0.07], [bx + srx * 1.08, wl + 2], 20), 1.2, 0.2, 0.2, 0.2) }),
-      s('ellipse', { class: 't24d-bookshadow', cx: f1(bx), cy: f1(by + th * 1.6), rx: f1(pw * 1.08), ry: f1(Math.max(3, sry * 0.5)) }),
+      s('ellipse', { class: 't24d-bookshadow', cx: f1(bx), cy: f1(by + ph * 0.05 + th * 1.45), rx: f1(pw * 1.12), ry: f1(Math.max(4, sry * 0.6)) }),
       s('path', { class: 't24d-cover', d: Z(cover(-1)) + Z(cover(1)) }),
+      s('ellipse', { class: 't24d-spinecap', cx: f1(bx), cy: f1(by + ph * 0.035 + th * 1.15), rx: f1(pw * 0.085), ry: f1(th * 0.42) }),
+      s('path', { class: 't24d-blockfill', d: Z(blockFace(-1)) + Z(blockFace(1)) }),
       s('path', { class: 't24d-blockedge', d: edges }),
+      s('path', { class: 't24d-ribbon', d: ribbon }),
       s('path', { class: 't24d-paper base', d: Z(Lp) + Z(Rp) }),
       s('path', { class: 't24d-gutter', d: Z(gut(1)), fill: 'url(#t24d-gut)', transform: `translate(${f1(bx * 2)} 0) scale(-1 1)` }),
       s('path', { class: 't24d-gutter', d: Z(gut(1)), fill: 'url(#t24d-gut)' }),
       s('path', { class: 't24d-ink', d: hand }),
+      s('path', { class: 't24d-dogear', d: Z(dogEar) }),
       // the page that turns over
       s('g', { class: 't24d-turn' }, s('path', { class: 't24d-paper turn', d: Z(Rp) })),
-      s('path', { class: 't24d-edge', d: stroke([...Lp, Lp[0]], 1, 0.05, 0.05, 0.4) + stroke([...Rp, Rp[0]], 1, 0.05, 0.05, 0.4) + stroke([[bx, by + 1], [bx, by - ph * 0.87]], 1.4, 0.1, 0.1, 0.4) }))
+      s('path', { class: 't24d-edge', d: stroke([...Lp, Lp[0]], 1, 0.05, 0.05, 0.4) + stroke([...Rp, Rp[0]], 1, 0.05, 0.05, 0.4) + stroke([[bx, by + ph * 0.02], [bx, by - ph * 0.82]], 1.8, 0.1, 0.1, 0.45) }))
     ;(book.querySelector('.t24d-turn') as SVGGElement).style.transformOrigin = `${f1(bx)}px ${f1(by)}px`
     art.dataset.page = String(Math.max(0, page))
   }

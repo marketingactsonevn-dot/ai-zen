@@ -58,11 +58,6 @@ export function stroke(pts: Pt[], w: number, o: { head?: number; tail?: number; 
   return `M${L.map((p) => `${f1(p[0])} ${f1(p[1])}`).join('L')}L${R.reverse().map((p) => `${f1(p[0])} ${f1(p[1])}`).join('L')}Z`
 }
 
-/** The centre line of a stroke (for masks that draw it in). */
-export function spine(pts: Pt[], n = 40): string {
-  return `M${spline(pts, n).map((p) => `${f1(p[0])} ${f1(p[1])}`).join('L')}`
-}
-
 /** The radius factor of an irregular round shape at angle a (the same seed always gives the same stone). */
 export function shapeK(seed: number, wob: number) {
   const r = rng(seed)
@@ -129,7 +124,7 @@ export function stoneArt(seed: number, cls = 't12-stone-art') {
     s('path', { class: 't12-st-base', d: blob(60, 30, 55, 24, seed, 0.1, 18) }),
     s('path', { class: 't12-st-hi', d: blob(48, 21, 36, 10, seed + 3, 0.16, 14) }),
     s('path', { class: 't12-st-low', d: stroke([[9, 34], [38, 50], [82, 51], [112, 33]], 6, { head: 0.2, tail: 0.6, min: 0.2 }) }),
-    s('g', { class: 't12-st-ink', filter: 'url(#ink-rough)' }, s('path', { class: 't12-st-rim', d: ink.dark }), s('path', { class: 't12-st-lit', d: ink.lit })))
+    s('g', { class: 't12-st-ink' }, s('path', { class: 't12-st-rim', d: ink.dark }), s('path', { class: 't12-st-lit', d: ink.lit })))
 }
 
 export type Copy = string | Fact

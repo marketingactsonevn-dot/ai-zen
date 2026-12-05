@@ -244,7 +244,7 @@ function mount(ctx: SceneCtx) {
     const [bx, by] = c.brain
     // the typing hand reaches behind the laptop screen: only its brush tip shows, on the keyboard
     const wash = s('g', { filter: 'url(#ink-wash)' })
-    const ink = s('g', { filter: 'url(#ink-rough)' })
+    const ink = s('g', null)
     const hair = s('g', { opacity: 0.7 })
     const held = s('g')
     const draws: SVGPathElement[] = []
@@ -260,7 +260,7 @@ function mount(ctx: SceneCtx) {
       wash.append(a.wash)
       ink.append(a.body)
       hair.append(...a.hairs)
-      const hand = s('g', null, s('g', { transform: at(tool[0], tool[1], tool[2]) }, handTool(TOOLS[i])), s('g', { filter: 'url(#ink-rough)' }, a.hand))
+      const hand = s('g', null, s('g', { transform: at(tool[0], tool[1], tool[2]) }, handTool(TOOLS[i])), s('g', null, a.hand))
       held.append(hand)
       hands.push(hand)
     })

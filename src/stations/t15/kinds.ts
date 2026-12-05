@@ -65,7 +65,7 @@ export function kindsScene(ctx: SceneCtx) {
     // the empty moon waits: a faint ensō and a breath of ink haze
     s('g', { class: 't15k-enso' },
       s('path', { class: 'k', 'fill-opacity': 0.025, d: ell(156, 160, 100, 92), filter: 'url(#ink-wash)' }),
-      s('path', { class: 'k3', 'fill-opacity': 0.3, d: brush(arc(150, 152, 128, 124, 112, 428, 72), 6, { a: 0.04, b: 0.5, min: 0.06, wob: 0.25 }).d, filter: 'url(#ink-rough)' })),
+      s('path', { class: 'k3', 'fill-opacity': 0.3, d: brush(arc(150, 152, 128, 124, 112, 428, 72), 6, { a: 0.04, b: 0.5, min: 0.06, wob: 0.25 }).d })),
     picG)
   const moon = h('div', { class: 't15k-moon', 'aria-hidden': 'true' }, pic)
   const text = h('div', { class: 't15k-text', 'aria-live': 'polite' })
@@ -228,8 +228,8 @@ export function kindsScene(ctx: SceneCtx) {
     for (const { x, y, r } of pebbles) {
       layers.push({ y, els: [
         s('path', { class: 'sh', 'fill-opacity': 0.2, d: ell(x + r * 0.25, y + r * 0.1, r * 1.3, r * 0.42), filter: 'url(#ink-wash)' }),
-        s('path', { d: `M${f1(x - r)} ${f1(y)}Q${f1(x - r * 1.05)} ${f1(y - r * 0.95)} ${f1(x - r * 0.1)} ${f1(y - r * 1.02)}Q${f1(x + r)} ${f1(y - r * 0.9)} ${f1(x + r)} ${f1(y)}Z`, fill: `url(#${ids.stone})`, filter: 'url(#ink-rough)' }),
-        s('path', { class: 'sh', 'fill-opacity': 0.55, d: brush([[x - r * 0.2, y - r * 0.95], [x + r * 0.8, y - r * 0.55], [x + r, y]], Math.max(1, r * 0.22), { a: 0.2, b: 0.3 }).d, filter: 'url(#ink-rough)' }),
+        s('path', { d: `M${f1(x - r)} ${f1(y)}Q${f1(x - r * 1.05)} ${f1(y - r * 0.95)} ${f1(x - r * 0.1)} ${f1(y - r * 1.02)}Q${f1(x + r)} ${f1(y - r * 0.9)} ${f1(x + r)} ${f1(y)}Z`, fill: `url(#${ids.stone})` }),
+        s('path', { class: 'sh', 'fill-opacity': 0.55, d: brush([[x - r * 0.2, y - r * 0.95], [x + r * 0.8, y - r * 0.55], [x + r, y]], Math.max(1, r * 0.22), { a: 0.2, b: 0.3 }).d }),
       ] })
     }
     const built: (typeof parts)[number][] = []
@@ -255,18 +255,18 @@ export function kindsScene(ctx: SceneCtx) {
         }),
         s('path', { class: 'sh', 'fill-opacity': 0.3, d: `M${f1(x - half * 1.2)} ${f1(y - hgt * 0.12)}Q${f1(x)} ${f1(y - hgt * 0.2)} ${f1(x + half * 1.2)} ${f1(y - hgt * 0.1)}L${f1(x + half * 1.2)} ${f1(y + 4)}L${f1(x - half * 1.2)} ${f1(y + 4)}Z`, filter: 'url(#ink-wash)' }))
       g.append(
-        s('path', { d: body, fill: `url(#${ids.stone})`, filter: 'url(#ink-rough)' }),
+        s('path', { d: body, fill: `url(#${ids.stone})` }),
         tex,
         // one heavy stroke down the shadow side, pressing hardest near the ground; a broken hairline on the lit side
-        s('path', { d: brush(pts.slice(ti), 4.2 * sc + 1.2, { a: 0.15, b: 0.06, min: 0.18, wob: 0.25 }).d, class: 'sh', 'fill-opacity': 0.82, filter: 'url(#ink-rough)' }),
-        s('path', { d: brush(pts.slice(1, ti + 1), 1.4 * sc + 0.6, { a: 0.5, b: 0.25, min: 0.05, wob: 0.3 }).d, class: 'edge', 'fill-opacity': 0.55, filter: 'url(#ink-rough)' }),
+        s('path', { d: brush(pts.slice(ti), 4.2 * sc + 1.2, { a: 0.15, b: 0.06, min: 0.18, wob: 0.25 }).d, class: 'sh', 'fill-opacity': 0.82 }),
+        s('path', { d: brush(pts.slice(1, ti + 1), 1.4 * sc + 0.6, { a: 0.5, b: 0.25, min: 0.05, wob: 0.3 }).d, class: 'edge', 'fill-opacity': 0.55 }),
         s('path', { d: brush(pts.slice(Math.max(1, ti - 3), ti + 1).map(([a, b]) => [a + 3.5 * sc, b + 3 * sc] as Pt), 2.4 * sc + 0.6, { a: 0.3, b: 0.4 }).d, class: 'rim' }))
       if (i === 5) {
         // the big stone's split
-        g.append(s('path', { class: 'sh', 'fill-opacity': 0.7, d: brush([[x - 4 * sc, y - hgt * 0.98], [x - 1 * sc, y - hgt * 0.78], [x - 6 * sc, y - hgt * 0.56], [x - 2 * sc, y - hgt * 0.36]], 2.4 * sc + 0.6, { a: 0.1, b: 0.7, min: 0.1 }).d, filter: 'url(#ink-rough)' }))
+        g.append(s('path', { class: 'sh', 'fill-opacity': 0.7, d: brush([[x - 4 * sc, y - hgt * 0.98], [x - 1 * sc, y - hgt * 0.78], [x - 6 * sc, y - hgt * 0.56], [x - 2 * sc, y - hgt * 0.36]], 2.4 * sc + 0.6, { a: 0.1, b: 0.7, min: 0.1 }).d }))
       }
       // moss on the shoulder
-      const mg = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+      const mg = s('g', { class: 'm' })
       for (let k = 0; k < 6; k++) mg.append(s('path', { d: ell(top2[0] + (rnd() - 0.6) * 16 * sc, top2[1] + (1 + rnd() * 5) * sc, (1.4 + rnd() * 2.2) * sc + 0.5, (1 + rnd()) * sc + 0.4), 'fill-opacity': (0.5 + rnd() * 0.4).toFixed(2) }))
       g.append(mg)
       // its sign, carved into the face (never smaller than 14px across)

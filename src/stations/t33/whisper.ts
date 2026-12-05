@@ -124,22 +124,22 @@ function stepArt(W: number, H: number, top: number, mobile: boolean, seed: numbe
       s('path', { class: 't33w-bed', d: `M-10 ${f1(top - 4)}H${f1(W + 10)}V${f1(H + 40)}H-10Z` }),
       s('path', { class: 't33w-rake', d: rake }),
       s('path', { class: 't33w-moss t33w-bedmoss', d: bedMoss, filter: 'url(#ink-wash)' }),
-      s('path', { class: 't33w-lip', d: lip, filter: 'url(#ink-rough)' }),
-      s('path', { class: 't33w-riser', d: riser, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't33w-lip', d: lip }),
+      s('path', { class: 't33w-riser', d: riser }),
       s('path', { class: 't33w-risersh', d: riser }),
-      s('path', { class: 't33w-joint', d: rj, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't33w-joint', d: rj }),
       s('path', { class: 't33w-moss', d: blob(b0 + (b1 - b0) * 0.3, top - 2, W * 0.06, H * 0.01, seed + 97, 0.4, 12) + blob(b0 + (b1 - b0) * 0.8, top, W * 0.05, H * 0.009, seed + 98, 0.4, 12) + blob(b0 + (b1 - b0) * 0.55, rt - H * 0.04, W * 0.07, H * 0.008, seed + 99, 0.4, 12), filter: 'url(#ink-wash)' }),
       s('path', { class: 't33w-ground', d: `M${f1(l1)} ${f1(near + thick - 2)}L${f1(r1)} ${f1(near + thick - 2)}L${f1(r1)} ${f1(H + 40)}L${f1(l1)} ${f1(H + 40)}Z` }),
-      s('path', { class: 't33w-face', d: face, filter: 'url(#ink-rough)' }),
-      s('path', { class: 't33w-joint', d: fj, filter: 'url(#ink-rough)' }),
-      s('path', { class: 't33w-slab', d: slab, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't33w-face', d: face }),
+      s('path', { class: 't33w-joint', d: fj }),
+      s('path', { class: 't33w-slab', d: slab }),
       s('path', { class: 't33w-fs t33w-fs0', d: stone0 }),
       s('path', { class: 't33w-fs t33w-fs1', d: stone1 }),
       s('path', { class: 't33w-fs t33w-fs2', d: stone2 }),
       s('path', { class: 't33w-wet', d: slab }),
       s('path', { class: 't33w-wetp', d: wetp, filter: 'url(#ink-wash)' }),
       s('path', { class: 't33w-pits', d: pits }),
-      s('path', { class: 't33w-joint', d: joints, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't33w-joint', d: joints }),
       s('path', { class: 't33w-moss', d: moss, filter: 'url(#ink-wash)' }),
       s('path', { class: 't33w-edge', d: chamfer }),
       s('path', { class: 't33w-puddle', d: pud }),
@@ -172,7 +172,7 @@ function gateArt() {
       s('path', { class: 't33w-gseal', d: 'M20 36L24 32L60 86L56 90ZM56 32L60 36L24 90L20 86Z' }),
       s('path', { class: 't33w-gstamp', d: 'M36 56H44V64H36Z' })),
     s('path', { class: 't33w-gpost', d: 'M15 20H22V98H15ZM58 20H65V98H58Z' }),
-    s('path', { class: 't33w-groof', d: 'M2 22Q40 10 78 22L74 28H6Z', filter: 'url(#ink-rough)' }),
+    s('path', { class: 't33w-groof', d: 'M2 22Q40 10 78 22L74 28H6Z' }),
     s('path', { class: 't33w-gbeam', d: 'M10 30H70V34H10Z' }))
 }
 
@@ -207,7 +207,7 @@ export function whisperScene(ctx: SceneCtx) {
     h('div', { class: 't33w-sweep', 'aria-hidden': 'true' }))
   const letter = h('div', { class: 't33w-letter' }, h('div', { class: 't33w-shadow', 'aria-hidden': 'true' }), sheet, h('div', { class: 't33w-ear', 'aria-hidden': 'true' }), h('div', { class: 't33w-stand', 'aria-hidden': 'true' }))
   const bail = s('svg', { class: 't33w-bail', viewBox: '0 0 40 30', 'aria-hidden': 'true' },
-    s('path', { class: 't33w-bailp', d: stroke(curve([6, 30], [20, -10], [34, 30], 16), 2.6, 0.1, 0.1, 0.7), filter: 'url(#ink-rough)' }),
+    s('path', { class: 't33w-bailp', d: stroke(curve([6, 30], [20, -10], [34, 30], 16), 2.6, 0.1, 0.1, 0.7) }),
     s('path', { class: 't33w-bailrim', d: stroke(curve([8, 26], [16, 2], [24, 4], 10), 0.9, 0.2, 0.4, 0.2) }))
   const lamp = h('button', { class: 't33w-lamp', type: 'button', 'aria-label': K.lanternAria }, h('span', { class: 't33w-pool', 'aria-hidden': 'true' }), h('span', { class: 't33w-refl', 'aria-hidden': 'true' }), bail, lantern('on', 3331))
   const tex = h('div', { class: 't33w-tex t33-fade', 'aria-hidden': 'true' })
@@ -244,10 +244,10 @@ export function whisperScene(ctx: SceneCtx) {
     const lw = Math.round(mobile ? W * 0.74 : Math.min(W * 0.44, 620))
     root.style.setProperty('--lw', `${lw}px`)
     const top = H * (mobile ? 0.5 : 0.44)
-    // the letter in the middle-left third, the lantern in the right third beside it (a phone: letter centred, lantern at its foot)
-    const lcx = mobile ? W * 0.43 : W * 0.4
+    // the letter centered harmoniously on the step, with the lantern resting beside it on the right
+    const lcx = mobile ? W * 0.48 : W * 0.47
     root.style.setProperty('--lcx', `${f1(lcx)}px`)
-    G.home = mobile ? [W * 0.89, H * 0.9] : [W * 0.76, H * 0.75]
+    G.home = mobile ? [W * 0.88, H * 0.88] : [W * 0.75, H * 0.74]
     // the far bank: a strip of dark garden between the sky (≤ 25%) and the step; the mail gate stands on it, at the end of a path
     const hz = mobile ? H * 0.3 : H * 0.24
     const gw = mobile ? 62 : Math.max(80, Math.min(120, W * 0.08))
@@ -298,8 +298,8 @@ export function whisperScene(ctx: SceneCtx) {
       garden.append(pine(W * (mobile ? 0.64 : 0.7), hz + H * 0.05, H * (mobile ? 0.12 : 0.15), 3337, 1),
         mist(W * 0.45, hz + H * 0.06, W * 0.5, H * 0.03),
         ...(mobile ? [] : [s('ellipse', { class: 't33w-toropool', cx: f1(W * 0.56), cy: f1(top - H * 0.035), rx: f1(H * 0.07), ry: f1(H * 0.014) }), toro(W * 0.56, top - H * 0.035, H * 0.13, true)]),
-        s('path', { class: 't33w-fence', d: fence + rails, filter: 'url(#ink-rough)' }),
-        s('path', { class: 't33w-pathst', d: path, filter: 'url(#ink-rough)' }),
+        s('path', { class: 't33w-fence', d: fence + rails }),
+        s('path', { class: 't33w-pathst', d: path }),
         mist(W * 0.5, top - H * 0.005, W * 0.7, H * 0.025))
       night.replaceChildren(garden)
       yield

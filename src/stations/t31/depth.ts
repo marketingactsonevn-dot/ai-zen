@@ -379,7 +379,7 @@ export function depthScene(): SceneDef {
         const jw = sw * 0.3, jh = Math.max(13, sw * 0.05)
         stones = levels.map((y, k) => s('g', { class: 't31d4-stone' },
           s('path', { class: 't31d4-jut-sh', d: blob(a + jw * 0.5, y + jh * 0.25, jw * 0.45, jh * 0.3, seed + 60 + k, 0.15, 10) }),
-          s('path', { class: 't31d4-jut', d: `M${f1(a - 2)} ${f1(y - jh)}L${f1(a + jw)} ${f1(y - jh + 1.5)}Q${f1(a + jw + 3)} ${f1(y - jh / 2)} ${f1(a + jw - 1)} ${f1(y - 1)}L${f1(a - 2)} ${f1(y)}Z`, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+          s('path', { class: 't31d4-jut', d: `M${f1(a - 2)} ${f1(y - jh)}L${f1(a + jw)} ${f1(y - jh + 1.5)}Q${f1(a + jw + 3)} ${f1(y - jh / 2)} ${f1(a + jw - 1)} ${f1(y - 1)}L${f1(a - 2)} ${f1(y)}Z`, fill: 'url(#p2-rock)' }),
           s('path', { class: 't31d4-jut-top', d: stroke([[a, y - jh + 0.8], [a + jw - 2, y - jh + 2]], 1.6, 0.1, 0.2, 0.3) })))
         // the lamp let down on its rope stops above today's water (it never drowns); it lights once the water passes 02/2026
         const lx = a + jw * 0.75, lr = Math.max(5, sw * 0.045), ly = levels[n - 1] - bowAt(G, levels[n - 1]) - lr * 4.2
@@ -453,7 +453,7 @@ export function depthScene(): SceneDef {
           s('path', { class: 't31d4-gravel', d: gravelD, filter: 'url(#ink-wash)' }),
           s('path', { class: 't31d4-gstone', d: gstones }),
           s('path', { class: 't31d4-pebble', d: pebbles }),
-          s('path', { class: 't31d4-boulder', d: boulders, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+          s('path', { class: 't31d4-boulder', d: boulders, fill: 'url(#p2-rock)' }),
           s('path', { class: 'g11-wash t31d4-root', d: roots }),
           s('path', { class: 't31d4-seep', d: seep }),
           )),
@@ -479,7 +479,7 @@ export function depthScene(): SceneDef {
           s('path', { class: 'g11-wash t31d4-cutjoint', d: cutJoint }),
           s('path', { class: 't31d4-cutlit', d: cutLit }),
           s('path', { class: 'g11-wash t31d4-cutline', d: stroke([[a, gy - cop], [a, F]], 1.3, 0.02, 0.1, 0.5) + stroke([[b, gy - cop], [b, F]], 1.3, 0.02, 0.1, 0.5) + stroke([[a - ct, F + ct], [b + ct, F + ct]], 1.6, 0.05, 0.05, 0.5) }),
-          s('path', { class: 't31d4-coping', d: copingTop, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+          s('path', { class: 't31d4-coping', d: copingTop, fill: 'url(#p2-rock)' }),
           s('path', { class: 'g11-wash t31d4-copedge', d: stroke(inner, 1.4, 0.05, 0.05, 0.5) + stroke(outer, 1.6, 0.05, 0.05, 0.5) }),
           s('path', { class: 'g11-wash t31d4-copjoint', d: copingJoints }),
           s('path', { class: 't31d4-copinglit', d: copingLit }),

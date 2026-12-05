@@ -28,18 +28,32 @@ function pigment(i: Ink, outline: string, x: number, y: number, w: number, h: nu
   }
   g.restore()
 }
+const riverStoneOutlines = [
+  'M-50 7C-55-4-42-26-26-32C-13-38 2-45 21-35C33-30 42-21 48-3Q56 12 44 21Q24 35-3 34Q-39 35-50 7Z',
+  'M-50 6Q-48-11-35-18L-19-32Q-8-41 10-36L33-29Q41-24 46-10L51 8Q48 21 34 25L7 33Q-18 36-38 24Q-50 18-50 6Z',
+  'M-49 9Q-52-6-39-18Q-29-24-15-25Q-6-30 3-35Q14-41 27-31Q42-18 48-3Q55 15 41 23Q26 30 3 31Q-25 34-43 23Z',
+]
+
 function stone(i: Ink, x: number, y: number, w: number, h: number, hue = i.c.sage, angle = 0) {
-  const shape = 'M-50 7C-55-4-42-26-26-32C-13-38 2-45 21-35C33-30 42-21 48-3Q56 12 44 21Q24 35-3 34Q-39 35-50 7Z'
+  const variety = Math.floor(grain(x + y * 3) * riverStoneOutlines.length)
+  const shape = riverStoneOutlines[variety]
   i.g.save()
   i.g.translate(x, y)
   i.g.rotate(angle)
   i.g.scale(w / 102, h / 77)
   i.wash(shape, hue, 0.83)
   pigment(i, shape, -53, -42, 109, 79)
-  i.line(shape, i.c.ink, 1.35, 0.72)
+  i.g.clip(new Path2D(shape))
   i.fill('M-48 4C-37 19-16 5 3 7Q31 3 47-7Q57 11 44 22Q22 38-7 33Q-42 34-48 4Z', i.c.ink, 0.22)
   i.line('M-35-16Q-22-29-12-29M-16-10Q-1-18 9-17M10 15Q25 13 31 9', i.c.paper, 1.6, 0.76)
   i.hatch(shape, [-45, 4, 95, 32], i.c.ink, -0.23, 8)
+  if (variety === 1) {
+    i.wash('M-40 11L-22-5L-12-23L1-29L-8-9L-22 5Z', i.c.paper, .29)
+    i.line('M-31 10l11-12 5-2 6-13 7-4m-15 19 7-1', i.c.soft, .95, .78)
+  } else if (variety === 2) {
+    i.line('M-47 6Q-26 2-11-9T20-22M-41 9Q-25 6-12-3', i.c.paper, 1.8, .68)
+  }
+  i.line(shape, i.c.ink, 2.4, 0.74)
   i.g.restore()
 }
 function water(i: Ink, x: number, y: number, w: number, count = 5) {

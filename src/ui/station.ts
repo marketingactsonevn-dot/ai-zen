@@ -7,6 +7,7 @@ import { ALL_STATIONS, L, PARTS, addSources, displayNo, gardensOfPart, stationIn
 import { STATIONS } from '../stations/registry'
 import type { Detail, SceneCtx, SceneDef, StationModule, TextZone } from '../stations/types'
 import { onMotionPreference, prefs } from '../core/prefs'
+import { releasePooledStage } from '../core/stage-pool'
 import { progress } from '../core/progress'
 import { gsap } from '../core/anim'
 import { chime, stopCue } from '../core/sound'
@@ -17,6 +18,7 @@ import { icon } from './icons'
 import { setCrumb, setPart } from './topbar'
 import { prefetchStation, whenIdle } from './prefetch'
 import { watchScene } from './autolow'
+import { mountWorldBackdrop } from './shinhanga-worlds'
 
 const TYPING = 'input, textarea, select, [contenteditable], [role="slider"], [role="listbox"], [role="tab"], [role="radio"], [role="dialog"], dialog'
 /** Part 2 (H7): after this long without a touch, key or wheel in the scene, the frame invites again */
@@ -184,6 +186,7 @@ export async function renderStation(root: HTMLElement, id: number, start: number
     curEl?.remove()
     mounted = cur
     const { el, cleanup } = mountScene(mounted)
+    releasePooledStage()
     curEl = el
     curCleanup = cleanup
     restoreFocus(el)
@@ -221,6 +224,9 @@ export async function renderStation(root: HTMLElement, id: number, start: number
     const el = h('div', { class: p2 && i < mod.scenes.length ? 'scene moon-landscape' : 'scene', 'data-station': id, 'data-scene': i + 1, role: 'group', tabindex: '-1', 'aria-label': scenes[i].label }, art, foot)
     host.append(el)
     const cleanups: (() => void)[] = []
+    if (i < mod.scenes.length) {
+      cleanups.push(mountWorldBackdrop(el, id, i))
+    }
     let active = true
     const promptTimers = new Set<ReturnType<typeof setTimeout>>()
     const gctx = gsap.context(() => {}, el)
@@ -303,7 +309,7 @@ export async function renderStation(root: HTMLElement, id: number, start: number
 
     const ctx: SceneCtx = {
       get reduced() { return prefs.reduced },
-      quality: prefs.quality,
+      get quality() { return prefs.quality },
       art,
       el,
       prompt(text, tone) {

@@ -261,37 +261,39 @@ export function compareScene(ctx: SceneCtx) {
     if (li < 0) return
     const pw = panel.clientWidth
     const ph = panel.clientHeight - (short ? 6 : 12)
-    const items = lanes[li].items
-    const n = items.length
-    const two = items.some((r) => r.lines.length > 1)
     const fs = short ? 11.5 : Math.min(14.7, Math.max(11.8, W * 0.0102))
     const lh = fs * 1.2
-    const nameH = (two ? 2 : 1) * lh + (short ? 6 : 10)
-    const longest = Math.max(...items.map((r) => Math.max(...r.lines.map((l) => l.length))))
-    const nameW = longest * fs * 0.53 + 14
-    // biggest stones that fit; a layout whose names would collide is marked down. Every other column steps down 0.3×.
-    const cap = Math.min(140, ph * 0.24)
-    const cands: { sz: number; cols: number; rows: number }[] = []
-    for (let rows = 1; rows <= n; rows++) {
-      const cols = Math.ceil(n / rows)
-      if (rows > 1 && Math.ceil(n / (rows - 1)) === cols) continue
-      const colW = pw / cols
-      let sz = Math.min((colW - 10) / 1.75, (ph - rows * (nameH + (short ? 10 : 22))) / (rows * 1.4 + (cols > 1 ? 0.3 : 0)), cap)
-      // every other column steps down, so a name may run a little past its own column
-      if (nameW > colW * (cols > 1 ? 1.6 : 1) - 4) sz *= 0.72
-      cands.push({ sz, cols, rows })
+    const cap = Math.min(92, ph * 0.2)
+
+    // Evaluate optimal stone size for a lane; taking the minimum across ALL lanes guarantees uniform stone size across every tab
+    const solveLane = (laneItems: Resolved[]) => {
+      const n = laneItems.length
+      const two = laneItems.some((r) => r.lines.length > 1)
+      const nameH = (two ? 2 : 1) * lh + (short ? 6 : 10)
+      const longest = Math.max(...laneItems.map((r) => Math.max(...r.lines.map((l) => l.length))))
+      const nameW = longest * fs * 0.53 + 14
+      const cands: { sz: number; cols: number; rows: number }[] = []
+      for (let rows = 1; rows <= n; rows++) {
+        const cols = Math.ceil(n / rows)
+        if (rows > 1 && Math.ceil(n / (rows - 1)) === cols) continue
+        const colW = pw / cols
+        let sz = Math.min((colW - 10) / 1.75, (ph - rows * (nameH + (short ? 10 : 22))) / (rows * 1.4 + (cols > 1 ? 0.3 : 0)), cap)
+        if (nameW > colW * (cols > 1 ? 1.6 : 1) - 4) sz *= 0.72
+        cands.push({ sz, cols, rows })
+      }
+      const top = Math.max(...cands.map((c) => c.sz))
+      const misfit = (c: (typeof cands)[number]) => Math.abs(Math.log((c.cols * c.sz * 1.9) / (c.rows * (c.sz * 1.45 + nameH + 22)) / (pw / ph)))
+      return cands.filter((c) => c.sz >= top * 0.95).sort((a, b) => misfit(a) - misfit(b))[0]
     }
-    // near-ties go to the arrangement shaped most like the panel: six stones as 3 + 3, not one thin row
-    const top = Math.max(...cands.map((c) => c.sz))
-    const misfit = (c: (typeof cands)[number]) => Math.abs(Math.log((c.cols * c.sz * 1.9) / (c.rows * (c.sz * 1.45 + nameH + 22)) / (pw / ph)))
-    const best = cands.filter((c) => c.sz >= top * 0.95).sort((a, b) => misfit(a) - misfit(b))[0]
-    size = Math.max(26, Math.floor(best.sz))
-    stonesEl.style.setProperty('--cols', String(best.cols))
+    const uniformSz = Math.min(...lanes.map((ln) => solveLane(ln.items).sz))
+    const curBest = solveLane(lanes[li].items)
+    size = Math.max(26, Math.floor(uniformSz))
+    stonesEl.style.setProperty('--cols', String(curBest.cols))
     stonesEl.style.setProperty('--sz', `${size}px`)
     stonesEl.style.setProperty('--fs', `${fs}px`)
     btns.forEach((b, k) => {
       ;(b.firstElementChild as HTMLElement).style.setProperty('--ls-size', `${size}px`)
-      b.classList.toggle('low', (k % best.cols) % 2 === 1)
+      b.classList.toggle('low', (k % curBest.cols) % 2 === 1)
     })
     drawSand()
     if (sel >= 0) dock(sel)
@@ -397,10 +399,10 @@ export function compareScene(ctx: SceneCtx) {
     const r = rng(5 + li)
     const ex0 = bx0 + rad * 0.9
     const ex1 = bx1 - rad * 0.9
-    const edge = s('g', { filter: 'url(#ink-rough)' },
+    const edge = s('g', null,
       s('path', { class: 'k3', 'fill-opacity': 0.3, d: brush([[ex0, by1 - 0.5], [ex0 + (ex1 - ex0) * 0.4, by1 + 0.6], [ex1, by1 - 0.3]], 1.8, { a: 0.15, b: 0.45, min: 0.15, wob: 0.2 }).d }),
       s('path', { class: 'k3', 'fill-opacity': 0.18, d: brush([[ex1, by0 + 0.5], [ex0 + (ex1 - ex0) * 0.6, by0 - 0.6], [ex0 + (ex1 - ex0) * 0.2, by0 + 0.3]], 1.2, { a: 0.2, b: 0.5, min: 0.15, wob: 0.2 }).d }))
-    const peb = s('g', { filter: 'url(#ink-rough)' })
+    const peb = s('g', null)
     const sizes = Math.max(3, Math.min(7, H * 0.022))
     for (const [cx, cy, dir] of [[bx0 + rad * 0.35, by1 - rad * 0.2, 1], [bx1 - rad * 0.3, by0 + rad * 0.25, -1]] as const)
       for (let i = 0; i < 4; i++) {
@@ -421,7 +423,7 @@ export function compareScene(ctx: SceneCtx) {
         for (const { d } of peaks(r, -W * 0.08, W * 1.08, b, Math.min(room, 160) * h0, Math.min(room, 160) * h1, Math.min(W * 0.16, 240))) rg.append(s('path', { d, class: 'k', 'fill-opacity': op }))
       far.append(rg)
     }
-    far.append(s('g', { filter: 'url(#ink-rough)' }, s('path', { class: 'k3', 'fill-opacity': 0.22, d: brush([[-6, hz + 1], [W * 0.35, hz - 0.6], [W * 0.7, hz + 0.8], [W + 6, hz]], 1.4, { a: 0.1, b: 0.1, min: 0.3, wob: 0.1 }).d })))
+    far.append(s('g', null, s('path', { class: 'k3', 'fill-opacity': 0.22, d: brush([[-6, hz + 1], [W * 0.35, hz - 0.6], [W * 0.7, hz + 0.8], [W + 6, hz]], 1.4, { a: 0.1, b: 0.1, min: 0.3, wob: 0.1 }).d })))
     const moss = s('g', { filter: 'url(#ink-wash)' })
     for (const [cx, cy, dir] of [[bx0 + rad * 0.5, by1 - rad * 0.25, 1], [bx1 - rad * 0.45, by0 + rad * 0.3, -1]] as const) {
       const mw = sizes * 9

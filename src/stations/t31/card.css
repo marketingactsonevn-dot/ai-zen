@@ -36,7 +36,7 @@
 /* the stele */
 .t31c2-stage { perspective: 1000px; perspective-origin: 30% 20%; }
 .t31c2-stele { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-24deg) rotateX(3deg); transform-origin: 50% 100%; }
-.t31c2-face { position: absolute; inset: 0; transform-style: preserve-3d; }
+.t31c2-face { position: absolute; inset: 0; }
 .t31c2-stone, .t31c2-paper { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .t31c2-paper { touch-action: none; cursor: crosshair; }
 .t31c2-inking .t31c2-paper { cursor: none; }
@@ -169,13 +169,14 @@
   margin: calc(var(--pad, 72px) / -2) 0 0 calc(var(--pad, 72px) / -2);
   cursor: grab;
   touch-action: none;
-  transition: transform 0.5s var(--ease);
+  will-change: transform;
+  transition: transform 0.42s var(--ease);
   z-index: 3;
 }
-.t31c2-padart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(3px 4px 3px color-mix(in srgb, var(--umbra) 55%, transparent)); }
+.t31c2-padart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(3px 4px 3px color-mix(in srgb, var(--umbra) 55%, transparent)); transition: transform 0.14s ease-out; }
 .t31c2-pad > .p2g-dot { position: absolute; left: 50%; top: 38%; }
 .t31c2-inking .t31c2-pad { transition: none; pointer-events: none; cursor: none; }
-.t31c2-inking .t31c2-padart { filter: drop-shadow(8px 12px 6px color-mix(in srgb, var(--umbra) 45%, transparent)); }
+.t31c2-inking .t31c2-padart { transform: scale(0.95, 0.92); }
 .t31c2-pad-body { fill: color-mix(in srgb, var(--card) 70%, var(--step-mid)); }
 .t31c2-pad-shade { fill: color-mix(in srgb, var(--wash) 30%, transparent); }
 .t31c2-pad-tuft { fill: color-mix(in srgb, var(--card) 55%, var(--step-mid)); stroke: color-mix(in srgb, var(--wash) 50%, transparent); stroke-width: 0.8; }
@@ -221,10 +222,6 @@
 @media (prefers-reduced-motion: reduce) { .t31c2-tick.next { animation: none; } .t31c2-mark { transition: none; } }
 /* the painting melts into the paper at the frame's sides and foot: no hard edge where the ground stops */
 .t31c2-back, .t31c2-fore {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(#000 88%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(#000 88%, transparent);
-  mask-composite: intersect;
 }
 .t31c2-sheen { opacity: 0.18; }
 :root[data-theme='light'] .t31c2-sheen { opacity: 0.4; }

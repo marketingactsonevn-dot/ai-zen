@@ -91,7 +91,7 @@ export function tangleScene(ctx: SceneCtx) {
 
     // ── before: fifteen hand-made cables, each with its own connector, knotted in the middle ──
     const rr = rng(31)
-    tangleG = s('g', { class: 't16t-tangle', filter: 'url(#ink-rough)' })
+    tangleG = s('g', { class: 't16t-tangle' })
     const knot: Pt = wide ? [W * 0.5, H * 0.5] : [W * 0.5, H * 0.6]
     const spread: Pt = wide ? [W * 0.12, H * 0.2] : [W * 0.25, H * 0.09]
     const tones = ['k', 'k2', 'k3']
@@ -129,7 +129,7 @@ export function tangleScene(ctx: SceneCtx) {
     // tall screens: cables leave from top and bottom, so the stone carries its own name
     if (!wide) mcpG.append(s('text', { class: 't16k-carve', x: f1(mc[0]), y: f1(mc[1] - mw * 0.13), 'font-size': f1(mw * 0.17), 'text-anchor': 'middle' }, T.mcp))
     const np = new Pen(true, ctx.quality === 'low' ? 'root' : 'full')
-    const plugs = s('g', { class: 't16t-plugs', filter: 'url(#ink-rough)' })
+    const plugs = s('g', { class: 't16t-plugs' })
     const curve = (a: Pt, b: Pt): Pt[] => {
       const d: Pt = [b[0] - a[0], b[1] - a[1]]
       return wide

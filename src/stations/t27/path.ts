@@ -70,7 +70,7 @@ function house(g: Geo): SVGElement[] {
   }
   return [
     s('ellipse', { class: 't27p-warm', cx: f1(x), cy: f1(y + hh * 0.06), rx: f1(w * 1.1), ry: f1(hh * 0.35), fill: 'url(#p2-lamp)' }),
-    s('path', { class: 't27p-wall', d: `M${f1(x - w * 0.46)} ${f1(y - wall)}h${f1(w * 0.92)}v${f1(wall)}h${f1(-w * 0.92)}Z`, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27p-wall', d: `M${f1(x - w * 0.46)} ${f1(y - wall)}h${f1(w * 0.92)}v${f1(wall)}h${f1(-w * 0.92)}Z` }),
     s('path', { class: 't27p-shoji', d: `M${f1(dx0)} ${f1(dy0)}h${f1(dw)}v${f1(dh)}h${f1(-dw)}Z` }),
     s('path', { class: 't27p-people', d: people, filter: 'url(#ink-wash)' }),
     s('path', { class: 't27p-lattice', d: lattice }),
@@ -80,9 +80,9 @@ function house(g: Geo): SVGElement[] {
     s('g', { class: 't27p-door', style: `--open:${f1(-dw * 0.26)}px` },
       s('path', { class: 't27p-shoji t27p-shoji-door', d: `M${f1(dx0 + dw * 0.37)} ${f1(dy0)}h${f1(dw * 0.26)}v${f1(dh)}h${f1(-dw * 0.26)}Z` }),
       s('path', { class: 't27p-lattice', d: Array.from({ length: 3 }, (_, k) => `M${f1(dx0 + dw * (0.37 + 0.065 * (k + 1)))} ${f1(dy0)}v${f1(dh)}`).join('') + Array.from({ length: 3 }, (_, k) => `M${f1(dx0 + dw * 0.37)} ${f1(dy0 + (dh * (k + 1)) / 4)}h${f1(dw * 0.26)}`).join('') })),
-    s('path', { class: 't27p-roof', d: roof, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27p-roof', d: roof }),
     s('path', { class: 't27p-tiles', d: tiles }),
-    s('path', { class: 't27p-ink', d: stroke([[x - w * 0.64, eave + hh * 0.06], [x - w * 0.4, eave - 1], [x, eave - 2], [x + w * 0.4, eave - 1], [x + w * 0.64, eave + hh * 0.06]], 2.4, 0.05, 0.05, 0.4) + stroke([[x - w * 0.55, y + 1], [x + w * 0.55, y + 2]], 3, 0.05, 0.05, 0.5), filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27p-ink', d: stroke([[x - w * 0.64, eave + hh * 0.06], [x - w * 0.4, eave - 1], [x, eave - 2], [x + w * 0.4, eave - 1], [x + w * 0.64, eave + hh * 0.06]], 2.4, 0.05, 0.05, 0.4) + stroke([[x - w * 0.55, y + 1], [x + w * 0.55, y + 2]], 3, 0.05, 0.05, 0.5) }),
   ]
 }
 
@@ -210,7 +210,7 @@ function deck(g: Geo): SVGElement[] {
     s('path', { class: 't27p-boards', d: gaps }),
     s('path', { class: 't27p-joints', d: joints }),
     s('path', { class: 't27p-grain', d: grain }),
-    s('path', { class: 't27p-wood', d: `M0 ${f1(sill)}H${f1(w)}v${f1(post * 0.7)}H0Z`, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27p-wood', d: `M0 ${f1(sill)}H${f1(w)}v${f1(post * 0.7)}H0Z` }),
     s('path', { class: 't27p-woodhi', d: stroke([[0, sill + 1.5], [w, sill + 1.5]], 1.4, 0.1, 0.1, 0.2) }),
     // phone: the laptop, shut, left lying on the near boards; it appears as the person leaves the screen (--p)
     ...(g.land ? [] : laptop(w * 0.3, H * 0.955, w * 0.36)),
@@ -281,7 +281,7 @@ function hut(g: Geo): SVGElement[] {
     s('path', { class: 't27p-bezel', d: `M${f1(sx - sw / 2 - 3)} ${f1(sy - sh / 2 - 3)}h${f1(sw + 6)}v${f1(sh + 6)}h${f1(-sw - 6)}Z` + `M${f1(sx - sw * 0.06)} ${f1(sy + sh / 2 + 3)}h${f1(sw * 0.12)}l${f1(sw * 0.05)} ${f1(ph * 0.12)}h${f1(-sw * 0.22)}Z` }),
     s('path', { class: 't27p-screen', d: `M${f1(sx - sw / 2)} ${f1(sy - sh / 2)}h${f1(sw)}v${f1(sh)}h${f1(-sw)}Z`, fill: 'url(#t27p-scr)' }),
     s('path', { class: 't27p-scrtext', d: lines }),
-    s('path', { class: 't27p-person', d: body + arm + neck, fill: 'url(#t27p-back)', filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27p-person', d: body + arm + neck, fill: 'url(#t27p-back)' }),
     s('path', { class: 't27p-person-lit', d: body + arm + neck, fill: 'url(#t27p-lit)' }),
     s('path', { class: 't27p-blade', d: blades, filter: 'url(#ink-wash)' }),
     s('path', { class: 't27p-fold', d: folds }),
@@ -290,7 +290,7 @@ function hut(g: Geo): SVGElement[] {
     s('path', { class: 't27p-hair', d: hair, filter: 'url(#ink-wash)' }),
     s('path', { class: 't27p-rimblue', d: rim }),
     // the post and lintel, rimmed cold by the screen on their inner edges
-    s('path', { class: 't27p-wood', d: `M${f1(door - post)} 0h${f1(post)}V${f1(sill)}h${f1(-post)}Z` + `M0 ${f1(lintel - post * 0.9)}H${f1(w)}v${f1(post * 0.9)}H0Z`, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27p-wood', d: `M${f1(door - post)} 0h${f1(post)}V${f1(sill)}h${f1(-post)}Z` + `M0 ${f1(lintel - post * 0.9)}H${f1(w)}v${f1(post * 0.9)}H0Z` }),
     s('path', { class: 't27p-rimblue', d: stroke([[door - post - 1, lintel], [door - post - 1, sill]], 2.2, 0.1, 0.4, 0.1) + stroke([[0, lintel + 1], [door - post, lintel + 1]], 1.8, 0.05, 0.4, 0.1) }),
     s('path', { class: 't27p-woodhi', d: stroke([[door - 1.5, lintel + 4], [door - 1.5, sill]], 1.4, 0.1, 0.1, 0.2) }),
   ]
@@ -338,8 +338,8 @@ function slab(i: number, { w, h: hh, seed }: { w: number; h: number; seed: numbe
   return s('g', { class: 't27p-slab' },
     s('defs', null, s('clipPath', { id: clip }, s('path', { d: face }))),
     s('ellipse', { class: 't27p-slab-sh', cx: f1(w * 0.46), cy: f1(hh * 0.86 + th), rx: f1(w * 0.5), ry: f1(hh * 0.14) }),
-    edge ? s('path', { class: 't27p-slab-edge', d: edge, filter: 'url(#ink-rough)' }) : null,
-    s('path', { class: 't27p-slab-mid', d: face, filter: 'url(#ink-rough)' }),
+    edge ? s('path', { class: 't27p-slab-edge', d: edge }) : null,
+    s('path', { class: 't27p-slab-mid', d: face }),
     s('g', { 'clip-path': `url(#${clip})` },
       s('path', { class: 't27p-slab-lit', d: lit, filter: 'url(#ink-wash)' }),
       s('path', { class: 't27p-slab-lo', d: shade, filter: 'url(#ink-wash)' }),

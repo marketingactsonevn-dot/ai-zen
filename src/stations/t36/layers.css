@@ -30,8 +30,6 @@
   pointer-events: none;
 }
 .t36g-far {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 /* the near layer: big, soft, a little dark — out of focus in front of the lens */
 .t36g-nearg {
@@ -81,27 +79,6 @@
 }
 
 /* ── the painted basin (2D, from the projection) ── */
-.t36g-gs0 {
-  stop-color: color-mix(in srgb, var(--paper-2) 70%, var(--card));
-  stop-opacity: 1;
-}
-.t36g-gs1 {
-  stop-color: var(--paper-2);
-  stop-opacity: 0.7;
-}
-.t36g-gs2 {
-  stop-color: var(--paper-2);
-  stop-opacity: 0;
-}
-:root[data-theme='dark'] .t36g-gs0 {
-  stop-color: color-mix(in srgb, var(--rock-lo) 60%, var(--paper));
-}
-:root[data-theme='dark'] .t36g-gs1 {
-  stop-color: color-mix(in srgb, var(--rock-lo) 45%, var(--paper));
-}
-:root[data-theme='dark'] .t36g-gs2 {
-  stop-color: var(--paper);
-}
 .t36g-rake {
   fill: none;
   stroke: var(--rake);
@@ -198,7 +175,7 @@
   overflow: hidden;
   transform: translateZ(var(--rh));
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .9 0 0 0 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 70px,
+    var(--grain-ink) 0 0 / 70px,
     radial-gradient(circle at 26% 74%, color-mix(in srgb, var(--moss-b) 70%, transparent), transparent 18%),
     radial-gradient(circle at 80% 26%, color-mix(in srgb, var(--moss-b) 50%, transparent), transparent 12%),
     radial-gradient(circle at 12% 40%, color-mix(in srgb, var(--moss-b) 45%, transparent), transparent 9%),
@@ -208,7 +185,7 @@
 }
 :root[data-theme='light'] .t36g-rim {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .9 0 0 0 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 70px,
+    var(--grain-ink) 0 0 / 70px,
     radial-gradient(circle at 26% 74%, color-mix(in srgb, var(--moss-b) 70%, transparent), transparent 18%),
     radial-gradient(circle at 80% 26%, color-mix(in srgb, var(--moss-b) 50%, transparent), transparent 12%),
     radial-gradient(circle at 12% 40%, color-mix(in srgb, var(--moss-b) 45%, transparent), transparent 9%),
@@ -242,19 +219,6 @@
 :root[data-theme='dark'] .t36g-rimtext {
   fill: color-mix(in srgb, var(--umbra) 70%, var(--rock-lo));
   opacity: 0.9;
-}
-.t36g-hudtext {
-  font: 600 4.4px/1 var(--serif);
-  fill: color-mix(in srgb, var(--stone-text) 85%, var(--umbra));
-  letter-spacing: 0.03em;
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-:root[data-theme='dark'] .t36g-hudtext {
-  fill: var(--umbra);
-}
-.t36g.is-play .t36g-hudtext {
-  opacity: 0.92;
 }
 .t36g.is-play .t36g-rimtext {
   opacity: 0.25;
@@ -315,7 +279,6 @@
   inset: 8%;
   /* lying in the pile on the flat stone (layout sets --sx/--sy/--sz/--sc), each a little turned */
   transform: translate3d(var(--sx, 0px), var(--sy, 0px), var(--sz, 0px)) scale(var(--sc, 0.42)) rotate(var(--tw, 0deg));
-  transform-style: preserve-3d;
   transition: transform 1.1s cubic-bezier(0.5, 0, 0.25, 1);
   pointer-events: none;
 }
@@ -343,7 +306,7 @@
     linear-gradient(176deg, color-mix(in srgb, var(--moon) 75%, transparent) 0 1.4%, transparent 4%),
     linear-gradient(100deg, color-mix(in srgb, var(--umbra) 16%, transparent), transparent 18%, transparent 80%, color-mix(in srgb, var(--umbra) 22%, transparent)),
     linear-gradient(180deg, transparent 70%, color-mix(in srgb, var(--umbra) 18%, transparent)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .92 0 0 0 0 .82 .55 0 0 0 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-moon),
     color-mix(in srgb, color-mix(in srgb, var(--moon) 55%, var(--rock-mid)) 42%, transparent);
 }
 :root[data-theme='light'] .t36g-paper {
@@ -354,7 +317,7 @@
     linear-gradient(176deg, color-mix(in srgb, #fff 80%, transparent) 0 1.4%, transparent 4%),
     linear-gradient(100deg, color-mix(in srgb, var(--umbra) 10%, transparent), transparent 18%, transparent 80%, color-mix(in srgb, var(--umbra) 14%, transparent)),
     linear-gradient(180deg, transparent 70%, color-mix(in srgb, var(--umbra) 12%, transparent)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 .45 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     color-mix(in srgb, color-mix(in srgb, var(--card) 70%, var(--lantern)) 58%, transparent);
 }
 .t36g-art {
@@ -374,8 +337,7 @@
 .t36g-sheet.down > .t36g-art {
   opacity: 1;
 }
-.t36g-sheet.down .t36g-paper,
-.t36g-sheet.down .t36g-tab {
+.t36g-sheet.down .t36g-paper {
   opacity: 0;
   pointer-events: none;
 }
@@ -471,8 +433,8 @@
   transition: opacity 0.5s;
 }
 :root[data-theme='dark'] .t36g-count {
-  color: color-mix(in srgb, var(--umbra) 85%, var(--rock-lo));
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--moon) 30%, transparent);
+  color: color-mix(in srgb, var(--moon) 74%, var(--rock-hi));
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.82);
 }
 .t36g.is-play .t36g-count,
 .t36g-count.full {
@@ -570,11 +532,6 @@
 .t36g-seal {
   fill: var(--vermilion);
 }
-.t36g-fly {
-  fill: var(--firefly);
-  stroke: color-mix(in srgb, var(--lantern) 60%, transparent);
-  stroke-width: 0.6;
-}
 .t36g-art .t36-koi-body {
   fill: var(--card);
   stroke: color-mix(in srgb, var(--wash) 45%, transparent);
@@ -600,12 +557,6 @@
 }
 .t36g.on-3 .t36g-shard {
   animation: t36g-fall 4.5s ease-in infinite;
-}
-.t36g.on-6 .t36g-fly {
-  animation: t36g-blink 2.6s ease-in-out infinite alternate;
-}
-.t36g.on-6 .t36g-fly:nth-child(2n) {
-  animation-delay: -1.3s;
 }
 .t36g.idle *,
 .t36g.calm * {
@@ -635,14 +586,6 @@
   100% {
     transform: translateY(4px);
     opacity: 0.9;
-  }
-}
-@keyframes t36g-blink {
-  from {
-    opacity: 0.25;
-  }
-  to {
-    opacity: 1;
   }
 }
 
@@ -689,7 +632,7 @@
   color: var(--ink);
   cursor: pointer;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .25 .35 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     linear-gradient(180deg, color-mix(in srgb, var(--lantern) 24%, var(--card)), var(--card));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
   filter: drop-shadow(3px 6px 6px color-mix(in srgb, var(--umbra) 45%, transparent));
@@ -869,7 +812,9 @@
   }
 }
 :root[data-theme='light'] .t36g-label {
-  color: var(--ink-2);
+  color: var(--ink);
+  font-weight: 600;
+  text-shadow: 0 0 8px var(--paper), 0 0 4px var(--paper), 0 0 2px #fff;
 }
 /* the flat stone at the shore that the pile rests on */
 .t36g-slabside {
@@ -889,9 +834,3 @@
 :root[data-theme='dark'] .t36g-slabrim {
   stroke: color-mix(in srgb, var(--moon) 35%, transparent);
 }
-/* A completed game's reusable prompts open in a bounded reading panel. */
-.t36g-end:has(.p2k-fold.open) { z-index: 30; top: auto !important; left: 50% !important; bottom: 20px; width: min(600px, calc(100% - 32px)) !important; max-height: calc(100% - 40px); transform: translateX(-50%); align-content: start; padding: 4px; overflow-y: auto; overscroll-behavior: contain; background: transparent; border: 0; }
-.t36g-end:has(.p2k-fold.open) .t36g-endrow { display: block; width: min(640px, 100%); }
-.t36g-end:has(.p2k-fold.open) .t36g-endrow > .t36g-start { display: none; }
-.t36g-end:has(.p2k-fold.open) .p2k-fold { max-height: none; }
-.t36g-end:has(.p2k-fold.open) .t36g-endmsg { white-space: normal; }

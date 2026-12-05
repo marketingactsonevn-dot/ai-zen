@@ -25,8 +25,6 @@
 }
 /* the kit's diorama fades its foot early: here it fades only in the bleed under the frame */
 .t37g .p2d {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 77%, transparent 97%);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 77%, transparent 97%);
 }
 .t37g .p2d-floor-art {
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 42%), linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
@@ -40,9 +38,7 @@
   pointer-events: none;
   opacity: 0;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 62%, transparent 80%), linear-gradient(to right, transparent, #000 6%, #000 96%, transparent);
-  -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 62%, transparent 80%), linear-gradient(to right, transparent, #000 6%, #000 96%, transparent);
-  mask-composite: intersect;
   transition: opacity 1.2s ease;
 }
 .t37g-skyart {
@@ -111,27 +107,41 @@ html[data-quality='low'] .t37g-rays {
 }
 .t37g-caption {
   position: absolute;
-  right: clamp(8px, 2.5%, 36px);
-  top: 20%;
-  width: min(27rem, 36%);
+  z-index: 22;
+  right: clamp(12px, 2.5%, 36px);
+  top: 16%;
+  width: min(26rem, 35%);
+  padding: 12px 15px 13px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px -12px var(--umbra);
   animation: p2-rise 0.6s ease-out both;
 }
 .t37g-caption::before {
-  content: '';
-  position: absolute;
-  inset: -28% -18%;
-  z-index: -1;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 78%, transparent), color-mix(in srgb, var(--paper) 40%, transparent) 60%, transparent);
-  pointer-events: none;
+  display: none;
 }
 .scene-insight .t37g-caption {
   position: static;
   width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
   margin: 0 0 0.7em;
   animation: none;
 }
-.scene-insight .t37g-caption::before {
-  display: none;
+.t37g-art .scene-insight {
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 91%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px -12px var(--umbra);
 }
 /* the insight's corner on a wide frame: the clear sky at the bough's end, under its twigs */
 .t37g-art .scene-zone[data-z='tr'] {
@@ -173,9 +183,7 @@ html[data-quality='low'] .t37g-rays {
   pointer-events: none;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
   -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 90%), linear-gradient(to right, transparent, #000 10%);
-  -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, #000 68%, transparent 90%), linear-gradient(to right, transparent, #000 10%);
-  mask-composite: intersect;
 }
 .t37g-fore,
 .t37g-bough,
@@ -202,9 +210,7 @@ html[data-quality='low'] .t37g-rays {
   pointer-events: none;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.8s ease;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 5%), linear-gradient(to bottom, transparent, #000 4%);
-  -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 5%), linear-gradient(to bottom, transparent, #000 4%);
-  mask-composite: intersect;
 }
 .t37g-bough {
   height: 44%;
@@ -375,7 +381,7 @@ html[data-quality='low'] .t37g-ema-board {
   display: block;
   padding: 32px 15px 14px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.26' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.14 0 0 0 0 0.05 1.7 0 0 0 -0.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    var(--grain-wood-h),
     linear-gradient(to bottom, color-mix(in srgb, var(--wood-dk) 30%, transparent) 0 26px, transparent 26px),
     radial-gradient(ellipse 80% 60% at 70% 30%, color-mix(in srgb, var(--lantern) 26%, transparent), transparent 70%),
     linear-gradient(168deg, var(--wood), var(--wood-2));
@@ -834,6 +840,7 @@ html[data-quality='low'] .t37g-ema-knot {
 }
 .t37g[data-state] .t37g-p-dry {
   pointer-events: auto;
+  cursor: pointer;
 }
 .t37g[data-state] .t37g-p-dry > svg {
   opacity: 1;
@@ -874,15 +881,22 @@ html[data-quality='low'] .t37g-ema-knot {
   transition-duration: 0.2s;
 }
 
-/* the dry branch is the way back */
+/* the dry branch is the way back: elevated above stage & overlays so clicking always works */
 .t37g-retry {
   position: absolute;
+  z-index: 28;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 12px;
-  background: none;
+  border-radius: 14px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--lantern) 20%, transparent), transparent 76%);
   cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+.t37g-retry:hover {
+  transform: translateY(-2px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--vermilion) 26%, transparent), transparent 78%);
 }
 .t37g-retry:focus-visible {
   outline: 2px solid var(--vermilion);
@@ -946,48 +960,63 @@ html[data-quality='low'] .t37g-bokeh {
   display: none;
 }
 
-/* who the paper gardener is: one line low on the left, under the bough (audit 37-1) */
+/* who the paper gardener is: clean frosted card tucked into open sand clear of maple & gardener */
 .t37g-legend {
   position: absolute;
-  left: 3%;
-  bottom: 3%;
-  width: min(24rem, 40%);
+  z-index: 16;
+  left: auto;
+  right: 2.5%;
+  bottom: 3.5%;
+  width: min(21rem, 30%);
   margin: 0;
-  font: 400 italic clamp(0.95rem, 1.3vw, 1.05rem) / 1.42 var(--serif);
+  padding: 8px 12px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px -10px var(--umbra);
+  font: 400 italic clamp(0.86rem, 1.12vw, 0.96rem) / 1.42 var(--serif);
   color: var(--ink);
-  text-shadow: 0 0 8px var(--paper), 0 0 14px var(--paper);
   pointer-events: none;
 }
 .t37g.given .t37g-legend,
 .t37g[data-state] .t37g-legend,
 .t37g.told .t37g-legend {
   opacity: 0;
-  transition: opacity 0.6s;
+  transition: opacity 0.5s;
 }
 .t37g.tall .t37g-legend {
-  /* a tall frame: on the near sand under the paper gardener (the maple's crown fills the top corner) */
+  /* tall frame: clean top banner above the scene, zero overlap with gardener or prompt */
   width: auto;
-  right: 4%;
-  left: 4%;
-  bottom: 4px;
+  left: 3.5%;
+  right: 3.5%;
+  top: 2%;
+  bottom: auto;
+  font-size: 0.82rem;
 }
-/* the dry branch says what it does (a tall frame: beside it, the foot below is the insight's) */
+/* the dry branch says what it does on a tactile frosted pill */
 .t37g.tall .t37g-retry-label {
-  left: 100%;
-  top: 30%;
-  translate: 2px 0;
+  left: 50%;
+  top: 100%;
+  translate: -50% 4px;
 }
 .t37g-retry-label {
   position: absolute;
   left: 50%;
   top: 100%;
-  translate: -50% 2px;
+  translate: -50% 4px;
   white-space: nowrap;
-  font: 500 0.82rem/1.2 var(--serif);
+  padding: 4px 11px 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--vermilion) 55%, var(--line));
+  box-shadow: 0 6px 14px -6px var(--umbra);
+  font: 600 0.82rem/1.2 var(--serif);
   color: var(--ink);
-  text-shadow: 0 0 6px var(--paper), 0 0 10px var(--paper);
   pointer-events: none;
 }
-/* The checklist must remain readable above the garden and within the illustration frame. */
-.t37g .t37g-kept:has(.p2k-fold.open) { z-index: 30; inset: auto 4% 20px auto; width: min(580px, 92%); max-height: calc(100% - 40px); padding: 4px; background: transparent; border: 0; overflow-y: auto; overscroll-behavior: contain; animation: none; }
-.t37g .t37g-kept:has(.p2k-fold.open) .p2k-fold { max-width: 640px; max-height: none; margin-inline: auto; }
+.t37g-retry:hover .t37g-retry-label {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}

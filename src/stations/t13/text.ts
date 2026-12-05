@@ -84,7 +84,7 @@ function buildArt(k: Kit): ArtApi {
     s('path', { class: 'carve', d: blob(ix - 15, iy - 0.5, 11, 6, 2, 0.1, 14) }),
     s('path', { class: 'inkwell', d: blob(ix - 15, iy, 8.5, 4.4, 2, 0.1, 12) }),
     s('path', { class: 'sheen', d: stroke([[ix - 20, iy - 1.5], [ix - 15, iy - 3], [ix - 10, iy - 2]], 1.2, { head: 0.2, tail: 0.6 }) }),
-    s('path', { class: 'rim', d: top, filter: 'url(#ink-rough)' }),
+    s('path', { class: 'rim', d: top }),
     // the ceramic rest (three low peaks) and the brush lying on it
     s('path', { class: 'pot-under', d: blob(338, 314, 13, 2.2, 5, 0.1), filter: 'url(#ink-wash)' }),
     s('path', { class: 'rest', d: 'M326 314 Q328 306 331 308 Q334.5 300 338 304.5 Q341.5 300 345 308 Q348 306 350 314Z' }),

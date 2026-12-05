@@ -323,7 +323,6 @@
   stroke: var(--vermilion);
   stroke-width: 2.4;
   stroke-linejoin: round;
-  filter: url(#ink-rough);
 }
 .t5-note-text {
   position: relative;
@@ -521,7 +520,6 @@
   width: 34px;
   height: 34px;
   fill: var(--vermilion);
-  filter: url(#ink-rough);
   rotate: 6deg;
 }
 .t5-seal-mark {
@@ -542,7 +540,6 @@
 }
 .t5-slash-ink {
   fill: var(--vermilion);
-  filter: url(#ink-rough);
 }
 .t5-alts {
   flex: none;
@@ -677,7 +674,6 @@
 .t5-sp-thread {
   fill: var(--vermilion);
   fill-opacity: 0.85;
-  filter: url(#ink-rough);
 }
 .t5-sp-labels {
   position: absolute;
@@ -914,7 +910,6 @@
   fill: var(--ink-2);
 }
 .t5-att-web {
-  filter: url(#ink-rough);
   transition: opacity 0.6s;
 }
 .t5-att.has-sel .t5-att-web {
@@ -922,7 +917,6 @@
 }
 .t5-att-thread {
   fill: var(--vermilion);
-  filter: url(#ink-rough);
 }
 .t5-att-bleed {
   fill: var(--vermilion);
@@ -1135,14 +1129,20 @@
   white-space: nowrap;
 }
 .t5-cw {
-  font: 400 clamp(0.88rem, 1.5vw, 1.06rem) / 1.1 var(--serif);
+  font: 450 clamp(0.88rem, 1.5vw, 1.06rem) / 1.1 var(--serif);
   color: var(--ink-2);
   transition: color 0.4s;
+}
+:root[data-theme='dark'] .t5-cw {
+  color: var(--ink);
 }
 .t5-pct {
   font: 500 0.72rem/1 var(--sans);
   color: var(--ink-3);
   transition: color 0.4s;
+}
+:root[data-theme='dark'] .t5-pct {
+  color: var(--ink-2);
 }
 .t5-cand.is-top .t5-cw {
   color: var(--ink);
@@ -1368,13 +1368,18 @@
 :root[data-theme='dark'] .t5-w-bead {
   filter: drop-shadow(0 0 5px var(--vermilion));
 }
-.t5-w-center {
+.t5-w-center-wrap {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.t5-w-center {
+  display: inline-block;
   font: 400 clamp(1rem, 12cqh, 2.3rem) / 1 var(--serif);
   color: var(--vermilion);
+  text-align: center;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -1433,7 +1438,6 @@
   overflow: visible;
   fill: var(--vermilion);
   pointer-events: none;
-  filter: url(#ink-rough);
 }
 .t5-w-cursor {
   display: inline-block;
@@ -1609,7 +1613,6 @@
 }
 .t5-br-tuft {
   fill: var(--ink);
-  filter: url(#ink-rough);
 }
 @container (max-width: 520px) {
   .t5-brush {

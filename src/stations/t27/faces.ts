@@ -15,7 +15,7 @@ type V = { x: number; y: number }
  * Where you must stand to see each face (eye offset, -1…1 across and down the frame), in K.things order:
  * the moss rock (lean left and low), the moon behind its cloud (look up), the stone lantern (lean right).
  */
-const SWEET: Pt[] = [[-0.8, -0.8], [0.2, -0.9], [0.75, 0.45]]
+const SWEET: Pt[] = [[-0.62, -0.58], [0.16, -0.68], [0.62, 0.32]]
 
 /** A layer slides by -E × amp: near layers far, the sky a little the other way — an orbit round mid-garden. */
 const shift = (a: number, e: Pt | V): Pt => {
@@ -58,12 +58,12 @@ function faces(g: Geo) {
   const lu = g.lh / 10
   const lF: Pt = [g.lamp[0], wl[1]]
   return [
-    { eyes: [[rF[0] - rf * 0.62, rF[1] - rf * 0.3], [rF[0] + rf * 0.6, rF[1] - rf * 0.36]] as Pt[], er: [rf * 0.2, rf * 0.3] as Pt,
-      mouth: [[rF[0] - rf * 0.72, rF[1] + rf * 0.56], [rF[0] - rf * 0.05, rF[1] + rf * 0.7], [rF[0] + rf * 0.76, rF[1] + rf * 0.5]] as Pt[], mw: rf * 0.12, c: rF, f: rf },
-    { eyes: [[mF[0] - mf * 0.62, mF[1] - mf * 0.34], [mF[0] + mf * 0.6, mF[1] - mf * 0.42]] as Pt[], er: [mf * 0.34, mf * 0.26] as Pt,
-      mouth: [[mF[0] - mf * 1.05, mF[1] + mf * 0.62], [mF[0] + mf * 0.1, mF[1] + mf * 0.82], [mF[0] + mf * 1.0, mF[1] + mf * 0.5]] as Pt[], mw: mf * 0.16, c: mF, f: mf },
-    { eyes: [wl, wr], er: [wr0, wr0 * 1.05] as Pt,
-      mouth: [[lF[0] - lu * 0.62, lF[1] + lu * 0.74], [lF[0] - lu * 0.05, lF[1] + lu * 0.88], [lF[0] + lu * 0.62, lF[1] + lu * 0.7]] as Pt[], mw: lu * 0.13, c: lF, f: lu * 0.5 },
+    { eyes: [[rF[0] - rf * 0.62, rF[1] - rf * 0.3], [rF[0] + rf * 0.6, rF[1] - rf * 0.36]] as Pt[], er: [rf * 0.27, rf * 0.34] as Pt,
+      mouth: [[rF[0] - rf * 0.78, rF[1] + rf * 0.52], [rF[0] - rf * 0.04, rF[1] + rf * 0.76], [rF[0] + rf * 0.8, rF[1] + rf * 0.48]] as Pt[], mw: rf * 0.16, c: rF, f: rf },
+    { eyes: [[mF[0] - mf * 0.62, mF[1] - mf * 0.32], [mF[0] + mf * 0.6, mF[1] - mf * 0.38]] as Pt[], er: [mf * 0.38, mf * 0.3] as Pt,
+      mouth: [[mF[0] - mf * 1.05, mF[1] + mf * 0.56], [mF[0] + mf * 0.06, mF[1] + mf * 0.86], [mF[0] + mf * 1.02, mF[1] + mf * 0.48]] as Pt[], mw: mf * 0.21, c: mF, f: mf },
+    { eyes: [wl, wr], er: [wr0 * 1.12, wr0 * 1.16] as Pt,
+      mouth: [[lF[0] - lu * 0.66, lF[1] + lu * 0.68], [lF[0] - lu * 0.04, lF[1] + lu * 0.92], [lF[0] + lu * 0.66, lF[1] + lu * 0.64]] as Pt[], mw: lu * 0.18, c: lF, f: lu * 0.54 },
   ]
 }
 
@@ -219,12 +219,12 @@ export function facesScene(ctx: SceneCtx) {
     eye.style.transform = `translate3d(${f1(((cur.x + 1.15) / 2.3) * g.W)}px,${f1(((cur.y + 1.15) / 2.3) * g.Hr)}px,0)`
   }
   const loop = createLoop(root, (_t, dt) => {
-    const f = dt > 0 ? 1 - Math.exp(-dt * 5.5) : 1
+    const f = dt > 0 ? 1 - Math.exp(-dt * 9.5) : 1
     cur.x += (tgt.x - cur.x) * f
     cur.y += (tgt.y - cur.y) * f
     write()
     check()
-    return Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > 0.0015
+    return Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > 0.0004
   })
   ctx.onCleanup(() => loop.dispose())
   const set = (x: number, y: number) => {
@@ -237,14 +237,14 @@ export function facesScene(ctx: SceneCtx) {
       check()
     } else loop.start()
   }
-  /** the eye, gently drawn into a sweet spot once it is close */
+  /** smooth continuous magnetic pull toward a sweet spot — never snaps abruptly */
   const aim = (x: number, y: number) => {
     let bx = x, by = y
     for (const [sx, sy] of SWEET) {
       const d = Math.hypot(x - sx, y - sy)
-      if (d < 0.32) {
-        const q = clamp((0.32 - d) / 0.2, 0, 1)
-        const k = q * q * (3 - 2 * q) // 1 inside 0.12, easing out to 0 at 0.32
+      if (d < 0.36) {
+        const q = clamp((0.36 - d) / 0.25, 0, 1)
+        const k = q * q * (3 - 2 * q) // silky C1 ease into the sweet spot with zero snap edge
         bx += (sx - x) * k
         by += (sy - y) * k
       }
@@ -254,19 +254,18 @@ export function facesScene(ctx: SceneCtx) {
   function check() {
     SWEET.forEach(([sx, sy], i) => {
       const d = Math.hypot(cur.x - sx, cur.y - sy)
-      if (d < 0.045 && !inside[i]) {
+      if (d < 0.075 && !inside[i]) {
         inside[i] = true
         see(i)
-      } else if (d > 0.14) inside[i] = false
+      } else if (d > 0.17) inside[i] = false
     })
   }
 
-  // ── a face is seen: for ~0.25 s (the brain's own correction time) the light tightens on its pieces, the moon's rim
-  // brightens, then the thing is a thing again ──
+  // ── a face is seen: for ~1.4 s the moonlight pools gently on its eyes and mouth so the pareidolia registers unmistakably ──
   function see(i: number) {
     if (!ctx.reduced) {
-      fx[i].animate([{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' })
-      halo?.animate([{ opacity: 0.7 }, { opacity: 1, offset: 0.25 }, { opacity: 0.7 }], { duration: 700, easing: 'ease-out' })
+      fx[i].animate([{ opacity: 0 }, { opacity: 1, offset: 0.14 }, { opacity: 1, offset: 0.62 }, { opacity: 0 }], { duration: 1450, easing: 'ease-out' })
+      halo?.animate([{ opacity: 0.7 }, { opacity: 1, offset: 0.2 }, { opacity: 0.7 }], { duration: 1200, easing: 'ease-out' })
     }
     if (found[i]) return
     found[i] = true
@@ -353,14 +352,12 @@ export function facesScene(ctx: SceneCtx) {
       }
       if (e.pointerType !== 'mouse') return
       if (hold) {
-        if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) < 70) return
+        if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) < 36) return
         hold = null
       }
-      // hovering a thing leans the eye straight into its face (a newcomer rests the mouse on the rock, not on a hidden spot)
-      const over = btns.indexOf((e.target as Element).closest?.('.t27f-hit') as HTMLButtonElement)
-      if (over >= 0) return set(SWEET[over][0], SWEET[over][1])
+      // continuous silky 3D parallax across the full viewport; clicking a hit area glides to its sweet spot via go()
       rect ??= root.getBoundingClientRect()
-      aim(((e.clientX - rect.left) / rect.width) * 2.3 - 1.15, ((e.clientY - rect.top) / rect.height) * 2.3 - 1.15)
+      aim(((e.clientX - rect.left) / rect.width) * 2.2 - 1.1, ((e.clientY - rect.top) / rect.height) * 2.2 - 1.1)
     }
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') return
@@ -708,10 +705,10 @@ function near(g: Geo, id: string, eyes: Pt[], er: Pt, twig: Pt[], tw: number, lu
   pad(branch[12][0] + H * 0.05, branch[12][1] - H * 0.02, 1.15, 2752)
   pad(branch[15][0] - H * 0.03, branch[15][1] - H * 0.035, 0.85, 2750)
   pad(tip[0] - 4, tip[1], 0.45, 2751)
-  // nearest of all, the bough is the most out of focus (the grass and the seed heads a little less, they make the rock's eyes)
+  // keep the seed-head "eyes" and drooping twig "mouth" crisp enough to read clearly when lined up
   const blur = (k: string, sd: number) => s('filter', { id: `${id}-${k}`, x: '-8%', y: '-8%', width: '116%', height: '116%' }, s('feGaussianBlur', { stdDeviation: sd }))
   return [
-    s('defs', null, low ? null : blur('blur', g.land ? 2.4 : 1.6), low ? null : blur('blur2', g.land ? 4.4 : 3)),
+    s('defs', null, low ? null : blur('blur', g.land ? 0.9 : 0.65), low ? null : blur('blur2', g.land ? 3.2 : 2.2)),
     s('g', low ? { class: 't27f-near t27f-bough-g' } : { class: 't27f-near t27f-bough-g', filter: `url(#${id}-blur2)` },
       s('path', { class: 't27f-pad', d: pads }),
       s('path', { class: 't27f-bough', d: stroke(branch, H * 0.022, 0.0, 0.2, 0.4) + stroke(fall, tw * 1.4, 0.05, 0.1, 0.7) }),
@@ -736,10 +733,14 @@ function near(g: Geo, id: string, eyes: Pt[], er: Pt, twig: Pt[], tw: number, lu
  */
 function glintArt(f: ReturnType<typeof faces>[number], lit = false): SVGElement[] {
   const id = `t27f-gl${Math.round(f.c[0])}`
+  const smile = curve(f.mouth[0], f.mouth[1], f.mouth[2], 14)
   const out: SVGElement[] = [
-    s('defs', null, rad(id, [[0, '--moon', 0.34], [0.55, '--moon', 0.12], [1, '--moon', 0]])),
-    s('ellipse', { cx: f1(f.c[0]), cy: f1(f.c[1] + f.f * 0.15), rx: f1(f.f * 2.6), ry: f1(f.f * 2.2), fill: `url(#${id})` }),
+    s('defs', null, rad(id, [[0, '--moon', 0.44], [0.52, '--moon', 0.16], [1, '--moon', 0]])),
+    s('ellipse', { cx: f1(f.c[0]), cy: f1(f.c[1] + f.f * 0.15), rx: f1(f.f * 2.7), ry: f1(f.f * 2.3), fill: `url(#${id})` }),
+    // subtle moonlight glint tracing the two eyes and smile line as the brain locks onto the face
+    ...f.eyes.map(([x, y]) => s('ellipse', { class: 't27f-fx-ring', cx: f1(x), cy: f1(y), rx: f1(f.er[0] * 1.18), ry: f1(f.er[1] * 1.18) })),
+    s('path', { class: 't27f-fx-smile', d: `M${smile.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}` }),
   ]
-  if (lit) out.push(s('path', { class: 't27f-fx-warm', d: f.eyes.map(([x, y], i) => blob(x, y, f.er[0] * 0.8, f.er[1] * 0.8, 2760 + i, 0.15, 10)).join('') }))
+  if (lit) out.push(s('path', { class: 't27f-fx-warm', d: f.eyes.map(([x, y], i) => blob(x, y, f.er[0] * 0.9, f.er[1] * 0.9, 2760 + i, 0.15, 10)).join('') }))
   return out
 }

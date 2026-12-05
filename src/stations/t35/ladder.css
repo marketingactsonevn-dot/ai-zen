@@ -27,8 +27,6 @@
   user-select: none;
   -webkit-user-select: none;
   /* the painting melts into the paper at its edges */
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
 }
 .t35l-flat {
   position: absolute;

@@ -105,14 +105,20 @@ export function mountCompare(ctx: SceneCtx, c: CompareCopy) {
     pit.wake(60)
   }
 
+  const ringBuf: { x: number; y: number; rx: number }[] = []
   pit.paintFn = (g) => {
     const sc = pit.view.s
     for (let i = 0; i < lanes.length; i++) {
       const ln = lanes[i]
       const y = ln.gy * sc
-      // TODO(perf): ringsOn + this map allocate a few small arrays per frame (only while the pit loop runs)
-      const rings = pit.ringsOn(ln.gy, ln.stones, 16).map((r) => ({ x: r.x * sc, y, rx: r.rx * sc }))
-      pit.bed(i, { x0: ln.x + ln.w * 0.03, x1: ln.x + ln.w * 0.97, y, back: ln.h * 0.2, front: Math.max(12, Math.min(ln.h * 0.12, Heff - y - 28 + (i ? 0 : ln.h * 0.05))), rows: ctx.quality === 'low' ? 7 : 10, seed: 5 + i * 4 }, rings)
+      const rawRings = pit.ringsOn(ln.gy, ln.stones, 16)
+      ringBuf.length = rawRings.length
+      for (let j = 0; j < rawRings.length; j++) {
+        const r = rawRings[j]
+        if (ringBuf[j]) (ringBuf[j].x = r.x * sc), (ringBuf[j].y = y), (ringBuf[j].rx = r.rx * sc)
+        else ringBuf[j] = { x: r.x * sc, y, rx: r.rx * sc }
+      }
+      pit.bed(i, { x0: ln.x + ln.w * 0.03, x1: ln.x + ln.w * 0.97, y, back: ln.h * 0.2, front: Math.max(12, Math.min(ln.h * 0.12, Heff - y - 28 + (i ? 0 : ln.h * 0.05))), rows: ctx.quality === 'low' ? 7 : 10, seed: 5 + i * 4 }, ringBuf)
     }
     pit.worldTx(g)
     pit.shadows(g)

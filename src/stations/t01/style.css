@@ -47,31 +47,7 @@
   pointer-events: none;
 }
 :root[data-theme='dark'] .player .t1-mist {
-  background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 70%, transparent) 46%, transparent);
-}
-/* dawn sun over the garden (a pale moon at night): the focal point before anything is touched */
-.player .t1-sun {
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: var(--sy, 42%);
-  width: var(--sd, 30%);
-  height: auto;
-  aspect-ratio: 1;
-  max-width: none;
-  overflow: visible;
-  transform: translate(-50%, -50%) translateY(calc(var(--p) * -8%)) scale(calc(1 + var(--p) * 0.12));
-  opacity: calc(1 - var(--p) * 1.4);
-  pointer-events: none;
-}
-.player .t1-sun {
-  color: color-mix(in srgb, var(--vermilion) 30%, var(--paper));
-}
-:root[data-theme='dark'] .player .t1-sun {
-  color: color-mix(in srgb, var(--ink) 19%, var(--paper));
-}
-:root[data-theme='dark'] .player .t1-sun {
-  filter: drop-shadow(0 0 24px var(--glow-moss));
+  background: radial-gradient(70% 80% at 50% 50%, color-mix(in srgb, var(--paper) 28%, transparent), transparent 76%);
 }
 :root[data-theme='dark'] .player .t1-halo {
   background: radial-gradient(closest-side, var(--glow-moss), transparent 72%),
@@ -86,7 +62,7 @@
   right: 0;
   top: 14%;
   height: 34%;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 78%, transparent) 46%, transparent);
+  background: radial-gradient(70% 80% at 50% 50%, color-mix(in srgb, var(--paper) 34%, transparent), transparent 76%);
   opacity: calc(1 - var(--p));
   pointer-events: none;
 }

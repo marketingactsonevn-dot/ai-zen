@@ -28,14 +28,8 @@
   pointer-events: none;
 }
 .t36b-back {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
 }
 .t36b-nearsvg {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, #000 calc(100% - 60px), transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, #000 calc(100% - 60px), transparent);
-  mask-composite: intersect;
 }
 /* the room: back wall, a side wall at the left corner with its shoji, the table in perspective */
 .t36b-wall {
@@ -312,7 +306,7 @@
   background:
     repeating-linear-gradient(90deg, transparent 0 calc(33.34% - 1.5px), var(--slat) calc(33.34% - 1.5px) 33.34%),
     repeating-linear-gradient(0deg, transparent 0 calc(25% - 1.5px), var(--slat) calc(25% - 1.5px) 25%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .25' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 .45 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     radial-gradient(90% 75% at 50% 58%, var(--glow-hi), var(--glow-lo) 70%, color-mix(in srgb, var(--glow-lo) 70%, var(--wash)));
   box-shadow: inset 0 0 0 calc(var(--fw) * 0.045) var(--frame), inset 0 0 calc(var(--fw) * 0.18) color-mix(in srgb, var(--lantern) 40%, var(--wash));
   opacity: 0.97;
@@ -433,7 +427,7 @@
   padding: 16px 11px 18px;
   background:
     radial-gradient(circle at 50% 8px, color-mix(in srgb, var(--umbra) 55%, transparent) 0 2.2px, transparent 2.6px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 .4 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     linear-gradient(180deg, color-mix(in srgb, var(--lantern) 30%, var(--card)), color-mix(in srgb, var(--lantern) 10%, var(--card)) 60%, color-mix(in srgb, var(--rock-mid) 25%, var(--card)));
   clip-path: polygon(0 1%, 18% 0, 55% 0.6%, 100% 0, 99.2% 40%, 100% 99%, 70% 100%, 32% 99.4%, 0.6% 100%, 0 60%);
 }
@@ -443,7 +437,7 @@
 :root[data-theme='dark'] .t36b-stext {
   background:
     radial-gradient(circle at 50% 8px, color-mix(in srgb, #000 70%, transparent) 0 2.2px, transparent 2.6px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 .4 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     linear-gradient(180deg, color-mix(in srgb, var(--lantern) 62%, var(--moon)), color-mix(in srgb, var(--lantern) 34%, var(--moon)) 55%, color-mix(in srgb, var(--lantern) 30%, var(--rock-mid)));
 }
 .t36b-s0 {
@@ -649,7 +643,7 @@
   transform: rotateX(36deg) rotateZ(-3.5deg);
   transform-origin: 50% 100%;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .25 .45 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--lantern) 18%, var(--card)), var(--card) 60%);
   clip-path: polygon(0 0.6%, 30% 0, 62% 0.8%, 100% 0, 99.4% 50%, 100% 100%, 64% 99.3%, 28% 100%, 0.4% 99.4%, 0 48%);
   box-shadow: 0 20px 30px -14px color-mix(in srgb, var(--umbra) 70%, transparent);
@@ -658,7 +652,7 @@
   /* dó paper in the lamp's reach: warm cream, cooler toward the moonlit corner */
   color: var(--wash);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 .35 0 0 0 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-warm),
     radial-gradient(130% 100% at 90% 20%, color-mix(in srgb, var(--lantern) 42%, var(--moon)), color-mix(in srgb, var(--lantern) 22%, var(--rock-hi)) 75%, color-mix(in srgb, var(--rock-mid) 60%, var(--moon)));
 }
 :root[data-theme='dark'] .t36b-sheet :is(.t36b-val, .t36b-title) {
@@ -835,7 +829,7 @@
   color: var(--ink);
   cursor: pointer;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .25 .4 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     linear-gradient(175deg, color-mix(in srgb, var(--lantern) 14%, var(--card)), var(--card));
   clip-path: polygon(0 4%, 40% 0, 100% 3%, 99% 96%, 60% 100%, 1% 97%);
   transform: rotate(-1.5deg);

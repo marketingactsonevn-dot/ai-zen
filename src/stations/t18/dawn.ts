@@ -78,7 +78,7 @@ export function dawnScene(ctx: SceneCtx) {
     refl.append(stroke([[500 - w / 2, y], [500 + w / 2, y + 0.5]], 3 - i * 0.18, 'v', { a: 0.3, b: 0.3, min: 0.3 }, 0.5 - i * 0.04))
   }
   water.append(refl)
-  const lines = s('g', f('ink-rough'))
+  const lines = s('g', null)
   for (let i = 0; i < 18; i++) {
     const x = 60 + r() * 880
     const y = 380 + r() * 170
@@ -100,14 +100,14 @@ export function dawnScene(ctx: SceneCtx) {
   const bank = s('g', f('ink-wash'))
   bank.append(wash('M-800 600L-800 528C-300 520 120 514 300 538C420 536 460 534 500 534C700 530 860 512 1060 526C1300 530 1600 522 1800 528L1800 600Z', 0.16), wash(ell(500, 540, 240, 14), 0.08))
   still.append(bank)
-  const ink = s('g', f('ink-rough'))
+  const ink = s('g', null)
   ink.append(
     stroke([[-600, 528], [-200, 522], [180, 522], [340, 534], [500, 530], [680, 528], [860, 516], [1200, 526], [1600, 522]], 2.4, 'k', { a: 0.04, b: 0.1 }, 0.6),
   )
   // the stone lantern on the far bank (moves in on portrait screens)
   const lan = lantern(902, 382, 1.05)
   const lanW = s('g', f('ink-wash'), wash(ell(942, 388, 120, 8), 0.1), lan.wash)
-  const lanI = s('g', f('ink-rough'), lan.ink)
+  const lanI = s('g', null, lan.ink)
   const lamp = lan.lamp
   const lanL = s('g', null, lamp)
   still.append(ink, lanW, lanI)

@@ -5,7 +5,7 @@ import { STATIONS } from '../stations/registry'
 
 type Conn = { saveData?: boolean; effectiveType?: string }
 /** Data saver on, or a 2g/3g link: only fetch what the viewer actually opens. */
-export const lightNet = () => {
+const lightNet = () => {
   const c = (navigator as Navigator & { connection?: Conn }).connection
   return !!c && (c.saveData === true || /(^|-)(2g|3g)$/.test(c.effectiveType ?? ''))
 }
@@ -13,14 +13,9 @@ export const lightNet = () => {
 const asked = new Set<number>()
 /** Download + evaluate a station's chunk ahead of the visit (once; unbuilt ids are ignored). */
 export function prefetchStation(id: number | undefined) {
-  if (id == null || asked.has(id) || !STATIONS[id]) return
+  if (id == null || lightNet() || asked.has(id) || !STATIONS[id]) return
   asked.add(id)
   STATIONS[id]!().catch(() => asked.delete(id))
-}
-
-/** three.js for the first 3D scene, unless the network is light. */
-export function prefetchThree() {
-  if (!lightNet()) import('../core/three-stage').catch(() => {})
 }
 
 /** Run fn when the browser is idle (at the latest after `timeout` ms); returns a cancel function. */

@@ -55,13 +55,9 @@
   fill: color-mix(in srgb, var(--lantern) 75%, var(--vermilion));
   opacity: 0.85;
 }
-.t30-leaf,
-.t30-leafy {
+.t30-leaf {
   fill: var(--moss);
   opacity: 0.8;
-}
-.t30-leafy {
-  opacity: 0.22;
 }
 .t30-clay {
   fill: color-mix(in srgb, var(--stone) 70%, var(--lantern) 18%);
@@ -101,20 +97,10 @@
 .t30-win-pane {
   fill: var(--lantern);
 }
-/* text set in the scene: Noto Serif with a paper halo, never a box */
-.t30-say {
-  font: 400 1rem/1.45 var(--serif);
-  color: var(--ink);
-  text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper);
-}
-
 .t30-eyebrow {
   font: 500 0.74rem/1.3 var(--sans);
   letter-spacing: 0.02em;
   color: var(--ink-3);
-}
-.t30-new {
-  animation: t30-in 0.7s var(--ease) both;
 }
 @keyframes t30-in {
   from {
@@ -129,10 +115,6 @@
   width: 100%;
   overflow: hidden;
   /* floats in the paper: no hard edge on any side */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 95%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 95%, transparent);
-  mask-composite: intersect;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -614,15 +596,6 @@
   color: var(--ink-2);
   animation: t30-in 0.7s var(--ease) both;
 }
-.t30g-face.t30-alt {
-  animation-name: t30-in2;
-}
-@keyframes t30-in2 {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
 .t30g-line {
   margin-top: 0.5em !important;
   font: 300 clamp(1rem, 1.45vw, 1.16rem) / 1.45 var(--serif);
@@ -899,10 +872,6 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 95%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 95%, transparent);
-  mask-composite: intersect;
 }
 .t30f-svg,
 .t30f-cv {
@@ -1202,10 +1171,6 @@
   clip-path: none;
 }
 .t30l {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 96%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 96%, transparent);
-  mask-composite: intersect;
   overflow: hidden;
 }
 /* the moon: no ring when focused, a warmer glow */
@@ -1491,21 +1456,6 @@
   stroke-width: 3px;
   stroke-linejoin: round;
 }
-.t30l-mark {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0;
-  transition: transform 0.9s 0.5s var(--ease), opacity 0.4s;
-}
-:root[data-theme='dark'] .t30l-mark {
-  stroke: var(--moon);
-}
-.t30l-pillar.on .t30l-mark {
-  opacity: 0.95;
-  transform: translateY(var(--jump));
-}
 .t30l-refl {
   opacity: 0;
   transition: opacity 1.2s 0.4s var(--ease-soft);
@@ -1521,13 +1471,6 @@
 }
 :root[data-theme='dark'] .t30l-refl.up {
   opacity: 0.36;
-}
-.t30l-rise {
-  transform: translateY(var(--sink));
-  transition: transform 1.3s var(--ease);
-}
-.t30l-pillar.up .t30l-rise {
-  transform: none;
 }
 /* water running off the face as it rises (still and faint at low quality / reduced motion) */
 .t30l-run,
@@ -2014,10 +1957,6 @@
 }
 .t30c-stage {
   touch-action: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 96%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 96%, transparent);
-  mask-composite: intersect;
 }
 .t30c-svg {
   position: absolute;
@@ -2445,21 +2384,51 @@
   stroke: var(--wash);
   stroke-width: 0.6;
 }
-/* the lantern beam from the speaking stone, and the glow where it lands on the bucket */
+/* soft feathered lantern beam from the speaking stone onto the wooden bucket */
 .t30c-beam,
 .t30c-spot {
   opacity: 0;
-  transition: opacity 0.6s var(--ease-soft);
+  transition: opacity 0.65s var(--ease-soft);
   pointer-events: none;
 }
-.lit:not(.busy) .t30c-beam {
-  opacity: 0.55;
+.t30c-beam-outer,
+.t30c-beam-core,
+.t30c-bucket-halo,
+.t30c-water-glint {
+  mix-blend-mode: screen;
+}
+:root[data-theme='light'] :is(.t30c-beam-outer, .t30c-beam-core, .t30c-bucket-halo, .t30c-water-glint) {
+  mix-blend-mode: normal;
+}
+.lit:not(.busy) .t30c-beam-outer {
+  opacity: 0.72;
+}
+.lit:not(.busy) .t30c-beam-core {
+  opacity: 0.58;
+}
+.lit:not(.busy) .t30c-beam-motes {
+  opacity: 0.85;
 }
 .lit:not(.busy) .t30c-spot {
-  opacity: 1;
+  opacity: 0.92;
 }
-:root[data-theme='dark'] .lit:not(.busy) .t30c-beam {
-  opacity: 0.6;
+.lit:not(.busy) .t30c-water-glint {
+  opacity: 0.42;
+}
+:root[data-theme='dark'] .lit:not(.busy) .t30c-beam-outer {
+  opacity: 0.86;
+}
+:root[data-theme='dark'] .lit:not(.busy) .t30c-beam-core {
+  opacity: 0.78;
+}
+:root[data-theme='dark'] .lit:not(.busy) .t30c-water-glint {
+  opacity: 0.55;
+}
+.t30c-mote {
+  fill: #fff7dc;
+}
+:root[data-theme='light'] .t30c-mote {
+  fill: color-mix(in srgb, var(--lantern) 75%, #fff);
 }
 .t30c-sweep {
   position: absolute;

@@ -5,8 +5,7 @@ import { blob, clamp, rng, stroke, type Pt } from '../../ui/part2/ink'
 import { stepPath, type SlotGeo, type PathGeo } from '../../ui/part2/steps'
 import type { StepPath } from '../../ui/part2/types'
 import type { SceneDef } from '../types'
-import { C } from './content'
-import { F } from './night'
+import { C, F } from './content'
 import { bleedBelow, brush, dprFor, grain, inkLine, layer, mist, mix, moonDisc, mountains, noise, rgba, soft, vgrad, watchTok, type C4, type Tok } from './cv'
 
 const K = C.scenes.path
@@ -591,7 +590,7 @@ export function pathScene(): SceneDef {
             svg('ellipse', { class: 't34p-sh-c', cx: cx + 1, cy: cy + hh * 0.19, rx: rx * 1.02, ry: ry * 0.98 })),
           svg('g', { class: 't34p-body' },
             svg('path', { d: side, fill: `url(#${id}-s)` }),
-            svg('path', { d: face, fill: `url(#${id}-f)`, filter: 'url(#ink-rough)' }),
+            svg('path', { d: face, fill: `url(#${id}-f)` }),
             svg('g', { 'clip-path': `url(#${id}-c)` },
               svg('path', { class: 't34p-facet', d: `M${ridge.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L')}L${(cx + rx * 1.2).toFixed(1)} ${(cy - ry * 1.3).toFixed(1)}L${(cx - rx * 1.2).toFixed(1)} ${(cy - ry * 1.3).toFixed(1)}Z` }),
               moss ? svg('path', { class: 't34p-moss', d: moss }) : '',
@@ -610,7 +609,7 @@ export function pathScene(): SceneDef {
             svg('path', { class: 't34p-edge', d: stroke(Array.from({ length: 9 }, (_, k) => {
               const a = Math.PI * (0.62 + k * 0.07)
               return [cx + Math.cos(a) * rx * 1.0, cy + hh * 0.12 + Math.sin(a) * ry * 1.02] as Pt
-            }), 1.6, 0.2, 0.3, 0.2), filter: 'url(#ink-rough)' })))
+            }), 1.6, 0.2, 0.3, 0.2) })))
       }
     },
   }

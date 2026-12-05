@@ -28,7 +28,7 @@ const layers = (low: boolean) => {
   const g = s('g')
   const body = s('g', low ? null : { filter: 'url(#ink-wash)' })
   const dry = s('g', low ? null : { filter: 'url(#ink-dry)' })
-  const ink = s('g', low ? null : { filter: 'url(#ink-rough)' })
+  const ink = s('g', low ? null : null)
   const top = s('g')
   g.append(body, dry, ink, top)
   return { g, body, dry, ink, top }

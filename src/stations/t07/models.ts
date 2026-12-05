@@ -159,7 +159,7 @@ export function modelsScene(ctx: SceneCtx) {
     const rings = s('g', { mask: `url(#${ids.soft})` })
     for (const [x, y] of pos) for (let k = 1; k <= 2; k++) add(rings, wobble(x, y + size * 0.08, sr(k)[0], sr(k)[1], k + x))
     // moss tufts at the foot of two stones; a faint mist drifting across the sand
-    const moss = s('g', { class: 't7-st-moss', filter: 'url(#ink-rough)' })
+    const moss = s('g', { class: 't7-st-moss' })
     for (const i of [1, 4]) {
       const [x, y] = pos[i] ?? [0, 0]
       for (let k = 0; k < 16; k++) {

@@ -6,6 +6,14 @@
   display: flex;
   flex-direction: column;
   padding-top: var(--top);
+  background:
+    radial-gradient(ellipse 70% 42% at 88% 8%, color-mix(in srgb, #f5cf97 26%, transparent), transparent 65%),
+    linear-gradient(180deg, color-mix(in srgb, #e6deca 32%, var(--paper)), var(--paper) 42%);
+}
+:root[data-theme='dark'] .gl {
+  background:
+    radial-gradient(ellipse 68% 40% at 86% 10%, rgba(242, 202, 128, 0.09), transparent 64%),
+    linear-gradient(180deg, #0b1628 0%, #101e33 44%, var(--paper));
 }
 
 /* ───────── head: title + search ───────── */
@@ -351,7 +359,7 @@
   transition: translate 0.45s var(--ease);
 }
 .gl-stone:hover .gl-sink {
-  translate: 0 -2px;
+  translate: 0 -3px;
 }
 .gl-body {
   position: absolute;
@@ -371,13 +379,16 @@
 .gl-t {
   position: relative;
   padding-bottom: 0.08em;
-  font: 400 var(--fs, 16px) / 1.14 var(--serif);
+  font: 450 var(--fs, 16px) / 1.14 var(--serif);
   letter-spacing: -0.005em;
-  color: var(--ink-2);
+  color: var(--ink);
   text-align: center;
   white-space: nowrap;
   translate: 0 var(--ly, 0px);
-  transition: color 0.3s;
+  transition: color 0.28s;
+}
+:root[data-theme='dark'] .gl-t {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
 }
 .gl-stone[data-fam='slate'] .gl-t {
   color: var(--ink);
@@ -549,31 +560,35 @@
   display: none;
 }
 .gl-lt-wash path {
-  fill: var(--ink);
-  fill-opacity: 0.1;
+  fill: color-mix(in srgb, var(--stone-2) 72%, var(--paper));
+  fill-opacity: 1;
 }
-.gl-lt-roof {
-  fill: var(--ink);
-  fill-opacity: 0.2;
+.gl-lt-roof path {
+  fill: color-mix(in srgb, var(--ink) 28%, var(--stone-3));
+  fill-opacity: 0.72;
 }
-.gl-lt-ink path {
-  fill: var(--ink);
-  fill-opacity: 0.8;
+.gl-lt-line path {
+  fill: none !important;
+  stroke: var(--ink);
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.86;
 }
 .gl-lt-grass path {
   fill: var(--moss);
-  fill-opacity: 0.7;
+  fill-opacity: 0.85;
 }
 .gl-lt-ground {
   fill: var(--ink);
-  fill-opacity: 0.12;
+  fill-opacity: 0.16;
 }
 .gl-lt-win {
-  opacity: 0.7;
+  opacity: 0.88;
   transition: opacity 1.2s var(--ease-soft);
 }
-.gl-w0 { stop-color: var(--vermilion); stop-opacity: 0.95; }
-.gl-w1 { stop-color: var(--vermilion); stop-opacity: 0.3; }
+.gl-w0 { stop-color: #ffd886; stop-opacity: 0.98; }
+.gl-w1 { stop-color: var(--vermilion); stop-opacity: 0.65; }
 .gl-lg-wrap {
   opacity: 0.45;
   transition: opacity 1.4s var(--ease-soft);
@@ -600,10 +615,10 @@
 .gl[data-open] .gl-spill {
   opacity: 1;
 }
-:root[data-theme='dark'] .gl-lt-wash path { fill-opacity: 0.06; }
-:root[data-theme='dark'] .gl-lt-roof { fill-opacity: 0.1; }
-:root[data-theme='dark'] .gl-lt-ink path { fill-opacity: 0.55; }
-:root[data-theme='dark'] .gl-lt-grass path { fill-opacity: 0.5; }
+:root[data-theme='dark'] .gl-lt-wash path { fill: #2a3a52; fill-opacity: 1; }
+:root[data-theme='dark'] .gl-lt-roof path { fill: #152236; fill-opacity: 0.9; }
+:root[data-theme='dark'] .gl-lt-line path { fill: none !important; stroke: #080f1d; stroke-opacity: 0.92; }
+:root[data-theme='dark'] .gl-lt-grass path { fill: #4f7b65; fill-opacity: 0.8; }
 :root[data-theme='dark'] .gl-lt-ground { fill: var(--umbra); fill-opacity: 0.5; }
 :root[data-theme='dark'] .gl-lt-win { filter: drop-shadow(0 0 6px var(--vermilion)); }
 :root[data-theme='dark'] .gl-gl0 { stop-opacity: 0.4; }

@@ -979,7 +979,7 @@ export function scaleScene(ctx: SceneCtx) {
         s('path', { class: 't32s-shade', d: `M${f1(w * 0.12)} ${f1(-hd)}C${f1(w * 0.3)} ${f1(-hd * 0.6)} ${f1(w * 0.26)} ${f1(-hd * 0.2)} ${f1(w * 0.1)} 0H${f1(w / 2)}V${f1(-hd)}Z` })),
       s('path', { class: 't32s-grain', d: grain }),
       s('path', { class: 't32s-moss', d: blob(-w * (0.12 + r() * 0.12), -hd * 0.86, w * 0.13, hd * 0.07, seed + 3, 0.35) }),
-      s('path', { class: 't32s-ink', d: stroke(top.slice(Math.floor(n * 0.5)), Math.max(1.6, w * 0.022), 0.2, 0.1, 0.3), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't32s-ink', d: stroke(top.slice(Math.floor(n * 0.5)), Math.max(1.6, w * 0.022), 0.2, 0.1, 0.3) }),
       s('path', { class: 't32s-rim', d: stroke(top.slice(Math.floor(n * 0.08), Math.floor(n * 0.55)), Math.max(1.3, w * 0.016), 0.3, 0.4, 0.15) }),
       s('g', { class: 't32s-wet' },
         s('path', { d: under, fill: `url(#${id}-w)` }),
@@ -1050,8 +1050,9 @@ export function scaleScene(ctx: SceneCtx) {
     th = target()
     drawLive()
   }
-  ctx.onCleanup(() => job?.cancel())
-  const ro = new ResizeObserver(() => requestAnimationFrame(layout))
+  let rraf = 0
+  ctx.onCleanup(() => { cancelAnimationFrame(rraf); job?.cancel() })
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(rraf); rraf = requestAnimationFrame(layout) })
   ro.observe(ctx.el)
   ctx.onCleanup(() => ro.disconnect())
   ctx.onCleanup(onPrefs(() => {

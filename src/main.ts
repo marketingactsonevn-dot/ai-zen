@@ -1,7 +1,16 @@
 import './core/perf' // first: the ?perf=1 HUD must see every rAF / WebGL context
-import '@fontsource/noto-serif/300.css'
-import '@fontsource/noto-serif/400.css'
-import '@fontsource/noto-serif/500.css'
+import '@fontsource/noto-serif/latin-300.css'
+import '@fontsource/noto-serif/latin-400.css'
+import '@fontsource/noto-serif/latin-500.css'
+import '@fontsource/noto-serif/latin-ext-300.css'
+import '@fontsource/noto-serif/latin-ext-400.css'
+import '@fontsource/noto-serif/latin-ext-500.css'
+import '@fontsource/noto-serif/vietnamese-300.css'
+import '@fontsource/noto-serif/vietnamese-400.css'
+import '@fontsource/noto-serif/vietnamese-500.css'
+import '@fontsource/noto-serif/math-300.css'
+import '@fontsource/noto-serif/math-400.css'
+import '@fontsource/noto-serif/math-500.css'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
 import './styles/tokens.css'
@@ -11,6 +20,8 @@ import './styles/ui.css'
 import { h } from './core/dom'
 import { L, partOfStation } from './core/content'
 import { apply, onQualityChoice } from './core/prefs'
+import { releasePooledStage } from './core/stage-pool'
+import { initGrain } from './core/grain'
 import { inkDefs } from './ui/ink'
 import { topbar, setCrumb, setPart } from './ui/topbar'
 import { renderMap } from './ui/map'
@@ -18,6 +29,7 @@ import { renderStation } from './ui/station'
 import { partTwoAdvice } from './ui/hint'
 
 apply()
+initGrain()
 
 const main = h('main', { id: 'main', tabindex: '-1' })
 const skip = h('a', { class: 'skip', href: '#main', onClick: (e: Event) => (e.preventDefault(), main.focus()) }, L.skip)
@@ -67,6 +79,7 @@ async function route() {
     // '#/' = home (title in the mist, then into the garden); '#/vuon' = the garden map directly; '#/vuon-trang' = Part 2
     cleanup = renderMap(main, { part, fromRegion, withIntro: part === 1 && location.hash !== '#/vuon' })
   }
+  releasePooledStage()
   if (location.hash === '#/vuon-trang' && !stale()) partTwoAdvice()
 }
 

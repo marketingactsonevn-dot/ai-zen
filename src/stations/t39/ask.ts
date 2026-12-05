@@ -21,8 +21,8 @@ type Geo = { W: number; H: number; T0: number; Ha: number; wide: boolean; d: num
  * stone's right, clear of the path that runs on to the upper right. Tall: an arc above and an arc below the stone.
  */
 const ARC: Record<'w6' | 'w3' | 't6' | 't3', Pt[]> = {
-  w6: [[1.95, -1.1], [3.2, -0.5], [1.95, 0.22], [3.25, 0.82], [1.45, 1.5], [2.65, 1.86]],
-  w3: [[2.0, -0.62], [3.05, 0.42], [1.78, 1.2]],
+  w6: [[1.76, -1.16], [3.08, -0.78], [1.86, 0.06], [3.16, 0.42], [1.66, 1.24], [2.88, 1.54]],
+  w3: [[1.95, -0.78], [3.06, 0.24], [1.84, 1.12]],
   t6: [[-1.22, -1.08], [0.04, -1.56], [1.2, -1.22], [-1.14, 1.3], [0.06, 1.46], [1.24, 1.08]],
   // round the stone, clear of the next stone (up right) and the answered one (down left)
   t3: [[-1.01, -1.08], [1.01, 0.95], [-0.27, 1.35]],
@@ -160,8 +160,8 @@ export function askScene(ctx: SceneCtx) {
       // jitter: leaves never sit on a ruler
       const jx = (r() - 0.5) * pd * 0.18, jy = (r() - 0.5) * pd * 0.16
       const rot = Math.round((r() - 0.5) * 140)
-      // leaves of a real clump differ in size (a long answer gets a full one)
-      const w = Math.round(pd * (o.label.length > 20 ? 1.04 : 0.86 + r() * 0.2))
+      // leaves sized generously so even the longest Vietnamese / English option sits cleanly inside the leaf
+      const w = Math.round(pd * (o.label.length > 26 ? 1.22 : o.label.length > 16 ? 1.1 : 0.96 + r() * 0.1))
       const b = h('button', {
         class: `t39a-pad${k === near0 ? ' t39a-hint' : ''}`, type: 'button', 'aria-label': fill(K.optionAria, { q: it.q, label: o.label }),
         'aria-pressed': ans[it.id] === o.id ? 'true' : 'false',
@@ -297,21 +297,21 @@ export function askScene(ctx: SceneCtx) {
     root.style.setProperty('--ask-top', `${T0}px`)
     root.style.setProperty('--ask-room', `${artH}px`)
     const wide = W > Ha * 1.1
-    const sw = wide ? clamp(W * 0.15, 190, 232) : 142, sh = Math.round(sw * 0.74)
-    const wall = Math.round(sh * 0.2)
-    const pd = wide ? clamp(W * 0.09, 112, 132) : clamp(W * 0.27, 92, 104)
-    const d = wide ? clamp(Ha * 0.66, 400, 470) : clamp(Ha * 0.52, 270, 320)
+    const sw = wide ? clamp(W * 0.205, 245, 298) : 168, sh = Math.round(sw * 0.76)
+    const wall = Math.round(sh * 0.19)
+    const pd = wide ? clamp(W * 0.122, 150, 178) : clamp(W * 0.3, 108, 124)
+    const d = wide ? clamp(Ha * 0.68, 420, 500) : clamp(Ha * 0.52, 270, 320)
     const a = ((wide ? -42 : -64) * Math.PI) / 180
     const dir: Pt = [Math.cos(a), Math.sin(a)], perp: Pt = [-Math.sin(a), Math.cos(a)]
     const jit = [0, 0.06, -0.05, 0.04, 0]
     const S: Pt[] = [0, 1, 2, 3, 4.05].map((t, i) => [dir[0] * t * d + perp[0] * jit[i] * d, dir[1] * t * d + perp[1] * jit[i] * d])
     const pts = [S[0], S[4]]
-    const m = Math.max(W, H) * 1.3
+    const m = Math.max(W, H) * 0.82
     const box: [number, number, number, number] = [Math.min(...pts.map((p) => p[0])) - m, Math.min(...pts.map((p) => p[1])) - m, Math.abs(S[4][0] - S[0][0]) + m * 2, Math.abs(S[4][1] - S[0][1]) + m * 2]
     const P = clamp(Math.max(W, H) * 0.9, 800, 1300)
     const yc = T0 + Ha * (wide ? 0.47 : 0.45)
-    // where the current stone sits on screen: lower-left third (wide), the middle (tall)
-    const [fx, fy] = wide ? [W * 0.29, T0 + Ha * 0.53] : [W / 2, T0 + Ha * 0.44]
+    // where the current stone sits on screen: left-of-center & nudged slightly lower so top lotus pad clears the top bar
+    const [fx, fy] = wide ? [W * 0.27, T0 + Ha * 0.54] : [W / 2, T0 + Ha * 0.45]
     G = { W, H, T0, Ha, wide, d, dir, perp, S, sw, sh, wall, pd, P, Dz: wide ? 260 : 190, yc, ox: W / 2 - fx, oy: yc - fy, box }
     Object.assign(view.style, { perspective: `${f1(P)}px`, perspectiveOrigin: `${f1(W / 2)}px ${f1(G.yc)}px` })
     const [bx, by, bw, bh] = box
@@ -378,12 +378,10 @@ export function askScene(ctx: SceneCtx) {
     const { d, dir, perp, box, wide } = g
     const [bx, by, bw, bh] = box
     const r = rng(3901)
-    // the pond: wide round the path (the view looks into water on every side), tapering at the far end so the lantern
-    // stands on the far bank; t runs along the path in steps of d, side across it in half-widths
-    const T0 = -1, T1 = 3.3
-    // each shore has its own bays and points, so the water never reads as a band along the path
+    // full-bleed pond expanse: water fills the viewport generously edge-to-edge while preserving natural distant shore edges
+    const T0 = -1.7, T1 = 4.1
     const hwAt = (t: number, k = 1, side = 1) =>
-      d * ((side > 0 ? 1.28 : 0.86) + 0.24 * Math.sin(t * 1.7 + (side > 0 ? 0.6 : 2.5)) + 0.08 * Math.sin(t * 4.3 + side)) * k * (t > 2.4 ? 1 - Math.min(1, (t - 2.4) / 0.9) * 0.5 : 1)
+      d * ((side > 0 ? 2.45 : 2.15) + 0.24 * Math.sin(t * 1.7 + (side > 0 ? 0.6 : 2.5)) + 0.08 * Math.sin(t * 4.3 + side)) * k * (t > 3.1 ? 1 - Math.min(1, (t - 3.1) / 1.0) * 0.42 : 1)
     const at = (t: number, side: number, k = 1): Pt => {
       const hw = hwAt(t, k, side)
       return [dir[0] * t * d + perp[0] * side * hw, dir[1] * t * d + perp[1] * side * hw]

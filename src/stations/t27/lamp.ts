@@ -315,7 +315,11 @@ function sitter(p: Sitter) {
         ? blob(hx + back * 0.02, hy - u * 0.02, u * 0.105, u * 0.11, 2856, 0.12, 12) + stroke([[hx - back * 0.02, hy - u * 0.08], [hx - back * 0.09, hy + u * 0.02]], u * 0.035, 0.3, 0.5, 0.2)
         : blob(hx + back * 0.025, hy - u * 0.045, u * 0.1, u * 0.075, 2854, 0.14, 12)
   const pts = (a: number[][]) => a.map(([px, py]) => Q(px, py))
-  const fold = stroke(pts(pose.arm), u * 0.022, 0.3, 0.5, 0.2) + stroke(pts(pose.collar), u * 0.016, 0.3, 0.4, 0.2)
+  // Crisp kimono collar, obi sash crease, and sleeve drapery fold
+  const obi = kind === 3
+    ? [[0.06, -0.34], [0.22, -0.31], [0.38, -0.33]]
+    : [[-0.24, -0.26], [-0.06, -0.24], [0.16, -0.26]]
+  const fold = stroke(pts(pose.arm), u * 0.024, 0.25, 0.45, 0.2) + stroke(pts(pose.collar), u * 0.019, 0.25, 0.35, 0.2) + stroke(pts(obi), u * 0.017, 0.2, 0.2, 0.2)
   // a cup in your mother's hands
   const cup = kind === 1 ? blob(...Q(0.43, -0.215), u * 0.035, u * 0.03, 2858, 0.05, 8) : ''
   const warm = stroke(Array.from({ length: 9 }, (_, k) => {
@@ -386,11 +390,11 @@ export const lampScene = {
       s('ellipse', { class: 't27l-paper-b', cx: 0, cy: 0, rx: 56, ry: 72, fill: 'url(#t27l-paperG)' }),
       s('path', { class: 't27l-frame', d: stroke([[0, -66], [0, 34]], 1.6, 0.1, 0.1, 0.5) + 'M-9 50h18l-3 -14h-12Z' }),
       s('ellipse', { class: 't27l-core', cx: 0, cy: 26, rx: 30, ry: 34, fill: 'url(#t27l-core)' }),
-      s('path', { class: 't27l-band', d: bands, filter: 'url(#ink-wash)' }),
+      s('path', { class: 't27l-band', d: bands }),
       s('path', { class: 't27l-seam', d: seams }),
       s('path', { class: 't27l-rib', d: hoops }),
       s('path', { class: 't27l-limb', d: 'M0 -72A56 72 0 1 1 0 72A56 72 0 1 1 0 -72ZM0 -66A51 66 0 1 0 0 66A51 66 0 1 0 0 -66Z' }),
-      s('path', { class: 't27l-cap', d: 'M-26 -81h52l-3 12h-46zM-29 69h58l-3 12h-52z', filter: 'url(#ink-rough)' }),
+      s('path', { class: 't27l-cap', d: 'M-26 -81h52l-3 12h-46zM-29 69h58l-3 12h-52z' }),
       s('path', { class: 't27l-caphi', d: stroke([[-22, -79.5], [20, -79.5]], 1.4, 0.2, 0.2, 0.2) + stroke([[-25, 70.5], [24, 70.5]], 1.4, 0.2, 0.2, 0.2) }),
       s('path', { class: 't27l-rimline', d: stroke(Array.from({ length: 14 }, (_, i) => [Math.cos(-0.4 - i * 0.09) * 56, Math.sin(-0.4 - i * 0.09) * 72] as Pt), 2, 0.2, 0.3, 0.2) }))
 
@@ -553,14 +557,14 @@ export const lampScene = {
         out.push(s('ellipse', { class: 't27l-contact', cx: f1(p.x + p.f * p.h * 0.1), cy: f1(p.y), rx: f1(p.h * 0.45), ry: f1(p.h * 0.035) }))
       }
       out.push(s('ellipse', { class: 't27l-contact', cx: f1(g.tray[0]), cy: f1(g.tray[1] + 2), rx: f1(g.people[0].h * 0.36), ry: f1(g.people[0].h * 0.03) }))
-      out.push(s('path', { class: 't27l-tray', d: t.top, filter: 'url(#ink-rough)' }), s('path', { class: 't27l-tray-things', d: t.things }),
+      out.push(s('path', { class: 't27l-tray', d: t.top }), s('path', { class: 't27l-tray-things', d: t.things }),
         s('path', { class: 't27l-tray-lit', d: t.top + t.things }))
       for (const p of all) {
         const f = sitter(p)
         const me = p === g.me
         const cls = me ? 't27l-me' : 't27l-fig'
         out.push(s('g', { class: cls },
-          s('path', { class: 't27l-fig-body', d: f.body + f.head, filter: 'url(#ink-rough)' }),
+          s('path', { class: 't27l-fig-body', d: f.body + f.head }),
           s('path', { class: 't27l-fig-hair', d: f.hair, filter: 'url(#ink-wash)' }),
           s('path', { class: 't27l-fig-fold', d: f.fold }),
           s('path', { class: 't27l-fig-lit', d: f.body + f.head, fill: `url(#${me ? 't27l-litMe' : 't27l-litTop'})` }),

@@ -99,23 +99,6 @@ export function glow(g: CanvasRenderingContext2D, x: number, y: number, rx: numb
 export const mistBank = (g: CanvasRenderingContext2D, p: Pal, x: number, y: number, rx: number, ry: number, k = 1) =>
   glow(g, x, y, rx, ry, p.mist, p.mistA * k, 0.6)
 
-/** The moon: halo, warm disc, faint seas, a breath of cloud. */
-export function moonDisc(g: CanvasRenderingContext2D, p: Pal, x: number, y: number, r: number, seed = 1, halo = 1) {
-  glow(g, x, y, r * 4.4, r * 4.4, p.moon, (p.dark ? 0.42 : 0.6) * halo, 0.3)
-  const d = g.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r)
-  d.addColorStop(0, col(p.moon))
-  d.addColorStop(0.8, col(p.moon))
-  d.addColorStop(1, col(p.moon, 0.85))
-  g.fillStyle = d
-  g.beginPath()
-  g.arc(x, y, r, 0, Math.PI * 2)
-  g.fill()
-  fillD(g, blob(x - r * 0.28, y - r * 0.18, r * 0.34, r * 0.24, seed, 0.2) + blob(x + r * 0.24, y + r * 0.12, r * 0.24, r * 0.3, seed + 1, 0.2), col(p.wash, p.dark ? 0.08 : 0.06))
-  g.strokeStyle = col(p.dark ? p.moon : p.wash, p.dark ? 0.5 : 0.18)
-  g.lineWidth = 0.8
-  g.stroke()
-}
-
 export interface RockOpts {
   /** moon side: 1 = right (garden 7), -1 = left */
   light?: number

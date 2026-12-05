@@ -246,10 +246,9 @@
     },
     "repo": {
       "label": "Two houses",
-      "art": "A raked gravel island in black water under the moon, with two wooden houses whose curved roofs look identical from the front — each house is a repo (a code store) on GitHub. Round each house are things that tell its story: the introduction scroll, the roof lamp, the worn path, the mailbox, the notice board, the gate sign. Walk round the back to compare them, then light the gate lamp of the house you trust.",
+      "art": "Two wooden houses stand side by side. Select a signal to compare the records under both houses, then choose the repository you trust.",
       "prompt": "Two repos look almost the same. Compare author, activity and licence before you choose where to download",
       "aria": "Compare two GitHub repos on six signals, then choose the one to trust",
-      "hint": "Drag to walk round the island, or use the arrow keys when the view is focused; wheel or pinch to move closer. Tap a thing to read that signal on both houses; light a gate lamp to choose a house.",
       "signalAria": "Signal {label}: see it on both houses",
       "signals": [
         {
@@ -327,16 +326,9 @@
         "source": "t31-gh-license"
       },
       "takeaway": "t31-ask-ai-repo",
-      "prompts": [
-        "Two repos look almost the same. Drag, or press “See the back”, to compare both sides",
-        "Touch the scroll, lamp, mailbox… to compare the houses",
-        "Light the gate lamp of the house you trust"
-      ],
-      "readFirst": "Compare at least two things on both houses first — touch the scroll, lamp, mailbox…",
+      "readFirst": "Compare at least two signals before choosing a repository.",
       "count": "Compared {n}/{total} signals",
-      "orbit": "drag to walk round",
-      "backView": "See the back",
-      "frontView": "Back to the front"
+      "pickPrompt": "Choose the repository whose records you trust."
     },
     "clean": {
       "label": "Filtering the water",

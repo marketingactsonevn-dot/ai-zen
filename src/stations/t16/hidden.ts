@@ -549,7 +549,7 @@ export function hiddenScene(ctx: SceneCtx) {
     placePlane()
     if (dragId >= 0) parkPending = true
     // defer: we may be inside the sweep's own onUpdate here
-    else setTimeout(park, ctx.reduced ? 0 : 500)
+    else { clearTimeout(parkTimer); parkTimer = window.setTimeout(park, ctx.reduced ? 0 : 500) }
     if (ctx.reduced || !el) {
       movePlane(0)
       return
@@ -648,7 +648,7 @@ export function hiddenScene(ctx: SceneCtx) {
     if (e.pointerId !== dragId) return
     dragId = -1
     root.classList.remove('dragging')
-    if (parkPending) setTimeout(park, ctx.reduced ? 0 : 300)
+    if (parkPending) { clearTimeout(parkTimer); parkTimer = window.setTimeout(park, ctx.reduced ? 0 : 300) }
   }
   lamp.addEventListener('pointerup', end)
   lamp.addEventListener('pointercancel', end)
@@ -713,6 +713,7 @@ export function hiddenScene(ctx: SceneCtx) {
   })
 
   let rraf = 0
+  let parkTimer = 0
   const ro = new ResizeObserver(() => {
     cancelAnimationFrame(rraf)
     rraf = requestAnimationFrame(layout)
@@ -723,6 +724,7 @@ export function hiddenScene(ctx: SceneCtx) {
   return () => {
     ro.disconnect()
     cancelAnimationFrame(rraf)
+    clearTimeout(parkTimer)
     flick?.kill()
     plTw?.kill()
     sweepTl?.kill()

@@ -542,60 +542,6 @@
 .t39p-steps .p2s-sheet .p2k-slip:focus-visible::before {
   translate: 0 -2px;
 }
-.t39p-steps .p2s-sheet .p2k-fold.open .p2k-slip {
-  display: none;
-}
-/* opened: a hanging scroll of paper in the right column */
-.p2s.p2s.t39p-steps .p2s-sheet:has(.p2k-fold.open) {
-  top: 2% !important;
-  left: auto !important;
-  right: 2% !important;
-  width: min(400px, 34%);
-  height: auto;
-  max-height: 92%;
-  box-sizing: border-box;
-  padding: 10px 18px 14px;
-  border-block: 15px solid transparent;
-  border-radius: 8px;
-  background:
-    linear-gradient(color-mix(in srgb, var(--lantern) 10%, var(--card)), var(--card)) padding-box,
-    linear-gradient(color-mix(in srgb, var(--umbra) 70%, var(--step-lo)), color-mix(in srgb, var(--lantern) 35%, var(--step-mid)) 5px, color-mix(in srgb, var(--umbra) 55%, var(--step-lo)) 15px, transparent 15px calc(100% - 15px), color-mix(in srgb, var(--umbra) 70%, var(--step-lo)) calc(100% - 15px), color-mix(in srgb, var(--lantern) 35%, var(--step-mid)) calc(100% - 10px), color-mix(in srgb, var(--umbra) 60%, var(--step-lo))) border-box;
-  box-shadow: 0 18px 30px -16px color-mix(in srgb, var(--umbra) 60%, transparent);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  animation: t39p-unroll 0.9s cubic-bezier(0.3, 0.6, 0.2, 1) both;
-}
-@media (max-width: 720px) {
-  .p2s.p2s.t39p-steps .p2s-sheet:has(.p2k-fold.open) {
-    left: 0 !important;
-    right: 0 !important;
-    width: auto;
-    max-height: 96%;
-  }
-}
-@keyframes t39p-unroll {
-  from {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-  }
-  12% {
-    opacity: 1;
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.t39p-steps .p2s-sheet .p2k-panel {
-  width: 100%;
-}
-.t39p-steps .p2s-sheet .p2k {
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-  padding-inline: 2px;
-}
 .t39p.is-still .t39p-sun,
 .t39p.is-still .t39p-ray,
 .t39p.is-still .t39p-floor-ray {

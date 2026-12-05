@@ -54,10 +54,10 @@ function scape(style: Style = 'ink', o: { sun?: [number, number, number]; boat?:
     P(ell(sx, sy, sr), 't7-v', { filter: 'url(#ink-wash)', 'fill-opacity': 0.9 }),
     P(RIDGE, 't7-k', { 'fill-opacity': 0.12, filter: 'url(#ink-wash)' }),
     P(MOUNT, 't7-k', { 'fill-opacity': 0.55, filter: 'url(#ink-wash)' }),
-    B(MOUNT_LINE.slice(0, 5), 3, 't7-k', { a: 0.05, b: 0.4 }, { filter: 'url(#ink-rough)' }),
-    B(MOUNT_LINE.slice(4), 1.8, 't7-k', { a: 0.2, b: 0.4 }, { filter: 'url(#ink-rough)', 'fill-opacity': 0.7 }),
+    B(MOUNT_LINE.slice(0, 5), 3, 't7-k', { a: 0.05, b: 0.4 }),
+    B(MOUNT_LINE.slice(4), 1.8, 't7-k', { a: 0.2, b: 0.4 }, { 'fill-opacity': 0.7 }),
     ...[[8, 104, 50], [70, 110, 60], [20, 116, 40]].map(([x, y, l]) => B([[x, y], [x + l, y]], 1.4, 't7-k3', { a: 0.3, b: 0.4 }, { 'fill-opacity': 0.6 })),
-    o.boat === false ? null : g({ filter: 'url(#ink-rough)' }, B(BOAT, 5.5, 't7-k', { a: 0.2, b: 0.2, min: 0.4 }), B([[122, 106], [123, 96]], 2.4, 't7-k'), P('M117 97L129 97L123 92Z', 't7-k')))
+    o.boat === false ? null : g(null, B(BOAT, 5.5, 't7-k', { a: 0.2, b: 0.2, min: 0.4 }), B([[122, 106], [123, 96]], 2.4, 't7-k'), P('M117 97L129 97L123 92Z', 't7-k')))
   return root
 }
 
@@ -114,7 +114,7 @@ function i2i(): Demo {
 function inpaint(): Demo {
   const base = g(at(40, 30), scape())
   const sun = base.querySelector('.t7-v') as SVGElement
-  const moon = g(at(40, 30), P(`M${116 - 12} 32a12 12 0 1 0 22 -6a10 10 0 1 1 -22 6Z`, 't7-k2', { filter: 'url(#ink-rough)' }), P(ell(100, 20, 1.2), 't7-k3'), P(ell(134, 44, 1), 't7-k3'))
+  const moon = g(at(40, 30), P(`M${116 - 12} 32a12 12 0 1 0 22 -6a10 10 0 1 1 -22 6Z`, 't7-k2'), P(ell(100, 20, 1.2), 't7-k3'), P(ell(134, 44, 1), 't7-k3'))
   const lasso = s('ellipse', { cx: 156, cy: 62, rx: 24, ry: 20, class: 't7s-lasso', pathLength: 1 })
   const dots = noise(134, 44, 44, 36, 40, 9)
   const root = g(null, frame(40, 30, 160, 120), base, moon, dots, lasso)
@@ -137,9 +137,9 @@ function outpaint(): Demo {
   const clip = s('rect', { x: 92, y: 62, width: 64, height: 48 })
   const pic = g({ 'clip-path': `url(#${clipId})` }, g(at(40, 30), scape()),
     // extra things that only exist beyond the old edges: a pine, birds
-    B([[52, 150], [58, 112], [50, 84]], 4, 't7-k', { a: 0.05, b: 0.6 }, { filter: 'url(#ink-rough)' }),
-    P(ell(52, 86, 13, 5), 't7-k', { 'fill-opacity': 0.8, filter: 'url(#ink-rough)' }),
-    P(ell(62, 100, 10, 4), 't7-k', { 'fill-opacity': 0.75, filter: 'url(#ink-rough)' }),
+    B([[52, 150], [58, 112], [50, 84]], 4, 't7-k', { a: 0.05, b: 0.6 }),
+    P(ell(52, 86, 13, 5), 't7-k', { 'fill-opacity': 0.8 }),
+    P(ell(62, 100, 10, 4), 't7-k', { 'fill-opacity': 0.75 }),
     B([[176, 48], [180, 51], [185, 47]], 1.6, 't7-k'), B([[186, 56], [189, 58], [193, 55]], 1.4, 't7-k'))
   const border = s('rect', { x: 92, y: 62, width: 64, height: 48, class: 't7s-edge' })
   const dots = noise(40, 30, 160, 120, 130, 21)

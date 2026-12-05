@@ -195,7 +195,6 @@ export class Pen {
   private cur: Layer
 
   constructor(readonly live: boolean, private readonly fx: 'full' | 'root' | 'none' = 'full') {
-    if (fx === 'root') this.root.setAttribute('filter', 'url(#ink-rough)')
     this.root.append(this.defs)
     this.main = this.cur = this.layer()
   }
@@ -205,8 +204,8 @@ export class Pen {
     const outer = s('g', { transform })
     const wash = s('g', f('ink-wash'))
     const dry = s('g', f('ink-dry'))
-    const solid = s('g', f('ink-rough'))
-    const ink = s('g', f('ink-rough'))
+    const solid = s('g')
+    const ink = s('g')
     let mask: SVGMaskElement | undefined
     if (this.live) {
       const id = nextId('t3m')

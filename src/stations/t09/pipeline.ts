@@ -299,7 +299,7 @@ export function pipelineScene(ctx: SceneCtx) {
   // the path between them: one brush stroke, inked darker as far as the visitor has walked
   const pathBase = s('path', { class: 'pb' })
   const pathInk = s('path', { class: 'pi' })
-  const path = s('svg', { class: 't9p-path', 'aria-hidden': 'true' }, s('g', { filter: low ? null : 'url(#ink-rough)' }, pathBase, pathInk))
+  const path = s('svg', { class: 't9p-path', 'aria-hidden': 'true' }, s('g', null, pathBase, pathInk))
   const steps = h('nav', { class: 't9p-steps', 'aria-label': C.stepsLabel }, path, h('ol', null, ...stepBtns))
   // behind the work: a far ridge in pale wash, sinking into a band of mist
   const sky = s('svg', { class: 't9p-sky', 'aria-hidden': 'true' })

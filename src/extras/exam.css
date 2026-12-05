@@ -8,12 +8,23 @@
   inset: 0;
   overflow: hidden;
   container: exam / size;
+  background:
+    radial-gradient(ellipse 58% 48% at 74% 24%, rgba(252, 214, 146, 0.36), transparent 62%),
+    linear-gradient(180deg, #e2dbc8 0%, #efe6d2 46%, var(--paper) 100%);
+}
+:root[data-part='2'] .ex {
+  background:
+    radial-gradient(ellipse 56% 48% at 74% 24%, rgba(247, 224, 168, 0.32), transparent 60%),
+    linear-gradient(180deg, #c6d3e2 0%, #dbe3ed 46%, var(--paper) 100%);
 }
 :root[data-theme='dark'] .ex {
   --ex-a0: color-mix(in srgb, var(--stone-2) 82%, var(--ink));
   --ex-a1: var(--stone-2);
   --ex-a2: var(--stone-3);
   --ex-light: rgba(255, 255, 255, 0.07);
+  background:
+    radial-gradient(ellipse 52% 46% at 74% 24%, rgba(255, 206, 122, 0.16), transparent 58%),
+    linear-gradient(180deg, #081222 0%, #122544 48%, #142236 100%);
 }
 .ex-defs {
   position: absolute;
@@ -120,49 +131,61 @@
   opacity: 0.14;
 }
 .g-mtn {
-  fill: var(--ink);
-  filter: url(#ink-wash);
+  fill: #4f6b70;
 }
 .g-mtn.far {
-  opacity: 0.055;
+  opacity: 0.22;
 }
 .g-mtn.near {
-  opacity: 0.09;
+  opacity: 0.34;
+}
+:root[data-theme='dark'] .g-mtn {
+  fill: #1b365a;
+}
+:root[data-theme='dark'] .g-mtn.far {
+  opacity: 0.45;
+}
+:root[data-theme='dark'] .g-mtn.near {
+  opacity: 0.68;
 }
 .g-hz path {
   fill: var(--ink);
-  opacity: 0.2;
+  opacity: 0.28;
 }
 .g-gate {
-  filter: url(#ink-rough);
+  filter: drop-shadow(0 6px 14px rgba(10, 18, 30, 0.18));
 }
 .g-ink {
-  fill: var(--ink);
-  opacity: 0.84;
+  fill: #2c2420;
+  opacity: 0.92;
 }
 /* the darker rim where wet ink gathers, and the paler wash pooled inside */
 .g-edge {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.1;
+  stroke: #1b1715;
+  stroke-width: 1.25;
   stroke-linejoin: round;
-  opacity: 0.55;
+  opacity: 0.72;
 }
 .g-inner {
-  fill: var(--paper);
-  opacity: 0.13;
-  filter: url(#ink-wash);
+  fill: #e8b590;
+  opacity: 0.14;
 }
 :root[data-theme='dark'] .g-gate {
-  opacity: 0.72;
-  filter: url(#ink-rough) drop-shadow(0 0 6px var(--glow));
+  opacity: 0.96;
+  filter: drop-shadow(0 8px 18px rgba(4, 10, 22, 0.52));
 }
 :root[data-theme='dark'] .g-ink {
-  fill: var(--ink-2);
-  opacity: 0.8;
+  fill: #8d3629;
+  opacity: 0.94;
+}
+:root[data-theme='dark'] .g-edge {
+  stroke: #091220;
+  opacity: 0.85;
 }
 :root[data-theme='dark'] .g-inner {
-  opacity: 0.22;
+  fill: #ffcf8f;
+  opacity: 0.16;
 }
 .g-birds path {
   fill: var(--ink);
@@ -228,6 +251,12 @@
     animation: none !important;
     opacity: 0.8;
   }
+}
+:root[data-quality='low'] :is(.g-halo, .g-shadow, .g-cshadow, .g-shi, .em-halo, .s-glow, .st-shadow, .st-light, .st-shade) {
+  filter: none;
+}
+:root[data-quality='low'] .g-here {
+  animation: none;
 }
 @keyframes ex-here {
   0% {

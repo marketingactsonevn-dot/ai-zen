@@ -1,5 +1,13 @@
 .scene.is-reading-page {
-  isolation:isolate; padding-inline:0; background:var(--paper); color:var(--ink);
+  isolation:isolate; padding-inline:0; color:var(--ink);
+  background:
+    radial-gradient(ellipse 64% 44% at 84% 12%, color-mix(in srgb, #f2c68a 18%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, #e6ddca 26%, var(--paper)), var(--paper) 48%);
+}
+:root[data-theme='dark'] .scene.is-reading-page {
+  background:
+    radial-gradient(ellipse 60% 44% at 84% 12%, rgba(255, 212, 134, 0.08), transparent 58%),
+    linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, #183254 20%, var(--paper)) 46%, var(--paper));
 }
 .scene.is-reading-page > .scene-foot { display:none; }
 .scene.is-reading-page > .scene-art {
@@ -43,8 +51,9 @@
 .lesson-choice-row { min-width:0; border-block-end:1px solid var(--line); }
 .lesson-choice {
   display:grid; grid-template-columns:1.65em minmax(0,1fr); align-items:baseline; gap:.5em;
-  width:100%; min-height:52px; padding:.75em .24em .72em 0; text-align:start; overflow-wrap:anywhere;
-  color:var(--ink); border:0; border-radius:0; background:none; font:450 clamp(.94rem,1.22vw,1.17rem)/1.45 var(--sans);
+  width:100%; min-height:52px; padding:.75em .45em .72em .35em; text-align:start; overflow-wrap:anywhere;
+  color:var(--ink); border:0; border-radius:4px; background:none; font:450 clamp(.94rem,1.22vw,1.17rem)/1.45 var(--sans);
+  transition:color .18s var(--ease), background-color .18s var(--ease);
 }
 .lesson-choice-key {
   justify-self:start; position:relative; color:var(--ink-2); font:500 1.05em/1 var(--serif);
@@ -92,7 +101,8 @@
 .lesson-primary { color:var(--ink); font-weight:600; }
 .lesson-primary .icon { color:var(--vermilion); flex:none; width:19px; }
 @media (hover:hover) {
-  .lesson-choice:hover:not([aria-disabled='true'],[aria-pressed='true']),.lesson-primary:hover,.lesson-link:hover,.lesson-retry:hover { color:var(--moss); }
+  .lesson-choice:hover:not([aria-disabled='true'],[aria-pressed='true']) { color:var(--moss); background:color-mix(in srgb,var(--moss-soft) 36%,transparent); }
+  .lesson-primary:hover,.lesson-link:hover,.lesson-retry:hover { color:var(--moss); }
   .lesson-choice:hover:not([aria-disabled='true'],[aria-pressed='true']) .lesson-choice-key::after { transform:scaleX(.66); }
   .lesson-primary:hover,.lesson-link:hover,.lesson-retry:hover { text-decoration:underline; text-underline-offset:4px; }
 }

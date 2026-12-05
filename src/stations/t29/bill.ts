@@ -61,19 +61,19 @@ function geo(W: number, H: number): Geo {
   }
   if (wide) {
     return make({
-      hz: H * 0.27, vx: W * 0.4, G: H * 0.72, far: W * 0.29, near: W * 0.545, nearW: W * 0.31,
-      stops: [6.2, 3.8, 2.6, 1.62], before: 0.17, page: 1.38, fold: 0.62,
-      stall: { x0: W * 0.715, x1: W * 0.955, yg: H * 0.8, ye: H * 0.33, yc: H * 0.555, k: 0.91 },
-      moon: [W * 0.3, H * 0.1, clamp(H * 0.05, 16, 30)],
-      lake: { cx: W * 0.3, cy: H * 0.29, rx: W * 0.23, ry: H * 0.032 },
+      hz: H * 0.25, vx: W * 0.39, G: H * 0.72, far: W * 0.38, near: W * 0.44, nearW: W * 0.36,
+      stops: [4.2, 2.95, 2.18, 1.66], before: 0.14, page: 1.44, fold: 0.46,
+      stall: { x0: W * 0.695, x1: W * 0.945, yg: H * 0.81, ye: H * 0.33, yc: H * 0.56, k: 0.9 },
+      moon: [W * 0.38, H * 0.095, clamp(H * 0.05, 16, 30)],
+      lake: { cx: W * 0.38, cy: H * 0.27, rx: W * 0.24, ry: H * 0.032 },
     })
   }
   return make({
-    hz: H * 0.2, vx: W * 0.42, G: H * 0.78, far: W * 0.28, near: W * 0.36, nearW: W * 0.62,
-    stops: [5.6, 3.5, 2.45, 1.72], before: 0.12, page: 1.5, fold: 0.6,
-    stall: { x0: W * 0.55, x1: W * 0.935, yg: H * 0.665, ye: H * 0.29, yc: H * 0.5, k: 0.92 }, // (inside the frame: its eave was cut)
-    moon: [W * 0.3, H * 0.075, W * 0.05],
-    lake: { cx: W * 0.36, cy: H * 0.215, rx: W * 0.42, ry: H * 0.022 },
+    hz: H * 0.19, vx: W * 0.43, G: H * 0.76, far: W * 0.36, near: W * 0.41, nearW: W * 0.64,
+    stops: [4.1, 2.85, 2.12, 1.62], before: 0.11, page: 1.42, fold: 0.44,
+    stall: { x0: W * 0.57, x1: W * 0.945, yg: H * 0.645, ye: H * 0.28, yc: H * 0.49, k: 0.92 },
+    moon: [W * 0.35, H * 0.075, W * 0.05],
+    lake: { cx: W * 0.38, cy: H * 0.205, rx: W * 0.42, ry: H * 0.022 },
   })
 }
 const Xc = (g: Geo, Z: number) => g.Xf + ((Z - g.Zf) * (g.Xn - g.Xf)) / (g.Zn - g.Zf)
@@ -100,10 +100,21 @@ export function billScene(): SceneDef {
       const today = viDate(TIDE.horizon.asOf)
       const back = s('svg', { class: 't29b-svg', 'aria-hidden': 'true' })
       const sand = s('svg', { class: 't29b-svg', 'aria-hidden': 'true' })
+      const trailSvg = s('svg', { class: 't29b-svg t29b-trail-svg', 'aria-hidden': 'true' })
       const foldSvg = s('svg', { class: 't29b-svg', 'aria-hidden': 'true' })
       const front = s('svg', { class: 't29b-svg', 'aria-hidden': 'true' })
+      const stepCount = h('span', { class: 't29b-step-num' }, `1/${N + 1}`)
+      const prevBtn = h('button', {
+        class: 't29b-step-btn', type: 'button', 'aria-label': '←',
+        onClick: () => jumpTo(Math.max(0, Math.round(tt * N) - 1)),
+      }, '‹')
+      const nextBtn = h('button', {
+        class: 't29b-step-btn', type: 'button', 'aria-label': '→',
+        onClick: () => jumpTo(Math.min(N, Math.round(tt * N) + 1)),
+      }, '›')
+      const pageBar = h('div', { class: 't29b-pagebar' }, stepCount, h('span', { class: 't29b-step-nav' }, prevBtn, nextBtn))
       const read = h('div', { class: 't29b-read' })
-      const page = h('div', { class: 't29b-page' }, read)
+      const page = h('div', { class: 't29b-page' }, pageBar, read)
       const disc = s('svg', { viewBox: '-40 -34 80 60', 'aria-hidden': 'true' }, paperweight())
       const valueText = (i: number) => (i < N ? fill(L.tideValue, { date: viDate(MS[i].date), label: MS[i].label }) : `${L.today} · ${today}`)
       const weight = h('div', {
@@ -112,28 +123,46 @@ export function billScene(): SceneDef {
       }, disc)
       // the phone's tags: a paper price tag that grows with every scrap of the bill, a wooden RAM tag; the stall's board
       const slips = MS.map(() => h('i', { class: 't29b-slip' }))
-      const price = h('div', { class: 't29b-ptag' }, h('span', { class: 't29b-tag-word' }, S.priceTag), h('span', { class: 't29b-slips' }, ...slips))
+      const priceVal = h('span', { class: 't29b-ptag-val' }, '$523')
+      const price = h('div', { class: 't29b-ptag' }, h('span', { class: 't29b-tag-word' }, S.priceTag), priceVal, h('span', { class: 't29b-slips' }, ...slips))
       const ram = h('div', { class: 't29b-rtag' }, h('span', { class: 't29b-tag-word' }, S.ramTag))
       const tags = h('div', { class: 't29b-tags', 'aria-hidden': 'true' }, price, ram)
       const board = h('div', { class: 't29b-board' }, ctx.fact(S.board as Fact, 'p', 't29b-board-text'))
-      const stopLabels = [...MS.map((m) => viDate(m.date)), L.today].map((d) => h('span', { class: 't29b-stop', 'aria-hidden': 'true' }, d))
-      const root = h('div', { class: 't29b', role: 'group', 'aria-label': S.art }, back, sand, foldSvg, front, ...stopLabels, tags, board, page, weight)
+      const stopMeta = [...MS.map((m) => ({ date: viDate(m.date), sub: m.label })), { date: L.today, sub: today }]
+      const stopLabels = stopMeta.map((d, idx) =>
+        h('button', {
+          class: 't29b-stop',
+          type: 'button',
+          'aria-pressed': String(idx === 0),
+          'aria-label': valueText(idx),
+          onClick: () => jumpTo(idx),
+        },
+        h('span', { class: 't29b-stop-idx', 'aria-hidden': 'true' }, String(idx + 1)),
+        h('span', { class: 't29b-stop-copy' },
+          h('span', { class: 't29b-stop-date' }, d.date),
+          h('span', { class: 't29b-stop-sub' }, d.sub))),
+      )
+      const root = h('div', { class: 't29b', role: 'group', 'aria-label': S.art }, back, sand, trailSvg, foldSvg, front, ...stopLabels, tags, board, page, weight)
       ctx.art.append(root)
       const stableH = stableHeight(ctx, [S.insight as Fact])
       const gd = guide(ctx)
       const step = gd.steps(S.prompts)
       step(0)
-      const dot = gd.dot(weight, { dir: [1, 1] })
-      // the stops are marked before anything moves: a groove down the strip with a tick at each (H2), dates on the sand
-      const way = gd.track(() => (g ? centreLine(g, g.stops[0], g.stops[N], 16) : [[0, 0], [0, 0]]), { ticks: N + 1 })
+      const dot = gd.dot(weight, { dir: [0.3, 1] })
+      // the stops are marked along the scroll's spine by our painted trailSvg (hide duplicate guide track so spine stays crisp)
       const target = gd.drop(price) // the price tag is where it all ends up (H3)
       let tagPt: Pt = [0, 0]
       let seen = 0 // the farthest stop reached
-      let hold = 0 // until when the weight rests in the notch of the stop it just reached
-      // H7: the weight slides a little toward the stall and back
-      const invite = () => !reached && !ctx.reduced && weight.animate([{ translate: '0 0' }, { translate: '9px 8px' }, { translate: '0 0' }], { duration: 900, easing: 'ease-in-out', composite: 'add' })
+      // H7: the weight slides a little along the timeline road and back
+      const invite = () => !reached && !ctx.reduced && weight.animate([{ translate: '0 0' }, { translate: '4px 12px' }, { translate: '0 0' }], { duration: 900, easing: 'ease-in-out', composite: 'add' })
       ctx.el.addEventListener('p2:idle', invite)
       ctx.onCleanup(() => ctx.el.removeEventListener('p2:idle', invite))
+      function jumpTo(idx: number) {
+        touched = true
+        root.classList.add('is-touched')
+        moveTo(clamp(idx, 0, N) / N, true)
+        ctx.chime('soft')
+      }
 
       /** a scrap of the bill flies from the weight to the price tag, which grows */
       function fly(i: number) {
@@ -141,6 +170,7 @@ export function billScene(): SceneDef {
         const from = onStrip(g, 0, g.stops[i])
         const done = () => {
           slips[i].classList.add('on')
+          if (i >= 1) price.classList.add('has-val')
           price.style.setProperty('--k', (1 + 0.17 * (i + 1)).toFixed(2))
         }
         if (ctx.reduced) return done()
@@ -162,6 +192,9 @@ export function billScene(): SceneDef {
       let reached = false
       let line: Pt[] = [] // the centre line on screen, stop 0 → today, for the pointer
       let leaves: SVGElement[] = []
+      let trailProg: SVGPathElement | null = null
+      let trailNodes: SVGCircleElement[] = []
+      let trailLeaders: SVGPathElement[] = []
 
       // ── the standing folds: each a paper panel hinged on the sand at its stop; its angle eases toward its target
       type Fold = { i: number; a: number; to: number; face: SVGPathElement; edge: SVGPathElement; sh: SVGPathElement; text: SVGGElement }
@@ -179,9 +212,9 @@ export function billScene(): SceneDef {
         const sl = Lf * Math.sin(r) * 0.7
         const q0 = onStrip(g, -0.96, Math.max(g.Zn, Z - sl)), q1 = onStrip(g, 0.96, Math.max(g.Zn, Z - sl))
         f.sh.setAttribute('d', `M${P(p00)}L${P(p10)}L${P(q1)}L${P(q0)}Z`)
-        // the date and label on its face: a 200 × 100 box mapped onto the panel (top-left = p01)
+        // the date on its standing flap (short and crisp, full details live on the foreground scroll card)
         f.text.setAttribute('transform', `matrix(${[(p11[0] - p01[0]) / 200, (p11[1] - p01[1]) / 200, (p00[0] - p01[0]) / 100, (p00[1] - p01[1]) / 100, p01[0], p01[1]].map((v) => v.toFixed(4)).join(' ')})`)
-        f.text.style.opacity = String(clamp((f.a - 30) / 30, 0, 1))
+        f.text.style.opacity = String(clamp((f.a - 36) / 28, 0, 1))
         f.face.classList.toggle('up', f.a > 40)
       }
       const loop = createLoop(root, (_t, dt) => {
@@ -206,17 +239,31 @@ export function billScene(): SceneDef {
         if (!ctx.reduced) loop.start()
       }
 
-      // the page: what the weight is on, written in ink (blank until the viewer moves the weight)
+      // the page: always readable on the near paper scroll (starts at Stop 1 so it is never a blank rectangle)
       function show(i: number) {
         weight.setAttribute('aria-valuenow', String(i))
         weight.setAttribute('aria-valuetext', valueText(i))
-        if (i === at || !touched) return
-        at = i
-        if (i > seen) {
+        stepCount.textContent = `${i + 1}/${N + 1}`
+        prevBtn.disabled = i <= 0
+        nextBtn.disabled = i >= N
+        stopLabels.forEach((btn, idx) => {
+          btn.setAttribute('aria-pressed', String(idx === i))
+          btn.classList.toggle('is-passed', touched ? idx <= i : idx === 0)
+        })
+        trailNodes.forEach((nd, idx) => {
+          nd.classList.toggle('is-cur', idx === i)
+          nd.classList.toggle('is-passed', touched ? idx <= i : idx === 0)
+        })
+        trailLeaders.forEach((ld, idx) => {
+          ld.classList.toggle('is-cur', idx === i)
+          ld.classList.toggle('is-passed', touched && idx <= i)
+        })
+        if (touched && i > seen) {
           for (let k = seen; k < Math.min(i, N); k++) fly(k)
           seen = i
-          hold = performance.now() + 650
         }
+        if (i === at) return
+        at = i
         page.classList.toggle('is-mist', i === N)
         if (i < N) {
           const m = MS[i]
@@ -224,7 +271,7 @@ export function billScene(): SceneDef {
           if (m.compare) read.append(compare(m.compare))
         } else {
           read.replaceChildren(h('p', { class: 't29b-eyebrow' }, `${L.today} · ${today} → ${L.horizon}`), ctx.fact(TIDE.horizon, 'p', 't29b-fact'))
-          if (!reached) {
+          if (touched && !reached) {
             reached = true
             // today: the RAM tag shrinks, the board is carved; look at the tag, then the insight
             root.classList.add('is-done')
@@ -236,10 +283,10 @@ export function billScene(): SceneDef {
             ctx.onCleanup(() => clearTimeout(tm))
           }
         }
-        if (!read.hasAttribute('aria-live')) read.setAttribute('aria-live', 'polite')
+        if (touched && !read.hasAttribute('aria-live')) read.setAttribute('aria-live', 'polite')
       }
 
-      // the weight at t: the fold under it stands, the passed ones lie back a little; the nearest stop fills the page
+      // the weight at t: glides smoothly along the luminous timeline spine; the nearest stop fills the reading scroll
       function moveTo(t: number, snap: boolean) {
         if (!g) return
         tt = clamp(t, 0, 1)
@@ -248,13 +295,18 @@ export function billScene(): SceneDef {
         const u = tt * N, i = Math.min(N - 1, Math.floor(u))
         const Z = 1 / (1 / g.stops[i] + (1 / g.stops[i + 1] - 1 / g.stops[i]) * (u - i)) // even on screen
         const [x, y] = onStrip(g, 0, Z)
-        const sc = clamp(1.7 / Z, 0.62, 1.05)
+        const sc = clamp(1.9 / Z, 0.78, 1.12)
         weight.style.transform = `translate3d(${f1(x)}px,${f1(y)}px,0) scale(${sc.toFixed(3)})`
         weight.classList.toggle('snap', snap)
         aimFolds(touched ? near : -1)
         leaves.forEach((l) => l.classList.toggle('lit', touched && DRAM / N <= tt + 0.02))
         root.classList.toggle('is-today', tt >= 1 - 0.02)
-        way.set(tt)
+        if (trailProg && line.length > 1) {
+          const endIdx = Math.max(1, Math.round(tt * (line.length - 1)))
+          const pts = line.slice(0, endIdx + 1)
+          trailProg.setAttribute('d', `M${pts.map(P).join('L')}`)
+          trailProg.style.opacity = touched || tt > 0.01 ? '1' : '0'
+        }
         show(near)
       }
       // the pointer → the nearest point of the centre line → t along the stops (even steps on screen between stops)
@@ -267,14 +319,15 @@ export function billScene(): SceneDef {
         return best / (line.length - 1)
       }
 
-      /** while dragging, the weight rests a moment in the notch of each new stop: no sliding past them all at once */
-      const notch = (t: number) => (performance.now() < hold ? Math.min(t, seen / N) : Math.min(t, (seen + 1) / N))
+      /** smooth direct glide when dragging or clicking any milestone plaque (no sticky drag lock) */
+      const notch = (t: number) => clamp(t, 0, 1)
       let drag: { id: number; left: number; top: number } | null = null
       root.addEventListener('pointerdown', (e) => {
-        if (e.button || !g || (e.target as Element).closest('button, a')) return
+        if (e.button || !g || (e.target as Element).closest('button, a, .t29b-page')) return
         const r = root.getBoundingClientRect()
         drag = { id: e.pointerId, left: r.left, top: r.top }
         root.setPointerCapture(e.pointerId)
+        root.classList.add('is-dragging')
         weight.focus({ preventScroll: true })
         touched = true
         root.classList.add('is-touched')
@@ -286,6 +339,7 @@ export function billScene(): SceneDef {
       const end = (e: PointerEvent) => {
         if (!drag || e.pointerId !== drag.id) return
         drag = null
+        root.classList.remove('is-dragging')
         target.lift(false)
         moveTo(tt, true)
       }
@@ -313,10 +367,16 @@ export function billScene(): SceneDef {
         root.style.height = `${f1(H)}px`
         g = geo(W, H)
         root.classList.toggle('tall', !g.wide)
-        for (const svg of [back, sand, foldSvg, front]) svg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
-        // the page: the near end of the strip; its words stay inside the paper's edges
-        const pl = Math.max(onStrip(g, -1, g.page)[0], onStrip(g, -1, g.Zn)[0]) + 14, pr0 = Math.min(onStrip(g, 1, g.page)[0], onStrip(g, 1, g.Zn)[0]) - 14
-        Object.assign(page.style, { left: `${f1(pl)}px`, width: `${f1(pr0 - pl)}px`, top: `${f1(onStrip(g, 0, g.page)[1] + 8)}px` })
+        for (const svg of [back, sand, trailSvg, foldSvg, front]) svg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
+        // the foreground reading scroll sheet: framed cleanly over the near strip with safe bottom margin
+        const pl = Math.max(onStrip(g, -1, g.page)[0], onStrip(g, -1, g.Zn)[0]) + 10
+        const pr0 = Math.min(onStrip(g, 1, g.page)[0], onStrip(g, 1, g.Zn)[0]) - 10
+        const minW = g.wide ? Math.min(W * 0.44, 460) : W - 20
+        const pageW = Math.max(pr0 - pl, minW)
+        const pageCx = (pl + pr0) / 2
+        const pageLeft = clamp(pageCx - pageW / 2, 10, W - pageW - 10)
+        const pageTop = Math.min(onStrip(g, 0, g.page)[1] - 6, H - (g.wide ? 172 : 176))
+        Object.assign(page.style, { left: `${f1(pageLeft)}px`, width: `${f1(pageW)}px`, top: `${f1(pageTop)}px` })
         // the line the pointer follows: even steps on screen between stops
         line = []
         for (let i = 0; i < N; i++)
@@ -354,11 +414,38 @@ export function billScene(): SceneDef {
         tagPt = [stall.tag[0] + 20, stall.tag[1] + 26]
         Object.assign(tags.style, { left: `${f1(stall.tag[0])}px`, top: `${f1(stall.tag[1])}px` })
         Object.assign(board.style, { left: `${f1(stall.board[0])}px`, top: `${f1(stall.board[1])}px`, width: `${f1(stall.board[2])}px` })
+        // visible Zen timeline spine + waypoint rings + subtle dashed leaders linking left plaques to the road
+        const fullSpine = centreLine(gg, gg.stops[0], gg.stops[N], 24)
+        const trailBase = s('path', { class: 't29b-trail-base', d: `M${fullSpine.map(P).join('L')}` })
+        trailProg = s('path', { class: 't29b-trail-prog', d: `M${P(fullSpine[0])}` }) as SVGPathElement
+        trailNodes = []
+        trailLeaders = []
+        // Enforce comfortable vertical breathing space between milestone plaques so none ever crowd
+        const rawYs = gg.stops.map((z) => onStrip(gg, -1, z)[1])
+        const minGap = gg.wide ? 54 : 36
+        const plaqueYs = [...rawYs]
+        for (let i = 1; i < plaqueYs.length; i++) {
+          if (plaqueYs[i] - plaqueYs[i - 1] < minGap) plaqueYs[i] = plaqueYs[i - 1] + minGap
+        }
+        const maxBottom = Math.min(onStrip(gg, 0, gg.page)[1] - (gg.wide ? 28 : 22), gg.H - 188)
+        if (plaqueYs[plaqueYs.length - 1] > maxBottom) {
+          const shift = plaqueYs[plaqueYs.length - 1] - maxBottom
+          for (let i = 0; i < plaqueYs.length; i++) plaqueYs[i] -= shift
+        }
         stopLabels.forEach((el, i) => {
-          const [x, y] = onStrip(gg, -1, gg.stops[i])
-          const tw = (el.textContent ?? '').length * (gg.wide ? 7 : 6)
-          Object.assign(el.style, { right: `${f1(Math.min(gg.W - x + 12, gg.W - tw - 6))}px`, top: `${f1(y)}px` })
+          const [sx] = onStrip(gg, -1, gg.stops[i])
+          const [cx, cy] = onStrip(gg, 0, gg.stops[i])
+          const py = plaqueYs[i]
+          const gap = gg.wide ? 22 : 8
+          const rightPx = clamp(gg.W - sx + gap, 10, gg.W - (gg.wide ? 220 : 112))
+          Object.assign(el.style, { right: `${f1(rightPx)}px`, top: `${f1(py)}px` })
+          const plaqueRightX = gg.W - rightPx + 2
+          const ld = s('path', { class: 't29b-leader', d: `M${f1(plaqueRightX)} ${f1(py)}L${f1(cx)} ${f1(cy)}` }) as SVGPathElement
+          const nd = s('circle', { class: 't29b-node', cx: f1(cx), cy: f1(cy), r: f1(gg.wide ? 6.5 + i * 0.6 : 5 + i * 0.5) }) as SVGCircleElement
+          trailLeaders.push(ld)
+          trailNodes.push(nd)
         })
+        trailSvg.replaceChildren(trailBase, trailProg, ...trailLeaders, ...trailNodes)
         moveTo(tt, true)
         gd.refresh()
       }

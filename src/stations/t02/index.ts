@@ -198,26 +198,33 @@ const seedScene: SceneDef = {
       btn.setAttribute('aria-label', S.again)
       const finish = () => {
         ctx.insight(S.insight, S.detail)
-        name.hidden = false
       }
       if (ctx.reduced) {
         paint.G = paint.F = paint.M = 1
         root.k = 1
+        name.hidden = false
+        place()
         paint.invalidate()
         finish()
         return
       }
       ctx.anim(() => {
         const tl = gsap.timeline({ onUpdate: () => paint.invalidate() })
-        tl.to(paint, { G: 1, duration: 3.6, ease: 'power1.inOut' }, 0.8)
-        tl.to(paint, { M: 1, duration: 1.8, ease: 'power2.out' }, 1.3)
-        tl.to(paint, { F: 1, duration: 3, ease: 'power2.out' }, 2.7)
+        tl.to(paint, { G: 1, duration: 3.4, ease: 'power1.inOut' }, 0.7)
+        tl.to(paint, { M: 1, duration: 1.8, ease: 'power2.out' }, 1.2)
+        tl.to(paint, { F: 1, duration: 2.6, ease: 'power2.out' }, 2.4)
         tl.add(() => {
           paint.sway = ctx.quality === 'high'
           finish()
-        }, 4.9)
-        tl.to(root, { k: 1, duration: 1.2, ease: 'power2.inOut' }, 5.1)
-        tl.fromTo(name, { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 -10% 0 0)', duration: 1.6, ease: 'power2.out', clearProps: 'clipPath' }, 5.9)
+        }, 4.7)
+        tl.to(root, { k: 1, duration: 1.1, ease: 'power2.inOut' }, 4.9)
+        tl.fromTo(name, { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, {
+          opacity: 1, clipPath: 'inset(0 -10% 0 0)', duration: 1.4, ease: 'power2.out', clearProps: 'clipPath',
+          onStart: () => {
+            name.hidden = false
+            place()
+          },
+        }, 5.6)
       })
     }
     btn.addEventListener('click', water)

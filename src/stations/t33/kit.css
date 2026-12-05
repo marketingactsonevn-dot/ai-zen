@@ -1,8 +1,8 @@
 /* Trạm 33 · shared station kit: scene base, washi paper, ink text on night, lantern, take-away sheet */
 .t33 {
-  --t33-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --t33-grain: var(--grain-ink);
   /* washi: long kozo fibres + fine grain */
-  --t33-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .4 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --t33-fibre: var(--grain-wood-h);
   --t33-wood: color-mix(in srgb, var(--rock-lo) 46%, #7a5a3c);
   --t33-wood-hi: color-mix(in srgb, var(--rock-mid) 40%, #a7865f);
   --t33-wood-lo: color-mix(in srgb, var(--wash) 55%, #5a3f28);
@@ -18,8 +18,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 :root[data-theme='dark'] .t33 {
-  --t33-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .87 0 0 0 0 .95 .36 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --t33-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .87 0 0 0 0 .95 .26 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --t33-grain: var(--grain-moon);
+  --t33-fibre: var(--grain-fibre-moon);
   --t33-wood: color-mix(in srgb, var(--rock-lo) 55%, #4f3a28);
   --t33-wood-hi: color-mix(in srgb, var(--rock-mid) 55%, #6e5238);
   --t33-wood-lo: color-mix(in srgb, var(--wash) 60%, #2c2018);
@@ -34,15 +34,9 @@
   height: 100%;
   pointer-events: none;
   /* the painted night melts into the page at the sides: no hard edge where the art box ends */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
 /* painted layers melt into the page at the sides and the foot of the art box (no hard edge where it ends) */
 .t33-fade {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 76%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 76%, transparent);
-  mask-composite: intersect;
 }
 
 /* text written straight onto the night (Noto Serif + a paper halo, no box) */

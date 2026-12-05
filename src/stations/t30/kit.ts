@@ -10,7 +10,6 @@ import type { SceneCtx } from '../types'
 
 export const f1 = (n: number) => (Math.round(n * 10) / 10).toString()
 export const P = (p: Pt) => `${f1(p[0])} ${f1(p[1])}`
-export const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 
 /** A bamboo culm from a to b, w thick: a near-even stroke, darker node rings, a moonlit edge, a cut mouth at b. */
 export function bamboo(a: Pt, b: Pt, w: number, seed: number, mouth = true, bend?: number): SVGGElement {
@@ -34,20 +33,30 @@ export function bamboo(a: Pt, b: Pt, w: number, seed: number, mouth = true, bend
     mouth ? s('ellipse', { class: 't30-mouth', cx: f1(b[0]), cy: f1(b[1]), rx: f1(w * 0.5), ry: f1(w * 0.26), transform: `rotate(${f1((Math.atan2(uy, ux) * 180) / Math.PI + 90)} ${f1(b[0])} ${f1(b[1])})` }) : null)
 }
 
-/** A small standing figure in a few strokes, feet at (x, y), `hh` tall, facing dir: hat, robe, an arm forward. */
+/** A sculpted Kyoto woodblock figure, feet at (x, y), `hh` tall, facing dir: wide sugegasa hat, tailored samue jacket & hakama, reaching sleeve. */
 export function figure(x: number, y: number, hh: number, seed: number, dir = 1, opt: { hat?: 'cone' | 'cap'; stoop?: number; arm?: number } = {}): string {
   const r = rng(seed)
   const u = hh / 10
   const st = (opt.stoop ?? 0.2) * dir
-  const neck: Pt = [x + st * u * 3, y - u * 7.6 + Math.abs(st) * u * 1.5]
-  const head: Pt = [neck[0] + st * u * 1.4, neck[1] - u * 1.1]
-  let d = stroke(curve(neck, [x + st * u * 1.6, y - u * 4], [x - dir * u * 0.3, y - u * 0.3], 8), u * 2.6, 0.12, 0.05, 0.55)
-  d += stroke([[x - dir * u * 1.4, y - u * 0.2], [x + dir * u * 0.4, y - u * 0.1], [x + dir * u * 1.5, y - u * 0.3]], u * 0.9, 0.2, 0.2, 0.4)
-  d += blob(head[0], head[1], u * 0.62, u * 0.7, seed, 0.1, 10)
-  if (opt.hat === 'cone') d += `M${P([head[0] - u * 2, head[1] - u * 0.1])}Q${P([head[0], head[1] - u * 2.2])} ${P([head[0] + u * 2, head[1] - u * 0.1])}Q${P([head[0], head[1] - u * 0.5])} ${P([head[0] - u * 2, head[1] - u * 0.1])}Z`
-  else if (opt.hat === 'cap') d += blob(head[0], head[1] - u * 0.6, u * 0.8, u * 0.4, seed + 1, 0.05, 8)
+  const Q = (dx: number, dy: number): Pt => [x + dir * dx * u, y - dy * u]
+  const neck: Pt = [x + st * u * 2.8, y - u * 7.6 + Math.abs(st) * u * 1.4]
+  const head: Pt = [neck[0] + st * u * 1.25, neck[1] - u * 1.05]
+  const coat =
+    `M${P([neck[0] - dir * u * 0.9, neck[1] + u * 0.2])}` +
+    `Q${P([neck[0] - dir * u * 1.5, y - u * 4.8])} ${P([x - dir * u * 1.25, y - u * 3.1])}` +
+    `L${P([x + dir * u * 1.35, y - u * 3.2])}` +
+    `Q${P([neck[0] + dir * u * 1.5, y - u * 5.2])} ${P([neck[0] + dir * u * 0.8, neck[1] + u * 0.3])}Z`
+  const legs =
+    `M${P([x - dir * u * 1.2, y - u * 3.2])}L${P(Q(-1.5, 0.2))}L${P(Q(-0.3, 0.1))}L${P([x - dir * u * 0.1, y - u * 2.4])}` +
+    `L${P(Q(0.55, 0.1))}L${P(Q(1.6, 0.25))}L${P([x + dir * u * 1.25, y - u * 3.3])}Z`
+  let d = coat + legs + blob(head[0], head[1], u * 0.64, u * 0.72, seed, 0.06, 12)
+  if (opt.hat === 'cone') {
+    d += `M${P([head[0] - u * 2.35, head[1] - u * 0.05])}Q${P([head[0] - u * 0.8, head[1] - u * 0.9])} ${P([head[0], head[1] - u * 2.15])}Q${P([head[0] + u * 0.8, head[1] - u * 0.9])} ${P([head[0] + u * 2.35, head[1] - u * 0.05])}Q${P([head[0], head[1] - u * 0.42])} ${P([head[0] - u * 2.35, head[1] - u * 0.05])}Z`
+  } else if (opt.hat === 'cap') {
+    d += `M${P([head[0] - u * 0.85, head[1] - u * 0.4])}Q${P([head[0], head[1] - u * 1.2])} ${P([head[0] + u * 0.95, head[1] - u * 0.45])}L${P([head[0] + u * 1.25, head[1] - u * 0.25])}Q${P([head[0], head[1] - u * 0.35])} ${P([head[0] - u * 0.85, head[1] - u * 0.4])}Z`
+  }
   const lift = opt.arm ?? 0
-  d += stroke(curve([neck[0] + dir * u * 0.2, neck[1] + u * 0.8], [neck[0] + dir * u * 1.6, neck[1] + u * (2.2 - lift)], [neck[0] + dir * u * (2.4 + r() * 0.3), neck[1] + u * (2.2 - lift * 1.6)], 6), u * 0.9, 0.1, 0.3, 0.4)
+  d += stroke(curve([neck[0] + dir * u * 0.25, neck[1] + u * 0.75], [neck[0] + dir * u * 1.55, neck[1] + u * (2.1 - lift)], [neck[0] + dir * u * (2.5 + r() * 0.25), neck[1] + u * (2.1 - lift * 1.55)], 8), u * 1.0, 0.1, 0.3, 0.45)
   return d
 }
 
@@ -108,7 +117,7 @@ export function blossom(x: number, y: number, R: number, seed: number): SVGEleme
   })
   return [
     s('path', { class: 't30-crown', d: blob(x, y - R * 1.3, R * 0.95, R * 0.6, seed, 0.3, 14), filter: 'url(#ink-wash)' }),
-    s('path', { class: 't30-limb', d: limbs, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't30-limb', d: limbs }),
     s('path', { class: 't30-flower', d: dots }),
   ]
 }

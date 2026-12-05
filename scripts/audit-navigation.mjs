@@ -155,6 +155,26 @@ try {
     assert.equal(await page.locator('.scene').count(), 1)
     return { theme: 'dark', quality: 'low', scenePreserved: true }
   })
+  await run(page, 'intro-and-garden-live-reduced-motion', async () => {
+    await page.goto(base + '#/')
+    await page.locator('.intro-btn').waitFor({ state: 'attached' })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForFunction(() => document.documentElement.dataset.motion === 'reduced')
+    assert.equal(await page.locator('.intro-btn').evaluate(el => getComputedStyle(el).opacity), '1')
+    await page.locator('.intro-btn').focus()
+    await page.keyboard.press('Enter')
+    assert.equal(await page.locator('.intro').count(), 0)
+    assert.equal(await page.locator('.walk-heading h1').evaluate(el => el === document.activeElement), true)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.waitForFunction(() => document.documentElement.dataset.motion === 'standard')
+    await page.locator('.walk-region').nth(1).evaluate(el => el.click())
+    assert.equal(await page.locator('.garden-scenery').count(), 2)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForFunction(() => document.documentElement.dataset.motion === 'reduced')
+    assert.equal(await page.locator('.garden-scenery').count(), 1)
+    assert.equal(await page.locator('.walk-step').count(), 0)
+    return { introVisible: true, immediateEntry: true, headingFocused: true, transitionCleared: true }
+  })
   await desktop.close()
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: 'light', reducedMotion: 'reduce' })

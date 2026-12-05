@@ -5,8 +5,7 @@ import { sliced } from '../../core/chunk'
 import { clamp, onSize, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
 import { guide, type Mark } from '../../ui/part2/guide'
 import type { SceneCtx } from '../types'
-import { C } from './content'
-import { F } from './night'
+import { C, F } from './content'
 import { bleedBelow, dprFor, grain, inkLine, layer, mix, moonDisc, mountains, noise, poly, rgba, smooth, soft, vgrad, watchTok, type C4, type Tok } from './cv'
 
 const K = C.scenes.credit
@@ -148,7 +147,7 @@ function compose(W: number, H: number): Comp {
     return {
       wide, S, jx: W * 0.47, jy: H * 0.72, S1: S * 2.5, jy1: H * 0.42 + S * 2.5 * Math.cos(E1),
       bench: [-1.9, 2.25, -0.5, 0.66], ZW: 0.9, win: [0.92, 1.46, 0.74, 1.26],
-      rack: [-1.32, 0, 0.06], rings: [[-0.66, 0, 0.5], [0.66, 0, 0.5]], glass: [1.08, 0, -0.06], bowl: [1.62, 0, 0.32], bowlR: 0.15,
+      rack: [-1.32, 0, 0.06], rings: [[-0.66, 0, 0.5], [0.66, 0, 0.5]], glass: [1.04, 0, -0.08], bowl: [1.7, 0, 0.36], bowlR: 0.15,
       tips: [1.5, 1.3, -0.9],
     }
   }
@@ -419,18 +418,22 @@ export function creditScene(ctx: SceneCtx) {
       }
     }
     g.restore()
-    const fw = Math.max(5, ww * 0.06)
+    const fw = Math.max(4.5, ww * 0.055)
     g.strokeStyle = rgba(pal.wood[0])
     g.lineWidth = fw
     g.strokeRect(w0x - fw / 2, w1y - fw / 2, ww + fw, wh + fw)
-    g.strokeStyle = rgba(mix(pal.wood[2], T.moon, 0.2), T.dark ? 0.35 : 0.6)
-    g.lineWidth = 1
+    g.strokeStyle = rgba(mix(pal.wood[2], T.moon, 0.28), T.dark ? 0.42 : 0.65)
+    g.lineWidth = 1.1
     g.strokeRect(w0x - fw, w1y - fw, ww + fw * 2, wh + fw * 2)
-    g.fillStyle = rgba(pal.wood[0], 0.9)
-    g.fillRect(wcx - 1.2, w1y, 2.4, wh)
-    g.fillRect(w0x, w1y + wh * 0.42 - 1.2, ww, 2.4)
+    // finer shoji-style kumiko lattice
+    g.fillStyle = rgba(pal.wood[0], 0.88)
+    g.fillRect(wcx - 1, w1y, 2, wh)
+    g.fillRect(w0x, w1y + wh * 0.36 - 0.9, ww, 1.8)
+    g.fillRect(w0x, w1y + wh * 0.68 - 0.9, ww, 1.8)
     g.fillStyle = rgba(pal.wood[1])
-    g.fillRect(w0x - fw * 1.6, w0y + fw * 0.4, ww + fw * 3.2, fw * 0.9) // sill
+    g.fillRect(w0x - fw * 1.5, w0y + fw * 0.35, ww + fw * 3, fw * 0.9) // sill
+    g.fillStyle = rgba(mix(T.moon, [255, 255, 255, 1], 0.3), T.dark ? 0.25 : 0.45)
+    g.fillRect(w0x - fw * 1.4, w0y + fw * 0.35, ww + fw * 2.8, 1.2) // moonlit sill lip
     yield
     // floor, deeper toward us, warm under the lamp
     g.fillStyle = vgrad(g, wb, HB, [[0, mix(pal.floor, T.umbra, 0.25), 1], [0.2, pal.floor, 1], [1, mix(pal.floor, T.umbra, 0.3), 1]])
@@ -452,38 +455,48 @@ export function creditScene(ctx: SceneCtx) {
   }
   function beamEnds(): [Pt, Pt, number, number] {
     const c = cp!
-    const a = pt(c.win[0] + (c.win[1] - c.win[0]) * 0.45, c.win[2] + (c.win[3] - c.win[2]) * 0.45, -c.ZW)
-    const b = pt(0.02, 1.02, 0)
+    const a = pt(c.win[0] + (c.win[1] - c.win[0]) * 0.42, c.win[2] + (c.win[3] - c.win[2]) * 0.48, -c.ZW)
+    const b = pt(0.04, 0.88, 0)
     const [w0x] = pt(c.win[0], 0, -c.ZW), [w1x] = pt(c.win[1], 0, -c.ZW)
-    return [a, b, (w1x - w0x) * 0.55, S * ri(1) * 1.3]
+    return [a, b, (w1x - w0x) * 0.68, S * ri(1) * 1.75]
   }
-  /** the beam as many thin strips across its width, each fading along its length, the whole fading at its edges */
+  /** velvety feathered moonlight cone from the window to the jar mouth (smooth layered Gaussian falloff, zero banding) */
   function beam(g: CanvasRenderingContext2D, k: number) {
     const [a, b, wa, wb] = beamEnds()
     const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1
     const nx = -dy / l, ny = dx / l
+    const moonCol = T.dark ? mix(T.moon, [226, 236, 255, 1], 0.25) : mix(T.moon, [255, 252, 240, 1], 0.42)
     g.save()
-    g.globalCompositeOperation = T.dark ? 'screen' : 'source-over'
-    const strips = lowQ ? 10 : 22
-    for (let i = 0; i < strips; i++) {
-      const u0 = i / strips - 0.5, u1 = (i + 1) / strips - 0.5
-      const bell = Math.exp(-(((u0 + u1) / 2) ** 2) * 9)
-      const p0: Pt = [a[0] + nx * wa * u0, a[1] + ny * wa * u0], p1: Pt = [a[0] + nx * wa * u1, a[1] + ny * wa * u1]
-      const q1: Pt = [b[0] + nx * wb * u1, b[1] + ny * wb * u1], q0: Pt = [b[0] + nx * wb * u0, b[1] + ny * wb * u0]
+    g.globalCompositeOperation = T.dark ? 'screen' : 'soft-light'
+    const layers = lowQ ? 6 : 14
+    for (let i = 0; i < layers; i++) {
+      const f = (i + 1) / layers
+      const halfA = wa * 0.52 * f
+      const halfB = wb * 0.62 * f
+      // outer layers are much fainter so the transverse profile is a seamless Gaussian glow
+      const wAlpha = Math.exp(-f * f * 2.4) * (T.dark ? 0.052 : 0.088) * k
+      const p0: Pt = [a[0] - nx * halfA, a[1] - ny * halfA], p1: Pt = [a[0] + nx * halfA, a[1] + ny * halfA]
+      const q1: Pt = [b[0] + nx * halfB, b[1] + ny * halfB], q0: Pt = [b[0] - nx * halfB, b[1] - ny * halfB]
       const gr = g.createLinearGradient(a[0], a[1], b[0], b[1])
-      gr.addColorStop(0, rgba(T.moon, (T.dark ? 0.2 : 0.42) * k * bell))
-      gr.addColorStop(0.75, rgba(T.moon, (T.dark ? 0.1 : 0.2) * k * bell))
-      gr.addColorStop(1, rgba(T.moon, (T.dark ? 0.04 : 0.08) * k * bell))
+      gr.addColorStop(0, rgba(moonCol, wAlpha * 0.25))
+      gr.addColorStop(0.18, rgba(moonCol, wAlpha * 1.15))
+      gr.addColorStop(0.68, rgba(moonCol, wAlpha * 0.58))
+      gr.addColorStop(1, rgba(moonCol, 0))
       g.fillStyle = gr
       poly(g, [p0, p1, q1, q0])
       g.fill()
     }
+    // subtle moon-bloom pooling softly at the window mouth & jar lip
+    soft(g, a[0], a[1], wa * 0.85, wa * 0.7, moonCol, (T.dark ? 0.14 : 0.2) * k)
+    soft(g, b[0], b[1] + S * 0.06, wb * 0.65, wb * 0.28, moonCol, (T.dark ? 0.12 : 0.16) * k)
     for (const [u, v, rr, al] of DUST) {
-      const x = lerp(a[0], b[0], u) + nx * lerp(wa, wb, u) * v, y = lerp(a[1], b[1], u) + ny * lerp(wa, wb, u) * v
-      soft(g, x, y, rr * 2.4, rr * 2.4, T.moon, (0.15 + al * 0.35) * k * Math.exp(-v * v * 4))
-      g.fillStyle = rgba(mix(T.moon, [255, 255, 255, 1], 0.4), (0.25 + al * 0.5) * k * Math.exp(-v * v * 4))
+      const x = lerp(a[0], b[0], u) + nx * lerp(wa * 0.42, wb * 0.48, u) * v
+      const y = lerp(a[1], b[1], u) + ny * lerp(wa * 0.42, wb * 0.48, u) * v
+      const env = Math.sin(Math.PI * clamp(u, 0.05, 0.95)) * Math.exp(-v * v * 4.5)
+      soft(g, x, y, rr * 1.9, rr * 1.9, moonCol, (0.1 + al * 0.22) * k * env)
+      g.fillStyle = rgba(mix(moonCol, [255, 255, 255, 1], 0.55), (0.18 + al * 0.36) * k * env)
       g.beginPath()
-      g.arc(x, y, rr * 0.55, 0, 6.3)
+      g.arc(x, y, rr * 0.42, 0, 6.3)
       g.fill()
     }
     g.restore()
@@ -571,12 +584,38 @@ export function creditScene(ctx: SceneCtx) {
   function jarShadows(g: CanvasRenderingContext2D) {
     // the moon (back right, high) lays a long shadow forward and left over the bench; the lamp's falls back right
     const [ax, ay] = pt(-0.6, 0, 0.32)
-    soft(g, ax, ay, S * 0.95, S * 0.16, T.umbra, T.dark ? 0.45 : 0.3, 0.22)
+    soft(g, ax, ay, S * 0.95, S * 0.16, T.umbra, T.dark ? 0.48 : 0.32, 0.22)
     const [bx, by] = pt(0.45, 0, -0.28)
-    soft(g, bx, by, S * 0.6, S * 0.14, T.umbra, T.dark ? 0.4 : 0.22, -0.1)
-    // the foot sits in the bench: a tight dark ring of contact under it
+    soft(g, bx, by, S * 0.6, S * 0.14, T.umbra, T.dark ? 0.42 : 0.22, -0.1)
+    // turned dark-cedar ceramic stand (kadan) grounding the water jar solidly on the bench
     const [fx0, fy0] = pt(0, 0, 0)
-    soft(g, fx0, fy0 + 1, S * 0.3, S * 0.3 * se + 4, T.umbra, T.dark ? 0.9 : 0.65, 0, 0.62)
+    const sr = S * 0.275, sry = Math.max(4, sr * se * 1.06), sh = Math.max(4.5, S * 0.026)
+    soft(g, fx0, fy0 + sh + 2, sr * 1.24, sry * 1.45, T.umbra, T.dark ? 0.9 : 0.6, 0, 0.6)
+    const standDk = mix(pal.wood[0], T.umbra, 0.48)
+    const standMid = mix(pal.wood[0], pal.wood[1], 0.45)
+    const standHi = mix(pal.wood[2], T.lantern, 0.28)
+    const sg = g.createLinearGradient(fx0 - sr, 0, fx0 + sr, 0)
+    sg.addColorStop(0, rgba(standHi))
+    sg.addColorStop(0.35, rgba(standMid))
+    sg.addColorStop(1, rgba(standDk))
+    g.fillStyle = sg
+    g.beginPath()
+    g.ellipse(fx0, fy0 + sh, sr, sry, 0, 0, Math.PI)
+    g.lineTo(fx0 - sr, fy0)
+    g.ellipse(fx0, fy0, sr, sry, 0, Math.PI, 0, true)
+    g.closePath()
+    g.fill()
+    g.fillStyle = rgba(mix(standMid, T.umbra, 0.18))
+    g.beginPath()
+    g.ellipse(fx0, fy0, sr, sry, 0, 0, Math.PI * 2)
+    g.fill()
+    g.strokeStyle = rgba(mix(standHi, T.moon, 0.35), T.dark ? 0.42 : 0.65)
+    g.lineWidth = 1
+    g.beginPath()
+    g.ellipse(fx0, fy0, sr * 0.98, sry * 0.96, 0, Math.PI * 0.95, Math.PI * 1.95)
+    g.stroke()
+    // tight ambient occlusion ring where the stoneware foot meets the stand
+    soft(g, fx0, fy0 + 0.5, S * 0.24, Math.max(3, S * 0.24 * se + 2), T.umbra, T.dark ? 0.92 : 0.68, 0, 0.65)
   }
 
   /** points of a horizontal circle (radius r at y) from φ a to b */
@@ -660,12 +699,12 @@ export function creditScene(ctx: SceneCtx) {
     g.restore()
   }
 
-  /** the two faces of the cut: the clay wall in section, its thickness lighter than the glaze, with the grain of the clay */
+  /** the two faces of the cut: refined bisque stoneware wall in section with clean glaze-collar edge & delicate volume ticks */
   function faces(g: CanvasRenderingContext2D) {
     for (const ph of [PB, PA]) {
       g.beginPath()
-      profile(g, ro, ph, 0, 1, true, 48)
-      profile(g, ri, ph, 1, YIN, false, 48)
+      profile(g, ro, ph, 0, 1, true, 56)
+      profile(g, ri, ph, 1, YIN, false, 56)
       pj(0, YIN, 0)
       g.lineTo(PX, PY)
       pj(0, 0, 0)
@@ -674,73 +713,93 @@ export function creditScene(ctx: SceneCtx) {
       const [ax] = pt(0, 0.5, 0)
       pr(ro(0.5), 0.5, ph)
       const gr = g.createLinearGradient(ax, 0, PX, 0)
-      gr.addColorStop(0, rgba(mix(pal.clay, T.umbra, 0.25)))
-      // the broad face turns to the lamp; the narrow one is seen edge-on, in shade
-      gr.addColorStop(1, rgba(ph === PA ? pal.clayLit : mix(pal.clay, T.umbra, 0.28)))
+      const stoneA = mix(pal.clay, T.umbra, T.dark ? 0.46 : 0.34)
+      const stoneB = ph === PA ? mix(pal.clayLit, pal.glaze[2], 0.32) : mix(pal.clay, T.umbra, T.dark ? 0.42 : 0.3)
+      gr.addColorStop(0, rgba(stoneA))
+      gr.addColorStop(0.75, rgba(stoneB))
+      gr.addColorStop(1, rgba(mix(stoneB, pal.glaze[3], 0.4)))
       g.fillStyle = gr
       g.fill()
-      // the grain: strokes running along the wall inside the band, the base slab's own
+      // subtle vertical stoneware shade (darker near base slab & inner corner)
+      const [, yTop] = pt(0, 1, 0), [, yBot] = pt(0, 0, 0)
+      g.save()
+      g.clip()
+      g.fillStyle = vgrad(g, yTop, yBot, [[0, T.umbra, 0.08], [0.55, T.umbra, 0], [1, T.umbra, T.dark ? 0.38 : 0.24]])
+      g.fillRect(0, yTop - 6, W, yBot - yTop + 12)
+      g.restore()
+      // fine mineral stoneware grain along the cut wall
       const r = rng(ph === PA ? 3431 : 3432)
-      for (let k = 0; k < 9; k++) {
-        const f = 0.2 + r() * 0.6, y0 = 0.08 + r() * 0.6, y1 = Math.min(0.99, y0 + 0.12 + r() * 0.3)
+      for (let k = 0; k < 10; k++) {
+        const f = 0.2 + r() * 0.6, y0 = 0.08 + r() * 0.6, y1 = Math.min(0.98, y0 + 0.1 + r() * 0.28)
         const pts: Pt[] = []
         for (let j = 0; j <= 10; j++) {
           const y = y0 + ((y1 - y0) * j) / 10
           pr(lerp(ri(y), ro(y), f), y, ph)
           pts.push([PX, PY])
         }
-        inkLine(g, pts, 0.8, T.umbra, 0.3, 0.3, 0.3, 0.1)
+        inkLine(g, pts, 0.7, T.umbra, 0.24, 0.3, 0.3, 0.1)
       }
-      for (let k = 0; k < 5; k++) {
-        const y = YIN * (0.2 + r() * 0.6), a = r() * 0.6, b = a + 0.2 + r() * 0.3
-        inkLine(g, [pt(Math.sin(ph) * ro(y) * a, y, Math.cos(ph) * ro(y) * a), pt(Math.sin(ph) * ro(y) * b, y, Math.cos(ph) * ro(y) * b)], 0.8, T.umbra, 0.28, 0.3, 0.3, 0.1)
-      }
-      // the scale: a notch at each tenth on the inner edge, the half mark longer
+      // calibrated volume notches carved neatly into the cut stoneware rim
       for (let i = 0; i < MARKS.length; i++) {
         const y = MARKS[i]
-        const a = pt(Math.sin(ph) * ri(y), y, Math.cos(ph) * ri(y)), b = pt(Math.sin(ph) * (ri(y) + TH * (i === 4 ? 0.9 : 0.55)), y, Math.cos(ph) * (ri(y) + TH * (i === 4 ? 0.9 : 0.55)))
-        inkLine(g, [a, b], i === 4 ? 1.8 : 1.2, T.wash, 0.85, 0.1, 0.1, 0.5)
+        const a = pt(Math.sin(ph) * ri(y), y, Math.cos(ph) * ri(y)), b = pt(Math.sin(ph) * (ri(y) + TH * (i === 4 ? 0.85 : 0.5)), y, Math.cos(ph) * (ri(y) + TH * (i === 4 ? 0.85 : 0.5)))
+        inkLine(g, [a, b], i === 4 ? 1.6 : 1.05, T.wash, 0.78, 0.1, 0.1, 0.5)
       }
-      // a clean cut: an ink line along its outer edge, a lit line on the inner one
+      // crisp glaze-layer bevel along outer cut edge & soft light catch on inner cut edge
       g.beginPath()
-      profile(g, ro, ph, 0.01, 0.995, true, 40)
-      g.strokeStyle = rgba(T.wash, 0.55)
-      g.lineWidth = 1
+      profile(g, ro, ph, 0.01, 0.996, true, 48)
+      g.strokeStyle = rgba(mix(pal.glaze[4], T.moon, 0.25), T.dark ? 0.45 : 0.62)
+      g.lineWidth = 1.6
       g.stroke()
       g.beginPath()
-      profile(g, ri, ph, YIN + 0.01, 0.995, true, 40)
-      g.strokeStyle = rgba(mix(T.lantern, T.moon, 0.4), T.dark ? 0.3 : 0.55)
-      g.lineWidth = 0.8
+      profile(g, ro, ph, 0.01, 0.996, true, 48)
+      g.strokeStyle = rgba(T.wash, 0.55)
+      g.lineWidth = 0.85
+      g.stroke()
+      g.beginPath()
+      profile(g, ri, ph, YIN + 0.01, 0.995, true, 48)
+      g.strokeStyle = rgba(mix(T.lantern, T.moon, 0.45), T.dark ? 0.34 : 0.55)
+      g.lineWidth = 0.9
       g.stroke()
     }
   }
 
-  /** the glazed outer body: painted ring by ring, bottom to top, each band lit by its own gradient; the wedge left open */
+  /** the glazed outer body: painted in fine overlapping porcelain bands so glaze shading is velvety smooth */
   function* jarBody(g: CanvasRenderingContext2D) {
-    const NB = lowQ ? 64 : 116
+    const NB = lowQ ? 84 : 156
     for (let i = 0; i < NB; i++) {
-      if (i % 30 === 29) yield
-      const y0 = i / NB, y1 = Math.min(1, (i + 1.35) / NB), ym = (i + 0.5) / NB
+      if (i % 38 === 37) yield
+      const y0 = i / NB, y1 = Math.min(1, (i + 1.55) / NB), ym = (i + 0.5) / NB
       const r0 = ro(y0), r1 = ro(y1), rm = ro(ym)
       const phv = Math.acos(clamp(sl(ym) * te, -1, 1))
       pr(rm, ym, -Math.PI / 2)
       const xa = PX
       pr(rm, ym, Math.PI / 2)
       const gr = g.createLinearGradient(xa, 0, PX, 0)
-      for (let j = 0; j <= 14; j++) gr.addColorStop(j / 14, glazeAt(Math.asin(clamp(-1 + j / 7, -1, 1)), ym))
+      for (let j = 0; j <= 16; j++) gr.addColorStop(j / 16, glazeAt(Math.asin(clamp(-1 + j / 8, -1, 1)), ym))
       g.fillStyle = gr
       g.beginPath()
       if (-phv < PA) band(g, -phv, PA, r0, y0, r1, y1)
       if (PB < phv) band(g, PB, phv, r0, y0, r1, y1)
       g.fill()
     }
-    // the lip: the top of the rim round the three quarters still standing
+    // sculpted rolled ceramic lip round the three-quarters rim (base tone + inner glaze bevel + warm highlight)
     g.beginPath()
-    ring(g, ro(1), 1, PB, PA + 2 * Math.PI, true, 40)
-    ring(g, ri(1), 1, PA + 2 * Math.PI, PB, false, 40)
+    ring(g, ro(1), 1, PB, PA + 2 * Math.PI, true, 48)
+    ring(g, ri(1), 1, PA + 2 * Math.PI, PB, false, 48)
     g.closePath()
-    g.fillStyle = rgba(mix(pal.glaze[4], T.moon, 0.2))
+    const [lx] = pt(-ro(1), 1, 0), [rx] = pt(ro(1), 1, 0)
+    const lipG = g.createLinearGradient(lx, 0, rx, 0)
+    lipG.addColorStop(0, rgba(mix(pal.glaze[4], T.lantern, 0.25)))
+    lipG.addColorStop(0.55, rgba(mix(pal.glaze[3], T.moon, 0.22)))
+    lipG.addColorStop(1, rgba(mix(pal.glaze[2], T.moon, 0.3)))
+    g.fillStyle = lipG
     g.fill()
+    g.beginPath()
+    ring(g, (ro(1) + ri(1)) * 0.5, 1.003, PB, PA + 2 * Math.PI, true, 48)
+    g.strokeStyle = rgba(mix(T.moon, [255, 255, 255, 1], 0.45), T.dark ? 0.34 : 0.72)
+    g.lineWidth = Math.max(1.2, S * 0.008)
+    g.stroke()
   }
   function band(g: CanvasRenderingContext2D, a: number, b: number, r0: number, y0: number, r1: number, y1: number) {
     const n = Math.max(3, Math.ceil(Math.abs(b - a) / 0.09))
@@ -939,27 +998,50 @@ export function creditScene(ctx: SceneCtx) {
       const yy = ry - S * rh * se * 0.22 + i * S * rh * se * 0.15, ww = S * rh * (0.36 - Math.abs(i - 1.5) * 0.08)
       inkLine(g, [[rx - ww / 2, yy], [rx + ww / 2, yy + 0.4]], 1.4, T.moon, 0.75 * mk, 0.3, 0.3, 0.1)
     }
-    // the two faces of the water column, darkening with depth
+    // the two faces of the water column, luminous indigo-jade darkening smoothly with depth + subtle refraction edge
     for (const ph of [PB, PA]) {
       g.beginPath()
       pj(0, YIN, 0)
       g.moveTo(PX, PY)
-      for (let k = 0; k <= 24; k++) {
-        const y = YIN + ((hh - YIN) * k) / 24
-        pr(ri(y), k === 24 ? sy(rh, ph) : y, ph)
+      for (let k = 0; k <= 28; k++) {
+        const y = YIN + ((hh - YIN) * k) / 28
+        pr(ri(y), k === 28 ? sy(rh, ph) : y, ph)
         g.lineTo(PX, PY)
       }
       pj(0, hh, 0)
       g.lineTo(PX, PY)
       g.closePath()
       const [, ty] = pt(0, hh, 0), [, by] = pt(0, YIN, 0)
-      // lit from the surface: a moonlit band under the meniscus, so the level reads even when the jar is full
-      g.fillStyle = vgrad(g, ty, by, [[0, mix(pal.water, T.moon, T.dark ? 0.34 : 0.26), 1], [0.12, mix(pal.water, T.moon, T.dark ? 0.16 : 0.12), 1], [0.45, pal.water, 1], [1, pal.deep, 1]])
+      const wTop = mix(mix(pal.water, T.moon, T.dark ? 0.42 : 0.34), [140, 200, 212, 1], T.dark ? 0.14 : 0.16)
+      const wMid = mix(pal.water, [74, 130, 152, 1], 0.14)
+      g.fillStyle = vgrad(g, ty, by, [[0, wTop, 0.96], [0.16, mix(wTop, wMid, 0.55), 0.96], [0.55, wMid, 0.98], [1, pal.deep, 1]])
       g.fill()
       if (ph === PB) {
-        g.fillStyle = rgba(T.umbra, T.dark ? 0.25 : 0.15)
+        g.fillStyle = rgba(T.umbra, T.dark ? 0.28 : 0.16)
         g.fill()
       }
+      // soft ambient occlusion hugging the inner clay wall & floor
+      g.save()
+      g.clip()
+      const [c0x] = pt(0, (hh + YIN) * 0.5, 0)
+      pr(ri((hh + YIN) * 0.5), (hh + YIN) * 0.5, ph)
+      const wg2 = g.createLinearGradient(c0x, 0, PX, 0)
+      wg2.addColorStop(0, rgba(T.moon, T.dark ? 0.08 : 0.12))
+      wg2.addColorStop(0.76, rgba(T.umbra, 0))
+      wg2.addColorStop(1, rgba(T.umbra, T.dark ? 0.34 : 0.22))
+      g.fillStyle = wg2
+      g.fillRect(0, ty - 6, W, by - ty + 14)
+      g.restore()
+    }
+    // subtle translucent center crease between the two cut planes of water
+    inkLine(g, [pt(0, hh, 0), pt(0, YIN, 0)], 1.2, mix(T.moon, [220, 240, 255, 1], 0.3), T.dark ? 0.26 : 0.36, 0.15, 0.35, 0.3)
+    // concentric subtle surface ripples around the reflected moon
+    g.strokeStyle = rgba(T.dark ? T.moon : T.card, (T.dark ? 0.22 : 0.45) * mk)
+    g.lineWidth = 0.85
+    for (let k = 1; k <= 2; k++) {
+      g.beginPath()
+      g.ellipse(rx, ry, S * rh * (0.22 + k * 0.14), Math.max(1.8, S * rh * (0.22 + k * 0.14) * se), 0, 0, Math.PI * 2)
+      g.stroke()
     }
     // the meniscus: a bright edge round the surface and along the section's top, read against the notches
     g.beginPath()
@@ -969,19 +1051,20 @@ export function creditScene(ctx: SceneCtx) {
       if (k) g.lineTo(PX, PY)
       else g.moveTo(PX, PY)
     }
-    g.strokeStyle = rgba(T.dark ? T.moon : T.card, T.dark ? 0.75 : 0.9)
-    g.lineWidth = 1.8
+    g.strokeStyle = rgba(T.dark ? T.moon : T.card, T.dark ? 0.82 : 0.95)
+    g.lineWidth = 1.9
     g.stroke()
     for (const ph of [PA, PB]) {
       const a = pt(0, hh, 0), b = (pr(rh, sy(rh, ph), ph), [PX, PY] as Pt)
-      inkLine(g, [a, b], 1.6, T.dark ? T.moon : T.card, T.dark ? 0.7 : 0.95, 0.04, 0.04, 0.6)
-      inkLine(g, [[a[0], a[1] + 2], [b[0], b[1] + 2]], 1, T.wash, T.dark ? 0.5 : 0.3, 0.04, 0.04, 0.6)
+      inkLine(g, [a, b], 1.8, mix(T.dark ? T.moon : T.card, [255, 255, 255, 1], 0.3), T.dark ? 0.8 : 0.96, 0.04, 0.04, 0.6)
+      inkLine(g, [[a[0], a[1] + 2.2], [b[0], b[1] + 2.2]], 1.1, T.wash, T.dark ? 0.45 : 0.28, 0.04, 0.04, 0.6)
     }
-    // the section of the column: faint bands of light caught in it, thinning with depth
+    // the section of the column: delicate curved light caustics, thinning with depth
     for (let i = 1; i < 6; i++) {
-      const y = hh - (hh - YIN) * (i / 6) * (0.9 + 0.1 * noise(i, 2))
-      const a = pt(0, y, 0), b = (pr(ri(y) * 0.96, y, PA), [PX, PY] as Pt)
-      inkLine(g, [a, b], 1 + (6 - i) * 0.25, T.moon, (T.dark ? 0.1 : 0.16) * (1 - i / 7), 0.3, 0.3, 0.1)
+      const y = hh - (hh - YIN) * (i / 6) * (0.9 + 0.08 * noise(i, 2))
+      const a = pt(0, y, 0), b = (pr(ri(y) * 0.92, y, PA), [PX, PY] as Pt)
+      const m: Pt = [(a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5 + (i % 2 ? 1.8 : -1.4)]
+      inkLine(g, [a, m, b], 1.1 + (6 - i) * 0.22, mix(T.moon, [180, 230, 240, 1], 0.25), (T.dark ? 0.14 : 0.2) * (1 - i / 7), 0.3, 0.3, 0.1)
     }
     // light falling through the water from the mouth
     if (!lowQ) {
@@ -1053,123 +1136,354 @@ export function creditScene(ctx: SceneCtx) {
   function glasses(g: CanvasRenderingContext2D) {
     const c = cp!
     const [gx, gy, gz] = c.glass
-    const p0 = pt(gx - 0.17, gy + 0.02, gz), p1 = pt(gx + 0.17, gy + 0.02, gz)
-    inkLine(g, [p0, p1], Math.max(4, S * 0.03), pal.wood[1], 1, 0.02, 0.02, 0.8)
-    soft(g, ...pt(gx - 0.05, gy, gz + 0.06), S * 0.26, S * 0.05, T.umbra, T.dark ? 0.5 : 0.3, 0.15)
+    // lacquered tray base with grounded shadow and lit bevel
+    const [tx, ty] = pt(gx, gy + 0.014, gz)
+    const trayW = S * 0.21, trayH = Math.max(4.5, S * 0.032)
+    soft(g, tx - S * 0.03, ty + trayH * 0.7, S * 0.26, S * 0.052, T.umbra, T.dark ? 0.62 : 0.34, 0.08)
+    g.fillStyle = rgba(pal.wood[0])
+    g.beginPath()
+    g.roundRect(tx - trayW, ty - trayH * 0.4, trayW * 2, trayH, 3)
+    g.fill()
+    g.fillStyle = rgba(mix(pal.wood[2], T.lantern, 0.22), 0.9)
+    g.fillRect(tx - trayW + 2, ty - trayH * 0.4, trayW * 2 - 4, 1.4)
     for (let i = 0; i < 2; i++) {
-      const [bx, by] = pt(gx + (i ? 0.09 : -0.09), gy + 0.03, gz)
-      const u = S * 0.07, hgt = S * 0.3
+      const [bx, by0] = pt(gx + (i ? 0.095 : -0.095), gy + 0.025, gz)
+      const by = by0 - 1
+      const u = S * (i === 1 ? 0.082 : 0.072), hgt = S * (i === 1 ? 0.34 : 0.31)
+      const capH = Math.max(4, S * 0.024)
+      const capRy = Math.max(2.2, u * 0.24)
       const armed = i === 0 || pick[2] === 1
+      const topY = by - hgt + capH
+      const botY = by - capH
+      const midY = (topY + botY) / 2
+      const bw = u * 0.66
+      const woodDk = mix(pal.wood[0], T.umbra, 0.32)
+      const woodMid = armed ? pal.wood[1] : mix(pal.wood[1], pal.wood[0], 0.35)
+      const woodHi = armed ? mix(pal.wood[2], T.lantern, 0.3) : pal.wood[2]
+      const brass = mix(T.lantern, [235, 205, 130, 1], 0.45)
+
       g.save()
-      g.globalAlpha = armed ? 1 : 0.55
-      g.fillStyle = rgba(pal.wood[armed ? 2 : 1])
-      g.fillRect(bx - u, by - S * 0.018, u * 2, S * 0.018)
-      g.fillRect(bx - u, by - hgt, u * 2, S * 0.018)
-      g.fillStyle = rgba(pal.wood[0])
-      g.fillRect(bx - u * 0.85, by - hgt, S * 0.008, hgt)
-      g.fillRect(bx + u * 0.85 - S * 0.008, by - hgt, S * 0.008, hgt)
-      const top = by - hgt + S * 0.018, bot = by - S * 0.018, midY = (top + bot) / 2, bw = u * 0.62
-      const bulb = (y0: number, y1: number) => {
+      g.globalAlpha = armed ? 1 : 0.62
+      // contact shadow on tray
+      soft(g, bx, by + 1, u * 1.15, capRy * 1.4, T.umbra, T.dark ? 0.65 : 0.35)
+      // subtle rear wooden strut behind glass
+      g.fillStyle = rgba(woodDk, 0.65)
+      g.fillRect(bx - S * 0.004, topY - 2, S * 0.008, botY - topY + 4)
+
+      // smooth blown-glass hourglass bulb (pinched waist at midY)
+      const upperBulb = () => {
+        const wNeck = Math.max(1.4, S * 0.008)
         g.beginPath()
-        g.moveTo(bx - S * 0.006, y0)
-        g.bezierCurveTo(bx - bw * 1.4, y0 + (y1 - y0) * 0.1, bx - bw * 1.2, y1 - (y1 - y0) * 0.05, bx, y1)
-        g.bezierCurveTo(bx + bw * 1.2, y1 - (y1 - y0) * 0.05, bx + bw * 1.4, y0 + (y1 - y0) * 0.1, bx + S * 0.006, y0)
+        g.moveTo(bx - bw * 0.78, topY)
+        g.bezierCurveTo(bx - bw * 1.05, topY + (midY - topY) * 0.48, bx - bw * 0.85, midY - (midY - topY) * 0.14, bx - wNeck, midY)
+        g.lineTo(bx + wNeck, midY)
+        g.bezierCurveTo(bx + bw * 0.85, midY - (midY - topY) * 0.14, bx + bw * 1.05, topY + (midY - topY) * 0.48, bx + bw * 0.78, topY)
         g.closePath()
       }
-      const sand = mix(mix(T.stepMid, T.lantern, 0.55), T.vermilion, 0.08)
-      const p = glassP[i]
-      g.save()
-      bulb(midY, top)
-      g.clip()
-      g.fillStyle = rgba(sand)
-      g.fillRect(bx - bw * 2, midY - (midY - top) * p * 0.85, bw * 4, (midY - top) * p * 0.85)
-      g.restore()
-      g.save()
-      bulb(midY, bot)
-      g.clip()
-      g.fillStyle = vgrad(g, midY, bot, [[0, mix(sand, T.moon, 0.25), 1], [1, mix(sand, T.umbra, 0.2), 1]])
-      const sh = (bot - midY) * (1 - p) * 0.8
-      g.beginPath()
-      g.moveTo(bx - bw * 2, bot)
-      g.lineTo(bx - bw * 2, bot - sh * 0.6)
-      g.quadraticCurveTo(bx, bot - sh * 1.5, bx + bw * 2, bot - sh * 0.6)
-      g.lineTo(bx + bw * 2, bot)
-      g.fill()
-      g.restore()
-      if (glassRun[i] >= 0 && p > 0.02) {
-        g.fillStyle = rgba(sand)
-        g.fillRect(bx - 0.6, midY, 1.2, (bot - midY) * 0.8)
+      const lowerBulb = () => {
+        const wNeck = Math.max(1.4, S * 0.008)
+        g.beginPath()
+        g.moveTo(bx - wNeck, midY)
+        g.bezierCurveTo(bx - bw * 0.85, midY + (botY - midY) * 0.14, bx - bw * 1.05, botY - (botY - midY) * 0.48, bx - bw * 0.78, botY)
+        g.lineTo(bx + bw * 0.78, botY)
+        g.bezierCurveTo(bx + bw * 1.05, botY - (botY - midY) * 0.48, bx + bw * 0.85, midY + (botY - midY) * 0.14, bx + wNeck, midY)
+        g.closePath()
       }
-      // the glass: a breath of tint, a thin edge, and the lamp's and the moon's long highlights on its curves
-      for (const [y0, y1] of [[midY, top], [midY, bot]]) {
-        bulb(y0, y1)
-        g.fillStyle = rgba(T.dark ? T.moon : T.card, T.dark ? 0.08 : 0.22)
+
+      // blown glass tint base
+      const glassFill = g.createLinearGradient(bx - bw, 0, bx + bw, 0)
+      glassFill.addColorStop(0, rgba(T.dark ? T.moon : T.card, T.dark ? 0.16 : 0.42))
+      glassFill.addColorStop(0.45, rgba(T.dark ? T.moon : T.card, T.dark ? 0.05 : 0.14))
+      glassFill.addColorStop(1, rgba(T.dark ? T.moon : T.wash, T.dark ? 0.12 : 0.18))
+      for (const draw of [upperBulb, lowerBulb]) {
+        draw()
+        g.fillStyle = glassFill
         g.fill()
-        g.strokeStyle = rgba(T.dark ? T.moon : T.ink2, T.dark ? 0.5 : 0.5)
-        g.lineWidth = 0.9
+      }
+
+      // golden warm sand in upper & lower bulbs
+      const sand = mix(mix(T.lantern, [238, 198, 128, 1], 0.45), T.vermilion, 0.12)
+      const sandLit = mix(sand, [255, 245, 214, 1], 0.45)
+      const sandDk = mix(sand, T.umbra, 0.28)
+      const p = glassP[i]
+      if (p > 0.01) {
+        g.save()
+        upperBulb()
+        g.clip()
+        const sh = (midY - topY) * p * 0.86
+        const sy = midY - sh
+        g.fillStyle = vgrad(g, sy, midY, [[0, sandLit, 1], [0.55, sand, 1], [1, sandDk, 1]])
+        g.beginPath()
+        g.moveTo(bx - bw * 1.2, sy)
+        g.quadraticCurveTo(bx, sy + Math.min(4, sh * 0.22), bx + bw * 1.2, sy)
+        g.lineTo(bx + bw * 1.2, midY + 1)
+        g.lineTo(bx - bw * 1.2, midY + 1)
+        g.closePath()
+        g.fill()
+        g.restore()
+      }
+      if (1 - p > 0.01) {
+        g.save()
+        lowerBulb()
+        g.clip()
+        const sh = (botY - midY) * (1 - p) * 0.86
+        g.fillStyle = vgrad(g, botY - sh * 1.35, botY, [[0, sandLit, 1], [0.5, sand, 1], [1, sandDk, 1]])
+        g.beginPath()
+        g.moveTo(bx - bw * 1.2, botY + 1)
+        g.lineTo(bx - bw * 1.2, botY - sh * 0.48)
+        g.quadraticCurveTo(bx, botY - sh * 1.42, bx + bw * 1.2, botY - sh * 0.48)
+        g.lineTo(bx + bw * 1.2, botY + 1)
+        g.closePath()
+        g.fill()
+        g.restore()
+      }
+      // fine sparkling stream of falling sand
+      if (glassRun[i] >= 0 && p > 0.02) {
+        g.strokeStyle = rgba(sandLit, 0.92)
+        g.lineWidth = 1.15
+        g.beginPath()
+        g.moveTo(bx, midY)
+        g.lineTo(bx, botY - (botY - midY) * (1 - p) * 0.55)
         g.stroke()
-        inkLine(g, [[bx - bw * 0.95, y0 + (y1 - y0) * 0.25], [bx - bw * 0.85, y0 + (y1 - y0) * 0.7]], 1.6, [255, 255, 255, 1], T.dark ? 0.45 : 0.8, 0.3, 0.3, 0.2)
-        inkLine(g, [[bx + bw * 0.9, y0 + (y1 - y0) * 0.35], [bx + bw * 0.75, y0 + (y1 - y0) * 0.65]], 1.1, T.moon, T.dark ? 0.5 : 0.7, 0.3, 0.3, 0.2)
+      }
+
+      // crisp glass outlines + curved specular highlights
+      for (const draw of [upperBulb, lowerBulb]) {
+        draw()
+        g.strokeStyle = rgba(T.dark ? T.moon : T.ink2, T.dark ? 0.58 : 0.48)
+        g.lineWidth = 1
+        g.stroke()
+      }
+      // curved white/moon specular arcs along left & right glass cheeks
+      g.strokeStyle = rgba([255, 255, 255, 1], T.dark ? 0.55 : 0.88)
+      g.lineWidth = 1.35
+      g.lineCap = 'round'
+      g.beginPath()
+      g.moveTo(bx - bw * 0.68, topY + (midY - topY) * 0.22)
+      g.quadraticCurveTo(bx - bw * 0.8, topY + (midY - topY) * 0.5, bx - bw * 0.42, midY - (midY - topY) * 0.18)
+      g.moveTo(bx - bw * 0.45, midY + (botY - midY) * 0.22)
+      g.quadraticCurveTo(bx - bw * 0.8, botY - (botY - midY) * 0.45, bx - bw * 0.66, botY - (botY - midY) * 0.16)
+      g.stroke()
+      // brass waist ring at the glass pinch
+      g.strokeStyle = rgba(brass, armed ? 0.85 : 0.45)
+      g.lineWidth = 1.6
+      g.beginPath()
+      g.moveTo(bx - Math.max(2.5, S * 0.013), midY)
+      g.lineTo(bx + Math.max(2.5, S * 0.013), midY)
+      g.stroke()
+
+      // two slender turned front side pillars with warm specular
+      const postW = Math.max(2.2, S * 0.011)
+      for (const side of [-1, 1]) {
+        const px = bx + side * u * 0.82
+        const pg = g.createLinearGradient(px - postW / 2, 0, px + postW / 2, 0)
+        pg.addColorStop(0, rgba(woodHi))
+        pg.addColorStop(0.55, rgba(woodMid))
+        pg.addColorStop(1, rgba(woodDk))
+        g.fillStyle = pg
+        g.fillRect(px - postW / 2, topY - 1, postW, botY - topY + 2)
+      }
+
+      // turned beveled top & bottom wooden disc caps
+      for (const cy of [by - capH * 0.5, by - hgt + capH * 0.5]) {
+        const cg = g.createLinearGradient(bx - u, 0, bx + u, 0)
+        cg.addColorStop(0, rgba(woodHi))
+        cg.addColorStop(0.45, rgba(woodMid))
+        cg.addColorStop(1, rgba(woodDk))
+        g.fillStyle = cg
+        g.beginPath()
+        g.roundRect(bx - u, cy - capH * 0.5, u * 2, capH, capH * 0.42)
+        g.fill()
+        // lit elliptical top plane of cap
+        g.fillStyle = rgba(mix(woodHi, T.lantern, 0.2), 0.78)
+        g.beginPath()
+        g.ellipse(bx, cy - capH * 0.42, u * 0.96, capRy * 0.75, 0, 0, Math.PI * 2)
+        g.fill()
+        g.strokeStyle = rgba(T.wash, T.dark ? 0.55 : 0.35)
+        g.lineWidth = 0.8
+        g.stroke()
       }
       g.restore()
     }
   }
 
-  /** a pale glazed tea cup with steam: what each scoop pours into; the cost is written on it (DOM) */
-  /** where the second cup stands once a light and a heavy scoop can be compared (where the wide hoop lay) */
-  const cup2 = (c: Comp): V3 => (c.wide ? [1.27, 0, 0.5] : [0.3, 0, 0.6])
-  function teaCup(g: CanvasRenderingContext2D, at: V3, bowl: number) {
+  /** handcrafted Japanese ceramic chawan/yunomi tea cup resting on a dark-lacquer chataku saucer; cost sits on its belly */
+  /** where the second cup stands once a light and a heavy scoop can be compared */
+  const cup2 = (c: Comp): V3 => (c.wide ? [1.29, 0, 0.56] : [0.28, 0, 0.58])
+  function teaCup(g: CanvasRenderingContext2D, at: V3, fillAmt: number) {
     const c = cp!
     const [x, y, z] = at
-    const r = c.bowlR, ht = r * 0.75
-    soft(g, ...pt(x - 0.08, y, z + 0.05), S * r * 1.5, S * r * 0.4, T.umbra, T.dark ? 0.55 : 0.32, 0.2)
-    const [cx, cy] = pt(x, y + ht, z)
-    const rx = S * r, ry = Math.max(2, S * r * se)
-    const [, fy] = pt(x, y, z)
+    const r = c.bowlR * 1.04
+    const ht = r * 1.12
+    const saucerH = r * 0.12
+    const [fx, fy] = pt(x, y, z)
+    const [cx, cy] = pt(x, y + ht + saucerH, z)
+    const rx = S * r
+    const ry = Math.max(3, S * r * se * 1.05)
+    const cupFootY = fy - S * saucerH * 0.55
+
+    // 1) ground shadow + turned dark-lacquer coaster saucer (chataku)
+    soft(g, fx - S * 0.04, fy + 2, rx * 1.65, ry * 1.7, T.umbra, T.dark ? 0.62 : 0.34, 0.12)
+    const sr = rx * 1.32, sry = ry * 1.28, sh = Math.max(3.5, S * saucerH * 0.85)
+    const lacDk = mix(pal.wood[0], T.umbra, 0.55)
+    const lacMid = mix(pal.wood[0], T.vermilion, 0.08)
+    const lacHi = mix(pal.wood[2], T.lantern, 0.28)
+    const sg = g.createLinearGradient(fx - sr, 0, fx + sr, 0)
+    sg.addColorStop(0, rgba(lacHi))
+    sg.addColorStop(0.4, rgba(lacMid))
+    sg.addColorStop(1, rgba(lacDk))
+    g.fillStyle = sg
     g.beginPath()
-    g.moveTo(cx - rx, cy)
-    g.bezierCurveTo(cx - rx, cy + (fy - cy) * 0.85, cx - rx * 0.55, fy, cx - rx * 0.42, fy)
-    g.lineTo(cx + rx * 0.42, fy)
-    g.bezierCurveTo(cx + rx * 0.55, fy, cx + rx, cy + (fy - cy) * 0.85, cx + rx, cy)
-    g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI, false)
-    const gr = g.createLinearGradient(cx - rx, 0, cx + rx, 0)
-    gr.addColorStop(0, rgba(mix(pal.cup, T.lantern, 0.3)))
-    gr.addColorStop(0.35, rgba(mix(pal.cup, [255, 255, 255, 1], 0.25)))
-    gr.addColorStop(0.75, rgba(pal.cup))
-    gr.addColorStop(1, rgba(mix(pal.cup, T.wash, T.dark ? 0.4 : 0.3)))
-    g.fillStyle = gr
+    g.ellipse(fx, fy + sh * 0.4, sr, sry, 0, 0, Math.PI)
+    g.lineTo(fx - sr, fy - sh * 0.25)
+    g.ellipse(fx, fy - sh * 0.25, sr, sry, 0, Math.PI, 0, true)
+    g.closePath()
     g.fill()
-    // a glaze drip line and the foot ring
-    inkLine(g, [[cx - rx * 0.96, cy + (fy - cy) * 0.55], [cx, cy + (fy - cy) * 0.62], [cx + rx * 0.96, cy + (fy - cy) * 0.55]], 1, mix(pal.cup, T.mossB, 0.5), 0.6, 0.1, 0.1, 0.3)
-    g.fillStyle = rgba(mix(pal.clay, T.umbra, 0.2))
-    g.fillRect(cx - rx * 0.42, fy - 2, rx * 0.84, 2.5)
-    // inside, and what has been poured into it
+    // top concave dish of saucer
+    g.fillStyle = rgba(mix(lacMid, T.umbra, 0.24))
     g.beginPath()
-    g.ellipse(cx, cy, rx * 0.92, ry * 0.86, 0, 0, Math.PI * 2)
-    g.fillStyle = rgba(mix(pal.cup, T.umbra, 0.3))
+    g.ellipse(fx, fy - sh * 0.25, sr, sry, 0, 0, Math.PI * 2)
     g.fill()
-    if (bowl > 0.01) {
-      const d = (1 - bowl) * ry * 0.9
-      g.beginPath()
-      g.ellipse(cx, cy + d, rx * (0.9 - (1 - bowl) * 0.3), ry * (0.8 - (1 - bowl) * 0.3), 0, 0, Math.PI * 2)
-      g.fillStyle = rgba(mix(pal.water, T.lantern, 0.3))
-      g.fill()
-      soft(g, cx - rx * 0.2, cy + d - ry * 0.1, rx * 0.25, ry * 0.25, T.moon, 0.6 * bowl)
-    }
+    g.strokeStyle = rgba(mix(lacHi, T.moon, 0.3), T.dark ? 0.42 : 0.62)
+    g.lineWidth = 0.9
     g.beginPath()
-    g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2)
-    g.strokeStyle = rgba(T.dark ? T.moon : T.card, T.dark ? 0.6 : 0.95)
-    g.lineWidth = 1.3
+    g.ellipse(fx, fy - sh * 0.25, sr * 0.96, sry * 0.94, 0, Math.PI * 0.9, Math.PI * 1.9)
     g.stroke()
-    soft(g, cx - rx * 0.55, cy + (fy - cy) * 0.4, rx * 0.12, (fy - cy) * 0.3, [255, 255, 255, 1], T.dark ? 0.3 : 0.6)
-    // steam: three soft wisps rising and leaning toward the window's cool air
+    // contact shadow of cup foot inside saucer well
+    soft(g, fx, cupFootY + 1.5, rx * 0.62, ry * 0.66, T.umbra, T.dark ? 0.85 : 0.55, 0, 0.6)
+
+    // 2) unglazed terracotta kodai foot ring (curved arc, no boxy rectangle)
+    const frx = rx * 0.46, fry = Math.max(2, ry * 0.48), fh = Math.max(3.2, (cupFootY - cy) * 0.11)
+    const footG = g.createLinearGradient(cx - frx, 0, cx + frx, 0)
+    footG.addColorStop(0, rgba(mix(pal.clayLit, T.lantern, 0.2)))
+    footG.addColorStop(0.55, rgba(pal.clay))
+    footG.addColorStop(1, rgba(mix(pal.clay, T.umbra, 0.42)))
+    g.fillStyle = footG
+    g.beginPath()
+    g.ellipse(cx, cupFootY, frx, fry, 0, 0, Math.PI)
+    g.lineTo(cx - frx * 1.04, cupFootY - fh)
+    g.lineTo(cx + frx * 1.04, cupFootY - fh)
+    g.closePath()
+    g.fill()
+
+    // 3) sculpted thrown-ceramic chawan/yunomi body (gentle flared lip, full belly tapering into kodai foot)
+    const bellyY = cy + (cupFootY - cy) * 0.54
+    const footTopY = cupFootY - fh * 0.85
+    const bodyPath = () => {
+      g.beginPath()
+      g.moveTo(cx - rx, cy)
+      g.bezierCurveTo(cx - rx * 1.03, bellyY, cx - rx * 0.78, footTopY - fh * 0.2, cx - frx * 1.04, footTopY)
+      g.ellipse(cx, footTopY, frx * 1.04, fry * 0.95, 0, Math.PI, 0, true)
+      g.bezierCurveTo(cx + rx * 0.78, footTopY - fh * 0.2, cx + rx * 1.03, bellyY, cx + rx, cy)
+      g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI, false)
+      g.closePath()
+    }
+    const cupBase = mix(pal.cup, T.dark ? T.moon : T.card, 0.25)
+    const bodyG = g.createLinearGradient(cx - rx, 0, cx + rx, 0)
+    bodyG.addColorStop(0, rgba(mix(cupBase, T.lantern, 0.28)))
+    bodyG.addColorStop(0.28, rgba(mix(cupBase, [255, 252, 245, 1], T.dark ? 0.28 : 0.42)))
+    bodyG.addColorStop(0.66, rgba(cupBase))
+    bodyG.addColorStop(0.92, rgba(mix(cupBase, T.wash, T.dark ? 0.42 : 0.3)))
+    bodyG.addColorStop(1, rgba(mix(cupBase, T.moon, 0.3)))
+    bodyPath()
+    g.fillStyle = bodyG
+    g.fill()
+
+    // glaze drip wave, turning wheel ridges, bottom curve shading & warm kiln blush clipped to cup body
+    g.save()
+    bodyPath()
+    g.clip()
+    g.fillStyle = vgrad(g, cy, footTopY + fry, [[0, T.umbra, 0], [0.65, T.umbra, 0.04], [1, T.umbra, T.dark ? 0.34 : 0.22]])
+    g.fillRect(cx - rx - 2, cy - ry, rx * 2 + 4, cupFootY - cy + ry + 6)
+    // organic hand-dipped celadon/ash glaze pooling band near lower third
+    const dripY = cy + (footTopY - cy) * 0.76
+    g.beginPath()
+    g.moveTo(cx - rx * 1.05, dripY)
+    g.bezierCurveTo(cx - rx * 0.45, dripY + fh * 0.9, cx + rx * 0.15, dripY - fh * 0.3, cx + rx * 0.65, dripY + fh * 0.75)
+    g.quadraticCurveTo(cx + rx * 0.9, dripY + fh * 0.3, cx + rx * 1.05, dripY)
+    g.lineTo(cx + rx * 1.05, footTopY + fh)
+    g.lineTo(cx - rx * 1.05, footTopY + fh)
+    g.closePath()
+    g.fillStyle = rgba(mix(pal.clay, cupBase, 0.52), 0.38)
+    g.fill()
+    // subtle pottery wheel throwing rings
+    g.strokeStyle = rgba(T.wash, T.dark ? 0.16 : 0.11)
+    g.lineWidth = 0.75
+    for (const f of [0.28, 0.48, 0.68]) {
+      const yy = cy + (footTopY - cy) * f
+      g.beginPath()
+      g.moveTo(cx - rx, yy)
+      g.quadraticCurveTo(cx, yy + ry * 0.42, cx + rx, yy)
+      g.stroke()
+    }
+    // warm lamp gloss & cool moon rim along the curved cheek
+    soft(g, cx - rx * 0.48, cy + (footTopY - cy) * 0.36, rx * 0.14, (footTopY - cy) * 0.32, [255, 253, 246, 1], T.dark ? 0.32 : 0.68, -0.1)
+    soft(g, cx + rx * 0.82, cy + (footTopY - cy) * 0.38, rx * 0.12, (footTopY - cy) * 0.34, T.moon, T.dark ? 0.28 : 0.25, 0.08)
+    g.restore()
+    // delicate ink contour round the outer cup silhouette
+    bodyPath()
+    g.strokeStyle = rgba(T.wash, T.dark ? 0.55 : 0.35)
+    g.lineWidth = 0.95
+    g.stroke()
+
+    // 4) concave ceramic interior wall (radial depth) + poured tea/water liquid
+    g.beginPath()
+    g.ellipse(cx, cy, rx * 0.92, ry * 0.85, 0, 0, Math.PI * 2)
+    const inG = g.createRadialGradient(cx + rx * 0.18, cy + ry * 0.15, rx * 0.1, cx, cy, rx * 0.96)
+    inG.addColorStop(0, rgba(mix(cupBase, T.umbra, T.dark ? 0.48 : 0.3)))
+    inG.addColorStop(0.75, rgba(mix(cupBase, T.umbra, T.dark ? 0.34 : 0.18)))
+    inG.addColorStop(1, rgba(mix(cupBase, T.lantern, 0.14)))
+    g.fillStyle = inG
+    g.fill()
+
+    if (fillAmt > 0.01) {
+      g.save()
+      g.beginPath()
+      g.ellipse(cx, cy, rx * 0.9, ry * 0.82, 0, 0, Math.PI * 2)
+      g.clip()
+      const d = (1 - fillAmt) * ry * 0.85
+      const lrx = rx * (0.88 - (1 - fillAmt) * 0.24)
+      const lry = ry * (0.76 - (1 - fillAmt) * 0.24)
+      const liqG = g.createRadialGradient(cx - lrx * 0.2, cy + d - lry * 0.15, lrx * 0.08, cx, cy + d, lrx)
+      liqG.addColorStop(0, rgba(mix(pal.water, T.moon, 0.34), 0.95))
+      liqG.addColorStop(0.65, rgba(mix(pal.water, T.lantern, 0.22), 0.95))
+      liqG.addColorStop(1, rgba(mix(pal.deep, T.umbra, 0.25), 0.95))
+      g.beginPath()
+      g.ellipse(cx, cy + d, lrx, lry, 0, 0, Math.PI * 2)
+      g.fillStyle = liqG
+      g.fill()
+      // meniscus glint & tiny reflected moon dot
+      g.strokeStyle = rgba(T.dark ? T.moon : [255, 255, 255, 1], 0.55 * fillAmt)
+      g.lineWidth = 0.9
+      g.beginPath()
+      g.ellipse(cx, cy + d, lrx * 0.96, lry * 0.92, 0, 0.15 * Math.PI, 0.85 * Math.PI)
+      g.stroke()
+      soft(g, cx - lrx * 0.22, cy + d - lry * 0.12, lrx * 0.26, lry * 0.26, T.moon, 0.65 * fillAmt)
+      g.restore()
+    }
+
+    // 5) hand-brushed iron-brown kuchibeni lip + moonlit rim gleam
+    g.beginPath()
+    g.ellipse(cx, cy, rx * 0.96, ry * 0.91, 0, 0, Math.PI * 2)
+    g.strokeStyle = rgba(mix(pal.clay, T.umbra, 0.45), 0.72)
+    g.lineWidth = Math.max(1.6, rx * 0.065)
+    g.stroke()
+    g.beginPath()
+    g.ellipse(cx, cy - 0.5, rx * 0.95, ry * 0.89, 0, Math.PI * 0.92, Math.PI * 1.92)
+    g.strokeStyle = rgba(T.dark ? T.moon : [255, 255, 255, 1], T.dark ? 0.55 : 0.88)
+    g.lineWidth = 1.05
+    g.stroke()
+
+    // 6) whisper-thin gossamer steam curls (subtle warm breath, stronger when freshly poured)
+    const steamK = fillAmt > 0.01 ? 0.55 + 0.45 * fillAmt : 0.24
     for (let i = 0; i < 3; i++) {
       const pts: Pt[] = []
+      const hSteam = S * (0.24 + (i === 1 ? 0.08 : 0))
       for (let k = 0; k <= 12; k++) {
         const t = k / 12
-        pts.push([cx + (i - 1) * rx * 0.35 + Math.sin(t * 5 + i * 2) * rx * 0.18 + t * rx * 0.4, cy - ry - t * S * 0.32])
+        pts.push([cx + (i - 1) * rx * 0.28 + Math.sin(t * 4.4 + i * 2.1) * rx * 0.16 + t * rx * 0.32, cy - ry * 0.85 - t * hSteam])
       }
-      inkLine(g, pts, Math.max(2, rx * 0.12), T.dark ? T.moon : T.card, T.dark ? 0.16 : 0.5, 0.3, 0.6, 0.2)
+      inkLine(g, pts, Math.max(1.1, rx * 0.055), T.dark ? T.moon : [255, 255, 255, 1], (T.dark ? 0.12 : 0.34) * steamK, 0.4, 0.75, 0.15)
     }
   }
 
@@ -1231,46 +1545,79 @@ export function creditScene(ctx: SceneCtx) {
   function ladleAt(g: CanvasRenderingContext2D, k: number, p: V3 | Pt, ang: number, full: number, lit: boolean) {
     const L = LAD[k]
     const [X, Y] = p.length === 3 ? pt(p[0], p[1], p[2]) : p
-    const rc = S * L.rc, hc = S * L.hc, lh = S * L.lh, hw = Math.max(2, S * L.hw)
+    const rc = S * L.rc, hc = S * L.hc, lh = S * L.lh, hw = Math.max(2.2, S * L.hw)
     g.save()
     g.translate(X, Y)
     g.rotate(ang)
-    if (lit) soft(g, 0, 0, rc * 2.6, hc * 2.2, T.lantern, T.dark ? 0.35 : 0.3)
-    const hp: Pt[] = [[rc * 0.55, -hc * 0.35], [rc * 0.5 + lh * 0.04, -lh * 0.5], [rc * 0.35 + lh * 0.02, -lh]]
+    if (lit) soft(g, 0, 0, rc * 2.5, hc * 2.1, T.lantern, T.dark ? 0.34 : 0.28)
+    const hp: Pt[] = [[rc * 0.55, -hc * 0.32], [rc * 0.48 + lh * 0.035, -lh * 0.5], [rc * 0.34 + lh * 0.02, -lh]]
     inkLine(g, hp, hw, k ? pal.wood[1] : pal.bamboo[1], 1, 0.05, 0.05, 0.8)
-    inkLine(g, hp.map(([x, y]) => [x - hw * 0.3, y] as Pt), hw * 0.35, k ? pal.wood[2] : pal.bamboo[2], 0.9, 0.1, 0.1, 0.5)
-    const top = -hc / 2, bot = hc / 2, ry = rc * 0.34
+    inkLine(g, hp.map(([x, y]) => [x - hw * 0.28, y] as Pt), hw * 0.36, k ? pal.wood[2] : pal.bamboo[2], 0.9, 0.1, 0.1, 0.5)
+    // subtle bamboo node rings on the dipper handle / turned grip notch on wooden ladle
+    for (const f of [0.34, 0.68]) {
+      const nx = lerp(hp[0][0], hp[2][0], f), ny = lerp(hp[0][1], hp[2][1], f)
+      inkLine(g, [[nx - hw * 0.6, ny], [nx + hw * 0.6, ny]], 1, T.wash, 0.55, 0.1, 0.1, 0.5)
+    }
+    const top = -hc / 2, bot = hc / 2, ry = rc * 0.36
     const gr = g.createLinearGradient(-rc, 0, rc, 0)
     const base = k ? pal.wood : pal.bamboo
-    gr.addColorStop(0, rgba(mix(base[2], T.lantern, lit ? 0.35 : 0.15)))
-    gr.addColorStop(0.45, rgba(base[1]))
-    gr.addColorStop(1, rgba(mix(base[0], T.umbra, 0.3)))
-    g.beginPath()
-    g.moveTo(-rc, top)
-    if (k) g.bezierCurveTo(-rc, bot * 1.6, rc, bot * 1.6, rc, top)
-    else {
-      g.lineTo(-rc, bot)
-      g.ellipse(0, bot, rc, ry, 0, Math.PI, 0, true)
-      g.lineTo(rc, top)
+    gr.addColorStop(0, rgba(mix(base[2], T.lantern, lit ? 0.38 : 0.18)))
+    gr.addColorStop(0.36, rgba(mix(base[1], base[2], 0.35)))
+    gr.addColorStop(0.75, rgba(base[1]))
+    gr.addColorStop(1, rgba(mix(base[0], T.umbra, 0.34)))
+    const cupShape = () => {
+      g.beginPath()
+      g.moveTo(-rc, top)
+      if (k) g.bezierCurveTo(-rc * 1.02, bot * 1.58, rc * 1.02, bot * 1.58, rc, top)
+      else {
+        g.lineTo(-rc * 0.96, bot)
+        g.ellipse(0, bot, rc * 0.96, ry, 0, Math.PI, 0, true)
+        g.lineTo(rc, top)
+      }
+      g.ellipse(0, top, rc, ry, 0, 0, Math.PI, false)
+      g.closePath()
     }
-    g.ellipse(0, top, rc, ry, 0, 0, Math.PI, false)
+    cupShape()
     g.fillStyle = gr
     g.fill()
+    // subtle bamboo band / vertical grain + bottom ambient shade
+    g.save()
+    cupShape()
+    g.clip()
+    g.fillStyle = vgrad(g, top, bot + ry, [[0, T.umbra, 0], [0.65, T.umbra, 0.08], [1, T.umbra, 0.32]])
+    g.fillRect(-rc - 2, top - ry, rc * 2 + 4, hc + ry * 3)
+    if (!k) {
+      g.strokeStyle = rgba(T.wash, 0.32)
+      g.lineWidth = 0.8
+      g.beginPath()
+      g.moveTo(-rc, bot - hc * 0.22)
+      g.quadraticCurveTo(0, bot - hc * 0.22 + ry * 0.7, rc, bot - hc * 0.22)
+      g.stroke()
+    }
+    g.restore()
+    cupShape()
+    g.strokeStyle = rgba(T.wash, T.dark ? 0.5 : 0.35)
+    g.lineWidth = 0.85
+    g.stroke()
+    // concave inside of ladle bowl
+    const inG = g.createRadialGradient(rc * 0.2, top + ry * 0.1, rc * 0.1, 0, top, rc)
+    inG.addColorStop(0, rgba(mix(base[0], T.umbra, 0.56)))
+    inG.addColorStop(1, rgba(mix(base[0], base[1], 0.35)))
     g.beginPath()
-    g.ellipse(0, top, rc, ry, 0, 0, Math.PI * 2)
-    g.fillStyle = rgba(mix(base[0], T.umbra, 0.5))
+    g.ellipse(0, top, rc * 0.92, ry * 0.84, 0, 0, Math.PI * 2)
+    g.fillStyle = inG
     g.fill()
     if (full > 0.02) {
       g.beginPath()
-      g.ellipse(0, top + ry * 0.2, rc * 0.86, ry * 0.7, 0, 0, Math.PI * 2)
-      g.fillStyle = rgba(pal.water, full)
+      g.ellipse(0, top + ry * 0.16, rc * 0.85, ry * 0.72, 0, 0, Math.PI * 2)
+      g.fillStyle = rgba(mix(pal.water, T.moon, 0.2), full)
       g.fill()
-      soft(g, -rc * 0.25, top + ry * 0.1, rc * 0.3, ry * 0.3, T.moon, 0.7 * full)
+      soft(g, -rc * 0.24, top + ry * 0.08, rc * 0.28, ry * 0.26, T.moon, 0.72 * full)
     }
-    g.strokeStyle = rgba(T.dark ? T.moon : T.card, lit ? 0.75 : T.dark ? 0.3 : 0.6)
-    g.lineWidth = 1
+    g.strokeStyle = rgba(T.dark ? T.moon : T.card, lit ? 0.78 : T.dark ? 0.34 : 0.65)
+    g.lineWidth = 1.05
     g.beginPath()
-    g.ellipse(0, top, rc, ry, 0, 0, Math.PI * 2)
+    g.ellipse(0, top, rc * 0.96, ry * 0.92, 0, 0, Math.PI * 2)
     g.stroke()
     g.restore()
   }
@@ -1366,13 +1713,13 @@ export function creditScene(ctx: SceneCtx) {
     // refill hangs from the window sill; the tips beside the window
     at(refill, pt((c.win[0] + c.win[1]) / 2, c.win[2] - 0.04, -c.ZW))
     at(tips, pt(c.tips[0], c.tips[1], c.tips[2]))
-    // the cost on the cup's front, the empty jar's line on the bench's front face
-    const r = c.bowlR
-    at(cost, pt(c.bowl[0], c.bowl[1] + r * 0.36, c.bowl[2]))
+    // the cost centered neatly on each ceramic tea cup's belly, the empty jar's line on the bench's front face
+    const r = c.bowlR * 1.04
+    at(cost, pt(c.bowl[0], c.bowl[1] + r * 0.46, c.bowl[2]))
     cost.style.setProperty('--cw', `${(S * r * 1.7).toFixed(1)}px`)
     at(empty, pt(0, -AP * 0.5, c.bench[3]))
     const c2 = cup2(c)
-    at(cost2, pt(c2[0], c2[1] + r * 0.36, c2[2]))
+    at(cost2, pt(c2[0], c2[1] + r * 0.46, c2[2]))
     cost2.style.setProperty('--cw', `${(S * r * 1.7).toFixed(1)}px`)
     // the carved level marks just outside the cut's broad face
     ;[100, 50, 0].forEach((v, i) => {

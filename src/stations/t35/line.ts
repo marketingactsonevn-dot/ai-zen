@@ -57,10 +57,12 @@ export function lineScene(ctx: SceneCtx) {
     })
     const spot = h('button', { class: 't35d-spot', type: 'button', 'aria-pressed': 'false', 'aria-label': fill(K.stoneAria, { name: st.name }), onClick: () => tapStone(i) },
       s('svg', { viewBox: '-30 -14 60 24', 'aria-hidden': 'true' },
-        // a shallow stone socket set into the boards where a stone may go: its dark hollow, a lit far lip
-        s('ellipse', { class: 't35d-socket', cx: 0, cy: 0, rx: 24, ry: 8 }),
-        s('ellipse', { class: 't35d-hollow', cx: 0, cy: 1, rx: 19, ry: 5.5 }),
+        // a shallow stone socket set into the boards where a stone may go: its dark hollow, a lit far lip, step number
+        s('ellipse', { class: 't35d-socket', cx: 0, cy: 0, rx: 24, ry: 8.5 }),
+        s('ellipse', { class: 't35d-hollow', cx: 0, cy: 1, rx: 19, ry: 5.8 }),
+        s('ellipse', { class: 't35d-chalk-ring', cx: 0, cy: 0.5, rx: 22.5, ry: 7.5 }),
         s('path', { class: 't35d-chalk', d: stroke(Array.from({ length: 13 }, (_, q) => { const a = Math.PI * (1.05 + (q / 12) * 0.9); return [Math.cos(a) * 22, Math.sin(a) * 7.2] as Pt }), 1.8, 0.2, 0.25, 0.3) }),
+        s('text', { class: 't35d-spot-num', x: 0, y: 3.4, 'text-anchor': 'middle' }, String(i + 1)),
         s('g', { class: 't35d-seal' },
           s('ellipse', { class: 't35k-contact', cx: 2, cy: 4, rx: 20, ry: 5 }),
           s('path', { class: 't35d-seal-body', d: blob(0, -3, 17, 9, 3560 + i, 0.14, 14), filter: 'url(#ink-rough)' }),
@@ -150,8 +152,8 @@ export function lineScene(ctx: SceneCtx) {
         if (i % 2 !== side || !l.btn.classList.contains('tag')) return
         const base = l.y + l.r * 1.25 + 6
         // phone: the tanzaku hang below the whole row of lanterns on their wall, so no name covers a far lantern
-        const clear = port ? Math.max(...lamps.filter((_, j) => j % 2 === side).map((x) => x.y + x.r * 1.15)) + 8 : base
-        const top = Math.max(base, clear, below + 6)
+        const clear = port ? Math.max(...lamps.filter((_, j) => j % 2 === side).map((x) => x.y + x.r * 1.15)) + 10 : base
+        const top = Math.max(base, clear, below + 10)
         tags[i].style.marginTop = `${f1(top - base + 6)}px`
         tags[i].style.setProperty('--drop', `${f1(top - base + 6)}px`)
         below = top + hs[i]
@@ -570,9 +572,9 @@ export function lineScene(ctx: SceneCtx) {
     boat.style.transform = `translate3d(${f1(path[0][0])}px, ${f1(path[0][1])}px, 0)`
     cord.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     drawCord()
-    // the near table, cut by the frame: the bowl of red stones, the inkstone with the brush across it
-    const tw2 = port ? W * 0.5 : W * 0.3, th2 = port ? H * 0.13 : H * 0.17
-    const tx = -tw2 * 0.12, ty = H - th2 * 0.82
+    // the near table, raised clearly inside the bottom-left frame so the bowl & label are never hidden by bottom edge
+    const tw2 = port ? W * 0.52 : W * 0.31, th2 = port ? H * 0.14 : H * 0.165
+    const tx = -tw2 * 0.08, ty = H - th2 * (port ? 1.12 : 1.06)
     table.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     table.replaceChildren(
       s('path', { class: 't35d-tablesh', d: blob(tx + tw2 * 0.55, ty + th2 * 0.2, tw2 * 0.62, th2 * 0.35, 3730, 0.2, 14), filter: 'url(#ink-wash)' }),
@@ -582,16 +584,16 @@ export function lineScene(ctx: SceneCtx) {
       s('ellipse', { class: 't35d-tablepool', cx: f1(tx + tw2 * 0.6), cy: f1(ty + th2 * 0.3), rx: f1(tw2 * 0.5), ry: f1(th2 * 0.4), fill: 'url(#t35d-warm)' }),
       s('rect', { class: 't35d-inkstone', x: f1(tx + tw2 * 0.16), y: f1(ty + th2 * 0.24), width: f1(tw2 * 0.18), height: f1(th2 * 0.3), rx: 5, transform: `rotate(-8 ${f1(tx + tw2 * 0.25)} ${f1(ty + th2 * 0.4)})`, filter: 'url(#ink-rough)' }),
       ink(stroke([[tx + tw2 * 0.1, ty + th2 * 0.42], [tx + tw2 * 0.44, ty + th2 * 0.3]], Math.max(2.4, th2 * 0.04), 0.02, 0.3, 0.4) + stroke([[tx + tw2 * 0.44, ty + th2 * 0.3], [tx + tw2 * 0.5, ty + th2 * 0.28]], Math.max(4, th2 * 0.07), 0.1, 0.6, 0.3), 't35d-brush', 'rough'))
-    const bwid = clamp(W * (port ? 0.2 : 0.1), 72, 130)
-    Object.assign(bowl.style, { left: `${f1(tx + tw2 * 0.56)}px`, top: `${f1(ty + th2 * 0.06 - bwid * 0.3)}px`, width: `${f1(bwid)}px` })
+    const bwid = clamp(W * (port ? 0.21 : 0.105), 76, 134)
+    Object.assign(bowl.style, { left: `${f1(tx + tw2 * 0.54)}px`, top: `${f1(ty + th2 * 0.04 - bwid * 0.28)}px`, width: `${f1(bwid)}px` })
     const l0 = lamps[0]
     // the task hangs on two cords from the ceiling beam over the middle of the hall
     void l0
     const beamY = pt(0, 1, 0.1)[1]
     Object.assign(board.style, { left: `${f1(vx)}px`, top: `${f1(Math.max(4, beamY + (port ? 8 : 14)))}px`, maxWidth: `${f1(W * (port ? 0.36 : 0.3))}px` })
     Object.assign(note.style, port
-      ? { left: `${f1(tw2 * 0.86)}px`, right: '3%', top: 'auto', bottom: `${f1(H * 0.02)}px` }
-      : { left: `${f1(W * 0.34)}px`, right: '12%', top: 'auto', bottom: `${f1(H * 0.03)}px` })
+      ? { left: `${f1(tw2 * 0.88)}px`, right: '3%', top: 'auto', bottom: `${f1(H * 0.035)}px` }
+      : { left: `${f1(W * 0.37)}px`, right: '6%', top: 'auto', bottom: `${f1(H * 0.04)}px` })
     // the fact hangs in the lower half of the door, the moon garden still above it; on a phone it lies on the near table
     const fw = Math.min(Math.max(dW * 1.05, 240), 320)
     Object.assign(doorFact.style, port

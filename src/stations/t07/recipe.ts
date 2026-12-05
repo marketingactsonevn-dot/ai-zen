@@ -30,9 +30,9 @@ function picture(clipId: string, written: string) {
       s('rect', { width: 400, height: 500, class: 't7r-wall', mask: `url(#${winMask})` }),
       P('M70 270L120 238L160 252L210 220L262 246L300 232L330 248L330 330L70 330Z', 't7-k', { 'fill-opacity': 0.1, filter: 'url(#ink-wash)' }),
       P('M84 330C110 292 132 268 150 262C164 258 176 274 196 300C210 318 222 324 240 330Z', 't7-k', { 'fill-opacity': 0.2, filter: 'url(#ink-wash)' }),
-      B([[322, 160], [300, 140], [276, 136]], 2.4, 't7-k2', { a: 0.1, b: 0.6 }, { filter: 'url(#ink-rough)' }),
-      P(ell(296, 146, 18, 6), 't7-m', { 'fill-opacity': 0.7, filter: 'url(#ink-rough)' }),
-      B(Array.from({ length: 49 }, (_, i) => [200 + Math.cos((i / 48) * 6.2832 - 1.9) * 128, 238 + Math.sin((i / 48) * 6.2832 - 1.9) * 128] as Pt), 5, 't7-k2', { a: 0.05, b: 0.3, wob: 0.2 }, { filter: 'url(#ink-rough)', 'fill-opacity': 0.8 }),
+      B([[322, 160], [300, 140], [276, 136]], 2.4, 't7-k2', { a: 0.1, b: 0.6 }),
+      P(ell(296, 146, 18, 6), 't7-m', { 'fill-opacity': 0.7 }),
+      B(Array.from({ length: 49 }, (_, i) => [200 + Math.cos((i / 48) * 6.2832 - 1.9) * 128, 238 + Math.sin((i / 48) * 6.2832 - 1.9) * 128] as Pt), 5, 't7-k2', { a: 0.05, b: 0.3, wob: 0.2 }, { 'fill-opacity': 0.8 }),
     ])
   const sun = P(ell(256, 196, 17), 't7r-acc acc-sun', { filter: 'url(#ink-wash)' })
   const place = both('L-place',
@@ -41,17 +41,17 @@ function picture(clipId: string, written: string) {
       P('M0 400L400 400L400 500L0 500Z', 't7r-floor'),
       ...[[40, 10], [200, 200], [360, 390]].map(([a, b]) => B([[a, 404], [b, 500]], 1.6, 't7-k3', { a: 0.1, b: 0.1 }, { 'fill-opacity': 0.4 })),
       B([[0, 440], [400, 438]], 1.4, 't7-k3', { a: 0.1, b: 0.1 }, { 'fill-opacity': 0.4 }),
-      B([[0, 400], [200, 401], [400, 399]], 3, 't7-k2', { a: 0.05, b: 0.05, min: 0.6 }, { filter: 'url(#ink-rough)' }),
-      P('M272 368L388 368L386 376L274 376Z', 't7-k2', { filter: 'url(#ink-rough)' }),
+      B([[0, 400], [200, 401], [400, 399]], 3, 't7-k2', { a: 0.05, b: 0.05, min: 0.6 }),
+      P('M272 368L388 368L386 376L274 376Z', 't7-k2'),
       B([[284, 376], [285, 400]], 5, 't7-k2'), B([[376, 376], [375, 400]], 5, 't7-k2'),
-      P(TEAPOT, 't7r-pot', { filter: 'url(#ink-rough)' }),
+      P(TEAPOT, 't7r-pot'),
       B([[344, 344], [356, 340], [360, 326]], 4, 't7r-pot', { a: 0.1, b: 0.4 }),
       B([[302, 346], [290, 342], [290, 330]], 3.2, 't7-k2', { a: 0.2, b: 0.2 }),
       P(ell(322, 330, 6, 2.4), 't7-k2'),
-      P('M354 358L370 358L368 368L356 368Z', 't7r-pot', { filter: 'url(#ink-rough)' }),
+      P('M354 358L370 358L368 368L356 368Z', 't7r-pot'),
       P(blob(118, 392, 26, 8, 3, 0.2), 't7-k', { 'fill-opacity': 0.12, filter: 'url(#ink-wash)' }),
     ])
-  const fruit = P(ell(300, 360, 8, 7), 't7r-acc acc-fruit', { filter: 'url(#ink-rough)' })
+  const fruit = P(ell(300, 360, 8, 7), 't7r-acc acc-fruit')
   const rayId = nextId('t7ry')
   const light = s('g', { class: 'L-light' },
     s('defs', null, s('linearGradient', { id: rayId, x1: 0, y1: 0, x2: 0.2, y2: 1 }, s('stop', { offset: 0, class: 't7r-r0' }), s('stop', { offset: 1, class: 't7r-r1' }))),
@@ -62,13 +62,13 @@ function picture(clipId: string, written: string) {
   const cat = both('L-cat',
     [line(CAT_BODY), line(CAT_HEAD), P(brush(TAIL, 1.4, { a: 0, b: 0, min: 1, wob: 0 }).d, 't7r-ln')],
     [
-      B(TAIL, 12, 't7r-cat', { a: 0.05, b: 0.5 }, { filter: 'url(#ink-rough)' }),
+      B(TAIL, 12, 't7r-cat', { a: 0.05, b: 0.5 }),
       B(TAIL, 2, 't7-k2', { a: 0.1, b: 0.5 }, { 'fill-opacity': 0.6 }),
-      P(CAT_BODY, 't7r-cat', { filter: 'url(#ink-rough)' }),
+      P(CAT_BODY, 't7r-cat'),
       P('M226 312C246 326 254 360 248 398L224 398C232 368 232 334 222 312Z', 't7-k', { 'fill-opacity': 0.12, filter: 'url(#ink-wash)' }),
-      P(CAT_HEAD, 't7r-cat', { filter: 'url(#ink-rough)' }),
+      P(CAT_HEAD, 't7r-cat'),
       P('M178 240L180 252L188 251Z', 't7-k3', { 'fill-opacity': 0.6 }), P('M222 240L220 252L212 251Z', 't7-k3', { 'fill-opacity': 0.6 }),
-      s('g', { filter: 'url(#ink-rough)' },
+      s('g', null,
         B([[175, 249], [178, 235], [192, 250]], 2.2, 't7-k', { a: 0.2, b: 0.2 }),
         B([[208, 250], [222, 235], [225, 250]], 2.2, 't7-k', { a: 0.2, b: 0.2 }),
         B([[171, 282], [176, 300], [200, 307], [222, 302], [229, 284]], 2.4, 't7-k', { a: 0.15, b: 0.2 }),
@@ -79,7 +79,7 @@ function picture(clipId: string, written: string) {
   const collar = B([[176, 306], [200, 312], [224, 306]], 6, 't7r-acc', { a: 0.15, b: 0.15, min: 0.5 })
   const words = s('g', { class: 'L-text' },
     s('text', { x: 362, y: 104, class: 't7r-written', 'text-anchor': 'middle' }, written),
-    P('M355 116h14v14h-14z', 't7-v', { filter: 'url(#ink-rough)' }))
+    P('M355 116h14v14h-14z', 't7-v'))
   const cam = s('g', { class: 't7r-cam' }, pose, sun, place, fruit, light, s('g', { class: 't7r-catpos' }, cat, collar))
   const svg = s('svg', { class: 't7r-pic', viewBox: '0 0 400 500', 'aria-hidden': 'true' },
     s('defs', null, s('clipPath', { id: clipId }, clipRect)),

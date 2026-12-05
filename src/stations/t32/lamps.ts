@@ -1,5 +1,5 @@
 import raw from '../../content/tram-32.json'
-import { fill, h } from '../../core/dom'
+import { fill, h, s } from '../../core/dom'
 import type { Fact } from '../../core/content'
 import { createLoop } from '../../core/loop'
 import { sliced } from '../../core/chunk'
@@ -14,10 +14,32 @@ type Id = 'lmstudio' | 'ollama' | 'llamacpp'
 
 /** what stands on the shelf (t along it, 0 = near end) and its rough size (radius, height) for shadows and hit areas */
 const PROPS: Record<Id | 'jar', { t: number; r: number; hgt: number }> = {
-  lmstudio: { t: 0.1, r: 0.15, hgt: 0.5 },
-  ollama: { t: 0.5, r: 0.13, hgt: 0.16 },
-  llamacpp: { t: 0.82, r: 0.075, hgt: 0.3 },
-  jar: { t: 0.95, r: 0.085, hgt: 0.2 },
+  lmstudio: { t: 0.15, r: 0.145, hgt: 0.48 },
+  ollama: { t: 0.47, r: 0.13, hgt: 0.18 },
+  llamacpp: { t: 0.74, r: 0.085, hgt: 0.3 },
+  jar: { t: 0.92, r: 0.085, hgt: 0.21 },
+}
+
+/** Recognizable minimalist ink marks for each local-AI app so learners immediately identify the tool on its wooden plaque. */
+function appLogo(id: Id): SVGSVGElement {
+  if (id === 'lmstudio') {
+    // LM Studio: rounded app-window frame with geometric LM monogram
+    return s('svg', { class: 't32l-logo', viewBox: '0 0 20 20', 'aria-hidden': 'true' },
+      s('rect', { x: 2, y: 3, width: 16, height: 14, rx: 3, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5 }),
+      s('path', { d: 'M5.5 7v6h3M10.5 13V7l2 3.2L14.5 7v6', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }))
+  }
+  if (id === 'ollama') {
+    // Ollama: iconic minimalist twin-eared llama head silhouette
+    return s('svg', { class: 't32l-logo', viewBox: '0 0 20 20', 'aria-hidden': 'true' },
+      s('path', { d: 'M6.5 9.2V4.3c0-1.2 1.6-1.2 2 0l.8 2.7h1.4l.8-2.7c.4-1.2 2-1.2 2 0v4.9c1.4.8 2.2 2.2 2.2 3.9 0 2.6-2.4 4.4-5.7 4.4s-5.7-1.8-5.7-4.4c0-1.7.8-3.1 2.2-3.9Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
+      s('circle', { cx: 8, cy: 11.4, r: 1, fill: 'currentColor' }),
+      s('circle', { cx: 12, cy: 11.4, r: 1, fill: 'currentColor' }),
+      s('path', { d: 'M9 14c.6.6 1.4.6 2 0', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.3, 'stroke-linecap': 'round' }))
+  }
+  // llama.cpp: crisp CLI terminal prompt >_ inside lightweight engine brackets
+  return s('svg', { class: 't32l-logo', viewBox: '0 0 20 20', 'aria-hidden': 'true' },
+    s('rect', { x: 2, y: 3.5, width: 16, height: 13, rx: 2.5, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5 }),
+    s('path', { d: 'M5.8 7.6l3.2 2.5-3.2 2.5M10.4 12.6h4', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }))
 }
 
 /**
@@ -55,7 +77,7 @@ export function lampsScene(ctx: SceneCtx) {
   for (const lp of K.lamps) {
     const id = lp.id as Id
     const badge = (lp as { badge?: string }).badge // where a beginner starts, on the plaque from the first look
-    plaque[id] = h('span', { class: 't32l-name' }, lp.name, badge ? h('small', null, ` · ${badge}`) : null)
+    plaque[id] = h('span', { class: 't32l-name' }, appLogo(id), h('span', { class: 't32l-nametxt' }, lp.name, badge ? h('small', null, ` · ${badge}`) : null))
     btn[id] = h('button', { class: 't32l-lamp', type: 'button', 'aria-label': fill(K.lampAria, { name: lp.name }), 'aria-pressed': String(lit.has(id)) }, plaque[id])
     btn[id].addEventListener('click', () => !btn[id].dataset.dragged && touch(id))
     btn[id].addEventListener('keydown', (e) => {
@@ -719,7 +741,7 @@ export function lampsScene(ctx: SceneCtx) {
     info.hidden = false
     // one short line on the paper; the rest one tap away
     info.say(
-      h('h3', { class: 't32l-h' }, lp.name),
+      h('h3', { class: 't32l-h' }, appLogo(id), h('span', null, lp.name)),
       h('p', { class: 't32l-line' }, lp.line),
       h('details', { class: 't32l-more' },
         h('summary', null, K.more),
@@ -868,12 +890,13 @@ export function lampsScene(ctx: SceneCtx) {
     tall = W / H < 0.9
     root.classList.toggle('tall', tall)
     root.style.height = px(H)
-    // the shelf runs from near-left away to the right (wide) or up the screen (tall)
-    S0 = tall ? [-0.42, 0, 0.5] : [-0.9, 0, 0.9]
-    S1 = tall ? [0.52, 0, -1.15] : [1.0, 0, -1.25]
-    const box: V3[] = tall ? [at(0, -0.2), at(0, 0.62), at(1, 0.4), [S0[0] - 0.18, TOP, S0[2]], [S1[0] + 0.15, TOP, S1[2]]] : [at(0, -0.3), at(1, -TOP), at(0, 0.62), at(1, 0.4), [S1[0] + 0.4, 1.5, WALL], [S0[0] - 0.2, TOP, S0[2]]]
-    // a phone frames the shelf big, on the diagonal from the near lantern (low left) to the far flame (high right)
-    cam = fitCamera({ yaw: tall ? 2 : -14, pitch: tall ? 22 : 15, fov: 50, W, H, box, rect: tall ? [W * 0.04, H * 0.3, W * 0.96, H * 0.84] : [W * 0.1, H * 0.06, W * 0.98, H * 0.9] })
+    // balanced gentle 3/4 tea-room shelf perspective so all three lamps and the GGUF jar read cleanly across a centred stage
+    S0 = tall ? [-0.62, 0, 0.25] : [-1.05, 0, 0.22]
+    S1 = tall ? [0.68, 0, -0.35] : [1.05, 0, -0.35]
+    const box: V3[] = tall
+      ? [at(0, -0.18), at(0, 0.6), at(1, 0.42), [S0[0] - 0.18, TOP, S0[2]], [S1[0] + 0.16, TOP, S1[2]]]
+      : [at(0, -0.26), at(1, -TOP * 0.72), at(0, 0.62), at(1, 0.44), [S1[0] + 0.28, 1.4, WALL], [S0[0] - 0.22, TOP, S0[2]]]
+    cam = fitCamera({ yaw: tall ? -2 : -5, pitch: tall ? 18 : 11, fov: 40, W, H, box, rect: tall ? [W * 0.05, H * 0.24, W * 0.95, H * 0.84] : [W * 0.08, H * 0.12, W * 0.92, H * 0.88] })
     LAN = null
     dpr = Math.min(devicePixelRatio || 1, low ? 1 : 1.25)
     cv.width = Math.round(W * dpr)

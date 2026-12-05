@@ -52,7 +52,7 @@ function boulder(k: number, view: number): SVGElement {
   const mirror = (d: string, side: 'l' | 'r') => s('g', { class: `t21c-mhalf ${side}` },
     s('path', { class: 't21c-mirror', d, transform: 'scale(1 -0.82)', mask: 'url(#t21c-mir)' }))
   const half = (d: string, side: 'l' | 'r') => s('g', { class: `t21c-half ${side}` },
-    s('path', { class: 't21c-rock', d, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+    s('path', { class: 't21c-rock', d, fill: 'url(#p2-rock)' }),
     s('path', { class: 't21c-shade', d, fill: 'url(#p2-shade)' }),
     side === 'l'
       ? s('path', { class: 't21c-rim', d: stroke(pts.slice(18, 30), 2.6, 0.3, 0.4, 0.15) })

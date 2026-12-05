@@ -5,8 +5,15 @@
 }
 .tk-head.sand {
   background:
-    radial-gradient(ellipse at 84% 15%, color-mix(in srgb, var(--moss) 13%, transparent), transparent 55%),
-    linear-gradient(var(--paper-2), var(--paper));
+    radial-gradient(ellipse 56% 80% at 86% 12%, color-mix(in srgb, #f5cd90 28%, transparent), transparent 60%),
+    radial-gradient(ellipse 46% 70% at 14% 8%, color-mix(in srgb, var(--moss) 14%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, #e5ddca 40%, var(--paper-2)), var(--paper));
+}
+:root[data-theme='dark'] .tk-head.sand {
+  background:
+    radial-gradient(ellipse 52% 85% at 86% 14%, rgba(255, 214, 132, 0.14), transparent 58%),
+    radial-gradient(ellipse 60% 90% at 18% 0%, rgba(36, 76, 126, 0.34), transparent 66%),
+    linear-gradient(180deg, #091326 0%, #11223d 68%, var(--paper));
 }
 .tk-head h1 {
   margin-bottom: 0.3em;
@@ -86,12 +93,27 @@
 }
 /* the wooden rod the sheets hang from */
 .tk-rod {
+  position: relative;
   display: block;
-  height: 5px;
-  border-radius: 80% 15% 75% 22%;
-  background: linear-gradient(180deg, var(--rock-hi), var(--rock-lo));
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--rock-hi), var(--rock-mid) 52%, var(--rock-lo));
   border-block-end: 1px solid var(--line-2);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
+.tk-rod::before,
+.tk-rod::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  width: 8px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--rock-lo);
+  opacity: 0.85;
+}
+.tk-rod::before { left: 0; }
+.tk-rod::after { right: 0; }
 .tk-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
@@ -105,6 +127,14 @@
   padding-top: 26px;
   margin-bottom: 18px;
   animation: toolkit-sheet-in .25s calc(var(--i) * .028s) var(--ease) both;
+}
+.tk-item .p2k {
+  transition: transform .26s var(--ease), box-shadow .26s var(--ease), border-color .22s var(--ease);
+}
+.tk-item:hover .p2k {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: color-mix(in srgb, var(--moss) 42%, var(--line-2));
 }
 @keyframes toolkit-sheet-in {
   from { opacity: 0; transform: translateY(5px); }

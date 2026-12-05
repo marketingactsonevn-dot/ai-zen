@@ -202,6 +202,7 @@ export class Painting {
   private pot = document.createElement('canvas')
   private wood = document.createElement('canvas')
   private tmp = document.createElement('canvas')
+  private mask = document.createElement('canvas')
   private limbs: { path: Pt[]; W: number[]; g: [number, number] }[] = []
   private pads: PadRuntime[] = []
   private moss: Dab[] = []
@@ -302,7 +303,7 @@ export class Painting {
     this.ox = ox
     this.oy = oy
     this.H = Math.min(this.h, H ?? this.h)
-    for (const c of [this.canvas, this.bg, this.pot, this.wood, this.tmp]) {
+    for (const c of [this.canvas, this.bg, this.pot, this.wood, this.tmp, this.mask]) {
       c.width = Math.round(this.w * this.dpr)
       c.height = Math.round(this.h * this.dpr)
     }
@@ -327,9 +328,9 @@ export class Painting {
     yield* this.paintBg()
     yield* this.paintPot()
     yield* this.paintWood()
+    // Pre-paint every foliage pad ONCE at full bloom into its offscreen canvas so F: 0→1 animates at 60 FPS with zero per-frame repaints
     for (const p of this.pads) {
-      const f = this.bloomOf(p)
-      if (f > 0) yield* this.padSteps(p, f)
+      yield* this.padSteps(p, 1)
     }
     this.painting = false
     this.settled = true
@@ -354,29 +355,27 @@ export class Painting {
     const r = rng(5)
     const sun = this.px(0.36, 0.74)
     const R = 0.28 * s
-    // a flat wash disc (vermilion sun by day, pale moon by night): the pigment dries denser at its rim,
-    // and a scatter of granulation breaks any banding
-    const disc = pal.dark ? mix(pal.paper, pal.ink, 0.75) : pal.verm
-    const dk = pal.dark ? 1.75 : 1
+    // Shin-hanga celestial disc: warm Kyoto coral-vermilion dawn sun by day, luminous silver-ivory moon by night
+    const disc: RGB = pal.dark ? [242, 232, 206] : [216, 86, 60]
+    const dk = pal.dark ? 1.55 : 1.2
+    const halo = g.createRadialGradient(sun.x, sun.y, R * 0.65, sun.x, sun.y, R * 2.5)
+    halo.addColorStop(0, rgba(disc, pal.dark ? 0.16 : 0.14))
+    halo.addColorStop(0.4, rgba(disc, pal.dark ? 0.065 : 0.05))
+    halo.addColorStop(1, rgba(disc, 0))
+    g.fillStyle = halo
+    g.fillRect(sun.x - R * 2.5, sun.y - R * 2.5, R * 5, R * 5)
     if (pal.dark) {
-      const halo = g.createRadialGradient(sun.x, sun.y, R * 0.9, sun.x, sun.y, R * 2.3)
-      halo.addColorStop(0, rgba(disc, 0.1))
-      halo.addColorStop(0.35, rgba(disc, 0.045))
-      halo.addColorStop(1, rgba(disc, 0))
-      g.fillStyle = halo
-      g.fillRect(sun.x - R * 2.3, sun.y - R * 2.3, R * 4.6, R * 4.6)
-      // a faint ring of moonlit haze
-      const ring = g.createRadialGradient(sun.x, sun.y, R * 1.08, sun.x, sun.y, R * 1.42)
+      const ring = g.createRadialGradient(sun.x, sun.y, R * 1.06, sun.x, sun.y, R * 1.45)
       ring.addColorStop(0, rgba(disc, 0))
-      ring.addColorStop(0.4, rgba(disc, 0.05))
+      ring.addColorStop(0.45, rgba(disc, 0.08))
       ring.addColorStop(1, rgba(disc, 0))
       g.fillStyle = ring
-      g.fillRect(sun.x - R * 1.42, sun.y - R * 1.42, R * 2.84, R * 2.84)
+      g.fillRect(sun.x - R * 1.45, sun.y - R * 1.45, R * 2.9, R * 2.9)
     }
     const dg = g.createRadialGradient(sun.x, sun.y, 0, sun.x, sun.y, R)
-    dg.addColorStop(0, rgba(disc, 0.1 * dk))
-    dg.addColorStop(0.85, rgba(disc, 0.13 * dk))
-    dg.addColorStop(0.97, rgba(disc, 0.16 * dk))
+    dg.addColorStop(0, rgba(disc, 0.16 * dk))
+    dg.addColorStop(0.82, rgba(disc, 0.2 * dk))
+    dg.addColorStop(0.96, rgba(disc, 0.24 * dk))
     dg.addColorStop(1, rgba(disc, 0))
     g.fillStyle = dg
     g.beginPath()
@@ -523,12 +522,45 @@ export class Painting {
     const dark = pal.dark
     const r = rng(808)
     const nz = noise1(808)
-    // a glazed pot painted in ink: a deep moss-black glaze by day, moonlit slate by night
-    const glaze = dark ? mix(pal.paper, pal.ink, 0.24) : mix(pal.ink, pal.moss, 0.2)
-    const pool = dark ? mix(pal.paper, pal.deep, 0.6) : pal.ink
-    const sheen = dark ? pal.ink : pal.card
+    // Kyoto Seiji celadon-jade / Bizen deep indigo-teal stoneware glaze
+    const glaze: RGB = dark ? [46, 86, 98] : [48, 88, 82]
+    const pool: RGB = dark ? [16, 34, 48] : [22, 42, 44]
+    const sheen: RGB = dark ? [196, 224, 228] : [238, 242, 232]
+    const standWood: RGB = dark ? [38, 28, 30] : [58, 34, 26]
+    const standTrim: RGB = dark ? [118, 62, 50] : [132, 62, 42]
     const LIP = { top: -0.004, bot: -0.027, half: 0.446 }
     const B = { top: LIP.bot + 0.003, half: 0.428, bottom: POT.bottom, foot: 0.392 }
+    // Carved Kyoto rosewood kadan bonsai stand beneath the pot's feet
+    {
+      const topL = P(-0.47, POT.feet + 0.004)
+      const topR = P(0.47, POT.feet + 0.004)
+      const slabH = Math.max(4, 0.018 * s)
+      const legH = Math.max(5, 0.022 * s)
+      const legW = Math.max(6, 0.036 * s)
+      // Top wooden plinth slab
+      g.fillStyle = rgba(standWood, dark ? 0.92 : 0.94)
+      g.beginPath()
+      g.roundRect(topL.x, topL.y, topR.x - topL.x, slabH, 2.5)
+      g.fill()
+      // Subtle lacquer top sheen line
+      g.strokeStyle = rgba(standTrim, dark ? 0.55 : 0.45)
+      g.lineWidth = Math.max(0.8, 0.003 * s)
+      g.beginPath()
+      g.moveTo(topL.x + 3, topL.y + 1.2)
+      g.lineTo(topR.x - 3, topL.y + 1.2)
+      g.stroke()
+      // Curved left & right kadan corner legs
+      for (const sd of [-1, 1]) {
+        const lx = sd < 0 ? topL.x + 0.045 * s : topR.x - 0.045 * s - legW
+        g.fillStyle = rgba(standWood, dark ? 0.88 : 0.92)
+        g.beginPath()
+        g.roundRect(lx, topL.y + slabH - 1, legW, legH, 2)
+        g.fill()
+      }
+      // Center apron crossbar
+      g.fillStyle = rgba(standTrim, dark ? 0.42 : 0.32)
+      g.fillRect(topL.x + 0.09 * s, topL.y + slabH, (topR.x - topL.x) - 0.18 * s, Math.max(2, slabH * 0.42))
+    }
     const body = () => {
       g.beginPath()
       for (const sd of [1, -1]) {
@@ -856,15 +888,15 @@ export class Painting {
     g.restore()
   }
 
-  // ───────── foliage pads: clouds of soft dabs and needle flecks ─────────
+  // ───────── foliage pads: Kawase Hasui Kyoto kuromatsu pine clouds & crisp needle bursts ─────────
   private buildPads() {
     const { pal, s } = this
     const q = this.o.quality === 'high'
-    const under = pal.dark ? mix(pal.moss, pal.paper, 0.58) : mix(pal.moss, pal.ink, 0.42)
-    const midC = pal.moss
-    const hi = pal.dark ? mix(pal.moss, pal.ink, 0.14) : mix(pal.moss2, pal.paper, 0.12)
-    const needleC = pal.dark ? mix(pal.moss, pal.paper, 0.55) : mix(pal.moss, pal.ink, 0.5)
-    const needleHi = pal.dark ? mix(pal.moss, pal.ink, 0.45) : mix(pal.moss2, pal.paper, 0.35)
+    const under: RGB = pal.dark ? [18, 44, 52] : [26, 54, 48]
+    const midC: RGB = pal.dark ? [44, 98, 92] : [54, 102, 78]
+    const hi: RGB = pal.dark ? [112, 168, 146] : [124, 158, 104]
+    const needleC: RGB = pal.dark ? [16, 38, 46] : [20, 44, 38]
+    const needleHi: RGB = pal.dark ? [146, 198, 174] : [142, 176, 118]
     this.pads = PADS.map((def) => {
       const r = rng(def.seed)
       const rx = def.rx * s
@@ -1172,12 +1204,12 @@ export class Painting {
       g.restore()
     }
 
-    // wood (masked while it grows)
+    // wood (masked while it grows — uses dedicated `this.mask` so it never collides with `this.tmp` during sliced paintWood)
     g.setTransform(1, 0, 0, 1, 0, 0)
     if (this.G >= 1) {
       g.drawImage(this.wood, 0, 0)
     } else if (this.G > 0) {
-      const tg = this.tmp.getContext('2d')!
+      const tg = this.mask.getContext('2d')!
       tg.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
       tg.globalCompositeOperation = 'source-over'
       tg.clearRect(0, 0, this.w, this.h)
@@ -1199,7 +1231,7 @@ export class Painting {
       tg.globalCompositeOperation = 'source-in'
       tg.drawImage(this.wood, 0, 0)
       tg.globalCompositeOperation = 'source-over'
-      g.drawImage(this.tmp, 0, 0)
+      g.drawImage(this.mask, 0, 0)
     }
 
     // moss on the soil, over the roots' ends
@@ -1218,14 +1250,16 @@ export class Painting {
       g.setTransform(1, 0, 0, 1, 0, 0)
     }
 
-    // foliage pads
+    // foliage pads: already pre-painted once at full bloom; animate smooth spring scale & opacity from pivot (60 FPS)
     this.gust *= 0.985
     if (this.gust < 0.01) this.gust = 0
     for (const p of this.pads) {
       const f = this.bloomOf(p)
       if (f <= 0) continue
-      // (while the layers soak in, layers() paints the pads)
-      if (!this.painting && (Math.abs(f - p.bloomDrawn) > 0.004 || (f === 1 && p.bloomDrawn !== 1))) this.paintPad(p, f)
+      if (!this.painting && p.bloomDrawn < 1) this.paintPad(p, 1)
+      const bf = smooth(0, 1, f)
+      const bloomScale = 0.24 + 0.76 * (1 - Math.pow(1 - bf, 2.2))
+      const bloomAlpha = smooth(0, 0.42, f)
       // the small pad beside the crown belongs to the crown (AI tạo sinh)
       const id = p.def.id === 'deco' ? 'gen' : p.def.id
       const glow = this.glow[id] ?? 0
@@ -1234,7 +1268,7 @@ export class Painting {
       const ph = p.def.seed * 0.7
       const amp = this.sway ? 1 + this.gust * 5 : 0
       const rot = amp * 0.006 * Math.sin(t * 0.8 + ph) + this.gust * 0.01 * Math.sin(t * 7 + ph)
-      const breathe = this.sway ? 1 + 0.012 * Math.sin(t * 1.1 + ph * 1.3) + glow * 0.02 : 1 + glow * 0.02
+      const breathe = (this.sway ? 1 + 0.012 * Math.sin(t * 1.1 + ph * 1.3) + glow * 0.02 : 1 + glow * 0.02) * bloomScale
       const pivX = this.ox + p.def.pivot[0] * s
       const pivY = this.oy - p.def.pivot[1] * s
       g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
@@ -1277,15 +1311,16 @@ export class Painting {
       g.rotate(rot)
       g.scale(breathe, breathe)
       g.translate(-pivX, -pivY)
+      g.globalAlpha = bloomAlpha
       g.drawImage(p.canvas, p.x0, p.y0, p.canvas.width / this.dpr, p.canvas.height / this.dpr)
       if (glow > 0 || hov > 0) {
         // the foliage catches the light: lifted by day, lit warm from within by night
         g.globalCompositeOperation = pal.dark ? 'lighter' : 'screen'
-        g.globalAlpha = pal.dark ? glow * 0.09 + hov * 0.04 : glow * 0.4 + hov * 0.18
+        g.globalAlpha = bloomAlpha * (pal.dark ? glow * 0.09 + hov * 0.04 : glow * 0.4 + hov * 0.18)
         g.drawImage(pal.dark ? this.litOf(p) : p.canvas, p.x0, p.y0, p.canvas.width / this.dpr, p.canvas.height / this.dpr)
-        g.globalAlpha = 1
         g.globalCompositeOperation = 'source-over'
       }
+      g.globalAlpha = 1
     }
 
     // fruits, twigs, labels' ink — painted by the scene
@@ -1325,6 +1360,6 @@ export class Painting {
     this.lp.dispose()
     this.ro.disconnect()
     this.canvas.remove()
-    for (const c of [this.canvas, this.bg, this.pot, this.wood, this.tmp, ...this.pads.flatMap((p) => (p.lit ? [p.canvas, p.lit] : [p.canvas]))]) c.width = c.height = 0
+    for (const c of [this.canvas, this.bg, this.pot, this.wood, this.tmp, this.mask, ...this.pads.flatMap((p) => (p.lit ? [p.canvas, p.lit] : [p.canvas]))]) c.width = c.height = 0
   }
 }

@@ -63,10 +63,6 @@
   --t29-paper: var(--card);
   --t29-glow: 0.75;
   /* fade at the stage's edges so the night floats in the paper */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 88%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 88%, transparent);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t29d {
   --t29-sand: color-mix(in srgb, color-mix(in srgb, var(--paper-2) 80%, var(--rock-lo)) 94%, var(--moon));
@@ -121,9 +117,7 @@
 .t29d-floor {
   background: var(--t29-sand);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 40%, #000 66%), radial-gradient(ellipse 50% 62% at 50% 74%, #000 46%, transparent 100%);
-  -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 40%, #000 66%), radial-gradient(ellipse 50% 62% at 50% 74%, #000 46%, transparent 100%);
-  mask-composite: intersect;
 }
 .t29d-ring {
   fill: none;
@@ -217,10 +211,6 @@
 /* the desk's cast shadow: a soft-edged slab of umbra, darkest right under the top */
 .t29d-shadow {
   background: radial-gradient(ellipse 46% 40% at 46% 44%, color-mix(in srgb, var(--umbra) 58%, transparent), color-mix(in srgb, var(--umbra) 34%, transparent) 70%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-  mask-composite: intersect;
 }
 .t29d-mist {
   background: radial-gradient(closest-side, var(--mist), transparent);
@@ -350,14 +340,43 @@
 }
 .t29d-plate-top {
   border-radius: 50%;
-  /* the moon rims the far-left edge (back-left); the lantern warms the near-right; a glaze pool in the well */
+  /* the moon rims the far-left edge (back-left); the lantern warms the near-right; crisp bottom bevel gives thickness without a second 3D layer */
   background:
     radial-gradient(circle at 68% 74%, color-mix(in srgb, var(--lantern) 34%, transparent), transparent 46%),
     radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--t29-celadon) 55%, var(--moon)) 0, var(--t29-celadon) 38%, color-mix(in srgb, var(--t29-celadon) 82%, var(--wash)) 100%);
-  box-shadow: inset 3px 3px 0 -1px color-mix(in srgb, var(--moon) 85%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--wash) 30%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--t29-celadon) 70%, var(--moon));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--t29-celadon) 55%, var(--wash)), inset 3px 3px 0 -1px color-mix(in srgb, var(--moon) 85%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--wash) 30%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--t29-celadon) 70%, var(--moon));
 }
 :root[data-theme='light'] .t29d-plate-top {
-  box-shadow: inset 3px 3px 0 -1px var(--rake-hi), inset 0 0 0 1px color-mix(in srgb, var(--wash) 36%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--t29-celadon) 70%, var(--moon));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--t29-celadon) 60%, var(--wash)), inset 3px 3px 0 -1px var(--rake-hi), inset 0 0 0 1px color-mix(in srgb, var(--wash) 36%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--t29-celadon) 70%, var(--moon));
+}
+.t29d-hbm-cue {
+  position: absolute;
+  left: -8px;
+  top: 40%;
+  transform: translate(-100%, -50%);
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--paper) 92%, var(--t29-celadon));
+  border: 1px solid color-mix(in srgb, var(--t29-celadon) 75%, var(--line));
+  font: 700 12.5px/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px -2px var(--umbra);
+  transition: opacity 0.35s var(--ease);
+}
+.t29d.is-open .t29d-hbm-cue {
+  opacity: 0;
+}
+.t29d-kura-label {
+  font-family: var(--serif);
+  font-weight: 500;
+  fill: var(--ink-2);
+  letter-spacing: 0.03em;
+}
+:root[data-theme='dark'] .t29d-kura-label {
+  fill: color-mix(in srgb, var(--ink) 76%, var(--moon));
 }
 .t29d-plate-under {
   border-radius: 50%;
@@ -382,8 +401,10 @@
 .t29d-thread-line {
   position: absolute;
   left: 0;
-  bottom: 0;
+  top: 0;
+  bottom: auto;
   width: 1.6px;
+  backface-visibility: visible;
   transform-origin: 50% 100%;
   background: linear-gradient(to top, color-mix(in srgb, var(--moon) 70%, var(--rock-hi)), var(--moon));
   opacity: 0;
@@ -472,7 +493,7 @@
   padding: 16px 7px 14px;
   border-radius: 1px 2px 2px 1px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .08' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .32 0 0 0 0 .4 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     linear-gradient(to right, color-mix(in srgb, var(--lantern) 14%, var(--t29-paper)), var(--t29-paper) 60%);
   box-shadow: 0 8px 12px -9px var(--umbra), 0 0 0 1px var(--line);
 }
@@ -653,7 +674,7 @@
 :root[data-theme='dark'] .t29d-stake .t29d-msg {
   color: color-mix(in srgb, var(--ink) 70%, var(--t29-wood));
 }
-.t29d-readout { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); margin: 0; padding: 0.35em 0.7em; color: var(--ink); background: color-mix(in srgb, var(--paper) 92%, transparent); border-radius: 3px; font: 500 15px/1.3 var(--sans); white-space: nowrap; pointer-events: none; z-index: 2; }
+.t29d-readout { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); margin: 0; padding: 0.35em 0.8em; color: var(--ink); background: color-mix(in srgb, var(--paper) 92%, transparent); border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius: 4px; font: 500 15px/1.3 var(--sans); white-space: nowrap; pointer-events: none; z-index: 2; }
 .t29d.is-open .t29d-readout { visibility: hidden; }
 .t29d-msg {
   margin: 0;
@@ -729,7 +750,7 @@
   fill: color-mix(in srgb, var(--umbra) 72%, var(--t29-wood));
 }
 :root[data-theme='dark'] :is(.t29d-rail-name, .t29d-notch-n) {
-  fill: color-mix(in srgb, var(--ink) 55%, var(--t29-wood));
+  fill: color-mix(in srgb, var(--ink) 86%, var(--moon));
 }
 .t29d-notch-cut {
   fill: var(--umbra);
@@ -957,10 +978,6 @@
   --t29-ground: color-mix(in srgb, var(--moss-c) 42%, var(--paper-2));
   --t29-stone: var(--rock-mid);
   --t29-cane: color-mix(in srgb, var(--moss-b) 62%, var(--step-mid));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 97%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 97%, transparent);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t29w {
   --t29-ground: color-mix(in srgb, var(--moss-b) 60%, var(--paper-2));
@@ -1321,8 +1338,8 @@
   opacity: 0.55;
 }
 :root[data-theme='dark'] .t29w-carve-lip {
-  fill: var(--moon);
-  opacity: 0.22;
+  fill: var(--umbra);
+  opacity: 0.82;
 }
 /* the slab: a heavy stone that follows the pull, carved with its name */
 .t29w-slab {
@@ -1334,7 +1351,7 @@
   border: 0;
   border-radius: 3px 4px 2px 3px / 4px 3px 4px 3px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .7 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     linear-gradient(100deg, color-mix(in srgb, var(--t29-stone) 70%, var(--umbra)) 0, var(--t29-stone) 30%, color-mix(in srgb, var(--t29-stone) 80%, var(--moon)) 80%, color-mix(in srgb, var(--t29-stone) 70%, var(--umbra)));
   box-shadow: inset 0 2px 0 color-mix(in srgb, var(--moon) 45%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--umbra) 35%, transparent), 0 4px 6px -3px var(--umbra);
   transform: translateY(calc(var(--y, 0px) + var(--pull, 0px)));
@@ -1360,8 +1377,8 @@
   text-shadow: 0 1px 0 color-mix(in srgb, var(--moon) 45%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 30%, transparent);
 }
 :root[data-theme='dark'] .t29w-slab-text {
-  color: color-mix(in srgb, var(--umbra) 85%, var(--t29-stone));
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--moon) 22%, transparent);
+  color: color-mix(in srgb, var(--ink) 92%, var(--lantern));
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--umbra) 90%, transparent);
 }
 .t29w.tall .t29w-slab-text {
   font-size: 11px;
@@ -1398,19 +1415,30 @@
   fill: color-mix(in srgb, var(--paper) 70%, var(--lantern));
 }
 :root[data-theme='dark'] .t29w-source {
-  fill: color-mix(in srgb, var(--ink) 80%, var(--lantern));
+  fill: color-mix(in srgb, var(--ink) 94%, var(--lantern));
 }
 .t29w-fab-board {
   fill: color-mix(in srgb, var(--wash) 80%, var(--step-lo));
 }
 :root[data-theme='dark'] .t29w-fab-board {
-  fill: color-mix(in srgb, var(--umbra) 70%, var(--step-lo));
+  fill: color-mix(in srgb, var(--umbra) 78%, var(--step-lo));
 }
 .t29w-carve {
-  fill: color-mix(in srgb, var(--umbra) 88%, var(--t29-stone));
+  fill: color-mix(in srgb, var(--umbra) 90%, var(--t29-stone));
 }
 :root[data-theme='dark'] .t29w-carve {
-  fill: color-mix(in srgb, var(--moon) 55%, var(--t29-stone));
+  fill: color-mix(in srgb, var(--ink) 92%, var(--moon));
+}
+.t29w-level {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  fill: color-mix(in srgb, var(--umbra) 78%, var(--t29-stone));
+  opacity: 0.9;
+}
+:root[data-theme='dark'] .t29w-level {
+  fill: color-mix(in srgb, var(--lantern) 58%, var(--ink));
+  opacity: 0.95;
 }
 /* the factory on the right hill */
 .t29w-hillR {
@@ -1510,8 +1538,8 @@
   text-shadow: 0 1px 0 color-mix(in srgb, var(--rock-hi) 60%, transparent);
 }
 :root[data-theme='dark'] .p2g-count.t29w-count {
-  color: color-mix(in srgb, var(--rock-hi) 62%, var(--moon) 38%);
-  text-shadow: 0 -1px 0 var(--umbra);
+  color: color-mix(in srgb, var(--ink) 88%, var(--moon));
+  text-shadow: 0 1px 3px var(--umbra);
 }
 
 /* ───────── 3 · bill (an ivory ledger on raked sand, from the lake to the phone stall) ───────── */
@@ -1526,10 +1554,6 @@
   --t29-sand: color-mix(in srgb, var(--paper-2) 66%, var(--rock-mid));
   --t29-paper: color-mix(in srgb, color-mix(in srgb, var(--step-hi) 70%, var(--paper)) 90%, var(--lantern));
   --t29-wood: color-mix(in srgb, color-mix(in srgb, var(--step-lo) 70%, var(--lantern) 30%) 82%, var(--wash));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, transparent, #000 4%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, transparent, #000 4%);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t29b {
   --t29-sand: color-mix(in srgb, var(--paper-2) 78%, var(--rock-lo));
@@ -1675,11 +1699,64 @@
   font-family: var(--serif);
   font-weight: 600;
   fill: color-mix(in srgb, var(--wash) 70%, var(--t29-paper));
-  opacity: 0.18;
-  transition: opacity 0.8s;
+  opacity: 0;
+  transition: opacity 0.6s;
 }
 .t29b-leaf-texts.lit .t29b-leaf-text {
-  opacity: 0.75;
+  fill: var(--umbra);
+  opacity: 0.92;
+}
+/* Zen timeline spine, glowing lantern progress ribbon, waypoint rings and leaders */
+.t29b-trail-svg {
+  z-index: 1;
+}
+.t29b-trail-base {
+  fill: none;
+  stroke: color-mix(in srgb, var(--wash) 44%, transparent);
+  stroke-width: 2.2;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round;
+}
+.t29b-trail-prog {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lantern) 75%, transparent));
+  transition: opacity 0.3s;
+}
+.t29b-leader {
+  fill: none;
+  stroke: color-mix(in srgb, var(--wash) 34%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 4;
+  transition: stroke 0.28s, stroke-width 0.28s;
+}
+:root[data-theme='dark'] .t29b-leader {
+  stroke: color-mix(in srgb, var(--moon) 34%, transparent);
+}
+.t29b-leader.is-passed {
+  stroke: color-mix(in srgb, var(--lantern) 72%, var(--vermilion));
+}
+.t29b-leader.is-cur {
+  stroke: var(--vermilion);
+  stroke-width: 1.8;
+  stroke-dasharray: none;
+}
+.t29b-node {
+  fill: var(--t29-paper);
+  stroke: color-mix(in srgb, var(--wash) 62%, transparent);
+  stroke-width: 2;
+  transition: fill 0.28s, stroke 0.28s;
+}
+.t29b-node.is-passed {
+  fill: color-mix(in srgb, var(--lantern) 70%, var(--t29-paper));
+  stroke: var(--lantern);
+}
+.t29b-node.is-cur {
+  fill: var(--vermilion);
+  stroke: var(--t29-paper);
+  stroke-width: 2.4;
 }
 /* the folds: paper panels standing up with their date */
 .t29b-fold {
@@ -1726,20 +1803,107 @@
 .t29b-fold-label {
   opacity: 0.85;
 }
-/* the stops' dates, written on the sand beside the strip from the start (H2) */
+/* readable milestone plaques beside the timeline spine: number + date + short headline */
 .t29b-stop {
   position: absolute;
+  z-index: 4;
   transform: translateY(-50%);
-  font: 500 13px/1 var(--serif);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 228px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--line-2) 72%, transparent);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 5px 14px -8px color-mix(in srgb, var(--umbra) 55%, transparent);
+  text-align: left;
+  color: var(--ink-2);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.25s var(--ease), border-color 0.25s, background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.t29b-stop-idx {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--ink-3) 75%, transparent);
+  font: 700 11px/1 var(--sans);
+  color: var(--ink-2);
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.t29b-stop-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.t29b-stop-date {
+  font: 700 11.5px/1.15 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--ink);
   white-space: nowrap;
-  color: color-mix(in srgb, var(--wash) 72%, transparent);
-  pointer-events: none;
+}
+.t29b-stop-sub {
+  font: 400 11.5px/1.22 var(--serif);
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t29b-stop:hover,
+.t29b-stop:focus-visible {
+  border-color: var(--vermilion);
+  color: var(--ink);
+  transform: translateY(-50%) translateX(3px);
+  outline: none;
+}
+.t29b-stop.is-passed .t29b-stop-idx {
+  border-color: var(--lantern);
+  background: color-mix(in srgb, var(--lantern) 26%, transparent);
+  color: var(--ink);
+}
+.t29b-stop[aria-pressed='true'] {
+  border-color: var(--vermilion);
+  background: color-mix(in srgb, var(--card) 94%, var(--lantern) 14%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vermilion) 32%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--umbra) 55%, transparent);
+  color: var(--ink);
+}
+.t29b-stop[aria-pressed='true'] .t29b-stop-idx {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  color: #fff;
 }
 :root[data-theme='dark'] .t29b-stop {
-  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  color: color-mix(in srgb, var(--ink) 90%, var(--moon));
+}
+:root[data-theme='dark'] .t29b-stop[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--rock-lo) 75%, var(--paper));
 }
 .t29b.tall .t29b-stop {
-  font-size: 11px;
+  max-width: 118px;
+  padding: 4px 8px 4px 6px;
+  gap: 5px;
+  border-radius: 999px;
+}
+.t29b.tall .t29b-stop-idx {
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+}
+.t29b.tall .t29b-stop-date {
+  font-size: 10.5px;
+}
+.t29b.tall .t29b-stop-sub {
+  display: none;
 }
 /* the stall */
 .t29b-pool {
@@ -1878,6 +2042,15 @@
 .t29b.is-done .t29b-rtag {
   transform: scale(0.7);
 }
+.t29b-ptag-val {
+  display: none;
+  font: 700 15px/1.1 var(--sans);
+  color: var(--vermilion);
+  letter-spacing: 0.02em;
+}
+.t29b-ptag.has-val .t29b-ptag-val {
+  display: block;
+}
 .t29b-slips {
   display: flex;
   gap: 2px;
@@ -1955,14 +2128,55 @@
   padding: 11px 6px 6px;
   min-width: 36px;
 }
-/* the near page: what the weight is on, written in ink (nothing until the first drag) */
+/* the foreground reading scroll: always legible, gently framed in warm washi paper with inline stepper */
 .t29b-page {
   position: absolute;
+  z-index: 5;
   box-sizing: border-box;
-  pointer-events: none;
+  padding: 7px 13px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--t29-paper) 94%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--wash) 26%, transparent);
+  box-shadow: 0 8px 20px -12px var(--umbra);
+  pointer-events: auto;
 }
-.t29b:not(.is-touched) .t29b-page {
-  visibility: hidden;
+.t29b-pagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.t29b-step-num {
+  font: 700 11px/1 var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+}
+.t29b-step-nav {
+  display: inline-flex;
+  gap: 4px;
+}
+.t29b-step-btn {
+  width: 24px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--wash) 35%, transparent);
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  color: var(--wash);
+  font: 700 14px/1 var(--sans);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;
+}
+.t29b-step-btn:hover:not(:disabled) {
+  border-color: var(--vermilion);
+  background: color-mix(in srgb, var(--vermilion) 14%, transparent);
+}
+.t29b-step-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
 }
 .t29b-read {
   position: relative;
@@ -1971,17 +2185,20 @@
 }
 .t29b-eyebrow {
   margin: 0 0 3px;
-  font: 600 13px/1.3 var(--serif);
-  color: color-mix(in srgb, var(--wash) 72%, var(--t29-paper));
+  font: 700 13px/1.28 var(--serif);
+  color: color-mix(in srgb, var(--wash) 86%, var(--umbra));
 }
 .t29b-fact {
   margin: 0;
-  font: 400 15.5px/1.42 var(--serif);
-  color: var(--wash);
-  animation: p2-rise 0.5s ease-out both;
+  font: 400 14.5px/1.4 var(--serif);
+  color: color-mix(in srgb, var(--wash) 92%, var(--umbra));
+  animation: p2-rise 0.35s ease-out both;
 }
-:root[data-theme='dark'] :is(.t29b-fact, .t29b-eyebrow, .t29b-row) {
-  color: color-mix(in srgb, var(--umbra) 82%, var(--lantern));
+:root[data-theme='dark'] :is(.t29b-fact, .t29b-eyebrow, .t29b-row, .t29b-step-btn) {
+  color: color-mix(in srgb, var(--umbra) 92%, #000);
+}
+:root[data-theme='dark'] .t29b-page {
+  background: color-mix(in srgb, var(--t29-paper) 94%, var(--lantern) 8%);
 }
 .t29b.tall .t29b-eyebrow {
   font-size: 11.5px;
@@ -2024,24 +2241,32 @@
   height: 10px;
   fill: var(--wash);
 }
+:root[data-theme='dark'] .t29b-bar {
+  fill: #1b1612;
+}
 .t29b-bar.before {
-  opacity: 0.45;
+  opacity: 0.42;
 }
 /* the paperweight: a polished stone with the moon on it; a 76 px target */
 .t29b-weight {
   position: absolute;
   left: 0;
   top: 0;
-  z-index: 2;
-  width: 80px;
+  z-index: 3;
+  width: 82px;
   height: 64px;
-  margin: -38px 0 0 -40px;
+  margin: -38px 0 0 -41px;
   transform-origin: 50% 60%;
-  transition: transform 0.45s var(--ease);
+  transition: transform 0.38s var(--ease);
   cursor: grab;
   outline: none;
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--lantern) 35%, transparent));
 }
-.t29b:active .t29b-weight {
+.t29b.is-dragging,
+.t29b.is-dragging .t29b-weight {
+  cursor: grabbing;
+}
+.t29b.is-dragging .t29b-weight {
   transition: none;
 }
 .t29b-weight.snap {
@@ -2101,10 +2326,6 @@
   --t29-field: color-mix(in srgb, var(--paper-2) 52%, var(--rock-mid));
   --t29-stone: var(--rock-mid);
   --t29-cloud: var(--wash);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, transparent, #000 4%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, transparent, #000 4%);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t29r {
   --t29-field: color-mix(in srgb, var(--paper-2) 74%, var(--rock-lo));
@@ -2544,46 +2765,70 @@
   fill: var(--rake-hi);
   opacity: 1;
 }
+.t29r-bldg-roof {
+  fill: color-mix(in srgb, var(--wash) 84%, var(--rock-lo));
+}
+:root[data-theme='dark'] .t29r-bldg-roof {
+  fill: color-mix(in srgb, var(--rock-lo) 45%, var(--umbra));
+}
+.t29r-bldg-win {
+  fill: color-mix(in srgb, var(--lantern) 76%, var(--moon));
+  opacity: 0.72;
+  transition: opacity 0.5s var(--ease);
+}
+.t29r-stone[aria-pressed='true'] .t29r-bldg-win,
+.t29r-stone:hover .t29r-bldg-win {
+  opacity: 1;
+}
+.t29r-bldg-finial {
+  fill: var(--lantern);
+  opacity: 0.9;
+}
 .t29r-carve {
   position: absolute;
   white-space: nowrap;
-  left: 8%;
-  right: 16%;
-  top: 46%;
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
+  top: auto;
   text-align: center;
   font-family: var(--serif);
   font-weight: 600;
-  line-height: 1.1;
-  color: color-mix(in srgb, var(--umbra) 66%, var(--t29-stone));
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--rock-hi) 70%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 25%, transparent);
+  line-height: 1.15;
+  color: color-mix(in srgb, var(--umbra) 82%, var(--t29-stone));
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--rock-hi) 75%, transparent);
   pointer-events: none;
 }
-.t29r-k-slab .t29r-carve {
-  rotate: -4deg;
-}
-.t29r-k-block .t29r-carve {
-  left: 4%;
-  right: 22%;
-  top: 52%;
-}
+.t29r-k-slab .t29r-carve,
+.t29r-k-block .t29r-carve,
 .t29r-k-pebble .t29r-carve {
-  left: 6%;
-  right: 8%;
-  top: 44%;
+  left: 5%;
+  right: 5%;
+  top: auto;
+  bottom: 5.5%;
+  rotate: 0deg;
+  font-weight: 700;
+}
+.t29r-role {
+  display: block;
+  margin-top: 2px;
+  font: 500 0.68em/1.15 var(--sans);
+  letter-spacing: 0.02em;
+  opacity: 0.85;
 }
 :root[data-theme='dark'] .t29r-carve {
-  color: color-mix(in srgb, var(--umbra) 72%, var(--rock-mid));
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--moon) 22%, transparent);
+  color: color-mix(in srgb, var(--ink) 92%, var(--moon));
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--umbra) 90%, transparent);
 }
 /* "Đã nghe 0/3" carved in the curb's face */
 .p2g-count.t29r-count {
   font-size: clamp(0.85rem, 1.3vw, 1.05rem);
-  color: color-mix(in srgb, var(--umbra) 70%, var(--rock-mid));
+  color: color-mix(in srgb, var(--umbra) 78%, var(--rock-mid));
   text-shadow: 0 1px 0 color-mix(in srgb, var(--rock-hi) 60%, transparent);
 }
 :root[data-theme='dark'] .p2g-count.t29r-count {
-  color: color-mix(in srgb, var(--rock-hi) 62%, var(--moon) 38%);
-  text-shadow: 0 -1px 0 var(--umbra), 0 1px 0 color-mix(in srgb, var(--umbra) 60%, transparent);
+  color: color-mix(in srgb, var(--ink) 86%, var(--moon));
+  text-shadow: 0 1px 2px var(--umbra);
 }
 /* the voice, written in ink on the sky over its stone: no card, a breath of mist behind it */
 .t29r-voice {
@@ -2708,10 +2953,6 @@
   overflow: hidden;
   pointer-events: none;
   --t29-field: color-mix(in srgb, var(--paper-2) 52%, var(--rock-mid));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, #000 40%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, #000 40%, transparent);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t29r-fore { --t29-field: color-mix(in srgb, var(--paper-2) 74%, var(--rock-lo)); }
 .t29r-fore .t29r-field { fill: var(--t29-field); }

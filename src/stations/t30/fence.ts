@@ -348,14 +348,14 @@ export function fenceScene(ctx: SceneCtx) {
       moon(mx, my, mr, 3071, true),
       hills(-W * 0.05, W * 1.05, horizon, F * 0.16, 3072, 0.92, 6),
       mist(W * 0.5, horizon, W * 0.7, F * 0.06),
-      s('path', { class: 't30f-wall', d: wall, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30f-wall', d: wall }),
       s('path', { class: 't30f-wall-shade', d: wall }),
       s('path', { class: 't30f-block-dark', d: dark }),
       s('path', { class: 't30f-crenel', d: crenels }),
       s('path', { class: 't30f-course', d: courses }),
       s('path', { class: 't30f-moss', d: moss, filter: 'url(#ink-wash)' }),
-      s('path', { class: 't30f-wall', d: tower, filter: 'url(#ink-rough)' }),
-      s('path', { class: 't30f-roof', d: roof, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30f-wall', d: tower }),
+      s('path', { class: 't30f-roof', d: roof }),
       s('path', { class: 't30f-wall-top', d: stroke(top, Math.max(1.2, F * 0.004), 0.05, 0.05, 0.4) }),
       mist(proj(wallA[0] * 0.5 + wallB[0] * 0.5, 0, wallA[1] * 0.5 + wallB[1] * 0.5)[0], bot[Math.round(N / 2)][1], W * 0.6, F * 0.05),
       // light theme: ink dusk gathering toward the frame, so the lamp stays the light of the picture (none at night)
@@ -381,7 +381,7 @@ export function fenceScene(ctx: SceneCtx) {
       grass(proj(1.7, 0, 0.6)[0], proj(1.7, 0, 0.6)[1], F * 0.07, 3074),
       grass(proj(-0.9, 0, 2.2)[0], proj(-0.9, 0, 2.2)[1], F * 0.1, 3075),
       // near dark: tufts and a stone cut by the frame
-      s('path', { class: 't30f-near', d: blob(W * 0.97, H * 1.02, F * 0.16, F * 0.07, 3076, 0.14, 14), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30f-near', d: blob(W * 0.97, H * 1.02, F * 0.16, F * 0.07, 3076, 0.14, 14) }),
       reeds(W * 0.03, H * 1.01, F * 0.2, 3077, 8),
       reeds(W * 0.93, H * 0.99, F * 0.12, 3078, 5))
     // the lamp: a stone post, a near-white flame (moon core, cold halo) — the key light

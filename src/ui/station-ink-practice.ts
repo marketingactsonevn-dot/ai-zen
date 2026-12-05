@@ -75,12 +75,16 @@ function wafer(ink: Ink) {
 
 function drawer(ink: Ink, open = false) {
   const { c } = ink
-  ink.wash('M-88-49L39-70L84-37V43L-43 68L-88 37Z',c.sage,.33)
+  const box = 'M-88-49L39-70L84-37V43L-43 68L-88 37Z'
+  ink.fill(box,c.paper,.94)
+  ink.wash(box,c.sage,.33)
   ink.line('M-88-49L39-70L84-37V43L-43 68L-88 37ZM-88-49l45 32L84-37M-43-17v85')
   if (open) {
-    ink.fill('M-42-14L84-35V-7L-42 18Z',c.ink,.35)
-    ink.wash('M-42 4L85-19L131 5L2 32Z M2 32L131 5V18L2 46Z',c.gold,.45)
-    ink.line('M-42 4L85-19L131 5L2 32Z M2 32L131 5V18L2 46Z')
+    ink.fill('M-42-14L84-35V-7L-42 18Z',c.ink,.38)
+    const tray = 'M-42 4L85-19L131 5L2 32Z M2 32L131 5V18L2 46Z'
+    ink.fill(tray,c.paper,.95)
+    ink.wash(tray,c.gold,.46)
+    ink.line(tray)
   }
   for(let j=0;j<3;j++){
     const dy=j*19+3
@@ -125,7 +129,8 @@ function mark(ink: Ink, x: number, y: number) {
 function scroll(ink: Ink, content = true) {
   const { c } = ink
   const page = 'M-135-66Q-77-95-35-80Q37-53 135-66V60Q34 85-31 67Q-84 51-135 71Z'
-  ink.wash(page,c.gold,.29)
+  ink.fill(page,c.paper,.93)
+  ink.wash(page,c.gold,.3)
   ink.surface(page,[-135,-90,270,170],'paper')
   ink.line(page+'M-131-63q18 61-1 126M132-62q-16 61-1 118',c.ink,1.75,.88)
   if (!content) return
@@ -152,13 +157,24 @@ function basin(ink: Ink, swim: boolean) {
   ink.wash('M-170-61Q-66-111 90-78Q180-53 182 28Q115 95-43 82Q-145 74-177 19Q-185-21-170-61Z',c.ink,.31)
   ink.wash(rim,c.indigo,.47)
   ink.line(rim)
+  // Soft concentric pond ripples around the swimming koi
+  ink.line('M-98-10Q-14-44 82-18M-84 36Q6 58 96 28',c.paper,1.15,.26)
   for(let i=0;i<18;i++){
     const x=grain(i*15)*251-126,y=grain(i*39+5)*100-50
     ink.brush(`M${x} ${y}q12 -2 ${10+14*grain(i)} 1`,c.indigo,1.1,.41)
   }
-  ink.fill('M-48 7Q-6-43 62 1Q47 15 62 26Q-11 55-48 11Q-60 18-72 31Q-68 7-82-6Z',c.vermilion,.74)
-  ink.brush('M-38 5Q5-24 36-7M-32 13q33 21 64 2',c.paper,2.45,.7)
-  ink.oval(46,5,2.6,2.6,c.ink)
+  // Graceful koi silhouette: soft shadow underneath, pectoral fins, arched body, flowing forked tail, kohaku markings
+  ink.oval(-8,16,54,18,c.ink,.14)
+  ink.fill('M14-14Q26-34 40-26Q32-12 24-6Z M8 20Q20 40 34 32Q26 20 18 14Z',c.vermilion,.48)
+  ink.fill('M-50 8Q-68-4-86-16Q-76 4-62 10Q-78 20-86 35Q-65 26-50 14Z',c.vermilion,.56)
+  ink.fill('M-52 10Q-24-28 24-22Q56-16 68 4Q56 26 22 28Q-22 30-52 10Z',c.paper,.88)
+  ink.wash('M-52 10Q-24-28 24-22Q56-16 68 4Q56 26 22 28Q-22 30-52 10Z',c.vermilion,.62)
+  ink.fill('M-22-14Q4-22 28-14Q14 4-16 2Z M38-12Q52-8 58 0Q46 6 34-2Z',c.vermilion,.74)
+  ink.brush('M-34 4Q2-12 38-4',c.paper,2.1,.56)
+  ink.line('M-52 10Q-24-28 24-22Q56-16 68 4Q56 26 22 28Q-22 30-52 10Z',c.ink,1.35,.72)
+  ink.line('M-64 6l-16-14m16 20l-14 14M20-16l14-10m-18 36l14 10',c.soft,1,.45)
+  ink.oval(50,-2,2.4,2.4,c.ink,.9)
+  ink.oval(51,-3,.8,.8,c.paper,.85)
   if (swim) ink.thread('M-124 24Q-93-33-26-35Q99-57 134 3Q116 45 61 44Q13 42 13 35',c.gold)
 }
 

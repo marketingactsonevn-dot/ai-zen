@@ -117,7 +117,8 @@ export function scrollScene(ctx: SceneCtx) {
 
   function light() {
     lamp.style.transform = `translate3d(${f1(lx)}px, 0, 0)`
-    pool.style.transform = dark.style.transform = `translate3d(${f1(lx)}px, 0, 0)`
+    pool.style.transform = `translate3d(${f1(lx)}px, 0, 0)`
+    dark.style.setProperty('--lx', `${f1(lx)}px`)
     let near = 0, best = Infinity
     for (const [k, sc] of scrolls.entries()) {
       const d = sc.x - lx
@@ -186,14 +187,19 @@ export function scrollScene(ctx: SceneCtx) {
   })
 
   // H7: standing still 6 s, the lantern drifts 20 px toward the readable scroll and settles back
+  let idleTimer = 0
   const idle = () => {
     if (found || opened || ctx.reduced) return
     const from = tx
     aim(tx + Math.sign(scrolls[READ].x - tx) * 20)
-    setTimeout(() => !found && !opened && drag < 0 && aim(from), 900)
+    clearTimeout(idleTimer)
+    idleTimer = window.setTimeout(() => !found && !opened && drag < 0 && aim(from), 900)
   }
   ctx.el.addEventListener('p2:idle', idle)
-  ctx.onCleanup(() => ctx.el.removeEventListener('p2:idle', idle))
+  ctx.onCleanup(() => {
+    clearTimeout(idleTimer)
+    ctx.el.removeEventListener('p2:idle', idle)
+  })
 
   function open() {
     if (opened) return
@@ -371,8 +377,9 @@ export function scrollScene(ctx: SceneCtx) {
     const pw = port ? W * 1.3 : H * 1.35
     const ptop = H - lh - pw * 0.5 + lr * 2.4
     Object.assign(pool.style, { width: `${f1(pw)}px`, height: `${f1(pw)}px`, marginLeft: `${f1(-pw / 2)}px`, top: `${f1(ptop)}px` })
-    const dw = Math.max(W, H) * 3.2
-    Object.assign(dark.style, { width: `${f1(dw)}px`, height: `${f1(dw)}px`, marginLeft: `${f1(-dw / 2)}px`, top: `${f1(ptop + pw / 2 - dw / 2)}px` })
+    const dr = Math.max(W, H) * 1.45
+    dark.style.setProperty('--ly', `${f1(ptop + pw / 2)}px`)
+    dark.style.setProperty('--dr', `${f1(dr)}px`)
     // the slips stand on the ledge under the window; the makimono hangs over the lower wall
     Object.assign(ledge.style, port
       ? { left: `${f1(W * 0.04)}px`, width: `${f1(W * 0.92)}px`, bottom: `${f1(H - ly + 2)}px` }

@@ -120,12 +120,12 @@ export function cardScene(ctx: SceneCtx) {
     const cs = getComputedStyle(document.documentElement)
     const v = (n: string) => cs.getPropertyValue(n).trim()
     const dark = document.documentElement.dataset.theme === 'dark'
-    // washi stays pale paper at night too (moonlit), so the black sumi and the white letters read in both themes
-    const paper = dark ? mix(mix(v('--step-hi'), v('--step-mid'), 0.3), v('--moon'), 0.18) : mix(v('--card'), v('--step-mid'), 0.1)
+    // washi stays pale paper at night too (moonlit), softened to avoid glare while black sumi and carved letters stay crisp
+    const paper = dark ? mix(mix(v('--rock-mid'), v('--step-mid'), 0.48), v('--moon'), 0.14) : mix(v('--card'), v('--step-mid'), 0.1)
     Object.assign(C, {
       dark, paper,
-      paperHi: dark ? mix(paper, v('--moon'), 0.35) : v('--card'),
-      paperLo: mix(paper, v('--wash'), dark ? 0.32 : 0.16),
+      paperHi: dark ? mix(paper, v('--moon'), 0.22) : v('--card'),
+      paperLo: mix(paper, v('--wash'), dark ? 0.34 : 0.16),
       ink: '#07080d',
       stoneHi: v('--rock-hi'), stoneMid: v('--rock-mid'), stoneLo: v('--rock-lo'), moss: v('--moss-b'),
       groove: dark ? '#000000' : v('--wash'), lit: dark ? v('--moon') : '#ffffff', seal: v('--vermilion'),
@@ -450,42 +450,79 @@ export function cardScene(ctx: SceneCtx) {
     g.globalCompositeOperation = 'source-over'
   }
   tint()
-  function dab(x: number, y: number, rr: number, record = true, show = true, lim = limit()) {
+  // dirty-rect accumulator (device px) flushed once per animation frame for buttery 60–120fps rubbing
+  let dirty: [number, number, number, number] | null = null
+  let flushRaf = 0
+  function flushInk() {
+    flushRaf = 0
+    if (!dirty) return
+    const [x0, y0, x1, y1] = dirty
+    dirty = null
+    const sx = Math.max(0, Math.floor(x0)), sy = Math.max(0, Math.floor(y0))
+    const sw = Math.min(inkL.width - sx, Math.ceil(x1 - sx)), sh = Math.min(inkL.height - sy, Math.ceil(y1 - sy))
+    if (sw <= 0 || sh <= 0) return
+    const ig = inkL.getContext('2d')
+    if (!ig) return
+    ig.setTransform(1, 0, 0, 1, 0, 0)
+    ig.globalCompositeOperation = 'destination-out'
+    ig.drawImage(mask, sx, sy, sw, sh, sx, sy, sw, sh)
+    ig.globalCompositeOperation = 'source-over'
+    compose(sx, sy, sw, sh)
+  }
+  function scheduleFlush(x0: number, y0: number, x1: number, y1: number) {
+    if (!dirty) dirty = [x0, y0, x1, y1]
+    else {
+      if (x0 < dirty[0]) dirty[0] = x0
+      if (y0 < dirty[1]) dirty[1] = y0
+      if (x1 > dirty[2]) dirty[2] = x1
+      if (y1 > dirty[3]) dirty[3] = y1
+    }
+    if (!flushRaf) flushRaf = requestAnimationFrame(flushInk)
+  }
+  ctx.onCleanup(() => { if (flushRaf) cancelAnimationFrame(flushRaf) })
+
+  function dab(x: number, y: number, rr: number, record = true, show = true, lim = limit(), defer = false) {
     const ig = inkL.getContext('2d')
     if (!ig) return
     ig.setTransform(dpr, 0, 0, dpr, 0, 0)
     ig.save()
-    // the lines below the one being read do not take ink yet
+    // the lines below the one being read do not take ink yet (small +0.012 margin keeps the row baseline clean)
     ig.beginPath()
-    ig.rect(0, 0, fw, lim)
+    ig.rect(0, 0, fw, Math.min(fh, lim + fw * 0.012))
     ig.clip()
     // each press lands a little turned and squashed: the cloth's grain never repeats
-    const a = (x * 7.1 + y * 3.3) % 6.28, k = 0.85 + ((x * 13 + y * 7) % 10) / 33
-    ig.globalAlpha = 0.62
+    const a = (x * 7.1 + y * 3.3) % 6.28, k = 0.88 + ((x * 13 + y * 7) % 10) / 38
+    ig.globalAlpha = 0.72
     ig.translate(x, y)
     ig.rotate(a)
     ig.drawImage(tinted, -rr * k, -rr, rr * 2 * k, rr * 2)
     ig.restore()
-    ig.setTransform(1, 0, 0, 1, 0, 0)
-    const sx = Math.max(0, Math.floor((x - rr) * dpr)), sy = Math.max(0, Math.floor((y - rr) * dpr))
-    const sw = Math.min(inkL.width - sx, Math.ceil(rr * 2 * dpr) + 2), sh = Math.min(inkL.height - sy, Math.ceil(rr * 2 * dpr) + 2)
-    if (sw > 0 && sh > 0) {
-      ig.globalCompositeOperation = 'destination-out'
-      ig.drawImage(mask, sx, sy, sw, sh, sx, sy, sw, sh)
-      ig.globalCompositeOperation = 'source-over'
-      if (show) compose(sx, sy, sw, sh)
+    const rx0 = (x - rr * 1.25) * dpr, ry0 = (y - rr * 1.25) * dpr
+    const rx1 = (x + rr * 1.25) * dpr + 2, ry1 = (y + rr * 1.25) * dpr + 2
+    if (show && defer) {
+      scheduleFlush(rx0, ry0, rx1, ry1)
+    } else {
+      ig.setTransform(1, 0, 0, 1, 0, 0)
+      const sx = Math.max(0, Math.floor(rx0)), sy = Math.max(0, Math.floor(ry0))
+      const sw = Math.min(inkL.width - sx, Math.ceil(rx1 - sx)), sh = Math.min(inkL.height - sy, Math.ceil(ry1 - sy))
+      if (sw > 0 && sh > 0) {
+        ig.globalCompositeOperation = 'destination-out'
+        ig.drawImage(mask, sx, sy, sw, sh, sx, sy, sw, sh)
+        ig.globalCompositeOperation = 'source-over'
+        if (show) compose(sx, sy, sw, sh)
+      }
     }
     if (!record) return
-    dabs.push([x / fw, y / fw, rr / fw, lim / fw])
+    if (dabs.length < 1800) dabs.push([x / fw, y / fw, rr / fw, lim / fw])
     // which cells of the line being read this dab covered
     const row = rowsG[cur]
     if (!row || y + rr < row.y || y - rr > row.y + row.h) return
     for (let j = 0; j < row.ny; j++)
       for (let i = 0; i < row.nx; i++) {
         const cx = row.x + ((i + 0.5) * row.w) / row.nx, cy = row.y + ((j + 0.5) * row.h) / row.ny
-        if (!row.cells[j * row.nx + i] && Math.hypot(cx - x, cy - y) < rr * 0.85) (row.cells[j * row.nx + i] = 1), row.got++
+        if (!row.cells[j * row.nx + i] && Math.hypot(cx - x, cy - y) < rr * 0.92) (row.cells[j * row.nx + i] = 1), row.got++
       }
-    if (!row.open && row.got >= row.cells.length * 0.6) openLine(cur)
+    if (!row.open && row.got >= row.cells.length * 0.48) openLine(cur)
   }
   function fullInk() {
     const ig = inkL.getContext('2d')
@@ -606,7 +643,17 @@ export function cardScene(ctx: SceneCtx) {
   function openLine(n: number) {
     if (opened.has(n) || n !== cur) return
     const row = rowsG[n]
-    if (row) row.open = true
+    if (row) {
+      row.open = true
+      // smoothly bloom-finish any remaining untouched patches of this row so white calligraphy pops out cleanly
+      const rr = Math.max(fw * 0.068, row.h * 0.52)
+      const rowLim = row.y + row.h
+      for (let x = row.x + rr * 0.35; x < row.x + row.w; x += rr * 0.68) {
+        if (still) dab(x, row.y + row.h * 0.5, rr, true, true, rowLim, true)
+        else queue.push([x, row.y + row.h * 0.48, rr, rowLim])
+      }
+      if (!still && queue.length) loop.start()
+    }
     rows[n].classList.add('on')
     ticks[n].classList.add('on')
     marks[n].classList.add('on')
@@ -617,7 +664,7 @@ export function cardScene(ctx: SceneCtx) {
     showLine(n)
     if (opened.size === 1) dot?.done(), (dot = null)
     ctx.chime('tap')
-    drawPuddle()
+    if (!down && carry == null) drawPuddle()
     if (opened.size === lines.length) return finish()
     read.append(nextButton())
     ctx.prompt(fill(K.lineAria, { n: cur + 1, label: lines[cur].label }))
@@ -640,7 +687,7 @@ export function cardScene(ctx: SceneCtx) {
       return settle()
     }
     sweeping = true
-    for (let y = sheetY() + fw * 0.03; y < fh; y += fw * 0.07) for (let x = fw * 0.1; x < fw * 0.95; x += fw * 0.08) queue.push([x, y, fw * 0.075])
+    for (let y = sheetY() + fw * 0.03; y < fh; y += fw * 0.07) for (let x = fw * 0.1; x < fw * 0.95; x += fw * 0.08) queue.push([x, y, fw * 0.078, fh])
     loop.start()
   }
   function settle() {
@@ -659,16 +706,18 @@ export function cardScene(ctx: SceneCtx) {
     drawPuddle()
   }
 
-  // ── auto-dab along a line (keyboard Enter on a line); dabs run a few per frame
-  let queue: [number, number, number][] = []
+  // ── auto-dab along a line (keyboard Enter on a line) & silky row-completion bloom; batched via dirty-rect rAF
+  let queue: [number, number, number, number?][] = []
   const loop = createLoop(root, () => {
-    for (let k = 0; k < (sweeping ? 8 : 2) && queue.length; k++) {
-      const [x, y, rr] = queue.shift()!
-      dab(x, y, rr)
+    const budget = sweeping ? 10 : 4
+    for (let k = 0; k < budget && queue.length; k++) {
+      const [x, y, rr, lm] = queue.shift()!
+      dab(x, y, rr, true, true, lm ?? limit(), true)
     }
+    flushInk()
     if (queue.length) return true
     if (sweeping) settle()
-    else drawPuddle()
+    else if (!down && carry == null) drawPuddle()
     return false
   })
   ctx.onCleanup(() => loop.dispose())
@@ -679,11 +728,13 @@ export function cardScene(ctx: SceneCtx) {
     if (!row) return
     if (low) return openLine(cur)
     if (n !== cur) ctx.prompt(fill(K.order, { n: cur + 1 }), 'wrong')
-    const rr = row.h * 0.55
-    const q: [number, number, number][] = []
-    for (let x = row.x + rr * 0.5; x < row.x + row.w; x += rr * 0.55) q.push([x, row.y + row.h * 0.32, rr], [x + rr * 0.25, row.y + row.h * 0.7, rr])
+    const rr = row.h * 0.56
+    const rowLim = row.y + row.h
+    const q: [number, number, number, number][] = []
+    for (let x = row.x + rr * 0.45; x < row.x + row.w; x += rr * 0.52) q.push([x, row.y + row.h * 0.34, rr, rowLim], [x + rr * 0.24, row.y + row.h * 0.68, rr, rowLim])
     if (still) {
-      q.forEach(([x, y, r2]) => dab(x, y, r2))
+      q.forEach(([x, y, r2, lm]) => dab(x, y, r2, true, true, lm, true))
+      flushInk()
       return drawPuddle()
     }
     queue = queue.concat(q)
@@ -697,51 +748,83 @@ export function cardScene(ctx: SceneCtx) {
   let rest = '' // the pad's place on the inkstone
   let padS = 60
   let box: DOMRect | null = null
-  // the pad's foot (where the cloth presses) is under the finger
+  let paperRect: DOMRect | null = null
+  // the pad's foot (where the cloth presses) sits directly under the pointer using GPU translate3d
   const padAt = (cx: number, cy: number) => {
-    if (box) pad.style.transform = `translate(${f1(cx - box.left)}px, ${f1(cy - box.top - padS * 0.42)}px)`
+    if (box) pad.style.transform = `translate3d(${f1(cx - box.left)}px, ${f1(cy - box.top - padS * 0.42)}px, 0)`
   }
   const sx = () => fw / Math.max(1, paperCv.clientWidth)
-  /** a press at (x, y) on the face: ink it, or say which line comes first */
+  /** a press at (x, y) on the face: ink it (batched into rAF dirty rect), or say which line comes first */
   function press(x: number, y: number, rr: number) {
     if (y - rr * 0.4 > limit() && !warned && cur < lines.length) {
       warned = true
       ctx.prompt(fill(K.order, { n: cur + 1 }), 'wrong')
       ticks[cur].animate?.([{ transform: 'scaleX(1)' }, { transform: 'scaleX(1.8)' }, { transform: 'scaleX(1)' }], { duration: 500 })
     }
-    dab(x, y, rr)
+    dab(x, y, rr, true, true, limit(), true)
   }
-  const inkAt = (e: PointerEvent) => {
-    const x = e.offsetX * sx(), y = e.offsetY * sx()
+  /** interpolate smoothly between previous and current face coordinates so fast sweeps leave continuous ink */
+  function strokeTo(id: number, x: number, y: number) {
+    const rr = fw * 0.082
     if (!down) {
-      down = { id: e.pointerId, x, y }
-      return press(x, y, fw * 0.075)
+      down = { id, x, y }
+      press(x, y, rr)
+      return
     }
-    if (Math.hypot(x - down.x, y - down.y) < fw * 0.03) return
+    const dx = x - down.x, dy = y - down.y
+    const dist = Math.hypot(dx, dy)
+    const step = Math.max(4, rr * 0.32)
+    if (dist < step * 0.45) return
+    const steps = Math.min(28, Math.max(1, Math.ceil(dist / step)))
+    const x0 = down.x, y0 = down.y
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps
+      press(x0 + dx * t, y0 + dy * t, rr)
+    }
     down.x = x
     down.y = y
-    press(x, y, fw * 0.07)
+  }
+  const inkFromEvent = (e: PointerEvent) => {
+    const events = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : null
+    const list = events && events.length ? events : [e]
+    const k = sx()
+    for (const ev of list) {
+      let x: number, y: number
+      if (ev.target === paperCv) {
+        x = ev.offsetX * k
+        y = ev.offsetY * k
+      } else if (paperRect && paperRect.width > 0 && paperRect.height > 0) {
+        const rx = (ev.clientX - paperRect.left) / paperRect.width
+        const ry = (ev.clientY - paperRect.top) / paperRect.height
+        if (rx < -0.02 || rx > 1.02 || ry < -0.02 || ry > 1.02) {
+          down = null
+          continue
+        }
+        x = clamp(rx, 0, 1) * fw
+        y = clamp(ry, 0, 1) * fh
+      } else {
+        continue
+      }
+      strokeTo(e.pointerId, x, y)
+    }
   }
   paperCv.addEventListener('pointerdown', (e) => {
     if (done || sweeping || e.button) return
     if (low) return openLine(cur)
     paperCv.setPointerCapture(e.pointerId)
     box = root.getBoundingClientRect()
+    paperRect = paperCv.getBoundingClientRect()
     root.classList.add('t31c2-inking')
     warned = false
     down = null
     tap = { id: e.pointerId, x: e.clientX, y: e.clientY, fy: e.offsetY * sx() }
     padAt(e.clientX, e.clientY)
-    inkAt(e)
+    inkFromEvent(e)
   })
   paperCv.addEventListener('pointermove', (e) => {
-    if (e.pointerId !== down?.id && e.pointerId !== carry) return
+    if (e.pointerId !== down?.id) return
     padAt(e.clientX, e.clientY)
-    if (carry != null && !(e.buttons & 1) && e.pointerType === 'mouse') return
-    inkAt(e)
-  })
-  paperCv.addEventListener('pointerleave', (e) => {
-    if (e.pointerId === carry) down = null // carried off the paper: the next touch down is a fresh dab
+    inkFromEvent(e)
   })
   // a tap (no rub) on a line reads it at once, as the keyboard does: the pad sweeps the line by itself
   let tap: { id: number; x: number; y: number; fy: number } | null = null
@@ -753,8 +836,10 @@ export function cardScene(ctx: SceneCtx) {
       if (n >= 0) auto(n)
     }
     if (e.pointerId !== down?.id && e.pointerId !== carry) return
+    flushInk()
     down = null
     carry = null
+    paperRect = null
     root.classList.remove('t31c2-inking')
     removeEventListener('pointermove', follow)
     removeEventListener('pointerup', up)
@@ -764,16 +849,21 @@ export function cardScene(ctx: SceneCtx) {
   }
   paperCv.addEventListener('pointerup', up)
   paperCv.addEventListener('pointercancel', up)
-  const follow = (e: PointerEvent) => e.pointerId === carry && padAt(e.clientX, e.clientY)
+  const follow = (e: PointerEvent) => {
+    if (e.pointerId !== carry) return
+    padAt(e.clientX, e.clientY)
+    if (!(e.buttons & 1) && e.pointerType === 'mouse') return
+    inkFromEvent(e)
+  }
   pad.addEventListener('pointerdown', (e) => {
     if (done || sweeping || e.button) return
     if (low) return openLine(cur)
-    // let go of the implicit touch capture, so the paper under the finger gets the moves
     try { pad.releasePointerCapture(e.pointerId) } catch { /* not captured */ }
     carry = e.pointerId
     down = null
     warned = false
     box = root.getBoundingClientRect()
+    paperRect = paperCv.getBoundingClientRect()
     root.classList.add('t31c2-inking')
     padAt(e.clientX, e.clientY)
     addEventListener('pointermove', follow)
@@ -909,7 +999,7 @@ export function cardScene(ctx: SceneCtx) {
       grass(fx + iw * 0.55, fy + t + 3, iw * 0.3, 3152),
       reeds(W * (tall ? 0.03 : 0.025), H + 4, H * (tall ? 0.07 : 0.22), 3153, 7),
       grass(W * 0.94, H - 2, W * (tall ? 0.16 : 0.08), 3154), grass(W * 0.06, H - 2, W * (tall ? 0.14 : 0.07), 3155))
-    rest = `translate(${f1(fx - iw * 0.02)}px, ${f1(fy - iw * 0.11 - padS * 0.42)}px)`
+    rest = `translate3d(${f1(fx - iw * 0.02)}px, ${f1(fy - iw * 0.11 - padS * 0.42)}px, 0)`
     pad.style.transform = rest
   }
 

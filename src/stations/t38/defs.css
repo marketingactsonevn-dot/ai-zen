@@ -10,8 +10,6 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   /* only the foot melts into the paper (the insight sits there) */
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 90%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 90%, transparent);
 }
 .t38d-defs {
   position: absolute;
@@ -441,7 +439,7 @@
   text-shadow: 0 1px 0 color-mix(in srgb, var(--rake-hi) 80%, transparent), 0 -0.5px 0 color-mix(in srgb, var(--umbra) 40%, transparent);
   background:
     linear-gradient(to bottom, color-mix(in srgb, var(--rock-hi) 90%, var(--moon)) 0 3px, transparent 3px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .24 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23f)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     linear-gradient(100deg, var(--rock-hi), var(--rock-mid) 55%, color-mix(in srgb, var(--rock-lo) 80%, var(--umbra)));
 }
 :root[data-theme='dark'] .t38d-name-in {
@@ -449,7 +447,7 @@
   text-shadow: 0 1px 0 color-mix(in srgb, var(--moon) 30%, transparent);
   background:
     linear-gradient(to bottom, color-mix(in srgb, var(--rock-hi) 60%, var(--moon)) 0 2px, transparent 2px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23f)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     linear-gradient(100deg, var(--rock-hi), var(--rock-mid) 55%, var(--rock-lo));
 }
 .t38d-name::after {
@@ -500,7 +498,7 @@
   padding: 12px 16px 12px;
   color: var(--ink);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .05' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .34 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     linear-gradient(to bottom, color-mix(in srgb, var(--card) 96%, var(--lantern)), var(--card));
   box-shadow: 2px 6px 14px -6px color-mix(in srgb, var(--umbra) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), 92% 100%, 81% calc(100% - 3px), 66% 100%, 52% calc(100% - 4px), 37% 100%, 22% calc(100% - 3px), 9% 100%, 0 calc(100% - 4px));

@@ -131,26 +131,6 @@ export function leafD(x: number, y: number, r: number, a: number): string {
   return d + stroke([[x, y], [x + Math.cos(t) * r * 0.55, y + Math.sin(t) * r * 0.55]], r * 0.12 + 0.3, 0, 0.3, 0.4)
 }
 
-/** Rings of raked sand round (cx, cy) (radius rx0…rx1, flattened by k), each a few passes with dry gaps. d only. */
-export function rakeRings(cx: number, cy: number, rx0: number, rx1: number, gap: number, k: number, seed: number, w = 1.2): string {
-  const r = rng(seed)
-  let d = ''
-  for (let R = rx0; R <= rx1; R += gap) {
-    let a = r() * 60
-    while (a < 360 + 10) {
-      const len = 40 + r() * 100
-      const a1 = Math.min(a + len, a + 352)
-      const pts: Pt[] = Array.from({ length: 13 }, (_, i) => {
-        const t = ((a + ((a1 - a) * i) / 12) * Math.PI) / 180
-        return [cx + Math.cos(t) * R, cy + Math.sin(t) * R * k]
-      })
-      d += stroke(pts, w * (0.8 + r() * 0.5), 0.15, 0.15, 0.1)
-      a = a1 + 6 + r() * 22
-    }
-  }
-  return d
-}
-
 /** A brushed rim along a curve (moonlit / sunlit edge), d only. */
 export const rim = (a: Pt, c: Pt, b: Pt, w: number) => stroke(curve(a, c, b, 12), w, 0.3, 0.3, 0.1)
 

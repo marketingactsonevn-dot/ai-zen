@@ -261,17 +261,21 @@ export function flatterScene(ctx: SceneCtx) {
     const rear = h('div', { class: 't27g-rear' }, back, h('i', { class: 't27g-handle' }))
     const rimTab = h('i', { class: 't27g-grip' }) // where the hand takes it: the rim nearest you while it lies
     const el = h('button', { class: `t27g-m t27g-m${i}`, type: 'button', 'aria-label': m.aria, 'aria-pressed': 'false' },
-      h('div', { class: 't27g-card' }, front, rear), rimTab)
+      front, rear, rimTab)
     return { el, back, face, sweep, rimTab }
   })
   const standFronts = M.map(() => s('svg', { class: 't27g-standfront', 'aria-hidden': 'true' }))
+  // clear name plaques seated beside each mirror on the lacquer tray so you know what each mirror stands for before lifting it
+  const plaques = M.map((m, i) => h('div', { class: `t27g-plaque t27g-plaque${i}`, 'aria-hidden': 'true' },
+    h('span', { class: 't27g-plaque-dot' }),
+    h('span', { class: 't27g-plaque-name' }, m.label)))
   // the slip stands in a small wooden card stand (a slotted block) on the tray, its foot in the slot
   const slipStand = s('svg', { class: 't27g-standfront t27g-slipstand', 'aria-hidden': 'true' })
   // the hidden gesture made visible: a faint ink stroke rising from the rim you lift (gone once that mirror has spoken)
   const ups = M.map(() => s('svg', { class: 't27g-up', viewBox: '-20 -70 40 76', 'aria-hidden': 'true' },
     s('path', { d: stroke([[0, 2], [3, -22], [-2, -44], [1, -62]], 2.4, 0.4, 0.05, 0.3) + stroke([[-9, -52], [1, -64], [9, -51]], 2, 0.3, 0.3, 0.2) })))
   const root = h('div', { class: `t27g${calm ? ' is-calm' : ''}` },
-    h('p', { class: 'visually-hidden' }, K.art), scene, ...shadows, slip, foldBox, ...mirrors.map((m) => m.el), ...standFronts, slipStand, ...ups, live)
+    h('p', { class: 'visually-hidden' }, K.art), scene, ...shadows, slip, foldBox, ...mirrors.map((m) => m.el), ...standFronts, ...plaques, slipStand, ...ups, live)
   ctx.art.append(root)
   root.append(readPanel)
   ctx.prompt(K.prompt)
@@ -327,6 +331,9 @@ export function flatterScene(ctx: SceneCtx) {
       Object.assign(sf.style, { left: `${f1(x - w / 2)}px`, top: `${f1(y - hh)}px`, width: `${f1(w)}px`, height: `${f1(hh + 2)}px`, zIndex: String(Math.round(y) + 1) })
       sf.replaceChildren(s('path', { class: 't27g-standlip', d: `M0 ${f1(hh)}L${f1(w)} ${f1(hh)}L${f1(w * 0.92)} ${f1(hh * 0.25)}L${f1(w * 0.08)} ${f1(hh * 0.25)}Z` }),
         s('path', { class: 't27g-standhi', d: stroke([[w * 0.1, hh * 0.3], [w * 0.9, hh * 0.3]], 1.2, 0.1, 0.1, 0.2) }))
+      // position each mirror's wooden name plaque cleanly below its lying disc on the lacquer tray
+      const [px, py] = proj(g, X, Z - D * (1 + HANDLE) * 0.98)
+      Object.assign(plaques[i].style, { left: `${f1(px)}px`, top: `${f1(Math.min(H - 36, py + 12))}px` })
     })
     // the question slip at the back, folded paper casting a little shadow
     const [sx, sy] = proj(g, g.slip[0], g.slip[1])
@@ -362,6 +369,7 @@ export function flatterScene(ctx: SceneCtx) {
     const m = mirrors[i]
     m.el.style.transform = `scale(var(--k)) perspective(${f1(g.D * 4)}px) rotateX(${f1(a)}deg)`
     m.el.classList.toggle('is-up', e > 0.6)
+    plaques[i].classList.toggle('is-up', e > 0.6)
     const [X, Z] = g.stand[i]
     // its shadow on the lacquer: under the disc while it lies, a short cast behind the stand as it stands
     const [x0, y0, k0] = proj(g, X, Z - g.D * (1 + HANDLE) * 0.55)

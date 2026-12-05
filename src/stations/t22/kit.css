@@ -13,22 +13,10 @@
   max-width: none;
   pointer-events: none;
   /* the painting melts into the paper at the sides and the foot (no hard rectangle) */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(#000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(#000 90%, transparent);
-  mask-composite: intersect;
 }
-/* the near bank of a lake: a pale wash and a broken shoreline */
-.g8 .g8-shoreline { fill: var(--wash); opacity: 0.4; }
-:root[data-theme='dark'] .g8 .g8-shoreline { fill: var(--rock-mid); opacity: 0.45; }
-:root[data-theme='dark'] .g8 .g8-bank { opacity: 0.45 !important; }
 /* pines at night: a breath of moonlight in the bark and needles so the tree is not a black hole on the indigo paper */
 :root[data-theme='dark'] .g8 :is(.p2p-trunk, .p2p-needle) { fill: color-mix(in srgb, var(--rock-mid) 50%, var(--wash)); }
 :root[data-theme='dark'] .g8 .p2p-pad { fill: color-mix(in srgb, var(--moss-b) 60%, var(--wash)); opacity: 0.5; }
-/* text over the painting: a breath of mist behind it instead of a card */
-.g8-mist {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 78%, transparent), color-mix(in srgb, var(--paper) 50%, transparent) 62%, transparent);
-}
 .g8 text {
   font-family: var(--serif);
 }
@@ -46,143 +34,8 @@
 .g8 .wd { fill: var(--ink); }
 :root[data-theme='dark'] .g8 .wd { fill: color-mix(in srgb, var(--stone) 60%, var(--ink-3)); }
 
-/* painted surfaces for HTML that must stay HTML (cards, buttons): paper grain, moonlight on one shoulder, a wash on the far side */
-.g8-paper,
-.btn.g8-btn {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(110% 70% at 18% 0%, color-mix(in srgb, var(--moon) 22%, transparent), transparent 62%),
-    linear-gradient(100deg, transparent 58%, color-mix(in srgb, var(--umbra) 7%, transparent)),
-    color-mix(in srgb, var(--card) 90%, transparent);
-  border: 0;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 11%, transparent), inset -8px -10px 22px -18px var(--umbra), 0 12px 22px -18px var(--umbra);
-}
-.g8-paper {
-  border-radius: 7px 12px 9px 14px / 12px 7px 14px 9px;
-}
-.g8-btn {
-  position: relative;
-  min-height: 44px;
-  font-family: var(--serif);
-  font-weight: 400;
-}
-.btn.g8-btn[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 1.5px var(--vermilion), inset -8px -10px 22px -18px var(--umbra), 0 12px 22px -18px var(--umbra);
-}
-.g8-q {
-  margin: 0;
-  font: 400 clamp(1rem, 1.6vw, 1.2rem) / 1.4 var(--serif);
-  color: var(--ink);
-  text-align: center;
-  text-wrap: balance;
-}
 .g8-note {
   margin: 0;
   font: 400 0.8rem/1.45 var(--sans);
   color: var(--ink-3);
-}
-.g8-abs {
-  position: absolute;
-}
-.g8-fade {
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
-}
-.g8-fade[data-off] {
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-}
-
-/* slider: a brush line with a moon thumb */
-.g8-slider {
-  display: grid;
-  gap: 6px;
-  justify-items: center;
-}
-.g8-slider-label {
-  font: 400 0.84rem/1.3 var(--sans);
-  color: var(--ink-2);
-  text-align: center;
-}
-.g8-slider-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-}
-.g8-end {
-  font: italic 400 0.85rem/1 var(--serif);
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-.g8-range {
-  --fill: 0%;
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  min-width: 140px;
-  height: 44px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.g8-range::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--ink-2) var(--fill), var(--line-2) var(--fill));
-}
-.g8-range::-moz-range-track {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--ink-2) var(--fill), var(--line-2) var(--fill));
-}
-.g8-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 24px;
-  height: 24px;
-  margin-top: -10px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 38%, var(--card), var(--moon) 70%);
-  border: 1.5px solid var(--ink-2);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--moon) 22%, transparent);
-}
-.g8-range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 38%, var(--card), var(--moon) 70%);
-  border: 1.5px solid var(--ink-2);
-}
-.g8-range:focus-visible {
-  outline: 2px solid var(--vermilion);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-/* a sheet for the takeaway card */
-.g8-sheet {
-  position: absolute;
-  inset: 8px;
-  z-index: 5;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  overflow: auto;
-  padding: 12px;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-}
-.g8-sheet > .p2k {
-  width: min(520px, 100%);
-}
-.g8-close {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-2);
-  font-size: 1.6rem;
-  line-height: 1;
 }

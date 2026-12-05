@@ -21,7 +21,7 @@ export function stonesScene(ctx: SceneCtx) {
   const svg = s('svg', { class: 't16-svg', 'aria-hidden': 'true' })
   const pic = s('svg', { class: 't16s-pic', viewBox: '0 0 300 300', 'aria-hidden': 'true' })
   const frame = s('svg', { class: 't16s-frame', viewBox: '0 0 200 200', 'aria-hidden': 'true' },
-    s('path', { class: 'k', 'fill-opacity': 0.34, filter: 'url(#ink-rough)', d: brush(arc(100, 100, 97, 97, -78, 268, 96), 2.6, { a: 0.06, b: 0.5, min: 0.15, wob: 0.18 }).d }))
+    s('path', { class: 'k', 'fill-opacity': 0.34, d: brush(arc(100, 100, 97, 97, -78, 268, 96), 2.6, { a: 0.06, b: 0.5, min: 0.15, wob: 0.18 }).d }))
   const win = h('div', { class: 't16s-win', 'aria-hidden': 'true' }, frame, pic)
   const text = h('div', { class: 't16s-text', 'aria-live': 'polite' })
   const names = T.items.map((it) => h('span', { class: 't16s-name', 'aria-hidden': 'true' }, it.name))

@@ -88,7 +88,7 @@
   display: none;
 }
 
-/* words that belong to the picture: serif, on a soft paper halo so no line runs through them */
+/* words that belong to the picture: serif, on a subtle frosted halo so no line runs through them */
 .t6-lab {
   position: absolute;
   z-index: 2;
@@ -98,7 +98,7 @@
   white-space: nowrap;
   font: 400 var(--t6-fs, 15px) / 1.2 var(--serif);
   color: var(--ink-2);
-  background: radial-gradient(closest-side, var(--paper) 58%, color-mix(in srgb, var(--paper) 0%, transparent));
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 62%, transparent) 46%, transparent);
 }
 
 /* the quiet pill buttons a scene offers (two ways to answer, a spring to open…) */
@@ -302,10 +302,13 @@
   margin-left: 15px;
 }
 .t6l-cloudlab {
-  padding: 3px 12px 4px;
+  padding: 4px 14px 5px;
   border-radius: 999px;
   color: var(--ink-2);
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  background: color-mix(in srgb, var(--card) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .t6l-answer:focus {
   outline: none;
@@ -601,10 +604,6 @@
 }
 
 /* ───────── Scene 5 · one pond ───────── */
-.t6 .t6p-bed {
-  fill: var(--ink);
-  fill-opacity: 0.06;
-}
 .t6 .t6p-water {
   fill: color-mix(in srgb, var(--paper-2) 70%, var(--moss-soft));
 }

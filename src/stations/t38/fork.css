@@ -13,8 +13,6 @@
 }
 .t38f-layer.far,
 .t38f-layer.mid {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 93%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 93%, transparent);
 }
 .t38f-defs {
   position: absolute;
@@ -336,18 +334,18 @@
 }
 /* the two words ride the beam's tips: the end that is up is the lever's state */
 .t38f-tip {
-  font: 400 13px var(--serif);
-  fill: var(--ink-2);
+  font: 500 13.5px var(--serif);
+  fill: var(--ink);
   stroke: var(--paper);
-  stroke-width: 4px;
+  stroke-width: 4.5px;
   stroke-linejoin: round;
   paint-order: stroke;
   transition: opacity 0.3s;
-  opacity: 0.72;
+  opacity: 0.86;
 }
 .t38f-tip.on {
   fill: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   opacity: 1;
 }
 .t38f:not(.wide) .t38f-tip {
@@ -358,9 +356,9 @@
   transform: translateX(-50%);
   white-space: nowrap;
   pointer-events: none;
-  font: 500 0.9rem/1.2 var(--serif);
+  font: 600 1rem/1.25 var(--serif);
   color: var(--ink);
-  text-shadow: 0 0 6px var(--paper), 0 0 10px var(--paper);
+  text-shadow: 0 0 8px var(--paper), 0 1px 12px var(--paper);
 }
 .t38f-now {
   display: block;

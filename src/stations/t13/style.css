@@ -843,7 +843,6 @@
   opacity: 1;
 }
 .t13i.s-style .ink-s {
-  filter: url(#ink-rough);
 }
 .t13i.s-style .ink-s.dry {
   filter: url(#ink-dry);
@@ -1660,16 +1659,6 @@
   inset: 0;
   touch-action: none;
   cursor: grab;
-  border-radius: 12px;
-}
-.t13m-gl {
-  /* the scene dissolves into the paper instead of ending at a box edge (bamboo tops, sand, stray rocks) */
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent),
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent),
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-composite: intersect;
 }
 .t13m-gl:active {
   cursor: grabbing;

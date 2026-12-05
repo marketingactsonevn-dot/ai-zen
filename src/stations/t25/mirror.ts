@@ -10,7 +10,7 @@ import { bamboo, broken, leaf } from './kit'
 import { F, ambient, f1, frame, lerp, tokens } from './art'
 
 const K = C.scenes.mirror
-const TILT = 0.93 // the basin seen from kneeling, about 68° down: a circle squashed to 93%
+const TILT = 0.78 // the basin seen from kneeling (~51°): genuine 3/4 oval foreshortening with clear rim depth
 const STIR = 3.4 // seconds the ladle turns the water
 const SLOW = 1.6 // … then it slows, and the words settle back into the answer for HEAL seconds
 const HEAL = 2.6
@@ -530,29 +530,26 @@ export function mirrorScene(ctx: SceneCtx) {
   // ── painting
   function layout(W: number, H: number, Hraw: number) {
     const land = W / H > 1.05
-    // the whole basin (rim, its outer side and cast shadow) fits the frame with ground all round it; on a wide frame it
-    // sits right of centre: the spout on its left, stepping stones coming in from the lower left, the insight's quiet
-    // moss in the upper left
-    // phone: the basin a little bigger and lower, the stones you come in by filling the foot (no empty band)
-    const R = land ? Math.min(H * 0.285, W * 0.2) : Math.min(W * 0.33, H * 0.29)
-    const cx = W * (land ? 0.58 : 0.5), cy = H * (land ? 0.46 : 0.45)
+    // balanced centred layout: tsukubai basin in the heart of the frame, kakei spout left, stepping stones leading gently in from lower-left
+    const R = land ? Math.min(H * 0.295, W * 0.215) : Math.min(W * 0.34, H * 0.29)
+    const cx = W * 0.5, cy = H * (land ? 0.45 : 0.44)
     // the user's line rises from the near lip; its box (width, top) keeps the five words off it
-    const userTop = cy + R * TILT * (land ? 0.7 : 0.64)
-    const uw = R * (land ? 1.5 : 1.85)
+    const userTop = cy + R * TILT * (land ? 0.86 : 0.74)
+    const uw = R * (land ? 1.6 : 1.85)
     G = { W, H, cx, cy, R, land, user: [uw, userTop] }
     root.classList.toggle('land', land)
     gdpr = Math.min(1.5, devicePixelRatio || 1)
     ground.width = Math.round(W * gdpr)
     ground.height = Math.round(Hraw * gdpr)
     Object.assign(ground.style, { width: `${f1(W)}px`, height: `${f1(Hraw)}px` })
-    ggeo = { W, H: Hraw, cx, cy, R, RO: R * (land ? 1.45 : 1.38), ROy: R * (land ? 1.45 : 1.38) * TILT, side: R * 0.1, land }
+    ggeo = { W, H: Hraw, cx, cy, R, RO: R * (land ? 1.44 : 1.38), ROy: R * (land ? 1.44 : 1.38) * TILT, side: R * 0.24, land }
     art.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(Hraw)}`)
     rim.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(Hraw)}`)
     const box = { left: `${f1(cx - R)}px`, top: `${f1(cy - R * TILT)}px`, width: `${f1(R * 2)}px`, height: `${f1(R * 2 * TILT)}px` }
     Object.assign(water.style, box)
     Object.assign(canvas.style, box)
-    Object.assign(ai.style, { left: `${f1(cx - R * .75)}px`, top: `${f1(cy - R * .37)}px`, width: `${f1(R * 1.5)}px` })
-    Object.assign(user.style, { left: `${f1(cx - uw / 2)}px`, top: `${f1(userTop + R * .26)}px`, width: `${f1(uw)}px` })
+    Object.assign(ai.style, { left: `${f1(cx - R * 0.75)}px`, top: `${f1(cy - R * TILT * 0.38)}px`, width: `${f1(R * 1.5)}px` })
+    Object.assign(user.style, { left: `${f1(cx - uw / 2)}px`, top: `${f1(userTop + R * 0.22)}px`, width: `${f1(uw)}px` })
     dpr = Math.min(1.5, devicePixelRatio || 1)
     cw = R * 2
     chh = R * 2 * TILT
@@ -560,8 +557,8 @@ export function mirrorScene(ctx: SceneCtx) {
     canvas.height = Math.round(chh * dpr)
     // Mirror the artwork: cup at 13% of the button, handle extending right over the rim.
     // Its resting cup centre is already inside the water; stirring never leaves the basin.
-    const ladleW = R * 1.2, ladleH = ladleW * 0.3
-    Object.assign(ladle.style, { left: `${f1(cx + R * 0.58 - ladleW * 0.13)}px`, top: `${f1(cy + R * 0.13 - ladleH * 0.4)}px`, width: `${f1(ladleW)}px`, height: `${f1(ladleH)}px` })
+    const ladleW = R * 1.18, ladleH = ladleW * 0.3
+    Object.assign(ladle.style, { left: `${f1(cx + R * 0.56 - ladleW * 0.13)}px`, top: `${f1(cy + R * TILT * 0.14 - ladleH * 0.4)}px`, width: `${f1(ladleW)}px`, height: `${f1(ladleH)}px` })
     job?.cancel()
     job = sliced(paint(cx, cy, R, land, W, Hraw), { sync: ctx.reduced || !first })
     first = false
@@ -573,32 +570,32 @@ export function mirrorScene(ctx: SceneCtx) {
   function* paint(cx: number, cy: number, R: number, land: boolean, W: number, H: number) {
     const r = rng(2531)
     const Ry = R * TILT
-    const RO = R * (land ? 1.45 : 1.38), ROy = RO * TILT // the basin's outer edge: the whole stone sits in the frame
-    const side = R * 0.1 // the outer side of the stone, seen below its top on the near half
+    const RO = R * (land ? 1.44 : 1.38), ROy = RO * TILT // the basin's outer edge: the whole stone sits in the frame
+    const side = R * 0.24 // sculpted outer granite cylinder face seen below the top plane on the near half
     const outer = blob(cx, cy, RO, ROy, 2537, 0.035, 28)
-    const outerSide = blob(cx, cy + side, RO * 0.995, ROy, 2537, 0.035, 28)
+    const outerSide = blob(cx, cy + side, RO * 0.985, ROy * 1.02, 2537, 0.035, 28)
     // the ground (moss and the sea of pebbles) on its canvas first
     if (gcol && ggeo) yield* paintGround(gg, gdpr, ggeo, gcol, document.documentElement.dataset.theme === 'dark')
     // the spout's post stands on a flat stone left of the basin; the front stone you kneel on peeks in at the bottom;
     // the bucket stone sits low on the right
-    const post: Pt = land ? [cx - RO * 1.04, cy - ROy * 0.46] : [cx - RO * 0.78, cy - ROy * 0.84]
-    const postLen = ROy * (land ? 0.82 : 0.5)
+    const post: Pt = land ? [cx - RO * 1.04, cy - ROy * 0.48] : [cx - RO * 0.78, cy - ROy * 0.88]
+    const postLen = ROy * (land ? 0.88 : 0.54)
     const foot: Pt = [post[0], post[1] + postLen]
     const stones = [
       ...flatStone(foot[0] + R * 0.04, foot[1] + R * 0.02, R * (land ? 0.3 : 0.26), R * (land ? 0.13 : 0.11), 2551, R * 0.05),
       ...(land
-        ? flatStone(cx - R * 0.1, H + R * 0.06, R * 1.05, R * 0.3, 2552, R * 0.07)
-        : flatStone(cx - R * 0.1, cy + ROy + R * 0.62, R * 0.8, R * 0.27, 2552, R * 0.07)),
+        ? flatStone(cx - R * 0.06, H + R * 0.06, R * 1.05, R * 0.28, 2552, R * 0.07)
+        : flatStone(cx - R * 0.08, cy + ROy + side + R * 0.56, R * 0.8, R * 0.25, 2552, R * 0.07)),
       ...(land
-        ? flatStone(cx + RO * 1.22, cy + ROy * 0.78, R * 0.34, R * 0.15, 2553, R * 0.06)
-        : flatStone(cx + RO * 0.8, cy + ROy + R * 0.42, R * 0.24, R * 0.1, 2553, R * 0.05)),
-      // the way in: stepping stones over the moss from the lower left to the front stone
-      ...(land ? ([[0.05, 0.6, 0.3], [0.15, 0.71, 0.33], [0.26, 0.81, 0.36], [0.38, 0.9, 0.38]] as const).flatMap(([u, v, k], i) =>
-        flatStone(W * u, H * v, R * k, R * k * 0.42, 2556 + i, R * 0.05)) : ([[0.2, 0.9, 0.34], [0.5, 0.99, 0.4]] as const).flatMap(([u, v, k], i) =>
-        flatStone(W * u, H * v, R * k, R * k * 0.42, 2556 + i, R * 0.05))),
+        ? flatStone(cx + RO * 1.18, cy + ROy * 0.84, R * 0.34, R * 0.14, 2553, R * 0.06)
+        : flatStone(cx + RO * 0.78, cy + ROy + side + R * 0.38, R * 0.24, R * 0.1, 2553, R * 0.05)),
+      // the way in: stepping stones curving smoothly from lower-left toward the centred kneeling stone
+      ...(land ? ([[0.07, 0.7, 0.28], [0.16, 0.79, 0.31], [0.27, 0.88, 0.34]] as const).flatMap(([u, v, k], i) =>
+        flatStone(W * u, H * v, R * k, R * k * 0.4, 2556 + i, R * 0.05)) : ([[0.2, 0.9, 0.34], [0.5, 0.99, 0.4]] as const).flatMap(([u, v, k], i) =>
+        flatStone(W * u, H * v, R * k, R * k * 0.4, 2556 + i, R * 0.05))),
     ]
     art.replaceChildren(
-      s('path', { class: 't25m-outer-sh', d: blob(cx - RO * 0.08, cy + side + ROy * 0.09, RO * 1.03, ROy * 1.03, 2538, 0.035, 28), filter: 'url(#ink-wash)' }),
+      s('path', { class: 't25m-outer-sh', d: blob(cx - RO * 0.09, cy + side + ROy * 0.12, RO * 1.05, ROy * 1.06, 2538, 0.035, 28), filter: 'url(#ink-wash)' }),
       ...stones,
       // the post's own shadow on the ground, falling away from the moon (down-left)
       s('path', { class: 't25m-cyl-sh', d: stroke([foot, [foot[0] - postLen * 0.55, foot[1] + postLen * 0.18]], Math.max(9, R * 0.075), 0.05, 0.5, 0.3), filter: 'url(#ink-wash)' }),
@@ -693,7 +690,7 @@ export function mirrorScene(ctx: SceneCtx) {
     const aS = (deg: number): Pt => [cx + Math.cos((deg * Math.PI) / 180) * RS, cy + Math.sin((deg * Math.PI) / 180) * RS * TILT]
     const [s0, s1] = land ? [aS(236), aS(356)] : [aS(246), aS(398)] // phone: clear of the spout, long enough for all five
     const arcS = `M${f1(s0[0])} ${f1(s0[1])}A${f1(RS)} ${f1(RS * TILT)} 0 0 1 ${f1(s1[0])} ${f1(s1[1])}`
-    const ocx = cx, ocy = cy - Ry * 0.07, oR = R * 1.035, oRy = Ry * 1.06
+    const ocx = cx, ocy = cy - Ry * 0.11, oR = R * 1.035, oRy = Ry * 1.09
     const hole = `M${f1(ocx - oR)} ${f1(ocy)}a${f1(oR)} ${f1(oRy)} 0 1 1 ${f1(oR * 2)} 0a${f1(oR)} ${f1(oRy)} 0 1 1 ${f1(-oR * 2)} 0Z`
     const onRing = (a: number, d: number): Pt => [cx + Math.cos(a) * lerp(oR, RO, d), cy + Math.sin(a) * lerp(oRy, ROy, d) - Ry * 0.035 * (1 - d)]
     let cracks = '', crackMoss = ''

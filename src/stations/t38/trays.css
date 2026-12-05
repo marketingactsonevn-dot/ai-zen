@@ -1,56 +1,445 @@
-/* The trays sit together on the veranda. The jobs are short lines of ink on the
-   worktable, with a grip at their left and the learner's choice below each line. */
-.task-sorting {
-  width:100%;height:100%;overflow:auto;overscroll-behavior:contain;
-  display:grid;grid-template-columns:minmax(220px,.88fr) minmax(0,1.3fr);grid-template-rows:auto auto 1fr;
-  align-content:start;column-gap:clamp(32px,6vw,112px);row-gap:clamp(10px,2vh,22px);
-  padding:clamp(14px,4.2vh,50px) max(5.6vw,calc((100vw - 1480px)/2)) 20px;color:var(--ink);
+/* Pure AI Zen veranda pebble sorting — the moonlit veranda painting IS the interface (zero SaaS cards or sidebars). */
+.t38z {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
 }
-.task-sorting h2 {grid-column:1/-1;margin:0;font:400 clamp(1.55rem,3.2vw,3.5rem)/1.16 var(--serif);letter-spacing:-.042em;text-wrap:balance;}
-.task-bins {min-width:0;grid-column:1;grid-row:2/4;display:flex;flex-direction:column;align-self:start;gap:8px;}
-.task-illustration,.task-landscape {width:100%;height:clamp(60px,19vh,195px);display:block;}
-.task-illustration {mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent),linear-gradient(transparent,#000 8%,#000 86%,transparent);mask-composite:intersect;}
-.task-bin-list {display:grid;gap:0;}
-.task-bin-list button,.task-list button {
-  position:relative;display:flex;align-items:center;min-height:44px;color:var(--ink);
-  background:transparent;border:0;border-radius:0;cursor:pointer;text-align:start;
+.t38z .task-illustration {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
-.task-bin-list button {padding:8px 0;gap:14px;font:500 clamp(.91rem,1.18vw,1.12rem)/1.4 var(--serif);}
-.task-bin-list b {
-  flex:0 0 46px;min-height:30px;display:grid;place-items:center;color:var(--stone-text);
-  background:linear-gradient(170deg,var(--step-hi),var(--stone-2) 70%,var(--stone));
-  border-radius:48% 55% 36% 40% / 68% 70% 30% 30%; box-shadow:0 2px 1px color-mix(in srgb,var(--umbra) 23%,transparent);
-  font:600 .78rem/1 var(--sans);
+.t38z .task-landscape {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-.task-bin-list button:is(:hover,:focus-visible) b {outline:1px solid var(--vermilion);outline-offset:3px;}
-.task-list {align-self:start;grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(14px,2.3vw,40px);}
-.task-list button {display:grid;grid-template-columns:20px 1fr;align-content:center;min-height:clamp(48px,7.3vh,75px);padding:8px 6px;border-bottom:1px solid var(--line-2);font:400 clamp(.88rem,1.13vw,1.12rem)/1.4 var(--serif);}
-.task-grip {display:inline-flex;min-height:30px;align-items:center;touch-action:none;color:var(--ink-3);cursor:grab;}
-.task-assignment {grid-column:2;font:500 .75rem/1.4 var(--sans);color:var(--moss-b);}
-:root[data-theme='dark'] .task-assignment {color:var(--ink-2);}
-.task-assignment:empty {display:none;}
-.task-list [aria-pressed=true] {color:var(--vermilion);border-color:currentColor;background:color-mix(in srgb,var(--paper) 60%,transparent);}
-.task-sorting .task-count,.task-feedback {position:static;translate:none;transform:none;margin:0;text-shadow:none;letter-spacing:normal;white-space:normal;color:var(--ink-2);font:500 .83rem/1.5 var(--sans);}
-.task-feedback {grid-column:2;grid-row:3;align-self:start;}
-.task-compare,.task-reset {align-self:flex-start;min-height:44px;padding:5px 2px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink-2);font:600 .87rem/1.4 var(--sans);cursor:pointer;}
-.task-sorting [hidden] {display:none;}
-@media(max-width:720px) {
-  .task-sorting {display:flex;flex-direction:column;padding:8px max(16px,5vw) 20px;gap:8px;}
-  .task-sorting h2 {font-size:clamp(1.38rem,5.5vw,2.2rem);}
-  .task-bins {position:sticky;top:0;width:100%;background:var(--paper);z-index:2;flex:none;padding:5px 0;gap:4px;border-bottom:1px solid var(--line-2);}
-  .task-illustration {display:none;}
-  .task-bin-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
-  .task-bin-list button {display:flex;flex-direction:column;justify-content:flex-start;gap:4px;text-align:center;padding:2px;font:500 .78rem/1.3 var(--sans);}
-  .task-bin-list b {flex:0 0 auto;min-height:21px;min-width:35px;}
-  .task-list {grid-template-columns:1fr;width:100%;}
-  .task-list button {min-height:48px;font-size:1rem;}
-  .task-sorting .task-count {font-size:.73rem;}
-  .task-feedback {padding-bottom:10px;}
+
+/* Quiet sky tally — identical atmosphere to t31/3 & t28/4 (bare serif ink floating on mist) */
+.t38z-count {
+  position: absolute;
+  z-index: 6;
+  top: clamp(12px, 2.4vh, 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font: 500 0.86rem/1.3 var(--serif);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  text-shadow: 0 0 12px var(--paper), 0 0 4px var(--paper);
+  pointer-events: none;
+  white-space: nowrap;
 }
-@media(min-width:721px) and (max-height:510px) {
-  .task-sorting {padding:5px 4vw 12px;row-gap:5px;}
-  .task-sorting h2 {font-size:1.4rem;}
-  .task-illustration {display:none;}
-  .task-list button {min-height:44px;padding:4px;}
-  .task-bin-list button {min-height:44px;padding-block:4px;}
+
+/* Misty calligraphy whisper (same Zen pattern as t31/3 reading panel: thin lantern bar + atmospheric mist, zero box) */
+.t38z-whisper {
+  position: absolute;
+  z-index: 7;
+  top: clamp(40px, 6.2vh, 58px);
+  left: clamp(20px, 3.6vw, 48px);
+  max-width: min(390px, 44vw);
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--lantern);
+  pointer-events: none;
+}
+.t38z-whisper::before {
+  content: '';
+  position: absolute;
+  inset: -26% -18%;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 82%, transparent), color-mix(in srgb, var(--paper) 42%, transparent) 62%, transparent);
+  pointer-events: none;
+}
+.t38z-whisper[hidden] {
+  display: none;
+}
+.t38z-whisper-h {
+  margin: 0 0 3px;
+  font: 600 0.94rem/1.3 var(--serif);
+  color: var(--ink);
+  text-shadow: 0 0 10px var(--paper), 0 0 3px var(--paper);
+}
+.t38z-whisper-p {
+  margin: 0;
+  font: 400 0.88rem/1.44 var(--serif);
+  color: var(--ink-2);
+  text-shadow: 0 0 10px var(--paper), 0 0 3px var(--paper);
+}
+
+/* Transparent interactive tray zones sitting cleanly over the 3 painted trays — gravel, water & mist stay 100% uncovered! */
+.t38z-bins {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.t38z-tray {
+  position: absolute;
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.28s var(--ease), background-color 0.28s var(--ease);
+}
+.t38z.is-picking .t38z-tray:hover,
+.t38z .t38z-tray.is-over,
+.t38z .t38z-tray:focus-visible {
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, color-mix(in srgb, var(--lantern) 18%, transparent), transparent 76%);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lantern) 65%, var(--vermilion) 35%);
+}
+.t38z-tray:disabled {
+  cursor: default;
+}
+/* Carved wooden/stone calligraphy plaque along the near front face of each painted tray */
+.t38z-tlabel {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 14%) rotate(var(--tilt, 0deg));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 82%, var(--rock-lo) 10%);
+  border: 1px solid color-mix(in srgb, var(--line-2) 65%, transparent);
+  box-shadow: 0 4px 12px -6px var(--umbra);
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: border-color 0.25s, background-color 0.25s, transform 0.25s var(--ease);
+}
+:root[data-theme='dark'] .t38z-tlabel {
+  background: color-mix(in srgb, var(--umbra) 78%, var(--rock-lo) 22%);
+  border-color: color-mix(in srgb, var(--moon) 22%, transparent);
+  color: color-mix(in srgb, var(--ink) 92%, var(--moon));
+}
+.t38z.is-picking .t38z-tray:hover .t38z-tlabel,
+.t38z .t38z-tray.is-over .t38z-tlabel {
+  border-color: var(--vermilion);
+  transform: translate(-50%, 8%) rotate(var(--tilt, 0deg)) scale(1.03);
+}
+.t38z-tlabel b {
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--rock-mid) 45%, var(--step-hi));
+  color: var(--stone-text);
+  font: 700 0.7rem/1 var(--sans);
+}
+:root[data-theme='dark'] .t38z-tlabel b {
+  background: color-mix(in srgb, var(--lantern) 28%, var(--rock-lo));
+  color: var(--moon);
+}
+.t38z-tname {
+  font: 500 0.84rem/1.15 var(--serif);
+}
+.t38z-tcnt {
+  font: 700 0.72rem/1 var(--sans);
+  color: var(--vermilion);
+  font-variant-numeric: tabular-nums;
+}
+.t38z-tcnt:empty {
+  display: none;
+}
+
+/* Sculpted organic river-stone pebbles (3 states: nestled in basket · held above basket · settled inside painted tray) */
+.t38z-pebbles {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.t38z-peb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  border: 1px solid color-mix(in srgb, var(--moon) 26%, transparent);
+  border-radius: var(--rad, 50% 50% 48% 52% / 56% 50% 50% 44%);
+  color: var(--ink);
+  background:
+    radial-gradient(110% 90% at 32% 24%, color-mix(in srgb, var(--step-hi) 68%, var(--card)), color-mix(in srgb, var(--rock-mid) 82%, var(--step-mid)) 58%, color-mix(in srgb, var(--rock-lo) 85%, var(--wash)));
+  box-shadow:
+    inset 0 1.5px 0 color-mix(in srgb, #fff 55%, transparent),
+    0 6px 14px -6px color-mix(in srgb, var(--umbra) 72%, transparent);
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  text-align: center;
+  transition: transform 0.42s var(--ease), width 0.3s var(--ease), padding 0.3s var(--ease), box-shadow 0.25s, border-color 0.25s, opacity 0.25s;
+}
+:root[data-theme='dark'] .t38z-peb {
+  color: #f4f1e8;
+  background:
+    radial-gradient(110% 90% at 30% 22%, color-mix(in srgb, var(--rock-hi) 42%, var(--rock-mid)), color-mix(in srgb, var(--rock-lo) 86%, var(--umbra)) 62%, color-mix(in srgb, var(--umbra) 85%, #060912));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--moon) 42%, transparent),
+    0 8px 18px -6px rgba(0, 0, 0, 0.78);
+}
+.t38z-peb:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+.t38z-peb.is-dragging {
+  z-index: 20;
+  transition: none;
+  cursor: grabbing;
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.55), 0 0 0 1.5px var(--lantern);
+}
+
+/* State 1: Unplaced small river stones resting naturally inside the woven rattan basket mouth */
+.t38z-peb[data-state='basket'] {
+  width: 34px;
+  height: 22px;
+  margin: -11px 0 0 -17px;
+  padding: 0;
+  opacity: 0.9;
+}
+.t38z-peb[data-state='basket']:hover {
+  opacity: 1;
+  border-color: var(--lantern);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--lantern) 45%, transparent);
+}
+.t38z-peb[data-state='basket'] .t38z-pfull,
+.t38z-peb[data-state='basket'] .t38z-pshort {
+  display: none;
+}
+
+/* State 2: Active held river pebble floating cleanly above the rattan basket — full readable serif text */
+.t38z-peb[data-state='held'] {
+  z-index: 9;
+  width: clamp(190px, 19vw, 248px);
+  min-height: 62px;
+  margin: -34px 0 0 calc(clamp(190px, 19vw, 248px) / -2);
+  padding: 13px 20px 14px;
+  border-color: color-mix(in srgb, var(--lantern) 65%, var(--vermilion) 35%);
+  box-shadow:
+    inset 0 1.5px 0 color-mix(in srgb, var(--moon) 55%, transparent),
+    0 0 22px -6px color-mix(in srgb, var(--lantern) 52%, transparent),
+    0 12px 24px -8px color-mix(in srgb, var(--umbra) 78%, transparent);
+}
+.t38z-peb[data-state='held'] .t38z-pfull {
+  display: block;
+  font: 500 0.92rem/1.32 var(--serif);
+  text-wrap: balance;
+}
+.t38z-peb[data-state='held'] .t38z-pshort {
+  display: none;
+}
+
+/* State 3: Settled miniature river pebble physically resting inside its painted tray (gravel / moon-water / mossy mist) */
+.t38z-peb[data-state='settled'] {
+  z-index: 6;
+  max-width: 118px;
+  min-width: 72px;
+  padding: 5px 10px;
+  transform-origin: center;
+  translate: -50% -50%;
+  cursor: pointer;
+}
+.t38z-peb[data-state='settled']:hover,
+.t38z-peb[data-state='settled'][aria-pressed='true'] {
+  z-index: 12;
+  border-color: var(--lantern);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--lantern) 65%, transparent), 0 8px 18px -6px var(--umbra);
+}
+.t38z-peb[data-state='settled'] .t38z-pfull {
+  display: none;
+}
+.t38z-peb[data-state='settled'] .t38z-pshort {
+  display: block;
+  font: 500 0.72rem/1.2 var(--serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Comparison states (jade-moss match vs vermilion diff) */
+.t38z-peb.is-match {
+  border-color: color-mix(in srgb, var(--moss-b) 82%, var(--moon));
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--moss-b) 55%, transparent), 0 6px 14px -6px var(--umbra);
+}
+.t38z-peb.is-diff {
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--vermilion) 58%, transparent), 0 6px 14px -6px var(--umbra);
+}
+.t38z-pmark {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 700 9px/1 var(--sans);
+  pointer-events: none;
+}
+.t38z-pmark:empty {
+  display: none;
+}
+.t38z-peb.is-match .t38z-pmark {
+  background: var(--moss-b);
+  color: #fff;
+}
+.t38z-peb.is-diff .t38z-pmark {
+  background: var(--vermilion);
+  color: #fff;
+}
+
+/* Quiet minimal stepping dots under the held stone (zero box) */
+.t38z-dots {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, 0);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 45%, transparent);
+  pointer-events: auto;
+}
+.t38z.is-all-placed:not(.is-compared) .t38z-dots {
+  opacity: 0;
+  pointer-events: none;
+}
+.t38z-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--ink-2) 70%, transparent);
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.t38z-dot.is-done {
+  background: color-mix(in srgb, var(--lantern) 80%, var(--ink-2));
+  border-color: var(--lantern);
+}
+.t38z-dot.is-cur {
+  transform: scale(1.35);
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+.t38z-dot.is-match {
+  background: var(--moss-b);
+  border-color: var(--moss-b);
+}
+.t38z-dot.is-diff {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+/* Vermilion wax-seal compare button & quiet underlined calligraphy reset over the empty basket */
+.t38z-actions {
+  position: absolute;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.t38z-seal,
+.t38z-reset {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.t38z-seal {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid color-mix(in srgb, var(--moon) 32%, transparent);
+  border-radius: 999px;
+  background: var(--vermilion);
+  color: #fff;
+  font: 600 0.86rem/1.2 var(--serif);
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--vermilion) 70%, transparent);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s;
+}
+.t38z-seal:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--vermilion) 85%, transparent);
+}
+.t38z-reset {
+  padding: 4px 10px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-2) 65%, transparent);
+  background: color-mix(in srgb, var(--paper) 65%, transparent);
+  border-radius: 4px 4px 0 0;
+  color: var(--ink);
+  font: 500 0.82rem/1.3 var(--serif);
+}
+.t38z [hidden] {
+  display: none;
+}
+
+/* Mobile / narrow portrait: same pure full-bleed veranda — 3 staggered painted trays above, active sculpted pebble over basket */
+.t38z:not(.is-wide) .t38z-count {
+  top: 8px;
+  font-size: 0.78rem;
+}
+.t38z:not(.is-wide) .t38z-whisper {
+  top: 30px;
+  left: 14px;
+  right: 14px;
+  max-width: none;
+  padding-left: 10px;
+}
+.t38z:not(.is-wide) .t38z-whisper-h {
+  font-size: 0.82rem;
+}
+.t38z:not(.is-wide) .t38z-whisper-p {
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+.t38z:not(.is-wide) .t38z-tlabel {
+  padding: 3px 8px 3px 5px;
+  gap: 4px;
+}
+.t38z:not(.is-wide) .t38z-tlabel b {
+  width: 16px;
+  height: 16px;
+  font-size: 0.65rem;
+}
+.t38z:not(.is-wide) .t38z-tname {
+  font-size: 0.74rem;
+}
+.t38z:not(.is-wide) .t38z-peb[data-state='held'] {
+  width: min(286px, 84vw);
+  min-height: 50px;
+  margin: -28px 0 0 calc(min(286px, 84vw) / -2);
+  padding: 10px 16px;
+}
+.t38z:not(.is-wide) .t38z-peb[data-state='held'] .t38z-pfull {
+  font-size: 0.85rem;
+}
+.t38z:not(.is-wide) .t38z-peb[data-state='settled'] {
+  max-width: 96px;
+  min-width: 58px;
+  padding: 3px 7px;
+}
+.t38z:not(.is-wide) .t38z-peb[data-state='settled'] .t38z-pshort {
+  font-size: 0.66rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t38z-peb,
+  .t38z-tray,
+  .t38z-tlabel {
+    transition: none;
+  }
 }

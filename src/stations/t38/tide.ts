@@ -55,10 +55,11 @@ function rig(W: number, H: number) {
   const F: Pt = wide ? [W * 0.665, H * 0.655] : [W * 0.68, H * 0.6]
   const Hp = wide ? H * 0.57 : H * 0.51
   const pw = wide ? clamp(H * 0.03, 12, 22) : clamp(W * 0.032, 10, 14)
-  const ax = F[0] + pw * 1.6, rx = Math.max(30, W * (wide ? 0.95 : 0.965) - mr - ax)
+  const ax = F[0] + pw * 1.6, rx = Math.max(28, W * (wide ? 0.915 : 0.895) - mr * 1.45 - ax)
   const ry = hz - H * (wide ? 0.065 : 0.07)
   const moonAt = (t: number): Pt => {
-    const th = ((84 - 79 * clamp(t, 0, 1)) * Math.PI) / 180
+    // Keep the lowest stop (t = 1) comfortably above the horizon line & right frame edge so the full moon disc is never clipped
+    const th = ((82 - 64 * clamp(t, 0, 1)) * Math.PI) / 180
     return [ax + rx * Math.cos(th), hz - ry * Math.sin(th)]
   }
   // the rule: tied at the pole's foot, laid down toward the near left; nearer hours look longer (perspective)
@@ -410,16 +411,16 @@ export const tideScene: SceneDef = {
       g.clearRect(0, 0, R.W, R.H)
       const { F, Hp, pw, tip, persp } = R
       const u = uAt(shown)
-      const ink: RGB = p.dark ? p.umbra : mix(p.wash, p.umbra, 0.3)
-      const k = p.dark ? 1.3 : 0.85
-      /** a soft, wide, dark shadow from the pole's foot to `to`, blurred (the canvas's own shadow blur, cast from a shape
-       *  drawn off the canvas), its penumbra widening toward the tip */
+      const ink: RGB = p.dark ? p.umbra : mix(p.wash, p.umbra, 0.45)
+      const k = p.dark ? 1.4 : 1.05
+      /** crisp, clearly legible gnomon shadow along the bamboo rule: dark core + feathered penumbra */
       const shadow = (to: Pt, a: number, fadeTo = 0.6) => {
         const dx = to[0] - F[0], dy = to[1] - F[1], l = Math.hypot(dx, dy) || 1
         const nx = -dy / l, ny = dx / l
         const w1 = pw * (1.15 + l / (R!.H * 0.5))
-        for (const [m, aa, blur] of [[2, 0.4, pw * 2.4], [1, 0.75, pw * 0.55]] as const) {
-          const h0 = (pw * 0.9 * m) / 2, h1 = (w1 * m) / 2
+        // 1) soft outer penumbra via blurred off-canvas cast
+        for (const [m, aa, blur] of [[1.9, 0.45, pw * 1.8], [1.15, 0.82, pw * 0.42]] as const) {
+          const h0 = (pw * 0.85 * m) / 2, h1 = (w1 * m) / 2
           g.save()
           g.translate(-OFF, 0)
           g.shadowColor = col(ink, Math.min(1, a * aa * k))
@@ -432,12 +433,27 @@ export const tideScene: SceneDef = {
           g.beginPath()
           g.moveTo(F[0] + nx * h0, F[1] + ny * h0)
           g.lineTo(to[0] + nx * h1, to[1] + ny * h1)
-          g.quadraticCurveTo(to[0] + (dx / l) * h1 * 1.2, to[1] + (dy / l) * h1 * 1.2, to[0] - nx * h1, to[1] - ny * h1)
+          g.quadraticCurveTo(to[0] + (dx / l) * h1 * 1.15, to[1] + (dy / l) * h1 * 1.15, to[0] - nx * h1, to[1] - ny * h1)
           g.lineTo(F[0] - nx * h0, F[1] - ny * h0)
           g.closePath()
           g.fill()
           g.restore()
         }
+        // 2) crisp direct umbra core lying directly over the sand & bamboo rule so shadow length reads unmistakably
+        const ch0 = pw * 0.56, ch1 = w1 * 0.52
+        const cg = g.createLinearGradient(F[0], F[1], to[0], to[1])
+        const coreBase = p.dark ? 0.78 : 0.56
+        cg.addColorStop(0, col(ink, Math.min(0.95, coreBase * a)))
+        cg.addColorStop(0.7, col(ink, Math.min(0.88, coreBase * a * (0.45 + 0.55 * fadeTo))))
+        cg.addColorStop(1, col(ink, Math.min(0.8, coreBase * a * fadeTo)))
+        g.fillStyle = cg
+        g.beginPath()
+        g.moveTo(F[0] + nx * ch0, F[1] + ny * ch0)
+        g.lineTo(to[0] + nx * ch1, to[1] + ny * ch1)
+        g.quadraticCurveTo(to[0] + (dx / l) * ch1 * 0.9, to[1] + (dy / l) * ch1 * 0.9, to[0] - nx * ch1, to[1] - ny * ch1)
+        g.lineTo(F[0] - nx * ch0, F[1] - ny * ch0)
+        g.closePath()
+        g.fill()
         return [dx / l, dy / l, l] as const
       }
       // shadows lie on the sand only
@@ -463,12 +479,16 @@ export const tideScene: SceneDef = {
         g.stroke()
         g.setLineDash([])
       }
-      // the shadow now: dark up to the last measured mark; past it only a pale haze fading out toward the limit of the
-      // measure (F10: not a measured length)
+      // the shadow now: dark & unmistakable up to the last measured mark; clearly fading mist shadow beyond it
       const to = tip(u)
       const beyond = u > U_MEASURED + 0.05
-      if (beyond) shadow(to, 0.35, 0)
-      const [ux, uy, len] = shadow(beyond ? tip(U_MEASURED) : to, 1, 0.6)
+      if (beyond) shadow(to, 0.58, 0.14)
+      const [ux, uy, len] = shadow(beyond ? tip(U_MEASURED) : to, 1.05, 0.72)
+      // subtle glowing tip indicator on the bamboo rule showing exactly how far the shadow currently reaches
+      g.fillStyle = col(beyond ? p.vermilion : p.lantern, beyond ? 0.65 : 0.85)
+      g.beginPath()
+      g.arc(to[0], to[1], Math.max(3.5, pw * 0.24), 0, Math.PI * 2)
+      g.fill()
       g.restore()
       // the stakes at 1, 2, 4, 8, 16 h, driven in beside the rule, each throwing its own small shadow the same way as the
       // pole's; the shadow reaching one writes its hours beside it
@@ -514,15 +534,10 @@ export const tideScene: SceneDef = {
       })
       // the pole: a bamboo gnomon, lit on the moon's side, knots, a lashing at the top
       pole(g, p, F[0], F[1], Hp, pw)
-      // the moon: the thing you drag; its lower edge goes behind the far hills as it sets
+      // the moon: full unobstructed disc above the ridge, never sliced off at max drag
       const [mx, my] = R.moonAt(shown)
-      glow(g, mx, my, R.mr * 5, R.mr * 5, p.moon, (p.dark ? 0.36 : 0.55) * (dragging ? 1.5 : 1.2), 0.25)
-      g.save()
-      g.beginPath()
-      g.rect(0, 0, R.W, R.hz + R.H * 0.004)
-      g.clip()
+      glow(g, mx, my, R.mr * 4.5, R.mr * 4.5, p.moon, (p.dark ? 0.36 : 0.55) * (dragging ? 1.45 : 1.18), 0.25)
       moonDisc(g, p, mx, my, R.mr, 3854, 0)
-      g.restore()
       Object.assign(moon.style, { left: `${f1(mx)}px`, top: `${f1(my)}px`, width: `${f1(R.mr * 3)}px`, height: `${f1(R.mr * 3)}px` })
       // the date under the disc while the moon is high (clear of the top of the frame), over it near the horizon
       const under = my < R.hz - R.H * 0.12

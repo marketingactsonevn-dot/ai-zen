@@ -6,10 +6,6 @@
 /* the stone keeps its near edge: it melts into the page only at the sides and the very foot */
 .t33w .t33w-step, .t33w .t33w-tex {
   /* the foot of the frame fades softly into the raked gravel, so the stone's near edge is not a hard line across it */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 80%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
 }
 .t33w-step { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 /* the step runs a little on the diagonal */

@@ -10,7 +10,6 @@
 .t23c-reading { position: absolute !important; z-index: 3000; box-sizing: border-box; }
 .t23c-reading .p2c-who { margin: 0 0 8px; color: var(--ink-2); font: 500 .75rem/1.4 var(--sans); }
 .t23c-reading .p2c-view { margin: 0; color: var(--ink); }
-.scene-art:has(.t23c-reading:not([hidden])) .t23c-decode { display: none; }
 .t23s-reader > p { margin: 0 0 6px; }
 /* Immersive scenes: no common sidebar. Each scene reserves a different part of its landscape for ink. */
 .scene-art :is(.t23b, .t23o, .t23s) { width: 100%; border-radius: 0; }
@@ -20,10 +19,31 @@
 .scene-art .t23o-reading.open .t23o-definition, .scene-art .t23o-reading.open .t23o-progress { display: none; }
 .scene-art .t23o-mean { display: flex; max-width: 13rem; color: var(--ink); font-family: var(--serif); text-shadow: 0 0 12px var(--paper), 0 0 3px var(--paper); }
 
-.scene-art .t23b-col { right: 5%; bottom: 4%; left: auto !important; top: auto !important; width: min(38rem, 42%) !important; max-height: 40%; padding: 18px 22px; border: 0; border-radius: 0; background: linear-gradient(96deg, color-mix(in srgb, var(--paper) 96%, transparent), color-mix(in srgb, var(--paper) 88%, transparent)); box-shadow: 0 12px 30px -24px var(--umbra); transform: rotate(-1deg); font: 400 clamp(1rem, 1.25vw, 1.3rem)/1.55 var(--serif) !important; }
-.scene-art .t23b-col .t23b-qi { display: block; margin: 0 0 12px; font: 400 clamp(1.1rem, 1.4vw, 1.5rem)/1.45 var(--serif); color: var(--ink); }
+.scene-art .t23b-col {
+  right: 4%;
+  bottom: 4%;
+  left: auto !important;
+  top: auto !important;
+  width: min(36rem, 42%) !important;
+  max-height: 40%;
+  padding: 16px 22px;
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--paper) 82%, var(--water) 14%), color-mix(in srgb, var(--paper) 68%, transparent));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px -18px color-mix(in srgb, var(--umbra) 50%, transparent);
+  transform: none;
+  font: 400 clamp(0.98rem, 1.2vw, 1.24rem)/1.55 var(--serif) !important;
+}
+:root[data-theme='dark'] .scene-art .t23b-col {
+  border-color: color-mix(in srgb, var(--moon) 14%, transparent);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--water) 62%, var(--paper) 34%), color-mix(in srgb, var(--paper) 74%, transparent));
+  box-shadow: 0 14px 32px -16px color-mix(in srgb, var(--umbra) 80%, transparent);
+}
+.scene-art .t23b-col .t23b-qi { display: block; margin: 0 0 10px; font: 400 clamp(1.06rem, 1.32vw, 1.38rem)/1.42 var(--serif); color: var(--ink); text-shadow: none; }
 .scene-art .t23b-col .t23b-ans.old { display: none; }
-.scene-art .t23b-col .t23b-ans { text-shadow: none; }
+.scene-art .t23b-col .t23b-ans { text-shadow: none; color: var(--ink); }
 .scene-art .t23b-note { top: 2% !important; left: auto !important; right: 3% !important; width: min(28rem, 32%) !important; text-align: right; max-height: 27%; overflow-y: auto; background: none; }
 .scene-art .t23b-note .t23-note { font: 400 .92rem/1.55 var(--serif); text-shadow: 0 0 10px var(--paper); }
 .scene-art .t23b-g { visibility: visible; }
@@ -70,9 +90,7 @@
 /* The pond washes into the surrounding paper instead of ending as a rectangular illustration. */
 .scene-art .t23o .t23-view { mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, #000 94%, transparent); mask-composite: intersect; }
 
-/* A thin, irregular sheet catches the lamp light on the pond, including at night. */
-.scene-art .t23b-col { --ink: #252e43; --ink-2: #465169; --ink-3: #6a645b; --paper: #eee6d3; background: linear-gradient(100deg, #f2ead8, #e1d8bf); clip-path: polygon(0 2%, 5% 0, 22% 1%, 42% 0, 66% 1%, 91% 0, 100% 2%, 99.6% 50%, 100% 98%, 93% 100%, 70% 99%, 48% 100%, 26% 99%, 5% 100%, 0 98%, .5% 51%); }
-:root[data-theme='dark'] .scene-art .t23b-col { background: linear-gradient(100deg, #d7caa9, #b9ad90); }
+/* Keep the reading mist softly blended with the pond surface in both themes (no hard pasted paper slab). */
 
 .t23c-choice-label { display: none; }
 
@@ -83,12 +101,15 @@
     height: 100% !important;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     overflow-y: auto;
     overscroll-behavior: contain;
     box-sizing: border-box;
-    padding: 4px 8px 12px;
+    padding: 10px 12px 16px;
     touch-action: pan-y;
+    background:
+      radial-gradient(64% 40% at 84% 12%, color-mix(in srgb, var(--moon) 16%, transparent), transparent 72%),
+      radial-gradient(88% 58% at 50% 84%, color-mix(in srgb, var(--water) 34%, transparent), transparent 78%);
   }
   .scene-art .t23c > * { flex-shrink: 0; }
   .scene-art .t23c .p2c-stage { display: contents; }
@@ -97,35 +118,40 @@
     position: static;
     width: 100%;
     margin: 0;
-    font-size: clamp(1rem, 3.3vw, 1.25rem);
-    line-height: 1.35;
+    font-size: clamp(1.02rem, 3.4vw, 1.25rem);
+    line-height: 1.38;
   }
   .scene-art .t23c .p2c-stones {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: 8px;
     flex-shrink: 0;
   }
   .scene-art .t23c .p2c-stone {
     position: static;
     width: auto !important;
     height: auto !important;
-    min-height: 44px;
+    min-height: 48px;
     transform: none !important;
     z-index: auto !important;
     box-sizing: border-box;
-    border: 1px solid var(--line-2);
-    border-radius: 4px;
-    padding: 6px 9px;
-    background: var(--paper);
+    border: 1px solid color-mix(in srgb, var(--line-2) 85%, transparent);
+    border-radius: 14px 18px 12px 16px;
+    padding: 8px 11px;
+    background: linear-gradient(168deg, color-mix(in srgb, var(--card) 90%, var(--paper)), color-mix(in srgb, var(--paper-2) 92%, var(--paper)));
+    box-shadow: 0 4px 10px -8px color-mix(in srgb, var(--umbra) 55%, transparent);
     color: var(--ink);
     text-align: start;
-    font: 550 .84rem/1.35 var(--sans);
+    font: 500 .86rem/1.35 var(--serif);
     cursor: pointer;
     touch-action: manipulation;
+    transition: border-color 0.22s, background-color 0.22s;
   }
-  .scene-art .t23c .p2c-stone[data-heard] { box-shadow: inset 3px 0 var(--moss); }
-  .scene-art .t23c .p2c-stone[aria-pressed='true'] { border-color: var(--vermilion); }
+  :root[data-theme='dark'] .scene-art .t23c .p2c-stone {
+    background: linear-gradient(168deg, color-mix(in srgb, var(--rock-lo) 56%, var(--paper)), color-mix(in srgb, var(--paper-2) 94%, #000));
+  }
+  .scene-art .t23c .p2c-stone[data-heard] { box-shadow: inset 3px 0 var(--moss), 0 4px 10px -8px color-mix(in srgb, var(--umbra) 55%, transparent); }
+  .scene-art .t23c .p2c-stone[aria-pressed='true'] { border-color: var(--vermilion); background: color-mix(in srgb, var(--lantern) 14%, var(--paper)); }
   .scene-art .t23c .p2c-stone:focus-visible { outline: 2px solid var(--vermilion); }
   .scene-art .t23c .p2c-stone:focus-visible::before { display: none; }
   .scene-art .t23c .t23c-choice-label { display: inline; }
@@ -145,7 +171,9 @@
     width: 100% !important;
     height: auto;
     max-height: none !important;
-    padding: 9px 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border-left: 2px solid color-mix(in srgb, var(--lantern) 65%, var(--line));
     transform: none !important;
     clip-path: none;
     overflow: visible;

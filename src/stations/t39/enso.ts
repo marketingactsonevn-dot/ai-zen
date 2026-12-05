@@ -65,7 +65,7 @@ export function ensoScene(ctx: SceneCtx) {
   // what an ensō is, said once (audit 39-5)
   const legend = h('p', { class: 't39e-legend' }, K.legend)
   const root = h('div', { class: `t39e${still ? ' is-still is-risen is-top' : ''}` }, h('p', { class: 'visually-hidden' }, K.art), sky, mist, view, fore, brush, legend)
-  stamp.append(s('rect', { x: -10, y: -10, width: 20, height: 20, rx: 1.5, class: 't39e-stamp-ink', filter: 'url(#ink-rough)' }),
+  stamp.append(s('rect', { x: -10, y: -10, width: 20, height: 20, rx: 1.5, class: 't39e-stamp-ink' }),
     s('path', { class: 't39e-stamp-cut', d: stroke([[-6, -5], [6, -5]], 1.8, 0.1, 0.1, 0.4) + stroke([[0, -5], [0, 6]], 1.8, 0.1, 0.1, 0.4) + stroke([[-6, 6], [6, 6]], 1.8, 0.1, 0.1, 0.4) }))
   ctx.art.append(root)
   idle(ctx, root)
@@ -427,8 +427,8 @@ export function ensoScene(ctx: SceneCtx) {
     // lower third; the high view: the ring round the frame's middle
     const yc1 = T0 + Ha * (wide ? 0.47 : 0.41), yc0 = T0 + Ha * (wide ? 0.72 : 0.6)
     const s0 = clamp((W * (wide ? 0.44 : 0.8)) / (2 * R), 0.4, 2.2)
-    const U = Math.round((W / 2) * 1.12 + 40 + (wide ? 0 : 60)), Vf = Math.round(Math.max(R * 2.8, yc1 + 80))
-    let Vn = Math.round(Math.max(H - yc1 + 70, R * 1.5))
+    const U = Math.round((W / 2) * 1.06 + 32 + (wide ? 0 : 48)), Vf = Math.round(Math.min(Math.max(R * 2.4, yc1 + 40), 700))
+    let Vn = Math.round(Math.max(H - yc1 + 70, R * 1.4))
     // a lens long enough that the near sand reaches the frame's foot before it reaches the lens
     const sn = Math.sin(TH0 * D2R), cs = Math.cos(TH0 * D2R)
     let P = clamp(Math.max(W, H) * 0.6, 600, 900), oy = 0
@@ -442,7 +442,7 @@ export function ensoScene(ctx: SceneCtx) {
         if (oy + (ty + v * cs) * (P / (P - Z)) > H + 16) break
       }
       if (v > 0 && v < 6000) {
-        Vn = Math.max(Vn, Math.round(v + 24))
+        Vn = Math.min(1140, Math.max(Vn, Math.round(v + 24)))
         break
       }
     }
@@ -609,7 +609,7 @@ export function ensoScene(ctx: SceneCtx) {
     const num = p.n ? String(p.n).padStart(2, '0') : ''
     const fs = f1(Math.max(9, w * 0.26))
     const stone = s('g', { transform: at, class: `t39e-st t39e-tone${p.seed % 3}` },
-      s('path', { class: 't39e-top-side', d: outline, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't39e-top-side', d: outline }),
       s('path', { class: 't39e-top-face', d: face }),
       s('path', { class: 't39e-top-speck', d: speck }),
       s('path', { class: 't39e-top-lit', d: lit }),
@@ -900,7 +900,7 @@ export function ensoScene(ctx: SceneCtx) {
 function brushArt() {
   return s('svg', { class: 't39e-brush-art', viewBox: '0 0 120 54', 'aria-hidden': 'true' },
     s('ellipse', { cx: 62, cy: 46, rx: 54, ry: 6, class: 't39e-brush-sh' }),
-    s('path', { class: 't39e-rest', d: blob(70, 40, 13, 7, 3996, 0.15, 12), fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+    s('path', { class: 't39e-rest', d: blob(70, 40, 13, 7, 3996, 0.15, 12), fill: 'url(#p2-rock)' }),
     s('path', { class: 't39e-handle', d: stroke([[8, 44], [60, 30], [100, 19]], 5.4, 0.02, 0.02, 0.9) }),
     s('path', { class: 't39e-node', d: stroke([[37, 34], [38, 39]], 1.6, 0.1, 0.1, 0.5) + stroke([[71, 25], [72, 31]], 1.6, 0.1, 0.1, 0.5) }),
     s('path', { class: 't39e-ferrule', d: stroke([[98, 20], [106, 17.8]], 6.4, 0.02, 0.02, 0.9) }),

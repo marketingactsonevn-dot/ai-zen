@@ -110,21 +110,22 @@ export function stonesScene(ctx: SceneCtx) {
   let ink: ReturnType<typeof sliced> | null = null
   ctx.onCleanup(() => ink?.cancel())
 
-  // ───────── the garden, drawn in pixels for the current size ─────────
-  function draw(W: number, H: number) {
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`)
+  // ───────── the garden, drawn full-bleed across the entire viewport (fullW × H) while stones sit cleanly in [0..W] ─────────
+  function draw(W: number, H: number, fullW = W) {
+    svg.setAttribute('viewBox', `0 0 ${fullW} ${H}`)
     svg.replaceChildren()
     const r = rng(9)
     const anchors = wide ? AT_WIDE : AT_TALL
     const b = wide ? Math.min(W * 0.048, H * (short ? 0.11 : 0.085), 54) : Math.min(W * 0.062, H * 0.078, 26)
     // on a phone the stones stay small but stand further apart, so their names have room
     const u = wide ? b : Math.max(b, W * 0.082)
+    const xPad = wide ? clamp(fullW * 0.025, 14, 42) : 0
     geo = []
     GROUPS.forEach((ids, gi) => {
       const [ax, ay] = anchors[gi]
       ids.forEach((id, k) => {
         const [dx, dy, size, kind] = ISLE[gi][k]
-        const x = ax * W + dx * u
+        const x = xPad + ax * W + dx * u
         const y = ay * H + dy * u * (wide ? 1 : 0.7)
         geo[id] = { x, y, w: b * size, top: y - rise(b * size, kind) }
       })
@@ -144,19 +145,16 @@ export function stonesScene(ctx: SceneCtx) {
       s('linearGradient', { id: 't18s-b', x1: 0, y1: 0, x2: 1, y2: 0.4 }, s('stop', { offset: 0, class: 'gs0' }), s('stop', { offset: 1, class: 'gs1' })),
       lin('t18s-r', 1, 0, [0.5, 0], [1, 0.3]),
       lin('t18s-d', 0, 1, [0.62, 0], [1, 0.32]),
-      s('radialGradient', { id: 't18s-fade', cx: 0.5, cy: 0.5, r: 0.62 }, s('stop', { offset: 0.74, 'stop-color': '#fff' }), s('stop', { offset: 1, 'stop-color': '#000' })),
-      s('mask', { id: 't18s-edge', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, s('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#t18s-fade)' })),
-      s('mask', { id: 't18s-rk', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H },
-        s('rect', { x: 0, y: 0, width: W, height: H, fill: '#fff' }),
+      s('mask', { id: 't18s-rk', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: fullW, height: H },
+        s('rect', { x: 0, y: 0, width: fullW, height: H, fill: '#fff' }),
         ...outer.map((o) => s('path', { d: `M${o.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}Z`, fill: '#000' })))))
-    // the garden's layers, empty for now: the ink soaks into them over a few frames while the scene fades in
-    // (spec A.10: no long task on a scene change); the names and the buttons only need the geometry above
-    const bed = s('g', { mask: 'url(#t18s-edge)' }, s('rect', { x: 0, y: 0, width: W, height: H, class: 'sand' }))
+    // Full-bleed sand bed across the entire viewport width (no artificial inner vignette oval!)
+    const bed = s('g', null, s('rect', { x: 0, y: 0, width: fullW, height: H, class: 'sand' }))
     const rake = s('g', { mask: 'url(#t18s-rk)' })
     const dryG = s('g', low ? null : { filter: 'url(#ink-dry)' })
     bed.append(rake, dryG)
     const order = geo.map((_, i) => i).sort((a, c) => geo[a].y - geo[c].y)
-    const stonesG = s('g', low ? null : { filter: 'url(#ink-rough)' })
+    const stonesG = s('g', low ? null : null)
     mossG = []
     for (const i of order) mossG[i] = s('g', { class: 'm', opacity: flipped.has(i) ? 1 : 0 })
     ringG = s('g', { class: 't18s-ring', opacity: 0 })
@@ -164,13 +162,13 @@ export function stonesScene(ctx: SceneCtx) {
     ink?.cancel()
     ink = sliced(
       (function* () {
-        // the bed of raked sand: long lines that breathe a little, parted around each island
+        // the bed of raked sand: full-bleed lines from edge to edge (0..fullW), parted around each island
         const lineGap = clamp(H / 32, 7, 12)
         for (let y = lineGap * 0.6, n = 0; y < H; y += lineGap, n++) {
           const amp = 1.4 + 1.4 * Math.sin((y / H) * Math.PI * 1.4 + 0.6)
           const op = 0.24 + 0.16 * (0.5 + 0.5 * Math.sin(n * 0.7 + 1)) + r() * 0.06
           const pts: Pt[] = []
-          for (let x = -12; x <= W + 12; x += 18) pts.push([x, y + amp * Math.sin(x / 150 + y / 90) + 0.6 * Math.sin(x / 37 + n)])
+          for (let x = -12; x <= fullW + 12; x += 18) pts.push([x, y + amp * Math.sin(x / 150 + y / 90) + 0.6 * Math.sin(x / 37 + n)])
           // the rake lifts now and then: a line breaks into two or three runs
           const cuts = [0, ...Array.from({ length: 1 + Math.floor(r() * 2) }, () => 2 + Math.floor(r() * (pts.length - 4))).sort((a, c) => a - c), pts.length]
           for (let c = 0; c < cuts.length - 1; c++) {
@@ -336,16 +334,17 @@ export function stonesScene(ctx: SceneCtx) {
     sizeCard()
     let gb: Box
     if (wide) {
-      place(card, W - cw, Math.max(0, (H - card.offsetHeight) / 2))
-      gb = { x: 0, y: 0, w: W - cw - clamp(W * 0.03, 16, 40), h: H }
+      const rPad = clamp(W * 0.035, 20, 52)
+      place(card, W - cw - rPad, Math.max(0, (H - card.offsetHeight) / 2))
+      gb = { x: 0, y: 0, w: W - cw - rPad - clamp(W * 0.025, 16, 36), h: H }
     } else {
       place(card, 0, H - card.offsetHeight)
       gb = { x: 0, y: 6, w: W, h: H - 12 }
     }
     gbox = gb
     root.classList.toggle('sheet', !wide && sheet)
-    place(svg, gb.x, gb.y, gb.w, gb.h)
-    const outer = draw(gb.w, gb.h)
+    place(svg, 0, gb.y, W, gb.h)
+    const outer = draw(gb.w, gb.h, W)
     geo.forEach((g, i) => {
       const bw = Math.max(46, g.w * 2.3)
       const bh = Math.max(46, g.y - g.top + g.w * 0.3)

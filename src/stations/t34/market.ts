@@ -4,8 +4,7 @@ import { sliced } from '../../core/chunk'
 import { clamp, onSize, rng, stableHeight, type Pt } from '../../ui/part2/ink'
 import { guide } from '../../ui/part2/guide'
 import type { SceneCtx } from '../types'
-import { C } from './content'
-import { F } from './night'
+import { C, F } from './content'
 import { bleedBelow, dprFor, grain, inkLine, layer, mist, mix, moonDisc, mountains, noise, poly, rgba, soft, vgrad, watchTok, type C4, type Layer, type Tok } from './cv'
 
 const K = C.scenes.market
@@ -181,16 +180,12 @@ export function marketScene(ctx: SceneCtx) {
     // the boat: bow tip low in the middle, its lamp post; the floating lanterns in an arc round it, smaller as they go out
     bow = [W * 0.5, H * (wide ? 0.93 : 0.9)]
     post = H * (wide ? 0.2 : 0.12)
-    board = wide ? (() => {
-      const [x, y] = gunAt(-1, 0.62)
-      return [x, Math.min(y - H * 0.05, H - 12)] as Pt
-    })() : [W * 0.82, H * 0.585]
+    board = wide ? [W * 0.87, Math.min(H * 0.9, H - 22)] : [W * 0.82, H * 0.585]
     root.style.setProperty('--t34m-h', `${H.toFixed(0)}px`)
-    // the floating lanterns: a loose curve from beside the bow out across the water, near ones big, far ones small
-    // (kept low on the water: the words that come under a stall must not land on a lantern still waiting)
+    // the floating lanterns: a loose curve from beside the bow out across the water, comfortably clear of the bottom prompt
     // (clear gaps between them: no lantern may hide another's words)
-    if (wide) home = [[W * 0.2, H * 0.97], [W * 0.335, H * 0.885], [W * 0.6, H * 0.965], [W * 0.765, H * 0.93]]
-    else home = [[W * 0.1, H * 1.0], [W * 0.3, H * 0.94], [W * 0.7, H * 0.94], [W * 0.86, H * 1.0]] // inside the frame
+    if (wide) home = [[W * 0.2, H * 0.91], [W * 0.335, H * 0.84], [W * 0.6, H * 0.905], [W * 0.765, H * 0.875]]
+    else home = [[W * 0.14, H * 0.92], [W * 0.34, H * 0.86], [W * 0.66, H * 0.86], [W * 0.86, H * 0.92]] // inside the frame
     placeDom()
     const d = dprFor(ctx, 1.75)
     L.forEach((l) => l.size(W, HB, d))
@@ -207,7 +202,7 @@ export function marketScene(ctx: SceneCtx) {
   const rings = stalls.map((st) => G.drop(st.foot))
   rings.forEach((r) => r.el.classList.add('t34m-ring'))
   const lift = (on: boolean) => rings.forEach((r) => r.lift(on))
-  const count = G.count(K.count, lans.length, () => [bow[0], Math.min(bow[1] + H * .07, H - 14)])
+  const count = G.count(K.count, lans.length, () => [bow[0], Math.min(bow[1] + H * 0.045, H - 22)])
   count.el.classList.add('t34m-count') // carved into the bow's foredeck
   // H7: after 6 s still, the next lantern drifts a little out from the boat toward the stalls and back
   const idle = () => {
@@ -623,13 +618,12 @@ export function marketScene(ctx: SceneCtx) {
       soft(g, fx, wl, 9, 2.5, T.umbra, 0.5)
     }
     if (wide) {
-      // the short post the price board is nailed to, stepped into the left gunwale
-      const [fx, fy] = gunAt(-1, 0.62)
-      const pw = 6
-      g.fillStyle = vgrad(g, board[1] - 12, fy, [[0, mix(wood, T.lantern, 0.3), 1], [1, deep, 1]])
-      g.fillRect(fx - pw / 2, board[1] - 12, pw, fy - board[1] + 12)
-      inkLine(g, [[fx + pw * 0.3, board[1]], [fx + pw * 0.3, fy - 2]], 1, rimC, T.dark ? 0.4 : 0.6, 0.1, 0.1, 0.3)
-      soft(g, fx, fy + 2, 10, 3, T.umbra, 0.6)
+      // the mooring pole the price board is nailed to, standing in the quiet water on the near right
+      const [fx, fy] = board, wl = Math.min(H - 2, fy + 26), pw = 6
+      g.fillStyle = vgrad(g, fy - 12, wl, [[0, mix(wood, T.lantern, 0.3), 1], [1, deep, 1]])
+      g.fillRect(fx - pw / 2, fy - 12, pw, wl - fy + 12)
+      inkLine(g, [[fx + pw * 0.3, fy], [fx + pw * 0.3, wl - 2]], 1, rimC, T.dark ? 0.4 : 0.6, 0.1, 0.1, 0.3)
+      soft(g, fx, wl, 12, 3, T.umbra, 0.55)
     }
     // the stem: a little raised prow at the tip, moonlit on its edge
     poly(g, [[bx - cap * 1.1, by + 8], [bx - cap * 0.2, by - cap * 2.2], [bx + cap * 0.5, by - cap * 2.4], [bx + cap * 1.1, by + 8]])

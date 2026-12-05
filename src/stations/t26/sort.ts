@@ -50,12 +50,12 @@ function basket(w: number, seed: number) {
     slip(-w * 0.16, -w * 0.05, w * 0.1, 'k1'), slip(w * 0.04, w * 0.03, w * 0.16, 'k2'), slip(w * 0.2, w * 0.06, w * 0.12, 'k3'),
     slip(-w * 0.04, -w * 0.08, w * 0.3, 'k4'),
     s('path', { class: 't26s-glow', d: body }),
-    s('path', { class: 't26s-body', d: body, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't26s-body', d: body }),
     s('path', { d: body, fill: 'url(#p2-shade)' }),
     s('path', { class: 't26s-rib', d: ribs }),
     s('path', { class: 't26s-weave', d: weave }),
-    s('path', { class: 't26s-rim', d: stroke(rim.slice(0, 21), w * 0.05, 0.02, 0.02, 0.8) + stroke(rim.slice(20), w * 0.035, 0.02, 0.02, 0.8), filter: 'url(#ink-rough)' }),
-    s('path', { class: 'zk-ink t26s-edge', d: stroke([side(0)[1], [b, 0]], 1.8, 0.1, 0.3, 0.3) + stroke(curve([b, 0], [0, w * 0.09], [-b * 0.6, w * 0.02], 8), 1.8, 0.1, 0.5, 0.2), filter: 'url(#ink-rough)' }))
+    s('path', { class: 't26s-rim', d: stroke(rim.slice(0, 21), w * 0.052, 0.02, 0.02, 0.85) + stroke(rim.slice(20), w * 0.036, 0.02, 0.02, 0.85) }),
+    s('path', { class: 'zk-ink t26s-edge', d: stroke([side(0)[1], [b, 0]], 1.7, 0.1, 0.3, 0.3) + stroke(curve([b, 0], [0, w * 0.09], [-b * 0.6, w * 0.02], 8), 1.7, 0.1, 0.5, 0.2) }))
 }
 
 export function sortScene(ctx: SceneCtx) {
@@ -89,7 +89,7 @@ export function sortScene(ctx: SceneCtx) {
   frame.append(inner)
   ctx.art.append(frame)
   const LIFT = 0.5 // how far the diorama is slid up, as a share of the frame's (stable) height
-  const bw = tall ? 0.19 : 0.31, bx = tall ? 0.2 : 0.17 // tall: bigger baskets fill the near ground
+  const bw = tall ? 0.19 : 0.28, bx = tall ? 0.2 : 0.18 // tall: bigger baskets fill the near ground
   const re = (i: number) => queueMicrotask(() => d.props[i].append(bins[i], tags[i])) // the diorama redraws its props on resize
   const d = diorama(ctx, inner, {
     seed: 26,
@@ -120,8 +120,8 @@ export function sortScene(ctx: SceneCtx) {
       },
     },
     props: [
-      { x: bx, z: 0.03, w: bw, h: bw * 0.82, shadow: 0.25, art: (w) => (re(0), basket(w * 0.92, 2640)) },
-      { x: 1 - bx, z: 0.03, w: bw, h: bw * 0.82, shadow: 0.25, art: (w) => (re(1), basket(w * 0.92, 2641)) },
+      { x: bx, z: 0.08, w: bw, h: bw * 0.82, shadow: 0.25, art: (w) => (re(0), basket(w * 0.92, 2640)) },
+      { x: 1 - bx, z: 0.08, w: bw, h: bw * 0.82, shadow: 0.25, art: (w) => (re(1), basket(w * 0.92, 2641)) },
       { x: 0.5, z: 0.3, w: tall ? 0.13 : 0.13, h: tall ? 0.34 : 0.5, art: (_w, hh) => stele(hh / 1.4, 2652) },
       { x: tall ? 0.95 : 0.86, z: 0.42, w: 0.2, h: tall ? 0.36 : 0.44, ring: false, shadow: 0.3, art: (_w, hh) => pine(0, 0, hh, 2649, -1) },
     ],

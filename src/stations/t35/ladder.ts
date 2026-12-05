@@ -643,7 +643,7 @@ function terrace(G: Geo, i: number, sd: number, slabX: number, lx: number, ly: n
     s('path', { class: 't35l-tuft', d: tufts })))
   art.push(
     s('path', { class: 't35l-flagsh', d: flagSh }),
-    s('path', { class: 't35l-flag', d: flags, fill: 'url(#t35k-tread)', filter: 'url(#ink-rough)' }),
+    s('path', { class: 't35l-flag', d: flags, fill: 'url(#t35k-tread)' }),
     mist(sd * rw * 0.05, -treadH * 0.96, rw * 0.62, treadH * 0.16),
     s('ellipse', { class: 't35l-glow', cx: f1(lx), cy: f1(ly + treadH * 0.05), rx: f1(rw * (port ? 0.42 : 0.34)), ry: f1(treadH * 0.75), fill: 'url(#t35l-warm)' }))
   // the wall: rubble of field stone, rounded and uneven, each its own size and tone, chinked with small stones;
@@ -692,12 +692,12 @@ function terrace(G: Geo, i: number, sd: number, slabX: number, lx: number, ly: n
   const carve = blob(slabX, wallH * 0.5, slabW * 0.56, slabH * 0.56, seed + 7, 0.25, 18)
   art.push(
     s('rect', { class: 't35l-joint', x: f1(-half - 2), y: 0, width: f1(rw + 4), height: f1(wallH) }),
-    s('path', { class: 't35l-st0', d: tone[0], filter: 'url(#ink-rough)' }),
-    s('path', { class: 't35l-st1', d: tone[1], filter: 'url(#ink-rough)' }),
-    s('path', { class: 't35l-st2', d: tone[2], filter: 'url(#ink-rough)' }),
+    s('path', { class: 't35l-st0', d: tone[0] }),
+    s('path', { class: 't35l-st1', d: tone[1] }),
+    s('path', { class: 't35l-st2', d: tone[2] }),
     s('path', { class: 't35l-hi', d: hi }),
     s('path', { class: 't35l-shade', d: shade }),
-    s('path', { class: 't35l-chink', d: chink, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't35l-chink', d: chink }),
     s('path', { class: 't35l-carveshade', d: carve, filter: 'url(#ink-wash)' }),
     s('path', { class: 't35l-joint-moss', d: joints }),
     s('path', { class: 't35l-rim', d: rim }),
@@ -731,7 +731,7 @@ function terrace(G: Geo, i: number, sd: number, slabX: number, lx: number, ly: n
     for (let k = 0; k < 14; k++) pebbles += blob((r() - 0.5) * rw * 1.2, gy + 10 + r() * H * 0.55, 2 + r() * 5, 1.5 + r() * 2.5, seed + 540 + k, 0.2, 8)
     art.push(
       s('path', { class: 't35l-flagsh', d: stSh }),
-      s('path', { class: 't35l-flag', d: st, fill: 'url(#t35k-tread)', filter: 'url(#ink-rough)' }),
+      s('path', { class: 't35l-flag', d: st, fill: 'url(#t35k-tread)' }),
       s('path', { class: 't35l-chink', d: pebbles }),
       s('g', { class: 't35l-reedg' }, reeds(-half - bank * 0.1, gy + treadH * 0.4, wallH * 0.9, seed + 502, 6)))
   }
@@ -836,7 +836,7 @@ function vignette(id: string, w: number, hh: number, seed: number): SVGElement[]
     return [
       s('g', { transform: `translate(${f1(bx)} ${f1(y)})` }, stoneArt(bw, bh, seed, 'p2-stone t35l-rock')),
       ink(blob(bx - bw * 0.08, y - bh * 0.93, bw * 0.2, bh * 0.05, seed + 4, 0.35, 12) + blob(bx + bw * 0.2, y - bh * 0.72, bw * 0.1, bh * 0.03, seed + 5, 0.3, 10), 't35l-lip', 'wash'),
-      s('path', { class: 't35l-niche', d: niche, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't35l-niche', d: niche }),
       s('path', { class: 't35l-niche-sill', d: stroke([[nx0 + 2, ny0 + 1], [cxs, ny0 + 2], [nx1 - 2, ny0]], 3 * u, 0.1, 0.1, 0.3) }),
       woodG([wood([nx0 - 6 * u, py], [nx1 + 6 * u, py + 1], Math.max(4, 3.2 * u), seed + 3)], 't35l-bamboo'),
       s('g', { class: 't35l-hang' },
@@ -853,7 +853,7 @@ function vignette(id: string, w: number, hh: number, seed: number): SVGElement[]
     // leaving the path it did not take
     const stone = (x: number, yy: number, rx: number, k: number) => s('g', null,
       s('ellipse', { class: 't35k-contact', cx: f1(x + 2), cy: f1(yy + rx * 0.12), rx: f1(rx * 1.05), ry: f1(rx * 0.16) }),
-      s('path', { d: blob(x, yy - rx * 0.08, rx, rx * 0.24, seed + k, 0.12, 14), fill: 'url(#t35k-tread)', filter: 'url(#ink-rough)' }),
+      s('path', { d: blob(x, yy - rx * 0.08, rx, rx * 0.24, seed + k, 0.12, 14), fill: 'url(#t35k-tread)' }),
       ink(stroke([[x - rx * 0.9, yy - rx * 0.02], [x, yy + rx * 0.1], [x + rx * 0.95, yy - rx * 0.04]], Math.max(1.2, rx * 0.05), 0.2, 0.2, 0.3), 't35k-edge'),
       ink(stroke([[x - rx * 0.6, yy - rx * 0.22], [x - rx * 0.1, yy - rx * 0.3], [x + rx * 0.4, yy - rx * 0.24]], Math.max(1, rx * 0.04), 0.3, 0.3, 0.1), 't35k-rim'))
     const runnel = blob(w * 0.5, y - hh * 0.1, w * 0.46, hh * 0.08, seed + 7, 0.25, 18)

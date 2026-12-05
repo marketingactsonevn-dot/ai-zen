@@ -32,10 +32,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 9%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 9%);
-  mask-composite: intersect;
 }
 .t20v-skywrap {
   position: absolute;
@@ -117,7 +113,7 @@
   background: radial-gradient(circle, var(--firefly) 0 5px, color-mix(in srgb, var(--lantern) 45%, transparent) 7px, transparent 70%);
 }
 @keyframes t20v-in { from { opacity: 0; } }
-.t20v-fly, .t20v-lean, .t20v-stele {
+.t20v-fly, .t20v-lean {
   position: absolute;
   left: 0;
   top: 0;
@@ -129,13 +125,7 @@
 .t20v-fly { transition: opacity 0.8s; }
 .t20v:not(.wide)[data-stage='2'] .t20v-fly { opacity: 0; }
 .t20v[data-stage='2'] .t20v-lean { opacity: 1; }
-/* three stones round the shore, one short line each (the full lines are in the detail) */
-.t20v-stele { opacity: 0; visibility: hidden; transition: opacity 1s, visibility 0s 1s; }
-.t20v[data-stage='2'] .t20v-stele { opacity: 1; visibility: visible; transition: opacity 1s calc(2.6s + var(--i, 0) * 0.4s); }
-/* depth: the far stone a size down, the near one a size up */
-.t20v.wide .t20v-stele-0 { font-size: 14px; }
-.t20v.wide .t20v-stele-2 { font-size: 17px; }
-.t20v-stele, .t20v-lean { white-space: normal; max-width: 15.5em; text-wrap: balance; }
+.t20v-lean { white-space: normal; max-width: 15.5em; text-wrap: balance; }
 .t20v:not(.wide) .t20-carved { font-size: 14px; padding: 12px 16px 8px; white-space: normal; max-width: 43%; text-wrap: balance; }
 .t20v-fly { white-space: normal; max-width: 16em; text-wrap: balance; }
 .t20v:not(.wide) .t20v-fly { max-width: 70%; }
@@ -252,17 +242,18 @@
 .t20m-flank.r { left: var(--wb); transform-origin: 0 0; transform: rotateY(90deg); }
 .t20m-flank.l { left: calc(var(--db) * -1); transform-origin: 100% 0; transform: rotateY(-90deg); }
 /* the solution's step cut into the riser: sunk letters, shade on their upper lip, moonlight on the lower */
+:root[data-theme='dark'] .t20m-step { color: var(--ink); }
 .t20m-line {
   position: relative;
   display: block;
-  font: 400 15px/1.34 var(--serif);
+  font: 500 16px/1.34 var(--serif);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: inherit;
   background: none;
   text-shadow: 0 1px 0 color-mix(in srgb, var(--rock-hi) 85%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 45%, transparent);
 }
-:root[data-theme='dark'] .t20m-line { text-shadow: 0 -1px 0 #000, 0 1px 0 color-mix(in srgb, var(--moon) 22%, transparent); }
+:root[data-theme='dark'] .t20m-line { text-shadow: 0 -1px 1px #000, 0 1px 2px color-mix(in srgb, var(--umbra) 85%, transparent); }
 /* the run of light along a struck step (a moving child: transform only) */
 .t20m-glint { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .t20m-glint::before {
@@ -340,7 +331,7 @@
     radial-gradient(circle at calc(100% - 16px) calc(100% - 13px), var(--umbra) 0 2.4px, color-mix(in srgb, var(--moon) 40%, transparent) 2.8px, transparent 4px),
     radial-gradient(ellipse 70% 90% at var(--lamp-x, 88%) 0%, color-mix(in srgb, var(--lantern) 42%, transparent), transparent 70%),
     repeating-linear-gradient(180deg, transparent 0 40px, color-mix(in srgb, var(--umbra) 55%, transparent) 40px 42px, color-mix(in srgb, var(--moon) 12%, transparent) 42px 43px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='124'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .28' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .1 0 0 0 0 .06 1.1 0 0 0 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-h),
     linear-gradient(180deg, var(--wood), var(--wood-lo));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--umbra) 60%, transparent), inset 0 -6px 10px -6px var(--umbra), 0 12px 20px -10px var(--umbra), 0 0 60px -6px color-mix(in srgb, var(--lantern) 45%, transparent);
 }
@@ -349,7 +340,7 @@
 /* held up together: everything but the mismatch fades, so "lẻ" on the scroll and "Even" on the board both read */
 .t20m.compared .t20m-board code { color: color-mix(in srgb, var(--ink) 28%, transparent); }
 .t20m.compared .t20m-orig { color: color-mix(in srgb, var(--ink) 55%, transparent); }
-.t20m.compared .t20m-odd { color: var(--vermilion); text-shadow: 0 0 10px color-mix(in srgb, var(--vermilion) 45%, transparent), 0 0 2px var(--card); }
+.t20m.compared .t20m-odd { color: var(--vermilion); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; background: color-mix(in srgb, var(--vermilion) 22%, transparent); padding: 0 3px; border-radius: 3px; text-shadow: 0 0 10px color-mix(in srgb, var(--vermilion) 45%, transparent), 0 0 2px var(--card); }
 .t20m-lampwrap { position: absolute; left: 0; top: 0; width: 450px; height: 220px; margin: -360px 0 0 -150px; pointer-events: none; }
 .t20m-scroll::before { content: ''; position: absolute; left: 50%; top: -50px; height: 50px; border-left: 1.5px solid color-mix(in srgb, var(--ink-3) 70%, transparent); }
 .t20m-scroll::after { content: ''; position: absolute; left: 50%; top: -10px; width: 46px; height: 12px; translate: -50% 0; border: 1.5px solid color-mix(in srgb, var(--ink-3) 80%, transparent); border-bottom: 0; border-radius: 50% 50% 0 0; }
@@ -419,8 +410,8 @@
   padding: 6px 16px;
   text-align: left;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .35 .25 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35 .012' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 .5 0 0 0 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    var(--grain-wood-h),
+    var(--grain-wood-v),
     linear-gradient(90deg, color-mix(in srgb, var(--umbra) 10%, transparent), transparent 12%, transparent 88%, color-mix(in srgb, var(--umbra) 10%, transparent)),
     color-mix(in srgb, var(--card) 86%, var(--lantern)); /* dó paper, warm, long fibres in it */
   box-shadow: 0 6px 14px -8px var(--umbra);
@@ -477,7 +468,32 @@
 .t20w .p2t-horizon-label,
 .t20w .p2t-moon::after { display: none; } /* the tide's light-on-the-sand: here the moon's light is the beam into the well */
 .t20w-paint { position: absolute; left: 0; top: 0; pointer-events: none; }
-.t20w-legend { position: absolute; z-index: 3; left: 4px; bottom: 4px; margin: 0; font: 400 0.84rem/1.4 var(--serif); color: var(--ink-2); text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper); pointer-events: none; }
+.t20w-legend {
+  position: absolute;
+  z-index: 3;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  margin: 0;
+  padding: 2px 6px;
+  text-align: center;
+  font: 500 0.8rem/1.4 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+  text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper);
+  pointer-events: none;
+}
+.t20w.wide .t20w-legend {
+  left: auto;
+  right: max(2%, 16px);
+  top: 15%;
+  bottom: auto;
+  width: min(23rem, 30%);
+  padding: 0 0 10px;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--line-2) 55%, transparent);
+  background: transparent;
+}
 .t20w-base,
 .t20w-fx { position: absolute; left: 0; top: 0; max-width: none; }
 .t20w-year,
@@ -494,7 +510,7 @@
 }
 :root[data-theme='dark'] .t20w-year,
 :root[data-theme='dark'] .t20w-tag { color: var(--ink); text-shadow: 0 -1px 0 #000, 0 1px 0 color-mix(in srgb, var(--moon) 25%, transparent), 0 0 6px var(--wash), 0 0 12px var(--wash); }
-.t20w-year { font-size: 13px; letter-spacing: 0.08em; opacity: 0.62; }
+.t20w-year { font-size: 13.5px; font-weight: 500; letter-spacing: 0.08em; opacity: 0.86; }
 .t20w-tag {
   display: flex;
   align-items: center;
@@ -512,8 +528,8 @@
   right: max(2%, 16px);
   transform: none;
   width: min(23rem, 30%);
-  top: 24% !important;
-  max-height: 70% !important;
+  top: 23% !important;
+  max-height: 68% !important;
 }
 .t20w .p2t-card .p2t-fact { text-shadow: 0 0 8px var(--paper), 0 0 14px var(--paper); }
 

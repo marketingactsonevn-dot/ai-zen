@@ -245,7 +245,7 @@ export function inkStone(seed: number, moss = false): SVGSVGElement {
   const body = smoothClosed(pts)
   const lower = pts.slice(1, 16) // right → bottom → left: the shadowed rim
   const upper = pts.slice(18, 29) // upper left: the lit edge
-  const g = (cls: string, filter: string, ...k: SVGElement[]) => s('g', { class: cls, filter }, ...k)
+  const g = (cls: string, filter: string | null, ...k: SVGElement[]) => s('g', filter ? { class: cls, filter } : { class: cls }, ...k)
   const dry = Array.from({ length: 3 }, (_, k) => {
     const x = 30 + k * 26 + r() * 10
     const y = 24 + r() * 12
@@ -262,13 +262,13 @@ export function inkStone(seed: number, moss = false): SVGSVGElement {
       s('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0.35, y2: 1 }, s('stop', { offset: 0, class: 't7-g0' }), s('stop', { offset: 1, class: 't7-g1' })),
       s('clipPath', { id: cid }, s('path', { d: body }))),
     s('path', { class: 't7-st-sh', d: ell(cx + 7, cy + 21, 60, 11), filter: 'url(#ink-wash)' }),
-    s('path', { class: 't7-st-body', d: body, fill: `url(#${gid})`, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't7-st-body', d: body, fill: `url(#${gid})` }),
     s('g', { 'clip-path': `url(#${cid})` },
       s('path', { class: 't7-st-shade', d: ell(cx + 20, cy + 17, 62, 25), filter: 'url(#ink-wash)' }),
       s('path', { class: 't7-st-sheen', d: ell(cx - 18, cy - 13, 34, 8), filter: 'url(#ink-wash)' }),
       g('t7-st-dry', 'url(#ink-dry)', ...dry)),
-    s('path', { class: 't7-st-rim', d: brush(lower, 3.4, { a: 0.18, b: 0.38, wob: 0.25 }).d, filter: 'url(#ink-rough)' }),
-    s('path', { class: 't7-st-hair', d: brush(upper, 1.5, { a: 0.3, b: 0.35, wob: 0.3 }).d, filter: 'url(#ink-rough)' }),
-    g('t7-st-moss', 'url(#ink-rough)', ...mossDabs),
-    s('path', { class: 't7-st-ring', d: brush(arc(cx, cy + 1, 67, 34, -60, 255, 64), 2.6, { a: 0.08, b: 0.45, wob: 0.2 }).d, filter: 'url(#ink-rough)' }))
+    s('path', { class: 't7-st-rim', d: brush(lower, 3.4, { a: 0.18, b: 0.38, wob: 0.25 }).d }),
+    s('path', { class: 't7-st-hair', d: brush(upper, 1.5, { a: 0.3, b: 0.35, wob: 0.3 }).d }),
+    g('t7-st-moss', null, ...mossDabs),
+    s('path', { class: 't7-st-ring', d: brush(arc(cx, cy + 1, 67, 34, -60, 255, 64), 2.6, { a: 0.08, b: 0.45, wob: 0.2 }).d }))
 }

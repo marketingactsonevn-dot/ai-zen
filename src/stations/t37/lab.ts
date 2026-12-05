@@ -78,10 +78,9 @@ export function labScene(ctx: SceneCtx) {
   }
   const plane = (cls: string, w: number, hh: number, ...kids: Kid[]) =>
     h('div', { class: `t37l-plane ${cls}`, style: `--w:${w};--h:${hh}` }, fillIn(s('svg', { viewBox: `0 0 ${w * 100} ${hh * 100}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }), kids))
-  const G = (x: number, z: number): Pt => [(x + 12) * 100, (z + 7) * 100]
+  const G = (x: number, z: number): Pt => [(x + 8) * 100, (z + 5.5) * 100]
 
-  // the ground: 22 u across (x −12…10), 16 deep (z −7…9), gravel (the plane's own background) with moss in it; it runs
-  // on under the foot of the frame, so the house stands in a garden, not on an island.
+  // the ground: 16 u across (x −8…8), 14.5 deep (z −5.5…9), gravel (the plane's own background) with moss in it
   // Two stone paths: one from your feet to the veranda, one round the fence's end to a fork in the side garden, where it
   // splits: the main way to the gate, the other way off into the dark under the bamboo.
   const fork = G(2.5, -1.2)
@@ -94,8 +93,8 @@ export function labScene(ctx: SceneCtx) {
   // the shadow lies head-first along a path from the fork: its angle (svg degrees) for the main path and for the other
   const along = ([x, y]: Pt) => Math.atan2(x - fork[0], -(y - fork[1])) * (180 / Math.PI)
   const onMain = along(G(3.25, -3.3)), turn = along(G(5.7, -3.9)) - onMain
-  const ground = plane('t37l-ground', 22, 16,
-    () => s('g', { class: 't37l-mossbeds' }, ...([[1.4, -0.6, 1.3, 0.7], [4.2, -0.7, 1.6, 0.8], [2.0, -3.0, 1.4, 0.8], [5.2, -3.4, 1.5, 0.9], [-6.2, 1.6, 1.6, 0.8], [-5.2, -1.2, 1.2, 0.6], [3.6, 2.4, 1.4, 0.7], [-8.4, 4.4, 1.0, 0.45], [6.6, 4.0, 1.0, 0.45], [-3.6, 7.4, 0.7, 0.3], [2.2, 8.2, 0.6, 0.26]] as const).map(([x, z, a, b], i) => mossBed(...G(x, z), a * 100, b * 100, 3722 + i))),
+  const ground = plane('t37l-ground', 16, 14.5,
+    () => s('g', { class: 't37l-mossbeds' }, ...([[1.4, -0.6, 1.3, 0.7], [4.2, -0.7, 1.6, 0.8], [2.0, -3.0, 1.4, 0.8], [5.2, -3.4, 1.5, 0.9], [-6.2, 1.6, 1.6, 0.8], [-5.2, -1.2, 1.2, 0.6], [3.6, 2.4, 1.4, 0.7], [-6.6, 4.4, 1.0, 0.45], [6.6, 4.0, 1.0, 0.45], [-3.6, 7.4, 0.7, 0.3], [2.2, 8.2, 0.6, 0.26]] as const).map(([x, z, a, b], i) => mossBed(...G(x, z), a * 100, b * 100, 3722 + i))),
     // raked gravel lanes under the stones: the paths read as paths, the fork as a fork
     s('path', { class: 't37l-lane', d: stroke(frontLine, 95, 0.06, 0.1, 0.7) + stroke(mainLine, 92, 0.04, 0.12, 0.6) + stroke(sideLine, 84, 0.04, 0.4, 0.35) }),
     // the house's own shadow toward you (the moon is low behind it), and the fence's along its foot
@@ -297,8 +296,14 @@ export function labScene(ctx: SceneCtx) {
   const box = tag(boxF, 'box', K.exampleLabel, () => tell(3))
   // their names, flat on the picture over each one (the view is fixed, so placed once per layout); shown once the blind
   // has been down (audit 37-2)
-  const names = [...K.tools.map((t) => t.name), K.exampleLabel].map((t) => h('span', { class: 't37l-tag' }, t))
-  const tagLayer = h('div', { class: 't37l-tags', 'aria-hidden': 'true' }, ...names)
+  const en = document.documentElement.lang === 'en'
+  const ctxLabels = [
+    h('span', { class: 't37l-ctx t37l-ctx-in' }, en ? 'Test room' : 'Phòng thử nghiệm'),
+    h('span', { class: 't37l-ctx t37l-ctx-out' }, en ? 'Real world' : 'Ngoài thực tế'),
+  ]
+  const names = [...K.tools.map((t) => t.name), K.exampleLabel].map((t, i) =>
+    h('button', { class: 't37l-tag', type: 'button', 'aria-pressed': 'false', onClick: () => tell(i) }, t))
+  const tagLayer = h('div', { class: 't37l-tags' }, ...ctxLabels, ...names)
   ctx.art.classList.add('t37l-art')
   ctx.onCleanup(() => ctx.art.classList.remove('t37l-art'))
   const root = h('div', { class: `t37l${still ? ' still' : ''}${tallAtMount ? ' tall' : ''}` }, h('p', { class: 'visually-hidden' }, K.art), skyEl, view, tagLayer, note, status)
@@ -412,18 +417,28 @@ export function labScene(ctx: SceneCtx) {
     clearTimeout(nudge)
   })
 
-  // ── the three ways of testing (and the company's own story in the sealed box)
+  // ── the three ways of testing (and the company's own story in the sealed box), each with clear 3D visual action
   let shown = -1
   function tell(i: number) {
-    if (shown === i && !note.hidden) return void (note.hidden = true, (shown = -1))
+    if (shown === i && !note.hidden) {
+      note.hidden = true
+      shown = -1
+      delete root.dataset.focus
+      tools.forEach((b) => b.setAttribute('aria-pressed', 'false'))
+      box.setAttribute('aria-pressed', 'false')
+      names.forEach((n) => n.setAttribute('aria-pressed', 'false'))
+      return
+    }
     shown = i
+    root.dataset.focus = String(i)
     tools.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)))
     box.setAttribute('aria-pressed', String(i === 3))
+    names.forEach((n, j) => n.setAttribute('aria-pressed', String(j === i)))
     note.hidden = false
     note.dataset.k = String(i)
     if (insightBox && note.parentElement !== insightBox) insightBox.prepend(note)
-    // its name on the picture has done its job
-    names[i]?.classList.add('read')
+    names[i]?.classList.add('visited')
+    ctx.chime('soft')
     if (i < 3) note.replaceChildren(h('p', { class: 't37l-name' }, K.tools[i].name), h('p', { class: 't37l-what' }, K.tools[i].what))
     else note.replaceChildren(h('p', { class: 't37l-name' }, K.exampleLabel), ctx.fact(K.example, 'p', 't37l-what'))
     note.setAttribute('aria-live', 'polite')
@@ -464,9 +479,29 @@ export function labScene(ctx: SceneCtx) {
   function placeTags() {
     const a = root.getBoundingClientRect()
     const at = [...tools, box].map((b) => b.getBoundingClientRect())
-    const ws = names.map((n) => n.offsetWidth)
-    // centred over the thing, kept inside the frame
-    at.forEach((r, i) => (names[i].style.transform = `translate(${f1(clamp(r.left - a.left + r.width / 2 - ws[i] / 2, 6, a.width - ws[i] - 6))}px, ${f1(r.top - a.top - 6)}px) translate(0, -100%)`))
+    const ws = names.map((n) => n.offsetWidth || 110)
+    const hs = names.map((n) => n.offsetHeight || 26)
+    // spread labels cleanly around each object with pairwise collision avoidance so zero pills ever overlap
+    const offsets: [number, number][] = [
+      [0, -14], // 0: papers inside shoji (above window)
+      [-26, 8], // 1: red sleeve (slightly left of figure)
+      [12, -12], // 2: gate lantern keeper (above lantern)
+      [18, 22], // 3: sealed box on veranda (below veranda rim, clear of red sleeve & papers)
+    ]
+    const placed: { x: number; y: number; w: number; h: number }[] = []
+    at.forEach((r, i) => {
+      const [ox, oy] = offsets[i] ?? [0, -8]
+      let x = clamp(r.left - a.left + r.width / 2 - ws[i] / 2 + ox, 8, Math.max(8, a.width - ws[i] - 8))
+      let y = clamp(r.top - a.top - hs[i] + oy, 8, Math.max(8, a.height - hs[i] - 12))
+      // nudge vertically clear of any already-placed pill
+      for (let pass = 0; pass < 4; pass++) {
+        const hit = placed.find((p) => x < p.x + p.w + 8 && x + ws[i] + 8 > p.x && y < p.y + p.h + 6 && y + hs[i] + 6 > p.y)
+        if (!hit) break
+        y = clamp(hit.y + hit.h + 8, 8, Math.max(8, a.height - hs[i] - 12))
+      }
+      placed.push({ x, y, w: ws[i], h: hs[i] })
+      names[i].style.transform = `translate(${f1(x)}px, ${f1(y)}px)`
+    })
   }
 }
 

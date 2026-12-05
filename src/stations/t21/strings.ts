@@ -48,14 +48,15 @@ function boughArt(): SVGGElement {
   let needles = '', pads = ''
   const tips: Pt[] = [limb[4], limb[10], limb[16], limb[22], limb[27], twig[8], twig2[8]]
   tips.forEach(([px, py], k) => {
-    const w = 70 + r() * 34
-    pads += blob(px, py - 10, w * 0.58, w * 0.22, 2104 + k, 0.24, 16)
+    const w = 72 + r() * 32
+    // Sculpted layered woodblock pine cloud pads (crisp kuromatsu crown without spiky stray needles)
+    pads += `M${(px - w * 0.62).toFixed(1)} ${(py + 4).toFixed(1)}C${(px - w * 0.52).toFixed(1)} ${(py - w * 0.24).toFixed(1)} ${(px - w * 0.16).toFixed(1)} ${(py - w * 0.34).toFixed(1)} ${px.toFixed(1)} ${(py - w * 0.22).toFixed(1)}C${(px + w * 0.18).toFixed(1)} ${(py - w * 0.36).toFixed(1)} ${(px + w * 0.54).toFixed(1)} ${(py - w * 0.22).toFixed(1)} ${(px + w * 0.62).toFixed(1)} ${(py + 4).toFixed(1)}Q${px.toFixed(1)} ${(py + w * 0.14).toFixed(1)} ${(px - w * 0.62).toFixed(1)} ${(py + 4).toFixed(1)}Z`
     for (let f = 0; f < 3; f++) {
-      const ox = px + (f - 1) * w * 0.34 + (r() - 0.5) * 4, oy = py - 3
-      for (let j = 0; j < 17; j++) {
-        const a = Math.PI * (1.06 + (j / 16) * 0.88) + (r() - 0.5) * 0.08
-        const l = w * (0.3 + r() * 0.1)
-        needles += stroke([[ox, oy], [ox + Math.cos(a) * l, oy + Math.sin(a) * l * 0.6]], 1.2 + r() * 0.6, 0.05, 0.6, 0.15)
+      const ox = px + (f - 1) * w * 0.28 + (r() - 0.5) * 3, oy = py - 2
+      for (let j = 0; j < 9; j++) {
+        const a = Math.PI * (1.16 + (j / 8) * 0.68)
+        const l = w * (0.19 + (k % 2) * 0.03)
+        needles += stroke([[ox, oy], [ox + Math.cos(a) * l, oy + Math.sin(a) * l * 0.55]], 1.15, 0.1, 0.6, 0.15)
       }
     }
   })
@@ -65,13 +66,17 @@ function boughArt(): SVGGElement {
     const w = 40 * (1 - i / 30)
     bark += stroke([[bx - w * 0.5, by - w * 0.08], [bx, by + w * 0.06], [bx + w * 0.4, by - w * 0.02]], 2 + r() * 2, 0.2, 0.3, 0.2)
   }
-  // the controller: a conical hat, the face in its shadow, a robe sitting on the bough, legs over the edge, both hands on
-  // a wooden control bar with a crosspiece (marionette style)
-  const hat = 'M95 36L124 11L153 34Q125 41 95 36Z'
-  const body = 'M112 41L136 41Q144 52 146 64L104 64Q106 52 112 41Z' + blob(124, 39, 7, 5.6, 7, 0.1, 10)
-  const limbs = stroke(curve([113, 63], [106, 74], [111, 94], 6), 7, 0.1, 0.25, 0.5) + stroke(curve([135, 63], [143, 76], [138, 95], 6), 7, 0.1, 0.25, 0.5) +
-    stroke(curve([114, 45], [106, 62], [113, 79], 6), 5.4, 0.1, 0.2, 0.5) + stroke(curve([134, 45], [147, 62], [143, 78], 6), 5.4, 0.1, 0.2, 0.5) +
-    blob(113, 80, 3.4, 3, 3, 0.1, 8) + blob(143, 79, 3.4, 3, 4, 0.1, 8)
+  // Sumi-e puppet-master (ningyō-tsukai) perched calmly on the pine limb: graceful concave woven sedge hat (sugegasa),
+  // layered haori cloak & draping sleeves, folded legs tucked over the bough, hands guiding an ornate marionette cross-bar.
+  const hat = 'M88 37Q109 27 124 11Q139 27 160 37Q142 42 124 41.5Q106 42 88 37Z'
+  const hatKnot = blob(124, 11.5, 4.2, 2.4, 2111, 0.1, 8)
+  const robe = 'M111 40Q124 38 137 40Q148 48 153 64Q144 70 135 68L137 86Q134 90 128 86L127 69L121 69L119 87Q113 91 110 86L112 68Q102 69 96 63Q101 48 111 40Z' + blob(124, 39, 6.8, 5.4, 7, 0.08, 10)
+  const sleeves =
+    'M110 44Q98 54 102 69Q108 75 115 76L117 62Z' +
+    'M138 44Q151 54 148 69Q143 75 137 76L134 62Z' +
+    stroke(curve([111, 63], [110, 72], [113, 80], 6), 5.2, 0.15, 0.25, 0.5) +
+    stroke(curve([138, 63], [142, 72], [143, 79], 6), 5.2, 0.15, 0.25, 0.5) +
+    blob(113, 80, 3.5, 3, 3, 0.1, 8) + blob(143, 79, 3.5, 3, 4, 0.1, 8)
   return s('g', null,
     s('path', { class: 'p2p-pad', d: pads }),
     s('path', { class: 'p2p-trunk', d: stroke(limb, 46, 0.0, 0.75, 0.12) + stroke(twig, 9, 0.05, 0.6, 0.2) + stroke(twig2, 12, 0.05, 0.6, 0.2) }),
@@ -79,15 +84,19 @@ function boughArt(): SVGGElement {
     s('path', { class: 't21-bark', d: bark }),
     s('path', { class: 't21-litedge', d: stroke(off(limb.slice(0, 24), -16), 4, 0.05, 0.5, 0.2) }),
     s('path', { class: 'p2p-needle', d: needles }),
-    s('path', { class: 't21-sit', d: body + limbs }),
-    s('path', { class: 't21-sit', d: hat }),
-    s('path', { class: 't21-hatlit', d: stroke([[125, 12.5], [140, 23], [152, 33]], 2.2, 0.1, 0.3, 0.3) }),
-    s('path', { class: 't21-cord', d: stroke([[103, 82], [101.5, 88]], 0.9, 0, 0, 1) }),
-    s('ellipse', { class: 't21-lamp', cx: 101, cy: 93, rx: 4.2, ry: 5.4 }),
-    s('path', { class: 't21-wood2', d: 'M103 80.6L158 80.1L158.4 85L103.4 85.6Z' }),
-    s('path', { class: 't21-wood', d: 'M101.5 78.2L156.5 77.6L158 80.1L103 80.6Z' }),
-    s('path', { class: 't21-wood2', d: 'M127.5 73.5L131.5 73.4L132.6 89L128.6 89.1Z' }),
-    s('path', { class: 't21-wood', d: 'M127.7 72L131.2 71.9L131.5 73.4L127.5 73.5Z' }))
+    s('path', { class: 't21-sit', d: robe + sleeves }),
+    s('path', { class: 't21-sit', d: hat + hatKnot }),
+    // moonlit curved highlight on the sedge hat slope & haori shoulder
+    s('path', { class: 't21-hatlit', d: stroke(curve([125, 12.5], [141, 25], [158, 36.2], 10), 2.2, 0.1, 0.3, 0.25) + stroke(curve([135, 42], [145, 51], [149, 64], 8), 1.6, 0.2, 0.4, 0.2) }),
+    // ribbed hanging chōchin lantern beside the control bar
+    s('path', { class: 't21-cord', d: stroke([[102.5, 81], [101, 87.5]], 0.95, 0, 0, 1) }),
+    s('ellipse', { class: 't21-lamp', cx: 101, cy: 93.5, rx: 4.8, ry: 6 }),
+    s('path', { class: 't21-sit', d: 'M98.2 87.3h5.6v1.4h-5.6ZM98.2 98.8h5.6v1.4h-5.6Z' }),
+    // carved wooden marionette cross-bar with tapered tips
+    s('path', { class: 't21-wood2', d: 'M101 80.8L160 80.1L159 85.2L102 85.8Z' }),
+    s('path', { class: 't21-wood', d: 'M100 78.2L159 77.6L160 80.1L101 80.8Z' }),
+    s('path', { class: 't21-wood2', d: 'M127.5 73.2L131.5 73.1L132.6 89.2L128.6 89.3Z' }),
+    s('path', { class: 't21-wood', d: 'M127.7 71.8L131.2 71.7L131.5 73.2L127.5 73.3Z' }))
 }
 const BAR_ART: Pt = [130, 81] // the bar's centre in the bough art
 const LAMP_ART: Pt = [101, 93]

@@ -17,7 +17,7 @@ function glyph(i: number) {
     'M9 1.5C6.5 6 4 8.5 4 11.5a5 5 0 0 0 10 0C14 8.5 11.5 6 9 1.5Z',
     'M4.5 14.5h9.5a3.4 3.4 0 0 0 .3-6.8 4.6 4.6 0 0 0-8.8-.9A3.9 3.9 0 0 0 4.5 14.5Z',
   ][i]
-  return s('svg', { class: 't18d-glyph', viewBox: '0 0 18 18', 'aria-hidden': 'true' }, s('path', { d, filter: 'url(#ink-rough)' }))
+  return s('svg', { class: 't18d-glyph', viewBox: '0 0 18 18', 'aria-hidden': 'true' }, s('path', { d }))
 }
 
 /** The three measures at stop i (value + a plain-language note). */

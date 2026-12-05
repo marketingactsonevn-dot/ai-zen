@@ -361,7 +361,7 @@ export function steleScene(ctx: SceneCtx) {
       s('path', { class: 't19s-tread', d: tread2 }),
       s('path', { class: 't19s-riser', d: step1, fill: 'url(#t19s-plg)' }),
       s('path', { class: 't19s-tread', d: tread1 }),
-      s('path', { class: 't19s-plinth-ink', d: stroke([[pa, plinthY + 0.5], [pb, plinthY + 0.5]], 1.6, 0.04, 0.04, 0.5) + stroke([[pa - 16, plinthY + p1 + 0.5], [pb + 16, plinthY + p1 + 0.5]], 1.6, 0.04, 0.04, 0.5), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't19s-plinth-ink', d: stroke([[pa, plinthY + 0.5], [pb, plinthY + 0.5]], 1.6, 0.04, 0.04, 0.5) + stroke([[pa - 16, plinthY + p1 + 0.5], [pb + 16, plinthY + p1 + 0.5]], 1.6, 0.04, 0.04, 0.5) }),
       s('rect', { class: 't19s-slab-sh', x: f1(fx + 4), y: f1(plinthY - 3), width: f1(fw + thick), height: 6, rx: 3 }),
       s('path', { class: 't19s-flank', d: sideD, fill: 'url(#t19s-side)' }),
       s('path', { class: 't19s-head', d: headD }),
@@ -380,9 +380,9 @@ export function steleScene(ctx: SceneCtx) {
       s('path', { class: 't19s-cap-lit', d: capLit }),
       s('path', { class: 't19s-course', d: courses }),
       s('path', { class: 't19s-tile-end', d: ends }),
-      s('path', { class: 't19s-eave', d: stroke(eave, 3, 0.04, 0.04, 0.5), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't19s-eave', d: stroke(eave, 3, 0.04, 0.04, 0.5) }),
       s('path', { class: 't19s-hip', d: hipD }),
-      s('path', { class: 't19s-ridge', d: ridgeD, filter: 'url(#ink-rough)' }))
+      s('path', { class: 't19s-ridge', d: ridgeD }))
     void r
   }
 

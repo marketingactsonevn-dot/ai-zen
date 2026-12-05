@@ -67,7 +67,8 @@ export function mountBowl(ctx: SceneCtx, c: BowlCopy) {
     return b
   })
   const sendBtn = h('button', { class: 't4-send', type: 'button' }, c.send)
-  const bar = h('div', { class: 't4-bar' }, seg, sendBtn)
+  const bar = h('div', { class: 't4-bar' }, seg)
+  const action = h('div', { class: 't4-action' }, sendBtn)
   const who = h('span', { class: 't4-who' })
   const msgHost = h('div', { class: 't4-msg-sent' })
   const msg = h('div', { class: 't4-msg' }, who, msgHost)
@@ -78,7 +79,7 @@ export function mountBowl(ctx: SceneCtx, c: BowlCopy) {
   const million = h('div', { class: 't4-million' }, ctx.fact(c.pages, 'p', 't4-pages'), ctx.fact(c.windowFact, 'p', 't4-wfact'))
   million.hidden = true
   const live = h('p', { class: 'visually-hidden', 'aria-live': 'polite' })
-  pit.root.append(desc, bar, msg, meter, outLabel, million, live)
+  pit.root.append(desc, bar, msg, meter, outLabel, million, action, live)
   pit.layer.setAttribute('aria-hidden', 'true')
 
   let mode: Mode = 's'
@@ -109,7 +110,9 @@ export function mountBowl(ctx: SceneCtx, c: BowlCopy) {
   const fitView = (m: Mode) => {
     const d = dims(m)
     const sw = (pit.W * 0.96) / (2 * (d.rx + T) + 2 * d.side)
-    const groundY = Heff - (short ? 14 : Math.max(16, Heff * (port ? 0.12 : 0.07)))
+    // Leave clean room beneath the bowl for the meter + centered "Nhắn tiếp" action button
+    const bottomPad = short ? 18 : Math.max(82, Heff * (port ? 0.16 : 0.145))
+    const groundY = Heff - bottomPad
     const sh = (groundY - topZone() - 26) / (d.ground + 34)
     const sc = clamp(Math.min(sw, sh), 0.03, 1.65)
     return { s: sc, ox: pit.W / 2 + (port ? 0 : d.side * sc * 0.5), oy: groundY - d.ground * sc }
@@ -141,8 +144,8 @@ export function mountBowl(ctx: SceneCtx, c: BowlCopy) {
     pit.root.classList.toggle('is-short', short)
     const fs = short ? 16 : clamp(Math.min(pit.W * (port ? 0.06 : 0.03), Heff * 0.065), 17, 34)
     msg.style.setProperty('--fs', `${fs}px`)
-    if (short) Object.assign(msg.style, { top: '0px', height: `${bar.offsetHeight}px`, left: `${seg.offsetWidth + 10}px`, right: `${sendBtn.offsetWidth + 10}px` })
-    else Object.assign(msg.style, { top: `${bar.offsetHeight + 14}px`, height: '', left: '', right: '' })
+    if (short) Object.assign(msg.style, { top: '0px', height: `${bar.offsetHeight}px`, left: `${seg.offsetWidth + 10}px`, right: `${sendBtn.offsetWidth + 14}px` })
+    else Object.assign(msg.style, { top: `${bar.offsetHeight + 12}px`, height: '', left: '', right: '' })
     if (was !== `${port}${short}` && entries.length) {
       build()
       pit.setView(fitView(mode))
@@ -155,22 +158,44 @@ export function mountBowl(ctx: SceneCtx, c: BowlCopy) {
     pit.wake(60)
   }
 
+  let cachedPad = ''
+  let cachedW = -1
+  let cachedMsgHidden = true
+  let cachedMsgBottom = 0
+  let cachedMillionH = 0
   const placeLabels = () => {
-    msg.style.paddingLeft = short ? '' : `${Math.max(0, 2 * (pit.view.ox - pit.W / 2))}px`
+    const pad = short ? '' : `${Math.round(Math.max(0, 2 * (pit.view.ox - pit.W / 2)))}px`
     const [, gy] = pit.toScreen(0, geo.ground)
+    const [lx] = pit.toScreen(-(geo.rx + T), 0)
+    if (pad !== cachedPad) {
+      msg.style.paddingLeft = pad
+      cachedPad = pad
+      cachedW = -1
+    }
+    const msgHidden = Boolean(msg.hidden)
+    if (mode === 'm' && (cachedW !== pit.W || cachedMsgHidden !== msgHidden)) {
+      cachedW = pit.W
+      cachedMsgHidden = msgHidden
+      cachedMsgBottom = msg.offsetTop + (msgHidden ? 0 : msg.offsetHeight)
+      cachedMillionH = million.offsetHeight
+    }
     meter.style.top = short ? `${gy - 22}px` : `${gy + 6}px`
     meter.classList.toggle('is-side', short)
+    action.classList.toggle('is-short', short)
+    if (!short) {
+      const meterBottom = gy + 6 + (meter.offsetHeight || 20)
+      action.style.top = `${Math.min(Heff - 50, meterBottom + (port ? 18 : 10))}px`
+    } else {
+      action.style.top = '0px'
+    }
     if (mode === 'm') {
       const [, rimTop] = pit.toScreen(0, -geo.rx * 0.1 - 20)
-      // TODO(perf): layout read per frame while setMode's zoom tween runs; msg rewraps as paddingLeft changes, so caching could move the label
-      const msgBottom = msg.offsetTop + (msg.hidden ? 0 : msg.offsetHeight)
-      million.style.top = `${Math.max(msgBottom + 8, (msgBottom + rimTop) / 2 - million.offsetHeight / 2)}px`
+      million.style.top = `${Math.max(cachedMsgBottom + 8, (cachedMsgBottom + rimTop) / 2 - cachedMillionH / 2)}px`
     }
-    const [lx] = pit.toScreen(-(geo.rx + T), 0)
     outLabel.classList.toggle('is-port', port)
     outLabel.style.left = port ? '50%' : ''
     outLabel.style.right = port ? '' : `${pit.W - lx + 14}px`
-    outLabel.style.top = `${short ? gy - 60 * pit.view.s - 26 : gy + (port ? 26 : 8)}px`
+    outLabel.style.top = `${short ? gy - 60 * pit.view.s - 26 : port ? gy - 26 : gy + 8}px`
   }
 
   const meterText = () => {
@@ -194,8 +219,8 @@ export function mountBowl(ctx: SceneCtx, c: BowlCopy) {
     if (p !== tonesPal) {
       tonesPal = p
       tonesV = p.dark
-        ? { body: mix(p.stone2, p.stone, 0.3), lip: mix(p.stone, p.ink3, 0.2), deep: mix(p.paper, p.stone3, 0.5) }
-        : { body: p.ink2, lip: p.ink2, deep: p.ink }
+        ? { body: [42, 74, 86, 1] as [number, number, number, number], lip: [112, 148, 154, 1] as [number, number, number, number], deep: [16, 32, 46, 1] as [number, number, number, number] }
+        : { body: [54, 84, 78, 1] as [number, number, number, number], lip: [96, 126, 116, 1] as [number, number, number, number], deep: [28, 44, 42, 1] as [number, number, number, number] }
     }
     return tonesV
   }
@@ -211,15 +236,21 @@ export function mountBowl(ctx: SceneCtx, c: BowlCopy) {
   // scratch lists the per-frame hooks refill (no new arrays every frame)
   const outs: Stone[] = []
   const inBowl: Stone[] = []
+  const ringBuf: { x: number; y: number; rx: number }[] = []
   pit.paintFn = (g) => {
     const pal = pit.pal
     const sc = pit.view.s
     const [, gy] = pit.toScreen(0, geo.ground)
     outs.length = 0
     for (const e of entries) if (e.out && e.st) outs.push(e.st)
-    // TODO(perf): ringsOn + this map allocate a few small arrays per frame (only while the pit loop runs)
-    const rings = pit.ringsOn(geo.ground, outs, 14).map((r) => ({ x: pit.view.ox + r.x * sc, y: gy, rx: r.rx * sc }))
-    pit.bed(0, { x0: pit.W * 0.01, x1: pit.W * 0.99, y: gy, back: Math.min(Heff * 0.14, 70), front: Math.max(10, pit.H - gy - 2), rows: ctx.quality === 'low' ? 7 : 11, seed: 9 }, rings)
+    const rawRings = pit.ringsOn(geo.ground, outs, 14)
+    ringBuf.length = rawRings.length
+    for (let i = 0; i < rawRings.length; i++) {
+      const r = rawRings[i]
+      if (ringBuf[i]) (ringBuf[i].x = pit.view.ox + r.x * sc), (ringBuf[i].y = gy), (ringBuf[i].rx = r.rx * sc)
+      else ringBuf[i] = { x: pit.view.ox + r.x * sc, y: gy, rx: r.rx * sc }
+    }
+    pit.bed(0, { x0: pit.W * 0.01, x1: pit.W * 0.99, y: gy, back: Math.min(Heff * 0.14, 70), front: Math.max(10, pit.H - gy - 2), rows: ctx.quality === 'low' ? 7 : 11, seed: 9 }, ringBuf)
     pit.worldTx(g)
     const { rx, ry, ground, t, rr, ro } = look(sc)
     // contact shadow

@@ -1,5 +1,6 @@
 import './pens.css'
 import { fill, h, s } from '../../core/dom'
+import { createLoop } from '../../core/loop'
 import { onPrefs } from '../../core/prefs'
 import { clamp, onDigit, onSize, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
 import { paperLantern } from '../../ui/part2/paint'
@@ -97,13 +98,13 @@ export function pensScene(ctx: SceneCtx) {
   let done = false
 
   // ── the frame on its easel: a view (WebGL inside), the paper sheet over it, the brush that sweeps between pens
-  const view = h('div', { class: 't36p-view' })
+  const view = h('div', { class: 't36p-view', tabindex: 0, role: 'group', 'aria-label': K.frameAria })
   const cv = h('canvas', { class: 't36p-cv', 'aria-hidden': 'true' })
   const g = cv.getContext('2d')!
   const svgSlot = h('div', { class: 't36p-svgslot', 'aria-hidden': 'true' })
   const sheet = h('div', { class: 't36p-sheet' }, cv, svgSlot)
   const sweep = s('svg', { class: 't36p-sweep', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
-    s('path', { d: brushBand(), filter: 'url(#ink-rough)' }))
+    s('path', { d: brushBand() }))
   const frame = h('div', { class: 't36p-frame is-flat' }, view, h('i', { class: 't36p-ledge', 'aria-hidden': 'true' }))
   // ── the pot and its pens; the slip of paper the chosen pen carries
   const pens = K.pens.map((p, i) => h('button', {
@@ -143,7 +144,7 @@ export function pensScene(ctx: SceneCtx) {
   let noGL = false
   const holder: { pond?: Pond } = {}
   const TOP = { yaw: 0.22, pitch: 1.28 }
-  // made once the frame has its size (the first layout): a stage born in a 0 × 0 box never drew under reduced motion
+  // Only a depth pen needs the WebGL basin. Keep the paper visible while its shaders load.
   const startStage = () => inkStage(ctx, view, {
     label: K.frameAria, hint: K.frameHint, idle: 6, dpr: [2, 1.25], fov: 36,
     view: { ...TOP, yawRange: [-1.5, 1.5], pitchRange: [0.38, 1.34], fit: [2.15, 2.15], target: [0, 0.1, 0], shift: 0, zoomRange: [0.72, 2.8] },
@@ -163,9 +164,13 @@ export function pensScene(ctx: SceneCtx) {
     })
   }).ready.then((k) => {
     kit = k
-    if (!k) return
-    spreadFirstDraw(k)
-    holder.pond?.theme()
+    if (!view.isConnected) return
+    if (k) {
+      flatLoop.stop()
+      if (holder.pond) Object.assign(holder.pond.swim, flatSwim)
+      spreadFirstDraw(k)
+      holder.pond?.theme()
+    }
     // a 3D pen chosen while the garden was still being built: take the camera there now
     if (cur >= 0 && !FLAT.includes(K.pens[cur].id as Id)) setPen(cur)
   })
@@ -179,6 +184,21 @@ export function pensScene(ctx: SceneCtx) {
   let baked: Flat | '' = ''
   const flatOf = (): Flat => (cur < 0 ? 'none' : FLAT.includes(K.pens[cur].id as Id) ? (K.pens[cur].id as Flat) : 'none')
   const isFlat = () => cur < 0 || FLAT.includes(K.pens[cur].id as Id) || noGL
+  const flatSwim = { a: 2.4, ph: 0 }
+  let swimUntil = 0
+  const flatLoop = createLoop(sheet, (_t, dt) => {
+    if (kit || !isFlat() || performance.now() >= swimUntil) return false
+    flatSwim.a += dt * .32
+    flatSwim.ph += dt * 5.2
+    drawSheet()
+  })
+  ctx.onCleanup(() => flatLoop.dispose())
+  const wakePaper = () => {
+    if (kit || low || flatOf() === 'none') return
+    swimUntil = performance.now() + 6000
+    flatLoop.start()
+  }
+  sheet.addEventListener('pointerdown', wakePaper)
   function drawSheet() {
     const kind = flatOf()
     if (!VW) return
@@ -191,7 +211,7 @@ export function pensScene(ctx: SceneCtx) {
     if (kind === 'none') return
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
     const pd = holder.pond
-    const a = pd ? pd.swim.a : 2.4, ph = pd ? pd.swim.ph : 0
+    const { a, ph } = pd?.swim ?? flatSwim
     const R = swimR(a) * geo.R
     const x = geo.cx + Math.cos(a) * R, y = geo.cy + Math.sin(a) * R
     const hit = clamp(1 - Math.hypot(x - geo.cx - SHARD[0] * geo.R, y - geo.cy - SHARD[1] * geo.R) / (geo.R * 0.32), 0, 1)
@@ -314,12 +334,7 @@ export function pensScene(ctx: SceneCtx) {
     cv.height = Math.round(VH * dpr)
     baked = ''
     if (isFlat()) drawSheet()
-    if (!staged) {
-      staged = true
-      startStage()
-      // the sheet and the brush stay over the WebGL view
-      view.append(sheet, sweep)
-    }
+    if (cur >= 0 && !isFlat() && !staged) setPen(cur)
   }))
   ctx.onCleanup(onPrefs(() => {
     const was = P
@@ -336,7 +351,8 @@ export function pensScene(ctx: SceneCtx) {
   let swapT = 0
   ctx.onCleanup(() => clearTimeout(swapT))
   function choose(i: number) {
-    if (i === cur) return
+    if (i === picked) return
+    clearTimeout(swapT)
     const p = K.pens[i]
     seen.add(i)
     picked = i
@@ -370,7 +386,7 @@ export function pensScene(ctx: SceneCtx) {
   let picked = -1 // the pen just chosen (cur follows it once the brush has swept)
   const deepPen = () => picked >= 0 && !FLAT.includes(K.pens[picked].id as Id)
   function feel() {
-    if (picked < 0) return
+    if (picked < 0 || picked !== cur || (!isFlat() && !kit)) return
     const k = deepPen() ? 1 : 0
     if (felt[k]) return
     felt[k] = true
@@ -396,14 +412,24 @@ export function pensScene(ctx: SceneCtx) {
     cur = i
     const id = K.pens[i].id as Id
     const flat = FLAT.includes(id)
-    frame.classList.toggle('is-flat', flat || noGL)
-    frame.classList.toggle('is-3d', !flat && !noGL)
+    if (!flat && !staged && VW > 0 && VH > 0) {
+      staged = true
+      void startStage()
+      view.append(sheet, sweep)
+    }
+    const showDepth = !flat && !!kit
+    frame.classList.toggle('is-flat', !showDepth)
+    frame.classList.toggle('is-3d', showDepth)
+    view.tabIndex = showDepth ? -1 : 0
+    const stageEl = view.querySelector<HTMLElement>('.p2s3')
+    if (stageEl) stageEl.inert = !showDepth
     frame.classList.toggle('is-device', id === 'engine')
     sheet.style.transform = ''
     svgSlot.replaceChildren(!flat && noGL ? paintedDepth(id as 'three' | 'engine') : '')
     cv.hidden = !flat && noGL
     if (flat || noGL) {
       drawSheet()
+      wakePaper()
       // the camera waits straight above, so the next 3D pen starts from the same picture
       kit?.fly([0, 0.1, 0], TOP.yaw, TOP.pitch, 0.05)
       kit?.dolly((zoomNow = 1))
@@ -456,7 +482,7 @@ export function pensScene(ctx: SceneCtx) {
 /**
  * The first draw meets every program at once, and each first use reads its link status and uniforms back from the GPU
  * (three's onFirstUse): one long task on a slow phone. The programs are compiled (compileAsync) before that draw, so the
- * draw is spread instead (as t28's gardeners): a third of the garden, then a third more each frame, under the fade-in.
+ * draw is spread instead: a third of the garden, then a third more each frame, under the fade-in.
  */
 function spreadFirstDraw(k: InkKit) {
   const st = k.stage

@@ -97,11 +97,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  /* the raked sand dissolves into the page instead of ending at the canvas edge */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 6%, #000 88%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 6%, #000 88%, transparent);
-  mask-composite: intersect;
 }
 .t08b-over {
   position: absolute;
@@ -1016,6 +1011,11 @@
 @media (max-width: 560px) {
   .t08s-months span:nth-child(even) {
     visibility: hidden;
+  }
+  .t08s-date {
+    transform: translateY(-5px);
+    padding: 2px 7px;
+    font-size: 0.7rem;
   }
 }
 

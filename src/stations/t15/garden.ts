@@ -54,7 +54,7 @@ export function lantern(x: number, y: number, LH: number, ids: Ids, r: () => num
   const g = s('g', { class: 't15-lantern' })
   const sideFill = `url(#${ids.side})`
   g.append(s('path', { class: 'sh', 'fill-opacity': 0.16, d: ell(x + 9 * u, y + 0.8 * u, 34 * u, 4 * u), filter: 'url(#ink-wash)' }))
-  const body = s('g', { filter: 'url(#ink-rough)' })
+  const body = s('g')
   const block = (pts: Pt[], edge = 1) => {
     const P = T(pts)
     body.append(s('path', { d: poly(P), fill: sideFill }))
@@ -87,7 +87,7 @@ export function lantern(x: number, y: number, LH: number, ids: Ids, r: () => num
   // dry-brush grain down the pillar, moss on the roof and the foot
   const dry = s('g', { filter: 'url(#ink-dry)', class: 'sh', 'fill-opacity': 0.35 })
   for (const k of [0, 1]) dry.append(s('path', { d: brush(T([[1 + k * 1.6, -12], [1.5 + k * 1.2, -24], [1 + k, -42]]), 2.2 * u, { a: 0.2, b: 0.4 }).d }))
-  const moss = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+  const moss = s('g', { class: 'm' })
   for (let k = 0; k < 16; k++) {
     const onRoof = k < 9
     const t = r()
@@ -116,10 +116,10 @@ export function flatStone(x: number, y: number, rx: number, ry: number, ids: Ids
   const under = lower.map(([a, b]) => [a, b + drop(a)] as Pt)
   const flank = `M${lower.map(([a, b]) => `${f1(a)} ${f1(b)}`).join('L')}L${under.slice().reverse().map(([a, b]) => `${f1(a)} ${f1(b)}`).join('L')}Z`
   g.append(
-    s('path', { class: 'sh', 'fill-opacity': 0.15, d: ell(x + rx * 0.12, y + ry * 0.9, rx * 1.14, ry * 0.9), filter: 'url(#ink-wash)' }),
-    s('path', { class: 'st-f', d: flank, filter: 'url(#ink-rough)' }),
-    s('path', { d: top, fill: `url(#${ids.stone})`, filter: 'url(#ink-rough)' }),
-    s('path', { class: 'sh', d: brush(under.slice(1), Math.max(1.4, rx * 0.07), { a: 0.12, b: 0.45 }).d, filter: 'url(#ink-rough)' }),
+    s('path', { class: 'sh', 'fill-opacity': 0.18, d: ell(x + rx * 0.12, y + ry * 0.9, rx * 1.14, ry * 0.9), filter: 'url(#ink-wash)' }),
+    s('path', { class: 'st-f', d: flank }),
+    s('path', { d: top, fill: `url(#${ids.stone})` }),
+    s('path', { class: 'sh', d: brush(under.slice(1), Math.max(1.4, rx * 0.06), { a: 0.12, b: 0.45 }).d }),
     s('path', { class: 'k', 'fill-opacity': 0.5, d: brush(lower.slice(4, 13), Math.max(0.8, rx * 0.024), { a: 0.3, b: 0.3 }).d }),
     s('path', { class: 'rim', d: brush(pts.slice(14, 22), Math.max(1, rx * 0.05), { a: 0.25, b: 0.4 }).d }))
   return g

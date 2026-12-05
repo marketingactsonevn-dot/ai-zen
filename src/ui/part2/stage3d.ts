@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { createStage, type Stage } from '../../core/three-stage'
+import { createStage, holdStagePool, type Stage } from '../../core/three-stage'
 import { createLoop } from '../../core/loop'
 import { sliced } from '../../core/chunk'
 import { onPrefs } from '../../core/prefs'
@@ -731,6 +731,7 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
   const idleMs = (opts.idle ?? 10) * 1000
   let aliveUntil = 0
 
+  const dropPoolHold = holdStagePool()
   const el = h('div', { class: 'p2s3', tabindex: '0', role: 'group', 'aria-label': opts.label })
   if (opts.hint) el.setAttribute('aria-description', opts.hint)
   const tags = h('div', { class: 'p2s3-labels' })
@@ -1555,8 +1556,9 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
       })
     }
     yield
-    // the stage on its own slice (a WebGL context costs ~20–35 ms on a slow phone)
-    stage = createStage(el, { fov: opts.fov ?? 38, animate: false, dpr: opts.dpr })
+    // the stage on its own slice (a WebGL context costs ~20–35 ms on a slow phone; cap Part 2 ink DPR at 1.5)
+    stage = createStage(el, { fov: opts.fov ?? 38, animate: false, dpr: opts.dpr ?? [1.5, 1.1] })
+    dropPoolHold()
     if (!stage) {
       el.removeAttribute('tabindex')
       el.removeAttribute('role')
@@ -1605,6 +1607,7 @@ export function inkStage(ctx: SceneCtx, host: HTMLElement, opts: InkOpts, build:
   const dispose = () => {
     if (disposed) return
     disposed = true
+    dropPoolHold()
     cancelAnimationFrame(raf)
     job?.cancel()
     offPrefs()

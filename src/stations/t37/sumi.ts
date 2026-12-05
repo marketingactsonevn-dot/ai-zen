@@ -10,7 +10,6 @@ import { blob, curve, p2Defs, rng, stroke, type Pt } from '../../ui/part2/ink'
  */
 
 export const f1 = (n: number) => (Math.round(n * 10) / 10).toString()
-const P = (p: Pt) => `${f1(p[0])} ${f1(p[1])}`
 
 /** Gradients of this garden (dawn, lamp and ember glows, bamboo), once per page in the p2 defs. */
 export function g13Defs() {
@@ -170,6 +169,3 @@ export function mossBed(x: number, y: number, rx: number, ry: number, seed: numb
     s('path', { class: 'p2p-wash g13-moss g13-moss-b', d: blob(x - rx * 0.1, y + ry * 0.1, rx * 0.55, ry * 0.6, seed + 1, 0.3), filter: 'url(#ink-wash)' }),
     s('path', { class: 'g13-moss-dot', d: dots }))
 }
-
-/** A plain d for a polyline (for clip paths and thin cords). */
-export const polyD = (pts: Pt[]) => `M${pts.map(P).join('L')}`

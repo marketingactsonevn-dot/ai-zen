@@ -89,7 +89,7 @@ function rock(x: number, y: number, rx: number, ry: number, seed: number) {
     s('path', { class: 'rock-b', d: body }),
     s('path', { class: 'rock-hi', d: blob(x - rx * 0.25, y - ry * 0.35, rx * 0.5, ry * 0.3, seed + 2, 0.2, 12) }),
     s('path', { class: 'rock-lo', d: stroke([[x - rx * 0.8, y + ry * 0.25], [x, y + ry * 0.85], [x + rx * 0.85, y + ry * 0.1]], ry * 0.5, { head: 0.2, tail: 0.6, min: 0.2 }) }),
-    s('path', { class: 'rock-rim', d: body, filter: 'url(#ink-rough)' }))
+    s('path', { class: 'rock-rim', d: body }))
 }
 
 /** A standing stone (one member of the team): upright, tapered, in ink. */
@@ -102,7 +102,7 @@ function standing(x: number, base: number, hgt: number, w: number, seed: number)
     s('path', { class: 'under', d: blob(x + 3, base + 1, w * 0.9, 2.6, seed, 0.1), filter: 'url(#ink-wash)' }),
     s('path', { class: 'mate-b', d }),
     s('path', { class: 'mate-hi', d: stroke([[x - w * 0.22 + lean * 0.6, base - hgt * 0.82], [x - w * 0.28, base - hgt * 0.4]], w * 0.32, { head: 0.3, tail: 0.6, min: 0.2 }) }),
-    s('path', { class: 'mate-rim', d, filter: 'url(#ink-rough)' }))
+    s('path', { class: 'mate-rim', d }))
 }
 
 function buildArt(k: Kit): ArtApi {
@@ -142,10 +142,10 @@ function buildArt(k: Kit): ArtApi {
     s('rect', { class: 'bed-f', x: 16, y: 16, width: VW - 32, height: VH - 32, rx: 22 }),
     furrows, rings,
     // the bed's brushed edge: four strokes that do not quite meet, moss where they would
-    s('path', { class: 'edge', d: stroke([[44, 16.5], [240, 15.5], [438, 17]], 2.2, { head: 0.06, tail: 0.5, min: 0.3 }), filter: 'url(#ink-rough)' }),
-    s('path', { class: 'edge', d: stroke([[40, 283.5], [250, 284.6], [444, 283]], 2.8, { head: 0.04, tail: 0.6, min: 0.3 }), filter: 'url(#ink-rough)' }),
-    s('path', { class: 'edge', d: stroke([[16.5, 44], [15.5, 150], [17, 258]], 2, { head: 0.06, tail: 0.5, min: 0.3 }), filter: 'url(#ink-rough)' }),
-    s('path', { class: 'edge', d: stroke([[463.5, 40], [464.5, 160], [463, 262]], 2, { head: 0.06, tail: 0.5, min: 0.3 }), filter: 'url(#ink-rough)' }),
+    s('path', { class: 'edge', d: stroke([[44, 16.5], [240, 15.5], [438, 17]], 2.2, { head: 0.06, tail: 0.5, min: 0.3 }) }),
+    s('path', { class: 'edge', d: stroke([[40, 283.5], [250, 284.6], [444, 283]], 2.8, { head: 0.04, tail: 0.6, min: 0.3 }) }),
+    s('path', { class: 'edge', d: stroke([[16.5, 44], [15.5, 150], [17, 258]], 2, { head: 0.06, tail: 0.5, min: 0.3 }) }),
+    s('path', { class: 'edge', d: stroke([[463.5, 40], [464.5, 160], [463, 262]], 2, { head: 0.06, tail: 0.5, min: 0.3 }) }),
     s('path', { class: 'mosspatch', d: blob(30, 30, 28, 18, 4, 0.3), filter: 'url(#ink-wash)' }),
     s('path', { class: 'mosspatch', d: blob(36, 272, 40, 17, 9, 0.3), filter: 'url(#ink-wash)' }),
     s('path', { class: 'mosspatch', d: blob(458, 22, 22, 12, 6, 0.3), filter: 'url(#ink-wash)' }),
@@ -227,8 +227,8 @@ function buildArt(k: Kit): ArtApi {
   const bellRip = s('ellipse', { class: 'bell-rip', cx: gx, cy: gy - 9, rx: 8, ry: 8 })
   const gate = s('g', { class: 'gate' },
     s('path', { class: 'under', d: blob(gx + 3, gy + 23, 18, 3.4, 4, 0.1), filter: 'url(#ink-wash)' }),
-    s('path', { class: 'ink-s', d: stroke([[gx - 10, gy + 22], [gx - 9.6, gy], [gx - 9, gy - 23]], 3.6, { head: 0.04, tail: 0.15, min: 0.65 }), filter: 'url(#ink-rough)' }),
-    s('path', { class: 'ink-s', d: stroke([[gx + 10, gy + 22], [gx + 9.6, gy], [gx + 9, gy - 23]], 3.6, { head: 0.04, tail: 0.15, min: 0.65 }), filter: 'url(#ink-rough)' }),
+    s('path', { class: 'ink-s', d: stroke([[gx - 10, gy + 22], [gx - 9.6, gy], [gx - 9, gy - 23]], 3.6, { head: 0.04, tail: 0.15, min: 0.65 }) }),
+    s('path', { class: 'ink-s', d: stroke([[gx + 10, gy + 22], [gx + 9.6, gy], [gx + 9, gy - 23]], 3.6, { head: 0.04, tail: 0.15, min: 0.65 }) }),
     s('path', { class: 'ink-s', d: stroke([[gx - 19, gy - 29], [gx - 8, gy - 26], [gx + 8, gy - 26], [gx + 19, gy - 30]], 4.4, { head: 0.1, tail: 0.4, min: 0.35 }) }),
     s('path', { class: 'ink-s', d: stroke([[gx - 13, gy - 19], [gx + 13, gy - 19.5]], 1.8, { head: 0.2, tail: 0.4 }) }),
     bell, bellRip)
@@ -301,7 +301,8 @@ function buildArt(k: Kit): ArtApi {
     ask.style.left = `${x}px`
     ask.style.top = `${y}px`
   }
-  const ro = new ResizeObserver(() => requestAnimationFrame(placeAsk))
+  let askRaf = 0
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(askRaf); askRaf = requestAnimationFrame(placeAsk) })
   ro.observe(k.stage)
 
   // ── idle: no goal → it wanders (inside the fence once it has one); with a goal it rests by the lantern
@@ -446,6 +447,7 @@ function buildArt(k: Kit): ArtApi {
       if (!ctx.reduced) gsap.from(runBtn, { opacity: 0, y: 10, duration: 0.9, delay: 0.3, ease: 'power3.out' })
     },
     dispose() {
+      cancelAnimationFrame(askRaf)
       ro.disconnect()
       stopWander()
       runTl?.kill()

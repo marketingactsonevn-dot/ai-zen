@@ -20,10 +20,10 @@ function moonBowl(cx: number, cy: number, bw: number, seed: number, moonDx: numb
   return s('g', { class: 'g11-bowl' },
     // the bowl's shadow falls away from the moon, onto the ground in front
     ground(cx + moonDx * bw * 0.4, cy + bw * 0.95, bw * 1.2, bw * 0.17, seed, 0.3),
-    s('path', { class: 'g11-bowl-glaze', d: body, filter: 'url(#ink-rough)' }),
+    s('path', { class: 'g11-bowl-glaze', d: body }),
     s('path', { d: body, fill: 'url(#p2-shade)' }),
     s('path', { class: 'g11-moonlit', d: stroke([[cx - bw * 0.86, cy + bw * 0.12], [cx - bw * 0.7, cy + bw * 0.46], [cx - bw * 0.42, cy + bw * 0.64]], bw * 0.07, 0.2, 0.3, 0.2) }),
-    s('path', { class: 'g11-wash g11-bowl-ink', d: stroke(rim.slice(2).reverse(), bw * 0.06, 0.1, 0.2, 0.3) + stroke([[cx + bw * 0.98, cy + bw * 0.1], [cx + bw * 0.7, cy + bw * 0.6], [cx + bw * 0.3, cy + bw * 0.8]], bw * 0.05, 0.1, 0.3, 0.3), filter: 'url(#ink-rough)' }),
+    s('path', { class: 'g11-wash g11-bowl-ink', d: stroke(rim.slice(2).reverse(), bw * 0.06, 0.1, 0.2, 0.3) + stroke([[cx + bw * 0.98, cy + bw * 0.1], [cx + bw * 0.7, cy + bw * 0.6], [cx + bw * 0.3, cy + bw * 0.8]], bw * 0.05, 0.1, 0.3, 0.3) }),
     s('ellipse', { class: 'g11-bowl-in', cx: f1(cx), cy: f1(cy), rx: f1(bw), ry: f1(ry) }),
     s('ellipse', { class: 'g11-bowl-water', cx: f1(cx), cy: f1(cy + ry * 0.14), rx: f1(bw * 0.88), ry: f1(ry * 0.78) }),
     s('ellipse', { class: 'g11-bowl-glow', cx: f1(cx + bw * 0.08), cy: f1(cy + ry * 0.12), rx: f1(bw * 0.5), ry: f1(ry * 0.6), fill: 'url(#p2-halo)' }),
@@ -83,7 +83,7 @@ function debrisArt(id: string, k: number, seed: number): SVGGElement {
     const body = `M${f1(-w)} 0C${f1(-w - 3.4 * k)} ${f1(-8 * k)} ${f1(-w)} ${f1(-14 * k)} ${f1(-3 * k)} ${f1(-14.8 * k)}L${f1(-3 * k)} ${f1(-17.4 * k)}L${f1(3 * k)} ${f1(-17.4 * k)}L${f1(3 * k)} ${f1(-14.8 * k)}C${f1(w)} ${f1(-14 * k)} ${f1(w + 3.4 * k)} ${f1(-8 * k)} ${f1(w)} 0Z`
     return s('g', { class: 't31f4-deb-art', transform: 'rotate(8)' },
       s('ellipse', { class: 't31f4-deb-sh', cx: 0, cy: f1(0.8 * k), rx: f1(w * 1.5), ry: f1(2.4 * k) }),
-      s('path', { class: 'g11-clay', d: body, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'g11-clay', d: body }),
       s('path', { d: body, fill: 'url(#p2-shade)' }),
       s('path', { class: 'g11-moonlit', d: stroke([[-w - 0.8 * k, -6 * k], [-w + 0.6 * k, -11 * k], [-3.4 * k, -13.6 * k]], 1.2 * k, 0.2, 0.3, 0.2) }),
       s('path', { class: 't31f4-label', d: `M${f1(-6.6 * k)} ${f1(-11.8 * k)}l${f1(13.2 * k)} ${f1(-0.4 * k)}l${f1(0.2 * k)} ${f1(7 * k)}l${f1(-13.2 * k)} ${f1(0.4 * k)}Z` }),
@@ -123,13 +123,13 @@ function basket(kind: number, seed: number): SVGGElement {
   return s('g', { class: `t31f4-basket t31f4-k${kind}` },
     s('defs', null, s('clipPath', { id: clip }, s('path', { d: body }))),
     s('ellipse', { class: 't31f4-b-sh', cx: 46, cy: 70, rx: 44, ry: 6 }),
-    s('path', { class: 't31f4-b-body', d: body, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't31f4-b-body', d: body }),
     s('g', { 'clip-path': `url(#${clip})` }, s('path', { class: 't31f4-b-weave', d: weave }), s('path', { d: body, fill: 'url(#p2-shade)' })),
     s('ellipse', { class: 't31f4-b-rim', cx: 50, cy: 30, rx: 44, ry: 12 }),
     s('ellipse', { class: 't31f4-b-bed', cx: 50, cy: 30.5, rx: 39, ry: 9 }),
     s('path', { class: 't31f4-b-fill', d: bed }),
     s('path', { class: 't31f4-b-grit', d: grit }),
-    s('path', { class: 'g11-wash t31f4-b-ink', d: stroke(Array.from({ length: 13 }, (_, i) => { const a = Math.PI * (i / 12); return [50 + Math.cos(a) * 44, 30 + Math.sin(a) * 12] as Pt }), 2.2, 0.1, 0.1, 0.4) + stroke([[93, 32], [84, 54], [60, 67]], 1.8, 0.1, 0.3, 0.3), filter: 'url(#ink-rough)' }),
+    s('path', { class: 'g11-wash t31f4-b-ink', d: stroke(Array.from({ length: 13 }, (_, i) => { const a = Math.PI * (i / 12); return [50 + Math.cos(a) * 44, 30 + Math.sin(a) * 12] as Pt }), 2.2, 0.1, 0.1, 0.4) + stroke([[93, 32], [84, 54], [60, 67]], 1.8, 0.1, 0.3, 0.3) }),
     s('path', { class: 'g11-moonlit', d: stroke(Array.from({ length: 11 }, (_, i) => { const a = Math.PI * (1.1 + i * 0.08); return [50 + Math.cos(a) * 43, 30 + Math.sin(a) * 11.4] as Pt }), 1.8, 0.2, 0.3, 0.2) }))
 }
 
@@ -303,7 +303,7 @@ function mount(ctx: SceneCtx) {
         ground(x + dx, pedY + 1, bw * 1.25, bw * 0.16, 3200 + i, 0.32),
         s('g', { transform: `translate(${f1(x + bw * 0.04)} ${f1(pedY)})` }, stoneArt(bw * 1.55, pedH * 1.05, 3210 + i)),
         s('path', { class: 'g11-mossy t31f4-pedmoss', d: blob(x - bw * 0.45, pedY - pedH * 0.12, bw * 0.3, bw * 0.06, 3220 + i, 0.3, 10), filter: 'url(#ink-wash)' }),
-        s('path', { class: 't31f4-stone', d: bodyD, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+        s('path', { class: 't31f4-stone', d: bodyD, fill: 'url(#p2-rock)' }),
         s('path', { d: bodyD, fill: 'url(#p2-shade)' }),
         s('path', { class: 'g11-wash t31f4-chisel', d: chisel }),
         s('path', { class: 'g11-mossy', d: blob(x - bw * 0.52, y + bw * 0.48, bw * 0.3, bw * 0.08, 3230 + i, 0.3, 10) + blob(x + bw * 0.6, y + bw * 0.14, bw * 0.16, bw * 0.06, 3240 + i, 0.3, 10), filter: 'url(#ink-wash)' }),
@@ -426,7 +426,8 @@ function mount(ctx: SceneCtx) {
       el.hidden = true
       el.style.translate = ''
       if (G) paint(G) // the basket now sits on that lip, the dirt in it, the water and its fall clear
-      requestAnimationFrame(() => debG[i]?.classList.add('caught'))
+      const catchRaf = requestAnimationFrame(() => debG[i]?.classList.add('caught'))
+      ctx.onCleanup(() => cancelAnimationFrame(catchRaf))
       caps[i].classList.add('stopped')
       zones[i].setAttribute('aria-disabled', 'true')
       const left = remaining()

@@ -21,7 +21,7 @@ const A = C.scenes.advice as typeof C.scenes.advice & { lampAria: string }
  */
 type Lamp = { x: number; y: number; s: number; H: number; a: Pt }
 type Geo = { w: number; h: number; cx: number; cy: number; rx: number; ry: number; hz: number; tall: boolean; lamps: Lamp[]; BW: number; BH: number; ox: number; oy: number; gx: number; gy: number; sunX: number }
-let M: { ctx: SceneCtx; host: HTMLElement; wrap: HTMLElement | null; geo: Geo | null; hear: (k: number) => void; all: () => void } | null = null
+let M: { ctx: SceneCtx; host: HTMLElement; wrap: HTMLElement | null; geo: Geo | null; slotView: number[]; hear: (k: number) => void; all: () => void } | null = null
 
 /** lamp height (px) per unit of the component's stone scale: its box is bw × 0.75 bw and the lantern is 68 of its 90 */
 const lampPx = (g: PondGeo) => clamp(Math.min(g.w, g.h * 1.7) * 0.19, 64, 140) * 0.75 * (68 / 90)
@@ -39,7 +39,7 @@ function geoOf(g: PondGeo): Geo {
   // [x, foot y, height] as fractions of the bleed, then the anchor on the water (tall: on open water beside the near
   // posts, not behind them, so the leaf and its ring never sit on a stone post)
   const spec: [number, number, number, Pt][] = tall
-    ? [[0.21, 0.69, 0.37, [-0.34, 0.6]], [0.84, 0.64, 0.27, [0.5, 0.36]], [0.38, 0.355, 0.125, [-0.28, -0.64]]]
+    ? [[0.22, 0.63, 0.30, [-0.36, 0.56]], [0.78, 0.6, 0.245, [0.52, 0.34]], [0.46, 0.35, 0.135, [-0.14, -0.62]]]
     : [[0.16, 0.9, 0.62, [-0.64, 0.48]], [0.876, 0.73, 0.325, [0.78, 0.16]], [0.39, 0.482, 0.155, [-0.44, -0.6]]]
   const lamps = spec.map(([fx, fy, fh, a]) => ({ x: fx * BW - ox, y: fy * BH - oy, H: fh * BH, s: (fh * BH) / k, a }))
   const P = tall ? [0.5, 0.48, 0.44, 0.135] : [0.549, 0.625, 0.278, 0.17]
@@ -66,7 +66,10 @@ const def = perspectiveCircle(A.perspectives, {
     const L = geoOf(g).lamps[k]
     return { x: L.x, y: L.y, s: L.s, z: Math.round(L.y) }
   },
-  stone: (k) => lantern(3977 + k * 7),
+  stone: (k, _g, i) => {
+    if (M) M.slotView[k] = i
+    return lantern(3977 + k * 7)
+  },
   name: (k, i, heard) => (heard ? fill(A.stoneAria, { who: A.perspectives.stones[i].who }) : fill(A.lampAria, { n: k + 1 })),
   onHear: (k) => M?.hear(k),
   stage: (host, api) => {
@@ -80,7 +83,7 @@ export const adviceScene: SceneDef = {
   text: 'br',
   mount(ctx) {
     g39Defs()
-    M = { ctx, host: ctx.art, wrap: null, geo: null, hear: () => {}, all: () => {} }
+    M = { ctx, host: ctx.art, wrap: null, geo: null, slotView: [0, 1, 2], hear: () => {}, all: () => {} }
     // the circle would give its insight as soon as the third lamp is heard: here that only opens the last step (drop the
     // leaf in the middle), and the insight waits for the drop
     const out = def.mount({ ...ctx, insight: () => (M?.all(), h('div')) })
@@ -113,7 +116,27 @@ function build(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
     s('path', { class: 't39v-leaf-vein', d: [-90, -38, -142, 8, 172].map((a, i) => stroke([[0, 4], [Math.cos((a * Math.PI) / 180) * (i > 2 ? 9 : 17), 4 + Math.sin((a * Math.PI) / 180) * (i > 2 ? 9 : 17)]], 1.1, 0.05, 0.6, 0.3)).join('') }),
     s('path', { class: 't39v-leaf-stalk', d: stroke([[0, 4], [1.5, 14], [3.5, 17]], 1.6, 0.1, 0.4, 0.3) }))
   const leaf = h('div', { class: 't39v-leaf', role: 'button', tabindex: '0', 'aria-label': A.leafAria }, leafArt)
-  host.append(cv, leaf)
+  // Clickable frosted name plaques beside each stone lantern (text synced with perspectiveCircle's shuffled slotView on layout)
+  const lampTags = A.perspectives.stones.map((st, k) => {
+    const short = st.who.split('·')[0].trim()
+    return h('button', {
+      type: 'button', class: 't39v-tag', 'data-i': String(k), 'aria-label': fill(A.stoneAria, { who: st.who }),
+      onClick: () => {
+        if (!G || landed) return
+        ;[tu, tv] = G.lamps[k].a
+        visit(k)
+        loop.start()
+        if (still) settle()
+      },
+    }, h('span', { class: 't39v-tag-n' }, String(k + 1)), h('span', { class: 't39v-tag-t' }, short))
+  })
+  const tagLayer = h('div', { class: 't39v-tags' }, ...lampTags)
+  const en = document.documentElement.lang === 'en'
+  const midBtn = h('button', {
+    type: 'button', class: 't39v-midbtn', hidden: true,
+    onClick: () => land(),
+  }, en ? 'Settle leaf in center' : 'Thả lá vào giữa hồ')
+  host.append(cv, leaf, tagLayer, midBtn)
   const leafPath = new Path2D(LEAF)
   const card = host.closest('.p2c')?.querySelector<HTMLElement>('.p2c-card') ?? null
   let pools: SVGElement[] = []
@@ -171,11 +194,17 @@ function build(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
     heard.add(k)
     rings[k]?.hit()
     rings[k] = null
-    if (!fromLamp) {
-      // touched (or its digit): the lamp lights and speaks, the leaf stays where you left it
+    lampTags.forEach((b, i) => {
+      b.classList.toggle('heard', heard.has(i))
+      b.classList.toggle('now', i === k)
+    })
+    if (!fromLamp && G) {
+      // Clicking a stone lantern directly ALSO smoothly glides the maple leaf across the water to that lantern!
+      ;[tu, tv] = G.lamps[k].a
       boost.fill(0)
       boost[k] = 1
       loop.start()
+      if (still) settle()
     }
     if (heard.size < boost.length) ctx.prompt(fill(A.prompt, { n: heard.size, total: boost.length }))
   }
@@ -185,11 +214,19 @@ function build(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
     ctx.prompt(A.drop)
     mid = gd.drop(() => onArt(0, 0.04), { w: G.rx * 0.5, h: G.ry * 0.62 })
     mid.el.classList.add('t39v-mid')
+    midBtn.hidden = false
+    placeMidBtn()
+  }
+  function placeMidBtn() {
+    if (!G || midBtn.hidden) return
+    const [mx, my] = toStage(0, 0.04)
+    Object.assign(midBtn.style, { left: `${f1(mx)}px`, top: `${f1(my)}px` })
   }
   /** the leaf let go in the middle once every lamp has spoken: three equal shadows, a star; and what they share */
   function land() {
     if (landed) return
     landed = true
+    midBtn.hidden = true
     tu = 0
     tv = 0.04
     boost.fill(0)
@@ -329,7 +366,7 @@ function build(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
       WAKE[wakeI * 3 + 2] = 0
       wakeI = (wakeI + 1) % 6
     }
-    const k = G.lamps.findIndex((L) => Math.hypot(u - L.a[0], v - L.a[1]) < 0.3)
+    const k = G.lamps.findIndex((L) => Math.hypot(u - L.a[0], v - L.a[1]) < 0.38)
     if (k >= 0 && k !== near) visit(k)
     else if (k < 0 && Math.hypot(u, v) < 0.25) near = -1
     loop.start()
@@ -348,8 +385,17 @@ function build(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
     leaf.classList.remove('drag')
     mid?.lift(false)
     if (leafDot) leafDot.el.style.visibility = ''
+    if (G && !allHeard) {
+      // forgiving snap on release if user dropped leaf close to any lantern anchor
+      const k = G.lamps.findIndex((L) => Math.hypot(lu - L.a[0], lv - L.a[1]) < 0.46)
+      if (k >= 0) {
+        ;[tu, tv] = G.lamps[k].a
+        visit(k)
+        loop.start()
+      }
+    }
     // let go near the middle once every lamp has spoken
-    if (allHeard && Math.hypot(lu, lv - 0.04) < 0.32) land()
+    if (allHeard && Math.hypot(lu, lv - 0.04) < 0.38) land()
   }
   leaf.addEventListener('pointerup', up)
   leaf.addEventListener('pointercancel', up)
@@ -403,6 +449,31 @@ function build(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
     leafH = leafW * FLAT
     Object.assign(leaf.style, { width: `${f1(leafW)}px`, height: `${f1(leafH)}px` })
     placeCard()
+    // Sync plaque labels with the shuffled stone order and place each cleanly beside its lantern (never clipped or buried)
+    G.lamps.forEach((L, k) => {
+      const el = lampTags[k]
+      if (!el) return
+      const vi = M?.slotView[k] ?? k
+      const st = A.perspectives.stones[vi]
+      if (st) {
+        const short = st.who.split('·')[0].trim()
+        el.querySelector('.t39v-tag-t')!.textContent = short
+        el.setAttribute('aria-label', fill(A.stoneAria, { who: st.who }))
+      }
+      const minX = 104 - G!.ox, maxX = G!.BW - G!.ox - 104
+      const tx = G!.tall
+        ? clamp(L.x, 76, G!.w - 76)
+        : k === 0 ? clamp(L.x + L.H * 0.28, minX, maxX)
+          : k === 1 ? clamp(L.x - L.H * 0.16, minX, maxX)
+          : clamp(L.x, minX, maxX)
+      const ty = G!.tall
+        ? k === 2 ? Math.max(18, L.y - L.H - 14) : L.y + 14
+        : k === 2 ? Math.max(18, L.y - L.H - 16)
+          : k === 0 ? L.y - L.H * 0.36
+          : L.y - L.H * 0.14
+      Object.assign(el.style, { left: `${f1(tx)}px`, top: `${f1(ty)}px` })
+    })
+    placeMidBtn()
     paintBack()
     paint(0)
     if (!leafDot && !landed) {

@@ -79,7 +79,7 @@ export function mossIsland(cx: number, cy: number, rx: number, ry: number, lowQ:
   const wash = s('g', { filter: lowQ ? null : 'url(#ink-wash)' },
     s('path', { class: 't12-moss-a', d: blob(cx, cy, rx, ry, seed, 0.14, 26) }),
     s('path', { class: 't12-moss-b', d: blob(cx - rx * 0.12, cy - ry * 0.1, rx * 0.72, ry * 0.62, seed + 1, 0.2, 20) }))
-  const tufts = s('g', { class: 't12-moss-t', filter: lowQ ? null : 'url(#ink-rough)' })
+  const tufts = s('g', { class: 't12-moss-t' })
   for (let i = 0; i < 38; i++) {
     const a = r() * Math.PI * 2
     const d = Math.sqrt(r()) * 0.92
@@ -88,7 +88,7 @@ export function mossIsland(cx: number, cy: number, rx: number, ry: number, lowQ:
     const k = rx * (0.02 + r() * 0.035)
     tufts.append(s('path', { d: blob(x, y, k, k * 0.55, seed * 13 + i, 0.3, 8), 'fill-opacity': (0.3 + r() * 0.5).toFixed(2) }))
   }
-  const peb = s('g', { filter: lowQ ? null : 'url(#ink-rough)' })
+  const peb = s('g', null)
   for (const [ox, oy, k] of [[-0.62, 0.25, 0.07], [0.7, -0.15, 0.05], [0.52, 0.4, 0.04]]) {
     const x = cx + ox * rx
     const y = cy + oy * ry

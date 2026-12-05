@@ -40,7 +40,7 @@ function willow(x: number, y: number, hh: number, seed: number, dir: number): SV
   return [
     s('path', { class: 't25o-crown', d: blob(top[0] - dir * hh * 0.05, y - hh * 0.68, hh * 0.5, hh * 0.36, seed, 0.28, 16), filter: 'url(#ink-wash)' }),
     s('path', { class: 't25o-strand', d: strands }),
-    s('path', { class: 't25o-wood', d: wood, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't25o-wood', d: wood }),
   ]
 }
 
@@ -53,26 +53,36 @@ function willow(x: number, y: number, hh: number, seed: number, dir: number): SV
 function stone3(w: number, hh: number, seed: number): SVGElement[] {
   const { top, d } = rock(w, hh, seed)
   const n = top.length
-  const crown = top.slice(Math.floor(n * 0.18), Math.floor(n * 0.86))
-  const plane = `M${crown.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}L${[...crown].reverse().map(([x, y], i, a) => `${f1(x * 0.9)} ${f1(y + hh * (0.14 + 0.1 * Math.sin((i / (a.length - 1)) * Math.PI)))}`).join('L')}Z`
+  const crown = top.slice(Math.floor(n * 0.16), Math.floor(n * 0.88))
+  const plane = `M${crown.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}L${[...crown].reverse().map(([x, y], i, a) => `${f1(x * 0.88)} ${f1(y + hh * (0.16 + 0.12 * Math.sin((i / (a.length - 1)) * Math.PI)))}`).join('L')}Z`
+  // Chiseled angular shadow facet along left flank for true sculptural volume
+  const leftFacetPts = top.slice(0, Math.floor(n * 0.44))
+  const midPt = leftFacetPts[leftFacetPts.length - 1]
+  const facet = `M${leftFacetPts.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}Q${f1(midPt[0] + w * 0.06)} ${f1(midPt[1] * 0.42)} ${f1(midPt[0] - w * 0.04)} 0Z`
   const r = rng(seed + 5)
   let grain = ''
-  for (let i = 0; i < 3; i++) {
-    const x = (r() - 0.5) * w * 0.6, y = -hh * (0.25 + r() * 0.4)
-    grain += stroke([[x, y], [x + w * 0.1, y + hh * 0.06], [x + w * 0.2, y + hh * 0.14]], 1.4, 0.3, 0.4, 0.2)
+  for (let i = 0; i < 4; i++) {
+    const x = (r() - 0.5) * w * 0.62, y = -hh * (0.2 + r() * 0.52)
+    grain += stroke([[x, y], [x + w * 0.09, y + hh * 0.07], [x + w * 0.19, y + hh * 0.16]], 1.25, 0.28, 0.45, 0.18)
   }
   const ci = crown.reduce((b, p, i) => (p[1] < crown[b][1] ? i : b), 0)
-  const mossPt = crown[Math.max(0, ci - 3)]
+  const mossPt1 = crown[Math.max(0, ci - 3)]
+  const mossPt2 = crown[Math.min(crown.length - 1, ci + 4)]
+  const mossCap =
+    blob(mossPt1[0], mossPt1[1] + hh * 0.06, w * 0.22, hh * 0.09, seed + 7, 0.35, 12) +
+    blob(mossPt2[0], mossPt2[1] + hh * 0.08, w * 0.13, hh * 0.06, seed + 23, 0.3, 10) +
+    blob(-w * 0.28, -hh * 0.06, w * 0.16, hh * 0.055, seed + 41, 0.25, 10)
   return [
     s('g', { class: 't25o-srefl', transform: `translate(0 ${f1(hh * 0.06)}) scale(1 -0.7)` }, s('path', { d, filter: 'url(#ink-wash)' })),
-    s('ellipse', { class: 't25o-contact', cx: f1(-w * 0.12), cy: 1, rx: f1(w * 0.62), ry: f1(Math.max(3, hh * 0.1)) }),
+    s('ellipse', { class: 't25o-contact', cx: f1(-w * 0.12), cy: 1.4, rx: f1(w * 0.64), ry: f1(Math.max(3.5, hh * 0.11)) }),
     s('path', { class: 't25o-face', d }),
     s('path', { class: 't25o-lit', d: plane }),
+    s('path', { class: 't25o-facet', d: facet }),
     s('path', { d, fill: 'url(#t25o-shadeg)' }),
     s('path', { class: 't25o-grain', d: grain }),
-    s('path', { class: 't25o-ink', d: stroke([...top.slice(0, Math.floor(n * 0.45))], Math.max(1.6, w * 0.03), 0.2, 0.2, 0.3), filter: 'url(#ink-rough)' }),
-    s('path', { class: 't25o-stonemoss', d: blob(mossPt[0], mossPt[1] + hh * 0.06, w * 0.2, hh * 0.08, seed + 7, 0.4, 10), filter: 'url(#ink-rough)' }),
-    s('path', { class: 't25o-rimlit', d: stroke(top.slice(Math.floor(n * 0.5), n - 2), Math.max(1.6, w * 0.035), 0.25, 0.4, 0.15) }),
+    s('path', { class: 't25o-ink', d: stroke([...top.slice(0, Math.floor(n * 0.48))], Math.max(1.6, w * 0.03), 0.2, 0.2, 0.3) }),
+    s('path', { class: 't25o-stonemoss', d: mossCap }),
+    s('path', { class: 't25o-rimlit', d: stroke(top.slice(Math.floor(n * 0.48), n - 2), Math.max(1.6, w * 0.036), 0.25, 0.4, 0.15) }),
     s('path', { class: 't25o-veil', d }),
   ]
 }
@@ -313,30 +323,30 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
       enso += broken(Array.from({ length: 16 }, (_, j) => at(-70 + 55 * 5.2 + j * 2.6 - 10, kk)), Rp * (0.008 + r() * 0.008), 2655 + b, 0.7, 4)
     }
     let outer = ''
-    for (let i = 0; i < 16; i++) {
-      const rr = Rb * (0.95 + i * 0.16)
-      outer += broken(Array.from({ length: 73 }, (_, j) => [Math.cos((j / 72) * Math.PI * 2) * rr, Math.sin((j / 72) * Math.PI * 2) * rr] as Pt), 1.3 + r() * 1.1, 2700 + i, 0.8, 9)
+    for (let i = 0; i < 7; i++) {
+      const rr = Rb * (0.98 + i * 0.12)
+      outer += broken(Array.from({ length: 61 }, (_, j) => [Math.cos((j / 60) * Math.PI * 2) * rr, Math.sin((j / 60) * Math.PI * 2) * rr] as Pt), 1.3 + r() * 1.1, 2700 + i, 0.8, 9)
     }
     let tufts = ''
-    for (let i = 0; i < 26; i++) {
-      const a = r() * Math.PI * 2, d = Rb * (1.1 + r() * 2), x = Math.cos(a) * d, y = Math.sin(a) * d
-      tufts += blob(x, y, Rp * (0.12 + r() * 0.2), Rp * (0.08 + r() * 0.12), 2730 + i, 0.3, 12)
+    for (let i = 0; i < 16; i++) {
+      const a = r() * Math.PI * 2, d = Rb * (1.08 + r() * 0.65), x = Math.cos(a) * d, y = Math.sin(a) * d
+      tufts += blob(x, y, Rp * (0.1 + r() * 0.14), Rp * (0.07 + r() * 0.1), 2730 + i, 0.3, 10)
     }
     ground.replaceChildren(
       s('defs', null, s('radialGradient', { id: 't25o-sand' }, s('stop', { offset: 0.5, class: 't25o-sand0' }), s('stop', { offset: 1, class: 't25o-sand1' }))),
-      // beyond the garden's own circle: the same sand and its rake running on (it fades in as the view rises)
+      // beyond the garden's own circle: the same sand and its rake running on (bounded to avoid giant GPU textures)
       s('g', { class: 't25o-outer' },
-        s('rect', { class: 't25o-field', x: f1(-Rb * 3.6), y: f1(-Rb * 3.6), width: f1(Rb * 7.2), height: f1(Rb * 7.2) }),
+        s('rect', { class: 't25o-field', x: f1(-Rb * 1.85), y: f1(-Rb * 1.85), width: f1(Rb * 3.7), height: f1(Rb * 3.7) }),
         s('path', { class: 't25o-rake', d: outer }),
         s('path', { class: 't25o-moss', d: tufts, filter: 'url(#ink-wash)' })),
       s('circle', { r: f1(Rb), fill: 'url(#t25o-sand)' }),
       s('path', { class: 't25o-rake', d: rake }),
       s('path', { class: 't25o-moss', d: moss, filter: 'url(#ink-wash)' }),
       s('circle', { class: 't25o-bank', r: f1(Rp * 1.03) }),
-      s('path', { class: 't25o-flat', d: flat, filter: 'url(#ink-rough)' }),
-      s('path', { class: 't25o-enso', d: enso, filter: 'url(#ink-rough)' }),
-      s('path', { class: 't25o-dots', d: dots, filter: 'url(#ink-rough)' }),
-      s('path', { class: 't25o-dots-lt', d: dotsLt, filter: 'url(#ink-rough)' }))
+      s('path', { class: 't25o-flat', d: flat }),
+      s('path', { class: 't25o-enso', d: enso }),
+      s('path', { class: 't25o-dots', d: dots }),
+      s('path', { class: 't25o-dots-lt', d: dotsLt }))
     yield
     // the water (never turns): darkest toward the far bank, where it holds the hills and the willow upside down,
     // broken by ripples; nearer, the sky; the moon's road in dry strokes from under the moon to our feet, widening
@@ -382,6 +392,21 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
       s('path', { class: 't25o-refl far', d: shape(hillsR), filter: 'url(#ink-wash)' }),
       s('path', { class: 't25o-refl', d: shape(hillsR2), filter: 'url(#ink-wash)' }),
       s('path', { class: 't25o-refl tree', d: willowR, filter: 'url(#ink-wash)' }))
+    // Quiet notched lily pads & concentric shore ripples floating along the calm outer edge of the pond
+    const padAt = (angDeg: number, dist: number, pr: number, notchDeg: number) => {
+      const px = Math.cos(angDeg * DEG) * Rp * dist, py = Math.sin(angDeg * DEG) * Rp * dist
+      const a1 = (notchDeg - 14) * DEG, a2 = (notchDeg + 14) * DEG
+      const x1 = px + Math.cos(a1) * pr, y1 = py + Math.sin(a1) * pr
+      const x2 = px + Math.cos(a2) * pr, y2 = py + Math.sin(a2) * pr
+      return `M${f1(px)} ${f1(py)}L${f1(x1)} ${f1(y1)}A${f1(pr)} ${f1(pr)} 0 1 0 ${f1(x2)} ${f1(y2)}Z`
+    }
+    const pads = padAt(-148, 0.72, Rp * 0.082, 22) + padAt(-132, 0.62, Rp * 0.056, -40) + padAt(38, 0.76, Rp * 0.072, 165) + padAt(52, 0.68, Rp * 0.048, 120)
+    const padRipples =
+      broken(Array.from({ length: 28 }, (_, j) => [Math.cos(-148 * DEG) * Rp * 0.72 + Math.cos((j / 27) * Math.PI * 2) * Rp * 0.13, Math.sin(-148 * DEG) * Rp * 0.72 + Math.sin((j / 27) * Math.PI * 2) * Rp * 0.13] as Pt), Rp * 0.005, 2688, 0.6, 3) +
+      broken(Array.from({ length: 28 }, (_, j) => [Math.cos(38 * DEG) * Rp * 0.76 + Math.cos((j / 27) * Math.PI * 2) * Rp * 0.115, Math.sin(38 * DEG) * Rp * 0.76 + Math.sin((j / 27) * Math.PI * 2) * Rp * 0.115] as Pt), Rp * 0.005, 2689, 0.6, 3)
+    const bx = Math.cos(-132 * DEG) * Rp * 0.62, by = Math.sin(-132 * DEG) * Rp * 0.62
+    const lotusBud = `M${f1(bx)} ${f1(by - Rp * 0.036)}Q${f1(bx + Rp * 0.028)} ${f1(by)} ${f1(bx)} ${f1(by + Rp * 0.02)}Q${f1(bx - Rp * 0.028)} ${f1(by)} ${f1(bx)} ${f1(by - Rp * 0.036)}Z`
+
     water.replaceChildren(
       s('defs', null,
         s('clipPath', { id: 't25o-pondclip' }, s('circle', { r: f1(Rp) })),
@@ -396,13 +421,16 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
         s('ellipse', { class: 't25o-skyrefl', cx: f1(roadX), cy: f1(-Rp * 0.55), rx: f1(Rp * 0.55), ry: f1(Rp * 0.5), fill: 'url(#t25o-halo)' }),
         s('g', { class: 't25o-roadg' },
           s('path', { class: 't25o-streak', d: streak(1.2), fill: 'url(#t25o-roadfade)', filter: 'url(#ink-wash)' }),
-          s('path', { class: 't25o-road', d: road })),
+          s('path', { class: 't25o-road', d: road }),
+          s('path', { class: 't25o-stillring', d: padRipples }),
+          s('path', { class: 't25o-lily', d: pads }),
+          s('path', { class: 't25o-lotus', d: lotusBud })),
         s('g', { class: 't25o-still' },
           s('circle', { r: f1(Rp * 0.42), fill: 'url(#t25o-halo)' }),
           s('path', { class: 't25o-stillring', d: still }),
           s('circle', { class: 't25o-moonw', r: f1(Rp * 0.12) }),
           s('path', { class: 't25o-moonsea', d: blob(-Rp * 0.03, -Rp * 0.02, Rp * 0.045, Rp * 0.03, 2697, 0.3, 10) + blob(Rp * 0.04, Rp * 0.04, Rp * 0.025, Rp * 0.02, 2698, 0.3, 8) }))),
-      s('circle', { class: 't25o-rim', r: f1(Rp), filter: 'url(#ink-rough)' }))
+      s('circle', { class: 't25o-rim', r: f1(Rp) }))
     yield
     // the shore at rest (screen space, gone as we rise): tufts of grass standing on the water's edge, bigger near us,
     // mist lying over the far bank and the far edge of the water
@@ -425,7 +453,7 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi) {
       ...(land ? [] : [reeds(W * 0.06, H * 0.99, H * 0.13, 2597, 9), reeds(W * 0.95, H * 0.985, H * 0.11, 2598, 8)]),
       mist(W * 0.5, farW[1] - H * 0.01, W * 0.62, H * 0.045),
       s('path', { class: 't25o-grass far', d: grassFar }),
-      s('path', { class: 't25o-grass', d: grass, filter: 'url(#ink-rough)' }))
+      s('path', { class: 't25o-grass', d: grass }))
   }
 
   // stones: one big tile, then the same size on every bank (place() scales them by their distance)

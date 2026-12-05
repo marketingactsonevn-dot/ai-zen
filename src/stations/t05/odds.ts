@@ -242,10 +242,10 @@ export function mountOdds(ctx: SceneCtx) {
   if (!ctx.reduced) {
     ctx.anim(() => {
       // the stones are set down one by one
-      size.forEach((o, i) => gsap.fromTo(o, { v: 0 }, { v: target(probs[i]), duration: 1.3, delay: 0.4 + i * 0.1, ease: 'back.out(1.6)', onUpdate: () => setStone(i) }))
-      gsap.from(items.map((i) => i.el), { opacity: 0, duration: 1, delay: 0.9, stagger: 0.08 })
-      gsap.from(sand, { opacity: 0, duration: 1.4 })
-      gsap.from(chat.children, { opacity: 0, y: 10, filter: 'blur(4px)', duration: 1.1, stagger: 0.25, ease: 'power3.out', clearProps: 'filter' })
+      size.forEach((o, i) => gsap.fromTo(o, { v: 0 }, { v: target(probs[i]), duration: 0.9, delay: 0.2 + i * 0.07, ease: 'back.out(1.6)', onUpdate: () => setStone(i) }))
+      gsap.fromTo(items.map((i) => i.el), { opacity: 0 }, { opacity: 1, duration: 0.65, delay: 0.45, stagger: 0.06, clearProps: 'opacity' })
+      gsap.from(sand, { opacity: 0, duration: 1.0 })
+      gsap.from(chat.children, { opacity: 0, y: 10, filter: 'blur(4px)', duration: 0.9, stagger: 0.2, ease: 'power3.out', clearProps: 'filter' })
     })
   }
   return () => ro.disconnect()

@@ -4,14 +4,19 @@ import { cssVar } from '../../core/prefs'
 export type Pt = [number, number]
 export type RGBA = [number, number, number, number]
 
-/** '#rrggbb' or 'rgb(a)(…)' → [r, g, b, a] */
+/** '#rgb', '#rgba', '#rrggbb', '#rrggbbaa', or 'rgb(a)(…)' → [r, g, b, a] */
 export function rgba(css: string): RGBA {
-  const m = css.match(/^#([0-9a-f]{6})$/i)
-  if (m) {
-    const n = parseInt(m[1], 16)
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 1]
+  const s = css.trim()
+  const m8 = s.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i)
+  if (m8) {
+    const n = parseInt(m8[1], 16)
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255, m8[2] ? parseInt(m8[2], 16) / 255 : 1]
   }
-  const v = css.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 1]
+  const m4 = s.match(/^#([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])?$/i)
+  if (m4) {
+    return [parseInt(m4[1] + m4[1], 16), parseInt(m4[2] + m4[2], 16), parseInt(m4[3] + m4[3], 16), m4[4] ? parseInt(m4[4] + m4[4], 16) / 255 : 1]
+  }
+  const v = s.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 1]
   return [v[0], v[1], v[2], v[3] ?? 1]
 }
 export const col = ([r, g, b]: RGBA, a = 1) => `rgba(${r | 0},${g | 0},${b | 0},${Math.max(0, Math.min(1, a)).toFixed(3)})`

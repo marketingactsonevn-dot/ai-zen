@@ -1453,8 +1453,9 @@ export function tableScene(ctx: SceneCtx) {
     drawLive()
     if (airOn) loop.start() // the motes drift for a while, then everything rests
   }
-  ctx.onCleanup(() => bake?.cancel())
-  const ro = new ResizeObserver(() => requestAnimationFrame(layout))
+  let rraf = 0
+  ctx.onCleanup(() => { cancelAnimationFrame(rraf); bake?.cancel() })
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(rraf); rraf = requestAnimationFrame(layout) })
   ro.observe(ctx.el)
   ctx.onCleanup(() => ro.disconnect())
   ctx.onCleanup(onPrefs(() => {

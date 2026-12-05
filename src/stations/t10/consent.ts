@@ -36,7 +36,7 @@ export function consentScene(ctx: SceneCtx) {
   const copyLab = h('p', { class: 't10-cap t10c-lab' }, K.copy)
   const wait = h('p', { class: 't10c-wait', 'aria-live': 'polite' })
   const imp = s('g', { class: 't10c-imp' },
-    s('rect', { x: 7, y: 7, width: 46, height: 46, rx: 5, class: 'v', filter: 'url(#ink-rough)' }),
+    s('rect', { x: 7, y: 7, width: 46, height: 46, rx: 5, class: 'v' }),
     s('rect', { x: 11, y: 11, width: 38, height: 38, rx: 3, class: 'imp-line' }),
     s('text', { x: 30, y: 30.5, class: 'imp-t', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, K.seal),
     ...[[15, 44, 1.4], [44, 16, 1], [40, 46, 1.8], [18, 14, 0.9], [27, 46, 0.8]].map(([cx, cy, r]) => s('circle', { cx, cy, r, class: 'imp-speck' })))
@@ -50,14 +50,14 @@ export function consentScene(ctx: SceneCtx) {
   const block = s('svg', { class: 't10c-block', viewBox: '0 0 40 66', 'aria-hidden': 'true' },
     s('defs', null, s('linearGradient', { id: knobId, x1: 0, x2: 1, y1: 0, y2: 0.3 },
       s('stop', { offset: 0, class: 'b0' }), s('stop', { offset: 0.35, class: 'b1' }), s('stop', { offset: 1, class: 'b3' }))),
-    s('path', { class: 'side', d: 'M30 27 L36 21.5 L36 57 L30 62.5 Z', filter: 'url(#ink-rough)' }),
-    s('path', { class: 'front', d: 'M4 27 L30 27 L30 62.5 L4 62.5 Z', filter: 'url(#ink-rough)' }),
-    s('path', { class: 'top', d: 'M4 27 L10 21.5 L36 21.5 L30 27 Z', filter: 'url(#ink-rough)' }),
-    s('path', { d: 'M10.5 25 C10 15.5 14.5 7 20.5 7 C26.5 7 31 15.5 30.5 24.5 C25 26.6 16 26.6 10.5 25 Z', fill: `url(#${knobId})`, filter: 'url(#ink-rough)' }),
+    s('path', { class: 'side', d: 'M30 27 L36 21.5 L36 57 L30 62.5 Z' }),
+    s('path', { class: 'front', d: 'M4 27 L30 27 L30 62.5 L4 62.5 Z' }),
+    s('path', { class: 'top', d: 'M4 27 L10 21.5 L36 21.5 L30 27 Z' }),
+    s('path', { d: 'M10.5 25 C10 15.5 14.5 7 20.5 7 C26.5 7 31 15.5 30.5 24.5 C25 26.6 16 26.6 10.5 25 Z', fill: `url(#${knobId})` }),
     s('path', { class: 'cut', d: 'M13 21 C14.5 17 17.5 15.6 20.5 15.6 C23.5 15.6 26.5 17 28 21' }),
     s('ellipse', { class: 'hole', cx: 20.5, cy: 11.6, rx: 1.9, ry: 1.6 }),
     s('path', { class: 'hi', d: 'M7 31 L7 58' }),
-    s('path', { class: 'v', d: 'M4 59 L30 59 L36 53.6 L36 57 L30 62.5 L4 62.5 Z', filter: 'url(#ink-rough)' }))
+    s('path', { class: 'v', d: 'M4 59 L30 59 L36 53.6 L36 57 L30 62.5 L4 62.5 Z' }))
   const flash = h('div', { class: 't10c-flash', 'aria-hidden': 'true' })
   const paper = s('svg', { class: 't10c-paper', 'aria-hidden': 'true' })
   const cord = s('svg', { class: 't10c-cord', 'aria-hidden': 'true' })
@@ -141,8 +141,8 @@ export function consentScene(ctx: SceneCtx) {
     paper.replaceChildren(
       s('defs', null, s('linearGradient', { id: gid, x1: 0, x2: 0.35, y1: 0, y2: 1 },
         s('stop', { offset: 0, class: 'p0' }), s('stop', { offset: 0.6, class: 'p1' }), s('stop', { offset: 1, class: 'p2' }))),
-      s('rect', { class: 'mount', x: 0, y: 0, width: w, height: hh, filter: 'url(#ink-rough)' }),
-      s('rect', { x: ix, y: it, width: w - 2 * ix, height: hh - it - ib, fill: `url(#${gid})`, filter: 'url(#ink-rough)' }),
+      s('rect', { class: 'mount', x: 0, y: 0, width: w, height: hh }),
+      s('rect', { x: ix, y: it, width: w - 2 * ix, height: hh - it - ib, fill: `url(#${gid})` }),
       ...rod(w, 1.5, 5),
       ...rod(w, hh - 1, 6))
     if (ch < 10) {
@@ -159,8 +159,8 @@ export function consentScene(ctx: SceneCtx) {
   /** A roller: one flat brush stroke a little wider than the scroll, with a darker turned cap at each end. */
   function rod(w: number, y: number, t: number) {
     return [
-      s('path', { class: 'rod', d: brush([[-3, y], [w * 0.5, y + 0.25], [w + 3, y]], t, { a: 0.02, b: 0.02, min: 0.8, wob: 0.05 }), filter: 'url(#ink-rough)' }),
-      ...[-4.5, w + 4.5].map((x) => s('rect', { class: 'cap', x: x - 2.2, y: y - t * 0.9, width: 4.4, height: t * 1.8, rx: 1.4, filter: 'url(#ink-rough)' })),
+      s('path', { class: 'rod', d: brush([[-3, y], [w * 0.5, y + 0.25], [w + 3, y]], t, { a: 0.02, b: 0.02, min: 0.8, wob: 0.05 }) }),
+      ...[-4.5, w + 4.5].map((x) => s('rect', { class: 'cap', x: x - 2.2, y: y - t * 0.9, width: 4.4, height: t * 1.8, rx: 1.4 })),
     ]
   }
 
@@ -179,16 +179,16 @@ export function consentScene(ctx: SceneCtx) {
     const pond = (p: Pt) => s('circle', { cx: p[0], cy: p[1], r: R * 1.75, fill: `url(#${washId})` })
     const name = (p: Pt) => s('text', { x: p[0], y: p[1], class: 't10c-name', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(13, R * 0.3) }, K.name)
     const ownG = s('g', { class: 't10c-print' },
-      s('path', { class: 'k', d: ringD(A[0], A[1], R, 0), filter: 'url(#ink-rough)' }),
-      s('path', { class: 'k', d: printD(A[0], A[1], R), filter: 'url(#ink-rough)' }),
+      s('path', { class: 'k', d: ringD(A[0], A[1], R, 0) }),
+      s('path', { class: 'k', d: printD(A[0], A[1], R) }),
       name(A))
     // the copy: an empty dashed circle, a pencil-sketch of the print, then the inked print
     const ghost = s('g', { mask: `url(#${ghostId})`, opacity: phase === 1 ? 1 : 0 },
       s('path', { class: 'ghost-t', d: printD(B[0], B[1], R) }),
       s('circle', { class: 'ghost-t', cx: B[0], cy: B[1], r: R }))
     const copyG = s('g', { class: 't10c-print', mask: `url(#${inkId})` },
-      s('path', { class: 'k', d: ringD(B[0], B[1], R, 0), filter: 'url(#ink-rough)' }),
-      s('path', { class: 'k', d: printD(B[0], B[1], R), filter: 'url(#ink-rough)' }),
+      s('path', { class: 'k', d: ringD(B[0], B[1], R, 0) }),
+      s('path', { class: 'k', d: printD(B[0], B[1], R) }),
       name(B))
     const slot = s('circle', { class: 'slot-c', cx: B[0], cy: B[1], r: R * 1.02, opacity: phase >= 2 ? 0 : 1 })
     const r = rng(9)

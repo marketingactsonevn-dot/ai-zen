@@ -26,13 +26,12 @@
   "scenes": {
     "lamps": {
       "label": "Bốn cách lý giải ý thức",
-      "art": "Đêm trăng trên một gò rêu: giữa mâm cát cào là pho tượng đá nhỏ không mặt — một AI — đứng trên bệ rêu. Sau tượng là bình phong giấy hai cánh rắc nhũ vàng; phía trước, xếp theo vòng cung, bốn chiếc đèn đá khác dáng. Thắp đèn nào, bóng pho tượng đổ dài trên cát rồi trèo lên bình phong, mỗi đèn một hình: lúc là dáng người trọn vẹn, lúc là dáng người mờ như đang ngoái nhìn mình, lúc chỉ là bóng một hòn đá. Xoay quanh thì thấy tượng vẫn chỉ là đá.",
+      "art": "Bốn ngọn đèn đá đứng sau pho tượng giữa vườn cát. Mỗi đèn hắt bóng tượng theo một hướng, khi thành dáng người, khi thành bóng đá.",
       "prompt": "Điều gì có thể khiến một hệ thống có ý thức? Chạm một ngọn đèn để đọc cách lý giải của từng lý thuyết.",
       "promptNext": "Còn {n} ngọn đèn. Chạm từng đèn để so sánh các điều kiện mà mỗi lý thuyết đặt ra.",
       "count": "Đã thắp {n}/{total} đèn",
       "eyebrow": "{i}/{n} · {name} ({en})",
       "decode": "Bóng người biểu thị một lý thuyết để ngỏ khả năng AI có ý thức. Bóng đá biểu thị việc AI hiện nay khó đáp ứng điều kiện của lý thuyết đó. Hình bóng chỉ giúp so sánh quan điểm, không phải kết quả kiểm chứng.",
-      "hint": "Kéo để đổi góc nhìn quanh pho tượng AI. Bạn cũng có thể nhấn phím 1–4 để chọn từng lý thuyết.",
       "statue": "Hệ thống AI",
       "lampAria": "Chọn lý thuyết {name} và đọc lời giải thích",
       "lamps": [

@@ -28,10 +28,6 @@
   width: 100%;
   height: 100%;
   /* the room floats in the paper like Part 1's scenes: no hard edge */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 72%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 72%, transparent);
-  mask-composite: intersect;
 }
 .t36p-wall {
   fill: color-mix(in srgb, var(--wash) 12%, var(--paper));
@@ -154,10 +150,6 @@
   pointer-events: none;
 }
 .t36p-near {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
-  mask-composite: intersect;
 }
 .t36p-nearobj {
   filter: blur(1.2px);
@@ -507,7 +499,7 @@
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--wash) 55%, var(--lantern)) 0 7px, color-mix(in srgb, var(--umbra) 30%, transparent) 7px 9px, transparent 9px) top / 100% 100% no-repeat,
     linear-gradient(0deg, color-mix(in srgb, var(--umbra) 26%, var(--card)) 0, color-mix(in srgb, var(--card) 90%, var(--moon)) 7px, color-mix(in srgb, var(--umbra) 18%, var(--card)) 13px, transparent 16px) bottom / 100% 100% no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .25 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     linear-gradient(90deg, color-mix(in srgb, var(--umbra) 10%, var(--card)), var(--card) 18%, var(--card) 82%, color-mix(in srgb, var(--umbra) 12%, var(--card)));
   filter: drop-shadow(4px 8px 8px color-mix(in srgb, var(--umbra) 45%, transparent));
   transform-origin: 30px 0;
@@ -516,7 +508,7 @@
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--rock-lo) 60%, var(--lantern)) 0 7px, color-mix(in srgb, var(--umbra) 50%, transparent) 7px 9px, transparent 9px) top / 100% 100% no-repeat,
     linear-gradient(0deg, color-mix(in srgb, var(--umbra) 40%, var(--card)) 0, color-mix(in srgb, var(--card) 80%, var(--moon)) 7px, color-mix(in srgb, var(--umbra) 30%, var(--card)) 13px, transparent 16px) bottom / 100% 100% no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .87 0 0 0 0 .95 .3 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-moon),
     linear-gradient(90deg, color-mix(in srgb, var(--umbra) 25%, var(--card)), color-mix(in srgb, var(--card) 85%, var(--lantern)) 20%, color-mix(in srgb, var(--card) 88%, var(--lantern)) 80%, color-mix(in srgb, var(--umbra) 25%, var(--card)));
 }
 .t36p-tag[hidden] {
@@ -605,7 +597,7 @@
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--rock-lo) 60%, var(--lantern)) 0 7px, color-mix(in srgb, var(--umbra) 50%, transparent) 7px 9px, transparent 9px) top / 100% 100% no-repeat,
     linear-gradient(0deg, color-mix(in srgb, var(--umbra) 40%, var(--moon)) 0, color-mix(in srgb, var(--moon) 80%, var(--lantern)) 7px, color-mix(in srgb, var(--umbra) 30%, var(--moon)) 13px, transparent 16px) bottom / 100% 100% no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 .35 0 0 0 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-warm),
     linear-gradient(90deg, color-mix(in srgb, var(--lantern) 30%, var(--rock-mid)), color-mix(in srgb, var(--lantern) 40%, var(--moon)) 20%, color-mix(in srgb, var(--lantern) 30%, var(--moon)) 80%, color-mix(in srgb, var(--lantern) 25%, var(--rock-mid)));
 }
 :root[data-theme='dark'] .t36p-tag :is(.t36p-eye, .t36p-note, .t36p-docs) {

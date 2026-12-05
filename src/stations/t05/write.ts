@@ -70,7 +70,7 @@ function ensoPaint() {
   })
   return [
     s('path', { class: 't5-w-bleed', d: body + blob(bx, by, width(0) * 0.95, width(0) * 0.85, 9, 0.2, 16), filter: 'url(#ink-wash)' }),
-    s('path', { class: 't5-w-ink', d: body + blot, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't5-w-ink', d: body + blot }),
     s('path', { class: 't5-w-core', d: core + blot, filter: 'url(#ink-wash)' }),
     ...gaps,
     ...hairs,
@@ -104,7 +104,8 @@ export function mountWrite(ctx: SceneCtx) {
     s('defs', null, s('mask', { id: maskId, maskUnits: 'userSpaceOnUse', x: -64, y: -4, width: 328, height: 208 }, reveal)),
     s('g', { mask: `url(#${maskId})` }, ...ensoPaint()), ...segs, nowLabel, tail, bead)
   const center = h('span', { class: 't5-w-center', 'aria-hidden': 'true' })
-  const loop = h('div', { class: 't5-w-loop', role: 'img', 'aria-label': T.loopAria }, enso, center)
+  const centerWrap = h('div', { class: 't5-w-center-wrap', 'aria-hidden': 'true' }, center)
+  const loop = h('div', { class: 't5-w-loop', role: 'img', 'aria-label': T.loopAria }, enso, centerWrap)
 
   const track = h('div', { class: 't5-w-track' })
   const strip = h('div', { class: 't5-w-strip', 'aria-hidden': 'true' }, track)

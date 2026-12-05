@@ -50,7 +50,7 @@ function jarArt(W: number, H: number, seed: number, id: string): { svg: SVGSVGEl
         s('stop', { offset: 0.55, style: 'stop-color:var(--lantern);stop-opacity:.22' }),
         s('stop', { offset: 1, style: 'stop-color:var(--lantern);stop-opacity:0' }))),
     s('ellipse', { class: 't28s-jar-sh', cx: f1(W * 0.25), cy: 2, rx: f1(W * 0.72), ry: f1(H * 0.07) }),
-    s('path', { class: 't28s-jarbody', d, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't28s-jarbody', d }),
     s('path', { class: 't28s-belly', d, fill: `url(#${id}-l)` }),
     s('path', { class: 't28s-crack', d: crack }),
     s('path', { class: 't28s-band', d: band }),
@@ -179,11 +179,11 @@ function granite(w: number, h: number, seed: number): SVGGElement {
   }
   return s('g', { class: 't28s-granite' },
     s('ellipse', { class: 't28s-gr-sh', cx: f1(w * 0.12), cy: 2, rx: f1(w * 0.62), ry: f1(Math.max(4, h * 0.1)) }),
-    s('path', { class: 't28s-gr-fa', d: M('bl', 'l1', 'l2', 'f1', 'a1', 'a0'), filter: 'url(#ink-rough)' }),
-    s('path', { class: 't28s-gr-fb', d: M('a0', 'a1', 'f1', 'e', 'b1', 'b0'), filter: 'url(#ink-rough)' }),
-    s('path', { class: 't28s-gr-fc', d: M('b0', 'b1', 'e', 'f2', 'c1', 'c0'), filter: 'url(#ink-rough)' }),
-    s('path', { class: 't28s-gr-side', d: M('c0', 'c1', 'f2', 'r1', 'r2', 'br'), filter: 'url(#ink-rough)' }),
-    s('path', { class: 't28s-gr-top', d: M('l2', 't1', 't2', 't3', 'r1', 'f2', 'e', 'f1'), filter: 'url(#ink-rough)' }),
+    s('path', { class: 't28s-gr-fa', d: M('bl', 'l1', 'l2', 'f1', 'a1', 'a0') }),
+    s('path', { class: 't28s-gr-fb', d: M('a0', 'a1', 'f1', 'e', 'b1', 'b0') }),
+    s('path', { class: 't28s-gr-fc', d: M('b0', 'b1', 'e', 'f2', 'c1', 'c0') }),
+    s('path', { class: 't28s-gr-side', d: M('c0', 'c1', 'f2', 'r1', 'r2', 'br') }),
+    s('path', { class: 't28s-gr-top', d: M('l2', 't1', 't2', 't3', 'r1', 'f2', 'e', 'f1') }),
     s('path', { class: 't28s-gr-chip', d: chips }),
     s('path', { class: 't28s-gr-grain', d: grain }),
     s('path', { class: 't28s-gr-crack', d: cracks + crackX }),
@@ -214,7 +214,7 @@ function beamArt(A: number, bt: number, seed: number): { svg: SVGSVGElement; run
     class: 't28s-beam-art', viewBox: `${f1(-bt)} ${f1(-bt * 1.5)} ${f1(L + 2 * bt)} ${f1(bt * 3)}`, 'aria-hidden': 'true',
     style: `left:${f1(-bt)}px;top:${f1(-bt * 1.5)}px;width:${f1(L + 2 * bt)}px;height:${f1(bt * 3)}px`,
   },
-  s('path', { class: 't28s-beam-body', d: body, filter: 'url(#ink-rough)' }),
+  s('path', { class: 't28s-beam-body', d: body }),
   s('path', { class: 't28s-beam-side', d: side }),
   s('path', { class: 't28s-chisel', d: chisel }),
   s('path', { class: 't28s-gr-moss', d: moss }),
@@ -460,6 +460,8 @@ export function scalingScene(ctx: SceneCtx) {
       )
     }
     const knoll = `M${P([gx - gh * 0.95, gy + gh * 0.05])}C${P([gx - gh * 0.6, gy - gh * 0.07])} ${P([gx - gh * 0.25, gy - gh * 0.08])} ${P([gx, gy - gh * 0.07])}C${P([gx + gh * 0.3, gy - gh * 0.06])} ${P([gx + gh * 0.65, gy - gh * 0.03])} ${P([gx + gh * 1, gy + gh * 0.06])}Z`
+    const gTitleX = wide ? Math.min(gx, W - 96) : W - 14
+    const gTitleY = wide ? Math.max(22, gy - gh * 1.04) : Math.max(20, gy - gh * 1.02)
     ghost.replaceChildren(
       s('g', { class: 't28s-ghost-tree' },
         wash(knoll, 0.7, 'p2p-wash t28s-knoll'),
@@ -467,7 +469,7 @@ export function scalingScene(ctx: SceneCtx) {
         ...ghostTree(gx, gy - gh * 0.05, gh, 2808),
         gj(gx - gh * 0.5, 1, 1.02), gj(gx + gh * 0.52, 0, 0.12)),
       s('g', { class: 't28s-ghost-mist' }, mist(gx, gy - gh * 0.5, gh * 0.8, gh * 0.6), mist(gx, gy - gh * 0.04, gh * 1.2, gh * 0.18)),
-      s('text', { class: 't28s-gtitle', x: f1(gx), y: f1(gy + Math.max(18, gh * 0.12)), 'text-anchor': 'middle', 'font-size': f1(clamp(gh * 0.09, 13, 17)) }, G.gopher))
+      s('text', { class: 't28s-gtitle', x: f1(gTitleX), y: f1(gTitleY), 'text-anchor': wide ? 'middle' : 'end', 'font-size': f1(clamp(gh * 0.09, 13, 17)) }, G.gopher))
     // ── ground: a moss plane receding to the mist, tufts and pebbles, the lantern low on the left, the fulcrum boulder
     const lampX = wide ? cx - r * 2.35 : W * 0.07
     const gr = rng(2840)
@@ -576,7 +578,7 @@ export function scalingScene(ctx: SceneCtx) {
     marks = [0, 1, 2, 3].map((k) => s('path', { class: 't28s-mark', d: stroke([[sx - sw * 0.5, lv(k)], [sx + sw * 0.55, lv(k) + 0.5]], 2.4, 0.05, 0.05, 0.6) }))
     stick.replaceChildren(
       s('ellipse', { class: 't28s-jar-sh', cx: f1(sx + sw * 0.8), cy: f1(sFoot + 1), rx: f1(sw * 1.6), ry: f1(sw * 0.3) }),
-      s('path', { class: 't28s-stele', d: stele, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't28s-stele', d: stele }),
       s('path', { class: 't28s-stele-sh', d: `M${P([sx + sw * 0.05, sFoot])}L${P([sx + sw * 0.1, sTop])}Q${P([sx + sw * 0.5, sTop + sw * 0.2])} ${P([sx + sw * 0.5, sTop + sw * 0.6])}L${P([sx + sw * 0.6, sFoot])}Z` }),
       s('path', { class: 't28s-stele-rim', d: stroke([[sx - sw * 0.5, sFoot - 2], [sx - sw * 0.5, sTop + sw * 0.5], [sx - sw * 0.2, sTop]], 1.2, 0.1, 0.2, 0.3) }),
       ...marks,

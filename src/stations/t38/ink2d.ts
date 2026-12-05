@@ -37,8 +37,6 @@ export function palette(): Pal {
 /** rgba() of a token at a share of its own alpha. */
 export const col = (c: RGB, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0, Math.min(1, c[3] * a)).toFixed(3)})`
 export const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]
-/** A token flattened over the paper (for tokens with alpha, e.g. --dawn, --rake). */
-export const flat = (p: Pal, c: RGB, over: RGB = p.paper): RGB => [over[0] + (c[0] - over[0]) * c[3], over[1] + (c[1] - over[1]) * c[3], over[2] + (c[2] - over[2]) * c[3], 1]
 
 export const canvas = (cls: string) => h('canvas', { class: cls, 'aria-hidden': 'true' })
 /** DPR cap per quality (createStage's 2 / 1.25). */

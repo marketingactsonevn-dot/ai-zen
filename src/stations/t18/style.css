@@ -529,10 +529,6 @@
 .t18 .t18d-svg {
   overflow: hidden;
 }
-.t18d-stage {
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%);
-}
 
 /* ───────── Scene 4 · think first: your sheet · the incense · the AI's sheet under fog ───────── */
 .t18t {
@@ -1176,10 +1172,6 @@
 .t18w-pic {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 95%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 95%, transparent);
-  mask-composite: intersect;
 }
 .t18w-svg {
   position: absolute;

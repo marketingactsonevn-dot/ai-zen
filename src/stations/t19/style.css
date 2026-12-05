@@ -7,8 +7,6 @@
 }
 /* the ridge in front is cut by the frame: only a short fade at the bottom and the left (the pine's trunk), the usual one right */
 .t19p .p2s3 .stage-canvas {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 3%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
 }
 .t19p-head {
   position: absolute;
@@ -29,7 +27,7 @@
 }
 /* the eyebrow leaves a line for the guide's carved count ("read n/5", guide.ts) under it */
 .t19p-head .p2-eyebrow {
-  margin-bottom: 1.9em;
+  margin: 0 0 2.6em;
 }
 .t19p-sky {
   margin: 0;
@@ -199,14 +197,14 @@
   overflow: auto;
   padding: 20px 22px 26px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .48 0 0 0 0 .58 0 0 0 .32 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-h),
     radial-gradient(130% 80% at 20% 10%, transparent 55%, color-mix(in srgb, var(--wash) 7%, transparent)),
     color-mix(in srgb, var(--card) 85%, var(--mist));
   scrollbar-width: thin;
 }
 :root[data-theme='dark'] .t19p-rub-sheet {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .82 0 0 0 0 .9 0 0 0 .22 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-fibre-moon),
     color-mix(in srgb, var(--card) 78%, var(--mist));
 }
 .t19p-rub.in {
@@ -354,10 +352,6 @@
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
   /* the picture floats in the paper like Part 1's scenes: no hard edge */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 88%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 88%, transparent);
-  mask-composite: intersect;
 }
 :root[data-theme='dark'] .t19g {
   --t19g-lit: color-mix(in srgb, var(--moon) 45%, var(--moss-a));
@@ -563,7 +557,7 @@
   background:
     linear-gradient(170deg, transparent 0 34%, color-mix(in srgb, var(--wash) 22%, transparent) 34% calc(34% + 3px), color-mix(in srgb, var(--step-mid) 85%, var(--step-hi)) calc(34% + 3px) calc(34% + 26px), color-mix(in srgb, var(--wash) 18%, transparent) calc(34% + 26px) calc(34% + 29px), transparent calc(34% + 29px)) no-repeat,
     linear-gradient(180deg, transparent 0 9%, color-mix(in srgb, var(--wash) 25%, transparent) 9% calc(9% + 2px), color-mix(in srgb, var(--step-mid) 80%, var(--step-hi)) calc(9% + 2px) calc(9% + 30px), color-mix(in srgb, var(--wash) 30%, transparent) calc(9% + 30px) calc(9% + 34px), transparent calc(9% + 34px) 87%, color-mix(in srgb, var(--wash) 25%, transparent) 87% calc(87% + 2px), color-mix(in srgb, var(--step-mid) 80%, var(--step-hi)) calc(87% + 2px) calc(87% + 30px), color-mix(in srgb, var(--wash) 30%, transparent) calc(87% + 30px) calc(87% + 34px), transparent calc(87% + 34px)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .012' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .14 0 0 0 0 .22 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), color-mix(in srgb, var(--wash) 45%, transparent) calc(25% - 2px) 25%),
     linear-gradient(90deg, color-mix(in srgb, var(--step-mid) 70%, var(--step-lo)), color-mix(in srgb, var(--step-hi) 60%, var(--step-mid)) 55%, color-mix(in srgb, var(--step-lo) 80%, var(--wash)));
   box-shadow: inset 6px 0 10px -6px color-mix(in srgb, var(--umbra) 50%, transparent), -16px 20px 30px -22px var(--umbra);
@@ -572,7 +566,7 @@
   background:
     linear-gradient(170deg, transparent 0 34%, rgba(0, 0, 0, 0.35) 34% calc(34% + 3px), color-mix(in srgb, var(--step-lo) 80%, var(--step-mid)) calc(34% + 3px) calc(34% + 26px), rgba(0, 0, 0, 0.3) calc(34% + 26px) calc(34% + 29px), transparent calc(34% + 29px)) no-repeat,
     linear-gradient(180deg, transparent 0 9%, rgba(0, 0, 0, 0.35) 9% calc(9% + 2px), color-mix(in srgb, var(--step-lo) 80%, var(--step-mid)) calc(9% + 2px) calc(9% + 30px), rgba(0, 0, 0, 0.4) calc(9% + 30px) calc(9% + 34px), transparent calc(9% + 34px) 87%, rgba(0, 0, 0, 0.35) 87% calc(87% + 2px), color-mix(in srgb, var(--step-lo) 80%, var(--step-mid)) calc(87% + 2px) calc(87% + 30px), rgba(0, 0, 0, 0.4) calc(87% + 30px) calc(87% + 34px), transparent calc(87% + 34px)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .012' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-v),
     repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), rgba(0, 0, 0, 0.5) calc(25% - 2px) 25%),
     linear-gradient(90deg, color-mix(in srgb, var(--step-lo) 85%, var(--wash)), color-mix(in srgb, var(--step-lo) 70%, var(--step-mid)) 55%, color-mix(in srgb, var(--step-lo) 70%, var(--wash)));
 }
@@ -720,8 +714,6 @@
   --t19s-stone-lo: color-mix(in srgb, var(--umbra) 80%, var(--rock-lo));
 }
 .t19s:not(.tall) {
-  -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent);
-  mask-image: linear-gradient(to bottom, #000 92%, transparent);
 }
 .t19s-hall {
   position: absolute;
@@ -781,8 +773,6 @@
 /* the strips hang from the beam down to the plinth's top and no further: older ones go into the dark, never over the tally */
 .t19s:not(.tall) .t19s-side {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, #000 82%, transparent);
 }
 .t19s-face {
   position: absolute;
@@ -885,7 +875,7 @@
   max-width: 100%;
   padding: 12px 16px 16px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .52 0 0 0 0 .6 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-wood-h),
     var(--card);
   box-shadow: 0 10px 14px -12px var(--umbra);
   rotate: var(--rot, 0deg);
@@ -894,7 +884,7 @@
 }
 :root[data-theme='dark'] .t19s-strip {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .82 0 0 0 0 .9 0 0 0 .2 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-fibre-moon),
     color-mix(in srgb, var(--card) 85%, var(--mist));
 }
 /* the string */
@@ -973,10 +963,6 @@
   cursor: grab;
   -webkit-tap-highlight-color: transparent;
   /* the painting runs to the frame; the edges go soft into the paper (mist is painted at the sides too) */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 94%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 94%, transparent);
-  mask-composite: intersect;
 }
 .t19t-cv {
   position: absolute;

@@ -32,7 +32,10 @@ export function copyrightScene(ctx: SceneCtx) {
   let host: HTMLElement | null = null
   let svg: SVGSVGElement | null = null, front: SVGSVGElement | null = null // behind the drowned pages / in front of them
   let pole: SVGGElement | null = null, lift: SVGGElement | null = null
-  let beam: SVGPathElement | null = null, spot: SVGCircleElement | null = null, source: SVGCircleElement | null = null, beamG: SVGLinearGradientElement | null = null
+  let beamOuter: SVGPathElement | null = null, beamCore: SVGPathElement | null = null
+  let beamMotes: SVGGElement | null = null, waterGlint: SVGEllipseElement | null = null
+  let spot: SVGCircleElement | null = null, source: SVGCircleElement | null = null
+  let beamOuterG: SVGLinearGradientElement | null = null, beamCoreG: SVGLinearGradientElement | null = null
   let geo: { pivot: Pt; tip: Pt; amax: number; feet: { x: number; y: number; s: number }[]; bw: number; by: number } | null = null
   let FW = 0, FH = 0, tall = false
   const deep = h('div', { class: 't30c-deep', 'aria-hidden': 'true' }) // the library under the water: three depth layers, clipped to the pond
@@ -105,7 +108,7 @@ export function copyrightScene(ctx: SceneCtx) {
   // four voices on the data that went in (audit v3 30-4: the user's stone was about output, off topic)
   // the stones lie along the curve of the near bank, from near (bottom left, big) to far (right, smaller) — not a row
   const ARC = [[0.31, 0.955, 1.16], [0.5, 0.9, 1.0], [0.67, 0.855, 0.88], [0.83, 0.815, 0.78]]
-  const ARC_TALL = [[0.2, 0.94, 1.55], [0.46, 0.9, 1.38], [0.68, 0.87, 1.22], [0.87, 0.84, 1.06]]
+  const ARC_TALL = [[0.18, 0.955, 1.32], [0.43, 0.915, 1.18], [0.66, 0.87, 1.08], [0.86, 0.825, 0.98]]
   const spots = (k: number): { x: number; y: number; s: number } => {
     const [x, y, sc] = (tall ? ARC_TALL : ARC)[Math.min(k, 3)]
     return { x: FW * x, y: FH * y, s: sc }
@@ -191,18 +194,47 @@ export function copyrightScene(ctx: SceneCtx) {
     },
   })
 
-  // the lantern beam from the speaking stone onto the bucket, brightest at its source, a glow where it lands
+  // soft, feathered lantern beam from the speaking stone onto the wooden bucket + delicate floating motes & pond shimmer
   function aimBeam() {
-    if (!geo || !beam || !spot || !source || !beamG || heardK < 0) return
+    if (!geo || !beamOuter || !beamCore || !beamMotes || !waterGlint || !spot || !source || !beamOuterG || !beamCoreG || heardK < 0) return
     const f = geo.feet[heardK]
-    const sx = f.x, sy = f.y - (tall ? 46 : 62) * f.s
+    const sx = f.x, sy = f.y - (tall ? 44 : 58) * f.s
     const { tip, bw, by } = geo
-    const cx = tip[0], cy = by + bw * 0.95
+    const cx = tip[0], cy = by + bw * 0.72
     const dx = cx - sx, dy = cy - sy, len = Math.hypot(dx, dy) || 1
-    const nx = -dy / len, ny = dx / len
-    const w0 = bw * 0.12, w1 = bw * 0.95
-    beam.setAttribute('d', `M${f1(sx + nx * w0)} ${f1(sy + ny * w0)}L${f1(cx + nx * w1)} ${f1(cy + ny * w1)}Q${f1(cx + dx / len * w1 * 0.6)} ${f1(cy + dy / len * w1 * 0.6)} ${f1(cx - nx * w1)} ${f1(cy - ny * w1)}L${f1(sx - nx * w0)} ${f1(sy - ny * w0)}Z`)
-    for (const [k, v] of [['x1', sx], ['y1', sy], ['x2', cx], ['y2', cy]] as const) beamG.setAttribute(k, f1(v))
+    const ux = dx / len, uy = dy / len
+    const nx = -uy, ny = ux
+    // Outer feathered atmospheric mist cone
+    const w0o = bw * 0.2, w1o = bw * 1.28
+    const ox = cx + ux * bw * 0.36, oy = cy + uy * bw * 0.36
+    beamOuter.setAttribute('d',
+      `M${f1(sx + nx * w0o)} ${f1(sy + ny * w0o)}` +
+      `Q${f1(sx + dx * 0.5 + nx * (w0o + w1o) * 0.52)} ${f1(sy + dy * 0.5 + ny * (w0o + w1o) * 0.52)} ${f1(ox + nx * w1o)} ${f1(oy + ny * w1o)}` +
+      `Q${f1(ox + ux * w1o * 0.42)} ${f1(oy + uy * w1o * 0.42)} ${f1(ox - nx * w1o)} ${f1(oy - ny * w1o)}` +
+      `Q${f1(sx + dx * 0.5 - nx * (w0o + w1o) * 0.52)} ${f1(sy + dy * 0.5 - ny * (w0o + w1o) * 0.52)} ${f1(sx - nx * w0o)} ${f1(sy - ny * w0o)}Z`)
+    // Inner luminous golden shaft
+    const w0c = bw * 0.08, w1c = bw * 0.58
+    beamCore.setAttribute('d',
+      `M${f1(sx + nx * w0c)} ${f1(sy + ny * w0c)}` +
+      `L${f1(cx + nx * w1c)} ${f1(cy + ny * w1c)}` +
+      `Q${f1(cx + ux * w1c * 0.45)} ${f1(cy + uy * w1c * 0.45)} ${f1(cx - nx * w1c)} ${f1(cy - ny * w1c)}` +
+      `L${f1(sx - nx * w0c)} ${f1(sy - ny * w0c)}Z`)
+    for (const [k, v] of [['x1', sx], ['y1', sy], ['x2', ox], ['y2', oy]] as const) beamOuterG.setAttribute(k, f1(v))
+    for (const [k, v] of [['x1', sx], ['y1', sy], ['x2', cx + ux * bw * 0.2], ['y2', cy + uy * bw * 0.2]] as const) beamCoreG.setAttribute(k, f1(v))
+    // Subtle floating dust motes catching the warm lantern shaft
+    const mr = rng(3080 + heardK * 19)
+    beamMotes.replaceChildren(...Array.from({ length: 8 }, () => {
+      const u = 0.16 + mr() * 0.72
+      const spread = (w0c + (w1c - w0c) * u) * (mr() * 1.5 - 0.75)
+      const mx = sx + dx * u + nx * spread
+      const my = sy + dy * u + ny * spread
+      return s('circle', { class: 't30c-mote', cx: f1(mx), cy: f1(my), r: f1(1.3 + mr() * 1.8), opacity: (0.35 + mr() * 0.48).toFixed(2) })
+    }))
+    // Soft warm glow reflecting on the pond surface beneath the beam
+    waterGlint.setAttribute('cx', f1(sx + dx * 0.42))
+    waterGlint.setAttribute('cy', f1(sy - (sy - cy) * 0.22))
+    waterGlint.setAttribute('rx', f1(bw * 1.25))
+    waterGlint.setAttribute('ry', f1(bw * 0.24))
     spot.setAttribute('cx', f1(cx))
     spot.setAttribute('cy', f1(cy))
     source.setAttribute('cx', f1(sx))
@@ -287,7 +319,7 @@ export function copyrightScene(ctx: SceneCtx) {
       s('path', { class: 't30c-lib-post', d: posts }),
       s('rect', { class: 't30c-lib-plinth', x: f1(lx0 - pw * 2), y: f1(floorY), width: f1(lx1 - lx0 + pw * 4), height: f1(plH) }),
       s('rect', { class: 't30c-lib-post', x: f1(lx0 - pw), y: f1(postTop - beamH), width: f1(lx1 - lx0 + pw * 2), height: f1(beamH) }),
-      s('path', { class: 't30c-lib-roof', d: roof, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30c-lib-roof', d: roof }),
       s('path', { class: 't30c-lib-tile', d: tiles }),
       s('path', { class: 't30c-lib-ridge', d: stroke([[lx0 + ov * 0.45, rb - rh], [lx1 - ov * 0.45, rb - rh]], Math.max(2, rh * 0.14), 0.05, 0.05, 0.6) }),
       s('path', { class: 't30c-lib-rim', d: stroke([[lx1 - ov * 0.5, rb - rh], [lx1 + ov, rb - rh * 0.18]], Math.max(1, rh * 0.07), 0.2, 0.2, 0.3) }))
@@ -350,7 +382,7 @@ export function copyrightScene(ctx: SceneCtx) {
     lift = s('g', { class: 't30c-lift' },
       s('path', { class: 't30c-rope', d: rope }),
       s('g', { class: 't30c-full' }, s('path', { class: 't30c-page', d: spill }), s('path', { class: 't30c-line', d: spillText })),
-      s('path', { class: 't30c-wood', d: b.body, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30c-wood', d: b.body }),
       s('path', { class: 't30c-wood-hi', d: stroke([[tip[0] + bw * 0.34, top + bw * 0.08], [tip[0] + bw * 0.28, top + b.bh - bw * 0.06]], Math.max(1.2, bw * 0.07), 0.2, 0.2, 0.2) }),
       s('path', { class: 't30c-stave', d: b.staves }),
       s('path', { class: 't30c-hoop', d: b.hoops }),
@@ -368,19 +400,28 @@ export function copyrightScene(ctx: SceneCtx) {
     for (const k of [-0.55, 0, 0.55]) net += stroke(curve([wc[0] + wr * k * 0.6, wc[1] - wr * 0.78], [wc[0] + wr * k * 1.25, wc[1]], [wc[0] + wr * k * 0.7, wc[1] + wr * 0.8], 10), Math.max(1.1, wr * 0.06), 0.1, 0.1, 0.5)
     pole = s('g', { class: 't30c-pole', style: `transform-origin:${f1(pivot[0])}px ${f1(pivot[1])}px` },
       s('path', { class: 't30c-cord', d: `M${P(tail)}L${f1(wc[0])} ${f1(wc[1] - wr * 0.78)}` }),
-      s('path', { class: 't30c-weight', d: blob(wc[0], wc[1], wr, wr * 0.82, g.seed + 2, 0.15, 14), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30c-weight', d: blob(wc[0], wc[1], wr, wr * 0.82, g.seed + 2, 0.15, 14) }),
       s('path', { class: 't30c-weight-shade', d: blob(wc[0] + wr * 0.18, wc[1] + wr * 0.2, wr * 0.8, wr * 0.62, g.seed + 3, 0.15, 12) }),
       s('path', { class: 't30c-lash', d: net }),
       bamboo(tail, tip, armW, g.seed + 11, true, 0),
       s('path', { class: 't30c-arm-hi', d: stroke([[pivot[0] + 2, pivot[1] - armW * 0.42], [tip[0] - 2, tip[1] - armW * 0.3]], Math.max(1.2, armW * 0.1), 0.2, 0.3, 0.2) }),
       s('path', { class: 't30c-grab', d: stroke([pivot, tip], Math.max(28, W * 0.03), 0, 0, 1) }))
-    beamG = s('linearGradient', { id: 't30c-beam-g', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 1, y2: 1 },
-      s('stop', { offset: 0, style: 'stop-color:var(--lantern);stop-opacity:.75' }),
-      s('stop', { offset: 0.55, style: 'stop-color:var(--lantern);stop-opacity:.28' }),
-      s('stop', { offset: 1, style: 'stop-color:var(--lantern);stop-opacity:.12' })) as SVGLinearGradientElement
-    beam = s('path', { class: 't30c-beam', fill: 'url(#t30c-beam-g)' })
-    spot = s('circle', { class: 't30c-spot', r: f1(bw * 1.25), fill: 'url(#p2-lamp)' })
-    source = s('circle', { class: 't30c-spot t30c-source', r: f1(bw * 0.5), fill: 'url(#p2-lamp)' })
+    beamOuterG = s('linearGradient', { id: 't30c-beam-outer-g', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 1, y2: 1 },
+      s('stop', { offset: 0, style: 'stop-color:var(--lantern);stop-opacity:.52' }),
+      s('stop', { offset: 0.42, style: 'stop-color:var(--lantern);stop-opacity:.22' }),
+      s('stop', { offset: 0.78, style: 'stop-color:var(--lantern);stop-opacity:.09' }),
+      s('stop', { offset: 1, style: 'stop-color:var(--lantern);stop-opacity:0' })) as SVGLinearGradientElement
+    beamCoreG = s('linearGradient', { id: 't30c-beam-core-g', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 1, y2: 1 },
+      s('stop', { offset: 0, style: 'stop-color:#fff5d6;stop-opacity:.65' }),
+      s('stop', { offset: 0.35, style: 'stop-color:var(--lantern);stop-opacity:.32' }),
+      s('stop', { offset: 0.85, style: 'stop-color:var(--lantern);stop-opacity:.08' }),
+      s('stop', { offset: 1, style: 'stop-color:var(--lantern);stop-opacity:0' })) as SVGLinearGradientElement
+    beamOuter = s('path', { class: 't30c-beam t30c-beam-outer', fill: 'url(#t30c-beam-outer-g)', filter: 'url(#t30c-beam-blur)' })
+    beamCore = s('path', { class: 't30c-beam t30c-beam-core', fill: 'url(#t30c-beam-core-g)', filter: 'url(#t30c-beam-blur-soft)' })
+    beamMotes = s('g', { class: 't30c-beam t30c-beam-motes' })
+    waterGlint = s('ellipse', { class: 't30c-spot t30c-water-glint', fill: 'url(#p2-lamp)' })
+    spot = s('circle', { class: 't30c-spot t30c-bucket-halo', r: f1(bw * 1.55), fill: 'url(#p2-lamp)' })
+    source = s('circle', { class: 't30c-spot t30c-source', r: f1(bw * 0.65), fill: 'url(#p2-lamp)' })
     // the post: a forked trunk, bark strokes, its lit edge
     const postW = Math.max(10, W * (tall ? 0.05 : 0.024))
     let bark = ''
@@ -410,7 +451,12 @@ export function copyrightScene(ctx: SceneCtx) {
           s('stop', { offset: 1, style: 'stop-color:#fff;stop-opacity:0' })),
         s('mask', { id: 't30c-fade', maskUnits: 'userSpaceOnUse', x: f1(-W * 0.05), y: f1(baseY), width: f1(W * 1.1), height: f1(lh * 1.7 + rh) },
           s('rect', { x: f1(-W * 0.05), y: f1(baseY), width: f1(W * 1.1), height: f1(lh * 1.7 + rh), fill: 'url(#t30c-fade-g)' })),
-        beamG),
+        s('filter', { id: 't30c-beam-blur', x: '-40%', y: '-40%', width: '180%', height: '180%' },
+          s('feGaussianBlur', { stdDeviation: '14' })),
+        s('filter', { id: 't30c-beam-blur-soft', x: '-35%', y: '-35%', width: '170%', height: '170%' },
+          s('feGaussianBlur', { stdDeviation: '6' })),
+        beamOuterG,
+        beamCoreG),
       mist(W * 0.5, far - H * 0.14, W * 0.75, H * 0.24),
       moon(mx, my, mr, g.seed + 3, true),
       ...(tall ? [hills(-W * 0.05, W * 1.05, far - H * 0.03, H * 0.36, g.seed + 15, 1, 4), mist(W * 0.5, far - H * 0.2, W * 0.7, H * 0.08)] : []), // a phone: a far range into the sky
@@ -432,18 +478,18 @@ export function copyrightScene(ctx: SceneCtx) {
         s('path', { class: 't30c-break', d: breaks }),
         s('path', { class: 'p2p-ripple', d: rip })),
       s('path', { class: 't30c-bank', d: bank }),
-      s('path', { class: 't30c-shore', d: stroke(curve([-W * 0.02, near - H * 0.003], [W * 0.55, near + H * 0.032], [W * 1.02, near - H * 0.01], 24), Math.max(2, H * 0.006), 0.1, 0.1, 0.5), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30c-shore', d: stroke(curve([-W * 0.02, near - H * 0.003], [W * 0.55, near + H * 0.032], [W * 1.02, near - H * 0.01], 24), Math.max(2, H * 0.006), 0.1, 0.1, 0.5) }),
       // raked sand on the near bank (a phone's deep bank is raked all the way down)
       s('path', { class: 't30c-rake', d: (tall ? [0.04, 0.09, 0.14, 0.2] : [0.05, 0.1, 0.16]).map((k, i) => `M${f1(W * (tall ? 0.04 : 0.22 + i * 0.03))} ${f1(near + H * k)}Q${f1(W * 0.58)} ${f1(near + H * (k + 0.03))} ${f1(W * (tall ? 0.97 : 0.98 - i * 0.03))} ${f1(near + H * k)}`).join('') }),
       wash(blob(W * 0.24, near + H * 0.05, W * 0.1, H * 0.02, g.seed + 9, 0.3), 0.3, 'p2p-wash t30c-moss'),
       reeds(W * 0.97, near + 2, H * 0.14, g.seed + 6, 6),
       grass(W * 0.45, near + H * 0.04, W * 0.04, g.seed + 7),
-      beam, spot, source,
+      waterGlint, beamOuter, beamCore, beamMotes, spot, source,
       // the post and its shadow; the beam and the bucket over the water
       s('ellipse', { class: 't30-contact', cx: f1(post[0] + 4), cy: f1(post[1]), rx: f1(postW * 1.6), ry: f1(postW * 0.3) }),
-      s('path', { class: 't30c-post', d: stroke([post, [pivot[0], pivot[1] + postW * 0.4]], postW, 0.02, 0.05, 0.8), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30c-post', d: stroke([post, [pivot[0], pivot[1] + postW * 0.4]], postW, 0.02, 0.05, 0.8) }),
       s('path', { class: 't30c-bark', d: bark }),
-      s('path', { class: 't30c-fork', d: stroke([[pivot[0] - postW * 0.9, pivot[1] - postW * 1.3], [pivot[0], pivot[1] + postW * 0.6], [pivot[0] + postW * 0.9, pivot[1] - postW * 1.3]], postW * 0.55, 0.1, 0.1, 0.6), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30c-fork', d: stroke([[pivot[0] - postW * 0.9, pivot[1] - postW * 1.3], [pivot[0], pivot[1] + postW * 0.6], [pivot[0] + postW * 0.9, pivot[1] - postW * 1.3]], postW * 0.55, 0.1, 0.1, 0.6) }),
       s('path', { class: 't30c-post-hi', d: stroke([[post[0] + postW * 0.32, post[1] - 4], [pivot[0] + postW * 0.32, pivot[1] + postW]], Math.max(1, postW * 0.14), 0.2, 0.2, 0.2) }),
       s('path', { class: 't30c-lash', d: [0, 1, 2, 3].map((j) => stroke([[pivot[0] - postW * 0.62, pivot[1] + postW * (0.15 + j * 0.32)], [pivot[0] + postW * 0.62, pivot[1] + postW * (0.35 + j * 0.32)]], Math.max(1.2, postW * 0.16), 0.1, 0.1, 0.5)).join('') }),
       lift,

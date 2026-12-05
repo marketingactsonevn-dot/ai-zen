@@ -96,7 +96,7 @@ export function pebble(x: number, y: number, rx: number, seed: number, ry = rx *
   const d = blob(x, y - ry * 0.5, rx, ry, seed, 0.12, 14)
   return s('g', { class: 't35k-pebble' },
     s('ellipse', { class: 't35k-contact', cx: f1(x + rx * 0.1), cy: f1(y), rx: f1(rx * 1.1), ry: f1(Math.max(1.5, ry * 0.35)) }),
-    s('path', { d, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+    s('path', { d, fill: 'url(#p2-rock)' }),
     s('path', { d, fill: 'url(#p2-shade)' }),
     ink(stroke(curve([x - rx * 0.9, y - ry * 0.3], [x, y + ry * 0.35], [x + rx * 0.95, y - ry * 0.4], 8), Math.max(1, rx * 0.12), 0.2, 0.2, 0.2), 't35k-edge', 'rough'),
     ink(stroke(curve([x - rx * 0.6, y - ry * 0.95], [x - rx * 0.1, y - ry * 1.38], [x + rx * 0.45, y - ry * 1.05], 6), Math.max(0.8, rx * 0.12), 0.3, 0.3, 0.1), 't35k-rim'))

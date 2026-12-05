@@ -3,8 +3,12 @@
   "tagline": "Hiểu AI để dùng AI đúng cách",
   "asOf": "2026-11-21",
   "hero": {
+    "kicker": "Vườn đá thiền · 39 trạm tương tác",
     "tagline": "Hiểu AI để dùng AI đúng cách",
-    "enter": "Bước vào vườn"
+    "enter": "Bước vào vườn",
+    "dayDesc": "18 trạm · Nền tảng, sáng tạo & AI Agent",
+    "moonDesc": "21 trạm · Hộp đen, hạ tầng & thực hành",
+    "sandHint": "Chạm hoặc lướt lên mặt cát để khuấy sóng"
   },
   "settings": {
     "title": "Tuỳ chỉnh",

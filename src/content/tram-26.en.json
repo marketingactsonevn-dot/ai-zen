@@ -26,13 +26,12 @@
   "scenes": {
     "lamps": {
       "label": "Four lanterns of theory",
-      "art": "A moonlit night on a mossy mound: in the middle of a tray of raked sand stands a small faceless stone statue — an AI — on a mossy plinth. Behind it, a two-panel paper screen dusted with gold; in front, in an arc, four stone lanterns of different makes. Light one and the statue's shadow stretches across the sand and climbs the screen, a different shape for each lantern: a whole human figure, a faded figure as if looking back at itself, or only the shadow of a stone. Walk around it and the statue is still just stone.",
+      "art": "Four stone lanterns stand behind a statue in raked sand. Each light casts a different silhouette across the sand.",
       "prompt": "What would AI need for consciousness? Light a lamp to explore one theory.",
       "promptNext": "Light the {n} other lanterns — watch the shadow change",
       "count": "Lit {n}/{total} lamps",
       "eyebrow": "{i}/{n} · {name} ({en})",
       "decode": "Human shadow: this theory leaves AI consciousness possible. Stone shadow: today's AI may not meet this theory's conditions.",
-      "hint": "Drag to walk around the statue. Keys 1 to 4 light each lantern.",
       "statue": "an AI",
       "lampAria": "Light the lantern: {name}",
       "lamps": [

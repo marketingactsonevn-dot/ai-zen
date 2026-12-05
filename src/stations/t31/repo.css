@@ -1,60 +1,97 @@
 /* ── Scene 4: two houses ── */
-.t31r { justify-content: safe center; gap: 8px; padding: 8px 12px 52px; }
-.t31r-mock { margin: 0; }
-.t31r-row { display: flex; justify-content: center; gap: clamp(10px, 6vw, 80px); width: 100%; max-width: 900px; }
+.t31r { justify-content: safe center; gap: 8px; padding: 10px 12px 54px; }
+.t31r-mock { margin: 0; text-shadow: 0 0 8px var(--paper); }
+.t31r-row { display: flex; justify-content: center; align-items: stretch; gap: clamp(12px, 5vw, 72px); width: 100%; max-width: 980px; }
 .t31r-house {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  width: min(47%, 400px);
-  padding: 4px 6px 8px;
+  gap: 4px;
+  width: min(48%, 440px);
+  min-width: 0;
+  padding: 6px 10px 10px;
   border-radius: 16px;
   border: 1px solid transparent;
+  background: radial-gradient(ellipse 85% 65% at 50% 62%, color-mix(in srgb, var(--paper) 48%, transparent), transparent);
   transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
 }
-.t31r-art { width: 100%; max-height: min(38vh, 320px); overflow: visible; }
-.t31r-wall { fill: color-mix(in srgb, var(--card) 70%, var(--rock-hi)); }
-:root[data-theme='dark'] .t31r-wall { fill: color-mix(in srgb, var(--rock-lo) 80%, var(--paper)); }
-.t31r-plank { opacity: 0.22; }
+.t31r-art { width: 100%; max-height: min(44vh, 360px); overflow: visible; transition: transform .35s var(--ease); }
+.t31r-house:focus-within .t31r-art, .t31r-house.picked .t31r-art { transform: translateY(-3px); }
+.t31r-wall { fill: color-mix(in srgb, var(--card) 74%, var(--rock-hi)); }
+:root[data-theme='dark'] .t31r-wall { fill: color-mix(in srgb, var(--rock-lo) 82%, var(--paper)); }
+.t31r-plank { opacity: 0.24; }
 .t31r-paper { fill: color-mix(in srgb, var(--card) 80%, var(--stone-2)); }
 :root[data-theme='dark'] .t31r-paper { fill: color-mix(in srgb, var(--stone-2) 70%, var(--paper)); }
-.t31r-paper.lit { fill: color-mix(in srgb, var(--lantern) 70%, var(--moon)); }
+.t31r-paper.lit { fill: color-mix(in srgb, var(--lantern) 76%, var(--moon)); }
 .t31r-lattice { opacity: 0.6; }
-.t31r-jamb { opacity: 0.75; }
-.t31r-inside { fill: var(--lantern); opacity: 0.85; }
-.t31r-spill { fill: url(#p2-lamp); }
+.t31r-jamb { opacity: 0.78; }
+.t31r-inside { fill: var(--lantern); opacity: 0.88; }
+.t31r-spill { fill: url(#p2-lamp); opacity: 0.9; }
 .t31r-shut { fill: color-mix(in srgb, var(--rock-lo) 60%, #5b4330); }
 :root[data-theme='dark'] .t31r-shut { fill: color-mix(in srgb, var(--rock-lo) 70%, #3b2c22); }
 .t31r-board { fill: color-mix(in srgb, var(--rock-lo) 50%, #8a6a48); stroke: var(--wash); stroke-width: 0.8; stroke-opacity: 0.6; }
-.t31r-note { fill: var(--card); opacity: 0.9; }
-.t31r-carve { opacity: 0.7; }
-.t31r-post { opacity: 0.85; }
-.t31r-roof { fill: color-mix(in srgb, var(--wash) 85%, var(--moss-b)); opacity: 0.62; }
-:root[data-theme='dark'] .t31r-roof { opacity: 0.95; }
-.t31r-tiles { fill: var(--moon); opacity: 0.2; }
-:root[data-theme='light'] .t31r-tiles { fill: #fff; opacity: 0.42; }
-.t31r-ridge { opacity: 0.85; }
+.t31r-seal-board { fill: color-mix(in srgb, var(--card) 86%, var(--lantern) 14%); stroke: var(--wash); stroke-width: 0.7; stroke-opacity: 0.55; }
+:root[data-theme='dark'] .t31r-seal-board { fill: color-mix(in srgb, var(--moon) 42%, var(--rock-mid)); }
+.t31r-seal-stamp { fill: var(--vermilion); opacity: 0.92; }
+.t31r-seal-missing { fill: none; stroke: var(--wash); stroke-width: 0.65; stroke-dasharray: 2 2; opacity: 0.45; }
+.t31r-nail { fill: var(--wash); opacity: 0.6; }
+.t31r-note { fill: var(--card); opacity: 0.92; }
+.t31r-carve { opacity: 0.74; }
+.t31r-post { opacity: 0.86; }
+.t31r-roof { fill: color-mix(in srgb, var(--wash) 85%, var(--moss-b)); opacity: 0.65; }
+:root[data-theme='dark'] .t31r-roof { opacity: 0.96; }
+.t31r-tiles { fill: var(--moon); opacity: 0.22; }
+:root[data-theme='light'] .t31r-tiles { fill: #fff; opacity: 0.44; }
+.t31r-ridge { opacity: 0.86; }
 .t31r-foot { stroke: var(--wash); stroke-width: 0.6; stroke-opacity: 0.5; }
-.t31r-broom { opacity: 0.7; }
-.t31r-web { fill: none; stroke: var(--ink); stroke-width: 0.5; opacity: 0.45; }
-:root[data-theme='dark'] .t31r-web { stroke: var(--moon); opacity: 0.4; }
-.t31r-leaf { fill: color-mix(in srgb, var(--vermilion) 35%, var(--moss-b)); opacity: 0.6; }
+.t31r-broom { opacity: 0.75; }
+.t31r-moss { fill: var(--moss-a); opacity: 0.72; }
+.t31r-web { fill: none; stroke: var(--ink); stroke-width: 0.55; opacity: 0.48; }
+:root[data-theme='dark'] .t31r-web { stroke: var(--moon); opacity: 0.44; }
+.t31r-leaf { fill: color-mix(in srgb, var(--vermilion) 38%, var(--moss-b)); opacity: 0.68; }
 .t31r-cold .p2p-lamp-halo { opacity: 0; }
 .t31r-cold .p2p-lamp-body { fill: var(--stone-2); }
-.t31r-name { margin: 0; font: 500 clamp(0.82rem, 2.4vw, 1rem) / 1.2 var(--sans); letter-spacing: 0.01em; overflow-wrap: anywhere; text-align: center; }
-.t31r-val { margin: 0; min-height: 2.6em; font: 400 italic 0.85rem/1.3 var(--serif); color: var(--ink-2); text-align: center; }
-.t31r-pick { padding: 7px 14px; min-height: 36px; font-size: 0.82rem; }
-/* the choice waits until two signals have been compared */
-.t31r:not(.t31r-ready) .t31r-pick { visibility: hidden; }
-.t31r-house.picked { background: radial-gradient(closest-side, color-mix(in srgb, var(--lantern) 16%, transparent), transparent); }
-.t31r-house.picked .t31r-pick { background: var(--ink); color: var(--paper); }
-.t31r-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 560px; }
-.t31r-chip { padding: 6px 12px; min-height: 34px; font-size: 0.8rem; }
-.t31r-panel { max-width: 34rem; min-height: 2.8em; margin: 0 16px; text-align: center; font: 400 0.9rem/1.45 var(--serif); color: var(--ink-2); }
-.t31r-panel p { margin: 0; }
-.t31r-say { font-size: 0.9rem; }
-@media (max-width: 640px) {
-  .t31r { gap: 4px; }
-  .t31r-chip { padding: 5px 10px; min-height: 32px; }
+.t31r-water-refl ellipse { fill: var(--wash); opacity: 0.16; }
+.t31r-water-refl path { fill: none; stroke: var(--moon); stroke-width: 1; stroke-linecap: round; opacity: 0.2; }
+.t31r-water-refl.on ellipse { fill: url(#p2-lamp); opacity: 0.62; }
+.t31r-water-refl.on path { stroke: var(--lantern); opacity: 0.48; }
+/* Interactive architectural spotlight rings linked to the active GitHub signal chip */
+.t31r-spot { fill: color-mix(in srgb, var(--lantern) 14%, transparent); stroke: var(--lantern); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease); }
+:root[data-theme='light'] .t31r-spot { fill: color-mix(in srgb, var(--vermilion) 10%, transparent); stroke: var(--vermilion); }
+.t31r[data-sig='readme'] .t31r-spot[data-part='readme'],
+.t31r[data-sig='stars'] .t31r-spot[data-part='stars'],
+.t31r[data-sig='forks'] .t31r-spot[data-part='forks'],
+.t31r[data-sig='issues'] .t31r-spot[data-part='issues'],
+.t31r[data-sig='releases'] .t31r-spot[data-part='releases'],
+.t31r[data-sig='license'] .t31r-spot[data-part='license'] {
+  opacity: 0.95;
+  animation: t31r-pulse 2.4s ease-in-out infinite alternate;
 }
+@keyframes t31r-pulse { from { stroke-opacity: 0.55; } to { stroke-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .t31r-spot { animation: none !important; transition: none; } }
+:root[data-quality='low'] .t31r-spot { animation: none !important; }
+.t31r-name { margin: 0; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--paper) 74%, transparent); font: 500 clamp(0.82rem, 2.2vw, 0.98rem) / 1.3 ui-monospace, monospace; letter-spacing: 0.01em; overflow-wrap: anywhere; text-align: center; }
+.t31r-val { flex: 1; margin: 2px 0 0; min-height: 2.6em; padding: 3px 10px; border-radius: 8px; background: color-mix(in srgb, var(--paper) 72%, transparent); font: 400 italic 0.85rem/1.35 var(--serif); color: var(--ink-2); text-align: center; }
+.t31r-pick { padding: 7px 14px; min-height: 44px; font-size: 0.82rem; }
+/* the choice waits until two signals have been compared */
+.t31r:not(.t31r-ready) .t31r-pick { display: none; visibility: hidden; }
+.t31r-house.picked { border-color: color-mix(in srgb, var(--lantern) 48%, transparent); background: radial-gradient(closest-side, color-mix(in srgb, var(--lantern) 18%, transparent), color-mix(in srgb, var(--paper) 55%, transparent)); }
+.t31r-house.picked .t31r-pick { background: var(--ink); color: var(--paper); }
+.t31r-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 580px; }
+.t31r-chip { padding: 6px 13px; min-height: 44px; font-size: 0.82rem; }
+.t31r-chip.read::before { content: '✓ '; }
+.t31r-panel { max-width: 36rem; min-height: 2.8em; margin: 0 16px; padding: 6px 14px; border-radius: 10px; background: color-mix(in srgb, var(--paper) 78%, transparent); text-align: center; font: 400 0.9rem/1.45 var(--serif); color: var(--ink-2); }
+.t31r-panel p { margin: 0; }
+.t31r-say { font-size: 0.9rem; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--paper) 76%, transparent); }
+@media (max-width: 640px) {
+  .t31r { gap: 4px; padding: 6px 8px 48px; }
+  .t31r-chip { padding: 5px 10px; }
+  .t31r-art { max-height: 28vh; }
+}
+.t31r-count { margin: 0; color: var(--ink-2); font: 500 .8rem/1.4 var(--sans); text-shadow: 0 0 8px var(--paper); }
+.t31r-gable { fill: color-mix(in srgb, var(--rock-mid) 62%, var(--wash)); }
+.t31r-eave { fill: color-mix(in srgb, var(--rock-mid) 72%, var(--moon)); }
+.t31r-bank { fill: url(#p2-wash-v); opacity: .58; }
+.t31r-val:empty, .t31r-panel:empty, .t31r-say:empty { display: none; }
+.t31r > .g11-night { opacity: .82; }
+:root[data-theme='light'] .t31r > .g11-night { opacity: .66; }

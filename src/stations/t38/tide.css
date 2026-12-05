@@ -9,8 +9,6 @@
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 92%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 92%, transparent);
 }
 .t38m-cv {
   position: absolute;
@@ -53,9 +51,9 @@
 .t38m-tag.under {
   transform: translate(-50%, 0);
 }
-/* on the horizon the moon is near the right edge: its label reads leftward from it */
+/* on the horizon the moon sits at the right end of the arc: place its label cleanly beneath the disc, clear of tick 3 */
 .t38m.is-end .t38m-tag {
-  transform: translate(calc(-100% + 0.6rem), -100%);
+  transform: translate(-50%, 66px);
 }
 /* the reading: written on the sand above its stake (wide, placed by the scene); on a phone in the sky left of the pole */
 .t38m-read {

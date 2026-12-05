@@ -399,9 +399,12 @@ export function blueprintScene(ctx: SceneCtx) {
     if (feet) Object.assign(feet.style, { left: `${f1(lx)}px`, top: `${f1(baseY + FW * 0.12)}px` })
     // the strips hang by strings from a bamboo rack standing on the table: right of the lamp (wide), in front of it (tall)
     const sw = o.wide ? clamp(W * 0.078, 100, 120) : clamp(W * 0.33, 108, 136)
+    const sidePad = Math.max(W * 0.04, 32)
+    const rw = sw * 2 + 62
+    const rx0 = o.wide ? Math.min(lx + FW * 1.2, W - sidePad - rw) : W * 0.06
     const rack = o.wide
-      ? { x0: lx + FW * 1.2, x1: lx + FW * 1.2 + sw * 2 + 62, top: H * 0.42, foot: H * 0.82 }
-      : { x0: W * 0.035, x1: W * 0.965, top: baseY + FW * 0.18 + feetH, foot: o.near - 4 }
+      ? { x0: rx0, x1: rx0 + rw, top: H * 0.42, foot: H * 0.82 }
+      : { x0: W * 0.06, x1: W * 0.94, top: baseY + FW * 0.18 + feetH, foot: o.near - 4 }
     const stripY = rack.top + 20
     Object.assign(stripBox.style, { left: `${f1((rack.x0 + rack.x1) / 2)}px`, top: `${f1(stripY)}px`, width: `${f1(sw * 2 + 14)}px` })
     root.style.setProperty('--sth', `${f1(Math.max(40, rack.foot - stripY - 22))}px`)
@@ -411,10 +414,11 @@ export function blueprintScene(ctx: SceneCtx) {
     // spec.md lying on the table at the front left (wide), a slip on the strip under the table (tall); the folded card
     if (o.wide) {
       const sw2 = Math.min(W * 0.245, 350)
-      Object.assign(spec.style, { left: `${f1(W * 0.055)}px`, bottom: `${f1(A - o.near + 4)}px`, width: `${f1(sw2)}px`, top: '' })
-      Object.assign(tent.style, { left: `${f1(W * 0.055 + sw2 + 70)}px`, top: `${f1(o.near - 64)}px` })
+      const sl = Math.max(W * 0.055, 42)
+      Object.assign(spec.style, { left: `${f1(sl)}px`, bottom: `${f1(A - o.near + 4)}px`, width: `${f1(sw2)}px`, top: '' })
+      Object.assign(tent.style, { left: `${f1(sl + sw2 + 70)}px`, top: `${f1(o.near - 64)}px` })
     } else {
-      Object.assign(spec.style, { left: `${f1(W * 0.03)}px`, bottom: `${f1(A - H + 2)}px`, width: `${f1(W * 0.58)}px`, top: '' })
+      Object.assign(spec.style, { left: `${f1(W * 0.05)}px`, bottom: `${f1(A - H + 2)}px`, width: `${f1(W * 0.56)}px`, top: '' })
       Object.assign(tent.style, { left: `${f1(W * 0.8)}px`, top: `${f1(H - 92)}px` })
     }
     paintRoom(o, rack)

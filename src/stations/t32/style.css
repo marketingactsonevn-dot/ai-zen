@@ -3,8 +3,8 @@
 .t32,
 .t32p {
   /* washi: long fibres + fine grain (static, for paper surfaces in the scene) */
-  --t32-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .4 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --t32-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --t32-fibre: var(--grain-wood-h);
+  --t32-grain: var(--grain-ink);
   --t32-wood: linear-gradient(176deg, color-mix(in srgb, var(--step-hi) 72%, var(--lantern)), color-mix(in srgb, var(--step-mid) 78%, var(--lantern)) 55%, color-mix(in srgb, var(--step-lo) 72%, var(--lantern)));
 }
 .t32 {
@@ -15,15 +15,11 @@
   font-family: var(--serif);
 }
 :root[data-theme='dark'] :is(.t32, .t32p) {
-  --t32-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .87 0 0 0 0 .95 .26 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --t32-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .87 0 0 0 0 .95 .36 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --t32-fibre: var(--grain-fibre-moon);
+  --t32-grain: var(--grain-moon);
 }
 /* the painting has no frame: it fades into the page at its edges */
 .t32-bleed {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 86%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 86%, transparent);
-  mask-composite: intersect;
 }
 /* the insight sits over the painting's low mist, not under it */
 .scene:has(.t32, .t32p) > .scene-foot {
@@ -46,8 +42,6 @@
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--paper) 62%, transparent) 55%, color-mix(in srgb, var(--paper) 70%, transparent) 78%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 .t32-cv {
   position: absolute;
@@ -403,10 +397,9 @@
     repeating-linear-gradient(178deg, color-mix(in srgb, var(--umbra) 8%, transparent) 0 1px, transparent 1px 7px),
     linear-gradient(176deg, color-mix(in srgb, var(--step-hi) 70%, var(--lantern)), color-mix(in srgb, var(--step-mid) 75%, var(--lantern)) 60%, color-mix(in srgb, var(--step-lo) 70%, var(--lantern)));
   color: color-mix(in srgb, var(--umbra) 88%, var(--wash));
-  font-style: italic;
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--moon) 35%, transparent), inset 0 -2px 3px -1px color-mix(in srgb, var(--umbra) 45%, transparent), 0 10px 18px -12px var(--umbra);
   color: var(--stone-text);
-  font: 400 0.8rem/1.42 var(--serif);
+  font: italic 400 0.8rem/1.42 var(--serif);
   animation: p2-rise 0.8s var(--ease) both;
 }
 .t32t-rule::before {
@@ -738,23 +731,43 @@
 .t32l-lamp[aria-pressed='false'] {
   cursor: copy;
 }
-/* a small dark wooden plaque nailed to the shelf's edge, the name cut in pale */
+/* a crisp dark wooden plaque nailed to the shelf's edge, carrying each tool's logo emblem and name */
 .t32l-name {
   position: absolute;
   translate: -50% -50%;
-  padding: 2px 7px 3px;
-  border-radius: 1px;
-  background: var(--t32-grain), linear-gradient(176deg, color-mix(in srgb, var(--rock-lo) 70%, var(--lantern) 10%), color-mix(in srgb, var(--rock-lo) 55%, var(--umbra)));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--moon) 25%, transparent), 0 2px 3px -1px color-mix(in srgb, var(--umbra) 70%, transparent);
-  color: color-mix(in srgb, var(--moon) 82%, var(--lantern));
-  font: 600 0.72rem/1.15 var(--serif);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 4px;
+  background: var(--t32-grain), linear-gradient(176deg, color-mix(in srgb, var(--rock-lo) 76%, var(--lantern) 12%), color-mix(in srgb, var(--rock-lo) 58%, var(--umbra)));
+  border: 1px solid color-mix(in srgb, var(--moon) 22%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--moon) 25%, transparent), 0 3px 6px -2px color-mix(in srgb, var(--umbra) 78%, transparent);
+  color: color-mix(in srgb, var(--moon) 88%, var(--lantern));
+  font: 600 0.82rem/1.15 var(--serif);
   letter-spacing: 0.02em;
   text-shadow: 0 -1px 0 color-mix(in srgb, var(--umbra) 70%, transparent);
   white-space: nowrap;
   pointer-events: none;
 }
+.t32l-logo {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: color-mix(in srgb, var(--lantern) 76%, var(--moon));
+}
+.t32l-h {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.t32l-h .t32l-logo {
+  width: 18px;
+  height: 18px;
+  color: var(--vermilion);
+}
 .t32l-name small {
-  font-size: 0.92em;
+  font-size: 0.88em;
   font-weight: 400;
   font-style: italic;
 }
@@ -945,8 +958,7 @@
 .t32l-fact {
   font-size: 0.88em;
 }
-.t32l-info .src-btn,
-.t32l-info .p2m {
+.t32l-info .src-btn {
   text-shadow: none;
 }
 .t32l-foot {
@@ -980,9 +992,6 @@
   width: 1px;
   height: 10px;
   background: color-mix(in srgb, var(--umbra) 70%, transparent);
-}
-.t32l-hint {
-  color: color-mix(in srgb, var(--vermilion) 80%, var(--umbra));
 }
 
 /* ── Scene 4: the first stone lantern (stepPath: the four parts lie in the moss, set them part on part) ── */
@@ -1078,10 +1087,6 @@
 }
 /* the scene's ground and sky melt into the paper at the frame's edges (no panel) */
 .t32p .p2s-scape {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 88%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 88%, transparent);
-  mask-composite: intersect;
 }
 /* a phone: the step's line goes up into the sky, clear of the parts in the moss */
 .t32p .p2s.cols .p2s-note {
@@ -1199,6 +1204,10 @@
 .p2s.lit .t32p-halo {
   opacity: 1;
 }
+.t32p .p2s-line,
+.t32p .p2s-band {
+  display: none !important;
+}
 /* the parts: granite, ink edges, moss, a moonlit lip; their names on small brushed tags beside them */
 .t32p .p2s-stone.has-art {
   container-type: inline-size;
@@ -1206,6 +1215,10 @@
   padding: 0;
   color: var(--stone-text);
   cursor: grab;
+  z-index: 6;
+}
+.t32p .p2s-stone.has-art.drag {
+  z-index: 12 !important;
 }
 .t32p .p2s-stone.has-art.placed {
   cursor: default;
@@ -1213,18 +1226,20 @@
 .t32p .p2s-label {
   position: absolute;
   left: 50%;
-  top: calc(100% + 2px);
+  top: calc(100% + 6px);
   translate: -50% 0;
   display: block;
   width: max-content;
-  max-width: min(170px, 96cqi);
-  padding: 0;
+  max-width: min(186px, 98cqi);
+  padding: 3px 9px;
+  border-radius: 6px;
   overflow: visible;
-  background: none;
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
   color: var(--ink);
   font: 500 0.78rem/1.25 var(--serif);
   text-align: center;
-  text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper);
+  text-shadow: none;
   -webkit-line-clamp: unset;
 }
 /* set in the lantern: the step is carved on the standing stone (its tier's line, base at the bottom) */
@@ -1232,17 +1247,22 @@
   left: var(--lx, 0px);
   top: var(--ly, 0px);
   translate: none;
-  width: var(--lw, 150px);
+  width: var(--lw, 220px);
   max-width: none;
-  height: var(--lh, 40px);
-  /* block, not flex: the "Mái · " prefix (::before) must flow in the same line box as the step, not stand as a column */
+  height: var(--lh, 52px);
+  padding: 2px 4px;
+  box-sizing: border-box;
+  background: none;
+  border: 0;
+  /* block, not flex: the "Bước 1 · " prefix (::before) flows inline with the step text */
   display: block;
   align-content: center;
   text-align: center;
-  color: color-mix(in srgb, var(--ink) 88%, var(--rock-lo));
+  color: color-mix(in srgb, var(--ink) 92%, var(--rock-lo));
   font-size: 0.8rem;
-  line-height: 1.2;
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--rock-hi) 70%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 45%, transparent);
+  line-height: 1.28;
+  overflow-wrap: break-word;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--rock-hi) 75%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 35%, transparent);
   pointer-events: none;
 }
 :root[data-theme='dark'] .t32p .p2s-stone.placed .p2s-label {
@@ -1382,6 +1402,14 @@
   opacity: 1;
   filter: drop-shadow(0 0 3px var(--lantern));
 }
+.t32p-flame {
+  fill: #fff8dc;
+  opacity: 0;
+  transition: opacity 0.9s 0.15s;
+}
+.p2s.lit .t32p-flame {
+  opacity: 0.92;
+}
 .t32p .p2s-stone.has-art.placed {
   filter: none;
   pointer-events: none;
@@ -1409,9 +1437,9 @@
   --x-gold: color-mix(in srgb, var(--lantern) 55%, var(--rock-hi));
 }
 :root[data-theme='dark'] .t32x {
-  /* washi stays washi at night: a cream sheet in lamplight, the ink dark on it */
-  --x-washi: color-mix(in srgb, var(--moon) 58%, var(--rock-mid));
-  --x-ink: color-mix(in srgb, var(--umbra) 82%, var(--wash));
+  /* washi stays washi at night: warm moonlit parchment without blinding glare, crisp dark ink */
+  --x-washi: color-mix(in srgb, var(--moon) 34%, var(--rock-mid));
+  --x-ink: #0e1320;
   --x-silk: color-mix(in srgb, var(--moss-a) 60%, var(--rock-mid));
   --x-outer: color-mix(in srgb, var(--rock-lo) 60%, var(--moss-b));
   --x-gold: color-mix(in srgb, var(--lantern) 45%, var(--rock-mid));
@@ -1574,30 +1602,6 @@
   inset: 0;
   border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
   background: radial-gradient(60% 40% at 50% 75%, var(--moon), color-mix(in srgb, var(--lantern) 85%, var(--moon)) 60%, transparent);
-}
-/* the model-name caveat: a slip of paper pinned to the plaster beside the scroll */
-.t32x-note {
-  position: absolute;
-  z-index: 3;
-  margin: 0;
-  padding: 10px 12px 9px;
-  background: var(--t32-fibre), color-mix(in srgb, var(--card) 90%, var(--lantern) 6%);
-  box-shadow: 0 6px 12px -8px var(--umbra);
-  color: var(--ink-2);
-  font: italic 400 0.76rem/1.42 var(--serif);
-  rotate: 1.5deg;
-  animation: p2-rise 0.7s var(--ease) both;
-}
-.t32x-note::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 4px;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, var(--moon), var(--rock-lo));
 }
 /* the paper: washi, one command typeset large, the note on where to type it in the margin, then the chat in ink */
 .t32x-sheet {
@@ -1828,9 +1832,6 @@
   height: 420px;
 }
 .t32x-fold { position: absolute; z-index: 4; }
-.t32x-fold:has(.p2k-fold.open) { z-index: 60; }
-.t32x-fold .p2k-panel { position: absolute; bottom: 100%; width: min(540px, 88vw); max-height: min(68vh, 620px); overflow-y: auto; background: var(--card); }
-.t32p .p2s-sheet:has(.p2k-fold.open) { top: 8% !important; bottom: auto !important; max-height: 80%; z-index: 60; }
 .t32x.tall .t32x-door {
   min-height: 44px;
   padding: 6px 12px 6px 22px;
@@ -1851,11 +1852,3 @@
 .t32x-sheet > * { flex-shrink: 0; }
 .t32x.tall .t32x-fold .p2k-slip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .t32x.tall .t32x-fold .p2k-slip-art { width: 60px; }
-
-/* Unfold the note over its own scene, with its lower edge safely on the stage. */
-:is(.t32x-fold, .t32p .p2s-sheet):has(.p2k-fold.open) { position: absolute; z-index: 1000; left: 50% !important; right: auto !important; top: auto !important; bottom: 20px !important; width: min(560px, calc(100% - 32px)) !important; max-height: calc(100% - 40px) !important; transform: translateX(-50%); padding: 4px; overflow-y: auto; overscroll-behavior: contain; background: none; }
-:is(.t32x-fold, .t32p .p2s-sheet):has(.p2k-fold.open) .p2k-fold { position: relative; inset: auto; display: block; max-height: none; width: 100%; }
-:is(.t32x-fold, .t32p .p2s-sheet) .p2k-fold.open > .p2k-panel { position: relative; inset: auto; width: 100%; max-height: none; overflow: visible; }
-:is(.t32x-fold, .t32p .p2s-sheet) .p2k-fold.open > .p2k-slip { display: none; }
-
-.t32x-fold:has(.p2k-fold.open) { top: 12px !important; bottom: auto !important; max-height: calc(var(--t32-reading-height, 100%) - 24px) !important; }

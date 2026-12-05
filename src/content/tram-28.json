@@ -26,14 +26,12 @@
   "scenes": {
     "gardeners": {
       "label": "CPU và GPU xử lý khác nhau",
-      "art": "Một quả đồi bậc thang như khay bonsai dưới trăng rằm thấp: 25 bậc cong, mỗi bậc 40 luống rêu, máng tre chạy dọc mép mọi bậc với một vòi nhỏ trên mỗi luống. Tiền cảnh trái, lão làm vườn bằng giấy đứng trên đá bước cạnh đèn đá, bình tưới đặt trên hòn đá bên ông; trên đỉnh đồi, nút tre đầu máng nối với mạch nước.",
-      "hint": "Kéo để xoay khay vườn. Chạm bình tưới để xem cách làm lần lượt, rồi chạm nút tre trên đỉnh đồi để xem nhiều luống được tưới cùng lúc.",
+      "art": "Dưới trăng có 25 bậc ruộng, mỗi bậc 40 luống. Một bình tưới đi qua từng luống. Khi mở máng tre, nước lan trên cả 25 bậc cùng lúc.",
       "group": "So sánh xử lý lần lượt và xử lý song song",
       "one": "1 bình tưới · CPU",
       "oneAria": "Bình tưới đại diện cho CPU: các lõi mạnh xử lý công việc linh hoạt và điều phối các bước",
       "many": "1.000 vòi tre · GPU",
       "manyAria": "Nhiều vòi tưới đại diện cho GPU: nhiều phép tính nhỏ có thể được xử lý cùng lúc",
-      "rows": "Đã tưới {n}/1.000 luống",
       "sep": ".",
       "done": "Đã tưới xong toàn bộ luống trong mô phỏng.",
       "insight": {
@@ -47,9 +45,9 @@
         "source": "t28-cuda-guide"
       },
       "prompts": [
-        "Chạm bình tưới cạnh người làm vườn để bắt đầu cách tưới lần lượt.",
-        "Người làm vườn đang tưới từng luống. Chạm nút tre trên đỉnh đồi để so với cách xử lý song song.",
-        "Các vòi đang tưới nhiều luống cùng lúc. Chạm bình tưới nếu muốn xem lại cách làm lần lượt."
+        "Chọn bình tưới hoặc máng tre. Để ý xem những luống nào nhận nước trước.",
+        "Thử máng tre để xem nước lan cùng lúc trên nhiều bậc ruộng.",
+        "Thử bình tưới để theo dõi từng luống nhận nước."
       ]
     },
     "scaling": {

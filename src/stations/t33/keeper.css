@@ -6,10 +6,6 @@
 
 /* the sky melts into the page at its foot too (the dawn band is a full-height wash) */
 .t33k .t33k-sky {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, #000 62%, transparent 96%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, #000 62%, transparent 96%);
-  mask-composite: intersect;
 }
 /* sky: the moon's road is a faint wash strung with a paper lantern per hour; they light as the night passes */
 .t33k-arc { fill: var(--moon); opacity: 0.16; }
@@ -192,8 +188,6 @@ ellipse.t33k-sand { fill: color-mix(in srgb, var(--paper-2) 74%, var(--card)); }
 /* a desk: the sand runs on under the prompt to the foot of the frame */
 @media (min-width: 641px) {
   .t33k .t33-fade {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 90%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 90%, transparent);
   }
 }
 
@@ -298,12 +292,8 @@ ellipse.t33k-sand { fill: color-mix(in srgb, var(--paper-2) 74%, var(--card)); }
 /* a phone stacks the picture over the words: the picture melts into the page at its foot, the words sit below */
 @media (max-width: 640px) {
   .t33k .t33-fade {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 calc(var(--art, 62%) - 30px), transparent calc(var(--art, 62%) + 14px));
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 calc(var(--art, 62%) - 30px), transparent calc(var(--art, 62%) + 14px));
   }
   .t33k .t33k-sky {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 calc(var(--art, 62%) - 60px), transparent calc(var(--art, 62%) + 10px));
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 calc(var(--art, 62%) - 60px), transparent calc(var(--art, 62%) + 10px));
   }
   /* the words fill the space under the picture; the examples behind ⓘ scroll inside it */
   .t33k-skytext { left: 4%; width: 92%; top: calc(var(--art, 62%) + 6px); bottom: 6px; display: flex; flex-direction: column; }

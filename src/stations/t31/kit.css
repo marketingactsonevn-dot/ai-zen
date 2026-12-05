@@ -1,8 +1,8 @@
 /* Garden 11 (stations 31–33): shared night backdrop, room, lantern, painted helpers, pills and the take-away sheet. */
 .g11 {
-  --g11-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --g11-grain: var(--grain-ink);
   /* dó paper: long fibres + fine grain */
-  --g11-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .4 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --g11-fibre: var(--grain-wood-h);
   position: absolute;
   inset: 0;
   overflow: hidden auto; /* safety net: a very short screen scrolls instead of clipping */
@@ -14,8 +14,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 :root[data-theme='dark'] .g11 {
-  --g11-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .87 0 0 0 0 .95 .36 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --g11-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .87 0 0 0 0 .95 .26 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --g11-grain: var(--grain-moon);
+  --g11-fibre: var(--grain-fibre-moon);
 }
 .g11 > :not(.g11-night, .g11-sheet, .g11-take, .g11-paint, .g11-free) {
   position: relative;
@@ -29,12 +29,6 @@
   pointer-events: none;
 }
 .g11-paint { overflow: visible; }
-
-/* room */
-.g11-slat { fill: var(--wash); opacity: 0.035; }
-:root[data-theme='dark'] .g11-slat { opacity: 0.26; }
-.g11-node { fill: var(--wash); opacity: 0.06; }
-:root[data-theme='dark'] .g11-node { fill: var(--moon); opacity: 0.035; }
 
 /* shared paint pieces */
 .g11-ink { fill: var(--ink); }
@@ -69,24 +63,6 @@
 .g11-seal { fill: var(--vermilion); opacity: 0.85; }
 .g11-glow { fill: var(--lantern); }
 .g11-halo { fill: url(#p2-lamp); }
-
-/* flame: hidden until lit (an ancestor with .on, or .g11-flame.on) */
-.g11-flame-body { fill: url(#p2-lamp-body); }
-.g11-flame-core { fill: var(--moon); opacity: 0.9; }
-.g11-flame-halo { opacity: 0.9; }
-
-/* lantern: pale paper until lit */
-.g11-lan { overflow: visible; }
-.g11-lan .p2p-lamp-halo { opacity: 0; transition: opacity 0.7s var(--ease); }
-.g11-lan-shade { fill: color-mix(in srgb, var(--card) 70%, var(--stone-2)); opacity: 0.86; transition: opacity 0.7s var(--ease); }
-:root[data-theme='dark'] .g11-lan-shade { fill: color-mix(in srgb, var(--stone) 60%, var(--paper-2)); opacity: 0.9; }
-.g11-tassel { fill: var(--vermilion); opacity: 0.75; }
-.on > .g11-lan .p2p-lamp-halo,
-.on .g11-lan .p2p-lamp-halo,
-.g11-lan.on .p2p-lamp-halo { opacity: 0.9; }
-.on > .g11-lan .g11-lan-shade,
-.on .g11-lan .g11-lan-shade,
-.g11-lan.on .g11-lan-shade { opacity: 0; }
 
 /* HTML surfaces painted like paper or stone */
 .g11-dopaper {

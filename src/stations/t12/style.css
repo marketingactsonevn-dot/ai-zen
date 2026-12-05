@@ -22,13 +22,9 @@
 :root[data-theme='dark'] .t12 .t12-wallfoot { fill: var(--stone); fill-opacity: 0.25; }
 .t12 .t12-over { fill: var(--moss); opacity: 0.2; }
 :root[data-theme='dark'] .t12 .t12-over { opacity: 0.3; }
-.t12 .t12-hill { fill: var(--ink); fill-opacity: 0.05; }
-.t12 .t12-hedge { fill: var(--moss); fill-opacity: 0.2; }
 .t12 .t12-rake { fill: var(--rake); }
 .t12 .t12-rake-hi { fill: var(--rake-hi); }
 .t12 .t12-ring { fill: var(--ink); fill-opacity: 0.2; }
-:root[data-theme='dark'] .t12 .t12-hill { fill-opacity: 0.07; }
-:root[data-theme='dark'] .t12 .t12-hedge { fill-opacity: 0.3; }
 :root[data-theme='dark'] .t12 .t12-ring { fill-opacity: 0.14; }
 
 .t12 .t12-moss-a { fill: var(--moss-2); fill-opacity: 0.32; }
@@ -136,16 +132,16 @@
   top: 0;
   overflow: visible;
 }
-.t12 .t12-l-cast { fill: var(--ink); fill-opacity: 0.16; }
-.t12 .t12-l-body { fill: var(--stone-2); }
-.t12 .t12-l-top { fill: var(--stone-3); }
-.t12 .t12-l-shade { fill: var(--ink); fill-opacity: 0.17; }
-.t12 .t12-l-dry { fill: var(--ink); fill-opacity: 0.2; }
-.t12 .t12-l-ink { fill: var(--ink); fill-opacity: 0.84; }
-.t12 .t12-l-ink2 { fill: var(--ink); fill-opacity: 0.45; }
-.t12 .t12-l-carve { fill: var(--ink); fill-opacity: 0.5; }
-.t12 .t12-l-moss { fill: var(--moss); fill-opacity: 0.6; }
-.t12 .t12-l-gleam { fill: var(--card); fill-opacity: 0.55; }
+.t12 .t12-l-cast { fill: var(--ink); fill-opacity: 0.2; }
+.t12 .t12-l-body { fill: color-mix(in srgb, var(--stone-2) 78%, var(--ink-3)); }
+.t12 .t12-l-top { fill: color-mix(in srgb, var(--card) 55%, var(--stone-3)); }
+.t12 .t12-l-shade { fill: var(--ink); fill-opacity: 0.24; }
+.t12 .t12-l-dry { fill: var(--ink); fill-opacity: 0.22; }
+.t12 .t12-l-ink { fill: var(--ink); fill-opacity: 0.88; }
+.t12 .t12-l-ink2 { fill: var(--ink); fill-opacity: 0.56; }
+.t12 .t12-l-carve { fill: var(--ink); fill-opacity: 0.58; }
+.t12 .t12-l-moss { fill: var(--moss); fill-opacity: 0.78; }
+.t12 .t12-l-gleam { fill: var(--card); fill-opacity: 0.72; }
 .t12 .t12-void { fill: var(--ink); fill-opacity: 0.9; }
 .t12 .t12-flame-o { fill: var(--vermilion); }
 .t12 .t12-flame-i { fill: var(--card); fill-opacity: 0.9; }
@@ -583,7 +579,6 @@
 }
 
 .t12c-pop {
-  --pk: 1;
   --pfs: 16px;
   position: absolute;
   z-index: 6;
@@ -861,4 +856,5 @@
 :root[data-theme='dark'] .t12r .t12r-water { fill: #050807; fill-opacity: 0.9; }
 :root[data-theme='dark'] .t12r .t12r-wring { stroke: var(--ink-2); }
 :root[data-theme='dark'] .t12r .t12r-moon ellipse { fill: var(--ink); filter: drop-shadow(0 0 3px var(--glow-moss)); }
-:root[data-theme='dark'] .t12r .t12-ring { fill-opacity: 0.12; }
+:root[data-theme='dark'] .t12r .t12-ring { fill-opacity: 0.22; }
+:root[data-theme='dark'] .t12r .t12-st-rim { fill-opacity: 0.55; }

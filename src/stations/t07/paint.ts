@@ -254,94 +254,356 @@ function leaf(p: Pal, x: number, y: number, rad: number, notch: number, seed: nu
 }
 
 /**
- * A koi in a few brush strokes: a body that swells behind the head and thins to the tail, translucent fins,
- * a split tail flicked as two strokes, coloured patches washed in, and a few dry-brush scale marks.
+ * A graceful sumi-e Nishikigoi (Japanese koi) painted along a smooth Catmull-Rom S-curve:
+ * sculpted rounded snout with sweeping barbels (whiskers), full shoulder tapering smoothly to a
+ * slender caudal peduncle, translucent multi-rayed pectoral/pelvic/dorsal/split-veil tail fins,
+ * organic kohaku/sumi markings cleanly clipped inside the body contour, subtle dorsal shading,
+ * and soft water-depth shadow.
  */
-function koi(p: Pal, spine: Pt[], w: number, body: string, spot: string, seed: number, op = 0.92, spotOp = 0.9) {
+function koi(
+  p: Pal,
+  ctrl: Pt[],
+  w: number,
+  style: 'kohaku' | 'sumi',
+  seed: number,
+) {
   const r = rng(seed)
   const g = s('g')
-  const n = spine.length - 1
+  // Smooth Catmull-Rom spline resampling (36 pts) so the body curves organically with zero angular kinks
+  const spine: Pt[] = []
+  const m = ctrl.length - 1
+  const segs = 9
+  for (let i = 0; i < m; i++) {
+    const p0 = ctrl[Math.max(0, i - 1)]
+    const p1 = ctrl[i]
+    const p2 = ctrl[i + 1]
+    const p3 = ctrl[Math.min(m, i + 2)]
+    for (let j = 0; j < segs; j++) {
+      const t = j / segs, t2 = t * t, t3 = t2 * t
+      const cr = (a: number, b: number, c: number, d: number) =>
+        0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3)
+      spine.push([cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1])])
+    }
+  }
+  spine.push(ctrl[m])
+
+  // Arc-length table for uniform t in [0..1]
+  const arc: number[] = [0]
+  for (let i = 1; i < spine.length; i++) {
+    arc.push(arc[i - 1] + Math.hypot(spine[i][0] - spine[i - 1][0], spine[i][1] - spine[i - 1][1]))
+  }
+  const totalLen = arc[arc.length - 1] || 1
   const at = (t: number): Pt => {
-    const i = Math.min(n - 1, Math.floor(t * n))
-    const f = t * n - i
-    return [spine[i][0] + (spine[i + 1][0] - spine[i][0]) * f, spine[i][1] + (spine[i + 1][1] - spine[i][1]) * f]
+    const target = Math.max(0, Math.min(1, t)) * totalLen
+    let hi = 1
+    while (hi < arc.length - 1 && arc[hi] < target) hi++
+    const lo = hi - 1
+    const f = (target - arc[lo]) / Math.max(1e-4, arc[hi] - arc[lo])
+    return [spine[lo][0] + (spine[hi][0] - spine[lo][0]) * f, spine[lo][1] + (spine[hi][1] - spine[lo][1]) * f]
   }
   const dir = (t: number) => {
-    const [ax, ay] = at(Math.max(0, t - 0.03))
-    const [bx, by] = at(Math.min(1, t + 0.03))
+    const [ax, ay] = at(Math.max(0, t - 0.02))
+    const [bx, by] = at(Math.min(1, t + 0.02))
     return Math.atan2(by - ay, bx - ax)
   }
-  const off = (t: number, side: number, k: number): Pt => {
+  const off = (t: number, side: number, dist: number): Pt => {
     const [x, y] = at(t)
     const d = dir(t) + (side * Math.PI) / 2
-    return [x + Math.cos(d) * w * k, y + Math.sin(d) * w * k]
+    return [x + Math.cos(d) * dist, y + Math.sin(d) * dist]
   }
-  // head → tail width: a rounded head, fullest a third of the way down, a slender tail root
-  const prof = (t: number) => (t < 0.3 ? 0.6 + 0.4 * Math.sin((t / 0.3) * (Math.PI / 2)) : Math.max(0.1, Math.cos(((t - 0.3) / 0.7) * (Math.PI / 2)) ** 1.25))
-  const shadow = spine.map(([x, y]) => [x + 22, y + 30] as Pt)
-  g.append(B(shadow, w, p.ink, { a: 0, b: 0, min: 0.05, wf: prof }, { 'fill-opacity': 0.1, filter: 'url(#mist)' }))
-  // pectoral fins: two pale fans swept back from behind the head
+
+  // True koi dorsal half-width profile: rounded snout → broad gill shoulders (t≈0.24) → sleek taper → slender tail peduncle
+  const halfW = (t: number) => {
+    if (t <= 0) return 0
+    if (t < 0.24) {
+      const u = t / 0.24
+      return w * 0.5 * Math.pow(Math.sin(u * Math.PI * 0.5), 0.72)
+    }
+    const u = (t - 0.24) / 0.76
+    return w * 0.5 * Math.max(0.085, Math.pow(Math.cos(u * Math.PI * 0.48), 1.48))
+  }
+
+  // Build exact smooth closed body silhouette polygon
+  const N = 40
+  const leftPts: Pt[] = []
+  const rightPts: Pt[] = []
+  for (let i = 0; i <= N; i++) {
+    const t = i / N
+    const hw = halfW(t)
+    leftPts.push(off(t, -1, hw))
+    rightPts.push(off(t, 1, hw))
+  }
+  const [hx, hy] = at(0)
+  const hd = dir(0)
+  const snoutTip: Pt = [hx - Math.cos(hd) * w * 0.09, hy - Math.sin(hd) * w * 0.09]
+  const bodyPts: Pt[] = [snoutTip, ...leftPts.slice(1), ...rightPts.slice(1).reverse()]
+  const bodyPath = (dx = 0, dy = 0) =>
+    `M${(bodyPts[0][0] + dx).toFixed(1)} ${(bodyPts[0][1] + dy).toFixed(1)}` +
+    bodyPts.slice(1).map(([x, y]) => `L${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}`).join('') + 'Z'
+
+  const clipId = `koi-clip-${seed}`
+  const gradId = `koi-grad-${seed}`
+  const defs = s('defs', null,
+    s('clipPath', { id: clipId }, s('path', { d: bodyPath() })),
+    s('linearGradient', { id: gradId, x1: 0, y1: 0, x2: 1, y2: 1 },
+      style === 'kohaku'
+        ? s('stop', { offset: '0%', 'stop-color': p.bg, 'stop-opacity': 1 })
+        : s('stop', { offset: '0%', 'stop-color': p.ink2, 'stop-opacity': 0.86 }),
+      style === 'kohaku'
+        ? s('stop', { offset: '100%', 'stop-color': p.stone, 'stop-opacity': 0.38 })
+        : s('stop', { offset: '100%', 'stop-color': p.ink, 'stop-opacity': 0.94 }),
+    ),
+  )
+  g.append(defs)
+
+  // 1. Soft water-depth shadow cast onto pond floor
+  g.append(P(bodyPath(20, 28), p.ink, { 'fill-opacity': style === 'kohaku' ? 0.11 : 0.09, filter: 'url(#mist)' }))
+
+  // 2. Wide, graceful, translucent fan-shaped pectoral fins (behind gill plates, t=0.21..0.34)
+  const finFill = style === 'kohaku' ? p.stone : p.ink
+  const finRayCol = style === 'kohaku' ? p.ink2 : p.ink
   for (const sd of [-1, 1]) {
-    const [fx, fy] = off(0.22, sd, 0.3)
-    const d = dir(0.22) + sd * 2.2
-    g.append(B([[fx, fy], [fx + Math.cos(d) * w * 0.45, fy + Math.sin(d) * w * 0.45], [fx + Math.cos(d + sd * 0.45) * w * 0.8, fy + Math.sin(d + sd * 0.45) * w * 0.8]], w * 0.4, p.ink, { a: 0.05, b: 0.55, min: 0.1 }, { 'fill-opacity': 0.13, filter: 'url(#wash)' }))
-    g.append(B([[fx, fy], [fx + Math.cos(d + sd * 0.3) * w * 0.75, fy + Math.sin(d + sd * 0.3) * w * 0.75]], 2.2, p.ink, { a: 0.1, b: 0.6 }, { 'fill-opacity': 0.25 }))
+    const baseA = off(0.21, sd, halfW(0.21) * 0.78)
+    const baseB = off(0.35, sd, halfW(0.35) * 0.72)
+    const d0 = dir(0.24)
+    const sweep = d0 + sd * 1.18
+    const leadTip: Pt = [baseA[0] + Math.cos(sweep) * w * 0.92, baseA[1] + Math.sin(sweep) * w * 0.92]
+    const midOuter: Pt = [
+      baseA[0] + Math.cos(sweep + sd * 0.42) * w * 1.02,
+      baseA[1] + Math.sin(sweep + sd * 0.42) * w * 1.02,
+    ]
+    const trailTip: Pt = [
+      baseB[0] + Math.cos(d0 + sd * 2.02) * w * 0.62,
+      baseB[1] + Math.sin(d0 + sd * 2.02) * w * 0.62,
+    ]
+    const finD = `M${baseA[0].toFixed(1)} ${baseA[1].toFixed(1)}Q${leadTip[0].toFixed(1)} ${leadTip[1].toFixed(1)} ${midOuter[0].toFixed(1)} ${midOuter[1].toFixed(1)}Q${trailTip[0].toFixed(1)} ${trailTip[1].toFixed(1)} ${baseB[0].toFixed(1)} ${baseB[1].toFixed(1)}Z`
+    g.append(P(finD, finFill, { 'fill-opacity': style === 'kohaku' ? 0.24 : 0.28, filter: 'url(#wash)' }))
+    // Delicate leading-edge bone & 4 translucent ink rays
+    g.append(B([baseA, [(baseA[0] + leadTip[0]) * 0.52, (baseA[1] + leadTip[1]) * 0.52], midOuter], 2.6, finRayCol, { a: 0.08, b: 0.7 }, { 'fill-opacity': 0.36 }))
+    for (let k = 1; k <= 4; k++) {
+      const u = k / 5
+      const sx = baseA[0] + (baseB[0] - baseA[0]) * u
+      const sy = baseA[1] + (baseB[1] - baseA[1]) * u
+      const tx = midOuter[0] + (trailTip[0] - midOuter[0]) * u
+      const ty = midOuter[1] + (trailTip[1] - midOuter[1]) * u
+      g.append(B([[sx, sy], [(sx + tx) * 0.5, (sy + ty) * 0.5], [tx, ty]], 1.4, finRayCol, { a: 0.1, b: 0.8 }, { 'fill-opacity': 0.2 }))
+    }
   }
-  // the split tail: two strokes flicked apart from the tail root
-  const [tx, ty] = at(0.97)
-  const td = dir(0.95)
+
+  // 3. Smaller swept pelvic fins (t=0.52..0.63)
   for (const sd of [-1, 1]) {
-    const d = td + sd * 0.38
-    // each lobe a veil of thin ink, curling at its tip
-    const tip: Pt = [tx + Math.cos(d + sd * 0.35) * w * 1.45, ty + Math.sin(d + sd * 0.35) * w * 1.45]
-    const mid: Pt = [tx + Math.cos(d) * w * 0.75, ty + Math.sin(d) * w * 0.75]
-    g.append(B([[tx - Math.cos(td) * w * 0.2, ty - Math.sin(td) * w * 0.2], mid, tip], w * 0.62, p.ink, { a: 0.15, b: 0.75, min: 0.05 }, { 'fill-opacity': 0.14, filter: 'url(#wash)' }))
-    g.append(B([[tx, ty], [mid[0] + Math.cos(d + sd * 1.57) * w * 0.12, mid[1] + Math.sin(d + sd * 1.57) * w * 0.12], tip], 2.6, p.ink, { a: 0.1, b: 0.6 }, { 'fill-opacity': 0.4, filter: 'url(#rough)' }))
-    g.append(B([[tx, ty], [mid[0] - Math.cos(d + sd * 1.57) * w * 0.1, mid[1] - Math.sin(d + sd * 1.57) * w * 0.1], [tip[0] - Math.cos(td) * w * 0.25, tip[1] - Math.sin(td) * w * 0.25]], 1.6, p.ink, { a: 0.2, b: 0.6 }, { 'fill-opacity': 0.25 }))
+    const pA = off(0.51, sd, halfW(0.51) * 0.7)
+    const pB = off(0.63, sd, halfW(0.63) * 0.65)
+    const d1 = dir(0.56)
+    const pOut: Pt = [pA[0] + Math.cos(d1 + sd * 1.65) * w * 0.46, pA[1] + Math.sin(d1 + sd * 1.65) * w * 0.46]
+    const pD = `M${pA[0].toFixed(1)} ${pA[1].toFixed(1)}Q${pOut[0].toFixed(1)} ${pOut[1].toFixed(1)} ${pB[0].toFixed(1)} ${pB[1].toFixed(1)}Z`
+    g.append(P(pD, finFill, { 'fill-opacity': style === 'kohaku' ? 0.18 : 0.24, filter: 'url(#wash)' }))
   }
-  // a dark contour first (it shows round the pale body), then the body itself
-  g.append(B(spine, w + 6, p.ink, { a: 0, b: 0, min: 0.05, wf: prof, wob: 0.05 }, { 'fill-opacity': 0.55, filter: 'url(#rough)' }),
-    B(spine, w, body, { a: 0, b: 0, min: 0.05, wf: prof, wob: 0.03 }, { 'fill-opacity': op, filter: 'url(#rough)' }))
-  // patches of colour, washed in along the back
-  for (const [t0, k, len] of [[0.12, 0.55, 0.16], [0.42, 0.42, 0.2], [0.7, 0.3, 0.1]]) {
-    const t1 = t0 + r() * 0.04
-    const pts: Pt[] = [off(t1, (r() - 0.5) * 0.4, 0.1), at(t1 + len * 0.5), off(t1 + len, (r() - 0.5) * 0.4, 0.08)]
-    g.append(B(pts, w * k * prof(t1 + len * 0.5), spot, { a: 0.3, b: 0.4, wob: 0.3 }, { 'fill-opacity': spotOp, filter: 'url(#wash)' }))
+
+  // 4. Lush flowing double-lobed veil tail (caudal fin) flicking smoothly along the tail tangent
+  const [tx, ty] = at(0.98)
+  const td = dir(0.96)
+  // Slight curl matching the tail curve direction
+  const bend = dir(0.98) - dir(0.75)
+  const tailCurl = Math.max(-0.45, Math.min(0.45, bend * 1.2))
+  const notch: Pt = [tx + Math.cos(td + tailCurl * 0.5) * w * 0.68, ty + Math.sin(td + tailCurl * 0.5) * w * 0.68]
+  for (const sd of [-1, 1]) {
+    const aLobe = td + tailCurl * 0.6 + sd * 0.42
+    const c1: Pt = [tx + Math.cos(aLobe + sd * 0.25) * w * 0.92, ty + Math.sin(aLobe + sd * 0.25) * w * 0.92]
+    const tip: Pt = [tx + Math.cos(aLobe + tailCurl * 0.35) * w * 1.72, ty + Math.sin(aLobe + tailCurl * 0.35) * w * 1.72]
+    const c2: Pt = [tx + Math.cos(aLobe - sd * 0.14 + tailCurl * 0.4) * w * 1.18, ty + Math.sin(aLobe - sd * 0.14 + tailCurl * 0.4) * w * 1.18]
+    const rootPt = off(0.96, sd, halfW(0.96) * 0.7)
+    const lobeD = `M${rootPt[0].toFixed(1)} ${rootPt[1].toFixed(1)}Q${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${tip[0].toFixed(1)} ${tip[1].toFixed(1)}Q${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${notch[0].toFixed(1)} ${notch[1].toFixed(1)}L${tx.toFixed(1)} ${ty.toFixed(1)}Z`
+    g.append(P(lobeD, finFill, { 'fill-opacity': style === 'kohaku' ? 0.26 : 0.34, filter: 'url(#wash)' }))
+    // Crisp veil tail outer edge & 3 flowing ink rays
+    g.append(B([rootPt, c1, tip], 2.4, finRayCol, { a: 0.08, b: 0.75 }, { 'fill-opacity': 0.36 }))
+    for (let k = 1; k <= 3; k++) {
+      const f = k / 4
+      const rx = tip[0] * (1 - f * 0.38) + notch[0] * (f * 0.38)
+      const ry = tip[1] * (1 - f * 0.38) + notch[1] * (f * 0.38)
+      const mx = (tx + rx) * 0.5 + Math.cos(aLobe + sd * 1.57) * w * 0.06
+      const my = (ty + ry) * 0.5 + Math.sin(aLobe + sd * 1.57) * w * 0.06
+      g.append(B([[tx, ty], [mx, my], [rx, ry]], 1.5, finRayCol, { a: 0.1, b: 0.85 }, { 'fill-opacity': 0.22 }))
+    }
   }
-  // dorsal fin: a dark line along the spine
-  g.append(B([at(0.3), at(0.45), at(0.62)], w * 0.09, p.ink, { a: 0.25, b: 0.5 }, { 'fill-opacity': 0.35, filter: 'url(#rough)' }))
-  // dry-brush scale marks on the shoulders
-  const scales = s('g', { filter: 'url(#dry)' })
-  for (let i = 0; i < 9; i++) {
-    const t = 0.26 + i * 0.045
-    const side = i % 2 ? 1 : -1
-    const [x, y] = off(t, side, 0.22 * prof(t))
+
+  // 5. Sculpted koi body + delicate sumi contour & inner markings strictly clipped inside the body
+  g.append(P(bodyPath(), `url(#${gradId})`, { 'fill-opacity': style === 'kohaku' ? 0.98 : 0.88 }))
+  const inside = s('g', { 'clip-path': `url(#${clipId})` })
+
+  // Subtle 3D cylindrical volume shading along the shadowed flank
+  const shadowStrip: Pt[] = []
+  for (let i = 2; i <= N - 2; i += 2) {
+    const t = i / N
+    shadowStrip.push(off(t, 1, halfW(t) * 0.62))
+  }
+  inside.append(B(shadowStrip, w * 0.34, p.ink, { a: 0.2, b: 0.3 }, { 'fill-opacity': style === 'kohaku' ? 0.11 : 0.24, filter: 'url(#wash)' }))
+
+  if (style === 'kohaku') {
+    // Classic Japanese Tancho-Sanke / Kohaku vermilion Hi markings (flowing asymmetrical patches)
+    const headSpot = at(0.11)
+    inside.append(P(blob(headSpot[0], headSpot[1], w * 0.22, w * 0.2, seed + 1, 0.16, 18), p.verm, { 'fill-opacity': 0.9, filter: 'url(#wash)' }))
+    const shoulder = off(0.32, -1, halfW(0.32) * 0.18)
+    inside.append(P(blob(shoulder[0], shoulder[1], w * 0.42, w * 0.3, seed + 2, 0.22, 20), p.verm, { 'fill-opacity': 0.88, filter: 'url(#wash)' }))
+    const midBack = off(0.56, 1, halfW(0.56) * 0.15)
+    inside.append(P(blob(midBack[0], midBack[1], w * 0.3, w * 0.22, seed + 3, 0.2, 18), p.verm, { 'fill-opacity': 0.84, filter: 'url(#wash)' }))
+    const tailPatch = at(0.77)
+    inside.append(P(blob(tailPatch[0], tailPatch[1], w * 0.18, w * 0.13, seed + 4, 0.18, 16), p.verm, { 'fill-opacity': 0.78, filter: 'url(#wash)' }))
+    // Two delicate sumi (ebony) Sanke accent flecks near the shoulder & tail
+    const s1 = off(0.41, 1, halfW(0.41) * 0.35)
+    const s2 = off(0.67, -1, halfW(0.67) * 0.22)
+    inside.append(
+      P(blob(s1[0], s1[1], w * 0.11, w * 0.08, seed + 5, 0.22, 14), p.ink, { 'fill-opacity': 0.72, filter: 'url(#rough)' }),
+      P(blob(s2[0], s2[1], w * 0.08, w * 0.06, seed + 6, 0.2, 12), p.ink, { 'fill-opacity': 0.62, filter: 'url(#rough)' }),
+    )
+  } else {
+    // Graceful Kuro-koi / Showa: misty pale dorsal sheen + deep velvety sumi patches + warm vermilion head ember
+    const hiPts: Pt[] = []
+    for (let i = 3; i <= 30; i += 3) hiPts.push(off(i / N, -1, halfW(i / N) * 0.24))
+    inside.append(B(hiPts, w * 0.24, p.bg, { a: 0.2, b: 0.3 }, { 'fill-opacity': 0.28, filter: 'url(#wash)' }))
+    const k1 = at(0.14)
+    inside.append(P(blob(k1[0], k1[1], w * 0.15, w * 0.14, seed + 7, 0.18, 16), p.verm, { 'fill-opacity': 0.68, filter: 'url(#wash)' }))
+    const k2 = off(0.44, -1, halfW(0.44) * 0.16)
+    inside.append(P(blob(k2[0], k2[1], w * 0.34, w * 0.24, seed + 8, 0.22, 18), p.ink, { 'fill-opacity': 0.5, filter: 'url(#wash)' }))
+  }
+
+  // Subtle crescent gill curves & fine dorsal scale glint
+  for (const sd of [-1, 1]) {
+    const g1 = off(0.18, sd, halfW(0.18) * 0.88)
+    const g2 = off(0.22, sd, halfW(0.22) * 0.42)
+    inside.append(B([g1, g2], 1.8, p.ink, { a: 0.2, b: 0.6 }, { 'fill-opacity': style === 'kohaku' ? 0.25 : 0.35 }))
+  }
+  const scales = s('g', { opacity: style === 'kohaku' ? 0.2 : 0.18 })
+  for (let i = 0; i < 12; i++) {
+    const t = 0.27 + i * 0.036
+    const row = i % 2 ? 0.26 : -0.22
+    const [sx, sy] = off(t, Math.sign(row) || 1, halfW(t) * Math.abs(row))
     const d = dir(t)
-    scales.append(B([[x - Math.cos(d + 0.9 * side) * w * 0.08, y - Math.sin(d + 0.9 * side) * w * 0.08], [x, y], [x + Math.cos(d - 0.9 * side) * w * 0.08, y + Math.sin(d - 0.9 * side) * w * 0.08]], w * 0.06, p.ink, { a: 0.3, b: 0.3 }, { 'fill-opacity': 0.4 }))
+    const sc = w * 0.055 * (1 - t * 0.45)
+    scales.append(B([
+      [sx - Math.cos(d + 1.0) * sc, sy - Math.sin(d + 1.0) * sc],
+      [sx + Math.cos(d) * sc * 0.45, sy + Math.sin(d) * sc * 0.45],
+      [sx - Math.cos(d - 1.0) * sc, sy - Math.sin(d - 1.0) * sc],
+    ], 1.4, style === 'kohaku' ? p.ink2 : p.bg, { a: 0.25, b: 0.25 }))
   }
-  g.append(scales)
-  // eyes and a hint of the mouth
+  inside.append(scales)
+  g.append(inside)
+
+  // Clean delicate sumi-e outline along the flanks (stronger on shaded edge, airy on lit edge)
+  g.append(
+    B(leftPts.slice(1, N - 1), 2.4, p.ink, { a: 0.12, b: 0.35 }, { 'fill-opacity': style === 'kohaku' ? 0.34 : 0.42, filter: 'url(#rough)' }),
+    B(rightPts.slice(1, N - 1), 3.6, p.ink, { a: 0.1, b: 0.3 }, { 'fill-opacity': style === 'kohaku' ? 0.56 : 0.62, filter: 'url(#rough)' }),
+  )
+
+  // 6. Flowing ribbon-like dorsal fin curving gently off the spine
+  const dorsalBase: Pt[] = []
+  const dorsalEdge: Pt[] = []
+  for (let i = 0; i <= 10; i++) {
+    const t = 0.32 + (i / 10) * 0.42
+    dorsalBase.push(at(t))
+    const sway = Math.sin((i / 10) * Math.PI) * w * 0.18
+    dorsalEdge.push(off(t, style === 'kohaku' ? 1 : -1, sway))
+  }
+  const dorsalD = `M${dorsalBase[0][0].toFixed(1)} ${dorsalBase[0][1].toFixed(1)}` +
+    dorsalEdge.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join('') +
+    dorsalBase.slice().reverse().map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join('') + 'Z'
+  g.append(
+    P(dorsalD, style === 'kohaku' ? p.ink2 : p.bg, { 'fill-opacity': style === 'kohaku' ? 0.18 : 0.22, filter: 'url(#wash)' }),
+    B(dorsalEdge, 2.1, p.ink, { a: 0.15, b: 0.55 }, { 'fill-opacity': style === 'kohaku' ? 0.42 : 0.5 }),
+  )
+
+  // 7. Delicate curved koi barbels (whiskers) + glossy dark eyes set cleanly at the cheek rim
   for (const sd of [-1, 1]) {
-    const [ex, ey] = off(0.07, sd, 0.2)
-    g.append(P(ell(ex, ey, w * 0.045), p.ink))
+    const [bx, by] = off(0.035, sd, halfW(0.04) * 0.92)
+    const wb = hd + sd * 1.15
+    const bMid: Pt = [bx + Math.cos(wb) * w * 0.18, by + Math.sin(wb) * w * 0.18]
+    const bTip: Pt = [bMid[0] + Math.cos(wb + sd * 0.55) * w * 0.16, bMid[1] + Math.sin(wb + sd * 0.55) * w * 0.16]
+    g.append(B([[bx, by], bMid, bTip], 1.7, p.ink, { a: 0.05, b: 0.85, min: 0.1 }, { 'fill-opacity': 0.52 }))
+
+    const [ex, ey] = off(0.085, sd, halfW(0.09) * 0.82)
+    g.append(
+      P(ell(ex, ey, w * 0.052, w * 0.044), p.bg, { 'fill-opacity': 0.8 }),
+      P(ell(ex, ey, w * 0.036, w * 0.032), p.ink, { 'fill-opacity': 0.95 }),
+      P(ell(ex - w * 0.01, ey - w * 0.01, w * 0.012), p.bg, { 'fill-opacity': 0.9 }),
+    )
   }
-  const [mx, my] = at(0)
-  const md = dir(0.02)
-  g.append(B([[mx + Math.cos(md + 1.4) * w * 0.12, my + Math.sin(md + 1.4) * w * 0.12], [mx - Math.cos(md) * w * 0.04, my - Math.sin(md) * w * 0.04], [mx + Math.cos(md - 1.4) * w * 0.12, my + Math.sin(md - 1.4) * w * 0.12]], 2.4, p.ink, { a: 0.2, b: 0.2 }, { 'fill-opacity': 0.5 }))
+  void r
+  return g
+}
+
+/** A delicate sumi-e pink/vermilion lotus blossom resting beside a pad. */
+function lotusFlower(p: Pal, cx: number, cy: number, rad: number) {
+  const g = s('g')
+  // Soft shadow on water
+  g.append(P(ell(cx + 8, cy + 10, rad * 1.08, rad * 0.96), p.ink, { 'fill-opacity': 0.08, filter: 'url(#mist)' }))
+  // Outer ring of 8 cupped petals
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + 0.25
+    const tx = cx + Math.cos(a) * rad * 1.12
+    const ty = cy + Math.sin(a) * rad * 1.12
+    const nx = -Math.sin(a) * rad * 0.34
+    const ny = Math.cos(a) * rad * 0.34
+    const d = `M${cx.toFixed(1)} ${cy.toFixed(1)}Q${((cx + tx) * 0.5 + nx).toFixed(1)} ${((cy + ty) * 0.5 + ny).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${((cx + tx) * 0.5 - nx).toFixed(1)} ${((cy + ty) * 0.5 - ny).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)}Z`
+    g.append(
+      P(d, p.bg, { 'fill-opacity': 0.92, filter: 'url(#wash)' }),
+      P(d, p.verm, { 'fill-opacity': 0.28, filter: 'url(#wash)' }),
+    )
+  }
+  // Inner ring of 6 blush petals
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + 0.65
+    const tx = cx + Math.cos(a) * rad * 0.72
+    const ty = cy + Math.sin(a) * rad * 0.72
+    const nx = -Math.sin(a) * rad * 0.24
+    const ny = Math.cos(a) * rad * 0.24
+    const d = `M${cx.toFixed(1)} ${cy.toFixed(1)}Q${((cx + tx) * 0.5 + nx).toFixed(1)} ${((cy + ty) * 0.5 + ny).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${((cx + tx) * 0.5 - nx).toFixed(1)} ${((cy + ty) * 0.5 - ny).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)}Z`
+    g.append(P(d, p.verm, { 'fill-opacity': 0.45, filter: 'url(#wash)' }))
+  }
+  // Golden-vermilion stamen core
+  g.append(P(ell(cx, cy, rad * 0.2), p.verm, { 'fill-opacity': 0.85 }))
   return g
 }
 
 function sceneKoi(p: Pal) {
   const svg = frame(p)
+  // Soft concentric water ripples where the koi glide beneath the surface
   const ring = s('g', { filter: 'url(#rough)' })
-  for (const [x, y, rr] of [[520, 520, 70], [520, 520, 130], [520, 520, 200], [330, 760, 60], [330, 760, 112]] as const)
-    ring.append(P(brush(Array.from({ length: 33 }, (_, i) => [x + Math.cos(i / 5) * rr, y + Math.sin(i / 5) * rr * 0.92] as Pt), 3, { a: 0.2, b: 0.3 }).d, p.ink, { 'fill-opacity': 0.08 }))
-  svg.append(ring, leaf(p, 200, 220, 190, 40, 2), leaf(p, 860, 170, 150, 140, 5), leaf(p, 120, 860, 130, 320, 9))
-  // a kohaku (white with vermilion) and a dark koi circling each other
-  svg.append(koi(p, [[372, 330], [440, 400], [510, 470], [566, 560], [598, 660], [596, 760]], 96, p.bg, p.verm, 3, 1))
-  // the other one is all ink: a pale wash body with darker sumi patches
-  svg.append(koi(p, [[800, 560], [722, 628], [632, 670], [530, 676], [440, 644]], 74, p.ink, p.ink, 11, 0.32, 0.55))
-  svg.append(leaf(p, 830, 840, 210, 230, 13), leaf(p, 560, 120, 64, 200, 17))
+  for (const [x, y, rr, op] of [
+    [480, 490, 82, 0.085],
+    [480, 490, 148, 0.06],
+    [480, 490, 224, 0.04],
+    [350, 720, 56, 0.075],
+    [350, 720, 108, 0.045],
+  ] as const) {
+    ring.append(
+      P(
+        brush(
+          Array.from({ length: 36 }, (_, i) => [x + Math.cos((i / 35) * Math.PI * 2) * rr, y + Math.sin((i / 35) * Math.PI * 2) * rr * 0.92] as Pt),
+          2.6,
+          { a: 0.2, b: 0.3 },
+        ).d,
+        p.ink,
+        { 'fill-opacity': op },
+      ),
+    )
+  }
+  // Back lotus leaves (slightly submerged in mist)
+  svg.append(ring, leaf(p, 185, 210, 178, 42, 2), leaf(p, 855, 178, 152, 145, 5), leaf(p, 130, 845, 134, 320, 9))
+  // Graceful yin-yang koi pair gliding in harmonious S-curves without colliding
+  // Companion Kuro-koi deeper in the pond, arcing along the lower right → left
+  svg.append(
+    koi(p, [[748, 534], [692, 622], [608, 694], [500, 730], [392, 718]], 78, 'sumi', 11),
+  )
+  // Hero Kohaku-Sanke koi gliding cleanly through the open water center-left → upper right
+  svg.append(
+    koi(p, [[334, 326], [420, 368], [486, 444], [520, 538], [504, 636], [452, 710]], 94, 'kohaku', 3),
+  )
+  // Foreground lotus pads + a blooming blush lotus blossom framing the pond
+  svg.append(
+    leaf(p, 835, 835, 204, 228, 13),
+    leaf(p, 588, 130, 68, 200, 17),
+    lotusFlower(p, 745, 250, 54),
+  )
   return svg
 }
 

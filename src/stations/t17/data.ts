@@ -45,7 +45,6 @@ export const CATS: Category[] = ['text', 'image', 'video', '3d', 'audio']
 export const ASOF = COMPANY_DATA.asOf
 export const badgeText = () => fill(C.badge, { date: viDate(ASOF) })
 
-export const regionOf = (c: Company): Region => (c.country === 'cn' ? 'cn' : c.country === 'us' || c.country === 'uk-us' ? 'us' : 'other')
 export const ORDER: Region[] = ['us', 'cn', 'other']
 /** Short motto: the company's own, else the shared philosophy of its region (from the brief). */
 export const motto = (c: Company): Fact | undefined => C.companies[c.id]?.motto ?? C.regionMotto[c.country ?? '']

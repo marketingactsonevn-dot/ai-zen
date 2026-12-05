@@ -26,8 +26,6 @@
 }
 /* only the foot melts into the paper (the insight sits there); the sides are the window's own edges */
 .t21r-cv {
-  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent);
-  mask-image: linear-gradient(to bottom, #000 84%, transparent);
 }
 .t21r-fade { opacity: 0; }
 .t21r-text {
@@ -132,8 +130,6 @@
 }
 .t21s-sky { will-change: transform; max-width: none; }
 .t21s-cv {
-  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
-  mask-image: linear-gradient(to bottom, #000 86%, transparent);
 }
 .t21s-fade { opacity: 0; }
 .t21s-stage { position: absolute; inset: 0 var(--gutter); outline: none; border-radius: 14px; }
@@ -220,8 +216,6 @@
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent);
-  mask-image: linear-gradient(to bottom, #000 90%, transparent);
 }
 :root[data-theme='dark'] .t21t { --t21-ink: color-mix(in srgb, var(--paper) 55%, var(--umbra)); --t21-ink-hi: color-mix(in srgb, var(--rock-lo) 80%, var(--lantern) 10%); --t21-clay: color-mix(in srgb, var(--rock-lo) 70%, var(--lantern) 12%); }
 .t21t.grab { cursor: grabbing; }
@@ -443,8 +437,6 @@
   max-width: none;
   overflow: visible;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
-  mask-image: linear-gradient(to bottom, #000 86%, transparent);
 }
 .t21c-front { z-index: 5000; }
 .t21c-water { fill: url(#p2-water-v); }
@@ -526,8 +518,6 @@
 .t21t-data { padding: 8px; background: color-mix(in srgb, var(--paper) 88%, transparent); }
 /* A folded note at the verge; opening keeps its natural content height. */
 .t21s-card { position: absolute; z-index: 4; left: calc(var(--gutter, 0px) + 8px); bottom: 8px; width: min(38rem, calc(100% - 2 * var(--gutter, 0px) - 16px)); cursor: auto; user-select: text; }
-.t21s-card:has(.p2k-fold.open) { z-index: 8; }
-.t21s-card .p2k-panel { max-height: var(--t21s-card-room); overscroll-behavior: contain; scrollbar-width: thin; }
 .t21s-card .p2k-slip-title { white-space: normal; }
 /* A small ink seal pauses the demonstration; revealing the strings belongs to the painted controller. */
 .t21s-pause { position: absolute; right: calc(var(--gutter, 0px) + 14px); top: 14px; z-index: 6; width: 44px; height: 44px; padding: 11px; border: 1px solid color-mix(in srgb, var(--ink-3) 45%, transparent); border-radius: 48% 44% 46% 42%; background: color-mix(in srgb, var(--paper) 32%, transparent); color: var(--ink-2); cursor: pointer; }

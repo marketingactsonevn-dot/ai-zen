@@ -16,10 +16,10 @@ function icon(kind: number) {
       const b = s('g', { transform: `rotate(${rot} ${(x0 + x1) / 2} ${(y0 + y1) / 2})` })
       const r = rng(seed)
       b.append(
-        s('path', { class: 'card', d: `M${x0} ${y0}L${x1} ${y0}L${x1 + 1} ${y1}L${x0} ${y1}Z`, filter: 'url(#ink-rough)' }),
+        s('path', { class: 'card', d: `M${x0} ${y0}L${x1} ${y0}L${x1 + 1} ${y1}L${x0} ${y1}Z` }),
         s('path', { class: 'k', 'fill-opacity': 0.1, d: blob(x1 - 8, (y0 + y1) / 2, 10, (y1 - y0) * 0.5, seed, 0.2), filter: 'url(#ink-wash)' }),
-        s('path', { class: 't6p-cover', d: brush([[x0 - 1, y0 + 0.6], [x1 + 1, y0 + 0.4]], 2.4, { a: 0.02, b: 0.04, min: 0.8, wob: 0.1 }).d, filter: 'url(#ink-rough)' }),
-        s('path', { class: 't6p-cover', d: brush([[x0 - 1, y1 - 0.6], [x1 + 1.5, y1 - 0.4]], 2.4, { a: 0.02, b: 0.04, min: 0.8, wob: 0.1 }).d, filter: 'url(#ink-rough)' }),
+        s('path', { class: 't6p-cover', d: brush([[x0 - 1, y0 + 0.6], [x1 + 1, y0 + 0.4]], 2.4, { a: 0.02, b: 0.04, min: 0.8, wob: 0.1 }).d }),
+        s('path', { class: 't6p-cover', d: brush([[x0 - 1, y1 - 0.6], [x1 + 1.5, y1 - 0.4]], 2.4, { a: 0.02, b: 0.04, min: 0.8, wob: 0.1 }).d }),
       )
       for (let i = 1; i < 4; i++) {
         const y = y0 + ((y1 - y0) * i) / 4
@@ -39,7 +39,7 @@ function icon(kind: number) {
     g.append(
       s('path', { class: 't6-sh', 'fill-opacity': 0.1, d: ell(2, 21, 18, 2.6), filter: 'url(#ink-wash)' }),
       ink([[-9, -29], [0, -37], [9, -29]], 0.9, 0.6, { a: 0.1, b: 0.1, min: 0.6 }),
-      s('path', { class: 't6p-mount', d: 'M-14 -27L14 -27L14 16L-14 16Z', filter: 'url(#ink-rough)' }),
+      s('path', { class: 't6p-mount', d: 'M-14 -27L14 -27L14 16L-14 16Z' }),
       s('path', { class: 'card', d: 'M-10.5 -22L10.5 -22L10.5 11L-10.5 11Z' }),
       // far ridge, near peak, mist between, a pine on the shore
       s('path', { class: 'k', 'fill-opacity': 0.16, d: 'M-10.5 -2L-6 -9L-2 -5L3 -13L10.5 -4L10.5 4L-10.5 4Z', filter: 'url(#ink-wash)' }),
@@ -48,8 +48,8 @@ function icon(kind: number) {
       ink([[-6, 9], [-6.4, 3]], 0.9, 0.7),
       s('path', { class: 'md', 'fill-opacity': 0.8, d: blob(-6.4, 3.4, 3, 1.4, 4, 0.2, 10) }),
       s('path', { class: 'v', 'fill-opacity': 0.8, d: 'M6 -19h2.6v2.6H6Z' }),
-      s('path', { class: 'w2', d: brush([[-16.5, -27], [16.5, -27]], 3, { a: 0, b: 0, min: 1, wob: 0 }).d, filter: 'url(#ink-rough)' }),
-      s('path', { class: 'w2', d: brush([[-17, 16.5], [17, 16.5]], 3.6, { a: 0, b: 0, min: 1, wob: 0 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'w2', d: brush([[-16.5, -27], [16.5, -27]], 3, { a: 0, b: 0, min: 1, wob: 0 }).d }),
+      s('path', { class: 'w2', d: brush([[-17, 16.5], [17, 16.5]], 3.6, { a: 0, b: 0, min: 1, wob: 0 }).d }),
       s('path', { class: 't6r-cap', d: ell(-17.5, 16.5, 1.8, 2.4) }), s('path', { class: 't6r-cap', d: ell(17.5, 16.5, 1.8, 2.4) }),
     )
   } else {
@@ -67,14 +67,14 @@ function icon(kind: number) {
     g.append(
       rings,
       s('path', { class: 't6p-cushion', d: blob(0, 15, 21, 5.4, 9, 0.12), filter: 'url(#ink-wash)' }),
-      s('path', { class: 't6p-bowl', d: 'M-19 -5Q-18.5 13 0 14Q18.5 13 19 -5Z', filter: 'url(#ink-rough)' }),
+      s('path', { class: 't6p-bowl', d: 'M-19 -5Q-18.5 13 0 14Q18.5 13 19 -5Z' }),
       s('path', { class: 't6-sh', 'fill-opacity': 0.24, d: 'M4 -3Q17 -3 18.6 -4Q18 11 2 13.6Z', filter: 'url(#ink-wash)' }),
       s('path', { class: 't6-sh', 'fill-opacity': 0.42, d: ell(0, -5, 19, 4.2) }),
       s('path', { class: 't6p-bowl', 'fill-opacity': 0.9, d: ell(0, -4.2, 16.5, 2.8) }),
       s('path', { class: 't6-rim', 'fill-opacity': 0.55, d: brush([[-16, -1], [-14.5, 5], [-9, 10]], 2, { a: 0.2, b: 0.5 }).d, filter: 'url(#ink-dry)' }),
       ink([[-19, -5], [-17, 6], [0, 14], [17, 6], [19, -5]], 1.6, 0.7),
       ink([[-19, -5], [0, -9.2], [19, -5]], 0.9, 0.45),
-      s('path', { class: 'w1', d: brush([[13, 13], [24, 2], [33, -7]], 3, { a: 0, b: 0, min: 1, wob: 0 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'w1', d: brush([[13, 13], [24, 2], [33, -7]], 3, { a: 0, b: 0, min: 1, wob: 0 }).d }),
       s('path', { class: 't6p-cushion', d: brush([[12, 14], [16, 10]], 4.6, { a: 0, b: 0, min: 1, wob: 0 }).d }),
     )
   }
@@ -179,7 +179,7 @@ export function pondScene(ctx: SceneCtx) {
       const bedD = `M${lft.map(P).join('L')}L${rgt.slice().reverse().map(P).join('L')}Z`
       streamsG.append(
         s('path', { class: 't6-sh', 'fill-opacity': 0.06, d: bedD, transform: 'translate(2 3)', filter: 'url(#ink-wash)' }),
-        s('path', { class: 't6p-water', d: bedD, filter: 'url(#ink-rough)' }),
+        s('path', { class: 't6p-water', d: bedD }),
         s('path', { class: 'p', 'fill-opacity': 0.55, d: brush(line.slice(Math.round(line.length * 0.15), Math.round(line.length * 0.8)).map(([x, y]) => [x + 2, y] as Pt), 1.4 * k, { a: 0.3, b: 0.4, min: 0.2 }).d }),
       )
       // banks: broken strokes, a pause here and there like a real brush
@@ -187,7 +187,7 @@ export function pondScene(ctx: SceneCtx) {
         const n = side.length
         for (const [f0, f1] of [[0, 0.38], [0.45, 0.78], [0.84, 1]]) {
           const seg = side.slice(Math.round(f0 * (n - 1)), Math.round(f1 * (n - 1)) + 1)
-          if (seg.length > 1) streamsG.append(s('path', { class: 'k', 'fill-opacity': 0.42, d: brush(seg, 1.5 * k + 0.4, { a: 0.2, b: 0.3, min: 0.25 }).d, filter: 'url(#ink-rough)' }))
+          if (seg.length > 1) streamsG.append(s('path', { class: 'k', 'fill-opacity': 0.42, d: brush(seg, 1.5 * k + 0.4, { a: 0.2, b: 0.3, min: 0.25 }).d }))
         }
       }
       // the centreline as the `M…L…` polyline (0.1 px) the things ride along; placeParts walks it by arc length
@@ -206,7 +206,7 @@ export function pondScene(ctx: SceneCtx) {
     // the pond: pebble rim, water, a pale moon (the one model) that brightens as streams arrive
     pondG.append(
       s('path', { class: 't6-sh', 'fill-opacity': 0.1, d: ell(pc[0], pc[1] + pry * 0.16, prx * 1.1, pry * 1.16), filter: 'url(#ink-wash)' }),
-      s('path', { class: 't6p-water', d: blob(pc[0], pc[1], prx, pry, 4, 0.04, 30), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't6p-water', d: blob(pc[0], pc[1], prx, pry, 4, 0.04, 30) }),
       s('path', { class: 'm', 'fill-opacity': 0.08, d: blob(pc[0], pc[1] + pry * 0.1, prx * 0.9, pry * 0.8, 6, 0.06), filter: 'url(#ink-wash)' }),
     )
     for (let i = 0; i < 4; i++) {
@@ -225,15 +225,33 @@ export function pondScene(ctx: SceneCtx) {
       ...[[-0.2, 0.9, 0.5], [0.22, 0.7, 0.75], [0.42, 0.45, 0.6]].map(([dy, w, x]) =>
         s('path', { class: 'p', 'fill-opacity': 0.7, d: brush([[pc[0] - mr * w * x * 1.6, pc[1] + dy * mr], [pc[0] + mr * w * (1 - x) * 1.6, pc[1] + dy * mr + 0.5]], Math.max(1.2, mr * 0.06), { a: 0.3, b: 0.3, min: 0.2 }).d })))
     pondG.append(moon)
-    // rim: a few big rocks and scattered pebbles, clustered like a real pond edge
+    // rim: mossy shore boulders, notched floating lily pads with pale lotus blossom, shoreline reeds & scattered pebbles
+    const pad = (cx: number, cy: number, rx: number, ry: number) =>
+      `M${cx.toFixed(1)} ${cy.toFixed(1)}L${(cx + rx * 0.92).toFixed(1)} ${(cy - ry * 0.36).toFixed(1)}A${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(cx + rx * 0.92).toFixed(1)} ${(cy + ry * 0.36).toFixed(1)}Z`
+    const lpX = pc[0] - prx * 0.56, lpY = pc[1] + pry * 0.22
+    const rpX = pc[0] + prx * 0.62, rpY = pc[1] - pry * 0.08
+    pondG.append(
+      s('path', { class: 'm', 'fill-opacity': 0.42, d: pad(lpX, lpY, 17 * k, 8 * k) + pad(lpX + 20 * k, lpY + 9 * k, 11 * k, 5.4 * k) + pad(rpX, rpY, 14 * k, 6.8 * k) }),
+      // delicate pale lotus blossom resting on the left lily pad
+      s('path', { class: 'card', 'fill-opacity': 0.92, d: `M${(lpX - 4 * k).toFixed(1)} ${(lpY - 1 * k).toFixed(1)}Q${(lpX - 9 * k).toFixed(1)} ${(lpY - 8 * k).toFixed(1)} ${(lpX - 2 * k).toFixed(1)} ${(lpY - 10 * k).toFixed(1)}Q${(lpX + 2 * k).toFixed(1)} ${(lpY - 6 * k).toFixed(1)} ${(lpX + 2 * k).toFixed(1)} ${(lpY - 1 * k).toFixed(1)}Z` }),
+      s('path', { class: 'v', 'fill-opacity': 0.58, d: `M${(lpX - 2 * k).toFixed(1)} ${(lpY - 1 * k).toFixed(1)}Q${(lpX + 1 * k).toFixed(1)} ${(lpY - 9 * k).toFixed(1)} ${(lpX + 5 * k).toFixed(1)} ${(lpY - 7 * k).toFixed(1)}Q${(lpX + 6 * k).toFixed(1)} ${(lpY - 2 * k).toFixed(1)} ${(lpX - 2 * k).toFixed(1)} ${(lpY - 1 * k).toFixed(1)}Z` }),
+    )
     for (const [deg, sz] of [[198, 1], [214, 0.6], [338, 0.85], [350, 0.5], [104, 0.7]] as const) {
       const a = (deg * Math.PI) / 180
       const x = pc[0] + Math.cos(a) * prx * 1.02, y = pc[1] + Math.sin(a) * pry * 1.04
       const rr = 15 * k * sz * (Math.sin(a) > 0 ? 1.1 : 0.85)
       pondG.append(s('path', { class: 't6-sh', 'fill-opacity': 0.14, d: ell(x + rr * 0.15, y + rr * 0.4, rr * 1.15, rr * 0.45), filter: 'url(#ink-wash)' }),
-        s('path', { class: 't6t-pb1', d: blob(x, y, rr, rr * 0.62, deg, 0.14, 12), filter: 'url(#ink-rough)' }),
+        s('path', { class: 't6t-pb1', d: blob(x, y, rr, rr * 0.62, deg, 0.14, 12) }),
+        s('path', { class: 'm', 'fill-opacity': 0.44, d: blob(x - rr * 0.16, y - rr * 0.34, rr * 0.52, rr * 0.22, deg + 5, 0.22, 10) }),
         s('path', { class: 't6-rim', 'fill-opacity': 0.8, d: blob(x - rr * 0.2, y - rr * 0.24, rr * 0.5, rr * 0.2, deg + 1, 0.2, 10) }),
         s('path', { class: 't6-sh', 'fill-opacity': 0.4, d: brush([[x - rr, y + rr * 0.1], [x - rr * 0.2, y + rr * 0.62], [x + rr, y + rr * 0.05]], Math.max(1, rr * 0.08), { a: 0.2, b: 0.3 }).d }))
+    }
+    // shoreline reeds framing left & right pond margins
+    for (const [rx, ry, lean] of [[pc[0] - prx * 1.04, pc[1] - pry * 0.1, -1], [pc[0] + prx * 1.04, pc[1] + pry * 0.15, 1]] as const) {
+      for (let j = 0; j < 4; j++) {
+        const bx = rx + (j - 1.5) * 4.2 * k, bh = (22 + j * 7) * k
+        pondG.append(s('path', { class: 'k', 'fill-opacity': 0.36, d: brush([[bx, ry], [bx + lean * bh * 0.12, ry - bh * 0.55], [bx + lean * bh * 0.28, ry - bh]], 1.3 * k, { a: 0.06, b: 0.6, min: 0.15 }).d }))
+      }
     }
     for (let i = 0; i < Math.round(prx / 14); i++) {
       const a = Math.PI * (0.15 + r() * 0.75) + (r() > 0.5 ? Math.PI : 0)
@@ -244,8 +262,8 @@ export function pondScene(ctx: SceneCtx) {
     // the springs: a small pool and the icon above it
     sp.forEach((p, i) => {
       const g = s('g', { transform: `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${k.toFixed(3)})` },
-        s('path', { class: 't6p-water', d: blob(0, 31, 27, 6.6, 20 + i, 0.08), filter: 'url(#ink-rough)' }),
-        s('path', { class: 'k', 'fill-opacity': 0.38, d: brush([[-26, 31], [-12, 37], [12, 37], [26, 31]], 1.4, { a: 0.1, b: 0.2 }).d, filter: 'url(#ink-rough)' }),
+        s('path', { class: 't6p-water', d: blob(0, 31, 27, 6.6, 20 + i, 0.08) }),
+        s('path', { class: 'k', 'fill-opacity': 0.38, d: brush([[-26, 31], [-12, 37], [12, 37], [26, 31]], 1.4, { a: 0.1, b: 0.2 }).d }),
         s('path', { class: 'p', 'fill-opacity': 0.6, d: brush([[-14, 30], [8, 30.6]], 1.4, { a: 0.3, b: 0.3, min: 0.2 }).d }),
         icon(i))
       springs.append(g)
@@ -395,7 +413,7 @@ export function pondScene(ctx: SceneCtx) {
     ring = s('path', { class: 'k', 'fill-opacity': 0.4, d: brush(Array.from({ length: 48 }, (_, j) => {
       const a = (-80 + j * 7.2) * (Math.PI / 180)
       return [dc[0] + Math.cos(a) * dR, dc[1] + Math.sin(a) * dR] as Pt
-    }), Math.max(1.6, dR * 0.014), { a: 0.04, b: 0.45, min: 0.15 }).d, filter: 'url(#ink-rough)', opacity: dived ? 1 : 0 })
+    }), Math.max(1.6, dR * 0.014), { a: 0.04, b: 0.45, min: 0.15 }).d, opacity: dived ? 1 : 0 })
     deep.append(inner, ring)
     drawDeep()
     lab(unkLab, dc[0], dc[1] - 12)

@@ -331,9 +331,9 @@ export function kitScene(ctx: SceneCtx) {
     ctx.chime('soft')
   }
 
-  /** nothing lifted: the blank sheet (wide, or once the insight is out) or the tag's line (phone, before it) */
+  /** nothing lifted: the blank sheet (wide once chosen, or once the insight is out) or the note on the reading stand */
   function rest() {
-    if ((G?.wide ?? true) || told) {
+    if (((G?.wide ?? true) && chosen) || told) {
       card.hidden = true
       return
     }
@@ -353,7 +353,7 @@ export function kitScene(ctx: SceneCtx) {
     // the basket: the left-middle third of a wide frame; high in a phone's frame, the reading stand below it
     const r = Math.round(wide ? Math.min(Ha * 0.32, W * 0.185) : Math.min(W * 0.25, Ha * 0.16))
     const hB = r * 0.62, rb = r * 0.78
-    const cx = wide ? W * 0.32 : W * 0.5
+    const cx = wide ? W * 0.34 : W * 0.5
     // a phone: the basket near the foot of the frame, the stand behind it on the far boards
     const yb = T0 + (wide ? Ha * 0.67 : Ha - r * 0.62)
     const P = Math.round(clamp(Math.max(W, H) * 1.05, 900, 1600))
@@ -382,7 +382,7 @@ export function kitScene(ctx: SceneCtx) {
     const topY = T0 + (wide ? Ha * 0.03 : 8)
     const bh = Math.round(clamp((kS[1] - legH * CP * sc - topY) / sc, 160, 420))
     // the paper's type is set in world px: divide by the stand's scale so it reads at 14px on screen
-    board.style.fontSize = `${f1((wide ? 13 : 12.5) / sc)}px`
+    board.style.fontSize = `${f1((wide ? 14.5 : 13) / sc)}px`
     G = { W, H, Ha, T0, wide, r, rb, hB, cx, yb, P, oy, Sx, Sz, bw, bh, legH }
     root.classList.toggle('is-wide', wide)
     Object.assign(stage.style, { perspective: `${P}px`, perspectiveOrigin: `${f1(cx)}px ${f1(oy)}px` })
@@ -391,7 +391,7 @@ export function kitScene(ctx: SceneCtx) {
     // the table: boards running away from the eye, fading into the garden at the far edge (table coords: x right, y = z)
     // its far edge is the veranda's end: the garden and the sun rise beyond it (and the open lid lies on it)
     const yFar = T0 + Ha * (wide ? 0.3 : 0.34)
-    const Tw = Math.max(W, 900) * 1.3, Td = Math.max(-onFloor(cx, yFar)[1], -Sz + bh * SP + r * 0.4, r * 3.6), Tn = r * 3.5
+    const Tw = Math.min(Math.max(W, 800) * 0.62, 860), Td = Math.min(Math.max(-onFloor(cx, yFar)[1], -Sz + bh * SP + r * 0.4, r * 3.6), 880), Tn = r * 2.5
     Object.assign(table.style, { width: `${f1(Tw * 2)}px`, height: `${f1(Td + Tn)}px`, left: `${f1(-Tw)}px`, top: `${f1(-Td)}px`, transformOrigin: `${f1(Tw)}px ${f1(Td)}px` })
     const onT = (el: HTMLElement, x0: number, z0: number, w: number, d: number) => Object.assign(el.style, { left: `${f1(Tw + x0)}px`, top: `${f1(Td + z0)}px`, width: `${f1(w)}px`, height: `${f1(d)}px` })
     // the long shadows: the low sun on the right lays the basket (and its lid) far across the boards to the left
@@ -457,7 +457,7 @@ export function kitScene(ctx: SceneCtx) {
     const hx = -rr * 0.9 - hw * 0.72
     // (out to the left of the handle, clear of the bowl, and short enough to hang clear of the boards)
     const tw = Math.round(Math.min(215, r * 1.05))
-    Object.assign(tag.style, { left: `${f1(hx)}px`, top: `${f1(-hB - rt * 0.2)}px`, transform: `translate3d(${f1(-Math.min(tw * 0.92, cx + hx - 26))}px,0px,${f1(hl * 0.1)}px)` })
+    Object.assign(tag.style, { left: `${f1(hx - 12)}px`, top: `${f1(-hB - rt * 0.2)}px`, transform: `translate3d(${f1(-Math.min(tw * 0.96, cx + hx - 22))}px,0px,${f1(r * 0.45)}px)` })
     tag.style.setProperty('--tw', `${tw}px`)
     // the reading stand: two front legs, two back legs under the board's upper part, a stretcher, the board leaning back
     // so it faces the eye, a ledge at its foot that holds the paper

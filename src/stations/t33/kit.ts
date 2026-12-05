@@ -86,8 +86,8 @@ export function reedClump(x: number, y: number, hgt: number, seed: number, n = 9
     }
   }
   return s('g', { class: 't33-reeds', 'aria-hidden': 'true' },
-    s('path', { class: 't33-reeds-b', d: back, filter: 'url(#ink-rough)' }),
-    s('path', { class: 't33-reeds-f', d: front, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't33-reeds-b', d: back }),
+    s('path', { class: 't33-reeds-f', d: front }),
     s('path', { class: 't33-reeds-h', d: heads }),
     s('path', { class: 't33-reeds-rim', d: rim }))
 }

@@ -9,7 +9,7 @@ import type { Tide } from '../../ui/part2/types'
 import type { SceneCtx } from '../types'
 import { guide } from '../../ui/part2/guide'
 import { C } from './content'
-import { F, P, drift, f1, gdefs, ink } from './kit'
+import { F, P, drift, f1, gdefs } from './kit'
 
 const K = C.scenes.moons
 const T = K.tide as Tide
@@ -64,7 +64,7 @@ export function moonsScene(ctx: SceneCtx) {
     h('p', { class: 'visually-hidden' }, K.art), sky, field, shades, stand, card, thumb)
   ctx.art.append(root)
   ctx.prompt(K.prompt)
-  const par = drift(ctx, root, [[sky, 4, 2], [field, 10, 3], [shades, 10, 3], [stand, 12, 3]])
+  const par = drift(ctx, root, [[sky, 4, 2], [stand, 8, 2]])
   // H1: a vermilion dot on the moon until it has passed the first stele
   const GD = guide(ctx)
   const dot = GD.dot(thumb, { dir: [1, -0.25] })
@@ -203,7 +203,6 @@ export function moonsScene(ctx: SceneCtx) {
   ctx.onCleanup(() => ctx.el.removeEventListener('p2:idle', idle))
 
   let job: { cancel(): void } | null = null
-  let first = true
   function layout() {
     W = root.clientWidth
     H = root.clientHeight
@@ -213,8 +212,8 @@ export function moonsScene(ctx: SceneCtx) {
     root.classList.toggle('port', port)
     hy = H * (port ? 0.3 : 0.36)
     job?.cancel()
-    job = sliced(paint(), { sync: ctx.reduced || !first })
-    first = false
+    // Render synchronously without heavy SVG displacement filters so milestone 0 (16/10/2025) appears immediately on frame 1
+    job = sliced(paint(), { sync: true })
     par.resize()
   }
 
@@ -255,17 +254,17 @@ export function moonsScene(ctx: SceneCtx) {
     sky.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     sky.replaceChildren(
       mist(W * 0.5, hy * 0.62, W * 0.62, hy * 0.5),
-      ink(stroke(full, port ? 2 : 2.6, 0.15, 0.15, 0.2), 't35m-track', 'rough'),
+      s('path', { class: 't35m-track', d: stroke(full, port ? 2 : 2.6, 0.15, 0.15, 0.2) }),
       ...phases,
       hills(-W * 0.1, W * 1.1, hy + 2, H * 0.13, 357, 0.95, 7),
       hills(-W * 0.2, W * 0.4, hy + 6, H * 0.16, 358, 0.66, 2),
       hills(W * 0.6, W * 1.2, hy + 6, H * 0.12, 359, 0.7, 2),
       mist(W * 0.5, hy + 4, W * 0.8, H * 0.05))
     yield
-    // the field: a ground that rises and dips (light and dark washes across it), tufts that shrink with distance, reeds
+    // the field: a ground that rises and dips, lighter tuft count & clean ink paths (no heavy full-viewport SVG filters)
     const r = rng(360)
     let tufts = '', hollows = '', rises = ''
-    for (let k = 0; k < 340; k++) {
+    for (let k = 0; k < 130; k++) {
       const v = Math.pow(r(), 0.7), u = (r() - 0.5) * 3.4
       const [x, y, sc] = proj(u, v)
       if (y < hy + 2) continue
@@ -342,26 +341,26 @@ export function moonsScene(ctx: SceneCtx) {
         row++
       }
       segs.push(s('g', { class: `t35m-seg t35m-seg-${k}` },
-        s('path', { class: 't35m-trail', d: prints, filter: 'url(#ink-wash)' }),
+        s('path', { class: 't35m-trail', d: prints }),
         s('g', { class: 't35m-paved' },
-          s('path', { class: 't35m-bed', d: bed, filter: 'url(#ink-wash)' }),
+          s('path', { class: 't35m-bed', d: bed }),
           s('path', { class: 't35m-lip', d: lips }),
-          s('path', { class: 't35m-flag f0', d: tone[0], filter: 'url(#ink-rough)' }),
-          s('path', { class: 't35m-flag f1', d: tone[1], filter: 'url(#ink-rough)' }),
-          s('path', { class: 't35m-flag f2', d: tone[2], filter: 'url(#ink-rough)' }))))
+          s('path', { class: 't35m-flag f0', d: tone[0] }),
+          s('path', { class: 't35m-flag f1', d: tone[1] }),
+          s('path', { class: 't35m-flag f2', d: tone[2] }))))
     }
     field.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
     field.replaceChildren(
       s('linearGradient', { id: 't35m-ground', x1: 0, y1: 0, x2: 0, y2: 1 }, s('stop', { offset: 0, class: 't35m-g0' }), s('stop', { offset: 0.22, class: 't35m-g1' }), s('stop', { offset: 1, class: 't35m-g2' })),
       s('rect', { class: 't35m-moss', x: 0, y: f1(hy - 2), width: f1(W), height: f1(H - hy + 2), fill: 'url(#t35m-ground)' }),
-      s('path', { class: 't35m-hollow', d: hollows, filter: 'url(#ink-wash)' }),
-      s('path', { class: 't35m-rise', d: rises, filter: 'url(#ink-wash)' }),
+      s('path', { class: 't35m-hollow', d: hollows }),
+      s('path', { class: 't35m-rise', d: rises }),
       // the moon's sheen on the moss far off, under where it rides
       s('ellipse', { class: 't35m-sheen', cx: f1(W * 0.62), cy: f1(hy + (H - hy) * 0.12), rx: f1(W * 0.42), ry: f1((H - hy) * 0.1), fill: 'url(#t35k-moonpool)' }),
       s('path', { class: 't35m-tuft', d: tufts }),
       ...segs,
       // past today the way runs on into the mist: a forecast, not a fact
-      s('path', { class: 't35m-beyond', d: stroke(Array.from({ length: 12 }, (_, j) => { const v2 = 0.66 + j * 0.03; return proj(mid(v2), v2).slice(0, 2) as Pt }), Math.max(1.5, 26 * proj(0, 0.85)[2]), 0.1, 0.8, 0.2), filter: 'url(#ink-wash)' }),
+      s('path', { class: 't35m-beyond', d: stroke(Array.from({ length: 12 }, (_, j) => { const v2 = 0.66 + j * 0.03; return proj(mid(v2), v2).slice(0, 2) as Pt }), Math.max(1.5, 26 * proj(0, 0.85)[2]), 0.1, 0.8, 0.2) }),
       mist(W * 0.5, hy + (H - hy) * 0.04, W * 0.62, (H - hy) * 0.07),
       ...clumps)
     yield
@@ -392,12 +391,12 @@ export function moonsScene(ctx: SceneCtx) {
       postEls.push(s('g', { class: `t35m-post t35m-post-${i}`, transform: `translate(${f1(x)} ${f1(y)})` },
         s('circle', { class: 't35m-halo', cx: 0, cy: f1(-ph * 0.6), r: f1(ph * 0.85), fill: 'url(#p2-halo)' }),
         stoneArt(pw, ph, 390 + i, 'p2-stone t35m-stone'),
-        s('path', { class: 't35m-crown', d: crown, filter: 'url(#ink-wash)' }),
-        s('path', { class: 't35m-lichen', d: lichen, filter: 'url(#ink-wash)' }),
+        s('path', { class: 't35m-crown', d: crown }),
+        s('path', { class: 't35m-lichen', d: lichen }),
         // the sign is carved: a lit lower lip under the dark groove; the date chiselled under it
         s('g', { transform: `translate(${f1(-pw * 0.02)} ${f1(-ph * 0.6)}) scale(${f1(pw * 0.36)})` },
           s('path', { class: 't35m-sign-lip', d: sg, transform: 'translate(0.05 0.06)' }),
-          ink(sg, 't35m-sign', 'rough')),
+          s('path', { class: 't35m-sign', d: sg })),
         s('text', { class: 't35m-carved-lip', x: f1(-pw * 0.02 + 0.8), y: f1(-ph * 0.3 + 1), 'font-size': f1(fs), 'text-anchor': 'middle' }, date),
         s('text', { class: 't35m-carved', x: f1(-pw * 0.02), y: f1(-ph * 0.3), 'font-size': f1(fs), 'text-anchor': 'middle' }, date),
         s('path', { class: 't35m-foot', d: foot })))
@@ -427,7 +426,7 @@ export function moonsScene(ctx: SceneCtx) {
       ...walkers,
       postEls[0],
       mist(W * 0.5, H * 1.02, W * 0.7, H * 0.06),
-      ink(grass(W * 0.03, H + 4, H * 0.3, 363).getAttribute('d')! + grass(W * 0.97, H + 6, H * 0.26, 364).getAttribute('d')!, 't35m-near', 'wash'))
+      s('path', { class: 't35m-near', d: grass(W * 0.03, H + 4, H * 0.3, 363).getAttribute('d')! + grass(W * 0.97, H + 6, H * 0.26, 364).getAttribute('d')! }))
     moveTo(at < 0 ? 0 : at / (N - 1), true)
     placeCard(Math.max(0, at))
     GD.refresh()

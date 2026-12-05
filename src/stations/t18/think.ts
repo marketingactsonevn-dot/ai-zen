@@ -15,8 +15,12 @@ const TOP = 100 // stick tip at the start (viewBox y)
 const END = 232 // where it has burnt down to after two minutes
 
 const rgb = (c: string, fb: string) => {
-  const m = c.trim().match(/^#?([0-9a-f]{6})$/i)
-  return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)).join(',') : fb
+  const s = c.trim()
+  const m = s.match(/^#?([0-9a-f]{6})(?:[0-9a-f]{2})?$/i)
+  if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)).join(',')
+  const m3 = s.match(/^#?([0-9a-f])([0-9a-f])([0-9a-f])[0-9a-f]?$/i)
+  if (m3) return [m3[1], m3[2], m3[3]].map((x) => parseInt(x + x, 16)).join(',')
+  return fb
 }
 
 /** A stoneware incense bowl on a flat stone, painted in ink; the stick shortens as `burn` goes 0 → 1. */
@@ -25,7 +29,7 @@ function incense(low: boolean) {
   const f = (id: string) => (low ? null : { filter: `url(#${id})` })
   const body = s('g', f('ink-wash'))
   const dry = s('g', f('ink-dry'))
-  const ink = s('g', f('ink-rough'))
+  const ink = s('g', null)
   const r = rng(4)
   // the ground shadow it sits in
   body.append(wash(ell(80, 300, 70, 7), 0.16), wash(ell(74, 298, 44, 4), 0.2))
@@ -209,7 +213,7 @@ function smoke(canvas: HTMLCanvasElement, reduced: boolean) {
 }
 
 /** Morning fog lying over the AI's ideas: soft paper-coloured puffs that drift, then thin out and part. */
-function fog(canvas: HTMLCanvasElement, reduced: boolean) {
+function fog(canvas: HTMLCanvasElement, reduced: boolean, low = false) {
   const g = canvas.getContext('2d')!
   const r = rng(21)
   const puffs = Array.from({ length: 16 }, (_, i) => ({ u: (i % 4) / 3 + (r() - 0.5) * 0.2, v: Math.floor(i / 4) / 3 + (r() - 0.5) * 0.2, k: 0.42 + r() * 0.3, ph: r() * 6, sp: 0.2 + r() * 0.25 }))
@@ -218,10 +222,27 @@ function fog(canvas: HTMLCanvasElement, reduced: boolean) {
   let H = 1
   let clear = 0
   let t = 0
-  const read = () => (paper = rgb(cssVar('--paper'), '240,240,240'))
+  // Pre-render one soft radial puff sprite per theme instead of building 16 gradients every frame.
+  const S = 128
+  const sprite = document.createElement('canvas')
+  sprite.width = sprite.height = S
+  const sg = sprite.getContext('2d')!
+  const bakeSprite = () => {
+    sg.clearRect(0, 0, S, S)
+    const grd = sg.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2)
+    grd.addColorStop(0, `rgba(${paper},1)`)
+    grd.addColorStop(0.5, `rgba(${paper},0.6)`)
+    grd.addColorStop(1, `rgba(${paper},0)`)
+    sg.fillStyle = grd
+    sg.fillRect(0, 0, S, S)
+  }
+  const read = () => {
+    paper = rgb(cssVar('--paper'), '240,240,240')
+    bakeSprite()
+  }
   const size = () => {
     const b = canvas.getBoundingClientRect()
-    const d = Math.min(2, devicePixelRatio || 1)
+    const d = Math.min(low ? 1.25 : 2, devicePixelRatio || 1)
     W = Math.max(1, b.width)
     H = Math.max(1, b.height)
     canvas.width = Math.round(W * d)
@@ -235,23 +256,20 @@ function fog(canvas: HTMLCanvasElement, reduced: boolean) {
       g.fillStyle = `rgba(${paper},${base.toFixed(3)})`
       g.fillRect(0, 0, W, H)
     }
+    const a = 0.48 * (1 - clear) ** 1.2
+    if (a < 0.004) return
     const R = Math.max(W, H)
+    const out = clear * 0.9
+    g.save()
+    g.globalAlpha = a
     for (const p of puffs) {
       // as it clears, every puff drifts outward from the middle and fades
-      const out = clear * 0.9
       const x = (p.u + Math.sin(t * p.sp + p.ph) * 0.05 + (p.u - 0.5) * out) * W
       const y = (p.v + Math.cos(t * p.sp * 0.8 + p.ph) * 0.06 + (p.v - 0.5) * out * 0.6) * H
       const rr = R * p.k * (1 + clear * 0.5)
-      const a = 0.48 * (1 - clear) ** 1.2
-      if (a < 0.004) continue
-      // TODO(perf): 16 gradients per frame; a pre-rendered puff sprite would avoid them but may shift the look
-      const grd = g.createRadialGradient(x, y, 0, x, y, rr)
-      grd.addColorStop(0, `rgba(${paper},${a.toFixed(3)})`)
-      grd.addColorStop(0.5, `rgba(${paper},${(a * 0.6).toFixed(3)})`)
-      grd.addColorStop(1, `rgba(${paper},0)`)
-      g.fillStyle = grd
-      g.fillRect(x - rr, y - rr, rr * 2, rr * 2)
+      g.drawImage(sprite, x - rr, y - rr, rr * 2, rr * 2)
     }
+    g.restore()
   }
   const loop = createLoop(canvas, (_, dt) => {
     t += dt
@@ -325,7 +343,7 @@ export function thinkScene(ctx: SceneCtx) {
   ctx.art.append(root)
   const st = stable(ctx, [S.insight], root)
   const fx = smoke(smokeC, ctx.reduced)
-  const mist = fog(fogC, ctx.reduced || low)
+  const mist = fog(fogC, ctx.reduced || low, low)
 
   let lit = false
   let burn = 0
@@ -426,7 +444,7 @@ export function thinkScene(ctx: SceneCtx) {
       tl.fromTo(mark.reveal, { attr: { 'stroke-dashoffset': 1.02 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1.6, ease: 'power2.inOut' }, 1.3)
       tl.fromTo(habit.lastElementChild, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 1, ease: 'power3.out' }, 1.8)
       tl.fromTo(compare, { opacity: 0 }, { opacity: 1, duration: 1 }, 2.2)
-      tl.add(() => setTimeout(after), 2.4)
+      tl.add(() => { afterTimer = window.setTimeout(after) }, 2.4)
     })
   }
 
@@ -468,14 +486,16 @@ export function thinkScene(ctx: SceneCtx) {
   mist.start()
   ctx.prompt(S.prompt)
   if (!ctx.reduced) {
-    gsap.from(inc.svg, { opacity: 0, y: 14, duration: 1.8, ease: 'power2.out', delay: 0.2 })
-    gsap.from(q, { opacity: 0, clipPath: 'inset(0 100% 0 0)', duration: 1.8, ease: 'power2.out', delay: 0.5, clearProps: 'clipPath' })
-    gsap.from([you, ai], { opacity: 0, y: 10, duration: 1.4, stagger: 0.2, ease: 'power3.out', delay: 0.9 })
+    gsap.from(inc.svg, { opacity: 0, y: 12, duration: 1.0, ease: 'power2.out', delay: 0.05 })
+    gsap.from(q, { opacity: 0, y: 6, duration: 0.75, ease: 'power2.out', delay: 0.08 })
+    gsap.from([you, ai], { opacity: 0, y: 8, duration: 0.85, stagger: 0.12, ease: 'power3.out', delay: 0.16 })
   }
   gsap.set(habit, { opacity: 0 })
   // the AI's lines wait as soft grey shapes in the mist
   gsap.set(list, { filter: 'blur(5px)', opacity: 0.55 })
+  let afterTimer = 0
   return () => {
+    clearTimeout(afterTimer)
     clearInterval(tick)
     fx.dispose()
     mist.dispose()

@@ -1,7 +1,7 @@
 import './kit.css'
 import { h, nextId, s } from '../../core/dom'
 import type { Fact } from '../../core/content'
-import { blob, curve, onSize, p2Defs, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
+import { curve, onSize, p2Defs, rng, stableHeight, stroke, type Pt } from '../../ui/part2/ink'
 import type { SceneCtx } from '../types'
 
 /** Garden 9 (stations 25–27) ink kit: one SVG layer + HTML controls over it, laid out once per size. */
@@ -55,55 +55,6 @@ export function grad(svg: SVGSVGElement, stops: [number, string, number][], kind
     : s('linearGradient', { id, x1: 0, y1: 0, x2: kind === 'h' ? 1 : 0, y2: kind === 'v' ? 1 : 0 }, ...st)
   DEFS.get(svg)!.append(g)
   return `url(#${id})`
-}
-
-/** The moon: a soft halo and a pale disc with a faint ink rim. */
-export function moon(x: number, y: number, r: number) {
-  return s('g', { class: 'zk-moon' },
-    s('circle', { cx: x, cy: y, r: r * 3.2, fill: 'url(#p2-halo)' }),
-    s('circle', { class: 'zk-moon-disc', cx: x, cy: y, r }))
-}
-
-/** Concentric ripples on water seen at an angle. */
-export function rings(cx: number, cy: number, rx: number, ry: number, n = 3, cls = 'zk-ring') {
-  return s('g', { class: cls }, ...Array.from({ length: n }, (_, i) => s('ellipse', { cx, cy, rx: rx * (1 + i * 0.55), ry: ry * (1 + i * 0.55), style: `--i:${i}` })))
-}
-
-/** Short horizontal brush dashes over water (light on the surface, like a script of ripples). */
-export function dashes(x0: number, y0: number, w: number, hgt: number, n: number, seed: number, cls = 'zk-dash') {
-  const r = rng(seed)
-  let d = ''
-  for (let i = 0; i < n; i++) {
-    const x = x0 + r() * w, y = y0 + r() * hgt, len = 10 + r() * 46
-    d += stroke([[x, y], [x + len * 0.5, y - 1 - r()], [x + len, y]], 1.2 + r() * 1.8, 0.3, 0.4, 0.2)
-  }
-  return s('path', { class: cls, d })
-}
-
-/** A clump of reeds standing on (x, y): tapered blades leaning a little. */
-export function reeds(x: number, y: number, n: number, hgt: number, seed: number) {
-  const r = rng(seed)
-  let d = ''
-  for (let i = 0; i < n; i++) {
-    const bx = x + (r() - 0.5) * hgt * 0.5, hh = hgt * (0.55 + r() * 0.45), lean = (r() - 0.5) * hgt * 0.4
-    d += stroke([[bx, y], [bx + lean * 0.3, y - hh * 0.5], [bx + lean, y - hh]], 1.6 + r() * 1.4, 0.05, 0.8)
-  }
-  return s('path', { class: 'zk-reed', d, filter: 'url(#ink-rough)' })
-}
-
-/** A stone lantern (tōrō) standing on (x, y), `t` tall; its window (`.zk-win`) glows when the group has `.lit`. */
-export function toro(x: number, y: number, t: number) {
-  const u = t / 10
-  const R = (x0: number, y0: number, w: number, hh: number) => `M${P([x + x0 - w / 2, y - y0])}h${f1(w)}v${f1(-hh)}h${f1(-w)}Z`
-  const roof = `M${P([x - 2.6 * u, y - 7 * u])}Q${P([x - 1.2 * u, y - 7.3 * u])} ${P([x, y - 8.6 * u])}Q${P([x + 1.2 * u, y - 7.3 * u])} ${P([x + 2.6 * u, y - 7 * u])}L${P([x + 2.2 * u, y - 7.5 * u])}L${P([x - 2.2 * u, y - 7.5 * u])}Z`
-  return s('g', { class: 'zk-toro' },
-    s('ellipse', { class: 'zk-glow', cx: x, cy: y - 6 * u, rx: 6 * u, ry: 6 * u }),
-    s('ellipse', { class: 'zk-sh', cx: x + u * 0.6, cy: y, rx: 2.6 * u, ry: 0.5 * u }),
-    s('path', { class: 'zk-stone', d: R(0, 0, 3.4 * u, 0.9 * u) + R(0, 0.9 * u, 1.4 * u, 3.2 * u) + R(0, 4.1 * u, 3.2 * u, 0.7 * u), fill: 'url(#p2-rock)' }),
-    s('path', { class: 'zk-stone', d: R(0, 4.8 * u, 2.3 * u, 2.2 * u), fill: 'url(#p2-rock)' }),
-    s('path', { class: 'zk-win', d: R(0, 5.2 * u, 1.1 * u, 1.3 * u) }),
-    s('path', { class: 'zk-stone', d: roof, fill: 'url(#p2-rock)' }),
-    s('path', { class: 'zk-stone', d: `M${P([x - 0.35 * u, y - 8.5 * u])}q${f1(0.35 * u)} ${f1(-1.1 * u)} ${f1(0.7 * u)} 0Z`, fill: 'url(#p2-rock)' }))
 }
 
 /** The polyline moved sideways by d (left of travel when d > 0). */
@@ -193,21 +144,6 @@ export function cursive(cx: number, y0: number, hgt: number, wd: number, seed: n
   return d
 }
 
-/** A small white pebble centred on (0, 0): contact shadow, body, a shaded lower rim, moonlight on the crown. */
-export function pebble(r: number, seed: number): SVGElement[] {
-  const ry = r * (0.56 + rng(seed)() * 0.12)
-  const rim = Array.from({ length: 9 }, (_, i) => {
-    const a = (0.05 + i * 0.11) * Math.PI
-    return [Math.cos(a) * r * 0.97, Math.sin(a) * ry * 0.92] as Pt
-  })
-  return [
-    s('ellipse', { class: 'zk-pb-sh', cx: r * 0.15, cy: ry * 0.75, rx: r * 1.08, ry: ry * 0.42 }),
-    s('path', { class: 'zk-pb', d: blob(0, 0, r, ry, seed, 0.1, 12), filter: 'url(#ink-rough)' }),
-    s('path', { class: 'zk-pb-ink', d: stroke(rim, Math.max(1.2, r * 0.16), 0.3, 0.3, 0.1) }),
-    s('path', { class: 'zk-pb-hi', d: stroke([[-r * 0.55, -ry * 0.15], [-r * 0.15, -ry * 0.62], [r * 0.3, -ry * 0.5]], Math.max(1, r * 0.2), 0.3, 0.4, 0.1) }),
-  ]
-}
-
 /** A leaf from (x, y) along angle `rot` (radians), `len` long: the blade and its midrib, as two path strings. */
 export function leaf(x: number, y: number, len: number, rot: number, seed: number) {
   const r = rng(seed)
@@ -233,17 +169,3 @@ export function bamboo(a: Pt, b: Pt, w: number, seed: number, joints = 3) {
   }
   return { cane: stroke([a, [(a[0] + b[0]) / 2 + uy * w * 0.05, (a[1] + b[1]) / 2], b], w, 0.03, 0.03, 0.85), knots }
 }
-
-/** Rake lines in the sand: gentle parallel curves between y0 and y1. */
-export function rake(W: number, y0: number, y1: number, n: number, seed: number) {
-  const r = rng(seed)
-  let d = ''
-  for (let i = 0; i < n; i++) {
-    const y = y0 + ((y1 - y0) * (i + 0.5)) / n, a = (r() - 0.5) * 6
-    d += `M${P([-10, y + a])}Q${P([W * 0.5, y - a - 4])} ${P([W + 10, y + a])}`
-  }
-  return s('path', { class: 'zk-rake', d })
-}
-
-/** A perspectiveCircle stone's foot (stage px) and its width. */
-export type Foot = { x: number; y: number; w: number }

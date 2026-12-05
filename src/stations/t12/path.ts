@@ -166,24 +166,27 @@ export function pathScene(ctx: SceneCtx) {
     slots = []
     if (mode === 'port') {
       const top = capH + 10
-      Lh = Math.min((H - top) * 0.54, W * 0.66, 520)
+      const narrowPort = W < 520
+      Lh = narrowPort ? Math.min((H - top) * 0.40, W * 0.41, 340) : Math.min((H - top) * 0.54, W * 0.66, 520)
       lx = W / 2
-      ly = top + Lh * 0.95
+      ly = top + Lh * 0.96
       yh = top + Lh * 0.2
       const isle = Lh * 0.36
-      // loose stones: a 3 · 2 · 1 scatter beside the lantern, each at its own height, clear of the lantern and its rings
-      const k0 = Math.max(minSc, 0.85)
+      // loose stones: scattered beside the lantern, guaranteed clear of the lantern silhouette even on 390px phones
+      const k0 = Math.max(minSc, narrowPort ? 0.76 : 0.85)
       const hh = (sh * k0) / 2
       const bandTop = top + hh + 2
-      const bandBot = ly - 0.153 * Lh - hh - 6
+      const bandBot = ly - 0.14 * Lh - hh - 4
       // [side, height in the band, 0 = close to the lantern … 1 = out at the edge]
-      const SPOT: [number, number, number][] = [[-1, 0.2, 0.1], [-1, 0.5, 1], [-1, 0.76, 0.05], [1, 0, 0.45], [1, 0.6, 0.1], [1, 0.94, 0.85]]
+      const SPOT: [number, number, number][] = narrowPort
+        ? [[-1, 0.08, 0.95], [-1, 0.52, 1], [-1, 0.94, 0.95], [1, 0.08, 0.95], [1, 0.52, 1], [1, 0.94, 0.95]]
+        : [[-1, 0.2, 0.1], [-1, 0.5, 1], [-1, 0.76, 0.05], [1, 0, 0.45], [1, 0.6, 0.1], [1, 0.94, 0.85]]
       stones.forEach((st, i) => {
         const [side, fy, out] = SPOT[i]
         const hw = (st.w * k0) / 2
         const y = lerp(bandTop, Math.max(bandTop, bandBot), fy)
         const near = lx + side * (lanternHW(ly, Lh, y - hh, y + hh) + hw + 6)
-        const far = side < 0 ? hw + 3 : W - hw - 3
+        const far = side < 0 ? hw + 4 : W - hw - 4
         homes.push([side < 0 ? Math.min(near, lerp(near, far, out)) : Math.max(near, lerp(near, far, out)), y])
         homes[i][0] = clamp(homes[i][0], hw + 2, W - hw - 2)
         homeSc[i] = k0
@@ -355,7 +358,7 @@ export function pathScene(ctx: SceneCtx) {
     svg.append(s('g', { mask: `url(#${fadeId})` }, mode === 'compact' ? null : backWall(-W * 0.04, W * 1.04, yh, wallH, lowQ, 3), sand))
     yield
     yield* raking(rake, -W * 0.04, W * 1.04, yh, H, mode === 'compact' ? 0.75 : 1, 5)
-    const rings = s('g', { filter: lowQ ? null : 'url(#ink-rough)' })
+    const rings = s('g', null)
     for (let k = 1; k <= 3; k++) rings.append(s('path', { class: 't12-ring', d: ring(lx, ly, isle * (1 + k * 0.14), isle * (1 + k * 0.14) * persp, lerp(1.1, 1.8, ly / H), 70 + k) }))
     svg.append(rings)
     yield
@@ -366,7 +369,7 @@ export function pathScene(ctx: SceneCtx) {
     const avgW = stones.reduce((a, st) => a + st.w, 0) / N
     hollows = []
     ringsG = []
-    const ringsBox = s('g', { filter: lowQ ? null : 'url(#ink-rough)' })
+    const ringsBox = s('g', null)
     const hollowsBox = s('g', { filter: lowQ ? null : 'url(#ink-dry)' })
     svg.append(ringsBox, hollowsBox)
     for (const [k, sl] of slots.entries()) {

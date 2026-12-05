@@ -557,25 +557,43 @@ export function wellScene(ctx: SceneCtx) {
       softFill(sp, ellipsePath(Wc, by2 + bw * 0.4, bw * 0.85, bw * 1.25, 0), col(P.umbra, P.dark ? 0.5 : 0.26), 3, dpr)
     })
     yield
-    // the moonbeam in its own space: soft on both edges, fading as it goes down
+    // the moonbeam in its own space: velvety layered moonlight cone fading softly on both sides and along the shaft
     beamSpr = sprite(BL, BWD, dpr, (sp) => {
-      for (let k = 0; k < 14; k++) {
-        const f = 1 - k / 15
-        sp.fillStyle = col(P.moon, 0.075)
+      sp.save()
+      const layers = 26
+      for (let k = 0; k < layers; k++) {
+        const t = k / (layers - 1) // 0 = widest outer haze, 1 = inner luminous core
+        const spread = Math.pow(1 - t * 0.84, 1.35)
+        const alpha = (0.014 + Math.pow(t, 1.7) * 0.026)
+        sp.fillStyle = col(P.moon, alpha)
         sp.beginPath()
-        sp.moveTo(0, BWD / 2 - BWD * 0.07 * f)
-        sp.lineTo(BL, BWD / 2 - BWD * 0.5 * f)
-        sp.lineTo(BL, BWD / 2 + BWD * 0.5 * f)
-        sp.lineTo(0, BWD / 2 + BWD * 0.07 * f)
+        sp.moveTo(0, BWD / 2 - BWD * 0.055 * spread)
+        sp.quadraticCurveTo(BL * 0.45, BWD / 2 - BWD * 0.24 * spread, BL, BWD / 2 - BWD * 0.48 * spread)
+        sp.lineTo(BL, BWD / 2 + BWD * 0.48 * spread)
+        sp.quadraticCurveTo(BL * 0.45, BWD / 2 + BWD * 0.24 * spread, 0, BWD / 2 + BWD * 0.055 * spread)
+        sp.closePath()
         sp.fill()
       }
+      // soft transverse feather so the cone edges melt into the air with zero hard border
       sp.globalCompositeOperation = 'destination-in'
+      const tg = sp.createLinearGradient(0, 0, 0, BWD)
+      tg.addColorStop(0, 'rgba(0,0,0,0)')
+      tg.addColorStop(0.18, 'rgba(0,0,0,0.45)')
+      tg.addColorStop(0.5, 'rgba(0,0,0,1)')
+      tg.addColorStop(0.82, 'rgba(0,0,0,0.45)')
+      tg.addColorStop(1, 'rgba(0,0,0,0)')
+      sp.fillStyle = tg
+      sp.fillRect(0, 0, BL, BWD)
+      // smooth longitudinal fade: gentle bloom near the moon, dissolving completely before the far rim
       const fg = sp.createLinearGradient(0, 0, BL, 0)
-      fg.addColorStop(0, 'rgba(0,0,0,0.9)')
-      fg.addColorStop(0.7, 'rgba(0,0,0,0.65)')
-      fg.addColorStop(1, 'rgba(0,0,0,0.4)')
+      fg.addColorStop(0, 'rgba(0,0,0,0.12)')
+      fg.addColorStop(0.12, 'rgba(0,0,0,0.88)')
+      fg.addColorStop(0.52, 'rgba(0,0,0,0.62)')
+      fg.addColorStop(0.84, 'rgba(0,0,0,0.18)')
+      fg.addColorStop(1, 'rgba(0,0,0,0)')
       sp.fillStyle = fg
       sp.fillRect(0, 0, BL, BWD)
+      sp.restore()
     })
     // pebble sprites (one per milestone), carved with the milestone's mark
     yield
@@ -685,12 +703,12 @@ export function wellScene(ctx: SceneCtx) {
       g.restore()
     }
 
-    // the moonbeam: a soft shaft from the moon into the mouth, dust hanging in it, and the bent oval it lights
+    // the moonbeam: a velvety shaft from the moon into the mouth, dust hanging in it, and the bent oval it lights
     if (beamSpr) {
-      const len = Math.hypot(px - mx, py - my), ang = Math.atan2(py - my, px - mx), wd = Rw * 0.62
+      const len = Math.hypot(px - mx, py - my) * 1.12, ang = Math.atan2(py - my, px - mx), wd = Rw * 0.56
       g.save()
-      g.globalCompositeOperation = P.dark ? 'lighter' : 'source-over'
-      g.globalAlpha = P.dark ? 0.55 : 0.85
+      g.globalCompositeOperation = P.dark ? 'screen' : 'source-over'
+      g.globalAlpha = P.dark ? 0.5 : 0.56
       g.translate(mx, my)
       g.rotate(ang)
       g.drawImage(beamSpr, 0, -wd / 2, len, wd)
@@ -698,23 +716,23 @@ export function wellScene(ctx: SceneCtx) {
       g.fillStyle = col(P.dark ? P.moon : P['rake-hi'], 1)
       for (const [u, v, s, ph] of dust) {
         const uu = (u + (still ? 0 : 0.012 * Math.sin(now * 0.7 + ph * 9))) % 1
-        const half = wd * (0.07 + 0.43 * uu) * 0.9
-        g.globalAlpha = (0.25 + s * 0.6) * (1 - Math.abs(v)) * (P.dark ? 0.9 : 1)
-        g.fillRect(uu * len, v * half + Math.sin(now * 0.5 + ph * 7) * 1.5, 0.8 + s * 1.2, 0.8 + s * 1.2)
+        const half = wd * (0.06 + 0.36 * uu) * 0.85
+        g.globalAlpha = (0.18 + s * 0.48) * (1 - Math.abs(v)) * Math.sin(uu * Math.PI) * (P.dark ? 0.85 : 0.9)
+        g.fillRect(uu * len * 0.92, v * half + Math.sin(now * 0.5 + ph * 7) * 1.5, 0.8 + s * 1.1, 0.8 + s * 1.1)
       }
       g.restore()
       g.save()
       g.beginPath()
       g.ellipse(Wc, Hc, Rw * 0.985, Rw * K * 0.985, 0, 0, TAU)
       g.clip()
-      g.globalCompositeOperation = P.dark ? 'lighter' : 'source-over'
-      // the oval bends round the wall: lay it along the wall's tangent there, a soft halo and a brighter core
+      g.globalCompositeOperation = P.dark ? 'screen' : 'source-over'
+      // the oval bends round the wall: lay it along the wall's tangent there, a soft halo and a gentler core
       const tan = Math.atan2(Math.cos(pa) * K, -Math.sin(pa))
       g.translate(px, py)
       g.rotate(tan)
-      glow(g, 0, 0, Rw * 0.36, Rw * 0.2, P.moon, P.dark ? 0.32 : 0.5, 0.45)
+      glow(g, 0, 0, Rw * 0.38, Rw * 0.22, P.moon, P.dark ? 0.24 : 0.34, 0.38)
       g.transform(1, 0, 0.22, 1, 0, 0)
-      glow(g, 0, Rw * 0.01, Rw * 0.2, Rw * 0.09, P.moon, P.dark ? 0.4 : 0.6, 0.7)
+      glow(g, 0, Rw * 0.01, Rw * 0.18, Rw * 0.085, P.moon, P.dark ? 0.3 : 0.42, 0.62)
       g.restore()
     }
 

@@ -329,11 +329,6 @@
   stroke-linecap: round;
 }
 .t15 .k3r { stroke: var(--ink-3); }
-.t15 .card-k {
-  fill: var(--card);
-  stroke: var(--ink);
-  stroke-width: 1.4;
-}
 .t15 .edge { fill: var(--ink); }
 :root[data-theme='dark'] .t15 .edge { fill: var(--ink-2); fill-opacity: 0.45; }
 .t15v-cursor path {
@@ -363,8 +358,6 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 .t15k .kpool0 { stop-color: var(--card); stop-opacity: 0.8; }
 .t15k .kpool1 { stop-color: var(--card); stop-opacity: 0; }
@@ -578,10 +571,10 @@
   justify-content: center;
   outline: none;
 }
-/* landscape: the words stay close to the garden instead of drifting to the middle of a wide screen */
+/* landscape: balance the panel harmoniously inside the right half so there is never an empty right void */
 .t15s.wide .t15s-panel {
-  justify-content: flex-start;
-  padding-left: clamp(0px, 2.5vw, 40px);
+  justify-content: center;
+  padding: 0 clamp(16px, 3vw, 48px);
 }
 .t15s-inner {
   width: min(100%, 34em);
@@ -734,7 +727,6 @@
   border: 1.3px solid color-mix(in srgb, var(--ink) 38%, transparent);
   background: var(--card);
   box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--ink) 30%, transparent);
-  filter: url(#ink-rough);
 }
 .t15s-row {
   display: flex;

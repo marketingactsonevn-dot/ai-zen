@@ -26,14 +26,12 @@
   "scenes": {
     "gardeners": {
       "label": "A thousand spouts",
-      "art": "A terraced hill like a bonsai tray under a low full moon: 25 curved rows of 40 moss beds each, a bamboo gutter along every lip with a little spout over every bed. Front left, a paper gardener stands on a stepping stone by a stone lantern, his watering can on a rock beside him; on the crest, the bamboo valve at the head of the gutters meets the spring.",
-      "hint": "Drag to turn the tray. Touch the watering can, then pull the bamboo valve on the crest.",
+      "art": "Moonlight falls across 25 terraces of 40 plots each. One watering can fills them in sequence. The bamboo channels carry water along all the terraces together.",
       "group": "Two ways to process the same task — illustration",
       "one": "1 watering can · CPU",
       "oneAria": "Water with one can (CPU): a few strong cores doing one job after another",
       "many": "1,000 bamboo spouts · GPU",
       "manyAria": "Water with many spouts (GPU): process small parallel tasks together",
-      "rows": "{n}/1,000 beds watered",
       "sep": ",",
       "done": "The whole garden is soaked",
       "insight": {
@@ -47,9 +45,9 @@
         "source": "t28-cuda-guide"
       },
       "prompts": [
-        "Touch the watering can by the gardener",
-        "The gardener waters bed by bed. Now pull the bamboo valve on the crest",
-        "A thousand spouts at once. Now touch the watering can by the gardener to compare"
+        "Choose the watering can or the bamboo channels and watch which plots fill first.",
+        "Now try the bamboo channels and watch several terraces fill together.",
+        "Try the watering can to follow the plots one by one."
       ]
     },
     "scaling": {

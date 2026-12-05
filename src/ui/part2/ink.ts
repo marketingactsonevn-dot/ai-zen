@@ -98,22 +98,43 @@ export function p2Defs() {
       s('linearGradient', { id: 'p2-mist', x1: 0, y1: 0, x2: 1, y2: 0 }, stop(0, '--paper', 0), stop(1, '--paper', 0.96)))))
 }
 
-/** A brushed garden stone (w × h, standing on y = 0, centred on x = 0): contact shadow, face, shaded flank, ink edge, grain, moonlit rim. */
+/** A brushed garden stone (w × h, standing on y = 0, centred on x = 0): contact shadow, sculpted granite facets, shaded flank, moss tufts, ink edge, grain, moonlit rim. */
 export function stoneArt(w: number, h: number, seed: number, cls = 'p2-stone'): SVGGElement {
   const { top, d } = rock(w, h, seed)
   const r = rng(seed + 9)
   const n = top.length
+  const crownIdx = top.reduce((bi, p, i) => (p[1] < top[bi][1] ? i : bi), 0)
+  const crown = top[crownIdx]
+  // Sculpted angular granite bevel facet catching the light on the upper shoulder
+  const bevelPts = top.slice(Math.max(1, crownIdx - Math.round(n * 0.14)), Math.min(n - 1, crownIdx + Math.round(n * 0.2)))
+  const bevelD = bevelPts.length > 2
+    ? `M${bevelPts.map(P).join('L')}Q${f1(crown[0] + w * 0.04)} ${f1(crown[1] * 0.45)} ${P(bevelPts[0])}Z`
+    : ''
+  // Dry-brush granite striations and mineral crevices
   const grain = (k: number) => {
-    const x0 = (k ? 0.05 : -0.38) * w + r() * w * 0.08, y0 = -h * (0.14 + r() * 0.12)
-    return stroke([[x0, y0], [x0 + w * (0.12 + r() * 0.1), y0 + h * (0.04 + k * 0.03)], [x0 + w * (0.22 + r() * 0.08), y0 + h * 0.12]], 1.6, 0.3, 0.5, 0.2)
+    const x0 = (k === 0 ? -0.34 : k === 1 ? 0.04 : -0.14) * w + r() * w * 0.07
+    const y0 = -h * (k === 2 ? 0.56 : 0.16 + r() * 0.14)
+    return stroke([
+      [x0, y0],
+      [x0 + w * (0.11 + r() * 0.09), y0 + h * (0.05 + k * 0.03)],
+      [x0 + w * (0.21 + r() * 0.08), y0 + h * (0.13 + k * 0.02)],
+    ], Math.max(1.1, w * 0.018), 0.25, 0.5, 0.18)
   }
+  // Subtle velvet moss cushions hugging the crown shoulder & shadowed base
+  const mossP1 = top[Math.max(2, Math.min(n - 3, Math.round(n * (0.24 + r() * 0.14))))]
+  const mossP2 = top[Math.max(2, Math.min(n - 3, Math.round(n * (0.58 + r() * 0.12))))]
+  const mossD =
+    blob(mossP1[0], mossP1[1] + h * 0.06, Math.max(2.5, w * 0.13), Math.max(1.3, h * 0.065), seed + 41, 0.18, 12) +
+    blob(mossP2[0], mossP2[1] + h * 0.05, Math.max(2, w * 0.09), Math.max(1.1, h * 0.05), seed + 73, 0.18, 10)
   return s('g', { class: cls },
-    s('ellipse', { class: 'p2-stone-sh', cx: w * 0.05, cy: 1.5, rx: w * 0.56, ry: Math.max(3, h * 0.12) }),
-    s('path', { class: 'p2-stone-face', d, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+    s('ellipse', { class: 'p2-stone-sh', cx: w * 0.05, cy: 1.8, rx: w * 0.57, ry: Math.max(3, h * 0.13) }),
+    s('path', { class: 'p2-stone-face', d, fill: 'url(#p2-rock)' }),
+    bevelD ? s('path', { class: 'p2-stone-bevel', d: bevelD }) : null,
     s('path', { class: 'p2-stone-flank', d, fill: 'url(#p2-shade)' }),
-    s('path', { class: 'p2-stone-ink', d: stroke(top.slice(Math.floor(n * 0.42)), Math.max(1.6, w * 0.035), 0.25, 0.1, 0.3), filter: 'url(#ink-rough)' }),
-    s('path', { class: 'p2-stone-grain', d: grain(0) + grain(1) }),
-    s('path', { class: 'p2-stone-rim', d: stroke(top.slice(Math.floor(n * 0.1), Math.floor(n * 0.6)), Math.max(1.4, w * 0.03), 0.3, 0.4, 0.15) }))
+    s('path', { class: 'p2-stone-moss', d: mossD }),
+    s('path', { class: 'p2-stone-ink', d: stroke(top.slice(Math.floor(n * 0.4)), Math.max(1.5, w * 0.03), 0.25, 0.1, 0.3) }),
+    s('path', { class: 'p2-stone-grain', d: grain(0) + grain(1) + grain(2) }),
+    s('path', { class: 'p2-stone-rim', d: stroke(top.slice(Math.floor(n * 0.1), Math.floor(n * 0.62)), Math.max(1.3, w * 0.026), 0.3, 0.4, 0.15) }))
 }
 
 /** A tapered brush stroke through pts (≥ 2 points, straight segments are fine): a filled outline. */
@@ -174,12 +195,16 @@ export async function copyText(text: string, el: HTMLElement): Promise<'copied' 
 export function onSize(el: Element, fn: () => void): () => void {
   let raf = 0
   let alive = true
-  const ro = new ResizeObserver(() => {
-    cancelAnimationFrame(raf)
-    raf = requestAnimationFrame(fn)
-  })
+  const schedule = () => {
+    if (!alive || raf) return
+    raf = requestAnimationFrame(() => {
+      raf = 0
+      if (alive) fn()
+    })
+  }
+  const ro = new ResizeObserver(schedule)
   ro.observe(el)
-  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => alive && fn())
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(schedule)
   return () => {
     alive = false
     ro.disconnect()

@@ -16,7 +16,22 @@
 /* a brushed garden stone (ink.ts stoneArt) */
 .p2-stone-sh {
   fill: var(--umbra);
-  opacity: 0.26;
+  opacity: 0.28;
+}
+.p2-stone-bevel {
+  fill: var(--moon);
+  opacity: 0.14;
+}
+:root[data-theme='light'] .p2-stone-bevel {
+  fill: var(--paper);
+  opacity: 0.34;
+}
+.p2-stone-moss {
+  fill: var(--moss);
+  opacity: 0.42;
+}
+:root[data-theme='dark'] .p2-stone-moss {
+  opacity: 0.36;
 }
 .p2-stone-ink {
   fill: var(--ink);
@@ -24,7 +39,7 @@
 }
 .p2-stone-grain {
   fill: var(--ink);
-  opacity: 0.16;
+  opacity: 0.2;
 }
 .p2-stone-rim {
   fill: var(--moon);
@@ -222,8 +237,9 @@
   position: absolute;
   overflow-y: auto;
   padding: 18px 20px 14px;
-  background: color-mix(in srgb, var(--card) 90%, transparent);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
   border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--vermilion) 56%, var(--line-2));
   border-radius: 18px;
   box-shadow: var(--shadow-1);
   animation: p2-fade 0.8s var(--ease) both;
@@ -668,58 +684,114 @@
   text-decoration-color: var(--line-2);
   text-underline-offset: 0.22em;
 }
-.p2k-fold.open .p2k-slip-art {
+.p2k-fold.is-open .p2k-slip-art {
   transform: rotate(-8deg) scale(0.9);
 }
-.p2k-panel {
-  position: relative;
-  display: grid;
-  align-content: start;
-  grid-auto-rows: max-content;
-  gap: 12px;
-  width: min(620px, 100%);
-  min-height: 0;
-  overflow-y: auto;
-  padding: 6px 2px;
-  animation: p2-rise .28s var(--ease) both;
+
+/* Viewport-centred Washi paper modal for unfolded take-away cards (never clipped by scene top/bottom/transform) */
+.p2k-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vh, 42px) 16px;
+  background: color-mix(in srgb, var(--paper) 68%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
-.p2k-panel[hidden] {
+.p2k-modal[hidden] {
   display: none;
 }
-.p2k-x {
-  position: absolute;
-  top: 10px;
-  right: 46px;
-  z-index: 1;
-  width: 32px;
-  height: 32px;
+.p2k-modal-panel {
+  width: min(640px, 100%);
+  max-height: min(84dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   padding: 0;
-  border: 0;
+  overflow: hidden;
+  border-radius: 3px 4px 6px 3px;
+  border: 1px solid var(--line-2);
+  border-top: 2px solid color-mix(in srgb, var(--moon) 30%, var(--line-2));
+  background: var(--card);
+  box-shadow: 0 22px 54px color-mix(in srgb, var(--umbra) 46%, transparent);
+  animation: p2-rise .24s var(--ease) both;
+}
+.p2k-modal-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px 9px 20px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper-2) 55%, var(--card));
+}
+.p2k-modal-eyebrow {
+  margin: 0;
+}
+.p2k-modal-x {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: none;
-  color: var(--ink-3);
-  font: 300 1.4rem/1 var(--sans);
+  background: transparent;
+  color: var(--ink-2);
+  font: 300 1.45rem/1 var(--sans);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.16s, border-color 0.16s, background-color 0.16s;
 }
-.p2k-x::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
+.p2k-modal-x:hover,
+.p2k-modal-x:focus-visible {
+  color: var(--ink);
+  border-color: var(--line-2);
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
 }
-
-/* An unfolded note retains the proportions of paper; its rows never spread to fill a scene. */
-.p2k-fold .p2k {
-  border-radius: 2px 3px 5px 2px;
-  border-top: 2px solid color-mix(in srgb, var(--moon) 26%, var(--line));
-  border-bottom: 3px solid color-mix(in srgb, var(--umbra) 35%, var(--line));
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--umbra) 32%, transparent);
+.p2k-modal-cards {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px 20px;
+  display: grid;
+  gap: 16px;
 }
-.p2k-fold .p2k-body {
+.p2k-modal .p2k {
+  border: 1px solid var(--line);
+  border-radius: 2px 3px 4px 2px;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--paper) 34%, var(--card));
+}
+.p2k-modal .p2k-body {
   padding: 12px 0;
   border: 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   border-radius: 0;
   background: transparent;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+@media (max-width: 640px) {
+  .p2k-modal {
+    padding: 12px 10px;
+  }
+  .p2k-modal-panel {
+    max-height: 88dvh;
+  }
+  .p2k-modal-cards {
+    padding: 12px 12px 16px;
+  }
+}
+.p2k-panel[hidden] {
+  display: none;
 }
 
 /* ───────── B.7.6 stepPath ───────── */
@@ -829,7 +901,7 @@
   border: 0;
   /* a river stone: grain, moonlight on the crown, a wash of shade below */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .9 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     radial-gradient(80% 60% at 30% 10%, color-mix(in srgb, var(--moon) 26%, transparent), transparent 70%),
     linear-gradient(170deg, var(--rock-hi), var(--rock-mid) 62%, var(--rock-lo));
   box-shadow: inset -6px -8px 14px -8px var(--umbra), inset 3px 4px 6px -4px var(--rake-hi), 0 6px 12px -6px var(--umbra);
@@ -923,21 +995,6 @@
   color: var(--ink-2);
   text-align: center;
 }
-.p2s-close {
-  position: absolute;
-  top: 0;
-  right: 4px;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--ink-3);
-  font: 300 1.5rem/1 var(--sans);
-}
-.p2s-close:hover {
-  color: var(--vermilion);
-}
 .p2s.cols .p2s-sheet {
   padding: 12px;
   border-radius: 16px;
@@ -951,7 +1008,7 @@
 .p2s-sheet > * {
   pointer-events: auto;
 }
-.p2s.cols .p2s-sheet:not(:has(.p2k-fold.open)) {
+.p2s.cols .p2s-sheet {
   background: none;
   box-shadow: none;
 }
@@ -1247,7 +1304,7 @@
   border-radius: 44% 50% 8px 8px / 12% 14% 6px 6px;
   /* carved stone: grain, moonlight on the shoulder, an ink wash down the shaded side */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .9 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     radial-gradient(90% 55% at 22% 6%, color-mix(in srgb, var(--moon) 30%, transparent), transparent 70%),
     linear-gradient(100deg, transparent 55%, color-mix(in srgb, var(--umbra) 22%, transparent)),
     linear-gradient(175deg, var(--rock-hi), var(--rock-mid) 70%, var(--rock-lo));
@@ -1392,6 +1449,7 @@
   fill: var(--rake-hi);
   opacity: 1;
 }
+.p2p-flank { fill: url(#p2-wash-v); opacity: .28; }
 .p2p-maria {
   fill: var(--umbra);
   opacity: 0.06;
@@ -1453,15 +1511,15 @@
 .p2p-brush {
   opacity: 0.75;
 }
-.p2p-frame {
-  fill: var(--ink);
-  opacity: 0.72;
-}
 :is(.p2p-cord, .p2p-thread) {
   fill: none;
   stroke: var(--ink);
   stroke-width: 1;
   opacity: 0.42;
+}
+.p2p-lamp-core {
+  fill: #fff8e2;
+  opacity: 0.52;
 }
 .p2p-lamp-rib {
   fill: var(--umbra);
@@ -1469,7 +1527,14 @@
 }
 .p2p-lamp-cap {
   fill: var(--umbra);
-  opacity: 0.82;
+  opacity: 0.84;
+}
+.p2p-lamp-tassel {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  opacity: 0.72;
 }
 .p2p-contact,
 .p2p-step-sh {
@@ -1482,6 +1547,12 @@
 .p2p-toro:not(.lit) .p2p-toro-fire {
   fill: var(--umbra);
   opacity: 0.55;
+}
+.p2p-toro-lattice {
+  fill: none;
+  stroke: var(--umbra);
+  stroke-width: 0.85;
+  opacity: 0.48;
 }
 .p2p-toro-ink {
   opacity: 0.45;
@@ -1502,12 +1573,12 @@
 :root[data-part='2'] .player {
   background:
     radial-gradient(ellipse 75% 70% at 50% 42%, transparent 55%, color-mix(in srgb, var(--wash) 7%, transparent)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .25 .32 0 0 0 -.115'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    var(--grain-ink);
 }
 :root[data-part='2'][data-theme='dark'] .player {
   background:
     radial-gradient(ellipse 75% 70% at 50% 42%, transparent 50%, color-mix(in srgb, var(--wash) 38%, transparent)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .87 0 0 0 0 .95 .2 0 0 0 -.075'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    var(--grain-moon);
 }
 
 /* station hooks (README §1, §2, §6): a station's own stage behind the circle, its own stone pieces on the path */

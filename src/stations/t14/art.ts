@@ -59,7 +59,7 @@ export function skyArt(id: string, o: Sky) {
     const [x, y] = o.sun
     g.append(
       s('circle', { cx: x, cy: y, r: o.R * 2.8, fill: `url(#${id}-halo)` }),
-      s('circle', { cx: x, cy: y, r: o.R, fill: `url(#${id}-sun)`, filter: o.low ? null : 'url(#ink-rough)' }))
+      s('circle', { cx: x, cy: y, r: o.R, fill: `url(#${id}-sun)` }))
   }
   const r = rng(o.seed)
   const far = s('g', { mask: `url(#${id}-skm)` })
@@ -172,50 +172,74 @@ export function stoneArt(rx: number, ry: number, seed: number, moss = 4) {
   return g
 }
 
-// ───────── the brain (side view, front to the left) · centre 0,0 · ~146 × 106 ─────────
+// ───────── the brain (side view, front to the left) · sculpted Kyoto woodblock filigree · centre 0,0 ─────────
 const BRAIN: Pt[] = [[-60, 22], [-71, 6], [-73, -14], [-64, -34], [-46, -49], [-22, -57], [4, -58], [28, -53], [48, -42], [63, -26], [71, -6], [70, 12], [60, 24], [46, 28], [53, 35], [49, 44], [35, 48], [22, 44], [16, 36], [0, 34], [-16, 36], [-34, 34], [-50, 30], [-60, 22]]
 const GYRI: [Pt[], number][] = [
-  [[[-44, 15], [-24, 9], [-4, 5], [16, -3], [36, -5]], 3.4],
-  [[[8, -56], [2, -44], [7, -33], [-1, -21], [3, -10]], 2.8],
-  [[[-64, -6], [-52, -12], [-46, -25], [-34, -30], [-31, -42], [-18, -49]], 2.4],
-  [[[-58, 6], [-46, 0], [-36, -9], [-23, -12], [-17, -26], [-8, -33]], 2.2],
-  [[[18, -50], [23, -39], [16, -29], [25, -19], [39, -22], [45, -34], [55, -29]], 2.3],
-  [[[62, -12], [52, -7], [46, 5]], 2],
-  [[[-46, 24], [-30, 21], [-16, 24], [-2, 18], [12, 21], [27, 15], [40, 18]], 2.2],
-  [[[24, 40], [34, 38], [46, 38]], 1.6],
-  [[[27, 45], [37, 44], [46, 42]], 1.3],
+  [[[-46, 14], [-25, 8], [-4, 4], [16, -4], [38, -6]], 2.6],
+  [[[6, -55], [1, -43], [7, -32], [-1, -20], [3, -10]], 2.2],
+  [[[-63, -7], [-51, -13], [-45, -26], [-33, -31], [-30, -43], [-17, -49]], 1.9],
+  [[[-57, 6], [-45, 0], [-35, -9], [-22, -12], [-16, -26], [-8, -33]], 1.8],
+  [[[18, -50], [23, -39], [16, -29], [25, -19], [39, -22], [45, -34], [55, -29]], 1.9],
+  [[[62, -12], [52, -7], [46, 5]], 1.6],
+  [[[-45, 24], [-30, 20], [-16, 23], [-2, 18], [12, 20], [27, 15], [40, 18]], 1.8],
+  [[[24, 40], [34, 38], [46, 38]], 1.3],
+  [[[27, 45], [37, 44], [46, 42]], 1.1],
+]
+const SYNAPSE_NODES: [number, number, number][] = [
+  [-42, -26, 2.2], [-14, -42, 2.4], [18, -30, 2.2], [44, -22, 2], [-22, 8, 2.5], [14, -3, 2.6], [34, 15, 2], [-34, 21, 1.9],
 ]
 export function brainArt() {
   const body = closed(BRAIN)
   return picture([[body, 'bfill']], (p) => {
-    p.wash(body, 0.08)
-    p.wash(closed([[-58, 18], [-30, 28], [10, 30], [44, 26], [64, 12], [52, 2], [12, 10], [-30, 12]]), 0.14)
-    p.line([[18, 42], [22, 52], [23, 62]], 8, { a: 0.02, b: 0.6, min: 0.3 })
-    p.line(BRAIN.slice(0, 14), 3.6, { a: 0.05, b: 0.12, min: 0.35 })
-    p.line(BRAIN.slice(13), 2.6, { a: 0.1, b: 0.1, min: 0.35 })
-    for (const [pts, w] of GYRI) p.line(pts, w, { a: 0.18, b: 0.35, min: 0.2 })
+    // Upper-left sculpted highlight and soft underside shading
+    p.solid(closed([[-58, -14], [-42, -42], [-12, -52], [22, -48], [40, -34], [16, -34], [-20, -36], [-46, -20]]), 'hi').setAttribute('fill-opacity', '0.42')
+    p.wash(closed([[-58, 18], [-30, 29], [12, 31], [46, 26], [66, 10], [54, 0], [12, 10], [-32, 13]]), 0.16)
+    // Brainstem sculpted with woodblock taper
+    p.line([[18, 41], [21, 51], [22, 60]], 6.5, { a: 0.04, b: 0.55, min: 0.35, wob: 0.05 })
+    // Crisp woodblock silhouette (lighter top-left, deeper lower-right)
+    p.line(BRAIN.slice(0, 13), 2.4, { a: 0.05, b: 0.1, min: 0.5, wob: 0.05 })
+    p.line(BRAIN.slice(12), 2.9, { a: 0.08, b: 0.08, min: 0.5, wob: 0.05 })
+    // Refined gyri calligraphy
+    for (const [pts, w] of GYRI) p.line(pts, w, { a: 0.16, b: 0.28, min: 0.28, wob: 0.06, cls: 'k2' })
+    // Delicate luminous vermilion neural spark nodes along key folds
+    for (const [nx, ny, nr] of SYNAPSE_NODES) {
+      p.solid(ell(nx, ny, nr * 1.9), 'v').setAttribute('fill-opacity', '0.16')
+      p.solid(ell(nx, ny, nr * 0.72), 'v').setAttribute('fill-opacity', '0.78')
+    }
   }, 't14-brain')
 }
 
-// ───────── the glass jar · centre 0,0 (the brain floats at 0,-8) · base top at y 70 ─────────
+// ───────── the Edo blown-glass bell cloche · lacquered Kyoto plinth + crisp crystal speculars ─────────
 export function jarArt() {
-  const base = s('g', { transform: 'translate(0 76)' }, stoneArt(124, 21, 2.2, 5))
+  const base = s('g', { transform: 'translate(0 76)' },
+    stoneArt(126, 22, 2.2, 5),
+    // Turned dark-lacquer wooden plinth ring supporting the bell cloche
+    s('path', { d: 'M-100 -10V-1A100 14 0 0 0 100 -1V-10Z', class: 'wood' }),
+    s('path', { d: ell(0, -10, 100, 13.5), class: 'wood' }),
+    s('path', { d: ell(0, -10, 95, 11.8), class: 'k', 'fill-opacity': 0.26 }),
+    s('path', { d: 'M-96 -8A96 12.5 0 0 0 96 -8', fill: 'none', stroke: 'var(--vermilion)', 'stroke-width': 1.2, 'stroke-opacity': 0.58 }))
   const back = picture([['M-94 64V-30A94 84 0 0 1 94 -30V64A94 12 0 0 1 -94 64Z', 'glass']], (p) => {
-    p.line(arc(0, 64, 94, 12, 182, 358, 22), 1.2, { a: 0.2, b: 0.2, cls: 'k3' })
+    p.line(arc(0, 64, 94, 12, 182, 358, 24), 1.1, { a: 0.2, b: 0.2, wob: 0.02, cls: 'k3' })
+    // Subtle inner rim refraction band
+    p.solid('M-88 62V-30A88 78 0 0 1 88 -30V62A88 10 0 0 1 -88 62Z', 'hi').setAttribute('fill-opacity', '0.07')
   })
   const front = picture([], (p) => {
-    p.line([[-94, 64], [-94, -30], ...arc(0, -30, 94, 84, 180, 268, 18)], 2.2, { a: 0.06, b: 0.3, cls: 'k2' })
-    p.line([...arc(0, -30, 94, 84, 274, 360, 18), [94, -30], [94, 64]], 1.9, { a: 0.3, b: 0.08, cls: 'k2' })
-    p.line(arc(0, 64, 94, 12, 4, 176, 24), 2.2, { a: 0.1, b: 0.1, cls: 'k2' })
-    p.line([[0, -113], [0, -120]], 3, { ...S, cls: 'k2' })
-    p.line(arc(0, -126, 11, 6.5, 0, 360, 22), 1.8, { a: 0.05, b: 0.05, min: 0.6, cls: 'k2' })
-    p.solid(brush([[-80, 52], [-82, 0], [-77, -42], [-58, -78], [-38, -97]], 7, { a: 0.3, b: 0.4, min: 0.1 }).d, 'hi')
-    p.solid(brush([[-62, -96], [-50, -103]], 3, { a: 0.3, b: 0.4 }).d, 'hi')
-    p.solid(brush([[66, -72], [78, -42], [82, -6]], 3.6, { a: 0.4, b: 0.4, min: 0.1 }).d, 'hi')
-    p.solid(brush([[-58, 70], [-26, 74]], 2.4, { a: 0.4, b: 0.4 }).d, 'hi')
-    p.solid(ell(-4, -128, 4, 1.6), 'hi')
+    // Smooth architectural crystal bell contour
+    p.line([[-94, 64], [-94, -30], ...arc(0, -30, 94, 84, 180, 268, 24)], 2.0, { a: 0.04, b: 0.16, min: 0.6, wob: 0.02, cls: 'k2' })
+    p.line([...arc(0, -30, 94, 84, 272, 360, 24), [94, -30], [94, 64]], 2.1, { a: 0.16, b: 0.04, min: 0.6, wob: 0.02, cls: 'k2' })
+    // Beveled lower glass rim sitting in the lacquer groove
+    p.line(arc(0, 64, 94, 12, 3, 177, 28), 2.4, { a: 0.06, b: 0.06, min: 0.6, wob: 0.02, cls: 'k2' })
+    p.line(arc(0, 61.5, 92, 11, 14, 166, 24), 1.1, { a: 0.25, b: 0.25, wob: 0.02, cls: 'hi' })
+    // Sculpted blown-glass finial stem + orb knob
+    p.solid('M-5 -113Q-2.5 -118 -4 -122H4Q2.5 -118 5 -113Z', 'k2').setAttribute('fill-opacity', '0.55')
+    p.line(arc(0, -128, 12, 8, 0, 360, 24), 1.7, { a: 0.04, b: 0.04, min: 0.65, wob: 0.02, cls: 'k2' })
+    // Dual crisp curved crystal specular light ribbons
+    p.solid(brush([[-83, 50], [-84, -4], [-78, -46], [-58, -81], [-34, -99]], 6.8, { a: 0.25, b: 0.35, min: 0.12, wob: 0.02 }).d, 'hi')
+    p.solid(brush([[-73, 44], [-74, -6], [-69, -42], [-53, -72]], 2.2, { a: 0.3, b: 0.4, min: 0.1, wob: 0.02 }).d, 'hi').setAttribute('fill-opacity', '0.45')
+    p.solid(brush([[68, -74], [81, -42], [85, 8], [84, 42]], 3.2, { a: 0.35, b: 0.35, min: 0.12, wob: 0.02 }).d, 'hi').setAttribute('fill-opacity', '0.65')
+    p.solid(ell(-4, -130, 4.6, 2.0), 'hi')
   })
-  front.insertBefore(s('path', { d: ell(0, -126, 11, 6.5), class: 'glass' }), front.firstChild)
+  front.insertBefore(s('path', { d: ell(0, -128, 12, 8), class: 'glass' }), front.firstChild)
   return { base, back, front }
 }
 
@@ -242,9 +266,9 @@ export interface Tool {
   foot: number
 }
 
-/** A loose ink outline: thin where the brush lifts, heavier where it presses. */
-const OUT = { a: 0.12, b: 0.22, min: 0.3, wob: 0.22 }
-const TXT = { a: 0.05, b: 0.6, min: 0.2 }
+/** A crisp Kyoto woodblock outline for the four crafted tools. */
+const OUT = { a: 0.06, b: 0.12, min: 0.58, wob: 0.035 }
+const TXT = { a: 0.04, b: 0.45, min: 0.32, wob: 0.03 }
 
 function tool(parts: SVGGElement[], act: SVGGElement, base: number, seed: number, back: SVGGElement[] = []): Tool {
   const lift = s('g', null, ...parts, act)
@@ -256,21 +280,27 @@ function tool(parts: SVGGElement[], act: SVGGElement, base: number, seed: number
 }
 
 export function browserArt(): Tool {
-  const body = picture([[rrD(-50, -38, 100, 76, 9), 'card']], (p) => {
-    p.wash(rrD(-50, -38, 100, 76, 9), 0.035)
-    p.wash('M-50 -22V-29A9 9 0 0 1 -41 -38H41A9 9 0 0 1 50 -29V-22Z', 0.12)
-    p.line(rrPts(-50, -38, 100, 76, 9), 2.2, OUT)
-    p.line([[-47, -22], [6, -21.4], [47, -22.4]], 1.1, { a: 0.1, b: 0.5, min: 0.2, cls: 'k2' })
-    ;[-40, -32.5, -25].forEach((x, i) => dab(p, ell(x, -30, 2.3), 0.55 - i * 0.15))
-    dab(p, rrD(-14, -34, 56, 8, 4), 0.08)
-    // a landscape on the page, then lines of text
-    p.wash(rrD(-40, -12, 32, 25, 3), 0.1)
-    p.wash(poly([[-40, 13], [-31, 1], [-25, 7], [-18, -3], [-8, 13]]), 0.2)
-    p.line([[-38, 10], [-31, 1], [-25, 6], [-18, -3], [-11, 9]], 1.3, { a: 0.1, b: 0.45, min: 0.25 })
-    p.line([[0, -8], [22, -8.6], [40, -8]], 2, TXT)
-    p.line([[0, 1], [32, 1.4]], 1.3, { ...TXT, cls: 'k2' })
-    p.line([[0, 9], [37, 8.6]], 1.3, { ...TXT, cls: 'k2' })
-    p.line([[-40, 25], [24, 25.4]], 1.3, { ...TXT, cls: 'k2' })
+  const body = picture([[rrD(-50, -38, 100, 76, 8), 'card']], (p) => {
+    p.wash(rrD(-50, -38, 100, 76, 8), 0.03)
+    // Deep indigo-slate lacquer header bar
+    p.solid('M-50 -22V-30A8 8 0 0 1 -42 -38H42A8 8 0 0 1 50 -30V-22Z', 'k2').setAttribute('fill-opacity', '0.18')
+    p.line(rrPts(-50, -38, 100, 76, 8), 1.9, { ...OUT, cls: 'k2' })
+    p.line([[-48, -22], [48, -22]], 1.0, { ...S, a: 0.05, b: 0.05, min: 0.6, cls: 'k2' })
+    // Vermilion & moss lacquer window beads
+    dab(p, ell(-40, -30, 2.4), 0.82, 'v')
+    dab(p, ell(-32.5, -30, 2.2), 0.62, 'm')
+    dab(p, ell(-25, -30, 2.2), 0.35, 'k2')
+    dab(p, rrD(-14, -33.5, 55, 7, 3.5), 0.1)
+    // Framed Kyoto mountain print vignette inside the window
+    p.solid(rrD(-41, -13, 34, 27, 3), 'm2').setAttribute('fill-opacity', '0.24')
+    p.solid(ell(-29, -4, 3.6), 'v').setAttribute('fill-opacity', '0.55')
+    p.solid(poly([[-41, 14], [-31, 0], [-24, 6], [-16, -4], [-7, 14]]), 'm').setAttribute('fill-opacity', '0.52')
+    p.line([[-41, -13], [-7, -13], [-7, 14], [-41, 14], [-41, -13]], 0.9, { ...S, a: 0.04, b: 0.04, min: 0.6, cls: 'k3' })
+    // Clean woodblock text lines
+    p.line([[0, -8], [40, -8]], 2.0, { ...TXT, cls: 'k' })
+    p.line([[0, 1], [33, 1]], 1.3, { ...TXT, cls: 'k2' })
+    p.line([[0, 9], [37, 9]], 1.3, { ...TXT, cls: 'k2' })
+    p.line([[-40, 25], [26, 25]], 1.3, { ...TXT, cls: 'k3' })
   })
   const act = s('g', { class: 't14-act' },
     s('circle', { cx: 20, cy: 14, r: 9, class: 'ring-v' }),
@@ -281,17 +311,19 @@ export function browserArt(): Tool {
 export function filesArt(): Tool {
   const BK: Pt[] = [[-30, -46], [34, -42], [30, 40], [-34, 36]]
   const back = picture([[poly(BK), 'card']], (p) => {
-    p.wash(poly(BK), 0.07)
-    p.line([...BK, BK[0]], 1.4, { ...S, a: 0.1, b: 0.2, min: 0.3, cls: 'k2' })
+    p.wash(poly(BK), 0.09)
+    p.line([...BK, BK[0]], 1.3, { ...S, a: 0.06, b: 0.12, min: 0.5, wob: 0.03, cls: 'k3' })
   })
   const sheet: Pt[] = [[-40, -36], [14, -36], [32, -18], [32, 46], [-40, 46]]
   const front = picture([[poly(sheet), 'card']], (p) => {
     p.wash(poly(sheet), 0.03)
-    p.line([...sheet, sheet[0]], 2, { ...S, a: 0.06, b: 0.15, min: 0.3, wob: 0.2 })
-    p.wash(poly([[14, -36], [14, -18], [32, -18]]), 0.16)
-    p.line([[14, -36], [14.5, -18], [32, -18]], 1.3, { ...S, a: 0.1, b: 0.3, min: 0.3 })
-    p.line([[-30, -20], [4, -20.5]], 2, TXT)
-    for (const [y, x1] of [[-6, 22], [6, 16], [18, 22], [30, 6]]) p.line([[-30, y], [x1, y + 0.4]], 1.3, { ...TXT, cls: 'k2' })
+    // Vertical crimson Japanese manuscript margin rule
+    p.solid('M-34 -32h1.4v72h-1.4z', 'v').setAttribute('fill-opacity', '0.42')
+    p.line([...sheet, sheet[0]], 1.85, { ...S, ...OUT, cls: 'k2' })
+    p.solid(poly([[14, -36], [14, -18], [32, -18]]), 'st-f').setAttribute('fill-opacity', '0.42')
+    p.line([[14, -36], [14, -18], [32, -18]], 1.2, { ...S, a: 0.05, b: 0.1, min: 0.55, wob: 0.02, cls: 'k2' })
+    p.line([[-27, -20], [5, -20]], 2.0, { ...TXT, cls: 'k' })
+    for (const [y, x1] of [[-6, 22], [6, 17], [18, 22], [30, 8]]) p.line([[-27, y], [x1, y]], 1.25, { ...TXT, cls: 'k2' })
   })
   const act = s('g', { class: 't14-act' }, s('path', { d: rrD(12, 26, 13, 13, 2.5), class: 'v' }), s('path', { d: rrD(14.5, 28.5, 8, 8, 1.5), class: 'card', 'fill-opacity': 0.55 }))
   return tool([front], act, 46, 3.1, [back])
@@ -299,29 +331,32 @@ export function filesArt(): Tool {
 
 export function calendarArt(): Tool {
   const body = picture([[rrD(-46, -32, 92, 80, 7), 'card']], (p) => {
-    p.wash(rrD(-46, -32, 92, 80, 7), 0.035)
-    p.wash('M-46 -14V-25A7 7 0 0 1 -39 -32H39A7 7 0 0 1 46 -25V-14Z', 0.18)
-    p.line(rrPts(-46, -32, 92, 80, 7), 2.2, OUT)
-    p.line([[-44, -14], [0, -13.4], [44, -14.2]], 1.1, { a: 0.1, b: 0.5, min: 0.2, cls: 'k2' })
-    // the binder rings: two short pressed strokes
-    p.line([[-24, -41], [-23.6, -26]], 3.2, { a: 0.15, b: 0.3, min: 0.4 })
-    p.line([[24, -41], [24.4, -26]], 3.2, { a: 0.15, b: 0.3, min: 0.4 })
-    // the days: soft dabs, a few already taken
+    p.wash(rrD(-46, -32, 92, 80, 7), 0.03)
+    // Vermilion-lacquer koyomi calendar top band
+    p.solid('M-46 -14V-25A7 7 0 0 1 -39 -32H39A7 7 0 0 1 46 -25V-14Z', 'v').setAttribute('fill-opacity', '0.78')
+    p.line(rrPts(-46, -32, 92, 80, 7), 1.85, { ...OUT, cls: 'k2' })
+    p.line([[-45, -14], [45, -14]], 1.0, { ...S, a: 0.04, b: 0.04, min: 0.6, cls: 'k2' })
+    // Twin forged bronze binding rings
+    p.line([[-24, -40], [-24, -25]], 3.2, { ...S, a: 0.08, b: 0.08, min: 0.7, wob: 0.02, cls: 'k' })
+    p.line([[24, -40], [24, -25]], 3.2, { ...S, a: 0.08, b: 0.08, min: 0.7, wob: 0.02, cls: 'k' })
+    // Clean koyomi date blocks
     for (let r = 0; r < 3; r++)
-      for (let c = 0; c < 4; c++) dab(p, rrD(-35 + c * 20, -4 + r * 15, 10, 8, 3), [0.06, 0.1, 0.16][(r * 4 + c * 3) % 3])
+      for (let c = 0; c < 4; c++) dab(p, rrD(-35 + c * 20, -4 + r * 15, 11, 8, 2.5), [0.09, 0.15, 0.22][(r * 4 + c * 3) % 3], (r === 1 && c === 2) ? 'm' : 'k')
   })
-  const act = s('g', { class: 't14-act' }, s('path', { d: brush(arc(10, 15, 11, 9, -70, 255, 28), 2.4, { a: 0.1, b: 0.4, min: 0.2 }).d, class: 'v' }))
+  const act = s('g', { class: 't14-act' }, s('path', { d: brush(arc(10, 15, 11, 9, -70, 255, 28), 2.4, { a: 0.1, b: 0.3, min: 0.3, wob: 0.04 }).d, class: 'v' }))
   return tool([body], act, 48, 4.6)
 }
 
 export function mailArt(): Tool {
   const body = picture([[rrD(-48, -30, 96, 62, 5), 'card']], (p) => {
-    p.wash(rrD(-48, -30, 96, 62, 5), 0.035)
-    p.wash(poly([[-46, -28], [0, 6], [46, -28]]), 0.1)
-    p.line(rrPts(-48, -30, 96, 62, 5), 2.2, OUT)
-    p.line([[-45, -27], [-20, -8], [0, 6], [20, -8], [45, -27]], 1.8, { a: 0.08, b: 0.12, min: 0.35 })
-    p.line([[-45, 29], [-14, 6]], 1.1, { a: 0.1, b: 0.5, min: 0.2, cls: 'k2' })
-    p.line([[45, 29], [14, 6]], 1.1, { a: 0.1, b: 0.5, min: 0.2, cls: 'k2' })
+    p.wash(rrD(-48, -30, 96, 62, 5), 0.03)
+    p.solid(poly([[-47, -28], [0, 7], [47, -28]]), 'st-f').setAttribute('fill-opacity', '0.28')
+    p.line(rrPts(-48, -30, 96, 62, 5), 1.85, { ...OUT, cls: 'k2' })
+    p.line([[-46, -27], [0, 7], [46, -27]], 1.6, { ...S, a: 0.05, b: 0.08, min: 0.55, wob: 0.02, cls: 'k2' })
+    p.line([[-46, 29], [-14, 6]], 1.0, { ...S, a: 0.06, b: 0.3, min: 0.3, cls: 'k3' })
+    p.line([[46, 29], [14, 6]], 1.0, { ...S, a: 0.06, b: 0.3, min: 0.3, cls: 'k3' })
+    // Subtle decorative crimson border stitch on the lower flap
+    p.solid(ell(0, 8, 4.4), 'v').setAttribute('fill-opacity', '0.32')
   })
   const act = s('g', { class: 't14-act' }, s('circle', { cx: 0, cy: 8, r: 6.5, class: 'v' }))
   return tool([body], act, 32, 0.6)

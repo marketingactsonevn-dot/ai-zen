@@ -216,7 +216,7 @@ export function layersScene(ctx: SceneCtx) {
         }
         return s('g', { class: 'g8y2-cut' },
           s('path', { class: 'g8y2-soil', d }),
-          s('path', { class: 'g8y2-soilink', d: stroke(pts.map(([x, y]) => [X(x), y] as Pt), 1.6, 0.05, 0.1, 0.4), filter: 'url(#ink-rough)' }),
+          s('path', { class: 'g8y2-soilink', d: stroke(pts.map(([x, y]) => [X(x), y] as Pt), 1.6, 0.05, 0.1, 0.4) }),
           s('path', { class: 'g8y2-roots', d: rootD }),
           ...[0.22, 0.5, 0.78].map((f, k) => s('g', { transform: `translate(${f1(X(Bw * 0.02))} ${f1(fy * f)})` }, stoneArt(Bw * (0.04 + k * 0.008), Bw * 0.028, 2270 + side * 7 + k))))
       }),
@@ -257,7 +257,7 @@ export function layersScene(ctx: SceneCtx) {
         k++
       }
       kids.push(s('path', { class: 'g8y2-hatch', d: hatch }))
-      kids.push(s('path', { class: 'g8y2-seam', d: seams, filter: 'url(#ink-rough)' }))
+      kids.push(s('path', { class: 'g8y2-seam', d: seams }))
       for (let j = 0; j < 7; j++) kids.push(s('g', { transform: `translate(${f1(q() * w)} ${f1(Bh * (0.2 + q() * 0.75))})` }, stoneArt(18 + q() * 34, 10 + q() * 20, seed + j)))
       // deeper is darker
       kids.push(s('rect', { class: 'g8y2-dusk', width: f1(w), height: f1(Bh), fill: `url(#g8y2-dusk-${seed})` }))
@@ -270,7 +270,7 @@ export function layersScene(ctx: SceneCtx) {
         const x = (j * 5 + q() * 4), hh = 5 + q() * 12
         moss += stroke([[x, -1], [x + (q() - 0.5) * 3, hh]], 2.4 + q() * 2, 0.05, 0.7, 0.2)
       }
-      kids.push(s('path', { class: 'g8y2-roots', d: roots, filter: 'url(#ink-rough)' }), s('path', { class: 'g8y2-wallmoss', d: moss }))
+      kids.push(s('path', { class: 'g8y2-roots', d: roots }), s('path', { class: 'g8y2-wallmoss', d: moss }))
       return s('svg', { class: `g8y2-wall ${cls}`, viewBox: `0 0 ${w} ${Bh}`, 'aria-hidden': 'true' },
         s('defs', null, s('linearGradient', { id: `g8y2-dusk-${seed}`, x1: 0, y1: 0, x2: 0, y2: 1 }, s('stop', { offset: 0, class: 'g8y2-d0' }), s('stop', { offset: 1, class: 'g8y2-d1' }))),
         ...kids)
@@ -333,7 +333,7 @@ export function layersScene(ctx: SceneCtx) {
       s('path', { class: 'g8y2-rip', d: rip }),
       s('path', { class: 'g8y2-road', d: road }),
       s('path', { class: 'g8y2-rim', d: `M0 0L${f1(Bw)} 0L${bankLine.slice().reverse().map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}Z` }),
-      s('path', { class: 'g8y2-bankink', d: stroke(bankLine, 2.2, 0.05, 0.05, 0.3), filter: 'url(#ink-rough)' }),
+      s('path', { class: 'g8y2-bankink', d: stroke(bankLine, 2.2, 0.05, 0.05, 0.3) }),
       s('path', { class: 'g8y2-pad', d: pads }),
       s('path', { class: 'g8y2-vein', d: veins }),
       s('path', { class: 'g8y2-padhi', d: padHi }),

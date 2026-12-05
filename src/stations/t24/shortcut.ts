@@ -711,7 +711,6 @@ export function shortcutScene(ctx: SceneCtx) {
       s('path', { class: 't24c-handle', d: stroke([[-G.pr * 2.6, -G.pr * 2.25], [G.pr * 0.6, -G.pr * 2.05]], Math.max(2.4, G.pr * 0.2), 0.05, 0.1, 0.6), filter: 'url(#ink-rough)' }),
       paperLantern(0, -G.pr * 2.1, G.pr, 2477, G.pr * 0.55))
     const hole = G.k * 1.6
-    Object.assign(dark.style, { width: `${f1(W * 2)}px`, height: `${f1(H * 2)}px` })
     dark.style.setProperty('--r', `${f1(hole)}px`)
     Object.assign(pool.style, { width: `${f1(hole * 2.4)}px`, height: `${f1(hole * 1.5)}px`, marginLeft: `${f1(-hole * 1.2)}px`, marginTop: `${f1(-hole * 0.75)}px` })
     night.style.setProperty('--sky', `${f1(pt(cam.cx, 0, -1.2)[1])}px`)
@@ -733,7 +732,8 @@ export function shortcutScene(ctx: SceneCtx) {
     G.lu = clamp(u, -0.7, cols + 0.7)
     G.lv = clamp(v, -0.3, rows + 1.2)
     P(G.lu, 0, G.lv, sp)
-    dark.style.transform = `translate(${f1(sp[0] - G.W)}px, ${f1(sp[1] - G.H)}px)`
+    dark.style.setProperty('--lx', `${f1(sp[0])}px`)
+    dark.style.setProperty('--ly', `${f1(sp[1])}px`)
     pool.style.transform = `translate(${f1(sp[0])}px, ${f1(sp[1])}px)`
     const zc = P(G.lu, 0.62, G.lv, sp) // the lantern hangs low from its handle; its light is figured from a little higher
     lamp.style.transform = `translate(${f1(sp[0])}px, ${f1(sp[1])}px) scale(${(scale(zc) / G.k).toFixed(3)})`

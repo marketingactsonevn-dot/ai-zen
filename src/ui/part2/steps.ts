@@ -319,8 +319,8 @@ export function stepPath(data: StepPath, o: StepOpts): SceneDef {
         scape.replaceChildren(
           ...back,
           o.slots ? '' : s('path', { class: 'p2s-rake', d: rake }),
-          s('path', { class: 'p2s-band', d: band, filter: 'url(#ink-wash)' }),
-          wash(blob(last[0], last[1] + 4, lampH * 0.7, lampH * 0.12, seed + 7, 0.2), 0.18),
+          o.art ? '' : s('path', { class: 'p2s-band', d: band, filter: 'url(#ink-wash)' }),
+          o.art ? '' : wash(blob(last[0], last[1] + 4, lampH * 0.7, lampH * 0.12, seed + 7, 0.2), 0.18),
           o.art ? '' : s('g', { class: 'p2s-end' }, toro(last[0] + (row && !o.slots ? lampH * 0.25 : 0), last[1] + (row || o.slots ? 4 : lampH), lampH, true)),
           o.art ? '' : grass(first[0], first[1] + 6, 26, seed + 9))
       }

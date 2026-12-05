@@ -16,10 +16,6 @@
 /* the picture (not the words under it) fades at the sides and the foot */
 .t37l-view,
 .t37l-skyw {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 86%, transparent 99%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 86%, transparent 99%);
-  mask-composite: intersect;
 }
 .t37l-skyw {
   position: absolute;
@@ -66,11 +62,11 @@
 }
 /* placements (world: x right, y down, z toward you; the house corner on the ground is 0 0 0) */
 .t37l-ground {
-  transform: translate3d(calc(-12 * var(--u)), 0, calc(-7 * var(--u))) rotateX(90deg);
+  transform: translate3d(calc(-8 * var(--u)), 0, calc(-5.5 * var(--u))) rotateX(90deg);
   /* gravel: dark grains and moonlit grains over the ground's colour, scaled with the house */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='1' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -1.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -1.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
+    var(--grain-moon),
     var(--gravel);
   background-size: calc(var(--u) * 1.1), calc(var(--u) * 1.4), auto;
   /* every edge melts into the mist, whichever way you look at it */
@@ -145,7 +141,6 @@
   transform: translate3d(calc(2.7 * var(--u) - 50%), -100%, calc(-3.0 * var(--u))) rotateY(calc(var(--yaw) * 1deg));
 }
 .t37l-chochin {
-  transform-style: preserve-3d;
   transform-origin: 50% 0;
   transform: translate3d(calc(0.5 * var(--u) - 50%), calc(-2.42 * var(--u)), calc(0.72 * var(--u))) rotateY(calc(var(--yaw) * 1deg));
 }
@@ -471,21 +466,114 @@
   inset: 0;
   pointer-events: none;
 }
+.t37l-ctx {
+  position: absolute;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  font: 600 0.8rem/1.25 var(--sans);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+/* ── interactive 3D visual actions when each testing tool or sealed box is clicked ── */
+.t37l-hit:hover {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--lantern) 28%, transparent), transparent 74%);
+}
+.t37l-front .t37l-glow,
+.t37l-tear,
+.t37l-red svg,
+.t37l-keeper svg,
+.t37l-lamp-glow,
+.t37l-box-t,
+.t37l-seal {
+  transition: transform 0.45s var(--ease), opacity 0.4s ease, filter 0.4s ease;
+}
+/* 0: test papers inside shoji — warm bright focus flare on the test room paper & kneeling shadow */
+.t37l[data-focus='0'] .t37l-front .t37l-glow {
+  opacity: 1;
+  filter: brightness(1.32) drop-shadow(0 0 18px var(--lantern));
+}
+.t37l[data-focus='0'] .t37l-front .t37l-shadow {
+  opacity: 0.96;
+  filter: drop-shadow(0 0 8px var(--lantern));
+}
+/* 1: red sleeve prying at shoji (red-teaming) — figure pulses forward & torn shoji cell glows vermilion */
+.t37l[data-focus='1'] .t37l-red svg {
+  transform: translateY(-6px) scale(1.08);
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--vermilion) 80%, var(--lantern)));
+}
+.t37l[data-focus='1'] .t37l-tear {
+  fill: var(--vermilion);
+  opacity: 0.95;
+  filter: drop-shadow(0 0 10px var(--vermilion));
+}
+/* 2: lantern keeper at gate (field monitoring) — raises lantern brighter, illuminating the fork & shadow */
+.t37l[data-focus='2'] .t37l-keeper svg {
+  transform: translateY(-7px) scale(1.06);
+  filter: drop-shadow(0 0 18px var(--lantern));
+}
+.t37l[data-focus='2'] .t37l-keeper .t37l-lamp-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.55);
+  opacity: 1;
+}
+.t37l[data-focus='2'] .t37l-shadow2 {
+  opacity: 0.98;
+  filter: drop-shadow(0 0 10px var(--lantern));
+}
+/* 3: sealed box on veranda — lid tilts slightly open & vermilion seal shimmers */
+.t37l[data-focus='3'] .t37l-box-t {
+  filter: brightness(1.25) drop-shadow(0 -4px 10px color-mix(in srgb, var(--vermilion) 70%, var(--lantern)));
+}
+.t37l[data-focus='3'] .t37l-seal {
+  filter: brightness(1.35) drop-shadow(0 0 8px var(--vermilion));
+}
+.t37l-ctx-in { left: clamp(14px, 12%, 180px); top: 12%; }
+.t37l-ctx-out { right: clamp(14px, 12%, 180px); top: 14%; }
+.t37l.tall .t37l-ctx-in { left: 10px; top: 24%; font-size: 0.72rem; }
+.t37l.tall .t37l-ctx-out { right: 10px; top: 24%; font-size: 0.72rem; }
+.t37l.tested .t37l-ctx { opacity: 0.35; }
 .t37l-tag {
-  /* a name written beside the thing on a breath of mist, not a chip */
+  /* crisp clickable frosted pill over each interactive object, collision-free */
   position: absolute;
   left: 0;
   top: 0;
-  padding: 1px 4px 2px;
+  z-index: 14;
+  padding: 3px 10px 4px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 4px 12px -6px var(--umbra);
   white-space: nowrap;
-  font: 400 italic 0.86rem/1.25 var(--serif);
+  font: 500 0.78rem/1.25 var(--sans);
   color: var(--ink);
-  text-shadow: 0 0 6px var(--paper), 0 0 10px var(--paper), 0 0 14px var(--paper);
   opacity: 0;
-  transition: opacity 0.6s ease 0.4s;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 0.45s ease, border-color 0.2s, background 0.2s, color 0.2s;
 }
 .t37l.tested .t37l-tag {
   opacity: 1;
+  pointer-events: auto;
+}
+.t37l-tag:hover {
+  border-color: var(--vermilion);
+}
+.t37l-tag[aria-pressed='true'] {
+  border-color: var(--vermilion);
+  background: color-mix(in srgb, var(--vermilion) 14%, var(--paper));
+  color: var(--ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vermilion) 45%, transparent), 0 6px 14px -6px var(--umbra);
+}
+.t37l-tag.visited:not([aria-pressed='true']) {
+  opacity: 0.76;
 }
 .t37l.still .t37l-tag {
   transition: none;
@@ -578,29 +666,47 @@
   outline-offset: 2px;
 }
 
-/* what you touched: words on a breath of mist in the insight's corner (before the insight, alone there), never a card */
+/* what you touched: clean frosted panel tucked clear of the diorama */
 .t37l-note {
   position: absolute;
-  right: clamp(8px, 2.5%, 36px);
-  bottom: clamp(8px, 3%, 28px);
-  width: min(27rem, 32%);
+  z-index: 20;
+  right: clamp(10px, 2.5%, 36px);
+  bottom: clamp(10px, 3%, 28px);
+  width: min(25rem, 31%);
+  padding: 11px 14px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 91%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-left: 2.5px solid var(--vermilion);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px -10px var(--umbra);
   font-family: var(--serif);
-  animation: p2-rise 0.5s ease-out both;
+  animation: p2-rise 0.4s ease-out both;
 }
 .t37l-note::before {
-  content: '';
-  position: absolute;
-  inset: -30% -18%;
-  z-index: -1;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 78%, transparent), color-mix(in srgb, var(--paper) 40%, transparent) 60%, transparent);
-  pointer-events: none;
+  display: none;
+}
+.t37l-art .scene-insight {
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px -10px var(--umbra);
 }
 .scene-insight .t37l-note {
   position: static;
   width: auto;
   margin: 0 0 0.8em;
-  padding-left: 0.8em;
-  border-left: 2px solid var(--vermilion);
+  padding: 0 0 0 0.8em;
+  border: 0;
+  border-left: 2.5px solid var(--vermilion);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
   animation: none;
 }
 .scene-insight .t37l-note::before {
@@ -608,39 +714,45 @@
 }
 .t37l-name {
   margin: 0 0 4px;
-  font: 400 italic 1rem/1.3 var(--serif);
+  font: 600 0.96rem/1.3 var(--serif);
   color: var(--ink);
 }
 .t37l-what {
   margin: 0;
-  font: 400 0.9rem/1.45 var(--serif);
+  font: 400 0.88rem/1.45 var(--serif);
   color: var(--ink-2);
 }
 .t37l-status {
   position: absolute;
+  z-index: 16;
   left: 50%;
-  bottom: 1.5%;
-  width: min(40rem, 90%);
+  bottom: 2%;
+  width: min(34rem, 90%);
   margin: 0;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px -10px var(--umbra);
   transform: translateX(-50%);
   text-align: center;
-  font: 400 clamp(1rem, 1.5vw, 1.15rem) / 1.45 var(--serif);
+  font: 400 clamp(0.92rem, 1.3vw, 1.04rem) / 1.42 var(--serif);
   color: var(--ink);
-  text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper), 0 0 14px var(--paper);
 }
-/* wide: the room's state sits low on the left, under the veranda; the insight takes the empty corner on the right */
-/* wide: the room's state, then the insight, then what you touched, all in one corner: the sand right of the gate */
+/* wide: the room's state, then the insight, then what you touched, all neatly in the bottom-right corner */
 @media (min-width: 721px) {
   .t37l:not(.tall) .t37l-status {
     left: auto;
-    right: clamp(8px, 2.5%, 36px);
-    bottom: clamp(8px, 3%, 28px);
-    width: min(27rem, 32%);
+    right: clamp(10px, 2.5%, 36px);
+    bottom: clamp(10px, 3%, 28px);
+    width: min(24rem, 30%);
     transform: none;
     text-align: left;
   }
   .t37l-art .scene-zone[data-z='br'] {
-    width: min(27rem, 32%);
+    width: min(25rem, 31%);
   }
 }
 .t37l.dark .t37l-status::before {
@@ -654,29 +766,28 @@
   vertical-align: 0.12em;
 }
 .t37l.tall .t37l-status {
-  /* a tall frame: the room's state on the sky over the roof; the ground keeps the foot of the picture */
+  /* a tall frame: clean top strip clear of roof & context chips */
   bottom: auto;
-  top: 3%;
+  top: 2%;
+  font-size: 0.84rem;
+  padding: 6px 11px;
 }
 .t37l.tall .t37l-skyw {
   height: 44%;
   right: -220px;
 }
 .t37l.tall .t37l-note {
-  left: 4%;
-  right: 4%;
+  left: 3.5%;
+  right: 3.5%;
   width: auto;
-  top: 3%;
+  top: 2%;
   bottom: auto;
 }
 /* the room's state gives way to the insight */
 .t37l-status {
-  transition: opacity 0.6s ease;
+  transition: opacity 0.5s ease;
 }
 .t37l.tested .t37l-status {
   opacity: 0;
-}
-/* a name read is a name no longer needed on the picture */
-.t37l.tested .t37l-tag.read {
-  opacity: 0;
+  pointer-events: none;
 }

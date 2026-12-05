@@ -97,7 +97,7 @@ function stele(w: number, hh: number, carve: string, fs: number): SVGElement[] {
     s('path', { class: 'g8w3-face', d: face, fill: 'url(#p2-rock)' }),
     s('path', { class: 'g8w3-flank', d: `M${f1(w * 0.22)} ${f1(-ph)}L${f1(w * 0.22)} ${f1(-hh)}L${f1(w * 0.32)} ${f1(-hh)}Q${f1(w / 2)} ${f1(-hh)} ${f1(w / 2)} ${f1(-hh * 0.9)}L${f1(w / 2)} ${f1(-ph)}Z` }),
     s('path', { class: 'g8w3-rim', d: stroke([[-w / 2 + 1, -hh * 0.3], [-w / 2 + 1, -hh * 0.9], [-w * 0.32, -hh + 1], [w * 0.24, -hh + 1]], Math.max(1.2, w * 0.035), 0.2, 0.3, 0.2) }),
-    s('path', { class: 'g8w3-outline', d: face, filter: 'url(#ink-rough)' }),
+    s('path', { class: 'g8w3-outline', d: face }),
     s('text', { class: 'g8w3-carve', y: f1(y0), 'font-size': f1(fs), 'text-anchor': 'middle' }, ...lines.map((l, k) => s('tspan', { x: 0, dy: k ? f1(fs * 1.15) : 0 }, l))),
   ]
 }

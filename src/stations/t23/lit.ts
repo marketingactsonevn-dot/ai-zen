@@ -386,13 +386,6 @@ export function put(g: CanvasRenderingContext2D, src: CanvasImageSource, x: numb
   g.drawImage(src, x, y, w, h)
 }
 
-/** Place an absolutely positioned element. */
-export function place(el: HTMLElement, x: number, y: number, w?: number) {
-  el.style.left = `${f1(x)}px`
-  el.style.top = `${f1(y)}px`
-  if (w != null) el.style.width = `${f1(w)}px`
-}
-
 // ── the rig: layers at depth z (px; + toward the viewer), a camera lean (the "80°" of a top view), a tilt
 
 export interface Rig {
@@ -601,11 +594,6 @@ export function rig(ctx: SceneCtx, o: RigOpts): Rig {
     }),
   )
   return R
-}
-
-/** Swap a layer's content in one go (after a bake): old children out, new in. */
-export function swap(el: Element, ...kids: (Node | null | undefined | false)[]) {
-  el.replaceChildren(...(kids.filter(Boolean) as Node[]))
 }
 
 /** A layer canvas covering the visible world at depth z: returns the canvas (positioned) and a context in world px. */

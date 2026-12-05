@@ -136,9 +136,10 @@ export function simScene(ctx: SceneCtx) {
     let streamA: Pt
     let streamB: Pt
     if (wide) {
-      const cw = clamp(W * 0.45, 230, 720)
-      box = [0, 0, cw, H]
-      LH = Math.min(H * 0.4, cw * 0.34, 220)
+      const padX = clamp(W * 0.04, 20, 68)
+      const cw = clamp(W * 0.44, 260, 620)
+      box = [padX, 0, cw, H]
+      LH = Math.min(H * 0.4, cw * 0.34, 210)
       rx0 = Math.min(cw * 0.115, H * 0.085)
       SX = [0.46, 0.64, 0.43, 0.6, 0.45]
       SY = [0.87, 0.72, 0.58, 0.45, 0.32]
@@ -146,7 +147,7 @@ export function simScene(ctx: SceneCtx) {
       TY = [0.22, 0.26, 0.22]
       streamA = [0.38, -0.02]
       streamB = [-0.02, 0.42]
-      Object.assign(panel.style, { left: `${cw + 16}px`, top: '0px', width: `${W - cw - 16}px`, height: `${H}px` })
+      Object.assign(panel.style, { left: `${padX + cw + 12}px`, top: '0px', width: `${W - padX - cw - padX - 12}px`, height: `${H}px` })
     } else {
       // the garden takes a third of the height; the words above get the rest (the checkpoint needs it)
       const pathH = clamp(H * 0.31, 140, 220)
@@ -163,7 +164,7 @@ export function simScene(ctx: SceneCtx) {
     }
     const [bx, by, bw, bh] = box
     const P = ([fx, fy]: Pt): Pt => [bx + fx * bw, by + fy * bh]
-    const lx = Math.max(LH * 0.32, bw * 0.1)
+    const lx = bx + Math.max(LH * 0.32, bw * 0.1)
     const ly = by + bh - (wide ? 8 : 6)
     const lampWidth = Math.max(44, LH * 0.69)
     Object.assign(startLantern.style, { left: `${lx-lampWidth/2}px`, top: `${ly-LH}px`, width: `${lampWidth}px`, height: `${LH}px` })
@@ -228,7 +229,8 @@ export function simScene(ctx: SceneCtx) {
         bank.append(s('path', { d, class: 'rk' }), s('path', { d, class: 'rk-hi', transform: 'translate(0 1.2)' }))
       }
     }
-    svg.append(s('g', { class: 't15s-sand' }, softRakes(defs, bx - bw * 0.1, by + bh * 0.04, bw * 1.2, bh * 1.04, 5, 15, { d: pd(along(0, -0.2, 1.2)), w: 2 * (offs[offs.length - 1] + tg * 1.8) }, [bank])))
+    // Full-bleed raked sand spanning 100% viewport width W (instead of stopping at the left column!)
+    svg.append(s('g', { class: 't15s-sand' }, softRakes(defs, -24, by + bh * 0.02, W + 48, H * 1.04, 5, 15, { d: pd(along(0, -0.2, 1.2)), w: 2 * (offs[offs.length - 1] + tg * 1.8) }, [bank])))
     const e1 = side(sw)
     const e2 = side(-sw)
     // the water: a cool wash, deeper down the middle, a few glints of sky on it
@@ -247,7 +249,7 @@ export function simScene(ctx: SceneCtx) {
     water.append(ring, splash)
     // the banks, broken where the water has worn them; long thin strokes for the current
     for (const [off, t0, t1, w, op] of [[1.08, 0, 0.42, 1.8, 0.6], [1.12, 0.52, 1, 1.6, 0.5], [-1.08, 0.04, 0.58, 1.6, 0.55], [-1.1, 0.68, 1, 1.4, 0.45]]) {
-      water.append(s('path', { class: 'k2', 'fill-opacity': op, d: brush(side(sw * off, t0, t1), w, { a: 0.15, b: 0.25, min: 0.2 }).d, filter: 'url(#ink-rough)' }))
+      water.append(s('path', { class: 'k2', 'fill-opacity': op, d: brush(side(sw * off, t0, t1), w, { a: 0.15, b: 0.25, min: 0.2 }).d }))
     }
     for (const [off, t0, t1, op] of [[0.45, 0.06, 0.4, 0.4], [-0.3, 0.22, 0.7, 0.35], [0.2, 0.55, 0.92, 0.3], [-0.55, 0.78, 1, 0.3]]) {
       water.append(s('path', { class: 'k3', 'fill-opacity': op, d: brush(side(sw * off, t0, t1, 16), 1.1, { a: 0.35, b: 0.45, min: 0.1 }).d }))
@@ -258,12 +260,12 @@ export function simScene(ctx: SceneCtx) {
       const [x, y] = bez(t)
       const [mx, my] = nrm(t)
       const o = (k % 2 ? 1 : -1) * sw * (1.25 + r() * 0.35)
-      water.append(s('path', { class: k % 3 ? 'k3' : 'm', 'fill-opacity': 0.45, d: ell(x + mx * o, y + my * o, 1.6 + r() * 2.2, 1 + r() * 1.2), filter: 'url(#ink-rough)' }))
+      water.append(s('path', { class: k % 3 ? 'k3' : 'm', 'fill-opacity': 0.45, d: ell(x + mx * o, y + my * o, 1.6 + r() * 2.2, 1 + r() * 1.2) }))
     }
     svg.append(water)
     // pool of lantern light, moss along the way
     svg.append(s('path', { d: ell(lx + LH * 0.2, ly + 1, LH * 0.75, LH * 0.12), fill: `url(#${id.pool})` }))
-    const moss = s('g', { class: 'm', filter: 'url(#ink-rough)' })
+    const moss = s('g', { class: 'm' })
     stones.forEach(({ x, y, rx }) => {
       for (let n = 0; n < 7; n++) {
         const a = Math.PI * (0.1 + r() * 0.8) * (r() < 0.5 ? 1 : -1)
@@ -279,9 +281,9 @@ export function simScene(ctx: SceneCtx) {
     const env: Pt[] = [[mx0 - lw, my0 - lh + 1], [mx0 + lw, my0 - lh - 1], [mx0 + lw + 0.5, my0 + lh - 1.5], [mx0 - lw + 1, my0 + lh]]
     const mark = s('g', { class: 't15s-mark', opacity: 0 },
       s('path', { class: 'sh', 'fill-opacity': 0.18, d: ell(mx0 + lw * 0.15, pp[1] - pr * 0.2, lw * 1.05, lh * 0.35), filter: 'url(#ink-wash)' }),
-      s('path', { class: 'card t15s-env', d: `M${env.map((p) => p.map(f1).join(' ')).join('L')}Z`, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'card t15s-env', d: `M${env.map((p) => p.map(f1).join(' ')).join('L')}Z` }),
       s('path', { class: 'k2', d: brush([env[0], [mx0, my0 + lh * 0.12], env[1]], Math.max(1.1, lw * 0.07), { straight: true, a: 0.1, b: 0.1, min: 0.5 }).d }),
-      s('path', { class: 'v', d: ell(mx0, my0 + lh * 0.12, Math.max(2.6, lw * 0.2), Math.max(2.4, lw * 0.18)), filter: 'url(#ink-rough)' }))
+      s('path', { class: 'v', d: ell(mx0, my0 + lh * 0.12, Math.max(2.6, lw * 0.2), Math.max(2.4, lw * 0.18)) }))
     svg.append(flatStone(pp[0], pp[1], pr, pr * 0.4, id, r), mark,
       s('text', { class: 'lab lab-sm', x: f1(pp[0]), y: f1(pp[1] - pr * 0.8 - 8), 'text-anchor': 'middle' }, M.partner))
     // stones, far first
@@ -291,7 +293,7 @@ export function simScene(ctx: SceneCtx) {
     })
     // the team: three small lanterns waiting for the invitation, dark until it reaches them
     const lights: Lit[] = team.map(([x, y], k) => {
-      svg.append(s('path', { class: 'm', 'fill-opacity': 0.35, d: ell(x + sLH * 0.04, y + 1, sLH * 0.34, sLH * 0.07), filter: 'url(#ink-rough)' }))
+      svg.append(s('path', { class: 'm', 'fill-opacity': 0.35, d: ell(x + sLH * 0.04, y + 1, sLH * 0.34, sLH * 0.07) }))
       const L = lantern(x, y, sLH, id, r)
       const u = sLH / 100
       const win = `M${f1(x - 6.4 * u)} ${f1(y - 56.2 * u)}L${f1(x + 6.4 * u)} ${f1(y - 56.2 * u)}L${f1(x + 6.4 * u)} ${f1(y - 67.4 * u)}L${f1(x - 6.4 * u)} ${f1(y - 67.4 * u)}Z`
@@ -370,10 +372,10 @@ export function simScene(ctx: SceneCtx) {
     const g = s('g', { class: 't15s-seki' })
     g.append(
       s('path', { class: 'sh', 'fill-opacity': 0.25, d: ell(x + R * 0.15, y - R * 0.05, R * 1.05, R * 0.3), filter: 'url(#ink-wash)' }),
-      s('path', { d: ell(x, cy, R, R * 0.86), fill: `url(#${grad})`, filter: 'url(#ink-rough)' }),
-      s('path', { class: 'sh', 'fill-opacity': 0.5, d: brush(arc(x, cy, R * 0.98, R * 0.84, -20, 120, 16), Math.max(1.2, R * 0.12), { a: 0.1, b: 0.4 }).d, filter: 'url(#ink-rough)' }),
+      s('path', { d: ell(x, cy, R, R * 0.86), fill: `url(#${grad})` }),
+      s('path', { class: 'sh', 'fill-opacity': 0.5, d: brush(arc(x, cy, R * 0.98, R * 0.84, -20, 120, 16), Math.max(1.2, R * 0.12), { a: 0.1, b: 0.4 }).d }),
       s('path', { class: 'rim', d: brush(arc(x - R * 0.1, cy - R * 0.08, R * 0.7, R * 0.6, 200, 260, 8), Math.max(1, R * 0.1), { a: 0.3, b: 0.4 }).d }))
-    const rope = s('g', { class: 'rope', filter: 'url(#ink-rough)' })
+    const rope = s('g', { class: 'rope' })
     const w = Math.max(1.4, R * 0.13)
     rope.append(
       s('path', { d: brush(arc(x, cy + R * 0.1, R * 1.0, R * 0.3, 0, 180, 18), w, { a: 0.05, b: 0.05, min: 0.6 }).d }),
@@ -476,7 +478,7 @@ export function simScene(ctx: SceneCtx) {
     const cols = BUSY.map((rows, c) => rows.map((i) => {
       const x0 = lm + c * cw + 6
       const y = tm + i * rh + rh / 2
-      const b = s('path', { class: 'cal-busy', d: brush([[x0, y + (rnd() - 0.5) * 1.5], [x0 + (cw - 12) * 0.5, y + (rnd() - 0.5) * 2], [x0 + cw - 12, y + (rnd() - 0.5) * 1.5]], rh * (0.56 + rnd() * 0.14), { a: 0.12, b: 0.3, min: 0.35, wob: 0.2 }).d, filter: 'url(#ink-rough)', opacity: ctx.reduced ? 1 : 0 })
+      const b = s('path', { class: 'cal-busy', d: brush([[x0, y + (rnd() - 0.5) * 1.5], [x0 + (cw - 12) * 0.5, y + (rnd() - 0.5) * 2], [x0 + cw - 12, y + (rnd() - 0.5) * 1.5]], rh * (0.56 + rnd() * 0.14), { a: 0.12, b: 0.3, min: 0.35, wob: 0.2 }).d, opacity: ctx.reduced ? 1 : 0 })
       svgC.append(b)
       return b
     }))
@@ -493,7 +495,7 @@ export function simScene(ctx: SceneCtx) {
     const ensoM = s('path', { class: 't15s-em', d: enso.c, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': ctx.reduced ? 0 : 1 })
     svgC.append(
       s('mask', { id: mid, maskUnits: 'userSpaceOnUse', x: -20, y: -20, width: Wc + 40, height: Hc + 40 }, ensoM),
-      s('path', { class: 'cal-enso', d: enso.d, mask: `url(#${mid})`, filter: 'url(#ink-rough)' }))
+      s('path', { class: 'cal-enso', d: enso.d, mask: `url(#${mid})` }))
     return { svgC, cols, ticks, band, ensoM, dy: (i: number) => i * rh }
   }
 

@@ -182,11 +182,11 @@ export class Ink {
 
 export function stationPalette(dark: boolean, moon: boolean): Palette {
   if (dark) return {
-    ink: '#e4d9bf', soft: moon ? '#92a5bd' : '#99a993', wash: moon ? '#5b7299' : '#667565',
-    sage: '#849b81', indigo: '#829bbe', vermilion: '#e88b6d', gold: '#e8c486', paper: moon ? '#141a2a' : '#121914',
+    ink: '#f3e8ce', soft: moon ? '#9cb6d6' : '#9eb89e', wash: moon ? '#3b5f8c' : '#4a6b5f',
+    sage: '#6fa07e', indigo: '#6c98cc', vermilion: '#e87052', gold: '#ffd682', paper: moon ? '#0d1b33' : '#112025',
   }
   return {
-    ink: '#313e39', soft: moon ? '#71829a' : '#77816c', wash: moon ? '#92a1b4' : '#b3bba0',
-    sage: '#76896f', indigo: '#4d6787', vermilion: '#ae533c', gold: '#b89057', paper: '#f3efe6',
+    ink: '#1f2b29', soft: moon ? '#5c7696' : '#617260', wash: moon ? '#6d8bad' : '#7f9b83',
+    sage: '#4d7758', indigo: '#385c82', vermilion: '#c4462e', gold: '#d89b3c', paper: '#f5eee0',
   }
 }

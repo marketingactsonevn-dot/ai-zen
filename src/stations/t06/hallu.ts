@@ -88,13 +88,13 @@ export function halluScene(ctx: SceneCtx) {
     for (const [pts, w, op] of [[far, 2.4, 0.42], [near, 3.4, 0.55]] as const) {
       for (let k = 0; k < 3; k++) {
         const a = Math.floor((k / 3) * pts.length), b = Math.min(pts.length, Math.floor(((k + 1) / 3) * pts.length) + 1)
-        bg.append(s('path', { class: 'k', 'fill-opacity': op, d: brush(pts.slice(a, b), w * (0.8 + r() * 0.5), { a: 0.15, b: 0.3, min: 0.15 }).d, filter: 'url(#ink-rough)' }))
+        bg.append(s('path', { class: 'k', 'fill-opacity': op, d: brush(pts.slice(a, b), w * (0.8 + r() * 0.5), { a: 0.15, b: 0.3, min: 0.15 }).d }))
       }
     }
     bg.append(s('path', { class: 'k', 'fill-opacity': 0.16, d: brush(near.map(([x, y]) => [x, y + 8] as Pt), 1.4, { a: 0.1, b: 0.1, min: 0.4 }).d }))
     // reeds on the far bank, pebbles on the near one
     for (const [rx0, n] of [[0.07, 7], [0.18, 4], [0.84, 6], [0.94, 4]] as const) {
-      const g = s('g', { class: 'md', filter: 'url(#ink-rough)' })
+      const g = s('g', { class: 'md' })
       const by = far[Math.round(rx0 * 9)][1]
       for (let k = 0; k < n; k++) {
         const x = W * rx0 + (r() - 0.5) * 26
@@ -171,7 +171,7 @@ export function halluScene(ctx: SceneCtx) {
   }
   function check(g: Geo) {
     const x = g.x + g.rx * 0.78, y = g.y - g.ry * 0.9
-    return s('path', { class: 'm t6h-check', d: brush([[x - 7, y + 1], [x - 2, y + 6], [x + 9, y - 8]], 3, { a: 0.1, b: 0.5 }).d, filter: 'url(#ink-rough)' })
+    return s('path', { class: 'm t6h-check', d: brush([[x - 7, y + 1], [x - 2, y + 6], [x + 9, y - 8]], 3, { a: 0.1, b: 0.5 }).d })
   }
   /** Notes go below their stone, else above, else beside — wherever they stay inside the art and clear of the other stones and notes. */
   type Box = [number, number, number, number]

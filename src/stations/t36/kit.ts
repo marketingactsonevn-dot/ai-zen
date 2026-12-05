@@ -11,7 +11,6 @@ import type { SceneCtx } from '../types'
  */
 export const F = (x: unknown) => x as Fact
 export const f1 = (n: number) => (Math.round(n * 10) / 10).toString()
-export const P = (p: Pt) => `${f1(p[0])} ${f1(p[1])}`
 type Filt = 'rough' | 'wash' | 'dry'
 
 /**

@@ -168,13 +168,39 @@ function mask(i: Ink, profile: boolean) {
 }
 
 function lantern(i: Ink, hood = false) {
-  const {c} = i
-  i.brush('M0-106v20m-10 4q9-22 19-1',c.ink,3)
-  vessel(i,'M-41-74Q-28-90 4-88Q34-86 47-70Q64-8 41 57Q12 77-33 64Q-58 17-48-39Z',c.gold,.37)
-  i.brush('M-38-76q43 11 82 2m-74 137q37 10 67-3m-33 12l1 14',c.ink,4)
-  for(let n=0;n<8;n++)i.line(`M-47 ${-58+n*15}q44 11 94 -2`,c.soft,1.2)
-  if(hood) i.wash('M-56-83Q-28-87 4-85Q-26-5 10 72Q-35 90-53 42Q-65-18-56-83Z',c.indigo,.75)
-  i.oval(7,0,8,20,c.gold,.71)
+  const {c, g} = i
+  const body = 'M-41-74Q-28-90 4-88Q34-86 47-70Q64-8 41 57Q12 77-33 64Q-58 17-48-39Z'
+  // Soft luminous lantern aura behind the paper body
+  g.save()
+  const aura = g.createRadialGradient(4, -4, 8, 4, -4, 96)
+  aura.addColorStop(0, c.gold + '44')
+  aura.addColorStop(.52, c.gold + '16')
+  aura.addColorStop(1, c.gold + '00')
+  g.fillStyle = aura
+  g.fillRect(-94, -104, 198, 200)
+  g.restore()
+  i.brush('M0-108v22m-11 5q11-20 22-1', c.ink, 3)
+  i.fill(body, c.paper, .88)
+  vessel(i, body, c.gold, .36)
+  // Clip internal ribs, warm core glow, and optional indigo shadow hood cleanly inside the lantern contour
+  g.save()
+  g.clip(new Path2D(body))
+  const core = g.createRadialGradient(6, -2, 3, 6, -2, 54)
+  core.addColorStop(0, c.gold + '88')
+  core.addColorStop(.58, c.gold + '26')
+  core.addColorStop(1, c.gold + '00')
+  g.fillStyle = core
+  g.fillRect(-62, -92, 126, 174)
+  for (let n = 0; n < 7; n++) i.line(`M-50 ${-56 + n * 17}q48 11 102 -2`, c.soft, 1.15, .72)
+  if (hood) i.wash('M-56-88Q-22-90 2-88Q-24-6 8 74Q-42 82-58 34Q-66-24-56-88Z', c.indigo, .62)
+  g.restore()
+  // Lacquered wooden top & bottom caps + silk tassel
+  i.fill('M-34-81Q4-73 41-79L36-71Q4-66-30-73Z', c.ink, .82)
+  i.fill('M-31 58Q4 68 38 56L33 65Q4 73-27 65Z', c.ink, .82)
+  i.brush('M3 67v18m-4 4q4 11 8 0', c.vermilion, 2.2, .75)
+  // Tapered teardrop candle flame
+  i.fill('M7-22C13-9 15 4 7 15C-1 4 1-9 7-22Z', c.gold, .86)
+  i.oval(7, 2, 3.6, 8, c.paper, .52)
 }
 
 export function drawMoonInk(i: Ink, station: number, page: InkPage) {
@@ -262,22 +288,45 @@ export function drawMoonInk(i: Ink, station: number, page: InkPage) {
       }
       break
     case 18:
-      if(entry) {
-        i.at(303,219,1.23,()=>drop(i))
-        vessel(i,'M149 304Q277 329 448 300Q434 345 340 357Q217 359 172 329Z',c.sage,.4)
-        i.line('M151 305q105-17 204-11m6-1q49 0 85 7M221 320q89 16 168-6',c.indigo,1.5)
-        i.brush('M463 350q40-59 42-141q-43 11-41 50q31-1 39-37m-13 78q30-50 71-50q-6 43-60 48',c.sage,3.2)
-      } else if(quiz) {
-        i.at(395,245,1.19,()=>measure(i))
-        i.at(254,237,.64,()=>drop(i))
+      if (entry) {
+        // Tsukubai stone water basin catching a single luminous drop, framed by bamboo and mossy river stones
+        i.oval(312, 366, 168, 16, c.indigo, .13)
+        // Sculpted stone basin body with thick lip and calm inner pool
+        const basin = 'M152 292Q232 276 312 278Q392 276 462 294Q452 346 392 362Q312 374 222 360Q164 344 152 292Z'
+        i.fill(basin, c.paper, .88)
+        vessel(i, basin, c.sage, .42)
+        i.hatch(basin, [150, 294, 314, 78], c.ink, -.68, 9)
+        const pool = 'M166 293Q238 282 312 284Q384 282 448 294Q396 316 312 318Q226 316 166 293Z'
+        i.wash(pool, c.indigo, .42)
+        i.brush('M162 293Q238 281 312 283Q386 281 452 294', c.ink, 2.2)
+        // Concentric water ripples inside the stone basin
+        i.line('M224 298Q310 314 394 298M256 300Q310 310 364 300', c.paper, 1.5, .72)
+        i.line('M204 295Q310 316 416 296', c.indigo, 1.25, .65)
+        // Falling water drop with soft highlight & micro splash crown
+        i.at(308, 198, 1.18, () => drop(i))
+        i.line('M292 288q8-12 4-20m20 20q-8-11-3-19', c.indigo, 1.4, .58)
+        i.oval(293, 265, 2.2, 2.2, c.indigo, .65)
+        i.oval(324, 267, 2.0, 2.0, c.indigo, .6)
+        // Graceful bamboo culm & layered ink-wash leaves leaning over the basin
+        i.brush('M474 366Q492 298 504 202Q506 184 510 166', c.ink, 3.6, .88)
+        i.line('M482 312l12 2M493 262l12 2M501 214l11 2', c.gold, 1.8, .75)
+        i.wash('M498 222Q452 214 434 246Q472 248 498 222Z', c.sage, .66)
+        i.wash('M504 204Q546 180 572 198Q542 222 504 204Z', c.sage, .58)
+        i.wash('M492 268Q538 242 566 254Q536 286 492 268Z', c.sage, .62)
+        i.brush('M498 222Q464 232 436 245M504 204Q538 196 568 198M492 268Q530 262 562 256', c.ink, 1.5, .78)
+        // Small vermilion hanko-toned river pebble beside the basin
+        vessel(i, 'M130 342Q148 328 170 338Q178 352 154 358Q126 356 130 342Z', c.vermilion, .34)
+      } else if (quiz) {
+        i.at(395, 245, 1.19, () => measure(i))
+        i.at(254, 237, .64, () => drop(i))
         i.thread('M231 294q57 26 109-19')
-        i.line('M326 377q92 8 156-4',c.soft,1.7)
+        i.line('M326 377q92 8 156-4', c.soft, 1.7)
       } else {
-        i.at(257,245,.88,()=>measure(i))
-        i.at(403,190,.52,()=>drop(i))
-        i.wash('M333 333q67-50 171-95q-28 94-171 95Z',c.sage,.66)
-        i.brush('M318 340q110-25 193-108m-66 67l-6-20m-27 35q-11-5-12-14',c.ink,2)
-        i.line('M160 362q203 14 399-16',c.sage,1.7)
+        i.at(257, 245, .88, () => measure(i))
+        i.at(403, 190, .52, () => drop(i))
+        i.wash('M333 333q67-50 171-95q-28 94-171 95Z', c.sage, .66)
+        i.brush('M318 340q110-25 193-108m-66 67l-6-20m-27 35q-11-5-12-14', c.ink, 2)
+        i.line('M160 362q203 14 399-16', c.sage, 1.7)
       }
       break
     case 19:
@@ -382,14 +431,19 @@ export function drawMoonInk(i: Ink, station: number, page: InkPage) {
       break
     case 26:
       if(entry) {
-        i.at(361,254,1.32,()=>lantern(i,true),-.06)
+        i.at(361,254,1.3,()=>lantern(i,true),-.05)
         i.brush('M174 135q112 8 205-21q87-32 165-18',c.ink,4)
-        i.dust(364,255,103,105,c.gold,26,170)
+        i.dust(364,255,103,105,c.gold,26,155)
       } else if(quiz) {
-        i.at(402,240,1.03,()=>lantern(i))
-        i.brush('M215 149l8 183m30-192l7 197m-69-153l100-9m-97 66l99-7',c.sage,5)
-        i.thread('M212 192q81 16 121 4m-118 43q64 12 116-2m-108 54q61 11 105-10')
-        i.line('M335 162l2 156',c.indigo,2)
+        i.at(432,240,1.02,()=>lantern(i))
+        // Woven garden bamboo screen with nodes and twine ties instead of raw cross sticks
+        i.brush('M206 146q6 92 8 188m32-196q5 96 7 196m30-191q4 94 6 190',c.sage,4.2,.86)
+        i.brush('M178 190q62-10 132-8m-130 68q66-8 134-6',c.sage,3.8,.84)
+        for (const [bx, by] of [[210,188],[242,185],[273,183],[213,254],[245,251],[276,249]]) {
+          i.line(`M${bx-5} ${by-4}l10 8m0-8l-10 8`, c.ink, 1.5, .75)
+        }
+        i.thread('M216 198q78 15 138 4m-134 45q70 12 130-4m-118 50q62 10 116-10')
+        i.line('M344 160l2 162',c.indigo,1.8,.7)
       } else {
         i.at(275,260,.84,()=>lantern(i,true))
         i.at(446,229,.92,()=>lantern(i))

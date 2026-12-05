@@ -21,24 +21,22 @@ function geo(W: number, H: number) {
   const B = (x: number, y: number, w: number, hh: number): Box => ({ x: x * W, y: y * H, w: w * W, h: hh * H })
   const g = wide
     ? {
-        trays: [B(0.5, 0.775, 0.3, 0.17), B(0.715, 0.555, 0.22, 0.125), B(0.872, 0.42, 0.155, 0.085)],
-        basket: B(0.13, 0.84, 0.25, 0.3),
+        trays: [B(0.45, 0.785, 0.255, 0.16), B(0.695, 0.625, 0.23, 0.145), B(0.875, 0.455, 0.195, 0.112)],
+        basket: B(0.145, 0.85, 0.185, 0.23),
         peb: [clamp(W * 0.08, 100, 128), clamp(H * 0.075, 44, 50)],
         tpeb: [clamp(W * 0.072, 90, 114), clamp(H * 0.058, 30, 38)],
-        edge: [[-0.02, 0.47], [1.02, 0.34]] as Pt[],
+        edge: [[-0.02, 0.44], [1.02, 0.33]] as Pt[],
         vp: [W * 1.02, H * 0.22] as Pt,
-        hz: H * 0.27,
+        hz: H * 0.26,
       }
     : {
-        // (deep enough for three rows of carved stones without one name lying on another)
-        trays: [B(0.42, 0.635, 0.7, 0.125), B(0.62, 0.44, 0.58, 0.096), B(0.55, 0.29, 0.48, 0.072)],
-        basket: B(0.36, 0.92, 0.72, 0.2),
-        // (a little smaller than the first cut: in the basket's heap no stone hides its neighbour's name)
+        trays: [B(0.45, 0.60, 0.74, 0.125), B(0.58, 0.43, 0.66, 0.104), B(0.52, 0.275, 0.56, 0.086)],
+        basket: B(0.36, 0.92, 0.68, 0.18),
         peb: [Math.min(W * 0.265, 100), 40],
         tpeb: [Math.min(W * 0.27, 100), clamp(H * 0.05, 28, 32)],
-        edge: [[-0.02, 0.255], [1.02, 0.215]] as Pt[],
+        edge: [[-0.02, 0.23], [1.02, 0.195]] as Pt[],
         vp: [W * 1.05, H * 0.11] as Pt,
-        hz: H * 0.165,
+        hz: H * 0.15,
       }
   const mr = clamp(H * 0.036, 13, 26)
   const moon: Pt = wide ? [W * 0.905, g.hz - mr * 0.35] : [W * 0.84, g.hz - mr * 0.5]
@@ -571,122 +569,367 @@ function paintScene(g: CanvasRenderingContext2D, p: Pal, G: Geo) {
   return faces
 }
 
-/** The veranda is an illustration. A stable list carries each complete job label and its selected tray. */
+/** Pure Zen veranda pebble sorting: smooth river stones rise from the rattan basket and settle directly inside the three painted trays. */
 export function traysScene(ctx: SceneCtx) {
-  const order = shuffledIdx(K.tasks.length, seedOf(K.tasks.map(t => t.id).join()))
+  const order = shuffledIdx(K.tasks.length, seedOf(K.tasks.map((t) => t.id).join()))
   const assignment = K.tasks.map(() => -1)
-  let active = -1
+  let active = order[0]
   let compared = false
-  let dragFrom = -1
+  let curGeo: Geo | null = null
+  let trayFaces: { NL: Pt; NR: Pt; fh: number }[] = []
+
   const heading = nextId('tasks')
   const cv = canvas('task-landscape')
-  const notice = h('p', { class: 'task-feedback', role: 'status' })
-  const tally = h('p', { class: 'p2g-count task-count', role: 'status' })
-  const compare = h('button', { type: 'button', class: 'task-compare t38t-pull', hidden: true, onClick: review }, K.compare)
-  const reset = h('button', { type: 'button', class: 'task-reset', hidden: true, onClick: () => {
-    compared = false
-    active = -1
-    assignment.fill(-1)
-    reset.hidden = true
-    notice.textContent = ''
-    ctx.clearInsight()
-    update()
-    buttons[order[0]].focus()
-  } }, K.reset)
-  const buttons = K.tasks.map((t, i) => {
-    const handle = h('span', { class: 'task-grip', 'aria-hidden': 'true' }, '⠿')
-    const result = h('small', { class: 'task-assignment' })
-    const btn = h('button', { type: 'button', class: 't38t-peb', 'data-id': t.id, 'aria-label': t.label, 'aria-pressed': 'false', draggable: 'true',
-      onClick: () => select(i) }, handle, h('span', null, t.label), result)
-    btn.addEventListener('dragstart', e => {
-      if (compared || !e.dataTransfer) return e.preventDefault()
-      dragFrom = i
-      e.dataTransfer.setData('text/plain', t.id)
-      e.dataTransfer.effectAllowed = 'move'
+  const bg = h('div', { class: 'task-illustration' }, cv)
+
+  // Quiet sky calligraphy: tally + misty whisper (matching t31/3, zero SaaS card box)
+  const tally = h('p', { class: 'p2g-count t38z-count', role: 'status' })
+  const whisper = h('div', { class: 't38z-whisper', role: 'status', 'aria-live': 'polite' })
+  const whisperTitle = h('p', { class: 't38z-whisper-h' })
+  const whisperBody = h('p', { class: 't38z-whisper-p' })
+  whisper.append(whisperTitle, whisperBody)
+
+  const compare = h('button', { type: 'button', class: 'task-compare t38t-pull t38z-seal', hidden: true, onClick: review }, K.compare)
+  const reset = h('button', {
+    type: 'button', class: 'task-reset t38z-reset', hidden: true,
+    onClick: () => {
+      compared = false
+      assignment.fill(-1)
+      active = order[0]
+      reset.hidden = true
+      ctx.clearInsight()
+      update()
+      pebbles[order[0]].focus()
+    },
+  }, K.reset)
+
+  // Three transparent interactive zones matching the painted trays, with carved calligraphy plaques on each tray's front wall
+  const binCounts = K.trays.map(() => h('span', { class: 't38z-tcnt' }))
+  const bins = K.trays.map((t, j) => {
+    const bin = h('button', {
+      type: 'button',
+      class: 't38t-tray t38z-tray',
+      'data-tray-index': j,
+      'data-id': t.id,
+      'data-count': '0',
+      'aria-label': t.name,
+      onClick: () => {
+        if (!compared && active >= 0) put(active, j)
+      },
+    },
+    h('span', { class: 't38z-tlabel' },
+      h('b', { 'aria-hidden': 'true' }, String(j + 1)),
+      h('span', { class: 't38z-tname' }, t.name),
+      binCounts[j]))
+    return bin
+  })
+
+  // Organic river-stone pebbles: unplaced sit in/above the woven rattan basket; placed physically rest inside their painted tray
+  const shapes = [
+    '52% 48% 46% 54% / 58% 52% 48% 42%',
+    '46% 54% 52% 48% / 48% 58% 42% 52%',
+    '55% 45% 48% 52% / 52% 46% 54% 48%',
+    '48% 52% 55% 45% / 56% 48% 52% 44%',
+  ]
+  const pebPos = K.tasks.map(() => ({ x: 0, y: 0 }))
+  let drag: { idx: number; id: number; startX: number; startY: number; ox: number; oy: number; moved: boolean } | null = null
+
+  const pebbles = K.tasks.map((t, i) => {
+    const shortSpan = h('span', { class: 't38z-pshort' }, t.short)
+    const fullSpan = h('span', { class: 't38z-pfull' }, t.label)
+    const mark = h('span', { class: 't38z-pmark', 'aria-hidden': 'true' })
+    const btn = h('button', {
+      type: 'button',
+      class: 't38t-peb t38z-peb',
+      'data-id': t.id,
+      'aria-label': t.label,
+      'aria-pressed': 'false',
+      style: `--rad:${shapes[i % shapes.length]}`,
+    }, fullSpan, shortSpan, mark)
+
+    btn.addEventListener('pointerdown', (e) => {
+      if (e.button) return
+      if (compared) {
+        select(i)
+        return
+      }
+      e.preventDefault()
+      btn.setPointerCapture(e.pointerId)
+      const rr = root.getBoundingClientRect()
+      drag = { idx: i, id: e.pointerId, startX: e.clientX, startY: e.clientY, ox: rr.left, oy: rr.top, moved: false }
       select(i)
     })
-    btn.addEventListener('dragend', () => { dragFrom = -1 })
-    // Touch users may drag the grip without giving up ordinary scrolling on the label.
-    handle.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' || compared) return
-      e.preventDefault()
-      handle.setPointerCapture(e.pointerId)
-      select(i)
-      function end(ev: PointerEvent) {
-        handle.removeEventListener('pointerup', end)
-        handle.removeEventListener('pointercancel', end)
-        if (ev.type === 'pointercancel') return
-        const tray = document.elementFromPoint(ev.clientX, ev.clientY)?.closest<HTMLElement>('[data-tray-index]')
-        if (tray && root.contains(tray)) put(i, Number(tray.dataset.trayIndex))
+    btn.addEventListener('pointermove', (e) => {
+      if (!drag || drag.idx !== i || drag.id !== e.pointerId) return
+      const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY
+      if (!drag.moved && Math.hypot(dx, dy) > 8) {
+        drag.moved = true
+        btn.classList.add('is-dragging')
+        root.classList.add('is-dragging')
       }
-      handle.addEventListener('pointerup', end)
-      handle.addEventListener('pointercancel', end)
+      if (!drag.moved) return
+      const x = e.clientX - drag.ox, y = e.clientY - drag.oy
+      btn.style.transform = `translate3d(${f1(x)}px, ${f1(y)}px, 0) scale(1.06)`
+      const hit = hitTray(x, y)
+      bins.forEach((b, j) => b.classList.toggle('is-over', j === hit))
+    })
+    const release = (e: PointerEvent) => {
+      if (!drag || drag.idx !== i || drag.id !== e.pointerId) return
+      const wasMoved = drag.moved
+      const x = e.clientX - drag.ox, y = e.clientY - drag.oy
+      drag = null
+      btn.classList.remove('is-dragging')
+      root.classList.remove('is-dragging')
+      bins.forEach((b) => b.classList.remove('is-over'))
+      if (wasMoved && e.type !== 'pointercancel') {
+        const hit = hitTray(x, y)
+        if (hit >= 0) {
+          put(i, hit)
+          return
+        }
+      }
+      positionPebbles()
+    }
+    btn.addEventListener('pointerup', release)
+    btn.addEventListener('pointercancel', release)
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        select(i)
+      }
     })
     return btn
   })
-  const bins = K.trays.map((t, j) => {
-    const bin = h('button', { type: 'button', class: 't38t-tray', 'data-tray-index': j, 'data-id': t.id,
-      'aria-label': t.name, onClick: () => { if (active >= 0) put(active, j) } }, h('b', { 'aria-hidden': 'true' }, String(j + 1)), t.name)
-    bin.addEventListener('dragover', e => { if (dragFrom >= 0 && !compared) e.preventDefault() })
-    bin.addEventListener('drop', e => {
-      e.preventDefault()
-      if (dragFrom >= 0 && e.dataTransfer?.getData('text/plain') === K.tasks[dragFrom].id) put(dragFrom, j)
-      dragFrom = -1
-    })
-    return bin
-  })
-  const list = h('div', { class: 'task-list', role: 'group', 'aria-labelledby': heading }, ...order.map(i => buttons[i]))
-  const panel = h('div', { class: 'task-bins' }, h('div', { class: 'task-illustration' }, cv),
-    h('div', { class: 'task-bin-list' }, ...bins), tally, compare, reset)
-  const root = h('div', { class: 'task-sorting' }, h('h2', { id: heading }, K.label), panel, list, notice)
+
+  // Quiet stepping dots under the held stone so readers can switch between remaining stones effortlessly
+  const dots = order.map((idx) =>
+    h('button', {
+      type: 'button',
+      class: 't38z-dot',
+      'aria-label': K.tasks[idx].label,
+      onClick: () => select(idx),
+    }),
+  )
+  const dotBar = h('div', { class: 't38z-dots', role: 'group', 'aria-labelledby': heading }, ...dots)
+  const srHead = h('h2', { id: heading, class: 'visually-hidden' }, K.label)
+  const pebbleLayer = h('div', { class: 't38z-pebbles' }, ...order.map((i) => pebbles[i]))
+  const binLayer = h('div', { class: 'task-bin-list t38z-bins' }, ...bins)
+  const actions = h('div', { class: 't38z-actions' }, compare, reset)
+
+  const root = h('div', { class: 'task-sorting t38z', role: 'group', 'aria-label': K.art },
+    srHead, bg, tally, whisper, binLayer, pebbleLayer, dotBar, actions)
   ctx.art.append(root)
-  const paint = () => {
-    const w = cv.clientWidth, hh = cv.clientHeight
-    if (w > 0 && hh > 0) paintScene(fit(cv, w, hh, dprOf(ctx.quality === 'low')), palette(), geo(w, hh))
+
+  function hitTray(x: number, y: number): number {
+    if (!curGeo) return -1
+    let best = -1, bd = Infinity
+    curGeo.trays.forEach((tb, j) => {
+      const rx = tb.w * 0.62, ry = tb.h * 0.92
+      const nx = (x - tb.x) / rx, ny = (y - tb.y) / ry
+      const d = nx * nx + ny * ny
+      if (d <= 1.25 && d < bd) (bd = d), (best = j)
+    })
+    return best
   }
-  ctx.onCleanup(onSize(cv, paint))
+
+  function placeTrays(G: Geo) {
+    root.classList.toggle('is-wide', G.wide)
+    const deg = G.wide ? (Math.atan(G.slope) * 180) / Math.PI : 0
+    G.trays.forEach((tb, j) => {
+      const face = trayFaces[j]
+      const fh = face ? face.fh : tb.h * 0.25
+      Object.assign(bins[j].style, {
+        left: `${f1(tb.x - tb.w * 0.52)}px`,
+        top: `${f1(tb.y - tb.h * 0.58)}px`,
+        width: `${f1(tb.w * 1.04)}px`,
+        height: `${f1(tb.h * 1.18 + fh)}px`,
+        '--tilt': `${deg.toFixed(2)}deg`,
+      })
+    })
+    // Position quiet dot bar & compare/reset seal cleanly around the rattan basket
+    if (G.wide) {
+      const bx = clamp(G.basket.x + G.basket.w * 0.08, 128, G.W * 0.22)
+      const by = clamp(G.basket.y - G.basket.h * 0.56, G.H * 0.52, G.H - 135)
+      Object.assign(dotBar.style, { left: `${f1(bx)}px`, top: `${f1(by + 58)}px` })
+      Object.assign(actions.style, { left: `${f1(bx)}px`, top: `${f1(by - 8)}px` })
+    } else {
+      Object.assign(dotBar.style, { left: `${f1(G.W * 0.5)}px`, top: `${f1(G.H - 18)}px` })
+      Object.assign(actions.style, { left: `${f1(G.W * 0.5)}px`, top: `${f1(G.H * 0.855)}px` })
+    }
+  }
+
+  function positionPebbles() {
+    if (!curGeo) return
+    const G = curGeo
+    const unplaced = order.filter((i) => assignment[i] < 0)
+    const inTray: number[][] = K.trays.map(() => [])
+    order.forEach((i) => {
+      if (assignment[i] >= 0) inTray[assignment[i]].push(i)
+    })
+
+    // 1) Active unplaced pebble floats gracefully above the woven rattan basket; other unplaced stones nestle inside the basket mouth
+    const basketWait = unplaced.filter((i) => i !== active)
+    const heldX = G.wide ? clamp(G.basket.x + G.basket.w * 0.08, 128, G.W * 0.22) : G.W * 0.5
+    const heldY = G.wide ? clamp(G.basket.y - G.basket.h * 0.62, G.H * 0.46, G.H - 150) : G.H * 0.855
+
+    unplaced.forEach((i) => {
+      const btn = pebbles[i]
+      const isHeld = i === active && !compared
+      btn.dataset.state = isHeld ? 'held' : 'basket'
+      if (isHeld) {
+        pebPos[i] = { x: heldX, y: heldY }
+      } else {
+        const k = basketWait.indexOf(i)
+        const total = Math.max(1, basketWait.length)
+        const col = k % 4, row = Math.floor(k / 4)
+        const spreadX = G.basket.w * (G.wide ? 0.52 : 0.44)
+        const u = total <= 1 ? 0 : (col / Math.max(1, Math.min(total, 4) - 1) - 0.5) * spreadX
+        const bx = G.basket.x + u + (row ? 8 : -4)
+        const by = G.basket.y - G.basket.h * (G.wide ? 0.14 : 0.12) + (row ? 9 : -4) + Math.sin(i * 2.1) * 3
+        pebPos[i] = { x: bx, y: by }
+      }
+      if (!drag || drag.idx !== i) {
+        btn.style.transform = `translate3d(${f1(pebPos[i].x)}px, ${f1(pebPos[i].y)}px, 0)`
+      }
+    })
+
+    // 2) Placed pebbles settle organically inside the painted hollow of their chosen tray
+    inTray.forEach((list, j) => {
+      const tb = G.trays[j]
+      const n = list.length
+      const cols = n <= 2 ? n : n <= 4 ? 2 : n <= 6 ? 3 : 4
+      const rows = Math.ceil(n / Math.max(1, cols))
+      list.forEach((i, k) => {
+        const btn = pebbles[i]
+        btn.dataset.state = 'settled'
+        const r = Math.floor(k / cols), c = k % cols
+        const inRow = r === rows - 1 ? n - r * cols : cols
+        const u = inRow <= 1 ? 0 : (c / (inRow - 1) - 0.5) * (tb.w * (G.wide ? 0.48 : 0.6))
+        const v = rows <= 1 ? -tb.h * 0.14 : ((r / (rows - 1)) - 0.5) * (tb.h * (G.wide ? 0.38 : 0.48)) - tb.h * 0.12
+        const x = tb.x + u + Math.sin(i * 3.1) * 3
+        const y = tb.y + v + u * G.slope * 0.55 + Math.cos(i * 2.3) * 2
+        pebPos[i] = { x, y }
+        if (!drag || drag.idx !== i) {
+          btn.style.transform = `translate3d(${f1(x)}px, ${f1(y)}px, 0)`
+        }
+      })
+    })
+  }
+
+  const paint = () => {
+    const w = bg.clientWidth, hh = bg.clientHeight
+    if (w > 0 && hh > 0) {
+      curGeo = geo(w, hh)
+      trayFaces = paintScene(fit(cv, w, hh, dprOf(ctx.quality === 'low')), palette(), curGeo)
+      placeTrays(curGeo)
+      positionPebbles()
+    }
+  }
+  ctx.onCleanup(onSize(bg, paint))
   ctx.onCleanup(onPrefs(paint))
-  ctx.onCleanup(onDigit(n => { if (active >= 0 && n <= bins.length) put(active, n - 1) }))
+  ctx.onCleanup(onDigit((n) => {
+    if (!compared && active >= 0 && n <= bins.length) put(active, n - 1)
+  }))
+
+  function nextUnplaced(after?: number) {
+    const start = after === undefined ? 0 : (order.indexOf(after) + 1) % order.length
+    for (let k = 0; k < order.length; k++) {
+      const idx = order[(start + k) % order.length]
+      if (assignment[idx] < 0) return idx
+    }
+    return -1
+  }
 
   function select(i: number) {
     active = i
-    notice.textContent = compared ? K.tasks[i].why : K.tasks[i].label
     update()
     if (!compared) ctx.prompt(K.chooseTray)
   }
+
   function put(i: number, j: number) {
     if (compared || !bins[j]) return
     assignment[i] = j
-    active = -1
-    notice.textContent = K.tasks[i].label + ' · ' + K.trays[j].name
+    active = nextUnplaced(i)
     ctx.chime('tap')
     update()
   }
+
   function update() {
-    const n = assignment.filter(j => j >= 0).length
-    buttons.forEach((btn, i) => {
+    const n = assignment.filter((j) => j >= 0).length
+    root.classList.toggle('is-picking', !compared && active >= 0)
+    root.classList.toggle('is-compared', compared)
+    root.classList.toggle('is-all-placed', n === K.tasks.length)
+
+    pebbles.forEach((btn, i) => {
+      const j = assignment[i]
+      const picked = j < 0 ? '' : K.trays[j].name
+      const expert = K.trays.find((t) => t.id === K.tasks[i].expert)!
+      const match = compared && picked === expert.name
+      const diff = compared && picked !== expert.name
       btn.setAttribute('aria-pressed', String(active === i))
-      btn.dataset.tray = assignment[i] < 0 ? '' : K.trays[assignment[i]].id
-      const picked = assignment[i] < 0 ? '' : K.trays[assignment[i]].name
-      const expert = K.trays.find(t => t.id === K.tasks[i].expert)!
-      btn.querySelector('small')!.textContent = compared && picked !== expert.name ? fill(K.compareLabels, { picked, expert: expert.name }) : picked
+      btn.dataset.tray = j < 0 ? '' : K.trays[j].id
+      btn.classList.toggle('is-placed', j >= 0)
+      btn.classList.toggle('is-match', match)
+      btn.classList.toggle('is-diff', diff)
+      btn.title = compared ? `${K.tasks[i].label} — ${K.tasks[i].why}` : K.tasks[i].label
+      const markEl = btn.querySelector('.t38z-pmark')!
+      markEl.textContent = match ? '✓' : diff ? '·' : ''
     })
-    tally.textContent = fill(K.placed, { n, total: K.tasks.length })
-    bins.forEach(btn => { btn.disabled = compared })
+
+    dots.forEach((d, pos) => {
+      const idx = order[pos]
+      d.classList.toggle('is-cur', idx === active)
+      d.classList.toggle('is-done', assignment[idx] >= 0)
+      d.classList.toggle('is-match', compared && assignment[idx] >= 0 && K.trays[assignment[idx]].id === K.tasks[idx].expert)
+      d.classList.toggle('is-diff', compared && assignment[idx] >= 0 && K.trays[assignment[idx]].id !== K.tasks[idx].expert)
+    })
+
+    bins.forEach((btn, j) => {
+      const cnt = assignment.filter((v) => v === j).length
+      btn.dataset.count = String(cnt)
+      binCounts[j].textContent = cnt > 0 ? String(cnt) : ''
+      btn.disabled = compared
+    })
+
+    tally.textContent = compared
+      ? fill(K.match, { n: K.tasks.filter((t, i) => K.trays[assignment[i]].id === t.expert).length, total: K.tasks.length })
+      : fill(K.placed, { n, total: K.tasks.length })
+
+    // Quiet misty calligraphy whisper in upper-left sky when inspecting a placed stone or comparing
+    if (compared) {
+      if (active >= 0) {
+        const t = K.tasks[active]
+        const picked = K.trays[assignment[active]].name
+        const expert = K.trays.find((x) => x.id === t.expert)!
+        whisperTitle.textContent = t.label
+        whisperBody.textContent = picked === expert.name ? t.why : `${fill(K.compareLabels, { picked, expert: expert.name })}. ${t.why}`
+      } else {
+        whisperTitle.textContent = K.label
+        whisperBody.textContent = K.why
+      }
+      whisper.hidden = false
+    } else if (active >= 0 && assignment[active] >= 0) {
+      whisperTitle.textContent = K.tasks[active].label
+      whisperBody.textContent = K.trays[assignment[active]].name
+      whisper.hidden = false
+    } else {
+      whisper.hidden = true
+    }
+
     compare.hidden = n < K.tasks.length || compared
-    if (!compared && active < 0) ctx.prompt(n === K.tasks.length ? K.pullPrompt : K.prompt)
+    reset.hidden = !compared
+    positionPebbles()
+    if (!compared) ctx.prompt(n === K.tasks.length ? K.pullPrompt : active >= 0 ? K.chooseTray : K.prompt)
   }
+
   function review() {
     if (assignment.includes(-1)) return
     compared = true
-    active = -1
-    reset.hidden = false
-    const matches = K.tasks.filter((t,i) => K.trays[assignment[i]].id === t.expert).length
-    update()
-    tally.textContent = fill(K.match, { n: matches, total: K.tasks.length })
-    notice.textContent = K.why
+    active = order[0]
     ctx.chime('ok')
+    update()
     ctx.insight(K.insight, [K.expertNote, K.detail, K.jobs])
   }
+
   update()
 }

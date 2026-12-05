@@ -23,7 +23,6 @@ export function nudge(ctx: SceneCtx, el: Element, dx: number, dy: number) {
 }
 export const f1 = (n: number) => n.toFixed(1)
 export const P = (p: Pt) => `${f1(p[0])} ${f1(p[1])}`
-export const poly = (pts: Pt[]) => `M${pts.map(P).join('L')}Z`
 
 type Stop = [number, string, number | string]
 const stops = (st: Stop[]) => st.map(([o, c, a]) => s('stop', { offset: o, style: `stop-color:var(${c});stop-opacity:${a}` }))
@@ -158,7 +157,7 @@ export function boulder(id: string, x: number, y: number, w: number, h: number, 
     s('path', { class: 't27-rings', d: rings }),
     s('ellipse', { class: 't27-cast', cx: f1(x - w * 0.44), cy: f1(y + h * 0.05), rx: f1(w * 0.7), ry: f1(Math.max(6, h * 0.08)), fill: `url(#${id}-sh)` }),
     s('ellipse', { class: 't27-contact', cx: f1(x + w * 0.02), cy: f1(y + h * 0.02), rx: f1(w * 0.55), ry: f1(Math.max(4, h * 0.045)) }),
-    s('path', { class: 't27-rock-mid', d: out, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27-rock-mid', d: out }),
     s('g', { 'clip-path': `url(#${clip})` },
       s('path', { class: 't27-rock-lit', d: lit, fill: `url(#${id}-hi)`, filter: 'url(#ink-wash)' }),
       s('path', { class: 't27-rock-lo', d: shade, filter: 'url(#ink-wash)' }),
@@ -174,7 +173,7 @@ export function boulder(id: string, x: number, y: number, w: number, h: number, 
       mossLo ? s('path', { class: 't27-moss-lo', d: mossLo }) : null,
       mossHi ? s('path', { class: 't27-moss-hi', d: mossHi }) : null),
     s('path', { class: 't27-rim', d: rim }),
-    s('path', { class: 't27-edge', d: edge, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27-edge', d: edge }),
   ] as (SVGElement | null)[]).filter((e): e is SVGElement => !!e)
 }
 
@@ -243,8 +242,8 @@ function lanternParts(id: string, x: number, y: number, H: number, lit: boolean)
     s('ellipse', { class: 't27-cast', cx: f1(X(-1.9)), cy: f1(y + u * 0.18), rx: f1(u * 2.4), ry: f1(u * 0.26), fill: `url(#${id}-cast)` }),
     s('ellipse', { class: 't27-contact', cx: f1(x), cy: f1(y + u * 0.04), rx: f1(u * 1.45), ry: f1(u * 0.14) }),
     lit ? s('circle', { class: 't27-halo', cx: f1(x), cy: f1(Y(6.05)), r: f1(u * 3.8), fill: `url(#${id}-halo)` }) : null,
-    s('path', { class: 't27-l-side', d: sides, filter: 'url(#ink-rough)' }),
-    s('path', { class: 't27-l-front', d: fronts, fill: `url(#${id}-f)`, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27-l-side', d: sides }),
+    s('path', { class: 't27-l-front', d: fronts, fill: `url(#${id}-f)` }),
     s('path', { class: 't27-l-front', d: quad(-0.42, 0.42, 0.75, -0.36, 0.36, 4.2), fill: `url(#${id}-post)` }),
     s('path', { class: 't27-l-top', d: lens(0, 5.0, 1.35, 0.07) }),
     s('path', { class: 't27-l-recess', d: stroke([[X(-0.92), Y(5.12)], [X(-0.92), Y(6.92)], [X(0.92), Y(6.92)]], u * 0.12, 0.05, 0.05, 0.5) }),
@@ -252,11 +251,11 @@ function lanternParts(id: string, x: number, y: number, H: number, lit: boolean)
     s('path', { class: 't27-l-win t27-l-sidewin', d: sideWin }),
     s('path', { class: 't27-l-under', d: under }),
     lit ? s('path', { class: 't27-l-glow', d: under, fill: `url(#${id}-under)` }) : null,
-    s('path', { class: 't27-l-roof', d: roof, fill: `url(#${id}-f)`, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27-l-roof', d: roof, fill: `url(#${id}-f)` }),
     s('path', { class: 't27-l-roofsh', d: `M${f1(X(-2.25))} ${f1(Y(7.45))}Q${f1(X(-1.9))} ${f1(Y(7.35))} ${f1(X(-1.55))} ${f1(Y(7.4))}Q${f1(X(-0.9))} ${f1(Y(7.7))} ${f1(X(-0.45))} ${f1(Y(8.25))}L${f1(X(-0.1))} ${f1(Y(8.25))}Q${f1(X(-0.5))} ${f1(Y(7.6))} ${f1(X(-1.4))} ${f1(Y(7.12))}Z`, filter: 'url(#ink-wash)' }),
-    s('path', { class: 't27-l-front', d: jewel, fill: `url(#${id}-f)`, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27-l-front', d: jewel, fill: `url(#${id}-f)` }),
     s('path', { class: 't27-moss', d: moss, filter: 'url(#ink-wash)' }),
     s('path', { class: 't27-rim', d: rim }),
-    s('path', { class: 't27-edge', d: ink, filter: 'url(#ink-rough)' }),
+    s('path', { class: 't27-edge', d: ink }),
   ]
 }

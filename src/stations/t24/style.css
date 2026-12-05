@@ -14,11 +14,15 @@
   overflow: hidden;
   overflow: clip;
 }
-.t24-world,
-.t24-layer {
+.t24-world {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  pointer-events: none;
+}
+.t24-layer {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 }
 .t24-svg {
@@ -40,7 +44,7 @@
 /* paper with fibres (tags, slips, tanzaku) */
 .t24-paper {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-ink),
     linear-gradient(100deg, transparent 60%, color-mix(in srgb, var(--umbra) 8%, transparent)),
     color-mix(in srgb, var(--moon) 14%, var(--card));
 }
@@ -49,10 +53,6 @@
 .t24t-host {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(#000 93%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(#000 93%, transparent);
-  mask-composite: intersect;
 }
 .t24t .t24t-skyglow { opacity: 0.6; }
 :root[data-theme='light'] .t24t .t24t-skyglow { opacity: 0.85; }
@@ -145,7 +145,11 @@
 .t24t .t24t-nearpine { fill: var(--wash); opacity: 0.55; }
 :root[data-theme='dark'] .t24t .t24t-nearpine { fill: color-mix(in srgb, var(--moss-b) 40%, var(--umbra)); opacity: 1; }
 /* the tree leans under the flattering branch until it is pruned */
-.t24t-treebox,
+.t24t-treebox {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+}
 .t24t-branch {
   position: absolute;
   inset: 0;
@@ -211,9 +215,15 @@
 .t24t-tag.gold .t24t-plate {
   color: color-mix(in srgb, var(--umbra) 88%, var(--lantern));
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 0 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-warm),
     linear-gradient(115deg, color-mix(in srgb, var(--moon) 55%, var(--lantern)) 0%, var(--lantern) 38%, color-mix(in srgb, #fff 50%, var(--lantern)) 52%, var(--lantern) 64%, color-mix(in srgb, var(--lantern) 72%, var(--umbra)) 100%);
   box-shadow: 0 12px 16px -12px var(--umbra), 0 0 22px -4px color-mix(in srgb, var(--lantern) 60%, transparent);
+}
+:root[data-theme='dark'] .t24t-tag.gold .t24t-plate {
+  background:
+    var(--grain-warm),
+    linear-gradient(115deg, color-mix(in srgb, var(--moon) 26%, var(--lantern)) 0%, color-mix(in srgb, var(--lantern) 84%, var(--umbra)) 40%, color-mix(in srgb, var(--moon) 32%, var(--lantern)) 54%, color-mix(in srgb, var(--lantern) 82%, var(--umbra)) 66%, color-mix(in srgb, var(--lantern) 60%, var(--umbra)) 100%);
+  box-shadow: 0 12px 16px -12px var(--umbra), 0 0 16px -4px color-mix(in srgb, var(--lantern) 42%, transparent);
 }
 .t24t-tag.real { transition: transform 1.5s cubic-bezier(0.3, 1.25, 0.5, 1) 0.7s; }
 .t24t-tag.real .t24t-plate {
@@ -302,7 +312,7 @@
 .t24t .t24t-sh-hole { fill: var(--rock-lo); }
 .t24t .t24t-sh-gloss { fill: #fff; opacity: 0.6; }
 /* likes: gold fireflies that fly in from where the viewer stands and perch on the branch */
-.t24t-flies { position: absolute; inset: 0; transform-style: preserve-3d; }
+.t24t-flies { position: absolute; inset: 0; }
 .t24t-fly {
   position: absolute;
   width: 10px;
@@ -321,7 +331,6 @@
 .t24f-host {
   position: absolute;
   inset: 0;
-  mask-image: linear-gradient(#000 90%, transparent 100%);
 }
 /* the paper: lit cool from behind by the moon (brightest round it), washi fibres; warm only where the lantern stands */
 .t24f {
@@ -340,8 +349,8 @@
   position: absolute;
   overflow: hidden;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .45 0 0 0 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-moon),
+    var(--grain-ink),
     radial-gradient(70% 85% at var(--mx, 76%) var(--my, 24%), var(--pp0), var(--pp1) 52%, var(--pp2));
 }
 :root[data-theme='dark'] .t24f-paperbox { background-blend-mode: overlay, normal, normal; }
@@ -544,7 +553,7 @@
   transition: width 0.45s cubic-bezier(0.3, 0.1, 0.2, 1), min-height 0.45s;
 }
 :root[data-quality='low'] .t24f-strip { filter: none; }
-:root[data-theme='dark'] .t24f-strip { color: var(--stone-text); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(100deg, color-mix(in srgb, var(--moon) 62%, var(--card)), color-mix(in srgb, var(--moon) 52%, var(--card))); }
+:root[data-theme='dark'] .t24f-strip { color: var(--stone-text); background: var(--grain-ink), linear-gradient(100deg, color-mix(in srgb, var(--moon) 62%, var(--card)), color-mix(in srgb, var(--moon) 52%, var(--card))); }
 /* the tie at the top: a folded band, the hole the string goes through */
 .t24f-strip::before {
   content: '';
@@ -582,7 +591,7 @@
 .t24f:not([data-pick]) .t24f-tan:focus-visible .t24f-strip:not(.same) .t24f-short { display: none; }
 .t24f:not([data-pick]) .t24f-tan:focus-visible .t24f-strip:not(.same) .t24f-full { display: block; }
 /* lit by the lantern once chosen */
-.t24f-tan[aria-pressed='true'] .t24f-strip { color: var(--stone-text); --sp: color-mix(in srgb, var(--lantern) 34%, var(--card)); --sq: color-mix(in srgb, var(--lantern) 10%, var(--card)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .2 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(170deg, var(--sp), var(--sq) 70%); filter: drop-shadow(0 0 16px color-mix(in srgb, var(--lantern) 45%, transparent)); }
+.t24f-tan[aria-pressed='true'] .t24f-strip { color: var(--stone-text); --sp: color-mix(in srgb, var(--lantern) 34%, var(--card)); --sq: color-mix(in srgb, var(--lantern) 10%, var(--card)); background: var(--grain-ink), linear-gradient(170deg, var(--sp), var(--sq) 70%); filter: drop-shadow(0 0 16px color-mix(in srgb, var(--lantern) 45%, transparent)); }
 :root[data-theme='dark'] .t24f-tan[aria-pressed='true'] .t24f-strip { --sp: color-mix(in srgb, var(--lantern) 62%, var(--moon)); --sq: color-mix(in srgb, var(--moon) 58%, var(--card)); }
 .t24f-tan.dim { opacity: 0.5; }
 /* the scroll of principles: furled on the top twig until it can replace the grader */
@@ -804,8 +813,8 @@
 /* the night over the garden (masked off the sky) with one warm hole; the warm pool on the gravel */
 .t24c-night { position: absolute; inset: 0; pointer-events: none; transition: opacity 2.6s ease-in-out; -webkit-mask-image: linear-gradient(transparent calc(var(--sky, 80px) - 50px), #000 calc(var(--sky, 80px) + 70px)); mask-image: linear-gradient(transparent calc(var(--sky, 80px) - 50px), #000 calc(var(--sky, 80px) + 70px)); }
 .t24c.found .t24c-night { opacity: 0; }
-.t24c-dark { position: absolute; left: 0; top: 0; background: radial-gradient(circle at 50% 50%, transparent 0, transparent calc(var(--r) * 0.45), color-mix(in srgb, var(--umbra) 36%, transparent) calc(var(--r) * 1.05), color-mix(in srgb, var(--umbra) 52%, transparent) calc(var(--r) * 1.8)); }
-:root[data-theme='light'] .t24c-dark { background: radial-gradient(circle at 50% 50%, transparent 0, transparent calc(var(--r) * 0.45), color-mix(in srgb, var(--umbra) 34%, transparent) calc(var(--r) * 1.05), color-mix(in srgb, var(--umbra) 52%, transparent) calc(var(--r) * 1.8)); }
+.t24c-dark { position: absolute; inset: 0; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), transparent 0, transparent calc(var(--r) * 0.45), color-mix(in srgb, var(--umbra) 36%, transparent) calc(var(--r) * 1.05), color-mix(in srgb, var(--umbra) 52%, transparent) calc(var(--r) * 1.8)); }
+:root[data-theme='light'] .t24c-dark { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), transparent 0, transparent calc(var(--r) * 0.45), color-mix(in srgb, var(--umbra) 34%, transparent) calc(var(--r) * 1.05), color-mix(in srgb, var(--umbra) 52%, transparent) calc(var(--r) * 1.8)); }
 .t24c-pool { position: absolute; left: 0; top: 0; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--lantern) 42%, transparent), color-mix(in srgb, var(--lantern) 12%, transparent) 55%, transparent); mix-blend-mode: screen; transition: opacity 2s; }
 :root[data-theme='light'] .t24c-pool { mix-blend-mode: multiply; background: radial-gradient(closest-side, color-mix(in srgb, var(--lantern) 34%, transparent), color-mix(in srgb, var(--lantern) 10%, transparent) 55%, transparent); }
 .t24c.found .t24c-pool { opacity: 0.4; }
@@ -1004,11 +1013,17 @@
 /* the diary: a thick block of dó on a dark cover, torn fibre edges, the gutter's shadow, handwriting */
 .t24d .t24d-paper.base, .t24d .t24d-paper.turn { fill: color-mix(in srgb, var(--moon) 26%, var(--card)); }
 :root[data-theme='dark'] .t24d :is(.t24d-paper.base, .t24d-paper.turn) { fill: color-mix(in srgb, var(--moon) 62%, var(--ink-3)); }
-.t24d .t24d-cover { fill: color-mix(in srgb, var(--wash) 80%, var(--vermilion) 6%); }
-:root[data-theme='dark'] .t24d .t24d-cover { fill: color-mix(in srgb, var(--rock-lo) 70%, var(--umbra)); }
+.t24d .t24d-cover { fill: color-mix(in srgb, var(--wash) 84%, var(--vermilion) 8%); }
+:root[data-theme='dark'] .t24d .t24d-cover { fill: color-mix(in srgb, var(--rock-lo) 58%, var(--umbra)); }
+.t24d .t24d-spinecap { fill: color-mix(in srgb, var(--umbra) 70%, var(--wash)); }
+.t24d .t24d-blockfill { fill: color-mix(in srgb, var(--card) 74%, var(--rock-mid)); }
+:root[data-theme='dark'] .t24d .t24d-blockfill { fill: color-mix(in srgb, var(--moon) 42%, var(--rock-lo)); }
 .t24d .t24d-blockedge { fill: color-mix(in srgb, var(--stone-text) 55%, transparent); }
-:root[data-theme='dark'] .t24d .t24d-blockedge { fill: color-mix(in srgb, var(--moon) 55%, var(--ink-3)); }
-.t24d .t24d-g0 { stop-color: var(--umbra); stop-opacity: 0.16; }
+:root[data-theme='dark'] .t24d .t24d-blockedge { fill: color-mix(in srgb, var(--umbra) 72%, var(--rock-lo)); }
+.t24d .t24d-ribbon { fill: color-mix(in srgb, var(--vermilion) 76%, var(--umbra)); opacity: 0.85; }
+.t24d .t24d-dogear { fill: color-mix(in srgb, var(--umbra) 16%, var(--card)); opacity: 0.72; }
+:root[data-theme='dark'] .t24d .t24d-dogear { fill: color-mix(in srgb, var(--umbra) 35%, var(--moon)); opacity: 0.55; }
+.t24d .t24d-g0 { stop-color: var(--umbra); stop-opacity: 0.28; }
 .t24d .t24d-g1 { stop-color: var(--umbra); stop-opacity: 0; }
 .t24d .t24d-turn { opacity: 0; }
 .t24d .t24d-edge { fill: var(--wash); opacity: 0.55; }
@@ -1037,9 +1052,9 @@
 .t24d .t24d-hintseal { opacity: 0; transition: opacity 0.9s 0.3s; }
 .t24d.is-hinted .t24d-hintseal { opacity: 1; }
 /* the question across the top-left, what the things stand for under it */
-.t24d-q { position: absolute; z-index: 3; margin: 0; font: 400 15px/1.5 var(--serif); color: var(--ink); text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper); pointer-events: none; }
-.t24d-q.flat { left: 8px; right: 8px; top: 0; padding: 4px 6px 6px; text-align: center; }
-.t24d-q.flat.wide { left: 14px; right: auto; max-width: 46%; text-align: left; padding: 6px 8px; }
+.t24d-q { position: absolute; z-index: 3; margin: 0; font: 500 15.5px/1.45 var(--serif); color: var(--ink); text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper); pointer-events: none; }
+.t24d-q.flat { left: 12px; right: 12px; top: 4px; padding: 4px 6px 6px; text-align: center; }
+.t24d-q.flat.wide { left: clamp(20px, 4vw, 44px); right: auto; top: 10px; max-width: min(440px, 42%); text-align: left; padding: 6px 10px; }
 .t24d-q p { margin: 0; }
 .t24d-q .t24d-decode { margin-top: 4px; font: 400 13px/1.45 var(--sans); color: var(--ink-2); }
 /* the pebble: a smooth stone lacquered vermilion */
@@ -1070,7 +1085,7 @@
 /* phase 3 copy (audit v3): decoding lines said once where the object is, the real story on screen, the stele's puzzle */
 .t24f-decode { display: block; margin-top: 6px; font: 400 13px/1.45 var(--sans); color: var(--ink-2); }
 .scene-insight .t24f-before { margin: 0 0 6px; font-size: 0.82em; opacity: 0.92; }
-.t24t-notes { position: absolute; left: 14px; top: 10px; z-index: 4; display: grid; gap: 6px; max-width: min(250px, 20%); pointer-events: none; }
+.t24t-notes { position: absolute; left: 18px; top: 14px; z-index: 4; display: grid; gap: 6px; max-width: min(215px, 17%); pointer-events: none; }
 .t24.narrow .t24t-notes { left: auto; right: 12px; max-width: 44%; text-align: right; }
 .t24t-decode, .t24t-real { margin: 0; font: 400 13px/1.45 var(--sans); color: var(--ink-2); text-shadow: 0 0 8px var(--paper), 0 0 2px var(--paper); }
 .t24t-real { color: var(--ink); transition: opacity 1s 0.6s; }
@@ -1085,6 +1100,7 @@
 .t24i-bridge { font: 400 15px/1.4 var(--serif); color: var(--ink); }
 .t24i-decode { margin-top: 4px !important; font: 400 13px/1.45 var(--sans); color: var(--ink-2); }
 .t24i-puzzle { position: absolute; z-index: 2; pointer-events: none; color: var(--stone-text); font-family: var(--serif); text-shadow: 0 1px 0 color-mix(in srgb, #fff 40%, transparent), 0 -1px 0 color-mix(in srgb, var(--umbra) 35%, transparent); }
+:root[data-theme='dark'] .t24i-puzzle { color: color-mix(in srgb, var(--moon) 88%, var(--ink)); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78); }
 .t24i-puzzle p { margin: 0; }
 .t24i-pq { font-size: 0.92em; line-height: 1.38; opacity: calc(0.45 + var(--t, 0) * 0.55); transition: opacity 1.2s; }
 
@@ -1099,6 +1115,7 @@
 .t24i[data-v='2'] .t24i-pa s { text-decoration: line-through; opacity: 0.6; }
 .t24i:is([data-v='3'], [data-v='4']) .t24i-pa s { display: none; }
 .t24i-pa b { display: none; font-weight: 600; color: var(--stone-text); text-shadow: 0 0 12px color-mix(in srgb, var(--lantern) 70%, transparent); } /* the right answer glows with the censer's light: the bundle's dot stays the one vermilion point */
+:root[data-theme='dark'] .t24i-pa b { color: var(--moon); }
 .t24i:is([data-v='3'], [data-v='4']) .t24i-pa b { display: inline; }
 .t24i-pnote { margin-top: 4px !important; font: 400 12px/1.4 var(--sans); color: var(--ink-3); }
 /* Reading stays on the object: hanging paper, branch labels, carved stone and diary pages. */
@@ -1139,11 +1156,7 @@
 .t24d-text { cursor: auto; overflow-y: scroll; scrollbar-color: var(--stone-text) transparent; }
 
 .t24c .t24c-ema, .t24c .t24c-note { pointer-events: auto; touch-action: pan-y; }
-.t24c.narrow .t24c-slip:not(:has(.p2k-fold.open)) .p2k-slip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.t24c-slip:has(.p2k-fold.open) { left: 50% !important; top: auto !important; bottom: 20px; width: min(560px, calc(100% - 32px)) !important; max-height: calc(100% - 40px); transform: translateX(-50%); padding: 4px; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; }
-.t24c-slip .p2k-fold.open { display: block; max-height: none; }
-.t24c-slip .p2k-fold.open > .p2k-panel { width: 100%; max-height: none; overflow: visible; }
-.t24c-slip .p2k-fold.open > .p2k-slip { display: none; }
+.t24c.narrow .t24c-slip .p2k-slip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .t24f-lattice, .t24f-latlit { mask-image: linear-gradient(180deg, transparent 0%, #0003 18%, #000 48%, #000 90%); }
 .t24f .t24f-stile, .t24f .t24f-kick, .t24f .t24f-sill { fill: color-mix(in srgb, var(--wood) 53%, var(--paper)); }

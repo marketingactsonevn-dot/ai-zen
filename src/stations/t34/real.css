@@ -201,16 +201,19 @@
   }
 }
 
-/* the line that decodes the reflection: ink on the water under it, after the first ripple */
+/* the line that decodes the reflection: ink on a soft mist cushion above the bottom prompt */
 .t34r-decode {
   position: absolute;
   z-index: 4;
   margin: 0;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--paper) 84%, transparent) 55%, transparent 100%);
   translate: -50% 0;
-  font: 400 14px/1.4 var(--serif);
+  font: 400 13.5px/1.42 var(--serif);
   color: var(--ink);
   text-align: center;
-  text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper), 0 0 2px var(--paper);
+  text-shadow: 0 0 8px var(--paper), 0 0 4px var(--paper);
   opacity: 0;
   transition: opacity 0.9s var(--ease-soft);
   pointer-events: none;
@@ -272,15 +275,12 @@
   opacity: 0;
 }
 
-/* Complete, persistent readings need their own bounded surface; the checklist belongs with them. */
-.t34r .p2c-card { overflow-y: auto; padding: 12px 14px; border: 0; border-radius: 0; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--paper) 96%, transparent) 45%, transparent 78%); text-align: left; text-shadow: none; scrollbar-width: thin; overscroll-behavior: contain; }
+/* Complete, persistent readings need their own clean bounded surface with crisp contrast */
+.t34r .p2c-card { overflow-y: auto; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--line) 85%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(6px); box-shadow: var(--shadow-1); text-align: left; text-shadow: none; scrollbar-width: thin; overscroll-behavior: contain; }
+.t34r .p2c-card:not(:has(.p2c-body-text:not(:empty))) { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; pointer-events: none; }
 .t34r .p2c-card.t34r-right { text-align: left; }
 .t34r .p2c-card :is(.p2c-who, .p2c-view) { text-shadow: none; }
 .t34r .t34r-mirror { display: none; }
 .t34r .p2c-card .t34r-slip { position: static; max-width: 100%; margin-top: 16px; }
 .t34r .p2c-card .t34r-slip .p2k-slip { max-width: 100%; text-align: left; }
-/* Opening the checklist gives it the full illustration area to read and scroll. */
-.t34r .p2c-card:has(.p2k-fold.open) { z-index: 12; top: auto !important; bottom: 18px; left: 50% !important; translate: -50% 0; width: min(600px, calc(100% - 32px)) !important; max-height: calc(100% - 36px) !important; background: none; }
-.t34r .p2c-card:has(.p2k-fold.open) > .p2c-body-text { display: none; }
-.t34r .p2c-card:has(.p2k-fold.open) .t34r-slip { max-width: 640px; margin: 0 auto; }
 .t34r .p2c-card { z-index: 6; }

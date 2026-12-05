@@ -18,7 +18,7 @@ const DEG = Math.PI / 180
  *  xs: each block's sideways shift (tall: two flights, a zig-zag), sign/scroll/lamp: where they stand on the landing. */
 interface Design { DW: number; DH: number; P: number; o: Pt; Wb: number; Hb: number; Db: number; from: [number, number, number]; rot: number; rots?: number[]; xs?: number[]; sign: number; lamp: [number, number]; mason: number; hang: [number, number, number] }
 // wide: a long flight seen from its left flank; tall: two short flights folded back on the hillside, the steps ~70% wide
-const WIDE: Design = { DW: 1100, DH: 620, P: 1100, o: [300, 260], Wb: 260, Hb: 78, Db: 96, from: [100, 480, 20], rot: -30, xs: [0, 90, 180, 270, 360], sign: 0.68, lamp: [1.3, -1.2], mason: 0.84, hang: [330, 330, 0] }
+const WIDE: Design = { DW: 1100, DH: 620, P: 1100, o: [300, 260], Wb: 260, Hb: 78, Db: 96, from: [100, 480, 20], rot: -22, xs: [0, 90, 180, 270, 360], sign: 0.68, lamp: [1.3, -1.2], mason: 0.84, hang: [330, 330, 0] }
 // tall: two flights folded on the hillside — up to the right, a turn, then back up to the left to the landing
 const TALL: Design = { DW: 330, DH: 600, P: 820, o: [165, 380], Wb: 200, Hb: 72, Db: 46, from: [93, 470, 20], rot: -20, rots: [-20, -20, 22, 22, 22], xs: [0, 28, 0, -28, -56], sign: 0.55, lamp: [0.89, -1.2], mason: 0.8, hang: [253, 204, 0] }
 

@@ -20,7 +20,7 @@ function defs() {
   document.getElementById('p2-defs')!.append(s('defs', { id: 'p2-paint' },
     // a mountain wash: dense on the ridge, thinning into mist at the foot
     s('linearGradient', { id: 'p2-wash-v', x1: 0, y1: 0, x2: 0, y2: 1 }, stop(0, '--wash', 0.95), stop(0.45, '--wash', 0.5), stop(1, '--wash', 0)),
-    s('radialGradient', { id: 'p2-disc', cx: 0.42, cy: 0.38, r: 0.7 }, stop(0, '--moon'), stop(0.8, '--moon'), stop(1, '--moon', 0.8)),
+    s('radialGradient', { id: 'p2-disc', cx: 0.33, cy: 0.29, r: 0.84 }, stop(0, '--moon'), stop(0.62, '--moon'), stop(0.91, '--moon', 0.88), stop(1, '--moon', 0.66)),
     s('radialGradient', { id: 'p2-lamp' }, stop(0, '--lantern', 0.55), stop(0.42, '--lantern', 0.16), stop(1, '--lantern', 0)),
     s('radialGradient', { id: 'p2-lamp-body', cx: 0.45, cy: 0.42, r: 0.62 }, stop(0, '--moon'), stop(0.45, '--lantern'), stop(1, '--lantern', 0.86)),
     s('radialGradient', { id: 'p2-fog' }, stop(0, '--mist', 'var(--mist-a)'), stop(0.6, '--mist', 'calc(var(--mist-a) * 0.45)'), stop(1, '--mist', 0)),
@@ -57,7 +57,7 @@ export function hills(x0: number, x1: number, base: number, h: number, seed: num
   const top = ridge(x0, x1, base, h, seed, peaks)
   const r = rng(seed + 3)
   const g = s('g', { class: 'p2p-hills' },
-    s('path', { class: 'p2p-hill', d: `M${f1(x0)} ${f1(base)}L${top.map(P).join('L')}L${f1(x1)} ${f1(base)}Z`, style: `--o:${(0.16 + (1 - depth) * 0.5).toFixed(2)}`, filter: 'url(#ink-wash)' }))
+    s('path', { class: 'p2p-hill', d: `M${f1(x0)} ${f1(base)}L${top.map(P).join('L')}L${f1(x1)} ${f1(base)}Z`, style: `--o:${(0.2 + (1 - depth) * 0.48).toFixed(2)}` }))
   if (depth > 0.6) return g
   // the ridge in two or three strokes with dry gaps, heavier on the crowns
   const cuts = [0, 0.3 + r() * 0.12, 0.62 + r() * 0.12, 1].map((k) => Math.round(k * (top.length - 1)))
@@ -78,10 +78,14 @@ export function hills(x0: number, x1: number, base: number, h: number, seed: num
   }
   const crown = top.reduce((a, b) => (b[1] < a[1] ? b : a))
   const ci = top.indexOf(crown)
+  const flank = top.slice(ci, Math.min(top.length, ci + Math.max(3, Math.floor(top.length / peaks / 3))))
+  const footY = crown[1] + (base - crown[1]) * .88
+  const shoulder = flank[flank.length - 1][0] - crown[0]
   g.append(
-    s('path', { class: 'p2p-cun', d: cun, filter: 'url(#ink-dry)' }),
-    s('path', { class: 'p2p-ridge', d: ink, style: `opacity:${(0.4 + (1 - depth) * 0.4).toFixed(2)}`, filter: 'url(#ink-rough)' }),
-    s('path', { class: 'p2p-rim', d: stroke(top.slice(Math.max(0, ci - 8), ci + 3).map(([x, y]) => [x - 1.2, y - 1] as Pt), 1.6, 0.3, 0.2, 0.1) }))
+    s('path', { class: 'p2p-flank', d: `${line(flank)} Q${f1(crown[0] + shoulder * .56)} ${f1(footY - h * .08)} ${f1(crown[0] + shoulder * .32)} ${f1(footY)} Q${f1(crown[0] + shoulder * .32)} ${f1(crown[1] + h * .28)} ${P(crown)}Z` }),
+    s('path', { class: 'p2p-cun', d: cun }),
+    s('path', { class: 'p2p-ridge', d: ink, style: `opacity:${(0.38 + (1 - depth) * 0.36).toFixed(2)}` }),
+    s('path', { class: 'p2p-rim', d: stroke(top.slice(Math.max(0, ci - 8), ci + 3).map(([x, y]) => [x - 1.2, y - 1] as Pt), 1.5, 0.3, 0.2, 0.1) }))
   return g
 }
 
@@ -177,24 +181,26 @@ export function pine(x: number, y: number, h: number, seed: number, dir = 1): SV
   let needles = ''
   for (const [[px, py], k] of tips) {
     const w = h * 0.3 * k
-    pads.push(s('path', { class: 'p2p-pad', d: blob(px, py - w * 0.08, w * 0.55, w * 0.2, seed + Math.round(px), 0.22, 16), filter: 'url(#ink-wash)' }))
-    // two or three fans along the pad: fine strokes radiating up and out from a pivot under the pad's crown
-    const fans = 2 + Math.round(r())
+    // Sculpted layered woodblock pine cloud pad (crisp silhouette without #ink-wash blur or stray spikes)
+    pads.push(
+      s('path', { class: 'p2p-pad', d: `M${f1(px - w * 0.56)} ${f1(py + w * 0.04)}C${f1(px - w * 0.48)} ${f1(py - w * 0.22)} ${f1(px - w * 0.16)} ${f1(py - w * 0.3)} ${f1(px)} ${f1(py - w * 0.2)}C${f1(px + w * 0.18)} ${f1(py - w * 0.32)} ${f1(px + w * 0.48)} ${f1(py - w * 0.2)} ${f1(px + w * 0.56)} ${f1(py + w * 0.04)}Q${f1(px)} ${f1(py + w * 0.14)} ${f1(px - w * 0.56)} ${f1(py + w * 0.04)}Z` }),
+    )
+    const fans = 3
     for (let f = 0; f < fans; f++) {
-      const ox = px + (f - (fans - 1) / 2) * w * 0.34 + (r() - 0.5) * w * 0.08
-      const oy = py + w * 0.04
-      const len = w * (0.3 + r() * 0.08)
-      for (let j = 0; j < 17; j++) {
-        const a = Math.PI * (1.08 + (j / 14) * 0.84) + (r() - 0.5) * 0.08
-        const l = len * (0.75 + r() * 0.35)
-        needles += stroke([[ox, oy], [ox + Math.cos(a) * l, oy + Math.sin(a) * l * 0.62]], 1 + r() * 0.7 + h * 0.002, 0.05, 0.6, 0.15)
+      const ox = px + (f - 1) * w * 0.28 + (r() - 0.5) * w * 0.05
+      const oy = py - w * 0.02
+      const len = w * (0.2 + r() * 0.05)
+      for (let j = 0; j < 9; j++) {
+        const a = Math.PI * (1.16 + (j / 8) * 0.68)
+        const l = len * (0.78 + r() * 0.24)
+        needles += stroke([[ox, oy], [ox + Math.cos(a) * l, oy + Math.sin(a) * l * 0.56]], 0.9 + r() * 0.45 + h * 0.0016, 0.1, 0.6, 0.15)
       }
     }
   }
   return s('g', { class: 'p2p-pine' },
     ...pads,
-    s('path', { class: 'p2p-trunk', d: stroke(trunk, tw, 0.02, 0.45, 0.28) + limbs, filter: 'url(#ink-rough)' }),
-    s('path', { class: 'p2p-bark', d: bark, filter: 'url(#ink-dry)' }),
+    s('path', { class: 'p2p-trunk', d: stroke(trunk, tw, 0.02, 0.45, 0.28) + limbs }),
+    s('path', { class: 'p2p-bark', d: bark }),
     s('path', { class: 'p2p-needle', d: needles }))
 }
 
@@ -231,28 +237,34 @@ export function wash(d: string, opacity = 0.2, cls = 'p2p-wash'): SVGPathElement
   return s('path', { class: cls, d, style: `opacity:${opacity}`, filter: 'url(#ink-wash)' })
 }
 
-/** A paper lantern (chōchin) hanging under (x, y): its halo, cord, ribbed glowing body, lacquered caps. */
+/** A paper lantern (chōchin) hanging under (x, y): halo, cord, wire bail, warm ribbed body, inner core, lacquered caps & vermilion tassel. */
 export function paperLantern(x: number, y: number, r: number, seed = 1, cord = r * 1.2): SVGGElement {
   defs()
   const q = rng(seed)
   const cy = y + cord + r * 1.25
   let ribs = ''
-  for (let i = 1; i < 5; i++) {
-    const t = -1 + (i * 2) / 5
-    const yy = cy + t * r * 1.1
-    const hw = r * Math.sqrt(1 - t * t * 0.92)
-    ribs += stroke(curve([x - hw, yy], [x, yy + r * 0.12], [x + hw, yy], 8), 0.7 + q() * 0.4, 0.15, 0.15, 0.2)
+  for (let i = 1; i < 6; i++) {
+    const t = -1 + (i * 2) / 6
+    const yy = cy + t * r * 1.12
+    const hw = r * Math.sqrt(Math.max(0.05, 1 - t * t * 0.92))
+    ribs += stroke(curve([x - hw, yy], [x, yy + r * 0.13], [x + hw, yy], 8), 0.65 + q() * 0.35, 0.15, 0.15, 0.2)
   }
-  const cap = (yy: number, w: number) => `M${f1(x - w)} ${f1(yy - r * 0.11)}h${f1(w * 2)}v${f1(r * 0.22)}h${f1(-w * 2)}Z`
+  const cap = (yy: number, w: number) => `M${f1(x - w)} ${f1(yy - r * 0.12)}Q${f1(x)} ${f1(yy - r * 0.16)} ${f1(x + w)} ${f1(yy - r * 0.12)}v${f1(r * 0.24)}Q${f1(x)} ${f1(yy + r * 0.16)} ${f1(x - w)} ${f1(yy + r * 0.12)}Z`
+  const bail = `M${f1(x - r * 0.28)} ${f1(cy - r * 1.32)}Q${f1(x)} ${f1(cy - r * 1.66)} ${f1(x + r * 0.28)} ${f1(cy - r * 1.32)}`
+  const tasselTop = cy + r * 1.32
+  const tassel = `M${f1(x)} ${f1(tasselTop)}V${f1(tasselTop + r * 0.22)}M${f1(x - r * 0.08)} ${f1(tasselTop + r * 0.22)}L${f1(x - r * 0.14)} ${f1(tasselTop + r * 0.72)}M${f1(x)} ${f1(tasselTop + r * 0.22)}L${f1(x)} ${f1(tasselTop + r * 0.78)}M${f1(x + r * 0.08)} ${f1(tasselTop + r * 0.22)}L${f1(x + r * 0.14)} ${f1(tasselTop + r * 0.72)}`
   return s('g', { class: 'p2p-lantern' },
-    s('circle', { cx: f1(x), cy: f1(cy), r: f1(r * 3.4), fill: 'url(#p2-lamp)', class: 'p2p-lamp-halo' }),
-    s('path', { class: 'p2p-cord', d: `M${f1(x)} ${f1(y)}V${f1(cy - r * 1.2)}` }),
+    s('circle', { cx: f1(x), cy: f1(cy), r: f1(r * 3.6), fill: 'url(#p2-lamp)', class: 'p2p-lamp-halo' }),
+    s('path', { class: 'p2p-cord', d: `M${f1(x)} ${f1(y)}V${f1(cy - r * 1.5)}` }),
+    s('path', { class: 'p2p-cord', d: bail }),
     s('ellipse', { cx: f1(x), cy: f1(cy), rx: f1(r), ry: f1(r * 1.25), fill: 'url(#p2-lamp-body)', class: 'p2p-lamp-body' }),
+    s('ellipse', { cx: f1(x), cy: f1(cy - r * 0.08), rx: f1(r * 0.42), ry: f1(r * 0.52), class: 'p2p-lamp-core' }),
     s('path', { class: 'p2p-lamp-rib', d: ribs }),
-    s('path', { class: 'p2p-lamp-cap', d: cap(cy - r * 1.22, r * 0.5) + cap(cy + r * 1.22, r * 0.55), filter: 'url(#ink-rough)' }))
+    s('path', { class: 'p2p-lamp-cap', d: cap(cy - r * 1.22, r * 0.52) + cap(cy + r * 1.22, r * 0.56), filter: 'url(#ink-rough)' }),
+    s('path', { class: 'p2p-lamp-tassel', d: tassel }))
 }
 
-/** A Kasuga stone lantern (tōrō) standing at (x, y), H tall, painted: stone in washes, a lit firebox, curled roof, jewel. */
+/** A Kasuga stone lantern (tōrō) standing at (x, y), H tall, painted: stone in washes, carved firebox with shoji lattice, curled roof, lit rim, jewel & moss. */
 export function toro(x: number, y: number, H: number, lit = true): SVGGElement {
   defs()
   const u = H / 10
@@ -260,18 +272,26 @@ export function toro(x: number, y: number, H: number, lit = true): SVGGElement {
   const Y = (v: number) => f1(y - v * u)
   const quad = (l0: number, r0: number, b: number, l1: number, r1: number, t: number) => `M${X(l0)} ${Y(b)}L${X(r0)} ${Y(b)}L${X(r1)} ${Y(t)}L${X(l1)} ${Y(t)}Z`
   const stone =
-    quad(-1.2, 1.2, 0, -0.9, 0.9, 0.9) + quad(-0.38, 0.38, 0.9, -0.32, 0.32, 4.5) + quad(-1.35, 1.35, 4.5, -1.0, 1.0, 5.3) +
-    `M${X(-1.9)} ${Y(7.25)}Q${X(-1.3)} ${Y(7.55)} ${X(-0.9)} ${Y(8.1)}Q${X(-0.4)} ${Y(8.7)} ${X(0)} ${Y(8.75)}Q${X(0.4)} ${Y(8.7)} ${X(0.9)} ${Y(8.1)}Q${X(1.3)} ${Y(7.55)} ${X(1.9)} ${Y(7.25)}Q${X(2.05)} ${Y(7.5)} ${X(1.95)} ${Y(7.7)}Q${X(1.2)} ${Y(7.7)} ${X(0.95)} ${Y(7.3)}L${X(-0.95)} ${Y(7.3)}Q${X(-1.2)} ${Y(7.7)} ${X(-1.95)} ${Y(7.7)}Q${X(-2.05)} ${Y(7.5)} ${X(-1.9)} ${Y(7.25)}Z` +
-    blob(x, y - 9.25 * u, u * 0.42, u * 0.42, 3, 0.1, 10)
-  const posts = `M${X(-0.95)} ${Y(5.3)}h${f1(u * 0.32)}V${Y(7.3)}h${f1(-u * 0.32)}ZM${X(0.63)} ${Y(5.3)}h${f1(u * 0.32)}V${Y(7.3)}h${f1(-u * 0.32)}Z`
+    quad(-1.3, 1.3, 0, -0.95, 0.95, 0.85) +
+    quad(-0.42, 0.42, 0.85, -0.34, 0.34, 4.45) +
+    quad(-1.42, 1.42, 4.45, -1.04, 1.04, 5.3) +
+    `M${X(-2.05)} ${Y(7.22)}Q${X(-1.35)} ${Y(7.55)} ${X(-0.92)} ${Y(8.18)}Q${X(-0.42)} ${Y(8.78)} ${X(0)} ${Y(8.86)}Q${X(0.42)} ${Y(8.78)} ${X(0.92)} ${Y(8.18)}Q${X(1.35)} ${Y(7.55)} ${X(2.05)} ${Y(7.22)}Q${X(2.18)} ${Y(7.52)} ${X(2.02)} ${Y(7.72)}Q${X(1.24)} ${Y(7.68)} ${X(0.98)} ${Y(7.3)}L${X(-0.98)} ${Y(7.3)}Q${X(-1.24)} ${Y(7.68)} ${X(-2.02)} ${Y(7.72)}Q${X(-2.18)} ${Y(7.52)} ${X(-2.05)} ${Y(7.22)}Z` +
+    `M${X(-0.34)} ${Y(8.84)}Q${X(-0.46)} ${Y(9.35)} ${X(0)} ${Y(9.72)}Q${X(0.46)} ${Y(9.35)} ${X(0.34)} ${Y(8.84)}Z`
+  const posts = `M${X(-0.98)} ${Y(5.3)}h${f1(u * 0.33)}V${Y(7.3)}h${f1(-u * 0.33)}ZM${X(0.65)} ${Y(5.3)}h${f1(u * 0.33)}V${Y(7.3)}h${f1(-u * 0.33)}Z`
+  const lattice = `M${X(0)} ${Y(5.35)}V${Y(7.25)}M${X(-0.62)} ${Y(6.3)}H${X(0.62)}`
+  const roofRim = stroke([[x + 0.08 * u, y - 8.82 * u], [x + 0.92 * u, y - 8.15 * u], [x + 1.98 * u, y - 7.3 * u]], Math.max(1, u * 0.16), 0.25, 0.35, 0.15)
+  const mossCap = blob(x - 0.85 * u, y - 7.85 * u, u * 0.56, u * 0.18, 17, 0.16, 10)
   return s('g', { class: `p2p-toro${lit ? ' lit' : ''}` },
-    s('ellipse', { class: 'p2p-contact', cx: X(0.3), cy: Y(-0.1), rx: f1(u * 2), ry: f1(u * 0.42) }),
-    lit ? s('circle', { cx: X(0), cy: Y(6.3), r: f1(u * 3.4), fill: 'url(#p2-lamp)', class: 'p2p-lamp-halo' }) : null,
-    s('path', { class: 'p2p-toro-stone', d: stone, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+    s('ellipse', { class: 'p2p-contact', cx: X(0.3), cy: Y(-0.1), rx: f1(u * 2.1), ry: f1(u * 0.44) }),
+    lit ? s('circle', { cx: X(0), cy: Y(6.3), r: f1(u * 3.8), fill: 'url(#p2-lamp)', class: 'p2p-lamp-halo' }) : null,
+    s('path', { class: 'p2p-toro-stone', d: stone, fill: 'url(#p2-rock)' }),
     s('path', { class: 'p2p-toro-shade', d: stone, fill: 'url(#p2-shade)' }),
-    s('rect', { class: 'p2p-toro-fire', x: X(-0.63), y: Y(7.3), width: f1(u * 1.26), height: f1(u * 2) }),
+    s('rect', { class: 'p2p-toro-fire', x: X(-0.65), y: Y(7.3), width: f1(u * 1.3), height: f1(u * 2) }),
+    s('path', { class: 'p2p-toro-lattice', d: lattice }),
     s('path', { class: 'p2p-toro-stone', d: posts, fill: 'url(#p2-rock)' }),
-    s('path', { class: 'p2p-toro-ink', d: stroke([[x - 1.9 * u, y - 7.3 * u], [x, y - 7.42 * u], [x + 1.95 * u, y - 7.3 * u]], u * 0.22, 0.1, 0.1, 0.3) + stroke([[x - 1.3 * u, y - 4.5 * u], [x + 1.35 * u, y - 4.52 * u]], u * 0.16, 0.1, 0.2, 0.3) + stroke([[x - 1.2 * u, y], [x + 1.2 * u, y + 0.04 * u]], u * 0.2, 0.1, 0.2, 0.3), filter: 'url(#ink-rough)' }))
+    s('path', { class: 'p2-stone-moss', d: mossCap }),
+    s('path', { class: 'p2p-step-hi', d: roofRim }),
+    s('path', { class: 'p2p-toro-ink', d: stroke([[x - 2.02 * u, y - 7.3 * u], [x, y - 7.42 * u], [x + 2.04 * u, y - 7.3 * u]], u * 0.2, 0.1, 0.1, 0.3) + stroke([[x - 1.38 * u, y - 4.48 * u], [x + 1.42 * u, y - 4.5 * u]], u * 0.15, 0.1, 0.2, 0.3) + stroke([[x - 1.28 * u, y], [x + 1.28 * u, y + 0.04 * u]], u * 0.18, 0.1, 0.2, 0.3) }))
 }
 
 /** Stepping stones in perspective from (x0, y0) to (x1, y1): flat brushed ovals, larger as they come near. */

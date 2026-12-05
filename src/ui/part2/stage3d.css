@@ -50,12 +50,10 @@
   outline: 2px solid var(--vermilion);
   outline-offset: 2px;
 }
-/* the view floats in the paper like Part 1's scenes: no hard canvas edge */
+/* Full-bleed edge-to-edge stage canvas (no artificial inner-rectangle mask cutoffs) */
 .p2s3 .stage-canvas {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 84%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 84%, transparent);
-  mask-composite: intersect;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 /* k.label: DOM text riding a 3D point (transform/opacity written by the stage); a station restyles it freely */
 .p2s3-labels {

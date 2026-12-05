@@ -35,7 +35,7 @@ export function promptScene(ctx: SceneCtx) {
     s('rect', { class: 'card', width: SW, height: SH, rx: 8 }),
     s('g', { 'clip-path': `url(#${clipId})` }, world, overlay), frame)
   const fr = rng(4)
-  const side = (a: Pt, b: Pt, w: number) => path(brush([a, [(a[0] + b[0]) / 2 + (fr() - 0.5), (a[1] + b[1]) / 2 + (fr() - 0.5)], b], w, { a: 0.03, b: 0.08, min: 0.55 }), 'k2', { filter: lowQ ? null : 'url(#ink-rough)' })
+  const side = (a: Pt, b: Pt, w: number) => path(brush([a, [(a[0] + b[0]) / 2 + (fr() - 0.5), (a[1] + b[1]) / 2 + (fr() - 0.5)], b], w, { a: 0.03, b: 0.08, min: 0.55 }), 'k2')
   frame.append(side([-2, 0], [SW + 2, 0.3], 1.5), side([SW, -1], [SW - 0.3, SH + 1.5], 1.3), side([SW + 2, SH], [-1, SH - 0.3], 1.8), side([0, SH + 1], [0.3, -1.5], 1.3))
 
   // the world (moves with the camera)
@@ -118,6 +118,7 @@ export function promptScene(ctx: SceneCtx) {
   let walkT0 = 0
   let curX = 160
 
+  let freshTimer = 0
   function renderLine(fresh?: Part) {
     const kids: Node[] = []
     parts.forEach((p) => {
@@ -129,7 +130,10 @@ export function promptScene(ctx: SceneCtx) {
     line.classList.toggle('empty', !placed.size)
     const f = fresh && line.querySelector<HTMLElement>(`[data-id="${fresh}"]`)
     if (f && !ctx.reduced) ctx.anim(() => gsap.fromTo(f, { opacity: 0, y: 4, filter: 'blur(3px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', clearProps: 'filter' }))
-    if (f) setTimeout(() => f.classList.remove('fresh'), 1600)
+    if (f) {
+      clearTimeout(freshTimer)
+      freshTimer = window.setTimeout(() => f.classList.remove('fresh'), 1600)
+    }
     return f
   }
 
@@ -326,6 +330,7 @@ export function promptScene(ctx: SceneCtx) {
   }
 
   return () => {
+    clearTimeout(freshTimer)
     clip.dispose()
     unwatch()
   }

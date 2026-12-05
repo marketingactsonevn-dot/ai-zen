@@ -113,20 +113,20 @@ export function paintRoom(svg: SVGSVGElement, W: number, H: number, pl: Plan, { 
   for (let k = 0; k < bx.length; k++) if (Math.abs(bx[k] + (span * pw) / 2 - oc) < Math.abs(bx[k0] + (span * pw) / 2 - oc)) k0 = k
   const o0 = bx[k0]
   const o1 = bx[Math.min(bx.length - 1, k0 + span)]
-  const wall = s('g', { filter: 'url(#ink-rough)' })
+  const wall = s('g')
   const koshi = s('g', null)
   bx.forEach((x, k) => {
     if (x > o0 + 1 && x < o1 - 1) return
-    wall.append(line([[x, lintel], [x + 0.6, sill]], 1.8, 'k3', 0.3, { straight: true, a: 0.02, b: 0.06, min: 0.5 }))
+    wall.append(line([[x, lintel], [x + 0.4, sill]], 2.2, 'k2', 0.56, { straight: true, a: 0.02, b: 0.05, min: 0.65 }))
     if (k === bx.length - 1 || (x >= o0 - 1 && x < o1 - 1)) return
     const x2 = bx[k + 1]
-    koshi.append(s('rect', { x, y: sill, width: pw, height: hz - sill, class: 'k', 'fill-opacity': 0.03 }), s('rect', { x: x + 2, y: lintel + 2, width: pw - 4, height: sill - lintel - 4, class: 'washi' }))
+    koshi.append(s('rect', { x, y: sill, width: pw, height: hz - sill, class: 'k', 'fill-opacity': 0.09 }), s('rect', { x: x + 2, y: lintel + 2, width: pw - 4, height: sill - lintel - 4, class: 'washi' }))
     if (quiet) return
-    for (const f of [0.34, 0.67]) wall.append(line([[x + 3, lintel + (sill - lintel) * f], [x2 - 3, lintel + (sill - lintel) * f]], 0.8, 'k3', 0.1, { straight: true, a: 0.05, b: 0.05, wob: 0 }))
+    for (const f of [0.34, 0.67]) wall.append(line([[x + 3, lintel + (sill - lintel) * f], [x2 - 3, lintel + (sill - lintel) * f]], 1.0, 'k2', 0.24, { straight: true, a: 0.04, b: 0.04, wob: 0 }))
   })
-  wall.append(line([[-10, lintel], [W * 0.5, lintel + 0.6], [W + 10, lintel - 0.4]], 2.4, 'k3', 0.26, { a: 0.02, b: 0.02, wob: 0.05 }))
-  wall.append(line([[-10, sill], [o0 - 2, sill]], 1.2, 'k3', 0.18, { straight: true, a: 0.02, b: 0.02 }))
-  wall.append(line([[o1 + 2, sill], [W + 10, sill]], 1.2, 'k3', 0.18, { straight: true, a: 0.02, b: 0.02 }))
+  wall.append(line([[-10, lintel], [W * 0.5, lintel + 0.5], [W + 10, lintel - 0.3]], 3.2, 'k2', 0.55, { a: 0.02, b: 0.02, wob: 0.03 }))
+  wall.append(line([[-10, sill], [o0 - 2, sill]], 1.8, 'k2', 0.42, { straight: true, a: 0.02, b: 0.02 }))
+  wall.append(line([[o1 + 2, sill], [W + 10, sill]], 1.8, 'k2', 0.42, { straight: true, a: 0.02, b: 0.02 }))
 
   // ── the garden outside: a pale sky, the sun (a moon at night), far ridges, a pine reaching in ──
   const ow = o1 - o0
@@ -139,38 +139,38 @@ export function paintRoom(svg: SVGSVGElement, W: number, H: number, pl: Plan, { 
   const sy = Math.min(Math.max(lintel + oh * 0.34, clear + R * 1.25), hz - R * 0.35)
   out.append(s('path', { d: ell(o0 + ow * (clear ? 0.5 : 0.66), sy, R), class: 'sun', filter: 'url(#ink-wash)' }))
   const rg = s('g', { filter: 'url(#ink-wash)' })
-  for (const [b, h0, h1, op] of [[hz - oh * 0.05, 0.1, 0.26, 0.07], [hz + 2, 0.05, 0.14, 0.12]] as const)
+  for (const [b, h0, h1, op] of [[hz - oh * 0.05, 0.1, 0.26, 0.14], [hz + 2, 0.05, 0.14, 0.22]] as const)
     for (const { d } of peaks(r, o0 - ow * 0.2, o1 + ow * 0.2, b, oh * h0, oh * h1, ow * 0.2)) rg.append(s('path', { d, class: 'k', 'fill-opacity': op }))
   out.append(rg)
   const bw = Math.max(2.4, Math.min(7, ow * 0.022))
   const y0 = lintel + oh * 0.16
   const pn = pine(r, [[o1 + bw * 4, y0], [o1 - ow * 0.12, y0 + oh * 0.06], [o1 - ow * 0.26, y0 + oh * 0.03], [o1 - ow * 0.4, y0 + oh * 0.11]], bw, 3)
   out.append(
-    s('g', { filter: 'url(#ink-wash)' }, ...pn.pads.map((d) => s('path', { d, class: 'k', 'fill-opacity': 0.08 }))),
-    s('g', { filter: 'url(#ink-rough)' },
-      s('path', { d: pn.bough, class: 'k2', 'fill-opacity': 0.55 }),
-      ...pn.twigs.map((d) => s('path', { d, class: 'k2', 'fill-opacity': 0.5 })),
-      ...pn.needles.map((d) => s('path', { d, class: 'k2', 'fill-opacity': 0.32 }))))
+    s('g', { filter: 'url(#ink-wash)' }, ...pn.pads.map((d) => s('path', { d, class: 'k', 'fill-opacity': 0.16 }))),
+    s('g', null,
+      s('path', { d: pn.bough, class: 'k2', 'fill-opacity': 0.72 }),
+      ...pn.twigs.map((d) => s('path', { d, class: 'k2', 'fill-opacity': 0.65 })),
+      ...pn.needles.map((d) => s('path', { d, class: 'k2', 'fill-opacity': 0.46 }))))
   // the slid doors stand stacked beside the opening: two close frame lines
-  const jamb = s('g', { filter: 'url(#ink-rough)' })
+  const jamb = s('g')
   for (const [x, dx] of [[o0, -5], [o1, 5]] as const) {
-    jamb.append(line([[x, lintel], [x + 0.5, hz]], 2.6, 'k2', 0.38, { straight: true, a: 0.02, b: 0.04, min: 0.6 }))
-    jamb.append(line([[x + dx, lintel + 2], [x + dx + 0.4, sill]], 1.4, 'k3', 0.26, { straight: true, a: 0.04, b: 0.06, min: 0.5 }))
+    jamb.append(line([[x, lintel], [x + 0.4, hz]], 3.2, 'k', 0.62, { straight: true, a: 0.02, b: 0.04, min: 0.7 }))
+    jamb.append(line([[x + dx, lintel + 2], [x + dx + 0.3, sill]], 1.8, 'k2', 0.44, { straight: true, a: 0.04, b: 0.06, min: 0.6 }))
   }
 
   // ── the floor: one long threshold, plank seams opening up toward us, a pool of light from the garden ──
   const floor = s('g', null)
-  floor.append(s('rect', { x: 0, y: hz, width: W, height: H - hz, class: 'k', 'fill-opacity': 0.022 }))
+  floor.append(s('rect', { x: 0, y: hz, width: W, height: H - hz, class: 'k', 'fill-opacity': 0.045 }))
   const sh = (H - hz) * 0.5
   defs.append(s('linearGradient', { id: `${id}-l`, gradientUnits: 'userSpaceOnUse', x1: 0, y1: hz, x2: 0, y2: H }, s('stop', { offset: 0, class: 'bm0' }), s('stop', { offset: 1, class: 'bm1' })))
   floor.append(s('path', { d: poly([[o0 + 8, hz + 3], [o1 - 8, hz + 3], [o1 - sh + ow * 0.2, H], [o0 - sh - ow * 0.16, H]]), fill: `url(#${id}-l)`, filter: 'url(#ink-wash)' }))
-  const seams = s('g', { filter: 'url(#ink-rough)' })
+  const seams = s('g')
   for (let k = 1; k <= 5; k++) {
     const y = hz + (H - hz) * (k / 5.4) ** 1.45
-    seams.append(line([[-10, y], [W * (0.3 + r() * 0.4), y + (r() - 0.5) * 1.5], [W + 10, y]], 0.9 + k * 0.16, 'k3', 0.11, { a: 0.03, b: 0.03, min: 0.4, wob: 0.18 }))
+    seams.append(line([[-10, y], [W * (0.3 + r() * 0.4), y + (r() - 0.5) * 1.2], [W + 10, y]], 1.1 + k * 0.18, 'k2', 0.24, { a: 0.03, b: 0.03, min: 0.48, wob: 0.08 }))
   }
-  seams.append(line([[-10, hz], [W * 0.4, hz + 0.8], [W + 10, hz - 0.3]], 2.4, 'k2', 0.36, { a: 0.02, b: 0.02, wob: 0.06 }))
-  seams.append(line([[-10, hz + 5], [W + 10, hz + 5.5]], 1, 'k3', 0.2, { straight: true, a: 0.02, b: 0.02 }))
+  seams.append(line([[-10, hz], [W * 0.4, hz + 0.6], [W + 10, hz - 0.2]], 3.0, 'k', 0.56, { a: 0.02, b: 0.02, wob: 0.04 }))
+  seams.append(line([[-10, hz + 5], [W + 10, hz + 5.4]], 1.3, 'k2', 0.34, { straight: true, a: 0.02, b: 0.02 }))
   // one shared shadow under each row of desks
   const shade = s('g', { filter: 'url(#ink-wash)' })
   for (const far of [true, false]) {

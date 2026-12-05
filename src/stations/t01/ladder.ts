@@ -81,18 +81,27 @@ function envelope(w: number, rough: string | null, seal = 't1-ver', seed = 3) {
     P(blob(0, y0 + hh * 0.52, w * 0.085, w * 0.08, seed, 0.14, 14), seal, { filter: rough }))
 }
 
-/** A lipstick lying on its side: case with one highlight, a stone-coloured collar, a slanted vermilion bullet. */
+/** A sculpted lacquer lipstick lying on its side: beveled dark barrel, brass collar with turned grooves, faceted vermilion bullet & specular glint. */
 function lipstick(L: number, rough: string | null) {
   const f = (n: number) => n * L
   return g(null,
-    P(blob(f(0.5), f(0.13), f(0.52), f(0.07), 17, 0.1), 't1-wash', {}),
+    P(blob(f(0.5), f(0.145), f(0.54), f(0.075), 17, 0.1), 't1-wash', {}),
     g({ filter: rough },
-      P(sheet(0, -f(0.1), f(0.55), f(0.2), 8), 't1-case'),
-      P(stroke([[f(0.05), -f(0.055)], [f(0.3), -f(0.062)], [f(0.5), -f(0.058)]], f(0.028), { head: 0.2, tail: 0.9 }), 't1-hi'),
-      P(sheet(f(0.55), -f(0.088), f(0.1), f(0.176), 4), 't1-collar'),
-      P(stroke([[f(0.57), -f(0.08)], [f(0.575), f(0.08)]], f(0.012), { tail: 0.5 }), 't1-ink2'),
-      P(`M${f(0.65)} ${-f(0.07)}L${f(0.79)} ${-f(0.07)}C${f(0.9)} ${-f(0.066)} ${f(0.975)} ${-f(0.012)} ${f(1)} ${f(0.046)}L${f(0.975)} ${f(0.07)}L${f(0.65)} ${f(0.07)}Z`, 't1-ver'),
-      P(stroke([[f(0.8), -f(0.052)], [f(0.9), -f(0.036)], [f(0.965), f(0.018)]], f(0.022), { head: 0.25, tail: 0.8 }), 't1-hi', { opacity: 0.55 })))
+      // dark lacquer body + subtle lower bevel shadow & crisp upper lacquer highlight
+      P(sheet(0, -f(0.105), f(0.54), f(0.21), 8), 't1-case'),
+      P(`M${f(0.01)} ${f(0.05)}L${f(0.53)} ${f(0.05)}L${f(0.53)} ${f(0.105)}L${f(0.01)} ${f(0.105)}Z`, 't1-ink2', { opacity: 0.25 }),
+      P(stroke([[f(0.04), -f(0.062)], [f(0.28), -f(0.068)], [f(0.5), -f(0.062)]], f(0.026), { head: 0.2, tail: 0.9 }), 't1-hi', { opacity: 0.72 }),
+      // decorative fine gold-stone cap ring
+      P(stroke([[f(0.06), -f(0.098)], [f(0.062), f(0.098)]], f(0.016), { tail: 0.4 }), 't1-collar'),
+      // stepped metallic collar with turned rings
+      P(sheet(f(0.54), -f(0.09), f(0.115), f(0.18), 4), 't1-collar'),
+      P(stroke([[f(0.56), -f(0.084)], [f(0.564), f(0.084)]], f(0.011), { tail: 0.5 }), 't1-ink2'),
+      P(stroke([[f(0.62), -f(0.084)], [f(0.623), f(0.084)]], f(0.01), { tail: 0.5 }), 't1-ink2', { opacity: 0.5 }),
+      P(stroke([[f(0.55), -f(0.055)], [f(0.64), -f(0.055)]], f(0.018), { head: 0.2, tail: 0.6 }), 't1-hi', { opacity: 0.65 }),
+      // faceted slanted vermilion bullet + crisp bevel & gloss highlight
+      P(`M${f(0.655)} ${-f(0.072)}L${f(0.79)} ${-f(0.072)}C${f(0.905)} ${-f(0.068)} ${f(0.98)} ${-f(0.012)} ${f(1.01)} ${f(0.048)}L${f(0.98)} ${f(0.072)}L${f(0.655)} ${f(0.072)}Z`, 't1-ver'),
+      P(`M${f(0.81)} ${-f(0.068)}Q${f(0.93)} ${-f(0.032)} ${f(0.995)} ${f(0.048)}L${f(0.97)} ${f(0.064)}Q${f(0.88)} ${f(0.01)} ${f(0.81)} ${-f(0.068)}Z`, 't1-hi', { opacity: 0.28 }),
+      P(stroke([[f(0.78), -f(0.05)], [f(0.89), -f(0.034)], [f(0.96), f(0.02)]], f(0.02), { head: 0.25, tail: 0.8 }), 't1-hi', { opacity: 0.62 })))
 }
 
 /** A vermilion hanko seal with one or two short lines carved in; fitView() grows the whole seal (data-hk) so its text stays ≥ 14 px. */
@@ -137,12 +146,19 @@ function introArt(a: Art, host: Element): Machine & { open: gsap.core.Timeline }
   const slip = g({ 'clip-path': `url(#${clipId})` }, slipBody)
   const openFlap = P(`M${x0 + 1} ${y0}L${ex} ${y0 - hh * 0.46}L${x0 + w - 1} ${y0}Z`, 't1-paper2 t1-edge')
   const closedFlap = g(null,
+    // subtle cast shadow of the triangular flap resting on the envelope body
+    P(`M${x0 + 3} ${y0 + 3}L${ex} ${y0 + hh * 0.58}L${x0 + w - 3} ${y0 + 3}Z`, 't1-wash', { opacity: 0.55 }),
     P(`M${x0} ${y0}L${ex} ${y0 + hh * 0.54}L${x0 + w} ${y0}Z`, 't1-paper2'),
+    // delicate mizuhiki red-silk corner tie accentuating the Echizen washi envelope
+    P(stroke([[x0 + w * 0.72, y0 + 1], [x0 + w - 1, y0 + hh * 0.28]], lw * 1.15, { head: 0.15, tail: 0.15 }), 't1-ver', { opacity: 0.72 }),
+    P(stroke([[x0 + w * 0.77, y0 + 1], [x0 + w - 1, y0 + hh * 0.22]], lw * 0.75, { head: 0.15, tail: 0.15 }), 't1-ink3', { opacity: 0.55 }),
     g({ filter: rough },
       P(stroke([[x0 + 1, y0 + 1], [ex - w * 0.22, y0 + hh * 0.3], [ex, y0 + hh * 0.54]], lw, { head: 0.1, tail: 1.2 }), 't1-ink2'),
       P(stroke([[x0 + w - 1, y0 + 1], [ex + w * 0.22, y0 + hh * 0.3], [ex, y0 + hh * 0.54]], lw, { head: 0.1, tail: 1.2 }), 't1-ink2')),
-    P(blob(ex, y0 + hh * 0.54, w * 0.075, w * 0.07, 3, 0.16, 16), 't1-ver', { filter: rough }),
-    P(blob(ex - w * 0.012, y0 + hh * 0.54 - w * 0.01, w * 0.03, w * 0.022, 5, 0.2, 10), 't1-hi', { opacity: 0.35 }))
+    // embossed vermilion wax seal with inner ring & minimalist Zen ensō stamp
+    P(blob(ex, y0 + hh * 0.54, w * 0.082, w * 0.076, 3, 0.14, 16), 't1-ver', { filter: rough }),
+    s('circle', { cx: ex.toFixed(1), cy: (y0 + hh * 0.54).toFixed(1), r: (w * 0.056).toFixed(1), fill: 'none', stroke: 'var(--paper)', 'stroke-width': (lw * 0.65).toFixed(1), opacity: 0.52 }),
+    P(blob(ex - w * 0.015, y0 + hh * 0.54 - w * 0.015, w * 0.026, w * 0.018, 5, 0.2, 10), 't1-hi', { opacity: 0.42 }))
   const front = g(null,
     P(sheet(x0, y0, w, hh, 9), 't1-paper'),
     g({ filter: rough },
@@ -334,10 +350,11 @@ function layersMachine(a: Art, host: Element): Machine {
   const svg = layer(host)
   const COUNT = [4, 5, 4, 2]
   const FIRE = [[0, 1, 2, 3], [0, 2, 3], [1, 2], [0, 1]]
-  const gap = by(a, 34, 58, 26)
-  const lines = by(a, [-192, -96, 0, 96], [-138, -54, 30, 114], [-210, -110, -10, 90])
+  const gap = by(a, 34, 56, 26)
+  // Balanced horizontally around x = 0 so the 4 stone columns + right-hand output labels sit dead-center
+  const lines = by(a, [-162, -74, 14, 102], [-142, -58, 26, 110], [-180, -90, 0, 90])
   const pos = (l: number, i: number): Pt => {
-    const o = (i - (COUNT[l] - 1) / 2) * gap * (l === 3 ? 1.9 : 1)
+    const o = (i - (COUNT[l] - 1) / 2) * gap * (l === 3 ? 1.85 : 1)
     return wide ? [lines[l], o] : [o, lines[l]]
   }
   const srx = by(a, 17, 18, 15), sry = by(a, 11, 11, 9)
@@ -368,28 +385,28 @@ function layersMachine(a: Art, host: Element): Machine {
     }
   })
   const labels = (E.layers ?? []).map((t, l) => {
-    const [x, y] = wide ? [lines[l], by(a, -92, 0, -66)] : [-162, lines[l] - 26]
-    return T(x, y, t, 13.5, 't1-tx t1-tx3', { ...(wide ? mid : {}), opacity: 0 })
+    const [x, y] = wide ? [lines[l], by(a, -92, 0, -66)] : [0, lines[l] - 25]
+    return T(x, y, t, 13.5, 't1-tx t1-tx3', { ...mid, opacity: 0 })
   })
   const outs = (E.understood ?? []).map((t, i) => {
     const [x, y] = pos(3, i)
-    return wide ? T(x + srx + 14, y + 5, t, 14.5, 't1-tx t1-tx1', { opacity: 0 }) : T(x, y + sry + 26, t, 14.5, 't1-tx t1-tx1', { ...mid, opacity: 0 })
+    return wide ? T(x + srx + 18, y + 5, t, 14.5, 't1-tx t1-tx1', { opacity: 0 }) : T(x, y + sry + 28, t, 14.5, 't1-tx t1-tx1', { ...mid, opacity: 0 })
   })
   const tok = token(rough)
-  const entry: Pt = wide ? [lines[0] - 46, 0] : [0, lines[0] - 46]
+  const entry: Pt = wide ? [lines[0] - 42, 0] : [0, lines[0] - 42]
   svg.append(g(null, ...rakes), ...halos.flat(), ...stones, ...rings.flat(), ...lit.flat(), ...labels, ...outs, tok)
 
   const tl = gsap.timeline({ paused: true })
   fly(tl, tok, a, entry)
   tl.to(tok, { opacity: 0, scale: 0.5, transformOrigin: '50% 50%', duration: 0.45 })
   COUNT.forEach((_, l) => {
-    const at = l ? '>-0.55' : '<0.15'
-    tl.fromTo(rings[l], { opacity: 0.95, scale: 0.7 }, { opacity: 0, scale: 2.6, transformOrigin: '50% 50%', duration: 1.6, ease: 'power2.out', stagger: 0.05 }, at)
-      .to(lit[l], { opacity: l === 3 ? 0.88 : 0.5, duration: 0.6, stagger: 0.06, ease: 'power2.out' }, '<')
-      .to(halos[l], { opacity: 1, duration: 0.9, stagger: 0.06, ease: 'power2.out' }, '<')
-      .to(labels[l] ?? [], { opacity: 1, duration: 0.7 }, '<0.1')
+    const at = l ? '>-0.65' : '<0.15'
+    tl.fromTo(rings[l], { opacity: 0.95, scale: 0.7 }, { opacity: 0, scale: 2.6, transformOrigin: '50% 50%', duration: 1.4, ease: 'power2.out', stagger: 0.05 }, at)
+      .to(lit[l], { opacity: l === 3 ? 0.88 : 0.5, duration: 0.55, stagger: 0.06, ease: 'power2.out' }, '<')
+      .to(halos[l], { opacity: 1, duration: 0.85, stagger: 0.06, ease: 'power2.out' }, '<')
+      .to(labels[l] ?? [], { opacity: 1, duration: 0.65 }, '<0.08')
   })
-  tl.to(outs, { opacity: 1, duration: 1, stagger: 0.3, ease: 'power3.out' }, '-=0.6')
+  tl.to(outs, { opacity: 1, duration: 0.85, stagger: 0.2, ease: 'power3.out' }, '-=1.0')
   return { svg, tl }
 }
 
@@ -520,7 +537,7 @@ const BUILDERS = [rulesMachine, sortMachine, layersMachine, brushMachine]
 /** Scene 2: one customer email, four machines. Walk the raked path; the picture morphs between eras. */
 export function mountLadder(ctx: SceneCtx, c: LadderCopy) {
   const lowQ = ctx.quality === 'low'
-  const rough = lowQ ? null : 'url(#ink-rough)'
+  const rough = null
   const wash = lowQ ? null : 'url(#ink-wash)'
   const dry = lowQ ? null : 'url(#ink-dry)'
   const stageEl = h('div', { class: 't1-lad-stage sand' })

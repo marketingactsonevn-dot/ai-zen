@@ -53,35 +53,36 @@ function foreStrip(el: SVGElement, W: number, top: number, band: number, tall: b
 function geo(W: number, H: number): Geo {
   const wide = W / H > 1.15
   if (wide) {
-    const rx = W * 0.175, cx = W * 0.235, cy = H * 0.7
+    const rx = W * 0.09, cx = W * 0.13, cy = H * 0.84
+    // spread the three organizational pavilions evenly across the valley floor with subtle depth progression
     const stones: Stone[] = [
-      { x: W * 0.475, y: H * 0.885, w: clamp(W * 0.12, 130, 200), h: clamp(H * 0.19, 96, 150) },
-      { x: W * 0.665, y: H * 0.752, w: clamp(W * 0.092, 104, 150), h: clamp(H * 0.15, 78, 118) },
-      { x: W * 0.85, y: H * 0.668, w: clamp(W * 0.068, 80, 112), h: clamp(H * 0.085, 48, 70) },
+      { x: W * 0.23, y: H * 0.85, w: clamp(W * 0.2, 180, 255), h: clamp(H * 0.24, 128, 184) },
+      { x: W * 0.51, y: H * 0.81, w: clamp(W * 0.21, 186, 265), h: clamp(H * 0.24, 128, 184) },
+      { x: W * 0.79, y: H * 0.77, w: clamp(W * 0.18, 162, 232), h: clamp(H * 0.24, 128, 184) },
     ]
-    const tw = clamp(W * 0.27, 300, 400)
+    const tw = clamp(W * 0.3, 310, 430)
     return {
-      W, H, wide, hz: H * 0.6,
-      moon: [W * 0.085, H * 0.15, clamp(H * 0.055, 22, 42)],
-      well: { cx, cy, rx, ry: rx * 0.3, hc: H * 0.1 },
+      W, H, wide, hz: H * 0.57,
+      moon: [W * 0.09, H * 0.14, clamp(H * 0.052, 20, 38)],
+      well: { cx, cy, rx, ry: rx * 0.28, hc: H * 0.04 },
       stones,
-      text: stones.map((st) => ({ x: clamp(st.x - tw / 2, W * 0.2, W * 0.985 - tw), y: H * 0.05, w: tw })),
-      zones: [[W * 0.2, W * 0.57], [W * 0.5, W * 0.78], [W * 0.72, W * 1.02]],
+      text: stones.map((st) => ({ x: clamp(st.x - tw / 2, W * 0.14, W * 0.97 - tw), y: H * 0.05, w: tw })),
+      zones: [[W * 0.05, W * 0.42], [W * 0.34, W * 0.68], [W * 0.62, W * 1.02]],
     }
   }
-  const rx = W * 0.31, cx = W * 0.35, cy = H * 0.775
+  const rx = W * 0.16, cx = W * 0.18, cy = H * 0.86
   const stones: Stone[] = [
-    { x: W * 0.8, y: H * 0.94, w: W * 0.33, h: H * 0.17 },
-    { x: W * 0.6, y: H * 0.665, w: W * 0.22, h: H * 0.11 },
-    { x: W * 0.86, y: H * 0.585, w: W * 0.17, h: H * 0.065 },
+    { x: W * 0.24, y: H * 0.86, w: W * 0.36, h: H * 0.16 },
+    { x: W * 0.54, y: H * 0.74, w: W * 0.38, h: H * 0.16 },
+    { x: W * 0.78, y: H * 0.64, w: W * 0.34, h: H * 0.15 },
   ]
   return {
-    W, H, wide, hz: H * 0.53,
+    W, H, wide, hz: H * 0.52,
     moon: [W * 0.13, H * 0.34, W * 0.042],
-    well: { cx, cy, rx, ry: rx * 0.3, hc: H * 0.072 },
+    well: { cx, cy, rx, ry: rx * 0.28, hc: H * 0.035 },
     stones,
     text: stones.map(() => ({ x: W * 0.05, y: H * 0.025, w: W * 0.9 })),
-    zones: [[0, W * 0.42], [W * 0.3, W * 0.72], [W * 0.6, W]],
+    zones: [[0, W * 0.4], [W * 0.3, W * 0.7], [W * 0.6, W]],
   }
 }
 
@@ -127,7 +128,7 @@ export function refillScene(): SceneDef {
         const j = stones.findIndex((_, i) => !heard.has(i))
         if (j >= 0 && !dots.some((d) => d)) dots[j] = gd.dot(stones[j], { dir: [0, -1] })
       }
-      const count = gd.count(S.countTpl, n, () => (g ? [g.well.cx, g.well.cy + g.well.ry + g.well.hc * 0.52] : [0, 0]))
+      const count = gd.count(S.countTpl, n, () => (g ? [g.W * 0.5, g.H * (g.wide ? 0.93 : 0.94)] : [0, 0]))
       count.el.classList.add('t29r-count')
       // H7: the next stone not yet heard breathes
       const invite = () => {
@@ -212,7 +213,7 @@ export function refillScene(): SceneDef {
           const art = b.firstChild as SVGSVGElement
           art.setAttribute('viewBox', `${f1(-p.w / 2)} ${f1(-p.h)} ${f1(p.w)} ${f1(p.h)}`)
           art.replaceChildren(...stoneShape(KIND[k], p.w, p.h, 2990 + k * 7))
-          ;(b.querySelector('.t29r-carve') as HTMLElement).style.fontSize = `${f1(clamp(p.w * (k === 2 ? 0.16 : 0.105), 11, 18))}px`
+          ;(b.querySelector('.t29r-carve') as HTMLElement).style.fontSize = `${f1(clamp(p.w * 0.082, 12, 16.5))}px`
         })
         placeVoice()
         job?.cancel()
@@ -461,168 +462,94 @@ function fieldArt(g: Geo): SVGElement[] {
   ]
 }
 
-/** The well, near left, a little from above: its cast shadow thrown right by the moon on the left, the curb in courses of
- *  dressed blocks with moss at its foot, the top ring, the dark shaft with its far wall in courses, dry cracked mud far down
- *  (water with the moon in it once the rain has come); the near grass. */
+/** Foreground ground accents: building cast shadows, a quiet shallow stream pool that fills with moonlight when rain arrives,
+ *  and foreground meadow grasses (replacing the oversized redundant stone well so the three organizations take centre stage). */
 function wellArt(g: Geo): SVGElement[] {
-  const { W, H, well: { cx, cy, rx, ry, hc }, stones, wide } = g
-  const q = rng(3020)
-  const ri = rx * 0.8, riy = ry * 0.74
-  const arc = (a: number, b: number, ex: number, ey: number, dy = 0, nn = 40): Pt[] =>
-    Array.from({ length: nn + 1 }, (_, i) => {
-      const t = ((a + ((b - a) * i) / nn) * Math.PI) / 180
-      return [cx + Math.cos(t) * ex, cy + dy + Math.sin(t) * ey] as Pt
-    })
-  const foot = cy + hc
-  const ring = `M${arc(0, 360, rx, ry, 0, 64).map(P).join('L')}ZM${arc(360, 0, ri, riy, 0, 64).map(P).join('L')}Z`
-  const face = `M${arc(0, 180, rx, ry).map(P).join('L')}L${arc(180, 0, rx, ry, hc).map(P).join('L')}Z`
-  // courses of dressed blocks on the face, staggered joints
-  let joints = ''
-  const rows = 3
-  for (let row = 1; row < rows; row++) joints += `M${arc(3, 177, rx, ry, (hc * row) / rows).map(P).join('L')}`
-  for (let row = 0; row < rows; row++)
-    for (let a = 8 + row * 9; a < 174; a += 15 + q() * 6) {
-      const c = Math.cos((a * Math.PI) / 180), sn = Math.sin((a * Math.PI) / 180)
-      const y0 = cy + sn * ry + (hc * row) / rows
-      joints += `M${f1(cx + c * rx)} ${f1(y0 + 1.5)}v${f1(hc / rows - 3)}`
-    }
-  for (let a = 6; a < 360; a += 16 + q() * 6) {
-    const c = Math.cos((a * Math.PI) / 180), sn = Math.sin((a * Math.PI) / 180)
-    joints += `M${f1(cx + c * ri)} ${f1(cy + sn * riy)}L${f1(cx + c * rx)} ${f1(cy + sn * ry)}`
-  }
-  // dry brush along the courses: the stone's grain, heavier on the shaded right
-  let grain = ''
-  for (let i = 0; i < 40; i++) {
-    const a = 10 + q() * 160, row = Math.floor(q() * rows), len = 6 + q() * 10
-    const c = Math.cos((a * Math.PI) / 180), sn = Math.sin((a * Math.PI) / 180)
-    const x = cx + c * rx * 0.98, y = cy + sn * ry + (hc * (row + 0.3 + q() * 0.4)) / rows
-    grain += stroke([[x, y], [x + len * 0.5, y + 0.4], [x + len, y + (q() - 0.5)]], 0.8 + (a < 90 ? 0.8 : 0.2), 0.3, 0.4, 0.2)
-  }
-  // the shaft: its far wall in courses falling into the dark; the bottom far down
-  const id = 't29r-mouth'
-  let wall = ''
-  for (let k = 1; k < 7; k++) wall += `M${arc(196, 344, ri * (1 - k * 0.035), riy * (1 - k * 0.04), riy * k * 0.24).map(P).join('L')}`
-  const bx = cx - ri * 0.04, byy = cy + riy * 0.5, brx = ri * 0.66, bry = riy * 0.42
-  let mud = ''
-  for (let i = 0; i < 9; i++) {
-    const a = q() * Math.PI * 2, d = q() * 0.7
-    const x = bx + Math.cos(a) * brx * d, y = byy + Math.sin(a) * bry * d
-    mud += stroke([[x, y], [x + (q() - 0.5) * brx * 0.5, y + (q() - 0.5) * bry * 0.4], [x + (q() - 0.5) * brx * 0.7, y + (q() - 0.5) * bry * 0.6]], 0.8, 0.2, 0.3, 0.2)
-  }
-  // the reflection: water down the shaft, the moon on it broken and trembling (it shows when the rain has come)
-  const mx = bx - brx * 0.22
-  const reflect = s('g', { class: 't29r-w t29r-w2 t29r-reflect', style: `transform-origin:${f1(mx)}px ${f1(byy)}px` },
-    s('ellipse', { class: 't29r-water', cx: f1(bx), cy: f1(byy), rx: f1(brx), ry: f1(bry) }),
-    s('ellipse', { class: 't29r-moon-halo', cx: f1(mx), cy: f1(byy), rx: f1(brx * 0.42), ry: f1(bry * 0.9), fill: 'url(#t29-glint)' }),
-    s('path', { class: 't29r-moon-in', d: stroke([[mx - brx * 0.13, byy - bry * 0.22], [mx + brx * 0.1, byy - bry * 0.28]], bry * 0.42, 0.3, 0.3, 0.3) + stroke([[mx - brx * 0.16, byy + bry * 0.18], [mx + brx * 0.08, byy + bry * 0.14]], bry * 0.3, 0.3, 0.3, 0.3) + stroke([[mx - brx * 0.04, byy + bry * 0.52], [mx + brx * 0.12, byy + bry * 0.5]], bry * 0.18, 0.3, 0.3, 0.3) }),
-    s('path', { class: 't29r-ripple', d: stroke(arc(200, 330, brx * 0.82, bry * 0.7, byy - cy, 14), Math.max(0.8, bry * 0.06), 0.3, 0.3, 0.2) }))
-  // cracks in the curb that open in the heat (one faint from the start)
-  const crack = stroke([[cx + rx * 0.36, cy + ry * 0.92], [cx + rx * 0.33, cy + ry + hc * 0.3], [cx + rx * 0.38, cy + ry + hc * 0.6], [cx + rx * 0.34, cy + ry + hc * 0.95]], 2.2, 0.1, 0.4, 0.3) +
-    stroke([[cx + rx * 0.33, cy + ry + hc * 0.3], [cx + rx * 0.24, cy + ry + hc * 0.42]], 1.4, 0.1, 0.4, 0.3) +
-    stroke([[cx - rx * 0.55, cy + ry * 0.8], [cx - rx * 0.52, cy + ry * 0.8 + hc * 0.35], [cx - rx * 0.58, cy + ry * 0.8 + hc * 0.7]], 1.8, 0.1, 0.4, 0.3)
-  // moss: clumps at the curb's foot and over the back of the top ring (the side the damp keeps)
-  let moss = ''
-  // clumps where the damp keeps: three patches on the back of the ring, a few at the foot on the shaded side
-  for (const [a0, n] of [[205, 5], [248, 4], [300, 3]] as const)
-    for (let i = 0; i < n; i++) {
-      const a = (a0 + (q() - 0.5) * 22) * (Math.PI / 180), d = 0.5 + (q() - 0.5) * 0.25
-      moss += blob(cx + Math.cos(a) * (ri + (rx - ri) * d * 2) * 1, cy + Math.sin(a) * (riy + (ry - riy) * d * 2), rx * (0.012 + q() * 0.025), ry * (0.03 + q() * 0.04), 3060 + a0 + i, 0.35, 8)
-    }
-  for (const [a0, n] of [[40, 5], [110, 4], [160, 3]] as const)
-    for (let i = 0; i < n; i++) {
-      const a = (a0 + (q() - 0.5) * 18) * (Math.PI / 180)
-      moss += blob(cx + Math.cos(a) * rx * 1.0, foot + Math.sin(a) * ry - hc * (0.02 + q() * 0.08), rx * (0.012 + q() * 0.03), hc * (0.04 + q() * 0.07), 3080 + a0 + i, 0.35, 8)
-    }
-  // the stones' cast shadows on the field (the moon on the left throws them right) and their contact
-  const shadows = stones.map((st) => blob(st.x + st.w * 0.42, st.y - st.h * 0.02, st.w * 0.62, Math.max(4, st.h * 0.11), 3100 + Math.round(st.x), 0.15, 14)).join('')
-  const contact = stones.map((st) => blob(st.x + st.w * 0.04, st.y, st.w * 0.52, Math.max(3, st.h * 0.06), 3110 + Math.round(st.x), 0.1, 12)).join('')
+  const { W, H, stones, wide } = g
+  const shadows = stones.map((st) => blob(st.x + st.w * 0.18, st.y + st.h * 0.01, st.w * 0.54, Math.max(5, st.h * 0.085), 3100 + Math.round(st.x), 0.12, 16)).join('')
+  const contact = stones.map((st) => blob(st.x, st.y + 1, st.w * 0.48, Math.max(3, st.h * 0.045), 3110 + Math.round(st.x), 0.08, 14)).join('')
+  // subtle shallow rain-fed garden stream across the far-right foreground that catches the moon once IDC's rain rolls in
+  const sx = W * (wide ? 0.78 : 0.72), sy = H * (wide ? 0.87 : 0.86), srx = W * (wide ? 0.16 : 0.24), sry = H * 0.032
+  const reflect = s('g', { class: 't29r-w t29r-w2 t29r-reflect', style: `transform-origin:${f1(sx)}px ${f1(sy)}px` },
+    s('ellipse', { class: 't29r-water', cx: f1(sx), cy: f1(sy), rx: f1(srx), ry: f1(sry), opacity: 0.78 }),
+    s('ellipse', { class: 't29r-moon-halo', cx: f1(sx), cy: f1(sy), rx: f1(srx * 0.55), ry: f1(sry * 0.9), fill: 'url(#t29-glint)' }),
+    s('path', { class: 't29r-ripple', d: stroke([[sx - srx * 0.42, sy - sry * 0.15], [sx + srx * 0.36, sy - sry * 0.15]], 1.4, 0.3, 0.3, 0.2) + stroke([[sx - srx * 0.28, sy + sry * 0.28], [sx + srx * 0.45, sy + sry * 0.26]], 1.1, 0.3, 0.3, 0.2) }))
   return [
-    // the well's shadow: thrown right along the ground, and its contact
-    s('path', { class: 't29r-shadow', d: blob(cx + rx * 0.42, foot + ry * 0.35, rx * 1.12, ry * 0.75, 3024, 0.08, 24) }),
-    s('path', { class: 't29r-contact', d: blob(cx + rx * 0.06, foot + ry * 0.05, rx * 1.03, ry * 1.04, 3025, 0.05, 28) }),
     s('path', { class: 't29r-shadow', d: shadows }),
     s('path', { class: 't29r-contact', d: contact }),
-    s('path', { class: 't29r-curb-face', d: face }),
-    s('path', { class: 't29r-curb-shade', d: face, fill: 'url(#t29-cyl)' }),
-    s('path', { class: 't29r-grain', d: grain }),
-    s('path', { class: 't29r-curb-top', d: ring, 'fill-rule': 'evenodd' }),
-    s('defs', null, s('clipPath', { id }, s('ellipse', { cx: f1(cx), cy: f1(cy), rx: f1(ri), ry: f1(riy) }))),
-    s('g', { 'clip-path': `url(#${id})` },
-      s('rect', { class: 't29r-shaft', x: f1(cx - ri), y: f1(cy - riy), width: f1(ri * 2), height: f1(riy * 2), fill: 'url(#t29-shaft)' }),
-      s('path', { class: 't29r-shaft-course', d: wall }),
-      s('path', { class: 't29r-mud', d: blob(bx, byy, brx, bry, 3026, 0.1, 18) }),
-      s('path', { class: 't29r-mud-crack', d: mud }),
-      reflect),
-    s('path', { class: 't29r-joint', d: joints }),
-    s('path', { class: 't29r-moss', d: moss }),
-    s('path', { class: 't29r-ink', d: stroke(arc(4, 176, rx, ry, hc), Math.max(2, H * 0.004), 0.1, 0.1, 0.3) + stroke(arc(186, 354, ri, riy), Math.max(1.4, H * 0.003), 0.2, 0.2, 0.3) + stroke(arc(-4, 40, rx, ry), Math.max(1.6, H * 0.003), 0.2, 0.2, 0.3), filter: 'url(#ink-rough)' }),
-    s('path', { class: 't29r-rim', d: stroke(arc(150, 260, rx * 0.995, ry * 0.97), Math.max(1.4, H * 0.003), 0.2, 0.2, 0.2) + stroke(arc(300, 380, ri * 1.01, riy * 1.05), Math.max(1.2, H * 0.0025), 0.3, 0.3, 0.2) }),
-    s('path', { class: 't29r-crack t29r-rimcrack', d: crack }),
-    grass(cx - rx * 1.02, foot + ry * 0.3, rx * 0.26, 3021),
-    grass(cx + rx * 0.98, foot + ry * 0.4, rx * 0.2, 3022),
-    grass(W * (wide ? 0.97 : 0.04), H * 1.01, H * 0.07, 3023),
-    grass(W * (wide ? 0.6 : 0.5), H * 0.995, H * 0.045, 3027),
-    grass(W * (wide ? 0.03 : 0.96), H * 1.0, H * 0.06, 3028),
-    grass(stones[0].x - stones[0].w * 0.52, stones[0].y + 2, stones[0].w * 0.22, 3029),
-    grass(stones[1].x + stones[1].w * 0.32, stones[1].y + 1, stones[1].w * 0.18, 3031),
+    reflect,
+    grass(W * (wide ? 0.04 : 0.05), H * 1.0, H * 0.075, 3021),
+    grass(W * (wide ? 0.96 : 0.95), H * 1.0, H * 0.075, 3023),
+    grass(stones[0].x - stones[0].w * 0.52, stones[0].y + 2, stones[0].w * 0.16, 3029),
+    grass(stones[1].x + stones[1].w * 0.5, stones[1].y + 2, stones[1].w * 0.15, 3031),
+    grass(stones[2].x + stones[2].w * 0.48, stones[2].y + 2, stones[2].w * 0.16, 3022),
   ]
 }
 
-/** One of the three speakers' stones, foot at (0, 0), w × h, lit from the moon on the upper left: a cracked angular slab,
- *  a mason's dressed block with chisel marks, a rain-worn pebble with a cap of moss. */
+/** Three bespoke ink-wash architectural buildings tailored to each organization's real-world role:
+ *  - 'slab'   → J.P. Morgan: dignified colonnade financial pavilion on a stepped stone plinth
+ *  - 'block'  → SK hynix: cleanroom semiconductor fab hall with saw-tooth roof, vent stack & crane
+ *  - 'pebble' → IDC: tiered market-research archive hall & moonlit observatory dome */
 function stoneShape(kind: (typeof KIND)[number], w: number, h: number, seed: number): SVGElement[] {
-  const q = rng(seed)
   const poly = (pts: Pt[]) => `M${pts.map(([x, y]) => `${f1(x * w)} ${f1(y * h)}`).join('L')}Z`
-  const ink = (pts: Pt[], wd: number) => stroke(pts.map(([x, y]) => [x * w, y * h] as Pt), wd, 0.15, 0.2, 0.3)
+  const ink = (pts: Pt[], wd: number) => stroke(pts.map(([x, y]) => [x * w, y * h] as Pt), wd, 0.12, 0.16, 0.3)
   if (kind === 'slab') {
-    const out: Pt[] = [[-0.5, 0], [-0.47, -0.5], [-0.33, -0.9], [-0.02, -1], [0.3, -0.84], [0.47, -0.42], [0.5, 0]]
-    const lit: Pt[] = [[-0.47, -0.5], [-0.33, -0.9], [-0.02, -1], [0.3, -0.84], [0.08, -0.62], [-0.2, -0.56]]
-    const shade: Pt[] = [[0.08, -0.62], [0.3, -0.84], [0.47, -0.42], [0.5, 0], [0.12, 0]]
+    // J.P. Morgan — classical financial hall with stepped plinth, four pillars & stately curved pavilion roof
+    const plinth: Pt[] = [[-0.48, 0], [-0.46, -0.22], [0.46, -0.22], [0.48, 0]]
+    const hall: Pt[] = [[-0.4, -0.22], [-0.4, -0.68], [0.4, -0.68], [0.4, -0.22]]
+    const shade: Pt[] = [[0.14, -0.22], [0.14, -0.68], [0.4, -0.68], [0.4, -0.22]]
+    const roof: Pt[] = [[-0.5, -0.66], [-0.32, -0.95], [0.32, -0.95], [0.5, -0.66]]
+    const roofShade: Pt[] = [[0.06, -0.95], [0.32, -0.95], [0.5, -0.66], [0.18, -0.66]]
+    const cols = [-0.31, -0.11, 0.11, 0.31].map((cx) => poly([[cx - 0.032, -0.22], [cx - 0.028, -0.66], [cx + 0.028, -0.66], [cx + 0.032, -0.22]])).join('')
+    const wins = [-0.21, 0, 0.21].map((cx) => poly([[cx - 0.045, -0.34], [cx - 0.045, -0.56], [cx + 0.045, -0.56], [cx + 0.045, -0.34]])).join('')
     return [
-      s('path', { class: 't29r-st-body', d: poly(out), filter: 'url(#ink-rough)' }),
-      s('path', { class: 't29r-st-lit', d: poly(lit) }),
+      s('path', { class: 't29r-st-body', d: poly(hall), filter: 'url(#ink-rough)' }),
       s('path', { class: 't29r-st-shade', d: poly(shade) }),
-      s('path', { class: 't29r-st-crack t29r-w t29r-w0', d: ink([[-0.12, -0.98], [-0.06, -0.7], [-0.15, -0.45], [-0.08, -0.15]], Math.max(1.4, w * 0.012)) + ink([[-0.06, -0.7], [0.12, -0.62]], Math.max(1, w * 0.008)) }),
-      s('path', { class: 't29r-st-crack', d: ink([[0.2, -0.86], [0.24, -0.6], [0.33, -0.5]], Math.max(1, w * 0.008)) }),
-      s('path', { class: 't29r-st-ink', d: ink([[-0.02, -1], [0.3, -0.84], [0.47, -0.42], [0.5, 0]], Math.max(1.8, w * 0.018)) + ink([[-0.5, 0], [0.5, 0]], Math.max(1.4, w * 0.012)) }),
-      s('path', { class: 't29r-st-rim', d: ink([[-0.46, -0.48], [-0.33, -0.88], [-0.04, -0.98]], Math.max(1.4, w * 0.014)) }),
+      s('path', { class: 't29r-bldg-win', d: wins }),
+      s('path', { class: 't29r-st-lit', d: cols }),
+      s('path', { class: 't29r-bldg-roof', d: poly(roof), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't29r-st-shade', d: poly(roofShade) }),
+      s('path', { class: 't29r-st-front', d: poly(plinth), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't29r-st-ink', d: ink([[-0.5, -0.66], [0.5, -0.66]], 1.8) + ink([[-0.48, 0], [0.48, 0]], 1.8) }),
+      s('path', { class: 't29r-st-rim', d: ink([[-0.49, -0.67], [-0.32, -0.95], [0.31, -0.95]], 1.5) }),
     ]
   }
   if (kind === 'block') {
-    // a dressed block seen a little from above: top, front, right side; not a box: the faces lean, a corner is knocked off
-    const top: Pt[] = [[-0.45, -0.7], [-0.31, -0.97], [0.36, -1], [0.47, -0.93], [0.31, -0.69]]
-    const front: Pt[] = [[-0.47, 0], [-0.45, -0.7], [0.31, -0.69], [0.33, -0.04], [0.28, 0]]
-    const side: Pt[] = [[0.28, 0], [0.33, -0.04], [0.31, -0.69], [0.47, -0.93], [0.5, -0.26], [0.42, -0.12]]
-    const chip: Pt[] = [[0.36, -1], [0.47, -0.93], [0.41, -0.86], [0.33, -0.9]]
-    let chisel = ''
-    for (let i = 0; i < 30; i++) {
-      const x = -0.42 + q() * 0.68, y = -0.64 + q() * 0.58
-      chisel += ink([[x, y], [x + 0.04, y + 0.07]], Math.max(0.8, w * 0.006))
-    }
-    for (let i = 0; i < 10; i++) {
-      const x = -0.3 + q() * 0.62, y = -0.93 + q() * 0.18
-      chisel += ink([[x, y], [x + 0.06, y + 0.01]], Math.max(0.7, w * 0.005))
-    }
+    // SK hynix — modern semiconductor fab workshop with saw-tooth roofline, cleanroom window bays & slim vent stack
+    const plinth: Pt[] = [[-0.48, 0], [-0.47, -0.22], [0.47, -0.22], [0.48, 0]]
+    const stack: Pt[] = [[-0.41, -0.64], [-0.4, -0.98], [-0.32, -0.98], [-0.31, -0.64]]
+    const body: Pt[] = [[-0.46, -0.22], [-0.46, -0.68], [-0.3, -0.84], [-0.26, -0.68], [-0.08, -0.84], [-0.04, -0.68], [0.14, -0.84], [0.18, -0.68], [0.36, -0.84], [0.46, -0.68], [0.46, -0.22]]
+    const shade: Pt[] = [[0.2, -0.22], [0.2, -0.7], [0.36, -0.84], [0.46, -0.68], [0.46, -0.22]]
+    const wins = [-0.34, -0.17, 0, 0.17, 0.34].map((cx) => poly([[cx - 0.055, -0.36], [cx - 0.055, -0.54], [cx + 0.055, -0.54], [cx + 0.055, -0.36]])).join('')
+    const roofBand = ink([[-0.46, -0.68], [-0.3, -0.84], [-0.26, -0.68], [-0.08, -0.84], [-0.04, -0.68], [0.14, -0.84], [0.18, -0.68], [0.36, -0.84], [0.46, -0.68]], 2.2)
     return [
-      s('path', { class: 't29r-st-body', d: poly([[-0.47, 0], [-0.45, -0.7], [-0.31, -0.97], [0.36, -1], [0.47, -0.93], [0.5, -0.26], [0.42, -0.12], [0.28, 0]]), filter: 'url(#ink-rough)' }),
-      s('path', { class: 't29r-st-top', d: poly(top) }),
-      s('path', { class: 't29r-st-front', d: poly(front) }),
-      s('path', { class: 't29r-st-shade', d: poly(side) }),
-      s('path', { class: 't29r-st-shade', d: poly(chip) }),
-      s('path', { class: 't29r-st-moss', d: blob(-w * 0.32, -h * 0.74, w * 0.1, h * 0.035, seed + 5, 0.4, 10) + blob(-w * 0.06, -h * 0.71, w * 0.06, h * 0.025, seed + 6, 0.4, 8) }),
-      s('path', { class: 't29r-st-chisel', d: chisel }),
-      s('path', { class: 't29r-st-ink', d: ink([[0.31, -0.69], [0.33, -0.04], [0.28, 0]], Math.max(1.4, w * 0.012)) + ink([[0.41, -0.86], [0.5, -0.26], [0.42, -0.12], [0.28, 0]], Math.max(1.6, w * 0.016)) + ink([[-0.47, 0], [0.28, 0]], Math.max(1.4, w * 0.012)) }),
-      s('path', { class: 't29r-st-rim', d: ink([[-0.45, -0.68], [-0.31, -0.96], [0.34, -0.99]], Math.max(1.2, w * 0.012)) }),
+      s('path', { class: 't29r-bldg-roof', d: poly(stack) }),
+      s('path', { class: 't29r-st-body', d: poly(body), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't29r-st-shade', d: poly(shade) }),
+      s('path', { class: 't29r-bldg-win', d: wins }),
+      s('path', { class: 't29r-st-front', d: poly(plinth), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't29r-st-ink', d: roofBand + ink([[-0.48, 0], [0.48, 0]], 1.8) }),
+      s('path', { class: 't29r-st-rim', d: ink([[-0.45, -0.69], [-0.3, -0.84]], 1.4) + ink([[-0.25, -0.69], [-0.08, -0.84]], 1.4) + ink([[-0.03, -0.69], [0.14, -0.84]], 1.4) }),
     ]
   }
-  // the pebble: wide, low, round; moss on its crown
-  const d = blob(0, -h * 0.5, w * 0.5, h * 0.5, seed, 0.06, 22)
+  // IDC — market-research archive hall & moonlit observatory dome watching the horizon
+  const plinth: Pt[] = [[-0.46, 0], [-0.45, -0.22], [0.45, -0.22], [0.46, 0]]
+  const lower: Pt[] = [[-0.41, -0.22], [-0.4, -0.56], [0.4, -0.56], [0.41, -0.22]]
+  const eave: Pt[] = [[-0.47, -0.54], [-0.36, -0.64], [0.36, -0.64], [0.47, -0.54]]
+  const tower: Pt[] = [[-0.24, -0.64], [-0.22, -0.82], [0.22, -0.82], [0.24, -0.64]]
+  const dome = `M${f1(-0.22 * w)} ${f1(-0.81 * h)}A${f1(0.22 * w)} ${f1(0.16 * h)} 0 0 1 ${f1(0.22 * w)} ${f1(-0.81 * h)}Z`
+  const wins = [-0.24, 0, 0.24].map((cx) => poly([[cx - 0.05, -0.32], [cx - 0.05, -0.47], [cx + 0.05, -0.47], [cx + 0.05, -0.32]])).join('') +
+    poly([[-0.07, -0.68], [-0.07, -0.78], [0.07, -0.78], [0.07, -0.68]])
   return [
-    s('path', { class: 't29r-st-body', d, filter: 'url(#ink-rough)' }),
-    s('path', { class: 't29r-st-lit', d: blob(-w * 0.1, -h * 0.66, w * 0.34, h * 0.28, seed + 1, 0.1, 16) }),
-    s('path', { class: 't29r-st-shade', d: blob(w * 0.2, -h * 0.32, w * 0.3, h * 0.32, seed + 2, 0.1, 16) }),
-    s('path', { class: 't29r-st-moss', d: blob(-w * 0.04, -h * 0.9, w * 0.3, h * 0.12, seed + 3, 0.3, 14) + blob(w * 0.26, -h * 0.78, w * 0.1, h * 0.07, seed + 4, 0.3, 10) }),
-    s('path', { class: 't29r-st-ink', d: stroke(curve([w * 0.12, -h * 0.98], [w * 0.55, -h * 0.85], [w * 0.46, -h * 0.05], 10), Math.max(1.4, w * 0.02), 0.2, 0.2, 0.3) }),
-    s('path', { class: 't29r-st-rim', d: stroke(curve([-w * 0.47, -h * 0.4], [-w * 0.42, -h * 0.96], [0, -h * 0.99], 10), Math.max(1.2, w * 0.016), 0.3, 0.3, 0.2) }),
+    s('path', { class: 't29r-st-body', d: poly(lower), filter: 'url(#ink-rough)' }),
+    s('path', { class: 't29r-st-shade', d: poly([[0.12, -0.22], [0.12, -0.56], [0.4, -0.56], [0.41, -0.22]]) }),
+    s('path', { class: 't29r-bldg-roof', d: poly(eave), filter: 'url(#ink-rough)' }),
+    s('path', { class: 't29r-st-body', d: poly(tower) }),
+    s('path', { class: 't29r-bldg-roof', d: dome }),
+    s('path', { class: 't29r-bldg-win', d: wins }),
+    s('path', { class: 't29r-st-front', d: poly(plinth), filter: 'url(#ink-rough)' }),
+    s('path', { class: 't29r-st-ink', d: ink([[0, -0.97], [0, -1.04]], 1.6) + ink([[-0.46, 0], [0.46, 0]], 1.8) }),
+    s('path', { class: 't29r-st-rim', d: stroke(curve([-0.2 * w, -0.82 * h], [-0.08 * w, -0.97 * h], [0.08 * w, -0.95 * h], 10), 1.4, 0.2, 0.2, 0.2) }),
+    s('circle', { class: 't29r-bldg-finial', cx: 0, cy: f1(-1.04 * h), r: f1(Math.max(2, w * 0.015)), 'data-seed': seed }),
   ]
 }

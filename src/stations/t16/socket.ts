@@ -151,7 +151,7 @@ export function socketScene(ctx: SceneCtx) {
 
     pool = s('ellipse', { class: 't16-halo', cx: f1(lx - 10 * k), cy: f1(ly + 4), rx: f1(150 * k), ry: f1(26 * k), fill: `url(#${gid}-g)`, opacity: 0 })
     halo = s('circle', { class: 't16-halo', cx: f1(lx), cy: f1(ly - 140 * k), r: f1(170 * k), fill: `url(#${gid}-g)`, opacity: 0, 'data-r': f1(170 * k) })
-    cordsG = s('g', { class: 't16-cords', filter: ctx.quality === 'low' ? null : 'url(#ink-rough)' })
+    cordsG = s('g', { class: 't16-cords' })
     svg.append(pool, halo, cordsG)
 
     const ps = placed(port[0], port[1], 1)
@@ -222,7 +222,7 @@ export function socketScene(ctx: SceneCtx) {
     })
 
     // plugs and their cords
-    const heads = s('g', { class: 't16-heads', filter: 'url(#ink-rough)' })
+    const heads = s('g', { class: 't16-heads' })
     svg.append(heads)
     const portBox: Box = { x: port[0] - portW * 0.6, y: port[1] - portW * 0.3, w: portW * 1.2, h: portW * 0.6 }
     plugs = P.map((q, i) => {

@@ -246,10 +246,9 @@
     },
     "repo": {
       "label": "Phân biệt kho mã gốc và giả mạo",
-      "art": "Một đảo sỏi cào tròn giữa nước đen dưới trăng, hai ngôi nhà gỗ mái cong nhìn từ trước giống hệt nhau — mỗi nhà là một repo (kho mã) trên GitHub. Quanh mỗi nhà có những vật kể chuyện: cuộn giấy giới thiệu, đèn mái, lối mòn, hòm thư, bảng tin, biển cổng. Đi vòng ra sau để so hai nhà, rồi thắp đèn cổng nhà bạn tin.",
+      "art": "Hai ngôi nhà gỗ đứng cạnh nhau. Chọn một tín hiệu để xem thông tin dưới cả hai mái nhà rồi chọn kho mã bạn tin.",
       "prompt": "Hai kho mã có tên gần giống nhau. So sánh người đăng, lịch sử hoạt động và giấy phép trước khi chọn nơi tải.",
       "aria": "So sánh sáu tín hiệu ở hai kho mã GitHub giả lập, rồi chọn kho có nguồn gốc đáng tin hơn",
-      "hint": "Kéo hoặc dùng phím mũi tên khi khung được chọn để đổi góc nhìn; cuộn bánh xe hoặc chụm hai ngón để đổi khoảng cách. Chạm một vật để đọc cùng một tín hiệu ở hai kho mã. Sau khi so sánh, chọn đèn cổng của kho bạn tin hơn.",
       "signalAria": "So sánh thông tin {label} của hai kho mã",
       "signals": [
         {
@@ -327,16 +326,9 @@
         "source": "t31-gh-license"
       },
       "takeaway": "t31-ask-ai-repo",
-      "prompts": [
-        "Kéo để đổi góc nhìn, hoặc chọn “Xem mặt sau”, rồi so sánh thông tin ở cả hai kho mã.",
-        "Chạm từng cuộn giấy, đèn hoặc hòm thư để đọc cùng một tín hiệu ở hai kho mã.",
-        "Sau khi đối chiếu, chọn đèn cổng của kho mã mà bạn tin hơn."
-      ],
-      "readFirst": "Hãy xem ít nhất hai tín hiệu trước khi chọn. Chạm cuộn giấy, đèn hoặc hòm thư để so sánh hai kho mã.",
+      "readFirst": "Hãy xem ít nhất hai tín hiệu trước khi chọn kho mã.",
       "count": "Đã so sánh {n}/{total} tín hiệu",
-      "orbit": "Kéo để đổi góc nhìn",
-      "backView": "Xem mặt sau",
-      "frontView": "Về mặt trước"
+      "pickPrompt": "Chọn kho mã mà bạn tin sau khi đối chiếu."
     },
     "clean": {
       "label": "Ba bước kiểm tra trước khi tải",

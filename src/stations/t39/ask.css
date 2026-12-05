@@ -16,7 +16,7 @@
   height: calc(100% + var(--top) + 24px);
   overflow: hidden;
   overflow: clip;
-  background: var(--t39a-bankc);
+  background: var(--t39a-water);
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }
@@ -60,7 +60,14 @@
   pointer-events: none;
 }
 .t39a-shades,
-.t39a-koi,
+.t39a-koi {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
 .t39a-top,
 .t39a-pads {
   position: absolute;
@@ -69,10 +76,6 @@
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-}
-.t39a-shades,
-.t39a-koi {
-  pointer-events: none;
 }
 
 /* the bottom, a hand's depth down: blurred and dimmed by the water over it */
@@ -409,8 +412,8 @@
 .t39a-face {
   position: relative;
   display: grid;
-  gap: 4px;
-  max-width: 78%;
+  gap: 5px;
+  max-width: 82%;
   margin-bottom: var(--wall, 0px);
   justify-items: center;
   text-align: center;
@@ -421,14 +424,19 @@
 .t39a-stone.up .t39a-face {
   opacity: 1;
 }
+.t39a-stone.now .t39a-face {
+  transition-delay: 0s;
+}
 /* letters cut into the stone: dark in the cut, a lit lower lip */
 .t39a-q {
-  font: 500 18px/1.25 var(--serif);
+  font: 500 17px/1.26 var(--serif);
+  text-wrap: balance;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45), 0 -1px 0 rgba(0, 0, 0, 0.16);
 }
 .t39a-ans {
   display: none;
-  font: 600 15px/1.22 var(--serif);
+  font: 600 14.5px/1.24 var(--serif);
+  text-wrap: balance;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4), 0 -1px 0 rgba(0, 0, 0, 0.18);
 }
 /* answered: the question steps back, the answer is cut beneath it */
@@ -625,19 +633,20 @@
 .t39a-pad:has(.long) > .p2g-dot.ride {
   top: 7%;
 }
-/* words cut faintly into the leaf: ink by day, paper-pale by night; no glow, no ring */
+/* words cut into the lotus leaf: balanced wrapping comfortably inside the larger leaf */
 .t39a-pad-label {
   position: relative;
-  padding: 0 14%;
-  font: 500 15px/1.2 var(--serif);
-  color: var(--ink);
+  padding: 0 13%;
+  font: 600 14px/1.24 var(--serif);
+  color: #141c34;
   text-align: center;
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--moss-c) 70%, transparent);
+  text-wrap: balance;
+  text-shadow: 0 0 7px color-mix(in srgb, var(--paper) 92%, transparent), 0 1px 0 color-mix(in srgb, #fff 82%, transparent);
 }
 .t39a-pad-label.long {
-  padding: 0 10%;
-  font-size: 13.5px;
-  line-height: 1.15;
+  padding: 0 11%;
+  font-size: 12.6px;
+  line-height: 1.2;
 }
 :root[data-theme='dark'] .t39a-pad-label {
   color: color-mix(in srgb, var(--moon) 70%, var(--ink));
@@ -860,10 +869,17 @@
   transform-origin: center;
 }
 .t39a-post-side {
-  fill: color-mix(in srgb, var(--lantern) 22%, var(--wood));
+  fill: color-mix(in srgb, var(--umbra) 26%, var(--wood));
 }
 .t39a-post-roof {
-  fill: color-mix(in srgb, var(--lantern) 40%, var(--wood));
+  fill: #243348;
+  stroke: #0c1522;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+:root[data-theme='dark'] .t39a-post-roof {
+  fill: #18273d;
+  stroke: #070e1a;
 }
 .t39a-post-gable {
   fill: var(--umbra);

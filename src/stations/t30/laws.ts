@@ -223,7 +223,7 @@ export function lawsScene(ctx: SceneCtx) {
         hills(W * 0.32, W * 1.1, hz - H * 0.025, H * 0.13, g.seed + 1, 0.85, 4),
         hills(W * 0.6, W * 1.12, hz - H * 0.01, H * 0.09, g.seed + 2, 0.55, 2),
         s('path', { class: 't30l-land', d: land, filter: 'url(#ink-wash)' }),
-        tall ? null : s('path', { class: 't30l-head', d: head, filter: 'url(#ink-rough)' }),
+        tall ? null : s('path', { class: 't30l-head', d: head }),
         tall ? null : pine(W * 0.075, hz - H * 0.07, H * 0.13, g.seed + 7, 1),
         tall ? null : pine(W * 0.125, hz - H * 0.055, H * 0.085, g.seed + 8, 1),
         mist(W * 0.5, hz - H * 0.006, W * 0.8, H * 0.022), // sea mist on the far water, behind the pillars
@@ -269,7 +269,7 @@ export function lawsScene(ctx: SceneCtx) {
       : [[0.965, 0.9, 0.1, 0.11], [0.855, 0.94, 0.06, 0.055], [0.745, 0.96, 0.035, 0.026]]
     return rocks.flatMap(([cx, cy, rx, ry], i) => [
       s('ellipse', { class: 't30l-near-foam', cx: f1(W * cx), cy: f1(H * cy - H * ry * 0.15), rx: f1(W * rx * 1.12), ry: f1(H * ry * 0.35) }),
-      s('path', { class: 't30l-near', d: blob(W * cx, H * cy, W * rx, H * ry, seed + 9 + i, 0.14, 16), filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30l-near', d: blob(W * cx, H * cy, W * rx, H * ry, seed + 9 + i, 0.14, 16) }),
       s('path', { class: 't30l-near-rim', d: stroke(curve([W * (cx - rx * 0.75), H * (cy - ry * 0.55)], [W * (cx - rx * 0.2), H * (cy - ry * 0.98)], [W * (cx + rx * 0.5), H * (cy - ry * 0.85)], 10), Math.max(1.4, H * 0.004), 0.2, 0.3, 0.1) }),
     ])
   }
@@ -380,15 +380,15 @@ export function lawsScene(ctx: SceneCtx) {
       return gN
     })
     const kids: (SVGElement | null)[] = [
-      s('path', { class: 't30l-stone t30l-footing', d: footF, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30l-stone t30l-footing', d: footF }),
       s('path', { class: 't30l-side', d: footS }),
       s('path', { class: 't30l-ledge', d: footT }),
-      s('path', { class: 't30l-stone', d: front, filter: 'url(#ink-rough)' }),
+      s('path', { class: 't30l-stone', d: front }),
       kd === 'cn' ? s('path', { class: 't30l-col-dark', d: grain }) : null,
       s('path', { class: 't30l-shade', d: front, fill: 'url(#t30l-face-g)' }),
       s('path', { class: 't30l-side', d: side }),
       s('path', { class: 't30l-side-dim', d: side }),
-      cap ? s('path', { class: 't30l-cap', d: cap, filter: 'url(#ink-rough)' }) : null,
+      cap ? s('path', { class: 't30l-cap', d: cap }) : null,
       joints ? s('path', { class: 't30l-joint', d: joints }) : null,
       s('path', { class: 't30l-wetband', d: `M${f1(-w2)} ${f1(y0)}L${f1(-w2 * 0.99)} ${f1(y0 - bh * 0.3)}Q0 ${f1(y0 - bh * 0.33)} ${f1(w2 * 0.99)} ${f1(y0 - bh * 0.29)}L${f1(w2 + sw)} ${f1(y0 - lift)}L${f1(w2)} ${f1(y0)}Z` }),
       kd === 'eu' ? s('path', { class: 't30l-grain', d: grain }) : null,

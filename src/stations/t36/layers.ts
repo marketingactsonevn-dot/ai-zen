@@ -106,7 +106,7 @@ function rockArt(w: number, hh: number, seed: number): SVGGElement {
   const { top, d } = rock(w, hh, seed)
   return s('g', { class: 't36g-rock' },
     s('ellipse', { class: 't36g-rsh', cx: f1(w * 0.12), cy: 1, rx: f1(w * 0.62), ry: f1(hh * 0.16) }),
-    s('path', { d, fill: 'url(#p2-rock)', filter: 'url(#ink-rough)' }),
+    s('path', { d, fill: 'url(#p2-rock)' }),
     s('path', { d, fill: 'url(#p2-shade)' }),
     s('path', { class: 't36g-rcrown', d: stroke(top.slice(4, 22), Math.max(1.4, hh * 0.06), 0.3, 0.4, 0.15) }))
 }
@@ -346,7 +346,7 @@ export function layersScene(ctx: SceneCtx) {
     return s('g', { class: 't36g-slab' },
       s('path', { class: 't36g-cshadow', d: ring(0, 1.12), transform: `translate(${f1(-D * 0.04)} ${f1(D * 0.02)})` }),
       s('path', { class: 't36g-slabside', d: foot }),
-      s('path', { class: 't36g-slabtop', d: top, filter: low ? null : 'url(#ink-rough)' }),
+      s('path', { class: 't36g-slabtop', d: top }),
       s('path', { class: 't36g-pits', d: pits }),
       ink(blob(...pr(mx - rx * 0.55, my + ry * 0.45, STONE * D), rx * 0.18, ry * 0.08, 3771, 0.3), 't36g-moss', 'wash'),
       s('path', { class: 't36g-slabrim', d: top }))
@@ -414,7 +414,7 @@ export function layersScene(ctx: SceneCtx) {
       pileStone(pr),
       grass(g1x - R * 0.42, g1y + 6, R * 0.24, 3726),
       grass(g2x + R * 0.3, g2y + 3, R * 0.2, 3727),
-      s('g', { filter: low ? null : 'url(#ink-rough)' }, ...bands),
+      s('g', {  }, ...bands),
       s('path', { class: 't36g-pits', d: pits }),
       s('path', { class: 't36g-glints', d: glints }),
       ink(moss, 't36g-moss', 'wash'),

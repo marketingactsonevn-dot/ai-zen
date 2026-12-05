@@ -305,7 +305,7 @@ export function lanternScene(ctx: SceneCtx) {
         water(0, yh, W, H, 2202, mx, false),
         s('path', { class: 'g8l2-glint', d: glints })),
       s('path', { class: 'g8l2-swirl', d: swirl(ex, ey, E.r) }),
-      s('path', { class: 'g8l2-edge', d: edges, filter: 'url(#ink-rough)' }),
+      s('path', { class: 'g8l2-edge', d: edges }),
       s('path', { class: 'g8l2-moss', d: moss }),
       ...bankBits,
       mist(W * 0.5, yh + (H - yh) * 0.06, W * 0.55, H * 0.025),

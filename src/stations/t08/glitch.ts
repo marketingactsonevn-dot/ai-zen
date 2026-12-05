@@ -286,7 +286,7 @@ export function glitchScene(ctx: SceneCtx) {
     // the picture's edge: four brush strokes that overlap at the corners
     const fr = rng(20 + i)
     const sideL = (p: Pt, q: Pt, w: number) => brush([p, [(p[0] + q[0]) / 2 + (fr() - 0.5), (p[1] + q[1]) / 2 + (fr() - 0.5)], q], w, { a: 0.03, b: 0.08, min: 0.5 })
-    const frameLine = path(sideL([-1, 0.3], [VW + 1, 0], 1.3) + sideL([VW - 0.3, -1], [VW, VH + 1], 1.1) + sideL([VW + 1, VH - 0.3], [-1, VH], 1.5) + sideL([0.3, VH + 1], [0, -1], 1.1), 'k2', { 'fill-opacity': 0.75, filter: ctx.quality === 'low' ? null : 'url(#ink-rough)' })
+    const frameLine = path(sideL([-1, 0.3], [VW + 1, 0], 1.3) + sideL([VW - 0.3, -1], [VW, VH + 1], 1.1) + sideL([VW + 1, VH - 0.3], [-1, VH], 1.5) + sideL([0.3, VH + 1], [0, -1], 1.1), 'k2', { 'fill-opacity': 0.75 })
     const svg = s('svg', { class: 't08g-svg', viewBox: `0 0 ${VW} ${VT}`, 'aria-hidden': 'true' },
       s('defs', null,
         s('clipPath', { id: cid }, s('rect', { width: VW, height: VH, rx: 2 })),
@@ -306,7 +306,7 @@ export function glitchScene(ctx: SceneCtx) {
     // the ring: one brushed ensō around the glitch
     const { x, y, r } = clip.spot
     const pts = arc(x, y, r, r * 0.86, -110, 232, 40).map(([px, py], k) => [px + Math.sin(k * 0.7) * 1.2, py] as Pt)
-    ring.append(s('path', { class: 'v', d: brush(pts, 4.2, { a: 0.05, b: 0.45, min: 0.2, wob: 0.16 }), filter: ctx.quality === 'low' ? null : 'url(#ink-rough)' }))
+    ring.append(s('path', { class: 'v', d: brush(pts, 4.2, { a: 0.05, b: 0.45, min: 0.2, wob: 0.16 }) }))
     ringLine.setAttribute('d', `M${pts.map((p) => p.join(' ')).join('L')}`)
     ringLine.setAttribute('stroke-width', '14')
     let misses = 0
@@ -334,11 +334,12 @@ export function glitchScene(ctx: SceneCtx) {
     return new DOMPoint(cx, cy).matrixTransform(m.inverse())
   }
 
+  const timers: number[] = []
   function miss(st: (typeof cards)[number], x: number, y: number) {
     ctx.chime('tap')
     const c = s('circle', { cx: x, cy: y, r: 4, class: 't08g-miss' })
     st.ripples.append(c)
-    if (ctx.reduced) return void setTimeout(() => c.remove(), 600)
+    if (ctx.reduced) return void timers.push(window.setTimeout(() => c.remove(), 600))
     ctx.anim(() => gsap.to(c, { attr: { r: 26 }, opacity: 0, duration: 1.1, ease: 'power2.out', onComplete: () => c.remove() }))
   }
 
@@ -361,7 +362,7 @@ export function glitchScene(ctx: SceneCtx) {
         gsap.fromTo(st.name, { opacity: 0.2, y: 4 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
       }
     })
-    if (found.size === cards.length) setTimeout(() => ctx.insight(G.insight, G.detail), ctx.reduced ? 0 : 900)
+    if (found.size === cards.length) timers.push(window.setTimeout(() => ctx.insight(G.insight, G.detail), ctx.reduced ? 0 : 900))
   }
 
   const draw = () => {
@@ -403,6 +404,7 @@ export function glitchScene(ctx: SceneCtx) {
   if (!ctx.reduced) gsap.from(cards.map((c) => c.btn.parentElement), { opacity: 0, y: 18, filter: 'blur(6px)', duration: 1.2, stagger: 0.14, ease: 'power3.out', delay: 0.2, clearProps: 'filter' })
 
   return () => {
+    timers.forEach(clearTimeout)
     play.dispose()
     unwatch()
   }

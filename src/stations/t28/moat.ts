@@ -75,8 +75,8 @@ function castle(x0: number, y0: number, bw: number, seed: number): SVGElement {
 }
 
 /**
- * A sampan with a rower at the stern and its own paper lantern at the bow (round, tall or square; no brand colours),
- * floating: the waterline at y = 0, the boat's reflection broken in the water under it.
+ * A sampan with a rower at the stern and a distinct chip-die standard & lantern at the bow so each rival AI chip
+ * (0: Google TPU matrix die, 1: Amazon Trainium twin-core die, 2: AMD Instinct multi-chiplet die) reads immediately.
  */
 function boatArt(seed: number, kind: number): SVGSVGElement {
   const r = rng(seed)
@@ -86,31 +86,52 @@ function boatArt(seed: number, kind: number): SVGSVGElement {
     wake += stroke([[x, y], [x + 18 + r() * 16, y + 0.4]], 1.2 + i * 0.2, 0.3, 0.3, 0.1)
   }
   const hid = nextId('t28m-hl')
-  const rower = figure(-17, -5, 25, seed, 1, { hat: 'cone', stoop: 0.3 })
-  const hull = 'M-36 -8Q-6 2 30 -13Q33 -14 34 -12L29 -3Q0 8 -31 0Z'
-  const lamp = kind === 0 ? s('ellipse', { class: 't28m-lamp', cx: 28, cy: -29.5, rx: 5, ry: 5.4 })
-    : kind === 1 ? s('rect', { class: 't28m-lamp', x: 24.6, y: -36, width: 6.8, height: 13, rx: 3.2 })
-      : s('rect', { class: 't28m-lamp', x: 23.5, y: -34.5, width: 9, height: 9, rx: 1 })
+  const rower = figure(-20, -5, 25, seed, 1, { hat: 'cone', stoop: 0.3 })
+  const hull = 'M-38 -8Q-6 2 32 -13Q35 -14 36 -12L31 -3Q0 8 -33 0Z'
+  // distinct silicon chip die crate carried mid-boat (dark substrate + golden pin legs + unique core pattern per rival)
+  const chipPins = Array.from({ length: 4 }, (_, k) => {
+    const px = -6 + k * 5.2
+    return `M${f1(px)} -23.5v-2.6M${f1(px)} -7.5v2.4`
+  }).join('') + Array.from({ length: 3 }, (_, k) => {
+    const py = -20.5 + k * 4.6
+    return `M-9.5 ${f1(py)}h-2.8M12.5 ${f1(py)}h2.8`
+  }).join('')
+  const chipCores = kind === 0
+    // Google TPU: clean 2×2 tensor matrix cells
+    ? 'M-5.5 -20.5h4.8v4.2h-4.8ZM1.7 -20.5h4.8v4.2h-4.8ZM-5.5 -14.5h4.8v4.2h-4.8ZM1.7 -14.5h4.8v4.2h-4.8Z'
+    : kind === 1
+      // Amazon Trainium: twin wide neural-core bars
+      ? 'M-6 -20.5h13v4.4h-13ZM-6 -14.3h13v4.4h-13Z'
+      // AMD Instinct: 4-chiplet tiled vertical strips
+      : 'M-6.6 -20.5h2.6v10.2h-2.6ZM-2.6 -20.5h2.6v10.2h-2.6ZM1.4 -20.5h2.6v10.2h-2.6ZM5.4 -20.5h2.6v10.2h-2.6Z'
+  const chipCrate = s('g', { class: 't28m-chip' },
+    s('path', { class: 't28m-chip-pins', d: chipPins }),
+    s('rect', { class: 't28m-chip-die', x: -9.5, y: -23.5, width: 22, height: 16, rx: 2 }),
+    s('path', { class: 't28m-chip-core', d: chipCores }))
+  const lamp = kind === 0 ? s('ellipse', { class: 't28m-lamp', cx: 30, cy: -29.5, rx: 5, ry: 5.4 })
+    : kind === 1 ? s('rect', { class: 't28m-lamp', x: 26.6, y: -36, width: 6.8, height: 13, rx: 3.2 })
+      : s('rect', { class: 't28m-lamp', x: 25.5, y: -34.5, width: 9, height: 9, rx: 1 })
   // the reflection: the hull, the rower and the lantern mirrored about the waterline, squashed and faint
   const mirror = s('g', { class: 't28m-refl', transform: 'translate(0 1) scale(1 -0.62)' },
-    s('path', { d: hull }), s('path', { d: rower }), s('path', { d: stroke(curve([22, -7], [21, -35], [28, -41], 8), 1.6, 0.05, 0.2, 0.4) }))
-  return s('svg', { viewBox: '-42 -50 84 70', 'aria-hidden': 'true' },
-    s('defs', null, s('radialGradient', { id: hid, cx: 27, cy: -13, r: 30, gradientUnits: 'userSpaceOnUse' },
+    s('path', { d: hull }), s('path', { d: rower }), s('path', { d: stroke(curve([24, -7], [23, -35], [30, -41], 8), 1.6, 0.05, 0.2, 0.4) }))
+  return s('svg', { viewBox: '-44 -50 88 70', 'aria-hidden': 'true' },
+    s('defs', null, s('radialGradient', { id: hid, cx: 29, cy: -13, r: 30, gradientUnits: 'userSpaceOnUse' },
       s('stop', { offset: 0, style: 'stop-color:var(--lantern);stop-opacity:.9' }),
       s('stop', { offset: 0.5, style: 'stop-color:var(--lantern);stop-opacity:.35' }),
       s('stop', { offset: 1, style: 'stop-color:var(--lantern);stop-opacity:0' }))),
-    s('circle', { class: 't28m-bglow', cx: 28, cy: -30, r: 20, fill: 'url(#p2-lamp)' }),
+    s('circle', { class: 't28m-bglow', cx: 30, cy: -30, r: 20, fill: 'url(#p2-lamp)' }),
     mirror,
-    s('path', { class: 't28m-lampref', d: stroke([[27, 2], [28.5, 8], [27.5, 15]], 2.6, 0.2, 0.5, 0.3) }),
+    s('path', { class: 't28m-lampref', d: stroke([[29, 2], [30.5, 8], [29.5, 15]], 2.6, 0.2, 0.5, 0.3) }),
     s('path', { class: 't28m-wake', d: wake }),
     s('path', { class: 't28m-figrim', d: rower, transform: 'translate(0.9 -0.5)' }),
     s('path', { class: 'gb-figure', d: rower }),
-    s('path', { class: 'gb-figure', d: stroke([[-10, -19], [-22, -7], [-33, 5]], 1.8, 0.1, 0.1, 0.5) }),
+    s('path', { class: 'gb-figure', d: stroke([[-13, -19], [-25, -7], [-36, 5]], 1.8, 0.1, 0.1, 0.5) }),
+    chipCrate,
     s('path', { class: 't28m-hull', d: hull }),
     s('path', { class: 't28m-hull-lit', d: hull, fill: `url(#${hid})` }),
-    s('path', { class: 'gb-rim-hi', d: stroke([[-34, -8], [-6, 0], [30, -12]], 1.3, 0.2, 0.3, 0.1) }),
-    s('path', { class: 'gb-figure', d: stroke(curve([22, -7], [21, -35], [28, -41], 8), 1.6, 0.05, 0.2, 0.4) }),
-    s('path', { class: 'gb-rope', d: 'M28 -41V-36' }),
+    s('path', { class: 'gb-rim-hi', d: stroke([[-36, -8], [-6, 0], [32, -12]], 1.3, 0.2, 0.3, 0.1) }),
+    s('path', { class: 'gb-figure', d: stroke(curve([24, -7], [23, -35], [30, -41], 8), 1.6, 0.05, 0.2, 0.4) }),
+    s('path', { class: 'gb-rope', d: 'M30 -41V-36' }),
     lamp)
 }
 
@@ -148,7 +169,7 @@ export function moatScene(ctx: SceneCtx) {
   const boats = G.boats.map((_, i) => h('div', { class: `t28m-boat${i === 1 ? ' is-target' : ''}`, 'aria-hidden': 'true' }, h('i', { class: 't28m-berth' }), boatArt(2830 + i, i)))
   // each boat's name lies on the water in front of it, with its faint reflection (§3.6 "trên nước")
   const tags = G.boats.map((b) => h('span', { class: 't28m-tag', 'aria-hidden': 'true', 'data-t': b.name }, b.name))
-  const [cudaName, cudaWhat] = G.moatLabel.split(' · ')
+  const [cudaName, cudaWhat] = G.moatLabel.split(/\s*(?:·|:)\s*/)
   const cudaSub = h('p', { class: 't28m-cudasub', 'data-t': cudaWhat ?? '' }, cudaWhat ?? '')
   const rig = s('svg', { class: 't28m-rig', 'aria-hidden': 'true' })
   const wake = s('path', { class: 't28m-arrow' })
@@ -322,15 +343,17 @@ export function moatScene(ctx: SceneCtx) {
     const { W, H, wide, cx, cy, Rx, Ry, wallH, bankH } = V
     const r = rng(2820)
     const horizon = cy - Ry * (wide ? 0.98 : 0.92)
+    const mr = Math.max(15, Math.min(W, H) * 0.032)
+    const moonY = Math.max(mr * 1.75, horizon - H * (wide ? 0.15 : 0.11))
     const sky: SVGElement[] = [
       s('defs', null, s('linearGradient', { id: 't28m-lk', x1: 0, x2: 0, y1: f1(horizon), y2: f1(H), gradientUnits: 'userSpaceOnUse' },
         s('stop', { offset: 0, class: 't28m-lk0' }), s('stop', { offset: 0.35, class: 't28m-lk1' }), s('stop', { offset: 1, class: 't28m-lk2' }))),
       s('rect', { class: 't28m-lake', x: -10, y: f1(horizon), width: f1(W + 20), height: f1(H - horizon + 10), fill: 'url(#t28m-lk)' }),
       mist(W * 0.5, horizon - H * 0.03, W * 0.7, H * 0.12),
-      hills(-W * 0.05, W * 1.05, horizon + 2, H * (wide ? 0.16 : 0.1), 2821, 0.9, Math.max(3, Math.round(W / 260))),
+      moon(W * (wide ? 0.86 : 0.83), moonY, mr, 2829, true),
+      hills(-W * 0.05, W * 1.05, horizon + 2, H * (wide ? 0.15 : 0.1), 2821, 0.9, Math.max(3, Math.round(W / 260))),
       hills(-W * 0.05, W * 0.45, horizon + 3, H * (wide ? 0.08 : 0.07), 2822, 0.62, 2),
       mist(W * 0.5, horizon + 2, W * 0.66, H * 0.03),
-      moon(W * (wide ? 0.86 : 0.83), horizon - Math.max(14, Math.min(W, H) * 0.032) * 0.7, Math.max(14, Math.min(W, H) * 0.032), 2829, true),
     ]
     // the lake: dry ripples, longer toward the viewer; the moon's broken road under it
     const mx = W * (wide ? 0.86 : 0.83)
@@ -446,8 +469,13 @@ export function moatScene(ctx: SceneCtx) {
         s('path', { class: 't28m-br-rail', d: stroke(pts.map(([x, y]) => [x, y - w * 0.9] as Pt), 0.9, 0.2, 0.2, 0.3) }))
     }
     const N = 16
-    // none across a canal, none in the tied house's fan, none over the words in front of the island
-    const spanAngles = Array.from({ length: N }, (_, i) => ((i + 0.5) / N) * 360).filter((a) => V.ang.every((b) => Math.abs(((a - b + 540) % 360) - 180) > 10) && Math.abs(((a - V.th + 540) % 360) - 180) > V.fan * 2 + 14 && Math.abs(a - 90) > 26)
+    // keep a wide, clean bridge-free water window in front of the island so NO bridge crosses the CUDA caption
+    const spanAngles = Array.from({ length: N }, (_, i) => ((i + 0.5) / N) * 360).filter(
+      (a) =>
+        V.ang.every((b) => Math.abs(((a - b + 540) % 360) - 180) > 10) &&
+        Math.abs(((a - V.th + 540) % 360) - 180) > V.fan * 2 + 18 &&
+        Math.abs(a - 90) > 56,
+    )
     stage.append(...spanAngles.filter((a) => Math.sin(rad(a)) < 0).map(span))
     yield
 
@@ -499,7 +527,7 @@ export function moatScene(ctx: SceneCtx) {
     V = {
       W, H, wide, cx: W * 0.5, cy: H * (wide ? 0.53 : 0.33), Rx, Ry,
       wallH: Rx * (wide ? 0.055 : 0.06), bankH: Rx * 0.018, deck: Rx * (wide ? 0.035 : 0.04),
-      hw: wide ? clamp(Rx * 0.13, 56, 72) : 54, fan: 12, bw: wide ? [104, 136, 104] : [74, 88, 74], th: wide ? -12 : 0, ang, rr,
+      hw: wide ? clamp(Rx * 0.13, 56, 72) : 54, fan: 12, bw: wide ? [126, 152, 126] : [86, 102, 86], th: wide ? -22 : -10, ang, rr,
     }
     root.classList.toggle('wide', wide)
     stage.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`)
@@ -538,13 +566,12 @@ export function moatScene(ctx: SceneCtx) {
     const [bx, by] = at(rr[TARGET], ang[TARGET], 0)
     const mid: Pt = [(home[0] + bx) / 2, (home[1] + by) / 2 + (wide ? 26 : 10)]
     wake.setAttribute('d', `M${P([home[0] + V.hw * 0.4, home[1] + 6])}Q${P(mid)} ${P([bx - V.bw[TARGET] * 0.38, by + 2])}`)
-    // CUDA explained, on the water: wide, the moat in front of the island (no bridge crosses there); tall, one line on
-    // the lake just in front of the bank (the moat is too narrow there)
-    const [qx, qy] = wide ? at((RI + RM) / 2 + 0.03, 90, 0) : at(RB + 0.15, 90, 0)
-    Object.assign(cudaSub.style, { left: `${f1(qx)}px`, top: `${f1(qy)}px`, width: wide ? `${f1(Rx * 0.64)}px` : 'auto' })
+    // CUDA explained, seated cleanly in the wide bridge-free southern moat water
+    const [qx, qy] = wide ? at((RI + RM) * 0.56, 94, 0) : at(RB + 0.16, 90, 0)
+    Object.assign(cudaSub.style, { left: `${f1(qx)}px`, top: `${f1(qy)}px`, width: wide ? `${f1(Math.min(270, Rx * 0.56))}px` : 'auto' })
     cudaSub.classList.toggle('one', !wide)
-    // the count lies on the lake just past the bank, beside the house it holds
-    count ??= g.count(G.countTpl, CUTS, () => (V.wide ? at(RB + 0.12, 0, 0) : [Math.min(V.W - 66, at(RB + 0.2, -60, 0)[0]), at(RB + 0.2, -60, 0)[1]] as Pt), { n: left })
+    // the count sits cleanly on the open eastern lake water, clear of bridges and boats
+    count ??= g.count(G.countTpl, CUTS, () => (V.wide ? at(RB + 0.2, -22, 0) : [Math.min(V.W - 112, at(RB + 0.22, -62, 0)[0]), at(RB + 0.22, -62, 0)[1]] as Pt), { n: left })
     g.refresh()
     const key = `${W}|${H}|${document.documentElement.dataset.theme}`
     if (key === painted) return

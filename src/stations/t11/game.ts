@@ -20,7 +20,7 @@ interface Card {
 export function gameScene(ctx: SceneCtx) {
   const desks = DESK_IDS.map((id) => makeDesk(id, ctx.reduced, { lite: ctx.quality === 'low' }))
   // finished jobs: small vermilion brush dots under each desk's table, inside its drawing
-  const tallies = desks.map((d) => d.svg.appendChild(s('g', { class: 't11-tally', filter: 'url(#ink-rough)' })))
+  const tallies = desks.map((d) => d.svg.appendChild(s('g', { class: 't11-tally' })))
   const dBtns = DESK_IDS.map((id, i) =>
     h('button', { class: 't11-gdesk', type: 'button', 'aria-label': D[id].name, onClick: (e: MouseEvent) => onDesk(i, e.detail === 0) },
       h('span', { class: 't11-mat', 'aria-hidden': 'true' }), h('span', { class: 't11-glow', 'aria-hidden': 'true' }), desks[i].svg, h('span', { class: 't11-dname' }, D[id].name)))
@@ -63,11 +63,11 @@ export function gameScene(ctx: SceneCtx) {
     bindDrag(card)
     if (!ctx.reduced)
       ctx.anim(() => {
-        const drop = slots[slot].offsetTop + slots[slot].offsetHeight + 40
-        const sway = (ti % 2 ? 1 : -1) * (14 + (ti % 3) * 6)
-        const tl = gsap.timeline({ delay })
-        tl.fromTo(el, { y: -drop, opacity: 0 }, { y: 0, opacity: 1, duration: 1.5, ease: 'power2.out' }, 0)
-        tl.fromTo(el, { x: sway, rotation: -sway * 0.6 }, { keyframes: [{ x: -sway * 0.55, rotation: sway * 0.35, duration: 0.7, ease: 'sine.inOut' }, { x: 0, rotation: 0, duration: 0.9, ease: 'back.out(1.6)' }] }, 0)
+        const drop = Math.min(44, slots[slot].offsetHeight * 0.65)
+        const sway = (ti % 2 ? 1 : -1) * (8 + (ti % 3) * 4)
+        const tl = gsap.timeline({ delay: delay * 0.6 })
+        tl.fromTo(el, { y: -drop, opacity: 0 }, { y: 0, opacity: 1, duration: 0.72, ease: 'power2.out' }, 0)
+        tl.fromTo(el, { x: sway, rotation: -sway * 0.45 }, { keyframes: [{ x: -sway * 0.4, rotation: sway * 0.25, duration: 0.36, ease: 'sine.inOut' }, { x: 0, rotation: 0, duration: 0.42, ease: 'back.out(1.4)' }] }, 0)
       })
   }
 
@@ -156,7 +156,7 @@ export function gameScene(ctx: SceneCtx) {
     const bleed = s('path', { class: 'hk-bleed', d: rrD(2, 2, 96, 96, 14), filter: 'url(#ink-wash)' })
     const svg = s('svg', { viewBox: `0 0 ${S} ${S}`, 'aria-hidden': 'true' },
       bleed,
-      s('g', { filter: 'url(#ink-rough)' },
+      s('g', null,
         s('path', { class: 'hk-body', d: poly(body) }),
         s('path', { class: 'hk-cut', d: brush(rrPts(17, 17, 66, 66, 5), 2.6, { a: 0.03, b: 0.03, min: 0.5, wob: 0.2 }).d })),
       s('text', { class: 'hk-word', x: 50, y: 50, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, G.seal))
@@ -317,7 +317,8 @@ export function gameScene(ctx: SceneCtx) {
     visual = order
     free = Math.min(...pl.spots.map((p) => p.y - p.w * 0.75 * 0.84))
     mist.place(W, paintRoom(room, W, H, pl, { quiet: true, clear: side ? 0 : top }))
-    requestAnimationFrame(drawTray)
+    cancelAnimationFrame(trayRaf)
+    trayRaf = requestAnimationFrame(drawTray)
     placeSeal()
   }
 
@@ -348,7 +349,7 @@ export function gameScene(ctx: SceneCtx) {
       s('path', { class: 'tr-floor', d: rrD(a + 6, top, b - a - 12, bot - top, 10), filter: 'url(#ink-wash)' }),
       // the shadow the tray throws on the shelf below it
       s('path', { class: 'tr-lip', d: ell((a + b) / 2, bot + lip * 1.6, (b - a) * 0.5, lip * 0.9), filter: 'url(#ink-wash)' }),
-      s('g', { filter: 'url(#ink-rough)' },
+      s('g', null,
         // far edge: a thin dry line, a little shorter than the near rim
         s('path', { class: 'k3', 'fill-opacity': 0.55, d: brush([[a + 16, top + 1], [(a + b) / 2, top - 0.5], [b - 16, top + 0.8]], 1.1, { a: 0.2, b: 0.25, min: 0.25, wob: 0.15 }).d }),
         // near rim: pressed in at the left, lifted at the right, its ends turning up like a tray's raised lip
@@ -356,6 +357,7 @@ export function gameScene(ctx: SceneCtx) {
         s('path', { class: 'k3', 'fill-opacity': 0.45, d: brush([[a + 10, bot + lip], [b - 10, bot + lip + 0.6]], 1, { a: 0.25, b: 0.25, min: 0.3 }).d })))
     Object.assign(left.style, { left: `${a + 4}px`, right: 'auto', top: `${bot + lip + 6}px` })
   }
+  let trayRaf = 0
   const ro = new ResizeObserver(layout)
   ro.observe(root)
   layout()
@@ -367,6 +369,7 @@ export function gameScene(ctx: SceneCtx) {
   }
   const stopIdle = ctx.reduced ? () => {} : idler(desks, 6)
   return () => {
+    cancelAnimationFrame(trayRaf)
     ro.disconnect()
     timers.forEach(clearTimeout)
     stopIdle()

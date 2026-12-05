@@ -31,7 +31,7 @@ const DRESS = [TORSO, brush(ARM_L, 13, SLEEVE).d, brush(ARM_R, 13, SLEEVE).d, BA
 
 /** A lotus: petals as pointed leaves fanning from the cup, tips flushed darker. */
 function lotus(x: number, y: number, k: number) {
-  const g = s('g', { filter: 'url(#ink-rough)' })
+  const g = s('g')
   const petal = (ang: number, len: number, wid: number, cls: string) => {
     const a = (ang * Math.PI) / 180
     const tx = x + Math.cos(a) * len * k
@@ -74,7 +74,7 @@ function painting(ids: { fig: string; dress: string; noise: string; ring: string
     s('mask', { id: ids.mDress, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 400, height: 500 },
       s('use', { href: `#${ids.dress}`, fill: '#fff', stroke: '#fff', 'stroke-width': 4 })),
     s('mask', { id: ids.mText, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 400, height: 500 },
-      s('rect', { x: 22, y: 30, width: 186, height: 96, rx: 14, fill: '#fff', filter: 'url(#ink-rough)' })))
+      s('rect', { x: 22, y: 30, width: 186, height: 96, rx: 14, fill: '#fff' })))
 
   // background — two versions crossfaded (paper / pink)
   const bgA = s('g', { class: 't7c-bgA' }, R('t7c-paper'), P(ell(282, 176, 104), 't7-s3', { 'fill-opacity': 0.75, filter: 'url(#ink-wash)' }))
@@ -95,15 +95,15 @@ function painting(ids: { fig: string; dress: string; noise: string; ring: string
 
   // the figure
   const dressFill = (cls: string, cls2: string) => [
-    P(FRONT, cls2, { filter: 'url(#ink-rough)' }),
-    P(BACK, cls, { filter: 'url(#ink-rough)' }),
-    P(TORSO, cls, { filter: 'url(#ink-rough)' }),
-    B(ARM_L, 13, cls, SLEEVE, { filter: 'url(#ink-rough)' }),
-    B(ARM_R, 13, cls, SLEEVE, { filter: 'url(#ink-rough)' }),
+    P(FRONT, cls2),
+    P(BACK, cls),
+    P(TORSO, cls),
+    B(ARM_L, 13, cls, SLEEVE),
+    B(ARM_R, 13, cls, SLEEVE),
   ]
   const dressA = s('g', { class: 't7c-dressA' }, ...dressFill('t7c-dress', 't7c-dress2'))
   const dressB = s('g', { class: 't7c-dressB', opacity: 0 }, ...dressFill('t7c-white', 't7c-white2'))
-  const lines = s('g', { filter: 'url(#ink-rough)' },
+  const lines = s('g', null,
     P(SHADE, 't7-k', { 'fill-opacity': 0.13, filter: 'url(#ink-wash)' }),
     // contours: heavier on the shadow side, lifting off at the ends
     B([[223, 240], [222, 300], [223, 370], [224, 432]], 2, 't7-k2', { a: 0.15, b: 0.25 }, { 'fill-opacity': 0.75 }),
@@ -122,19 +122,19 @@ function painting(ids: { fig: string; dress: string; noise: string; ring: string
     // a fold down the back panel, the waist where the panels part
     B([[238, 246], [240, 330], [243, 426]], 1, 't7-k3', { a: 0.3, b: 0.4 }, { 'fill-opacity': 0.4 }),
     B([[222, 240], [236, 242], [251, 240]], 1.2, 't7-k3', { a: 0.3, b: 0.3 }, { 'fill-opacity': 0.4 }))
-  const hair = s('g', { filter: 'url(#ink-rough)' },
+  const hair = s('g', null,
     // one long stroke: full at the nape, swaying, thinning to a point below the waist
     B([[236, 147], [238, 172], [235, 205], [238, 238], [244, 266]], 23, 't7c-hair', { a: 0.03, b: 0.9, min: 0.04, wob: 0.05 }),
     B([[227, 152], [226, 186], [229, 222]], 1.4, 't7-k2', { a: 0.1, b: 0.5 }, { 'fill-opacity': 0.6 }),
     B([[247, 152], [248, 192], [244, 232], [249, 258]], 1.3, 't7-k2', { a: 0.1, b: 0.6 }, { 'fill-opacity': 0.6 }),
     B([[240, 230], [246, 256], [252, 272]], 1, 't7c-hair', { a: 0.1, b: 0.7 }, { 'fill-opacity': 0.55 }))
   const figure = s('g', { class: 't7c-fig' },
-    P(PANTS, 't7c-pants', { filter: 'url(#ink-rough)' }),
+    P(PANTS, 't7c-pants'),
     B([[204, 462], [226, 463]], 4.5, 't7-k'), B([[243, 461], [266, 460]], 4.5, 't7-k'),
     dressA, dressB, lines, hair,
     P(HAT, 't7c-hat'),
     P('M236 88L302 143Q270 152 236 157Z', 't7-k', { 'fill-opacity': 0.1, filter: 'url(#ink-wash)' }),
-    s('g', { filter: 'url(#ink-rough)' },
+    s('g', null,
       B([[170, 143], [236, 157], [302, 143]], 2.6, 't7-k2', { a: 0.1, b: 0.1 }),
       B([[171, 142], [204, 114], [236, 88]], 1.6, 't7-k2', { a: 0.1, b: 0.3 }, { 'fill-opacity': 0.8 }),
       B([[236, 88], [268, 114], [301, 142]], 1.8, 't7-k2', { a: 0.3, b: 0.1 }, { 'fill-opacity': 0.85 }),
@@ -143,7 +143,7 @@ function painting(ids: { fig: string; dress: string; noise: string; ring: string
   // the words (edit 2): serif calligraphy + a small vermilion seal
   const words = s('g', { class: 't7c-words', opacity: 0 },
     s('text', { x: 36, y: 82, class: 't7c-written' }, written),
-    P('M38 96h14v14h-14z', 't7-v', { filter: 'url(#ink-rough)' }))
+    P('M38 96h14v14h-14z', 't7-v'))
 
   // edit effects: masked noise, attention ring
   const fx = (mask: string) => s('g', { mask: `url(#${mask})`, opacity: 0 }, s('rect', { width: 400, height: 500, filter: `url(#${ids.noise})` }))

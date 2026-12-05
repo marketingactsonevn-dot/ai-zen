@@ -60,10 +60,6 @@
 /* every plane melts at the frame's sides and top, and fades out at its foot, so the caption never butts against the painting */
 .g8l2-svg {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 86%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 86%, transparent);
-  mask-composite: intersect;
 }
 /* the land: a mossy wash; at night darker than the moonlit water */
 .g8l2 .g8l2-shore { fill: color-mix(in srgb, var(--moss-b) 55%, var(--rock-lo)); opacity: 0.22 !important; filter: url(#ink-wash); }
@@ -175,9 +171,7 @@
 .g8l2-read .r {
   opacity: 0.38; transform: scaleY(-0.8) skewX(-6deg); text-shadow: none;
   -webkit-mask-image: linear-gradient(to top, #000, transparent 90%), repeating-linear-gradient(#000 0 2px, transparent 2px 4px);
-  -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to top, #000, transparent 90%), repeating-linear-gradient(#000 0 2px, transparent 2px 4px);
-  mask-composite: intersect;
 }
 .g8l2-read[data-off], .g8l2-note[data-off] { opacity: 0; }
 /* the illustration mark: up in a corner of the sky, off the river */
@@ -367,19 +361,11 @@
 .g8y3-sentence { margin: 0; font: 400 clamp(16px, 1.55vw, 20px)/1.4 var(--serif); color: var(--ink); text-shadow: 0 0 10px var(--paper), 0 0 3px var(--paper); }
 .g8y3-cap { margin: 0; font: 400 13px/1.35 var(--sans); color: var(--ink-2); text-shadow: 0 0 8px var(--paper), 0 0 2px var(--paper); }
 .g8y3-cap b { font-weight: 500; color: var(--ink); }
-.g8y3-rule { position: absolute; left: 0; width: 18px; }
-.g8y3-run { position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--ink-3) 70%, transparent), color-mix(in srgb, var(--ink-3) 30%, transparent)); }
-.g8y3-notch { position: absolute; left: 0; width: 14px; height: 2.5px; margin-top: -1.25px; border-radius: 1px; background: var(--ink-3); transition: background 0.6s, box-shadow 0.6s; }
-.g8y3-notch.next { background: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 12%, transparent); }
-.g8y3-notch.on { background: var(--vermilion); box-shadow: 0 0 10px color-mix(in srgb, var(--vermilion) 55%, transparent); }
 .g8y3-read { position: absolute; left: 26px; right: 0; transform: translateY(-50%); display: grid; gap: 2px; }
 .g8y3-at { font: 500 12.5px/1.2 var(--sans); color: var(--ink-3); text-shadow: 0 0 6px var(--paper); transition: color 0.6s; }
 .g8y3-read p { margin: 0; font: 400 clamp(15px, 1.4vw, 18px)/1.35 var(--serif); color: var(--ink); text-shadow: 0 0 10px var(--paper), 0 0 3px var(--paper); opacity: 0; transform: translateX(-6px); transition: opacity 0.9s var(--ease, ease) 0.3s, transform 0.9s var(--ease, ease) 0.3s; }
 .g8y3-read.on p { opacity: 1; transform: none; }
 .g8y3-read.on .g8y3-at { color: var(--ink); }
-/* no ruler beside the readings (it read as a slider): the bands are marked by wedges chiselled into the cut's right edge,
-   and each band's reading is written level with its wedge */
-.g8y3 .g8y3-rule { display: none; }
 .g8y3 .g8y3-read { left: 0; }
 .g8y3-mark:nth-of-type(n+2):nth-of-type(-n+4)::before { content: ''; position: absolute; left: -11px; top: -4px; width: 12px; height: 8px; background: color-mix(in srgb, var(--umbra) 70%, transparent); clip-path: polygon(0 50%, 100% 0, 100% 100%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--moon) 40%, transparent); }
 @media (max-width: 720px) {
@@ -387,7 +373,7 @@
   .g8y3-read p { font-size: 16px; line-height: 1.45; }
   .g8y3-read { left: 22px; }
 }
-@media (prefers-reduced-motion: reduce) { .g8y3-read p, .g8y3-notch { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .g8y3-read p { transition: none; } }
 .g8y2 .g8y2-soil { fill: color-mix(in srgb, var(--rock-lo) 70%, #4a3a2a); }
 :root[data-theme='dark'] .g8y2 .g8y2-soil { fill: #151722; }
 .g8y2 .g8y2-soilink { fill: var(--wash); opacity: 0.55; }
@@ -420,8 +406,6 @@
 .g8l2 .g8l2-deck { transition: opacity 0.8s; }
 /* a phone: its insight takes the strip under the rail, so the deck there fades out of the words' way */
 @media (max-width: 720px) { .scene:has(.scene-insight) .g8l2 .g8l2-deck { opacity: 0; } }
-.g8y2 .g8y2-roots.dangle { opacity: 0.9; }
-:root[data-theme='dark'] .g8y2 .g8y2-roots.dangle { fill: color-mix(in srgb, var(--rock-hi) 60%, #3a2c20); opacity: 0.8; }
 /* 22-3 is a cutaway into the ground: the cut faces fade into the night at their foot, the earth and the ground run out
    to either side and fade there (no bottom face, no shadow under it: nothing hangs in the air) */
 .g8y2-face:is(.front, .back, .inner) { -webkit-mask-image: linear-gradient(#000 78%, transparent 98%); mask-image: linear-gradient(#000 78%, transparent 98%); }

@@ -39,8 +39,8 @@ function geo(W: number, H: number) {
   // well-sweeps: foot x, bucket side (+1 = bucket to the right, over the path)
   // one convention for all three (audit 38-3): the bucket end is on the right, and up = high
   const levers: { x: number; y: number; d: number }[] = wide
-    ? [{ x: W * 0.115, y: H - 30, d: 1 }, { x: W * 0.43, y: H - 26, d: 1 }, { x: W * 0.7, y: H - 30, d: 1 }]
-    : [{ x: W / 6 - beam * 0.12, y: H - 64, d: 1 }, { x: W / 2 - beam * 0.12, y: H - 64, d: 1 }, { x: (W * 5) / 6 - beam * 0.12, y: H - 64, d: 1 }]
+    ? [{ x: W * 0.115, y: H - 48, d: 1 }, { x: W * 0.43, y: H - 44, d: 1 }, { x: W * 0.7, y: H - 48, d: 1 }]
+    : [{ x: W / 6 - beam * 0.12, y: H - 70, d: 1 }, { x: W / 2 - beam * 0.12, y: H - 70, d: 1 }, { x: (W * 5) / 6 - beam * 0.12, y: H - 70, d: 1 }]
   // mist bands across each path, a little more than half way in
   const mists = paths.map((pp) => {
     const [x, y] = curve(pp[0], pp[1], pp[2], 20)[14]

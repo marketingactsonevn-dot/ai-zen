@@ -55,8 +55,8 @@
 .t11 .sun { fill: var(--vermilion-soft); }
 .t11 .bm0 { stop-color: var(--card); stop-opacity: 0.95; }
 .t11 .bm1 { stop-color: var(--card); stop-opacity: 0; }
-.t11 .washi { fill: var(--card); fill-opacity: 0.4; }
-.t11 .bed { fill: var(--paper-2); fill-opacity: 0.7; }
+.t11 .washi { fill: var(--card); fill-opacity: 0.82; }
+.t11 .bed { fill: var(--paper-2); fill-opacity: 0.78; }
 .t11 .moss { fill: var(--moss-2); fill-opacity: 0.2; }
 
 /* night garden: masses sink to a mid ink with a soft pale edge; the brightest value stays for lines */
@@ -82,7 +82,7 @@
 :root[data-theme='dark'] .t11 .sun { fill: var(--ink); fill-opacity: 0.2; }
 :root[data-theme='dark'] .t11 .bm0 { stop-color: var(--ink); stop-opacity: 0.06; }
 :root[data-theme='dark'] .t11 .bm1 { stop-color: var(--ink); }
-:root[data-theme='dark'] .t11 .washi { fill: var(--ink); fill-opacity: 0.022; }
+:root[data-theme='dark'] .t11 .washi { fill: var(--paper-2); fill-opacity: 0.76; }
 :root[data-theme='dark'] .t11 .bed { fill: var(--card); fill-opacity: 0.55; }
 :root[data-theme='dark'] .t11 .moss { fill: var(--moss); fill-opacity: 0.16; }
 /* logo stones keep a light face for dark marks, a little dimmer so they don't outshine the garden */
@@ -105,8 +105,8 @@
   position: absolute;
   z-index: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 88%, transparent), color-mix(in srgb, var(--paper) 0%, transparent));
-  opacity: calc(0.9 - var(--i) * 0.2);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 74%, transparent), color-mix(in srgb, var(--paper) 0%, transparent));
+  opacity: calc(0.8 - var(--i) * 0.18);
   pointer-events: none;
   will-change: transform;
 }
@@ -721,7 +721,6 @@
   border: 1px solid var(--line-2);
   border-radius: 3px;
   clip-path: polygon(0 4px, 7% 1px, 15% 3px, 24% 0, 33% 3px, 44% 1px, 53% 4px, 63% 1px, 74% 3px, 83% 0, 92% 3px, 100% 1px, 100% 100%, 0 100%);
-  filter: url(#ink-rough);
 }
 :root[data-theme='dark'] .t11-mcard::before {
   background: var(--card);

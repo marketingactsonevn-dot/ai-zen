@@ -44,8 +44,8 @@ export function drawLantern(lx: number, ly: number, Lh: number, lowQ: boolean): 
   const shade = s('g', { filter: fx('ink-wash') })
   const dry = s('g', { filter: fx('ink-dry') })
   const dryH = s('g', { filter: fx('t12-dryh') })
-  const ink = s('g', { filter: fx('ink-rough') })
-  const moss = s('g', { filter: fx('ink-wash') })
+  const ink = s('g')
+  const moss = s('g')
 
   // ground contact: a soft ink shadow under the base
   wash.append(path(blob(lx + 3 * u, ly + 0.6 * u, 27 * u, 3.4 * u, 31, 0.12), 't12-l-cast'))

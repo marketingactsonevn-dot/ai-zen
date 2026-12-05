@@ -8,12 +8,8 @@ export type TL = ReturnType<typeof gsap.timeline>
 const f1 = (n: number) => Math.round(n * 10) / 10
 const P = (p: Pt) => `${f1(p[0])} ${f1(p[1])}`
 
-export const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 export const poly = (pts: Pt[]) => `M${pts.map(P).join('L')}Z`
 export const ell = (cx: number, cy: number, rx: number, ry = rx) => `M${f1(cx - rx)} ${f1(cy)}a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(2 * rx)} 0a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(-2 * rx)} 0Z`
-export const rect = (x: number, y: number, w: number, h: number): Pt[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]
-export const rrD = (x: number, y: number, w: number, h: number, r: number) =>
-  `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`
 
 /** Points on an ellipse arc, angles in degrees (0 = right, 90 = down). */
 export function arc(cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, n = 24): Pt[] {
@@ -21,18 +17,6 @@ export function arc(cx: number, cy: number, rx: number, ry: number, a0: number, 
     const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180
     return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] as Pt
   })
-}
-
-/** A rounded rectangle traced as one brush loop that overlaps where it started. */
-export function rrPts(x: number, y: number, w: number, h: number, r: number): Pt[] {
-  return [
-    [x + r + 4, y],
-    ...arc(x + w - r, y + r, r, r, -90, 0, 4),
-    ...arc(x + w - r, y + h - r, r, r, 0, 90, 4),
-    ...arc(x + r, y + h - r, r, r, 90, 180, 4),
-    ...arc(x + r, y + r, r, r, 180, 270, 4),
-    [x + r + 12, y - 0.5],
-  ]
 }
 
 /** Hand-writing squiggle (loops like cursive) from x0 to x1 on baseline y. */
@@ -180,8 +164,8 @@ export class Pen {
     const outer = s('g', { transform })
     const wash = s('g', f('ink-wash'))
     const dry = s('g', f('ink-dry'))
-    const solid = s('g', f('ink-rough'))
-    const ink = s('g', f('ink-rough'))
+    const solid = s('g', null)
+    const ink = s('g', null)
     let mask: SVGMaskElement | undefined
     if (this.live) {
       const id = nextId('t15m')

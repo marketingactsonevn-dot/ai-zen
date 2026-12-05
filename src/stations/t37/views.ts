@@ -286,110 +286,134 @@ function near(kind: number, Q: number, H: number, seed: number): SVGElement[] {
   ]
 }
 
-/** the little planet: one pond, the four horizons curled round its rim as big silhouettes, each pointing outward */
+/** the little planet: centered pond with 4 UPRIGHT, instantly recognizable Kyoto horizon vignettes at N / E / S / W */
 function planet(cx: number, cy: number, R: number, seed: number, W = Infinity): SVGElement[] {
   const r = rng(seed + 99)
   const gid = nextId('t37v-pl')
+  const en = document.documentElement.lang === 'en'
+  const subs = en
+    ? ['Extreme future storm', 'Harm happening now', 'Rapid-progress dawn', 'Everyday-tech path']
+    : ['Bão rủi ro cực lớn', 'Tác hại đang xảy ra', 'Bình minh tăng tốc', 'Công nghệ đời thường']
   const stop = (o: number, a: number, cls: string) => s('stop', { offset: o, class: cls, 'stop-opacity': a })
   const out: SVGElement[] = [
     s('defs', null,
       s('radialGradient', { id: `${gid}-s` }, stop(0, 1, 't37v-pls'), stop(0.55, 0.7, 't37v-pls'), stop(1, 0, 't37v-pls')),
       s('radialGradient', { id: `${gid}-l` }, stop(0, 1, 't37v-pll'), stop(0.72, 0.9, 't37v-pll'), stop(1, 0, 't37v-pll')),
       s('radialGradient', { id: `${gid}-w`, cx: 0.45, cy: 0.42 }, stop(0, 1, 't37v-plw0'), stop(0.7, 1, 't37v-plw1'), stop(1, 1, 't37v-plw2'))),
-    s('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 2.2), fill: `url(#${gid}-s)` }),
-    s('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 1.5), fill: `url(#${gid}-l)` }),
+    s('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 2.25), fill: `url(#${gid}-s)` }),
+    s('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 1.48), fill: `url(#${gid}-l)` }),
   ]
-  // each horizon, big, its foot on the rim, turned to its compass point (outward is up)
-  for (const kind of [0, 1, 2, 3]) out.push(s('g', { class: `t37v-pl-q q${kind}`, transform: `translate(${f1(cx)} ${f1(cy)}) rotate(${AT[kind]}) translate(0 ${f1(-R * 1.03)}) scale(1.6)` }, ...vignette(kind, R, seed)))
 
   let moss = ''
-  for (let i = 0; i < 60; i++) {
-    const a = r() * Math.PI * 2, d = R * (1.0 + r() * 0.1)
-    moss += blob(cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (0.025 + r() * 0.04), R * (0.018 + r() * 0.02), seed + i, 0.3, 8)
+  for (let i = 0; i < 52; i++) {
+    const a = r() * Math.PI * 2, d = R * (1.01 + r() * 0.09)
+    moss += blob(cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (0.024 + r() * 0.036), R * (0.016 + r() * 0.02), seed + i, 0.3, 8)
   }
   out.push(s('circle', { class: 't37v-pl-shore', cx: f1(cx), cy: f1(cy), r: f1(R * 1.07) }), s('path', { class: 't37v-pl-moss', d: moss }))
   let rip = ''
-  for (let i = 0; i < 9; i++) {
-    const k = 0.32 + i * 0.075, a0 = r() * 360
+  for (let i = 0; i < 8; i++) {
+    const k = 0.34 + i * 0.075, a0 = r() * 360
     for (let j = 0; j < 3; j++) {
-      const a = ((a0 + j * 120 + r() * 30) * Math.PI) / 180, span = 0.6 + r() * 0.6
-      rip += stroke(Array.from({ length: 8 }, (_, q) => [cx + Math.cos(a + (q / 7) * span) * R * k, cy + Math.sin(a + (q / 7) * span) * R * k] as Pt), 0.8 + k * 1.4, 0.3, 0.3, 0.1)
+      const a = ((a0 + j * 120 + r() * 30) * Math.PI) / 180, span = 0.55 + r() * 0.55
+      rip += stroke(Array.from({ length: 8 }, (_, q) => [cx + Math.cos(a + (q / 7) * span) * R * k, cy + Math.sin(a + (q / 7) * span) * R * k] as Pt), 0.8 + k * 1.3, 0.3, 0.3, 0.1)
     }
   }
+  // faint compass cross lines inside the pond linking the 4 stones to their horizons
   out.push(
     s('circle', { cx: f1(cx), cy: f1(cy), r: f1(R), fill: `url(#${gid}-w)` }),
-    s('ellipse', { class: 't37v-pl-dawn', cx: f1(cx), cy: f1(cy + R * 0.6), rx: f1(R * 0.5), ry: f1(R * 0.28) }),
-    s('ellipse', { class: 't37v-pl-cloud', cx: f1(cx), cy: f1(cy - R * 0.6), rx: f1(R * 0.45), ry: f1(R * 0.22) }),
+    s('ellipse', { class: 't37v-pl-dawn', cx: f1(cx), cy: f1(cy + R * 0.58), rx: f1(R * 0.48), ry: f1(R * 0.24) }),
+    s('ellipse', { class: 't37v-pl-cloud', cx: f1(cx), cy: f1(cy - R * 0.58), rx: f1(R * 0.44), ry: f1(R * 0.2) }),
     s('path', { class: 't37v-pl-rip', d: rip }),
-    s('ellipse', { class: 't37v-pl-moon', cx: f1(cx - R * 0.5), cy: f1(cy - R * 0.1), rx: f1(R * 0.1), ry: f1(R * 0.05) }),
+    s('path', { class: 't37v-pl-axis', d: `M${f1(cx)} ${f1(cy - R * 0.96)}V${f1(cy + R * 0.96)}M${f1(cx - R * 0.96)} ${f1(cy)}H${f1(cx + R * 0.96)}` }),
+    s('ellipse', { class: 't37v-pl-moon', cx: f1(cx - R * 0.48), cy: f1(cy - R * 0.08), rx: f1(R * 0.09), ry: f1(R * 0.045) }),
     s('path', { class: 't37v-pl-rim', d: stroke(Array.from({ length: 40 }, (_, q) => [cx + Math.cos(Math.PI * (0.95 + q * 0.028)) * R * 0.99, cy + Math.sin(Math.PI * (0.95 + q * 0.028)) * R * 0.99] as Pt), Math.max(1.5, R * 0.015), 0.2, 0.2, 0.2) }))
-  // each horizon carries the name of the view it stands for, upright, out past the shore (audit 37-4)
+
+  // Four UPRIGHT miniature horizon landscapes positioned around the pond at N, E, S, W — never sideways or upside-down!
+  const narrow = W < 620
+  const sideDx = narrow ? R * 1.38 : R * 1.72
+  const vScale = narrow ? 0.78 : 1.04
+  const spots: { x: number; y: number; lx: number; ly: number; anchor: string }[] = [
+    { x: cx, y: cy - R * 1.12, lx: cx, ly: cy - R * (narrow ? 1.88 : 1.98), anchor: 'middle' }, // 0: North (storm)
+    { x: cx + sideDx, y: cy + R * 0.14, lx: cx + sideDx, ly: cy + R * (narrow ? 0.44 : 0.46), anchor: 'middle' }, // 1: East (village)
+    { x: cx, y: cy + R * (narrow ? 1.78 : 1.76), lx: cx, ly: cy + R * (narrow ? 2.04 : 2.02), anchor: 'middle' }, // 2: South (sunrise)
+    { x: cx - sideDx, y: cy + R * 0.14, lx: cx - sideDx, ly: cy + R * (narrow ? 0.44 : 0.46), anchor: 'middle' }, // 3: West (fields)
+  ]
   for (const kind of [0, 1, 2, 3]) {
-    const a = (AT[kind] * Math.PI) / 180, d = R * (kind % 2 ? 1.2 : 1.16)
-    const text = (V.carve[kind] ?? []).join(' '), fs = Math.max(13, R * 0.12), tw = text.length * fs * 0.52
-    const x = cx + Math.sin(a) * d
-    let y = cy - Math.cos(a) * d + (kind === 2 ? R * 0.1 : kind ? R * 0.04 : 0)
-    // a narrow frame: a side name that would run off the edge breaks onto its carved lines
-    const lines = V.carve[kind] ?? []
-    const split = lines.length > 1 && ((kind === 3 && x - tw < 4) || (kind === 1 && x + tw > W - 4))
-    if (split) y -= fs * 0.5
-    out.push(s('text', { class: 't37v-pl-name', x: f1(x), y: f1(y), 'text-anchor': kind === 1 ? 'start' : kind === 3 ? 'end' : 'middle', 'font-size': f1(fs) },
-      ...(split ? lines.map((l, j) => s('tspan', { x: f1(x), dy: j ? f1(fs * 1.15) : '0' }, l)) : [text])))
+    const sp = spots[kind]
+    // delicate ink ground line + upright vignette scene
+    out.push(
+      s('g', { class: `t37v-pl-q q${kind}`, transform: `translate(${f1(sp.x)} ${f1(sp.y)}) scale(${f1(vScale)})` },
+        s('path', { class: 't37v-pl-ground', d: stroke([[-R * 0.56, 2], [0, 0], [R * 0.56, 2]], Math.max(1.4, R * 0.014), 0.25, 0.25, 0.2) }),
+        ...vignette(kind, R, seed)))
+    // crisp upright label: speaker name + short plain-language motif caption
+    const who = (V.carve[kind] ?? []).join(' ')
+    const fs = Math.max(11.5, Math.min(14, R * 0.11))
+    const lx = clamp(sp.lx, 62, W - 62)
+    out.push(
+      s('g', { class: 't37v-pl-label' },
+        s('text', { class: 't37v-pl-name', x: f1(lx), y: f1(sp.ly), 'text-anchor': sp.anchor, 'font-size': f1(fs) }, who),
+        s('text', { class: 't37v-pl-sub', x: f1(lx), y: f1(sp.ly + fs * 1.24), 'text-anchor': sp.anchor, 'font-size': f1(fs * 0.86) }, subs[kind])))
   }
   return out
 }
 
-/** one horizon of the little planet as a big silhouette: foot at 0, 0 on the rim, outward toward −y, ~0.8 R tall */
+/** one upright horizon miniature: foot at 0, 0 on its ground line, extending upward toward −y */
 function vignette(kind: number, R: number, seed: number): SVGElement[] {
-  const reedsAt = (x: number, k: number) => reeds(x, 0, R * 0.16 * k, seed + kind * 13 + Math.round(x), 5)
-  if (kind === 0) return [...thunderhead(-R * 0.1, 0, R * 0.66, seed + 5, false), reedsAt(-R * 0.4, 1), reedsAt(R * 0.36, 0.8)]
+  const reedsAt = (x: number, k: number) => reeds(x, 0, R * 0.15 * k, seed + kind * 13 + Math.round(x), 4)
+  if (kind === 0) {
+    // North (CAIS): towering storm thunderhead with bright golden lightning bolt & rain veil
+    const hc = R * 0.66
+    return [
+      ...thunderhead(0, 0, hc, seed + 5, false),
+      s('path', { class: 't37v-pl-bolt', d: `M${f1(hc * 0.04)} ${f1(-hc * 0.34)}L${f1(-hc * 0.08)} ${f1(-hc * 0.14)}L${f1(hc * 0.04)} ${f1(-hc * 0.14)}L${f1(-hc * 0.07)} ${f1(hc * 0.02)}` }),
+      reedsAt(-R * 0.38, 0.9), reedsAt(R * 0.36, 0.8),
+    ]
+  }
   if (kind === 1) {
-    // the village: houses with lit windows, smoke rising
-    const u = R * 0.11
+    // East (Gebru / Bender): upright warm riverside village of 3 gabled Kyoto houses with glowing windows & chimney smoke
+    const u = R * 0.135
     let roofs = '', walls = '', win = '', smoke = ''
-    for (const [dx, k] of [[-2.2, 0.8], [-0.6, 1.1], [1.0, 0.9], [2.5, 0.75]] as const) {
-      const hx = dx * u * 1.1, q = u * k
-      walls += `M${f1(hx - q)} 0h${f1(q * 2)}v${f1(-q * 1.0)}h${f1(-q * 2)}Z`
-      roofs += `M${f1(hx - q * 1.45)} ${f1(-q * 0.85)}Q${f1(hx - q * 0.6)} ${f1(-q * 1.95)} ${f1(hx)} ${f1(-q * 2.1)}Q${f1(hx + q * 0.6)} ${f1(-q * 1.95)} ${f1(hx + q * 1.45)} ${f1(-q * 0.85)}Z`
-      win += `M${f1(hx - q * 0.55)} ${f1(-q * 0.66)}h${f1(q * 0.44)}v${f1(q * 0.38)}h${f1(-q * 0.44)}Z`
-      smoke += stroke(curve([hx + q * 0.3, -q * 2], [hx - u * 0.6, -R * 0.36], [hx + u * 1.4, -R * 0.66], 12), u * 0.36, 0.05, 0.9, 0.1)
+    for (const [dx, k] of [[-1.95, 0.88], [0, 1.12], [1.95, 0.86]] as const) {
+      const hx = dx * u * 1.05, q = u * k
+      walls += `M${f1(hx - q)} 0h${f1(q * 2)}v${f1(-q * 1.05)}h${f1(-q * 2)}Z`
+      roofs += `M${f1(hx - q * 1.48)} ${f1(-q * 0.95)}Q${f1(hx - q * 0.6)} ${f1(-q * 1.98)} ${f1(hx)} ${f1(-q * 2.18)}Q${f1(hx + q * 0.6)} ${f1(-q * 1.98)} ${f1(hx + q * 1.48)} ${f1(-q * 0.95)}Z`
+      win += `M${f1(hx - q * 0.58)} ${f1(-q * 0.72)}h${f1(q * 0.46)}v${f1(q * 0.44)}h${f1(-q * 0.46)}ZM${f1(hx + q * 0.14)} ${f1(-q * 0.72)}h${f1(q * 0.38)}v${f1(q * 0.44)}h${f1(-q * 0.38)}Z`
+      smoke += stroke(curve([hx + q * 0.3, -q * 2.1], [hx - u * 0.5, -R * 0.44], [hx + u * 1.1, -R * 0.72], 12), u * 0.32, 0.08, 0.9, 0.1)
     }
     return [
-      s('path', { class: 't37v-smoke', d: smoke, filter: 'url(#ink-wash)' }),
-      s('circle', { cx: 0, cy: f1(-u * 0.6), r: f1(R * 0.36), fill: 'url(#p2-lamp)', class: 't37v-winglow' }),
-      s('path', { class: 't37v-wall', d: walls }), s('path', { class: 't37v-win', d: win }), s('path', { class: 't37v-roof', d: roofs, filter: 'url(#ink-rough)' }),
-      reedsAt(-R * 0.42, 0.8),
+      s('path', { class: 't37v-smoke', d: smoke }),
+      s('circle', { cx: 0, cy: f1(-u * 0.8), r: f1(R * 0.44), fill: 'url(#p2-lamp)', class: 't37v-winglow' }),
+      s('path', { class: 't37v-wall', d: walls }), s('path', { class: 't37v-win', d: win }), s('path', { class: 't37v-roof', d: roofs }),
+      reedsAt(-R * 0.46, 0.8),
     ]
   }
   if (kind === 2) {
-    // the dawn about to blaze: the sun's rim on the edge, rays fanning, cloud bars lit from below
+    // South (Andreessen): upright golden sunrise cresting over gentle layered hills with fanning light rays
     let rays = ''
-    for (let i = 0; i < 9; i++) {
-      const a = (-72 + i * 18) * (Math.PI / 180), L = R * (0.7 + (i % 2) * 0.16), w = R * 0.035
+    for (let i = 0; i < 7; i++) {
+      const a = (-66 + i * 22) * (Math.PI / 180), L = R * (0.48 + (i % 2) * 0.12), w = R * 0.026
       const tx = Math.sin(a) * L, ty = -Math.cos(a) * L
       rays += `M0 0L${f1(tx - Math.cos(a) * w)} ${f1(ty - Math.sin(a) * w)}L${f1(tx + Math.cos(a) * w)} ${f1(ty + Math.sin(a) * w)}Z`
     }
-    let dark = '', lit = ''
-    for (let i = 0; i < 4; i++) {
-      const y = -R * (0.2 + i * 0.13), len = R * (0.9 - i * 0.14)
-      const pts: Pt[] = [[-len / 2, y], [0, y - R * 0.02], [len / 2, y + R * 0.01]]
-      dark += stroke(pts, R * 0.045, 0.3, 0.4, 0.06)
-      lit += stroke(pts.map(([x, yy]) => [x + 3, yy + R * 0.02] as Pt), R * 0.02, 0.3, 0.45, 0.06)
-    }
-    return [dawnGlow(0, 0, R * 1.2, R * 0.95, 3), s('circle', { class: 't37v-sunhalo', cx: 0, cy: 0, r: f1(R * 0.5), fill: 'url(#g13-sun)' }), s('path', { class: 't37v-rays', d: rays }), s('path', { class: 't37v-dawncloud', d: dark, filter: 'url(#ink-wash)' }), s('path', { class: 't37v-cloudlit', d: lit }),
-      s('path', { class: 't37v-sun', d: `M${f1(-R * 0.2)} 0A${f1(R * 0.2)} ${f1(R * 0.2)} 0 0 1 ${f1(R * 0.2)} 0Z` })]
+    return [
+      s('circle', { class: 't37v-sunhalo', cx: 0, cy: f1(-R * 0.04), r: f1(R * 0.48), fill: 'url(#g13-sun)' }),
+      s('path', { class: 't37v-rays', d: rays }),
+      s('path', { class: 't37v-sun', d: `M${f1(-R * 0.22)} 0A${f1(R * 0.22)} ${f1(R * 0.22)} 0 0 1 ${f1(R * 0.22)} 0Z` }),
+      hills(-R * 0.58, R * 0.58, 2, R * 0.16, seed + 22, 0.65, 3),
+    ]
   }
-  // the worn path out into ordinary fields, trees, the moon going down beyond
+  // West (Narayanan & Kapoor): upright serene path winding into green fields with trees & crescent moon above
   let rows = ''
-  for (let i = 0; i < 6; i++) rows += stroke([[-R * 0.5, -R * (0.06 + i * 0.05)], [R * 0.16, -R * (0.07 + i * 0.05)]], 1.2, 0.2, 0.2, 0.2)
+  for (let i = 0; i < 4; i++) rows += stroke([[-R * 0.48, -R * (0.04 + i * 0.05)], [R * 0.46, -R * (0.05 + i * 0.05)]], 1.1, 0.2, 0.2, 0.2)
   return [
-    s('g', { transform: `rotate(-${AT[3]}) translate(${f1(-R * 0.62)} ${f1(-R * 0.1)})` }, moon(0, 0, R * 0.09, seed, false)),
-    s('path', { class: 't37v-field', d: blob(-R * 0.16, -R * 0.17, R * 0.38, R * 0.16, seed + 5, 0.1) }),
+    s('g', { transform: `translate(${f1(-R * 0.34)} ${f1(-R * 0.56)})` }, moon(0, 0, R * 0.11, seed, false)),
+    hills(-R * 0.54, R * 0.54, -R * 0.16, R * 0.18, seed + 18, 0.72, 3),
+    s('path', { class: 't37v-field', d: blob(0, -R * 0.12, R * 0.48, R * 0.13, seed + 5, 0.12) }),
     s('path', { class: 'g13-ink t37v-rows', d: rows }),
-    s('path', { class: 't37v-path', d: stroke(curve([R * 0.05, 0], [R * 0.24, -R * 0.2], [-R * 0.06, -R * 0.44], 14), R * 0.04, 0.6, 0.1, 0.4) }),
-    s('path', { class: 't37v-tree', d: blob(R * 0.34, -R * 0.27, R * 0.08, R * 0.06, seed + 6, 0.3) + blob(-R * 0.4, -R * 0.4, R * 0.07, R * 0.05, seed + 7, 0.3) }),
-    s('path', { class: 'g13-ink', d: lines([[R * 0.34, -R * 0.12, R * 0.34, -R * 0.23], [-R * 0.4, -R * 0.27, -R * 0.4, -R * 0.36]], 1.8) }),
-    reedsAt(R * 0.44, 0.9),
+    s('path', { class: 't37v-path', d: stroke(curve([R * 0.04, 1], [R * 0.18, -R * 0.12], [-R * 0.08, -R * 0.28], 14), R * 0.045, 0.5, 0.1, 0.4) }),
+    s('path', { class: 't37v-tree', d: blob(R * 0.32, -R * 0.3, R * 0.09, R * 0.07, seed + 6, 0.3) + blob(-R * 0.28, -R * 0.34, R * 0.08, R * 0.06, seed + 7, 0.3) }),
+    s('path', { class: 'g13-ink', d: lines([[R * 0.32, -R * 0.12, R * 0.32, -R * 0.25], [-R * 0.28, -R * 0.16, -R * 0.28, -R * 0.3]], 1.8) }),
+    reedsAt(R * 0.42, 0.8),
   ]
 }
 
@@ -399,7 +423,7 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi, hooks: Hooks): 
   const planes = PLANES.map((_, p) => {
     const svg = s('svg', { class: 't37v-svg', 'aria-hidden': 'true' })
     const el = h('div', { class: `t37v-plane p${p}` }, svg)
-    return { el, svg }
+    return { el, svg, strip: null as SVGGElement | null }
   })
   const column = s('svg', { class: 't37v-column', 'aria-hidden': 'true' })
   const own = s('svg', { class: 't37v-own', 'aria-hidden': 'true' })
@@ -450,20 +474,25 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi, hooks: Hooks): 
     stormDx = tall ? 0.14 : 0.55
     STORM.k = tall ? 0.2 : 0.3
     // low / reduced motion never turns: the little planet is all there is, so the panorama is not painted at all
-    if (still) planes.forEach(({ svg }) => svg.replaceChildren())
-    else planes.forEach(({ svg }, p) => {
-      svg.setAttribute('viewBox', `0 0 ${f1(Q * 6)} ${f1(hh)}`)
-      svg.setAttribute('width', f1(Q * 6))
+    if (still) planes.forEach((plObj) => { plObj.svg.replaceChildren(); plObj.strip = null })
+    else planes.forEach((plObj, p) => {
+      const { svg } = plObj
+      svg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(hh)}`)
+      svg.setAttribute('width', f1(W))
       svg.setAttribute('height', f1(hh))
       const id = nextId(`t37v-q${p}`)
       const art = (kind: number) =>
         p === 0 ? (kind === 0 ? north(Q, hh, hy, 3750) : kind === 2 ? south(Q, hh, hy, 3750) : kind === 3 ? west(Q, hh, hy, 3750) : [mist(Q / 2, hy - hh * 0.1, Q * 0.5, hh * 0.07)])
           : p === 1 ? shore(kind, Q, hh, hy, 3750) : p === 2 ? water(kind, Q, hh, hy, 3750) : near(kind, Q, hh, 3750)
+      const moveKids: SVGElement[] = []
+      if (p === 1) moveKids.push(s('g', { class: 't37v-range' }, hills(0, Q * 6, hy, hh * 0.05, 3753, 1, 22)))
+      for (let j = -1; j <= 4; j++) moveKids.push(s('use', { href: `#${id}-${(j + 4) % 4}`, transform: `translate(${f1((j + 1) * Q)} 0)` }))
+      const strip = s('g', { class: 't37v-strip' }, ...moveKids) as SVGGElement
+      plObj.strip = strip
       const kids: SVGElement[] = [s('defs', null, ...[0, 1, 2, 3].map((kind) => s('g', { id: `${id}-${kind}` }, ...art(kind))))]
-      if (p === 2) kids.push(s('rect', { class: 't37v-water', x: 0, y: f1(hy), width: f1(Q * 6), height: f1(hh - hy), fill: `url(#${wid})` }))
-      if (p === 1) kids.push(s('g', { class: 't37v-range' }, hills(0, Q * 6, hy, hh * 0.05, 3753, 1, 22)))
-      for (let j = -1; j <= 4; j++) kids.push(s('use', { href: `#${id}-${(j + 4) % 4}`, transform: `translate(${f1((j + 1) * Q)} 0)` }))
-      if (p === 1) kids.push(mist(Q * 3, hy - hh * 0.004, Q * 3.2, hh * 0.025), s('rect', { class: 't37v-horizon', x: 0, y: f1(hy - 1), width: f1(Q * 6), height: 2 }))
+      if (p === 2) kids.push(s('rect', { class: 't37v-water', x: 0, y: f1(hy), width: f1(W), height: f1(hh - hy), fill: `url(#${wid})` }))
+      kids.push(strip)
+      if (p === 1) kids.push(mist(W * 0.5, hy - hh * 0.004, W * 0.7, hh * 0.025), s('rect', { class: 't37v-horizon', x: 0, y: f1(hy - 1), width: f1(W), height: 2 }))
       svg.replaceChildren(...kids)
     })
     // you stand on a dark stone at the bottom; the moon's broken road runs to it on the water
@@ -479,9 +508,10 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi, hooks: Hooks): 
       if (i % 3 === 0) spec += stroke([[cx - len * 0.12, y - 1], [cx + len * 0.14, y - 0.6]], 1 + t * 1.6, 0.3, 0.3, 0.1)
     }
     column.replaceChildren(s('g', { class: 't37v-road' }, s('path', { d: road }), s('path', { class: 't37v-spec', d: spec })))
-    // the planet: about 70 % of the frame's height with its horizons; the slip beside it (wide) or under (tall)
-    // (the pond R, its horizons reaching about 1.1 R further: the whole ≈ 0.8 of the frame's height)
-    P = tall ? { cx: W / 2, cy: hh * 0.42, R: Math.min(W * 0.24, hh * 0.15) } : { cx: W * 0.33, cy: hh * 0.53, R: hh * 0.215 }
+    // center the 4-stone synthesis pond cleanly in the frame (balanced left/right, generous vertical room for N/S horizons)
+    P = tall
+      ? { cx: W / 2, cy: hh * 0.42, R: Math.min(W * 0.21, hh * 0.145) }
+      : { cx: W * 0.5, cy: hh * 0.48, R: Math.min(W * 0.14, hh * 0.21) }
     pl.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(hh)}`)
     pl.replaceChildren(...planet(P.cx, P.cy, P.R, 3750, W))
     apply()
@@ -498,10 +528,10 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi, hooks: Hooks): 
       const top = SH * 0.685
       return void Object.assign(card.style, { left: '0px', top: `${f1(top)}px`, width: `${f1(W)}px`, maxHeight: `${f1(root.clientHeight - top - 2)}px`, transform: 'none' })
     }
-    // on the water beside the faced stone (all heard: in the right column, where the insight will be)
-    const w = Math.min(340, W * 0.26)
-    const x = hooks.all ? W * 0.64 : W * AX + stoneW * 0.64
-    Object.assign(card.style, { left: `${f1(x)}px`, top: `${f1(hooks.all ? SH * 0.2 : SH * 0.56)}px`, width: `${f1(w)}px`, maxHeight: `${f1(SH * 0.4)}px`, transform: '' })
+    // on the water beside the faced stone (all heard: right edge clear of centered pond + east village)
+    const w = Math.min(300, W * 0.23)
+    const x = hooks.all ? Math.min(W - w - 18, P.cx + P.R * 2.25) : W * AX + stoneW * 0.64
+    Object.assign(card.style, { left: `${f1(x)}px`, top: `${f1(hooks.all ? SH * 0.16 : SH * 0.56)}px`, width: `${f1(w)}px`, maxHeight: `${f1(SH * 0.42)}px`, transform: '' })
   }
 
   const stoneAt = (k: number) => AT[hooks.view[k] ?? k]
@@ -511,20 +541,21 @@ function stage(ctx: SceneCtx, host: HTMLElement, api: CircleApi, hooks: Hooks): 
     const pxPerDeg = Q / 90, cx = W * AX
     // parallax: each plane slides a little more or less than the turn, but all agree at every quarter's middle (period 90°)
     const par = (p: number) => (PLANES[p] - 1) * pxPerDeg * (90 / (2 * Math.PI)) * Math.sin((2 * Math.PI * yaw) / 90)
-    planes.forEach(({ el }, p) => {
+    planes.forEach(({ strip }, p) => {
+      if (!strip) return
       // x of the panorama's 0° at the screen centre, wrapped so a full copy always covers the frame
       let x = cx - (Q + Q / 2) - yaw * pxPerDeg - par(p)
       x = ((x % (Q * 4)) + Q * 4) % (Q * 4) - Q * 4
-      el.style.transform = `translateX(${f1(x)}px)`
+      strip.setAttribute('transform', `translate(${f1(x)} 0)`)
     })
     const all = hooks.all
     stones().forEach((b, k) => {
       const f = feet[k]
       if (!f) return
       if (all) {
-        // standing in the planet's pond, just inside the shore below their own horizon
-        const a = ((stoneAt(k) - 90) * Math.PI) / 180, R = P.R * 0.66
-        b.style.transform = `translate(${f1(P.cx + Math.cos(a) * R - f.x)}px, ${f1(P.cy + Math.sin(a) * R + P.R * 0.08 - f.y)}px) scale(${f1((P.R * 0.55) / bwPx)})`
+        // standing in the planet's pond, neatly inset at N / E / S / W with full readable stone scale
+        const a = ((stoneAt(k) - 90) * Math.PI) / 180, R = P.R * 0.6
+        b.style.transform = `translate(${f1(P.cx + Math.cos(a) * R - f.x)}px, ${f1(P.cy + Math.sin(a) * R + P.R * 0.1 - f.y)}px) scale(${f1((P.R * 0.66) / bwPx)})`
         b.style.visibility = ''
         return
       }

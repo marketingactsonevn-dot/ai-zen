@@ -276,7 +276,7 @@
   color: #2a1d10;
   /* a tanzaku of washi on a string, yellowed by its lantern; its torn lower edge */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 .35 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--grain-warm),
     linear-gradient(180deg, color-mix(in srgb, var(--lantern) 42%, #f6eedc), color-mix(in srgb, var(--lantern) 26%, #e8dcc2));
   clip-path: polygon(0 0, 100% 0, 100% 92%, 88% 100%, 72% 94%, 55% 100%, 38% 95%, 20% 100%, 0 94%);
   filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
@@ -322,7 +322,29 @@
 }
 .t35d-chalk {
   fill: var(--card);
-  opacity: 0.4;
+  opacity: 0.65;
+}
+.t35d-chalk-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--lantern) 55%, var(--card));
+  stroke-width: 1.3;
+  stroke-dasharray: 4 3;
+  opacity: 0.62;
+  transition: stroke 0.25s, opacity 0.25s;
+}
+.t35d-spot-num {
+  font: 600 8.5px/1 var(--sans);
+  fill: color-mix(in srgb, var(--card) 92%, var(--lantern));
+  opacity: 0.82;
+  pointer-events: none;
+}
+.t35d-spot:hover .t35d-chalk-ring {
+  stroke: var(--vermilion);
+  opacity: 0.95;
+}
+.t35d-spot.on .t35d-chalk-ring,
+.t35d-spot.on .t35d-spot-num {
+  opacity: 0;
 }
 .t35d-socket {
   fill: color-mix(in srgb, var(--rock-lo) 70%, var(--wash));
@@ -394,7 +416,11 @@
 }
 :root[data-theme='dark'] .t35d-chalk {
   fill: var(--moon);
-  opacity: 0.2;
+  opacity: 0.48;
+}
+:root[data-theme='dark'] .t35d-chalk-ring {
+  stroke: color-mix(in srgb, var(--lantern) 58%, var(--moon));
+  opacity: 0.56;
 }
 .t35d-seal {
   opacity: 0;
@@ -433,7 +459,12 @@
 .t35d.carry .t35d-chalk,
 .t35d-spot.missed .t35d-chalk {
   fill: var(--vermilion);
-  opacity: 0.6;
+  opacity: 0.8;
+}
+.t35d.carry .t35d-chalk-ring,
+.t35d-spot.missed .t35d-chalk-ring {
+  stroke: var(--vermilion);
+  opacity: 0.92;
 }
 .t35d-spot:focus-visible {
   outline: 2px solid var(--vermilion);
@@ -473,6 +504,7 @@
 }
 .t35d-bowl {
   position: absolute;
+  z-index: 26;
   cursor: grab;
   touch-action: none;
 }
@@ -560,12 +592,18 @@
 .t35d-bowl-label {
   position: absolute;
   left: 100%;
-  top: 18%;
-  width: 11em;
-  margin-left: 6px;
-  font: 400 13px/1.35 var(--serif);
-  color: var(--ink-2);
-  text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper);
+  top: 8%;
+  width: 13em;
+  margin-left: 10px;
+  padding: 5px 9px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--vermilion) 38%, var(--line));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 14px -8px var(--umbra);
+  font: 500 12.5px/1.35 var(--serif);
+  color: var(--ink);
   pointer-events: none;
 }
 .t35d-done {
@@ -576,26 +614,30 @@
   transition: opacity 1.2s 0.3s;
   opacity: 0;
 }
-/* the words: a strip along the bottom right of the table; the fact on a paper hung in the door */
+/* the words: crisp frosted strip clear of floor planks and shadow */
 .t35d-note {
   position: absolute;
-  font: 400 15px/1.45 var(--serif);
-  color: var(--card);
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.6), 0 0 2px rgba(0, 0, 0, 0.6);
-}
-:root[data-theme='dark'] .t35d-note {
+  z-index: 26;
+  font: 400 14.5px/1.45 var(--serif);
   color: var(--ink);
-  text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper);
 }
 .t35d-note p {
   margin: 0;
-  animation: p2-fade 0.6s var(--ease-soft) both;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 16px -8px var(--umbra);
+  animation: p2-fade 0.45s var(--ease-soft) both;
 }
 .t35d-note .miss {
-  color: color-mix(in srgb, var(--vermilion) 60%, var(--card));
+  color: color-mix(in srgb, var(--vermilion) 85%, var(--ink));
+  border-color: color-mix(in srgb, var(--vermilion) 50%, var(--line));
 }
 :root[data-theme='dark'] .t35d-note .miss {
-  color: var(--vermilion);
+  color: color-mix(in srgb, var(--vermilion) 75%, var(--ink));
 }
 .t35d-doorfact {
   position: absolute;
@@ -648,13 +690,15 @@
   text-shadow: 0 0 8px rgba(10, 14, 30, 0.75), 0 0 2px rgba(10, 14, 30, 0.8);
 }
 
-/* the soft edge into the page: a painted vignette on top (a CSS mask on the whole scene cost a 170 ms first frame) */
+/* soft side-only edge feathering: never covers the interactive bowl, floor sockets, or bottom controls */
 .t35d::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 25;
-  background: radial-gradient(125% 120% at 50% 50%, transparent 64%, var(--paper) 100%);
+  z-index: 24;
+  background:
+    linear-gradient(to right, var(--paper), transparent 3.5%, transparent 96.5%, var(--paper)),
+    linear-gradient(to bottom, color-mix(in srgb, var(--paper) 65%, transparent), transparent 4%);
   pointer-events: none;
 }
 /* phone: the hall's words lie over the pale floor boards, where light ink on a dark glow could not be read

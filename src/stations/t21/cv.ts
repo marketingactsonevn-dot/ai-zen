@@ -143,10 +143,10 @@ export function tones(p: Pal, k = 0, _back = true): Tones {
   const rimC = p.dark ? p.moon : mix(p.moon, [255, 255, 255], 0.6)
   return {
     ol: col(f(ink)), shell: col(f(far)), hi: col(f(mix(ink, p.fog, 0.4))), lo: col(f(ink), 0.22),
-    ceramic: col(f(p.dark ? [155, 164, 157] : [167, 181, 178])), nickel: col(f(p.dark ? [100, 119, 120] : [105, 123, 124])), seam: col(f(p.dark ? [231, 199, 142] : [166, 98, 73])),
-    rim: col(rimC, 0.95 * (1 - k * 0.75)), joint: col(f(mix(ink, p.fog, 0.1))), visor: col(f(mix(ink, p.fog, 0.32))), eye: col(p.lantern),
-    ghost: p.dark ? col(mix(p.mist, p.moon, 0.4), 0.55) : 'rgba(255,255,255,0.86)', ghostEdge: p.dark ? col(p.moon, 0.45) : col(p.ink3, 0.5),
-    shadow: col(p.umbra, p.dark ? 0.5 : 0.22),
+    ceramic: col(f(p.dark ? [212, 218, 224] : [184, 196, 198])), nickel: col(f(p.dark ? [116, 144, 166] : [102, 122, 134])), seam: col(f(p.dark ? [246, 206, 134] : [196, 98, 66])),
+    rim: col(rimC, 0.98 * (1 - k * 0.7)), joint: col(f(mix(ink, p.fog, 0.14))), visor: col(f(p.dark ? [16, 30, 52] : [36, 48, 62])), eye: col(p.lantern),
+    ghost: p.dark ? col(mix(p.mist, p.moon, 0.46), 0.64) : 'rgba(255,255,255,0.88)', ghostEdge: p.dark ? col(p.moon, 0.55) : col(p.ink3, 0.56),
+    shadow: col(p.umbra, p.dark ? 0.52 : 0.24),
   }
 }
 /** Tones fogged in steps (index 0 = clear … n = almost mist), chosen per draw. */
@@ -235,29 +235,28 @@ export function figure(c: CanvasRenderingContext2D, x: number, y: number, k: num
   }
 }
 
-// Paths use a local chassis coordinate system. Reuse the tooling on both the race
-// and the front-view comparison, with joints and a counter-swing driven by the same rig.
-const spar = new Path2D('M.04 -.27 Q.11 -.53 .27 -.51 L.72 -.37 Q.89 -.33 .96 -.18 L.92 .2 .75 .32 .26 .5 Q.08 .51 .04 .27Z')
-const housing = new Path2D('M.12 -.3 Q.22 -.51 .38 -.47 L.73 -.31 .85 -.16 .74 -.02 .32 .19 .15 .11Z')
-const crest = new Path2D('M.15 -.28 Q.3 -.49 .43 -.43 L.72 -.29')
-const piston = new Path2D('M.3 .28 L.76 .15 .9 .16 .79 .26 .31 .38Z')
-const boot = new Path2D('M-.055 .09 L.04 .1 Q.085 .08 .087 .035 L.082 .013 .047 .003 -.074 .001 -.16 .014 Q-.165 .033 -.14 .052 L-.072 .073Z')
-const pelvis = new Path2D('M-.142 .04 Q-.102 .102 -.037 .078 L.117 .057 .15 .018 .113 -.07 .018 -.1 -.113 -.07Z')
-const spine = new Path2D('M-.12 .014 Q-.158 .14 -.184 .301 L-.166 .41 -.099 .47 .073 .495 .165 .452 .196 .402 .15 .235 .1 .051 .035 -.018Z')
-const farPanel = new Path2D('M-.17 .376 Q-.155 .445 -.105 .47 L-.035 .478 -.012 .331 -.062 .227 -.132 .235Z')
-const nearPanel = new Path2D('M.002 .478 L.073 .492 .155 .446 .178 .403 .146 .307 .079 .245 .023 .235 -.023 .313Z')
-const neckGuard = new Path2D('M-.116 .464 L-.067 .521 .048 .534 .108 .477 .071 .452 -.029 .467Z')
-const crown = new Path2D('M-.111 -.036 Q-.136 .03 -.119 .086 Q-.11 .156 -.023 .164 Q.057 .169 .096 .123 L.111 .053 .095 -.052 .059 -.104 -.019 -.116 -.079 -.084Z')
-const helmetPanel = new Path2D('M-.119 .057 Q-.106 .148 -.024 .153 Q.061 .162 .092 .105 L.078 .062 .016 .034 -.063 .017Z')
-const facePlate = new Path2D('M-.114 .027 L-.065 .049 .077 .063 .094 .037 .061 .004 -.068 -.011 -.104 -.006Z')
+// Sleeker karakuri / porcelain-and-lacquer chassis paths (local metre coordinates)
+const spar = new Path2D('M.05 -.22 Q.14 -.46 .31 -.44 L.76 -.30 Q.91 -.25 .97 -.14 L.93 .16 .76 .27 .28 .42 Q.10 .43 .05 .22Z')
+const housing = new Path2D('M.13 -.24 Q.24 -.44 .42 -.40 L.76 -.25 .88 -.13 .76 -.01 .34 .16 .16 .09Z')
+const crest = new Path2D('M.16 -.23 Q.32 -.42 .46 -.37 L.76 -.24')
+const piston = new Path2D('M.32 .23 L.78 .12 .91 .13 .80 .22 .33 .32Z')
+const boot = new Path2D('M-.05 .085 L.045 .095 Q.09 .072 .092 .032 L.085 .012 .045 .002 -.078 .001 -.165 .016 Q-.168 .036 -.142 .054 L-.07 .072Z')
+const pelvis = new Path2D('M-.132 .038 Q-.096 .096 -.034 .074 L.112 .054 .142 .016 .106 -.066 .016 -.094 -.106 -.066Z')
+const spine = new Path2D('M-.112 .012 Q-.15 .14 -.178 .305 L-.162 .418 -.096 .476 .078 .502 .17 .456 .194 .402 .148 .235 .096 .05 .032 -.016Z')
+const farPanel = new Path2D('M-.168 .38 Q-.152 .45 -.102 .476 L-.032 .484 -.01 .335 -.06 .232 -.128 .24Z')
+const nearPanel = new Path2D('M.004 .484 L.076 .498 .162 .45 .184 .404 .15 .308 .082 .246 .024 .238 -.02 .316Z')
+const neckGuard = new Path2D('M-.11 .47 L-.064 .528 .052 .54 .112 .482 .072 .456 -.028 .472Z')
+const crown = new Path2D('M-.106 -.034 Q-.134 .032 -.118 .092 Q-.106 .162 -.02 .17 Q.06 .175 .098 .126 L.112 .054 .094 -.048 .058 -.098 -.018 -.11 -.076 -.08Z')
+const helmetPanel = new Path2D('M-.116 .062 Q-.102 .154 -.02 .16 Q.064 .168 .094 .108 L.08 .064 .018 .038 -.06 .022Z')
+const facePlate = new Path2D('M-.108 .028 Q-.02 .052 .082 .056 L.094 .034 Q-.01 .012 -.098 .002Z')
 function hub(c: CanvasRenderingContext2D, index: number, r: number, t: Tones, far: boolean) {
   const x = J[index], y = J[index + 1]
   c.fillStyle = t.ol
-  c.beginPath(); c.ellipse(x, y, r, r * .92, -.28, 0, Math.PI * 2); c.fill()
+  c.beginPath(); c.ellipse(x, y, r * 0.92, r * 0.84, -.28, 0, Math.PI * 2); c.fill()
   c.fillStyle = far ? t.hi : t.nickel
-  c.beginPath(); c.ellipse(x - .004, y + .003, r * .71, r * .69, -.28, 0, Math.PI * 2); c.fill()
-  c.fillStyle = t.ol
-  c.beginPath(); c.arc(x, y, r * .25, 0, Math.PI * 2); c.fill()
+  c.beginPath(); c.ellipse(x - .004, y + .003, r * .62, r * .60, -.28, 0, Math.PI * 2); c.fill()
+  c.fillStyle = far ? t.ol : t.seam
+  c.beginPath(); c.arc(x, y, r * .22, 0, Math.PI * 2); c.fill()
 }
 function casting(c: CanvasRenderingContext2D, a: number, b: number, width: number, t: Tones, far: boolean) {
   const dx = J[b] - J[a], dy = J[b + 1] - J[a + 1]

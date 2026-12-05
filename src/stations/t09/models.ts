@@ -224,15 +224,15 @@ export function modelsScene(ctx: SceneCtx) {
       const open = (ps: Pt[]) => (ps.length > 1 ? `M${ps.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}` : '')
       const rr = rng(90 + i)
       const g = s('g', { class: 't9m-body' },
-        s('path', { d, fill: `url(#${uid}-st)`, filter: 'url(#ink-rough)' }),
+        s('path', { d, fill: `url(#${uid}-st)` }),
         s('path', { class: 'shade', d: path([...lower.map(([x, y]) => [x, y] as Pt), [q.w * 0.05, -q.h * 0.35]]), filter: 'url(#ink-wash)' }),
-        s('path', { class: 'edge', d, filter: 'url(#ink-rough)' }),
+        s('path', { class: 'edge', d }),
         s('path', { class: 'rim', d: open(upper) }),
         s('g', { class: 'dry', filter: 'url(#ink-dry)' }, ...[0, 1].map((j) => {
           const x0 = -q.w * (0.3 - j * 0.42) + rr() * 6, y0 = -q.h * (0.78 + rr() * 0.1)
           return s('path', { d: `M${f1(x0)} ${f1(y0)} Q ${f1(x0 + q.w * 0.1)} ${f1(y0 - 3)} ${f1(x0 + q.w * 0.18)} ${f1(y0 + q.h * 0.08)}`, 'stroke-width': f1(2.5 + j * 1.5) })
         })),
-        i === groups[0][0] || i === groups[1][1] ? s('path', { class: 'moss', d: ell(-q.w * 0.18, -q.h * 0.93, q.w * 0.11, q.h * 0.07), filter: 'url(#ink-rough)' }) : null)
+        i === groups[0][0] || i === groups[1][1] ? s('path', { class: 'moss', d: ell(-q.w * 0.18, -q.h * 0.93, q.w * 0.11, q.h * 0.07) }) : null)
       const pos = s('g', { transform: `translate(${f1(q.x)} ${f1(q.y)})` }, g)
       if (i === sel) gsap.set(g, { y: -8 })
       Object.assign(btns[i].style, { left: `${q.x - q.w / 2}px`, top: `${q.y - q.h - 4}px`, width: `${q.w}px`, height: `${q.h + 10}px` })

@@ -103,7 +103,7 @@ export function soraScene(ctx: SceneCtx) {
     pic.append(bird)
     film.append(pic)
     g.append(film)
-    g.append(path(brush([[sx - 1, sy], [sx + sw + 1, sy + 0.3], [sx + sw + 0.5, sy + sh], [sx - 0.5, sy + sh + 0.3], [sx - 1, sy]], Math.max(1.4, sw * 0.004), { a: 0.02, b: 0.03, min: 0.6, straight: true }), 'k2', { filter: ctx.quality === 'low' ? null : 'url(#ink-rough)' }))
+    g.append(path(brush([[sx - 1, sy], [sx + sw + 1, sy + 0.3], [sx + sw + 0.5, sy + sh], [sx - 0.5, sy + sh + 0.3], [sx - 1, sy]], Math.max(1.4, sw * 0.004), { a: 0.02, b: 0.03, min: 0.6, straight: true }), 'k2'))
     for (const x of [sx + sw * 0.25, sx + sw * 0.75]) g.append(path(brush([[x, top + 5], [x, sy]], 1, { a: 0, b: 0, min: 1, straight: true }), 'k3'))
     // the name hangs from the beam on a small wooden sign
     const fs = Math.max(12, Math.min(19, sw * 0.042))

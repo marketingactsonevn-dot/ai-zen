@@ -86,7 +86,6 @@ export function noise(x: number, y = 0): number {
   const c = PERM[X + PERM[Y + 1] * 255 | 0], d = PERM[X + 1 + PERM[Y + 1] * 255 | 0]
   return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v
 }
-export const fbm = (x: number, y = 0) => noise(x, y) * 0.55 + noise(x * 2.1 + 7, y * 2.1 + 3) * 0.3 + noise(x * 4.3 + 1, y * 4.3 + 9) * 0.15
 
 /** Px from the bottom of the art's laid-out height hh down to the player's bottom edge: a painting bleeds under the
  *  scene foot (insight, prompt pill, rail) so water / sand runs to the bottom and melts into the paper. Read-only. */

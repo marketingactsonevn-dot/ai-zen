@@ -134,7 +134,7 @@ export function gateScene(ctx: SceneCtx) {
         ...[0.82, 0.62, 0.42].map((f) => s('path', { class: 'rk', d: ell(cx + rx * 0.04, cy + ry * 0.04, rx * f, ry * f) })),
         s('path', { class: 'm', 'fill-opacity': 0.16, d: ell(cx - rx * 0.55, cy - ry * 0.45, rx * 0.4, ry * 0.32), filter: 'url(#ink-wash)' }),
         s('path', { class: 'm', 'fill-opacity': 0.12, d: ell(cx + rx * 0.5, cy + ry * 0.5, rx * 0.3, ry * 0.25), filter: 'url(#ink-wash)' }),
-        s('g', { class: 'm', filter: 'url(#ink-rough)' }, ...Array.from({ length: 12 }, () => {
+        s('g', { class: 'm' }, ...Array.from({ length: 12 }, () => {
           const t = Math.PI * (1.05 + fr() * 0.5)
           return s('path', { d: ell(cx + rx * 0.9 * Math.cos(t), cy + ry * 0.86 * Math.sin(t), 1.5 + fr() * 2.5, 1 + fr() * 1.5), 'fill-opacity': (0.3 + fr() * 0.4).toFixed(2) })
         })))
@@ -144,7 +144,7 @@ export function gateScene(ctx: SceneCtx) {
       const gw = wide ? 9 : 10 // half-width of the gate opening, degrees
       const atGate = (a: number) => Math.abs(((((a - ga) % 360) + 540) % 360) - 180) > 180 - gw - 1
       function* fence(into: SVGSVGElement, a0: number, a1: number, far: boolean) {
-        const g = s('g', { class: 't17g-fence', filter: 'url(#ink-rough)' })
+        const g = s('g', { class: 't17g-fence' })
         into.append(g)
         const op = far ? 0.42 : 0.82
         const sc = far ? 0.86 : 1
@@ -193,7 +193,7 @@ export function gateScene(ctx: SceneCtx) {
       const over = sz * 0.3
       const lt: Pt = [l[0], l[1] - gh]
       const rt: Pt = [r[0], r[1] - gh]
-      front.append(s('g', { class: 'k', filter: 'url(#ink-rough)' },
+      front.append(s('g', { class: 'k' },
         s('path', { 'fill-opacity': 0.12, class: 'sh', d: ell((l[0] + r[0]) / 2, (l[1] + r[1]) / 2 + 2, Math.abs(r[0] - l[0]) * 0.55 + 4, sz * 0.08), filter: 'url(#ink-wash)' }),
         s('path', { d: brush([[l[0], l[1] + 2], [l[0] + 0.6, l[1] - gh * 0.5], [lt[0], lt[1] + 3]], Math.max(2.6, sz * 0.09), { a: 0.04, b: 0.06, min: 0.7 }) }),
         s('path', { d: brush([[r[0], r[1] + 2], [r[0] - 0.6, r[1] - gh * 0.5], [rt[0], rt[1] + 3]], Math.max(2.6, sz * 0.09), { a: 0.04, b: 0.06, min: 0.7 }) }),
@@ -207,7 +207,7 @@ export function gateScene(ctx: SceneCtx) {
       const steps = s('g', { class: 't17g-steps' })
       pts.slice(1, -1).forEach(([x, y], i) => {
         const w = sz * (0.22 + 0.04 * Math.sin(i * 1.7))
-        steps.append(s('path', { class: 'st', d: ell(x, y, w, w * 0.42), filter: 'url(#ink-rough)' }), s('path', { class: 'sh', 'fill-opacity': 0.4, d: brush([[x - w, y + 1], [x, y + w * 0.44], [x + w, y]], Math.max(1, w * 0.12)) }))
+        steps.append(s('path', { class: 'st', d: ell(x, y, w, w * 0.42) }), s('path', { class: 'sh', 'fill-opacity': 0.4, d: brush([[x - w, y + 1], [x, y + w * 0.44], [x + w, y]], Math.max(1, w * 0.12)) }))
       })
       back.append(steps)
       walk = s('path', { d: `M${pts.map((p) => p.join(' ')).join('L')}`, fill: 'none', stroke: 'none' })
@@ -233,12 +233,12 @@ export function gateScene(ctx: SceneCtx) {
         s('path', { class: 'k t17g-door', 'fill-opacity': 0.3, d: doorD, filter: 'url(#ink-wash)' }),
         doorLit,
         // a short noren curtain over the doorway, and the shoji's thin frame
-        s('g', { class: 'k', 'fill-opacity': 0.75, filter: 'url(#ink-rough)' },
+        s('g', { class: 'k', 'fill-opacity': 0.75 },
           ...[-1, 0, 1].map((j) => s('path', { d: brush([[hx + j * dw * 0.66, by + bh * 0.22], [hx + j * dw * 0.66 + 0.3, by + bh * 0.46]], dw * 0.56, { a: 0.02, b: 0.3, min: 0.5, wob: 0.03 }) })),
           s('path', { d: brush([[hx - dw * 1.15, by + bh * 0.2], [hx + dw * 1.15, by + bh * 0.2]], Math.max(1.4, hs * 0.022), { a: 0.1, b: 0.1, min: 0.6 }) })),
         s('g', { class: 'k', 'fill-opacity': 0.35 },
           ...[0.38, 0.62].map((f) => s('path', { d: brush([[hx + dw + 3, by + bh * f], [bx + bw * 0.94, by + bh * f]], 1, { a: 0.1, b: 0.1, min: 0.7 }) }))),
-        s('g', { class: 'k', filter: 'url(#ink-rough)' },
+        s('g', { class: 'k' },
           s('path', { d: brush([[bx + 1, hy + 1], [bx + 1.5, by]], Math.max(1.6, hs * 0.03), { a: 0.05, b: 0.1, min: 0.6 }) }),
           s('path', { d: brush([[bx + bw - 1, hy + 1], [bx + bw - 1.5, by]], Math.max(1.6, hs * 0.03), { a: 0.05, b: 0.1, min: 0.6 }) }),
           s('path', { d: brush([[bx - hs * 0.08, hy + 1], [bx + bw + hs * 0.1, hy + 0.5]], Math.max(1.8, hs * 0.035), { a: 0.1, b: 0.2 }) }),

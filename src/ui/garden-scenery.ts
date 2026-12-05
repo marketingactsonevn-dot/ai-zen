@@ -4,28 +4,41 @@ import './garden-scenery.css'
 
 type Context = CanvasRenderingContext2D
 type Colors = {
-  distant: string; hill: string; shade: string; ground: string; grove: string;
-  stroke: string; roof: string; wood: string; wall: string; water: string; gleam: string; leaf: string; petal: string
+  skyTop: string; skyMid: string; skyHor: string; mist: string
+  distant: string; hill: string; shade: string; ground: string; grove: string
+  stroke: string; roof: string; wood: string; wall: string; water: string; waterDeep: string
+  gleam: string; leaf: string; leafHi: string; petal: string
 }
 
+// Restrained Shibui Zen palettes (Kanso · Yūgen · Ma):
+// Day = unbleached Kyoto washi morning mist, sage-ink ridges, Shirakawa white gravel, muted cinnabar lacquer
+// Moon = silvery-indigo washi & midnight ai-iro moonlight, warm hushed amber candlelight
 const day: Colors = {
-  distant: '#b9c3af', hill: '#8d9c83', shade: '#637b65', ground: '#d6cdb3', grove: '#465e4c', stroke: '#35443d',
-  roof: '#444f43', wood: '#81654b', wall: '#e1c89e', water: '#8eaca7', gleam: '#f8e7b7', leaf: '#8f9d62', petal: '#ba7058',
+  skyTop: '#f2ecde', skyMid: '#ebe1cc', skyHor: '#e4d5ba', mist: '#f0e7d5',
+  distant: '#a9b6ae', hill: '#7a9087', shade: '#4d645c', ground: '#e7decb', grove: '#2c423a',
+  stroke: '#24302c', roof: '#2a373d', wood: '#7b5239', wall: '#f6ebd5',
+  water: '#7a9aa2', waterDeep: '#51737d', gleam: '#f5d48a', leaf: '#486355', leafHi: '#718c7b', petal: '#b24735',
 }
 const darkDay: Colors = {
-  distant: '#414f43', hill: '#344a3a', shade: '#253e32', ground: '#354038', grove: '#1b392d', stroke: '#75826a',
-  roof: '#20312c', wood: '#8d7660', wall: '#a48a65', water: '#364f4e', gleam: '#e2bb78', leaf: '#75865c', petal: '#be7659',
+  skyTop: '#08111a', skyMid: '#101f2d', skyHor: '#1b3040', mist: '#162836',
+  distant: '#213543', hill: '#172834', shade: '#0f1d27', ground: '#13202a', grove: '#0c1c1e',
+  stroke: '#070f16', roof: '#0e1923', wood: '#6d4b37', wall: '#d0b286',
+  water: '#132938', waterDeep: '#091724', gleam: '#f2cf8c', leaf: '#26433c', leafHi: '#4e7366', petal: '#bf503c',
 }
 const moon: Colors = {
-  distant: '#a5afbd', hill: '#899cae', shade: '#657c92', ground: '#b8bec5', grove: '#4f657b', stroke: '#3b4e65',
-  roof: '#34475f', wood: '#74697b', wall: '#c0b5a2', water: '#7899af', gleam: '#fff1bf', leaf: '#778d8e', petal: '#a86665',
+  skyTop: '#d5dfe9', skyMid: '#e3eaf2', skyHor: '#ecebe4', mist: '#e5ecf3',
+  distant: '#97abc0', hill: '#6d849d', shade: '#485f78', ground: '#d5dce3', grove: '#2a4056',
+  stroke: '#1f2f42', roof: '#213147', wood: '#665359', wall: '#ede2d0',
+  water: '#6a8aa7', waterDeep: '#476683', gleam: '#f6e4b4', leaf: '#446370', leafHi: '#708f99', petal: '#ad4f44',
 }
 const darkMoon: Colors = {
-  distant: '#3b4560', hill: '#283956', shade: '#182a49', ground: '#273347', grove: '#172840', stroke: '#677d96',
-  roof: '#12223c', wood: '#917780', wall: '#a2998d', water: '#233e5e', gleam: '#f1ce8f', leaf: '#496b68', petal: '#956673',
+  skyTop: '#060e1c', skyMid: '#0d1c36', skyHor: '#172e50', mist: '#132744',
+  distant: '#1c3354', hill: '#122442', shade: '#0b1830', ground: '#101e33', grove: '#091729',
+  stroke: '#040a14', roof: '#081224', wood: '#735449', wall: '#d1b389',
+  water: '#0d223e', waterDeep: '#061327', gleam: '#f7e1a5', leaf: '#1d404d', leafHi: '#3d6b75', petal: '#bd5244',
 }
 
-// Each clearing has a different horizon, shoreline and subject.
+// Each clearing has a distinct horizon, shoreline, and quiet architectural/natural landmark.
 const clearings = [
   { motif: 'gate', bend: .56, water: .75, hill: .26, seed: 11 },
   { motif: 'pagoda', bend: .68, water: .37, hill: .42, seed: 16 },
@@ -33,7 +46,7 @@ const clearings = [
   { motif: 'bamboo', bend: .63, water: .55, hill: .32, seed: 19 },
   { motif: 'bridge', bend: .67, water: .68, hill: .33, seed: 10 },
   { motif: 'terrace', bend: .75, water: .42, hill: .51, seed: 83 },
-  { motif: 'observatory', bend: .75, water: .3, hill: .66, seed: 24 },
+  { motif: 'observatory', bend: .74, water: .3, hill: .64, seed: 24 },
   { motif: 'cave', bend: .72, water: .8, hill: .57, seed: 77 },
   { motif: 'islet', bend: .72, water: .29, hill: .38, seed: 35 },
   { motif: 'mill', bend: .69, water: .72, hill: .58, seed: 61 },
@@ -46,6 +59,14 @@ const dryClearings = new Set([1, 2, 4, 6, 7, 11, 13])
 const rnd = (seed: number) => {
   const value = Math.sin(seed * 12.9898 + 7.27) * 43758.5453
   return value - Math.floor(value)
+}
+
+function rgba(hex: string, alpha: number): string {
+  const h = hex.replace('#', '')
+  const r = parseInt(h.slice(0, 2), 16)
+  const g = parseInt(h.slice(2, 4), 16)
+  const b = parseInt(h.slice(4, 6), 16)
+  return `rgba(${r},${g},${b},${alpha.toFixed(3)})`
 }
 
 function fill(g: Context, path: string, color: string, alpha = 1) {
@@ -75,305 +96,608 @@ function oval(g: Context, x: number, y: number, rx: number, ry: number, color: s
   g.globalAlpha = previous
 }
 
-function ridge(g: Context, w: number, y: number, height: number, peak: number, seed: number, color: string) {
-  const samples = Array.from({ length: 25 }, (_, i) => {
-    const x = i / 24
-    const backbone = Math.exp(-Math.abs(x - peak) * 6) * .95 + Math.exp(-Math.abs(x - (peak - .39)) * 10) * .42
-    const edge = .13 * Math.cos(i * .94 + seed) + .115 * rnd(seed + i * 59)
+/** Atmospheric sumi-e mountain ridge dissolving smoothly into valley mist (no hard cutout edges). */
+function ridge(g: Context, w: number, y: number, height: number, peak: number, seed: number, color: string, mist: string) {
+  const samples = Array.from({ length: 33 }, (_, i) => {
+    const x = i / 32
+    const backbone =
+      Math.exp(-Math.pow((x - peak) * 3.5, 2)) * 0.88 +
+      Math.exp(-Math.pow((x - (peak - 0.36)) * 4.8, 2)) * 0.44 +
+      Math.exp(-Math.pow((x - (peak + 0.35)) * 5.1, 2)) * 0.35
+    const edge = 0.055 * Math.sin(i * 0.6 + seed) + 0.03 * Math.cos(i * 1.25 + seed * 2)
     return [x * w, y - height * (backbone + edge)]
   })
   const path = samples.reduce((d, p, i) => {
     if (!i) return `M0 ${p[1]}`
-    const [x, y] = samples[i - 1]
-    return d + `Q${x} ${y} ${(x + p[0]) / 2} ${(y + p[1]) / 2}`
+    const [x, y0] = samples[i - 1]
+    return d + `Q${x} ${y0} ${(x + p[0]) / 2} ${(y0 + p[1]) / 2}`
   }, '')
-  const gradient = g.createLinearGradient(0, y - height, 0, y + height * .32)
-  gradient.addColorStop(0, color)
-  gradient.addColorStop(.52, color + 'b1')
-  gradient.addColorStop(1, color + '00')
-  const silhouette = new Path2D(path + `L${w} ${samples.at(-1)![1]} V${y + height} H0Z`)
+  const gradient = g.createLinearGradient(0, y - height, 0, y + height * 0.25)
+  gradient.addColorStop(0, rgba(color, 0.86))
+  gradient.addColorStop(0.56, rgba(color, 0.52))
+  gradient.addColorStop(0.86, rgba(mist, 0.18))
+  gradient.addColorStop(1, rgba(mist, 0))
+  const silhouette = new Path2D(path + `L${w} ${samples.at(-1)![1]} V${y + height * 0.4} H0Z`)
   g.fillStyle = gradient
   g.fill(silhouette)
-  line(g, path, color, .6, .43)
+}
+
+/** Soft misty ink-wash wooded grove cluster on distant mountain shoulders (replaces uniform vertical spikes). */
+function distantShorinzu(g: Context, x: number, baseY: number, h: number, c: Colors, seed: number, alpha: number) {
   g.save()
-  g.clip(silhouette)
-  for (let i = 0; i < 13; i++) {
-    const start = rnd(seed + i * 42)
-    const x = w * start
-    const edge = samples[Math.round(start * 24)][1]
-    const direction = start > peak ? 1 : -1
-    const len = w * (.024 + rnd(seed - i * 31) * .045) * direction
-    const dy = height * (.06 + rnd(seed + i * 39) * .45)
-    line(g,`M${x} ${edge - 2}q${len * .71} ${dy * .35} ${len} ${dy}t${len * .44} ${dy * .43}`,color,.55,.26)
+  g.globalAlpha *= alpha
+  // Organic undulating cluster of overlapping soft ink-wash pine crowns melting smoothly into valley fog
+  const crowns = 5
+  for (let i = 0; i < crowns; i++) {
+    const u = i / (crowns - 1) - 0.5
+    const cx = x + u * h * 1.45 + (rnd(seed + i * 19) - 0.5) * h * 0.28
+    const ch = h * (0.62 + Math.cos(u * Math.PI * 1.1) * 0.42 + rnd(seed + i * 31) * 0.22)
+    const cw = ch * (0.34 + rnd(seed + i * 13) * 0.16)
+    const cy = baseY - ch * 0.55
+
+    const cg = g.createRadialGradient(cx, cy - ch * 0.1, cw * 0.08, cx, cy, Math.max(cw, ch * 0.6))
+    cg.addColorStop(0, rgba(c.grove, 0.78))
+    cg.addColorStop(0.55, rgba(c.shade, 0.4))
+    cg.addColorStop(1, rgba(c.mist, 0))
+    g.fillStyle = cg
+    g.beginPath()
+    g.ellipse(cx, cy, cw * 1.1, ch * 0.62, 0, 0, Math.PI * 2)
+    g.fill()
   }
   g.restore()
 }
 
+/**
+ * Painterly Sumi-e / Nihonga Kuromatsu pine foliage cloud:
+ * Feathered layered ink wash + delicate radiating fine pine needles (ZERO black turtle-shell outlines or umbrella spokes!).
+ */
+function sumiPineTuft(g: Context, cx: number, cy: number, rx: number, ry: number, c: Colors, seed: number) {
+  g.save()
+  g.translate(cx, cy)
+
+  // Soft ink-wash foliage base (no dark hard outline!)
+  const baseG = g.createRadialGradient(0, -ry * 0.1, rx * 0.08, 0, 0, rx * 1.05)
+  baseG.addColorStop(0, rgba(c.grove, 0.88))
+  baseG.addColorStop(0.62, rgba(c.leaf, 0.62))
+  baseG.addColorStop(1, rgba(c.leaf, 0))
+  g.fillStyle = baseG
+  g.beginPath()
+  g.ellipse(0, 0, rx * 1.08, ry * 1.05, 0, 0, Math.PI * 2)
+  g.fill()
+
+  // Layered organic sub-puffs for natural sumi-e volume
+  const puffs = 4
+  for (let i = 0; i < puffs; i++) {
+    const u = (i / (puffs - 1)) - 0.5
+    const px = u * rx * 1.16 + (rnd(seed + i * 19) - 0.5) * 4
+    const py = -ry * (0.14 + (1 - Math.abs(u) * 1.6) * 0.28)
+    const prx = rx * (0.36 + (1 - Math.abs(u)) * 0.12)
+    const pry = ry * (0.58 + (1 - Math.abs(u)) * 0.14)
+    const pg = g.createRadialGradient(px, py - pry * 0.2, 1, px, py, prx)
+    pg.addColorStop(0, rgba(c.leaf, 0.78))
+    pg.addColorStop(0.6, rgba(c.grove, 0.45))
+    pg.addColorStop(1, rgba(c.grove, 0))
+    g.fillStyle = pg
+    g.beginPath()
+    g.ellipse(px, py, prx, pry, 0, 0, Math.PI * 2)
+    g.fill()
+  }
+
+  // Fine organic radiating pine-needle clusters hugging the soft crown silhouette
+  const clusters = Math.max(5, Math.round(rx / 10))
+  g.lineCap = 'round'
+  for (let i = 0; i < clusters; i++) {
+    const u = clusters === 1 ? 0 : (i / (clusters - 1)) - 0.5
+    const nx = u * rx * 1.28 + (rnd(seed + i * 29) - 0.5) * 4
+    const ny = -ry * (0.04 + Math.cos(u * Math.PI) * 0.34)
+    const nRad = Math.max(5.5, ry * (0.62 + Math.cos(u * Math.PI) * 0.22))
+    const needles = 9
+    for (let k = 0; k < needles; k++) {
+      const f = k / (needles - 1) - 0.5
+      const ang = -Math.PI * 0.5 + u * 0.45 + f * 1.85 + (rnd(seed + i * 41 + k * 7) - 0.5) * 0.14
+      const len = nRad * (0.68 + rnd(seed + i * 13 + k * 17) * 0.44)
+      g.strokeStyle = k % 4 === 0
+        ? rgba(c.leafHi, 0.56)
+        : k % 2 === 0
+          ? rgba(c.leaf, 0.74)
+          : rgba(c.grove, 0.78)
+      g.lineWidth = k % 4 === 0 ? 0.65 : 0.88
+      g.beginPath()
+      g.moveTo(nx, ny + 1)
+      g.lineTo(nx + Math.cos(ang) * len, ny + Math.sin(ang) * len)
+      g.stroke()
+    }
+  }
+  g.restore()
+}
+
+/** Graceful calligraphic Kyoto Kuromatsu pine (organic tapering sumi trunk + painterly needle clouds). */
 function pine(g: Context, x: number, y: number, scale: number, c: Colors, seed: number, opacity = 1) {
   g.save()
   g.translate(x, y)
   g.scale(scale, Math.abs(scale))
   g.globalAlpha *= opacity
-  fill(g, 'M-9 5Q3-20 2-45Q-8-69-41-89Q-15-80 6-62Q8-95 68-131Q36-104 25-80Q15-42 20-3L0 7Z', c.roof)
-  line(g, 'M1 4Q15-30 10-65Q8-83 29-103M11-57Q-2-78-36-86M11-70Q32-110 87-111M18-87Q32-112 63-123', c.wood, 1.7, .86)
-  const fans = [[-39,-88,57,14], [25,-105,48,12], [58,-124,45,10], [78,-111,51,13], [-10,-73,44,12], [43,-86,39,11], [21,-117,30,8]]
-  fans.forEach(([baseX, baseY, sx, sy], i) => {
-    for (let n = 0; n < 19; n++) {
-      const x0 = baseX + (rnd(seed + i * 90 + n) - .5) * sx * 2
-      const y0 = baseY + (rnd(seed + i * 290 + n * 5) - .5) * sy * 2
-      const rx = 4 + rnd(seed + n * 21) * 13
-      oval(g, x0, y0, rx, 1.5 + rnd(seed - n) * 3, n % 5 ? c.grove : c.leaf, .52 + rnd(n + seed) * .37, -.11)
-      if (!(n % 3)) {
-        line(g, `M${x0-rx} ${y0}q${rx} -4 ${rx*2} -2`, c.leaf, .58, .68)
-        const tip = x0+rx*.6
-        line(g, `M${tip-9} ${y0}l8 -6m-7 6l12-5m-13 5l10 1`, c.grove, .72, .67)
-      }
-    }
+
+  // Tapered sinuous sumi-e trunk & cantilevered limbs
+  fill(g, 'M-9 8Q2-22 3-48Q-6-68-36-84Q-12-78 8-61Q12-92 64-120Q34-97 23-74Q15-38 19-2L2 9Z', c.roof, 0.92)
+  fill(g, 'M-3 6Q7-24 7-48Q0-64-20-76Q-4-70 11-56Q16-82 48-107Q26-86 18-69Q12-38 14-1Z', c.wood, 0.4)
+  line(g, 'M4 3Q11-28 9-60M14-62Q28-92 66-105', c.gleam, 0.7, 0.22)
+
+  // Poised asymmetrical layered pine needle tufts
+  const tufts: [number, number, number, number][] = [
+    [-36, -84, 34, 13],
+    [-8, -70, 26, 11],
+    [22, -98, 36, 14],
+    [56, -116, 32, 13],
+    [74, -102, 34, 13],
+    [38, -82, 26, 11],
+  ]
+  tufts.forEach(([bx, by, rx, ry], i) => {
+    sumiPineTuft(g, bx, by, rx, ry, c, seed + i * 53)
   })
   g.restore()
 }
 
+/** Delicate Arashiyama misty bamboo cluster. */
 function reeds(g: Context, x: number, y: number, scale: number, c: Colors, seed: number, bamboo = false) {
   g.save()
   g.translate(x, y)
   g.scale(scale, Math.abs(scale))
-  const count = bamboo ? 9 : 14
+  const count = bamboo ? 7 : 9
   for (let i = 0; i < count; i++) {
-    const base = (rnd(seed + i) - .5) * 66
-    const end = base + (rnd(seed - i * 7) - .5) * 66
-    const height = (bamboo ? 80 : 32) + rnd(seed + i * 13) * (bamboo ? 104 : 46)
-    line(g, `M${base} 0Q${base - 2} ${-height * .7} ${end} ${-height}`, i % 3 ? c.grove : c.leaf, bamboo ? 1.45 : .94, .58)
-    for (let j = 1; j < 5; j++) {
-      const xx = base + (end - base) * Math.pow(j / 5, 2)
+    const base = (rnd(seed + i) - .5) * 58
+    const end = base + (rnd(seed - i * 7) - .5) * 44
+    const height = (bamboo ? 86 : 30) + rnd(seed + i * 13) * (bamboo ? 96 : 36)
+    line(g, `M${base} 0Q${base - 1} ${-height * .65} ${end} ${-height}`, i % 3 ? c.grove : c.leaf, bamboo ? 1.5 : .85, .52)
+    for (let j = 2; j < 5; j++) {
+      const xx = base + (end - base) * Math.pow(j / 5, 1.8)
       const yy = -height * j / 5
       const sign = (i + j) % 2 ? -1 : 1
-      fill(g, `M${xx} ${yy}q${sign * 9} -14 ${sign * (bamboo ? 29 : 20)} -10q${sign * -14} -2 ${sign * (bamboo ? -29 : -20)} 10z`, c.leaf, .71)
+      fill(g, `M${xx} ${yy}q${sign * 8} -11 ${sign * (bamboo ? 24 : 16)} -7q${sign * -12} -1 ${sign * (bamboo ? -24 : -16)} 7z`, c.leaf, .54)
     }
   }
   g.restore()
 }
 
+/** Quiet carved granite stone lantern (Tōrō) with subtle breathing warmth. */
 function lantern(g: Context, x: number, y: number, c: Colors, lit: boolean, scale = 1) {
   g.save()
-  g.translate(x,y)
-  g.scale(scale,scale)
+  g.translate(x, y)
+  g.scale(scale, scale)
   if (lit) {
-    const light = g.createRadialGradient(0,-27,1,0,-27,43)
-    light.addColorStop(0, c.gleam + '85')
-    light.addColorStop(.35, c.gleam + '29')
-    light.addColorStop(1, c.gleam + '00')
+    const light = g.createRadialGradient(0, -26, 1, 0, -26, 36)
+    light.addColorStop(0, rgba(c.gleam, 0.44))
+    light.addColorStop(0.4, rgba(c.gleam, 0.14))
+    light.addColorStop(1, rgba(c.gleam, 0))
     g.fillStyle = light
-    g.fillRect(-45,-70,90,90)
+    g.fillRect(-38, -64, 76, 76)
   }
-  oval(g, 0, 1, 17, 4, c.roof, .35)
-  fill(g, 'M-7 0L-5-5H-2V-18H2V-5H5L7 0ZM-10-16L-7-21V-31H7V-21L10-16Z M-13-31Q-4-33 0-41Q4-33 13-31Z', c.roof)
-  fill(g, 'M-4-29H4V-21H-4Z', c.gleam, lit ? 1 : .75)
-  line(g, 'M0-29V-21M-4-25H4', c.wood, .7)
+  oval(g, 0, 1.5, 14, 3.2, c.roof, .26)
+  fill(g, 'M-6.5 0L-4.5-4.5H-1.8V-17.5H1.8V-4.5H4.5L6.5 0ZM-9-16L-6.5-20.5V-30H6.5V-20.5L9-16ZM-12.5-30Q-4-32.5 0-39.5Q4-32.5 12.5-30Z', c.roof, .92)
+  fill(g, 'M-3.5-28.5H3.5V-21H-3.5Z', c.gleam, lit ? .95 : .68)
+  line(g, 'M0-28.5V-21M-3.5-24.8H3.5', c.wood, .65, .72)
   g.restore()
 }
 
+/** Refined low-slung Kyoto timber hall / tea pavilion with soft shōji warmth. */
 function shrine(g: Context, c: Colors, span: number, open = false, high = false) {
+  g.save()
   g.scale(span, span)
-  oval(g, 0, 1, 146, 13, c.shade, .44)
-  fill(g, 'M-101-54H102V-6H-101Z', c.wall, open ? .41 : .87)
-  fill(g, 'M-117-8H115L130 1H-133Z', c.wood)
-  fill(g, 'M-136 0H132L122 9H-125Z', c.roof, .76)
-  for (let i = 0; i < 6; i++) {
-    const x = -98 + i * 39
-    if (i !== 5) {
-      fill(g, `M${x + 6} -45h27v30h-27z`, i % 3 || !open ? c.gleam : c.shade, .37 + (i % 2) * .21)
-      line(g, `M${x + 19} -45V-15M${x + 6} -34h27M${x + 6} -24h27`, c.wood, .8, .65)
-    }
-    fill(g, `M${x - 3} -55h6v48h-6z`, c.wood)
+  oval(g, 0, 2, 146, 12, c.shade, .32)
+  if (open) {
+    const spill = g.createRadialGradient(0, -16, 10, 0, -8, 124)
+    spill.addColorStop(0, rgba(c.gleam, 0.28))
+    spill.addColorStop(0.55, rgba(c.gleam, 0.09))
+    spill.addColorStop(1, rgba(c.gleam, 0))
+    g.fillStyle = spill
+    g.fillRect(-130, -72, 260, 88)
   }
-  fill(g, 'M-148-53Q-70-58-37-85Q0-78 36-85Q69-60 149-54Q112-46 73-49L-81-48Q-124-46-148-53Z', c.roof)
-  line(g, 'M-148-53Q-104-57-70-67Q-56-71-37-85Q0-78 36-85Q69-60 149-54M-123-52Q-66-47 0-51Q68-46 124-52', c.stroke, 1.3, .8)
-  for (let x = -121; x <= 120; x += 8) {
-    const reach = Math.max(4, 24 - Math.abs(x) * .18)
-    line(g, `M${x} -52l${-x * .16} ${-reach}`, c.stroke, .71, .52)
+  fill(g, 'M-98-52H98V-6H-98Z', c.wall, open ? .42 : .84)
+  fill(g, 'M-114-8H114L128 1H-130Z', c.wood, .92)
+  line(g, 'M-124-3H124', c.gleam, .75, open ? .32 : .16)
+  fill(g, 'M-130 0H128L118 8H-120Z', c.roof, .72)
+  for (let i = 0; i < 6; i++) {
+    const x = -96 + i * 38.4
+    if (i !== 5) {
+      const litPane = i % 3 !== 0 || open
+      if (litPane) {
+        const paneGlow = g.createLinearGradient(0, -44, 0, -14)
+        paneGlow.addColorStop(0, rgba(c.gleam, open ? 0.68 : 0.36))
+        paneGlow.addColorStop(1, rgba(c.gleam, open ? 0.32 : 0.16))
+        g.fillStyle = paneGlow
+        g.fillRect(x + 5, -44, 28, 30)
+      } else {
+        fill(g, `M${x + 5} -44h28v30h-28z`, c.shade, .45)
+      }
+      line(g, `M${x + 14} -44V-14M${x + 24} -44V-14M${x + 5} -34h28M${x + 5} -24h28`, c.wood, .65, .56)
+    }
+    fill(g, `M${x - 2.4} -53h4.8v47h-4.8z`, c.wood, .92)
+  }
+  // Sweeping Kyoto dark-tile hipped roof
+  fill(g, 'M-148-53Q-72-56-36-84Q0-78 36-84Q72-57 148-53Q110-44 70-47L-74-47Q-120-44-148-53Z', c.roof)
+  fill(g, 'M-38-84Q0-79 38-84L34-80Q0-75-34-80Z', c.stroke, .55)
+  line(g, 'M-144-53Q-102-55-68-66Q-54-70-36-84Q0-78 36-84Q70-58 144-53', c.gleam, .9, .32)
+  for (let x = -112; x <= 112; x += 12) {
+    const reach = Math.max(5, 22 - Math.abs(x) * .16)
+    line(g, `M${x} -49l${-x * .14} ${-reach}`, c.stroke, .6, .34)
   }
   if (high) {
-    fill(g, 'M-43-88H43V-115H-43Z', c.wall)
-    line(g, 'M-42-87V-114M-18-86V-113M19-86V-113M44-87V-115', c.wood, 4)
-    fill(g, 'M-82-112Q-41-121-12-148Q0-145 13-148Q46-117 83-111Q38-103 0-107Q-54-103-82-112Z', c.roof)
-    line(g, 'M0-147V-169m-5 12h10M-76-112Q0-102 78-112', c.stroke, 1.2, .87)
+    fill(g, 'M-42-84H42V-112H-42Z', c.wall, .78)
+    fill(g, 'M-31-106h22v18h-22zM9-106h22v18h-22z', c.gleam, open ? .58 : .3)
+    line(g, 'M-20-106v18M20-106v18M-31-97h22M9-97h22', c.wood, .65, .56)
+    line(g, 'M-41-84V-111M-17-83V-110M17-83V-110M41-84V-111', c.wood, 3.0)
+    fill(g, 'M-82-110Q-40-119-12-144Q0-141 12-144Q44-116 82-109Q36-101 0-104Q-50-101-82-110Z', c.roof)
+    line(g, 'M-80-110Q-40-119-12-144Q0-141 12-144Q44-116 80-109', c.gleam, .85, .32)
+    line(g, 'M0-144V-165m-5 10h10', c.stroke, 1.15, .78)
+  }
+  g.restore()
+}
+
+/** Graceful slender Myōjin Torii in muted weathered shibui lacquer. */
+function gate(g: Context, c: Colors, color: string) {
+  oval(g, 0, 2, 66, 7.5, c.shade, .26)
+  for (const sign of [-1, 1]) {
+    g.save()
+    g.scale(sign, 1)
+    fill(g, 'M37-108L45-108L49 1Q44 4 38 1.5Z', color, .92)
+    fill(g, 'M43-106L45.5-107L49.5 1L46 2.5Z', c.roof, .36)
+    fill(g, 'M38-10Q44-8.5 49.5-11.5L51 1Q46.5 4 38 2Z', c.roof, .9)
+    fill(g, 'M36 1.5Q44 3.5 52 0L55 3L52 5.5L36 6L33 4Z', c.shade, .85)
+    g.restore()
+  }
+  fill(g, 'M-61-94Q0-89 61-93L59-86Q0-82-61-87ZM-73-118Q-2-108 73-118L69-110Q0-100-69-110Z', color, .94)
+  fill(g, 'M-77-123Q-4-112 77-123L74-116Q0-106-74-116Z', c.roof, .94)
+  line(g, 'M-73-121Q-4-111 73-121M-58-92Q0-87 58-91', c.wall, .85, .56)
+  fill(g, 'M-8-108L8-108L7-92L-7-92Z', c.roof, .92)
+  line(g, 'M-5-105H5V-95H-5Z', c.gleam, .7, .48)
+  // Quiet braided shimenawa rope + 3 delicate folded paper shide
+  line(g, 'M-39-83Q0-67 39-83', c.wood, 1.8, .82)
+  for (const x of [-20, 0, 20]) {
+    const y = -75 - 7 * (x / 40) ** 2
+    fill(g, `M${x} ${y}l3.5 1.8-1.8 3.5 2.5 1.8-4.2 4.5 .8-4.4-2.4-.9Z`, c.wall, .86)
   }
 }
 
-function gate(g: Context, c: Colors, color: string) {
-  oval(g,0,2,72,9,c.shade,.35)
-  fill(g, 'M-53 2L-48-110H-39L-43 2ZM43 2L39-111H48L53 2Z', color)
-  fill(g, 'M-63-95Q0-91 64-95L64-87Q0-87-64-89ZM-76-122Q0-111 76-122L72-114Q0-105-72-114Z', color)
-  fill(g, 'M-78-124Q0-114 78-124L76-120Q0-110-76-120Z', c.roof)
-  fill(g, 'M-8-112H8V-94H-8Z', c.wood)
-  line(g, 'M-44-93L-47-7M44-92L48-7M-61-90Q0-88 61-91', c.gleam, .9, .43)
-}
-
+/** Sculpted Kyoto volcanic basalt Zen stone (Kurama-ishi) with faceted planes & organic moss cushion. */
 function stone(g: Context, x: number, y: number, scale: number, c: Colors, seed: number) {
   g.save()
-  g.translate(x,y)
-  g.scale(scale,scale)
-  oval(g,0,2,32,8,c.roof,.26)
-  const side = rnd(seed) > .45 ? -1 : 1
-  g.scale(side, 1)
-  fill(g, 'M-32 2Q-36-6-25-14L-12-26Q-3-29 12-21L25-13Q34-4 28 1Z', c.shade)
-  fill(g, 'M-30-3Q-30-9-12-25Q-2-30 12-21L25-13Q10-9-30-3Z', c.hill)
-  line(g, 'M-30-3Q-6-7 14-13M-20-8Q-6-11 1-17', c.stroke, .8, .55)
-  line(g, 'M-4-23l-3 5 3 2-7 6m17-10l5 4-1 4 7 1', c.stroke, .74, .58)
-  for (let j=0;j<11;j++) {
-    const x = -19 + rnd(seed+j*27)*30
-    const y = -3+Math.sin(x*.18)*1.2
-    oval(g, x, y, 1+rnd(seed+j)*2.4, .75+rnd(j*44), c.leaf, .67)
-  }
-  g.restore()
-}
-
-function shorelineSprig(g: Context, x: number, y: number, scale: number, c: Colors, seed: number, wet: boolean) {
-  g.save()
   g.translate(x, y)
-  g.scale(scale, Math.abs(scale))
-  for (let stem = 0; stem < 4; stem++) {
-    const dx = (rnd(seed+stem*41)-.53)*78
-    const height = 32+rnd(seed+stem*10)*48
-    line(g, `M0 0Q${dx*.58} ${-height*.2} ${dx} ${-height}`, c.grove, 1.2, .9)
-    for (let node=1;node<6;node++) {
-      const t = node/6, vx=dx*t, vy=-height*(t*.3+t*t*.7)
-      const side = node % 2 ? 1 : -1
-      if (wet) {
-        // Each plume is made of tapered seed heads that turn toward the water.
-        if (node<3) continue
-        line(g, `M${vx} ${vy}q${side*4} -6 ${side*12} -12`, c.wood, .74, .77)
-        oval(g, vx+side*7.4, vy-7.3, 5.7, 1.25, c.wall, .85, -side*.72)
-        oval(g, vx+side*8.5, vy-8.7, 2.8, .58, c.gleam, .7, -side*.72)
-      } else {
-        fill(g, `M${vx} ${vy}q${side*7} -10 ${side*15} -10q${side*-3} 7 ${side*-15} 10Z`, node%3 ? c.leaf : c.grove, .67)
-        if (stem%2===1 && node>3) {
-          oval(g,vx+side*3,vy,1.95,2.35,c.petal,.92)
-          oval(g,vx+side*3-.6,vy-.7,.6,.6,c.gleam,.88)
-        }
-      }
-    }
-  }
+  g.scale(scale, scale)
+  oval(g, 2, 2, 30, 7, c.roof, .22)
+  const side = rnd(seed) > .48 ? -1 : 1
+  g.scale(side, 1)
+
+  const body = new Path2D('M-30 2L-27-11L-14-23L-3-26L12-19L24-11L28 1Q0 4-30 2Z')
+  const bg = g.createLinearGradient(-20, -26, 22, 4)
+  bg.addColorStop(0, c.hill)
+  bg.addColorStop(0.55, c.shade)
+  bg.addColorStop(1, c.roof)
+  g.fillStyle = bg
+  g.fill(body)
+
+  g.save()
+  g.clip(body)
+  // Shadowed right geological plane
+  fill(g, 'M-3-26L3-12L-2 5H32V-26Z', c.roof, .52)
+  // Upper-left sunlit mineral facet
+  fill(g, 'M-3-26L-14-23L-27-11L-6-13Z', c.gleam, .14)
+  // Subtle organic moss cushion hugging lower left shoulder
+  const mg = g.createRadialGradient(-12, -2, 1, -12, -2, 18)
+  mg.addColorStop(0, rgba(c.leaf, 0.72))
+  mg.addColorStop(0.65, rgba(c.grove, 0.36))
+  mg.addColorStop(1, rgba(c.grove, 0))
+  g.fillStyle = mg
+  g.fillRect(-30, -18, 36, 22)
+  g.restore()
+
+  // Delicate upper ridge catchlight
+  line(g, 'M-26-11L-14-23L-3-26L11-19', c.gleam, .75, .24)
   g.restore()
 }
 
+/** Organic hand-laid washi micro-grain tile (zero harsh noise or banding). */
 let grainTile: HTMLCanvasElement | undefined
 function paperGrain(g: Context, w: number, h: number, dark: boolean) {
   if (!grainTile) {
     grainTile = document.createElement('canvas')
     grainTile.width = grainTile.height = 192
     const ink = grainTile.getContext('2d')!
-    const texture = ink.createImageData(192,192)
-    for (let i=0;i<texture.data.length;i+=4) {
+    const texture = ink.createImageData(192, 192)
+    for (let i = 0; i < texture.data.length; i += 4) {
       const value = rnd(i * 29.6)
-      texture.data[i] = texture.data[i+1] = texture.data[i+2] = value < .5 ? 10 : 249
-      texture.data[i+3] = 11 * Math.pow(2 * Math.abs(value-.5), 2)
+      texture.data[i] = texture.data[i + 1] = texture.data[i + 2] = value < .5 ? 14 : 246
+      texture.data[i + 3] = 7.5 * Math.pow(2 * Math.abs(value - .5), 2)
     }
-    ink.putImageData(texture,0,0)
+    ink.putImageData(texture, 0, 0)
   }
-  const pigment = g.createPattern(grainTile,'repeat')
+  const pigment = g.createPattern(grainTile, 'repeat')
   if (!pigment) return
-  g.globalAlpha = dark ? .7 : 1
+  g.globalAlpha = dark ? .52 : .72
   g.fillStyle = pigment
-  g.fillRect(0,0,w,h)
+  g.fillRect(0, 0, w, h)
   g.globalAlpha = 1
 }
 
-function centerpiece(g: Context, motif: typeof clearings[number]['motif'], c: Colors, lit: boolean, width: number) {
+/** Draw razor-clean thin crescent moon using offscreen destination-out subtraction. */
+function drawCleanCrescent(g: Context, cx: number, cy: number, r: number, color: string) {
+  const pad = Math.ceil(r * 2.6)
+  const off = document.createElement('canvas')
+  off.width = off.height = pad
+  const og = off.getContext('2d')!
+  const mid = pad * 0.5
+  og.translate(mid, mid)
+  og.rotate(-0.38)
+  og.fillStyle = color
+  og.beginPath()
+  og.arc(0, 0, r, 0, Math.PI * 2)
+  og.fill()
+  og.globalCompositeOperation = 'destination-out'
+  og.beginPath()
+  og.arc(-r * 0.44, -r * 0.14, r * 0.92, 0, Math.PI * 2)
+  og.fill()
+  g.save()
+  g.globalAlpha = 0.88
+  g.drawImage(off, cx - mid, cy - mid)
+  g.restore()
+}
+
+/** Refined Kyoto Tenmondai (Zen Star-Gazing Observatory Pavilion — replaces chunky cartoon dome). */
+function drawZenObservatory(g: Context, c: Colors) {
+  // Low single-story Kyoto pavilion base
+  shrine(g, c, .72, true)
+
+  // Recessed octagonal timber collar drum
+  fill(g, 'M-34-54H34V-64H-34Z', c.roof, .95)
+  line(g, 'M-34-63H34', c.gleam, .75, .28)
+
+  // Sleek patinated-bronze & indigo hemisphere cupola (refined architectural proportions)
+  const domeG = g.createLinearGradient(-34, -108, 34, -64)
+  domeG.addColorStop(0, c.hill)
+  domeG.addColorStop(0.45, c.roof)
+  domeG.addColorStop(1, c.stroke)
+  g.fillStyle = domeG
+  g.beginPath()
+  g.moveTo(-36, -63)
+  g.bezierCurveTo(-36, -110, 36, -110, 36, -63)
+  g.closePath()
+  g.fill()
+
+  // Delicate architectural meridian ribs & subtle moonlit upper curve
+  line(g, 'M-33-69C-28-102 4-106 24-96', c.gleam, 1.0, .36)
+  line(g, 'M-15-64Q-13-96 2-101M10-64Q12-94 4-101', c.stroke, .85, .52)
+
+  // Narrow recessed observatory slit with whisper-soft warm interior glow
+  fill(g, 'M6-64Q11-88 22-96L28-91Q18-82 14-64Z', c.stroke, .85)
+  fill(g, 'M8-65Q12-86 22-94L25-91Q16-82 12-65Z', c.gleam, .24)
+
+  // Slender refined brass refractor telescope tube emerging delicately toward the sky
+  line(g, 'M14-81L34-103', c.roof, 3.2, .95)
+  line(g, 'M15-82L33-102', c.gleam, .95, .58)
+  line(g, 'M32-105L37-100', c.wall, 1.8, .78)
+
+  // Single quiet garden lantern balancing the left eaves
+  lantern(g, -94, 10, c, true, .68)
+}
+
+function centerpiece(g: Context, motif: typeof clearings[number]['motif'], c: Colors, lit: boolean) {
   switch (motif) {
     case 'gate':
-      gate(g, c, lit ? '#946454' : '#aa634b')
-      lantern(g,76,13,c,lit,.8)
+      oval(g, 0, 11, 54, 6.5, c.shade, .24)
+      fill(g, 'M-32 9L-25 3H25L32 9Z', c.hill, .64)
+      line(g, 'M-25 3H25', c.gleam, .75, .36)
+      gate(g, c, lit ? '#b24b38' : '#b84834')
+      pine(g, -88, 12, .62, c, 37, .82)
+      lantern(g, 74, 12, c, lit, .84)
       break
     case 'pagoda':
-      shrine(g,c,.83,false,true)
+      shrine(g, c, .82, lit, true)
+      pine(g, -112, 10, .6, c, 41, .8)
+      lantern(g, 110, 12, c, lit, .74)
       break
-    case 'workshop':
-      shrine(g,c,.93,true)
-      for (let i=0;i<3;i++) lantern(g,(i-1)*48,-23,c,true,.47)
+    case 'workshop': {
+      g.save()
+      g.globalAlpha *= lit ? .28 : .18
+      oval(g, 0, 24, 122, 14, c.roof, .5)
+      for (let i = 0; i < 5; i++) {
+        const rx = -82 + i * 38
+        const ref = g.createLinearGradient(0, 8, 0, 48)
+        ref.addColorStop(0, rgba(c.gleam, 0.56))
+        ref.addColorStop(1, rgba(c.gleam, 0))
+        g.fillStyle = ref
+        g.fillRect(rx, 8, 20, 40)
+      }
+      g.restore()
+      line(g, 'M-126 12Q0 26 126 12M-88 22Q0 32 88 22', c.gleam, .85, .28)
+      line(g, 'M-100 6v13M-50 8v14M0 8v14M50 8v14M100 6v13', c.wood, 2.2, .8)
+      shrine(g, c, .9, true)
+      for (let i = 0; i < 3; i++) lantern(g, (i - 1) * 48, -22, c, true, .48)
       break
-    case 'bamboo':
-      reeds(g,-38,8,1.09,c,289,true)
-      reeds(g,38,8,.87,c,44,true)
-      lantern(g,36,13,c,lit,1.1)
-      break
-    case 'bridge':
-      fill(g,'M-143 8Q-46-84 135 1L122 10Q-17-66-122 13Z',c.wood)
-      line(g,'M-143-7Q-42-107 135-15M-140 3Q-34-96 135-5M-143-9V8m23-36v20m25-38v22m30-38v23m33-30v22m35-21v22m33-16v22m32-12v22m33-5v20m30-2v15', c.roof,2.8,.94)
-      break
-    case 'terrace':
-      fill(g,'M-154 10Q-125-24-98-61Q-53-120 5-111Q57-108 104-73L151 9Z',c.shade,.95)
-      for (let i = 5; i >= 0; i--) {
-        const level = -92 + i * 17
-        const reach = 62 + i * 16
-        const lip = `M${-reach} ${level+4}Q${-reach*.35} ${level-25} ${reach} ${level}`
-        fill(g,lip+`l-11 13q${-reach} -17 ${15-reach*2} 4Z`,i%2?c.hill:c.leaf,.91)
-        line(g,lip,c.gleam,1,.57)
-        for(let j=0;j<14;j++){
-          const x = (j / 13 - .49) * reach * 1.78
-          const dy = 17 * (x/reach) ** 2
-          line(g,`M${x} ${level+dy-8}l2 -4m-2 3l-1 -5`,c.grove,.8,.48)
+    }
+    case 'bamboo': {
+      // Misty Arashiyama bamboo grove with multi-depth culms (no hard geometric sunbeam cone)
+      g.save()
+      g.globalAlpha *= .44
+      reeds(g, -86, 6, .74, c, 121, true)
+      reeds(g, 88, 8, .7, c, 213, true)
+      g.restore()
+      const stalks = [[-62, 128, -4], [-42, 152, 3], [-14, 162, -2], [16, 144, 5], [54, 148, -3], [72, 122, 4]]
+      for (const [bx, bh, lean] of stalks) {
+        line(g, `M${bx} 10Q${bx + lean * .5} ${-bh * .5} ${bx + lean} ${-bh}`, c.grove, 2.6, .68)
+        line(g, `M${bx - .7} 10Q${bx + lean * .5 - .7} ${-bh * .5} ${bx + lean - .7} ${-bh}`, c.leafHi, .9, .45)
+        for (let k = 1; k <= 5; k++) {
+          const t = k / 6
+          const nx = bx + lean * t
+          const ny = 10 - bh * t
+          line(g, `M${nx - 2.3} ${ny}H${nx + 2.3}`, c.gleam, .75, .44)
         }
       }
-      pine(g,43,-101,.61,c,89,.85)
+      reeds(g, -34, 10, 1.04, c, 289, true)
+      reeds(g, 36, 10, .86, c, 44, true)
+      oval(g, 34, 14, 24, 4.5, c.shade, .26)
+      lantern(g, 34, 12, c, lit, 1.04)
       break
+    }
+    case 'bridge': {
+      g.save()
+      g.globalAlpha *= lit ? .26 : .18
+      fill(g, 'M-124 11Q-28 70 116 9L108 3Q-22 55-112 5Z', c.roof, .72)
+      line(g, 'M-120 18Q-28 80 116 16', c.wood, 1.6, .48)
+      g.restore()
+      line(g, 'M-150 14q45 5 90 2t110-3t90 3M-100 25q50 4 100 1t90-2', c.gleam, .85, .32)
+      fill(g, 'M-148 14L-134 2L-112 8L-120 16Z', c.shade, .82)
+      fill(g, 'M110 7L134 1L146 12L118 14Z', c.shade, .82)
+      fill(g, 'M-140 10Q-32-80 132 4L118 13Q-20-61-118 14Z', c.wood, .94)
+      fill(g, 'M-126 13Q-22-63 122 11L118 14Q-20-58-118 15Z', c.roof, .68)
+      line(g, 'M-138 7Q-32-77 130 2', c.gleam, .95, .4)
+      line(g, 'M-140-5Q-32-98 132-11M-137 2Q-32-89 132-4', c.roof, 2.2, .88)
+      for (let i = 0; i <= 9; i++) {
+        const t = i / 9
+        const px = -138 + t * 270
+        const arch = 4 * t * (1 - t)
+        const py = 10 - arch * 46 - t * 6
+        line(g, `M${px} ${py - 15}V${py + 2}`, c.roof, i === 0 || i === 9 ? 2.8 : 1.8, .88)
+        if (i === 0 || i === 9) {
+          fill(g, `M${px - 3.2} ${py - 15}Q${px} ${py - 23} ${px + 3.2} ${py - 15}Z`, c.petal, .9)
+        }
+      }
+      lantern(g, -148, 14, c, lit, .68)
+      break
+    }
+    case 'terrace': {
+      fill(g, 'M-170 12Q-132-16-98-50Q-50-98 12-94Q66-92 114-54Q144-28 168 12Z', c.shade, .86)
+      for (let i = 5; i >= 0; i--) {
+        const level = -80 + i * 15
+        const left = -(56 + i * 18 + (i % 2) * 7)
+        const right = 62 + i * 17 - (i % 2) * 6
+        const midX = (left + right) * .5 + (i % 2 ? -9 : 11)
+        const lip = `M${left} ${level + 5}Q${midX} ${level - 16} ${right} ${level + 2}`
+        fill(g, lip + `L${right + 6} ${level + 15}Q${midX} ${level - 3} ${left - 6} ${level + 16}Z`, i % 2 ? c.hill : c.leaf, .82)
+        line(g, lip, c.gleam, .9, .38)
+      }
+      line(g, 'M-8-78Q-24-52 6-36Q32-22-14 12', c.water, 3.6, .66)
+      line(g, 'M-8-78Q-24-52 6-36Q32-22-14 12', c.gleam, 1.0, .44)
+      pine(g, 40, -88, .58, c, 89, .82)
+      pine(g, -64, -52, -.4, c, 123, .72)
+      lantern(g, 114, 12, c, lit, .64)
+      break
+    }
     case 'observatory':
-      shrine(g,c,.75)
-      fill(g,'M-45-68C-45-122 45-122 45-68Z',c.roof)
-      line(g,'M-45-69C-45-121 45-121 45-69M-17-70Q-16-109 11-109M7-71L21-100',c.stroke,1.6)
-      line(g,'M18-92l32-35m-4-2l14 11',c.wall,4)
+      drawZenObservatory(g, c)
       break
-    case 'cave':
-      fill(g,'M-130 10Q-103-29-95-49Q-78-96-27-119Q41-140 97-89Q120-46 137 11Z',c.hill)
-      fill(g,'M-110 12L-89-37L-45-89Q-18-104 22-113Q-32-69-35 9Z',c.shade)
-      fill(g,'M-50 10Q-43-57-21-66Q9-93 36-57Q48-35 59 10Z',c.roof)
-      line(g,'M-100-29l24-18l18-37m100-18l-19 30m63-9l-9 34l31 24',c.stroke,1.5,.7)
-      lantern(g,-53,21,c,true,1.15)
-      lantern(g,67,21,c,true,.8)
+    case 'cave': {
+      const caveGlow = g.createRadialGradient(2, -16, 4, 2, -14, 72)
+      caveGlow.addColorStop(0, rgba(c.gleam, 0.24))
+      caveGlow.addColorStop(0.55, rgba(c.gleam, 0.08))
+      caveGlow.addColorStop(1, rgba(c.gleam, 0))
+      fill(g, 'M-138 12Q-120-20-104-46L-82-80Q-54-112-16-122Q28-132 72-104L104-64Q122-32 142 12Z', c.hill)
+      fill(g, 'M-114 12L-90-42L-52-88Q-16-110 24-114Q-22-70-30 10Z', c.shade, .86)
+      fill(g, 'M42-104Q80-80 102-42L130 12H60Q54-46 42-104Z', c.shade, .54)
+      oval(g, -20, -114, 34, 6.5, c.leaf, .45, -.14)
+      oval(g, 50, -92, 24, 5.5, c.leaf, .38, .22)
+      fill(g, 'M-48 12Q-44-50-18-66Q6-82 30-62Q46-40 54 12Z', c.roof)
+      g.fillStyle = caveGlow
+      g.fillRect(-72, -84, 148, 102)
+      line(g, 'M-44 10Q-40-46-16-62Q6-76 26-58Q42-37 49 10', c.gleam, .9, .28)
+      oval(g, 0, 13, 38, 5, c.shade, .36)
+      lantern(g, -56, 20, c, true, 1.04)
+      lantern(g, 64, 19, c, true, .78)
       break
-    case 'islet':
-      oval(g,0,-1,127,23,c.shade,.8)
-      oval(g,-8,-11,101,13,c.hill,.71)
-      pine(g,-31,-11,1.05,c,164)
-      stone(g,71,-8,.78,c,2)
+    }
+    case 'islet': {
+      g.save()
+      g.globalAlpha *= .22
+      oval(g, 0, 24, 114, 14, c.roof, .68)
+      fill(g, 'M-42 16Q-20 42-10 62Q10 52 22 36Q-6 24-42 16Z', c.grove, .64)
+      g.restore()
+      line(g, 'M-132 8Q0 27 132 8', c.gleam, .85, .28)
+      line(g, 'M-112 18Q0 32 112 18', c.gleam, .7, .18)
+      fill(g, 'M-130 2Q-110-13-64-18Q0-24 66-16Q114-10 130 3Q94 19 0 20Q-94 19-130 2Z', c.shade, .88)
+      fill(g, 'M-104-7Q-58-19 8-19Q72-17 102-5Q62 6-6 6Q-70 5-104-7Z', c.hill, .78)
+      oval(g, -18, -12, 58, 6.5, c.leaf, .4, -.05)
+      pine(g, -28, -11, .96, c, 164, .9)
+      stone(g, 64, -7, .74, c, 2)
+      lantern(g, 24, -4, c, true, .62)
       break
-    case 'mill':
-      shrine(g,c,.79,true)
-      g.save();g.translate(-91,-15)
-      g.beginPath();g.arc(0,0,36,0,Math.PI*2);g.strokeStyle=c.wood;g.lineWidth=4;g.stroke()
-      for (let i=0;i<10;i++){g.rotate(Math.PI/5);line(g,'M0 0V-36m-8 8h16',c.wood,2.6)}
+    }
+    case 'mill': {
+      shrine(g, c, .78, true)
+      fill(g, 'M-156-62L-94-46L-94-39L-156-54Z', c.wood, .92)
+      line(g, 'M-156-62L-94-46', c.gleam, 1.0, .4)
+      line(g, 'M-140-50v44M-114-44v40', c.wood, 2.2, .82)
+      line(g, 'M-94-42Q-86-35-86-15', c.gleam, 1.8, .6)
+      line(g, 'M-92-40Q-84-29-83-10', c.water, 2.4, .58)
+      g.save()
+      g.translate(-88, -13)
+      oval(g, 0, 36, 36, 5.5, c.shade, .32)
+      g.beginPath(); g.arc(0, 0, 34, 0, Math.PI * 2); g.strokeStyle = c.wood; g.lineWidth = 3.8; g.stroke()
+      g.beginPath(); g.arc(0, 0, 27, 0, Math.PI * 2); g.strokeStyle = c.stroke; g.lineWidth = 1.2; g.stroke()
+      for (let i = 0; i < 12; i++) {
+        g.rotate(Math.PI / 6)
+        line(g, 'M0 0V-33', c.wood, 1.8, .88)
+        fill(g, 'M-5-34h10v4.5h-10z', c.roof, .86)
+      }
+      oval(g, 0, 0, 6, 6, c.roof, .92)
+      oval(g, 0, 0, 2.2, 2.2, c.gleam, .48)
+      line(g, 'M-24 34q11-3.5 22 0t24-1M-16 39q15-2.5 34 0', c.gleam, 1.0, .48)
       g.restore()
       break
+    }
     case 'pavilion':
-      shrine(g,c,.86,true,true)
-      lantern(g,-111,10,c,true,1)
-      lantern(g,126,13,c,true,.78)
+      shrine(g, c, .86, true, true)
+      oval(g, 0, 14, 112, 8, c.gleam, .1)
+      lantern(g, -108, 11, c, true, .94)
+      lantern(g, 120, 12, c, true, .76)
       break
-    case 'atelier':
-      shrine(g,c,1.04,true)
-      line(g,'M-130 9V-59M126 9V-57M-132-26Q-7 1 129-24',c.wood,1.7)
-      for(let i=0;i<4;i++) {
-        const x = -87+i*55
-        fill(g,`M${x} -20v35h28v-34z`,i%2?c.grove:c.petal,.68)
-        line(g,`M${x+4} -5q14-17 21 -6m-19 8q12-8 16-5`,c.wall,.9,.77)
+    case 'atelier': {
+      g.save()
+      g.globalAlpha *= lit ? .26 : .18
+      oval(g, 0, 24, 130, 14, c.roof, .48)
+      for (let i = 0; i < 4; i++) {
+        const rx = -86 + i * 52
+        const ref = g.createLinearGradient(0, 10, 0, 44)
+        ref.addColorStop(0, rgba(c.gleam, 0.5))
+        ref.addColorStop(1, rgba(c.gleam, 0))
+        g.fillStyle = ref
+        g.fillRect(rx, 10, 24, 34)
       }
+      g.restore()
+      line(g, 'M-136 13Q0 27 136 13M-90 23Q0 33 90 23', c.gleam, .8, .26)
+      shrine(g, c, .96, true)
+      line(g, 'M-128 10V-56M126 10V-54M-136 10L-128-16M134 10L126-16', c.wood, 2.1, .86)
+      line(g, 'M-130-26Q-2-3 128-24', c.wood, 1.5, .86)
+      const tones = [c.petal, c.grove, c.wood, c.petal]
+      for (let i = 0; i < 4; i++) {
+        const x = -90 + i * 52
+        const topY = -21 + Math.sin(((i + 0.5) / 4) * Math.PI) * 8
+        const hLen = 34 + (i % 2) * 4
+        const sway = (i % 2 ? 3.5 : -2.5)
+        fill(g, `M${x} ${topY}L${x + 27} ${topY + 1}Q${x + 29 + sway} ${topY + hLen * .55} ${x + 25 + sway} ${topY + hLen}Q${x + 13 + sway * .5} ${topY + hLen - 2.5} ${x + sway * .7} ${topY + hLen + 1}Q${x - 2 + sway * .4} ${topY + hLen * .5} ${x} ${topY}Z`, tones[i], .8)
+        line(g, `M${x + 5} ${topY + 12}q8-4 16-1m-15 8q9-3.5 15 0`, c.gleam, .85, .52)
+      }
+      lantern(g, -128, -52, c, true, .54)
       break
-    case 'summit':
-      gate(g,c,lit?c.wood:c.petal)
-      pine(g,82,9,-.8,c,74)
-      lantern(g,-76,12,c,true,.83)
+    }
+    case 'summit': {
+      const passGlow = g.createRadialGradient(0, -36, 8, 0, -26, 126)
+      passGlow.addColorStop(0, rgba(c.gleam, 0.24))
+      passGlow.addColorStop(0.55, rgba(c.petal, 0.08))
+      passGlow.addColorStop(1, rgba(c.gleam, 0))
+      g.fillStyle = passGlow
+      g.fillRect(-130, -146, 260, 176)
+      oval(g, 0, 11, 54, 6.5, c.shade, .24)
+      fill(g, 'M-32 10L-25 3H25L32 10Z', c.hill, .55)
+      gate(g, c, lit ? c.wood : c.petal)
+      pine(g, 78, 9, -.74, c, 74, .84)
+      lantern(g, -74, 12, c, true, .82)
       break
-  }
-  if (width > 1100) {
-    stone(g,-179,12,.64,c,11)
-    stone(g,154,16,.45,c,24)
+    }
   }
 }
 
 function floorPath(w: number, h: number, y: number, water: number, dry: boolean) {
   return dry
-    ? new Path2D(`M0 ${y*.96}Q${w*.24} ${y*.88} ${w*.44} ${y*1.05}Q${w*.8} ${y*1.3} ${w} ${y*.99}V${h}H0Z`)
-    : new Path2D(`M${w*.02} ${y*1.02}Q${w*.28} ${y*.94} ${water} ${y*1.12}Q${w*.89} ${y*1.30} ${w} ${y*1.098}V${h*.81}Q${w*.97} ${h*.96} ${w*.52} ${h*.99}Q${water*.91} ${h*.84} ${w*.3} ${h*.77}Q${w*.04} ${h*.69} ${w*.02} ${y*1.02}Z`)
+    ? new Path2D(`M0 ${y * .96}Q${w * .24} ${y * .88} ${w * .44} ${y * 1.05}Q${w * .8} ${y * 1.3} ${w} ${y * .99}V${h}H0Z`)
+    : new Path2D(`M${w * .02} ${y * 1.02}Q${w * .28} ${y * .94} ${water} ${y * 1.12}Q${w * .89} ${y * 1.30} ${w} ${y * 1.098}V${h * .81}Q${w * .97} ${h * .96} ${w * .52} ${h * .99}Q${water * .91} ${h * .84} ${w * .3} ${h * .77}Q${w * .04} ${h * .69} ${w * .02} ${y * 1.02}Z`)
 }
 
 /** Test the same shoreline the painter used, including creeks and dry banks. */
@@ -384,7 +708,7 @@ export function touchedGround(canvas: HTMLCanvasElement, region: number, x: numb
   if (dryClearings.has(region)) return 'sand'
   const ground = canvas.getContext('2d')
   if (!ground) return 'sand'
-  const shape = floorPath(w, h, horizon, w*clearings[region-1].water, false)
+  const shape = floorPath(w, h, horizon, w * clearings[region - 1].water, false)
   ground.save()
   ground.resetTransform()
   const wet = ground.isPointInPath(shape, x, y)
@@ -398,123 +722,245 @@ function scene(g: Context, w: number, h: number, part: number, region: number, d
   const landmark = clearings[region - 1]
   const tall = w < 720 && h > w
   const y = h * (tall ? .46 : .49)
-  const scale = tall ? Math.min(.9, w / 430) : Math.min(1.8, Math.max(.66, Math.min(w / 1120, h / 710)))
+  const scale = tall ? Math.min(.86, w / 440) : Math.min(1.6, Math.max(.66, Math.min(w / 1140, h / 720)))
   const focus = w * (tall ? .65 : landmark.bend)
   const water = w * landmark.water
   const dry = dryClearings.has(region)
   g.lineCap = 'round'
   g.lineJoin = 'round'
-  const sunX = w * (tall ? .86 : .84)
-  // Low landscape screens put the tools near the usual moonrise position.
-  const sunY = tall ? h * .306 : Math.max(164, h * .21)
-  const radius = Math.min(w, h) * (night ? .054 : .064)
+
+  // 1. Seamless bokashi washi / indigo sky wash
+  const sky = g.createLinearGradient(0, 0, 0, y * 1.15)
+  sky.addColorStop(0, c.skyTop)
+  sky.addColorStop(0.58, c.skyMid)
+  sky.addColorStop(1, c.skyHor)
+  g.fillStyle = sky
+  g.fillRect(0, 0, w, y * 1.2)
+
+  // Two ultra-soft drifting atmospheric sky mist veils (broad feathered wash, never thin stripes)
+  for (let cl = 0; cl < 2; cl++) {
+    const cx0 = w * (0.28 + cl * 0.4 + (rnd(landmark.seed + cl * 17) - 0.5) * 0.08)
+    const cy0 = y * (0.3 + cl * 0.16)
+    const cw = w * (0.22 + rnd(landmark.seed + cl * 29) * 0.1)
+    const ch = 22 + cl * 10
+    const cg = g.createRadialGradient(cx0, cy0, cw * 0.05, cx0, cy0, cw)
+    cg.addColorStop(0, rgba(dark ? c.distant : c.mist, dark ? 0.1 : 0.34))
+    cg.addColorStop(0.6, rgba(dark ? c.distant : c.mist, dark ? 0.04 : 0.14))
+    cg.addColorStop(1, rgba(c.mist, 0))
+    g.fillStyle = cg
+    g.beginPath()
+    g.ellipse(cx0, cy0, cw, ch, 0, 0, Math.PI * 2)
+    g.fill()
+  }
+
+  // 2. Pure celestial anchor positioned cleanly clear of both top-right buttons, subtitle & mountain peaks!
+  const sunX = w * (tall ? .84 : .765)
+  const sunY = tall ? h * .292 : Math.max(154, h * .225)
+  const radius = Math.min(w, h) * (night ? .048 : .054)
+
   if (night || !dark) {
-    const halo = g.createRadialGradient(sunX,sunY,radius*.14,sunX,sunY,radius*3.3)
-    halo.addColorStop(0,c.gleam+'80')
-    halo.addColorStop(.45,c.gleam+'20')
-    halo.addColorStop(1,c.gleam+'00')
-    g.fillStyle=halo
-    g.fillRect(sunX-radius*4,sunY-radius*4,radius*8,radius*8)
-    oval(g,sunX,sunY,radius,radius,c.gleam,night ? dark ? .93 : .69 : .84)
+    // Soft diffused atmospheric halo
+    const halo = g.createRadialGradient(sunX, sunY, radius * .15, sunX, sunY, radius * 3.8)
+    halo.addColorStop(0, rgba(c.gleam, night && dark ? 0.42 : 0.34))
+    halo.addColorStop(0.32, rgba(c.gleam, night && dark ? 0.14 : 0.12))
+    halo.addColorStop(0.68, rgba(c.gleam, 0.04))
+    halo.addColorStop(1, rgba(c.gleam, 0))
+    g.fillStyle = halo
+    g.fillRect(sunX - radius * 4, sunY - radius * 4, radius * 8, radius * 8)
+
+    // Silk-flat paper-pressed celestial disc (authentic Nihonga pigment, ZERO glossy 3D sphere highlight!)
+    const disc = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, radius)
     if (night) {
-      oval(g,sunX+radius*.23,sunY+radius*.22,radius*.28,radius*.18,c.wood,.17,-.63)
-      oval(g,sunX-radius*.28,sunY-radius*.04,radius*.20,radius*.26,c.wood,.14,.4)
-      oval(g,sunX-radius*.11,sunY-radius*.37,radius*.07,radius*.1,c.wood,.14,-.5)
-      oval(g,sunX-radius*.29,sunY+radius*.44,radius*.09,radius*.065,c.wall,.12,-.3)
+      disc.addColorStop(0, '#faf3df')
+      disc.addColorStop(0.84, c.gleam)
+      disc.addColorStop(1, rgba(c.gleam, dark ? 0.92 : 0.84))
+    } else {
+      disc.addColorStop(0, '#f7deb0')
+      disc.addColorStop(0.82, '#edc784')
+      disc.addColorStop(1, rgba('#e6b870', 0.86))
+    }
+    g.save()
+    g.globalAlpha = night ? (dark ? .94 : .86) : .84
+    g.fillStyle = disc
+    g.beginPath()
+    g.arc(sunX, sunY, radius, 0, Math.PI * 2)
+    g.fill()
+    g.restore()
+  } else {
+    // Day Garden in Dark theme: razor-clean slender silver-gold crescent moon & hushed twilight stars
+    const cr = radius * .78
+    const duskHalo = g.createRadialGradient(sunX, sunY, cr * .15, sunX, sunY, cr * 4.0)
+    duskHalo.addColorStop(0, rgba(c.gleam, 0.24))
+    duskHalo.addColorStop(0.42, rgba(c.gleam, 0.08))
+    duskHalo.addColorStop(1, rgba(c.gleam, 0))
+    g.fillStyle = duskHalo
+    g.fillRect(sunX - cr * 4.2, sunY - cr * 4.2, cr * 8.4, cr * 8.4)
+    drawCleanCrescent(g, sunX, sunY, cr, c.gleam)
+
+    for (let j = 0; j < 34; j++) {
+      const xx = w * rnd(j * 17 + 31)
+      const yy = y * (.05 + .76 * rnd(j * 311 + 19))
+      if (Math.hypot(xx - sunX, yy - sunY) < cr * 2.5) continue
+      const mag = rnd(j * 73)
+      oval(g, xx, yy, .4 + mag * .72, .4 + mag * .72, c.gleam, (.10 + mag * .28) * (1 - (yy / y) * .45))
     }
   }
+
   if (night && dark) {
-    for (let j=0;j<68;j++) {
+    for (let j = 0; j < 64; j++) {
       const xx = w * rnd(j * 10 + 55)
-      const yy = y * rnd(j * 550 + 10)
-      if (Math.hypot(xx-sunX,yy-sunY) > radius * 1.5) oval(g,xx,yy,.5+rnd(j*10),.5+rnd(j*10),c.gleam,.12+rnd(j*91)*.35)
+      const yy = y * (.04 + .82 * rnd(j * 550 + 10))
+      if (Math.hypot(xx - sunX, yy - sunY) < radius * 2.1) continue
+      const mag = rnd(j * 91)
+      const sr = .4 + mag * .95
+      const op = (.12 + mag * .42) * (1 - (yy / y) * .42)
+      oval(g, xx, yy, sr, sr, c.gleam, op)
+      if (mag > .9) {
+        const arm = 2.8 + mag * 2.4
+        line(g, `M${xx - arm} ${yy}H${xx + arm}M${xx} ${yy - arm}V${yy + arm}`, c.gleam, .55, op * .65)
+      }
     }
   }
-  ridge(g,w,y*.91,y*.47,landmark.hill,landmark.seed,c.distant)
-  ridge(g,w,y*1.04,y*.4,landmark.hill-.14,landmark.seed+17,c.hill)
-  ridge(g,w,y*1.13,y*.26,landmark.hill+.14,landmark.seed+42,c.shade)
-  for (let n=0;n<6;n++) {
-    const start = rnd(landmark.seed + n * 16) * w
-    const yy = y * (.51 + .085 * n)
-    const spread = (.12 + rnd(n * 3.2) * .27) * w
-    const breeze = g.createLinearGradient(start-spread,0,start+spread,0)
-    breeze.addColorStop(0,c.gleam+'00')
-    breeze.addColorStop(.45,c.gleam+(dark ? '18' : '25'))
-    breeze.addColorStop(1,c.gleam+'00')
-    g.fillStyle=breeze
-    g.fill(new Path2D(`M${start-spread} ${yy+3}q${spread} -19 ${spread*2} -3q${-spread} 5 ${-spread*2} 3Z`))
+
+  // 3. Soft three-layer sumi-e mountain washes dissolving into valley fog (proportionally gentler on tall mobile so celestial stays clear)
+  const mtScale = tall ? .64 : 1
+  ridge(g, w, y * .93, y * .44 * mtScale, landmark.hill, landmark.seed, c.distant, c.mist)
+  ridge(g, w, y * 1.04, y * .36 * mtScale, landmark.hill - .15, landmark.seed + 17, c.hill, c.mist)
+  ridge(g, w, y * 1.13, y * .23 * mtScale, landmark.hill + .14, landmark.seed + 42, c.shade, c.mist)
+
+  // Soft distant wooded groves clustered naturally along mountain shoulders
+  const grovePos = [landmark.hill - 0.22, landmark.hill + 0.25, landmark.bend + 0.22]
+  for (let cl = 0; cl < grovePos.length; cl++) {
+    const xx = w * grovePos[cl]
+    if (xx < w * 0.08 || xx > w * 0.92 || Math.abs(xx - focus) < 128 * scale) continue
+    const yy = y * (.975 + .03 * rnd(cl * 29 + landmark.seed))
+    const tallness = scale * (26 + rnd(cl * 23 + landmark.seed) * 18)
+    distantShorinzu(g, xx, yy, tallness, c, landmark.seed + cl * 100, .24)
   }
-  fill(g,`M0 ${y*.98}Q${w*.24} ${y*.88} ${w*.44} ${y*1.04}Q${w*.78} ${y*1.25} ${w} ${y*.99}V${h}H0Z`,c.ground)
-  const pool = floorPath(w,h,y,water,dry)
+
+  // Drifting kasumi valley mist unifying horizon ridges & clearing floor
+  const hMist = g.createLinearGradient(0, y * .74, 0, y * 1.08)
+  hMist.addColorStop(0, rgba(c.mist, 0))
+  hMist.addColorStop(0.55, rgba(c.mist, dark ? 0.32 : 0.48))
+  hMist.addColorStop(1, rgba(c.mist, 0))
+  g.fillStyle = hMist
+  g.fillRect(0, y * .74, w, y * .34)
+
+  // 4. Clearing floor: serene Karesansui raked gravel or tranquil mirror pond
+  fill(g, `M0 ${y * .98}Q${w * .24} ${y * .88} ${w * .44} ${y * 1.04}Q${w * .78} ${y * 1.25} ${w} ${y * .99}V${h}H0Z`, c.ground)
+  const pool = floorPath(w, h, y, water, dry)
   g.save()
   g.clip(pool)
-  const floor = g.createLinearGradient(0, y*.88, 0, h)
-  floor.addColorStop(0, dry ? c.hill : c.water)
-  floor.addColorStop(.53, dry ? c.ground : c.water)
-  floor.addColorStop(1, dry ? c.shade : c.shade + 'e3')
+  const floor = g.createLinearGradient(0, y * .88, 0, h)
+  floor.addColorStop(0, dry ? c.ground : c.water)
+  floor.addColorStop(0.45, dry ? c.ground : c.water)
+  floor.addColorStop(1, dry ? c.shade : c.waterDeep)
   g.fillStyle = floor
-  g.fillRect(0,y*.88,w,h)
+  g.fillRect(0, y * .88, w, h)
+
+  // Soft horizon atmospheric blend over upper gravel/water
+  const horizonFade = g.createLinearGradient(0, y * .88, 0, y * 1.18)
+  horizonFade.addColorStop(0, rgba(c.mist, dark ? 0.28 : 0.42))
+  horizonFade.addColorStop(1, rgba(c.mist, 0))
+  g.fillStyle = horizonFade
+  g.fillRect(0, y * .88, w, y * .32)
+
   const grooves = dark ? c.stroke : c.shade
   if (dry) {
-    for (let j=0;j<29;j++){
-      const depth = j / 28
-      const yy = y + (.09 + Math.pow(depth,1.4)*1.08)*y
-      const slope = (region % 2 ? 1 : -1) * (16 + depth*30)
-      line(g,`M-30 ${yy + slope*.61}Q${w*.3} ${yy - slope*1.8} ${w*.62} ${yy + slope*.47}Q${w*.83} ${yy + slope*1.73} ${w+25} ${yy-slope*.6}`,grooves,.45+depth*.68,.08+depth*.14)
+    // Architectural hand-raked Shirakawa gravel waves (paired shadow trough & subtle crest highlight)
+    for (let j = 0; j < 28; j++) {
+      const depth = j / 27
+      const yy = y + (.08 + Math.pow(depth, 1.38) * 1.06) * y
+      const slope = (region % 2 ? 1 : -1) * (12 + depth * 22)
+      const curve = `M-30 ${yy + slope * .55}Q${w * .3} ${yy - slope * 1.4} ${w * .62} ${yy + slope * .4}Q${w * .83} ${yy + slope * 1.4} ${w + 25} ${yy - slope * .5}`
+      line(g, curve, grooves, .45 + depth * .58, .07 + depth * .12)
+      line(g, `M-30 ${yy - 1.2 + slope * .55}Q${w * .3} ${yy - 1.2 - slope * 1.4} ${w * .62} ${yy - 1.2 + slope * .4}Q${w * .83} ${yy - 1.2 + slope * 1.4} ${w + 25} ${yy - 1.2 - slope * .5}`,
+        dark ? c.gleam : '#fffaf0', .45, dark ? .035 : .22)
     }
-  }
-  for(let j=0;j<(dry?70:155);j++) {
-    const yy=y*.99+rnd(landmark.seed+j*17) * y*1.24
-    const xx=w*rnd(landmark.seed+j*54)
-    const len = (.005+rnd(j*37)*(dry?.014:.036)) * w
-    line(g,`M${xx} ${yy}q${len*.3} -1 ${len} -1`,j % 4 ? c.shade : c.gleam,.55+rnd(j)*1.15,.10+rnd(j*19)*(dry?.1:.33))
-  }
-  if (night && !dry) {
-    for(let j=0;j<32;j++) {
-      const yy = y + j*h*.011
-      const xx = sunX + (rnd(j * 83) - .5)* radius*1.15
-      const len=(.16+rnd(j*8))*radius*(1+j/25)
-      line(g,`M${xx-len} ${yy}h${len*2}`,c.gleam,.7+rnd(j*43),.085+rnd(j*25)*.4)
+  } else {
+    // Calm horizontal water ripples & subtle celestial water-road shimmer
+    for (let j = 0; j < 95; j++) {
+      const yy = y * 1.0 + rnd(landmark.seed + j * 17) * y * 1.18
+      const xx = w * rnd(landmark.seed + j * 54)
+      const len = (.008 + rnd(j * 37) * .032) * w
+      line(g, `M${xx} ${yy}q${len * .3} -.8 ${len} -.8`, j % 4 ? c.shade : c.gleam, .5 + rnd(j) * .85, .08 + rnd(j * 19) * .22)
+    }
+    const colGlow = g.createRadialGradient(sunX, y + h * .14, radius * .2, sunX, y + h * .18, radius * (night ? 2.8 : 2.4))
+    colGlow.addColorStop(0, rgba(c.gleam, night ? (dark ? 0.16 : 0.2) : (dark ? 0.12 : 0.18)))
+    colGlow.addColorStop(0.6, rgba(c.gleam, 0.04))
+    colGlow.addColorStop(1, rgba(c.gleam, 0))
+    g.fillStyle = colGlow
+    g.fillRect(sunX - radius * 3, y - 4, radius * 6, h * .42)
+    const count = night ? 28 : 18
+    for (let j = 0; j < count; j++) {
+      const t = j / (count - 1)
+      const yy = y + (t * t * .28 + t * .1) * h
+      const spread = radius * (.4 + t * 1.35)
+      const xx = sunX + (rnd(j * 83 + region) - .5) * spread
+      const len = (.14 + rnd(j * 8) * .6) * radius * (.55 + t * 1.05)
+      const fade = (1 - t * .72) * (.14 + rnd(j * 25) * (night ? .34 : .24))
+      line(g, `M${xx - len} ${yy}q${len} ${(rnd(j * 17) - .5) * 1.2} ${len * 2} 0`, c.gleam, .6 + (1 - t) * .9, fade)
     }
   }
   g.restore()
-  // Tiny distant cedars are clustered between the folds of the shore.
-  for(let j=0;j<41;j++) {
-    const xx=w * rnd(landmark.seed+j*51)
-    if(Math.abs(xx-focus)<120*scale || (xx < w*.2 && tall)) continue
-    const yy=y*(.975+ .07*rnd(j*32 + landmark.seed))
-    const tallness=scale*(11+rnd(j*16)*39)
-    const half=tallness*.19
-    fill(g,`M${xx-half} ${yy}Q${xx-half*.45} ${yy-tallness*.53} ${xx} ${yy-tallness}Q${xx+half*.15} ${yy-tallness*.56} ${xx+half} ${yy}Z`,j%3?c.shade:c.grove,.24+rnd(j*34)*.38)
-  }
+
+  // 5. Landmark centerpiece nestled organically on the clearing horizon
   g.save()
-  g.translate(focus,y+scale*3)
-  g.scale(scale,scale)
-  centerpiece(g,landmark.motif,c,night || dark,w)
+  g.translate(focus, y + scale * 3)
+  g.scale(scale, scale)
+  centerpiece(g, landmark.motif, c, night || dark)
   g.restore()
-  for(let i=0;i<5;i++) {
-    const side=i<3?1:-1
-    const xx = side===1 ? -w*.057+w*.07*i : w * (.99 + (i-3)*.052)
-    const yy = h * ((dry ? .69 : .81)+(i%3)*.073)
-    const local=scale*(1.28-rnd(landmark.seed+i)*.58)
-    if (i%3 === 1 || landmark.motif==='bamboo') reeds(g,xx,yy,local*side,c,landmark.seed + i *40,true)
-    else pine(g,xx,yy,local*1.32*side,c,landmark.seed+i*15,i===2?.54:.9)
+
+  // Soft grounding mist gently hugging the landmark base
+  const baseMist = g.createRadialGradient(focus, y + scale * 10, 12, focus, y + scale * 10, 190 * scale)
+  baseMist.addColorStop(0, rgba(c.mist, dark ? 0.12 : 0.22))
+  baseMist.addColorStop(1, rgba(c.mist, 0))
+  g.fillStyle = baseMist
+  g.fillRect(focus - 200 * scale, y - 16 * scale, 400 * scale, 54 * scale)
+
+  // 6. Asymmetric calligraphic edge framing (Fukinsei — pure Zen Ma, never floating cropped twin shrubs!)
+  if (landmark.motif === 'bamboo') {
+    reeds(g, w * .018, h * .89, scale * .92, c, landmark.seed + 40, true)
+    reeds(g, w * .985, h * .88, -scale * .88, c, landmark.seed + 80, true)
+  } else if (!tall) {
+    // One graceful cantilevered calligraphic Kuromatsu branch reaching delicately from the far right margin (visible trunk + bough!)
+    g.save()
+    g.translate(w + 4, h * .77)
+    g.scale(scale * .84, scale * .84)
+    fill(g, 'M8 22Q-26 8-62-2Q-92-10-124-4Q-92-14-60-8Q-22-2 8 10Z', c.roof, .86)
+    line(g, 'M-44-2Q-68 10-96 14', c.roof, 2.0, .82)
+    sumiPineTuft(g, -64, -12, 34, 12, c, landmark.seed + 19)
+    sumiPineTuft(g, -112, -8, 28, 10, c, landmark.seed + 47)
+    sumiPineTuft(g, -92, 10, 22, 8.5, c, landmark.seed + 71)
+    g.restore()
   }
-  const near = g.createLinearGradient(0,h*.75,0,h*1.027)
-  near.addColorStop(0,c.shade+'00')
-  near.addColorStop(.72,c.shade+'4f')
-  near.addColorStop(1,c.grove+'d6')
-  g.fillStyle=near
-  g.fillRect(0,h*.75,w,h*.26)
-  for(let i=0;i<9;i++) {
-    const x = w * (i<5 ? rnd(i*83)*.19 : .81+rnd(i*49)*.19)
-    const y = h * (.84+.15*rnd(i*51+12))
-    stone(g,x,y,scale*(.29+rnd(i*100+region)*.83),c,landmark.seed+i)
-    if(i%2) reeds(g,x+15*scale,y,scale*.73,c,i+landmark.seed)
+
+  // Gentle lower vignette grounding the footer navigation without darkening the sand
+  const near = g.createLinearGradient(0, h * .82, 0, h * 1.01)
+  near.addColorStop(0, rgba(c.ground, 0))
+  near.addColorStop(0.75, rgba(c.shade, dark ? 0.24 : 0.14))
+  near.addColorStop(1, rgba(c.grove, dark ? 0.42 : 0.22))
+  g.fillStyle = near
+  g.fillRect(0, h * .82, w, h * .2)
+
+  // Minimalist corner Zen basalt stone accents (replaces 9 scattered rocks + cartoon red-berry weeds!)
+  const stoneL = w * (tall ? .09 : .055)
+  const stoneR = w * (tall ? .91 : .945)
+  const stoneY = h * (tall ? .915 : .885)
+  if (dry) {
+    // Whisper-soft concentric sand ring around corner basalt stones
+    for (const sx of [stoneL, stoneR]) {
+      g.strokeStyle = rgba(grooves, .16)
+      g.lineWidth = .85
+      g.beginPath()
+      g.ellipse(sx, stoneY + 2, 34 * scale, 9.5 * scale, 0, 0, Math.PI * 2)
+      g.stroke()
+    }
   }
-  shorelineSprig(g,w*(tall?.052:.084),h*(tall?.76:.84), scale*.85,c,landmark.seed,!dry)
-  shorelineSprig(g,w*(tall?.971:.947),h*(tall?.83:.80), -scale*1.09,c,landmark.seed+52,!dry)
-  paperGrain(g,w,h,dark)
+  stone(g, stoneL, stoneY, scale * .68, c, landmark.seed + 7)
+  stone(g, stoneR, stoneY + 4, scale * .54, c, landmark.seed + 23)
+
+  paperGrain(g, w, h, dark)
 }
 
 export function gardenScenery(part: number, region: number): HTMLElement {
@@ -524,12 +970,30 @@ export function gardenScenery(part: number, region: number): HTMLElement {
     'data-terrain': dryClearings.has(region) ? 'sand' : 'water', 'aria-hidden': 'true',
   }, canvas, h('div', { class: 'garden-scenery-mist' }))
   if (part === 2) {
-    for (let i = 0; i < 6; i++) {
-      const start = (i < 3 ? 10 : 68) + 22 * rnd(region * 2 + i * 4)
-      const height = 48 + 39 * rnd(region + i * 7)
+    for (let i = 0; i < 8; i++) {
+      const start = (i < 4 ? 6 : 62) + 32 * rnd(region * 3 + i * 4.7)
+      const height = 42 + 44 * rnd(region * 2 + i * 7.3)
+      const size = (2.0 + rnd(region + i * 11) * 1.9).toFixed(1)
+      const dur = (7.8 + rnd(i * 19 + region) * 4.6).toFixed(1)
+      const dx = ((rnd(i * 23 + region) - .5) * 30).toFixed(0)
+      const dy = (-12 - rnd(i * 29 + region) * 20).toFixed(0)
       layer.append(h('i', {
         class: 'garden-scenery-firefly',
-        style: `left:${start}%;top:${height}%;--phase:${-i * 1.55}s`,
+        style: `left:${start}%;top:${height}%;--sz:${size}px;--dur:${dur}s;--dx:${dx}px;--dy:${dy}px;--phase:${(-i * 1.25).toFixed(2)}s`,
+      }))
+    }
+  } else {
+    for (let i = 0; i < 6; i++) {
+      const start = 10 + 80 * rnd(region * 5 + i * 7.1)
+      const top = 14 + 40 * rnd(region * 3 + i * 5.3)
+      const size = (4.6 + rnd(region + i * 13) * 2.8).toFixed(1)
+      const dur = (12 + rnd(i * 17 + region) * 6.5).toFixed(1)
+      const dx = (40 + rnd(i * 29 + region) * 50).toFixed(0)
+      const dy = (50 + rnd(i * 31 + region) * 60).toFixed(0)
+      const rot = (120 + rnd(i * 41 + region) * 180).toFixed(0)
+      layer.append(h('i', {
+        class: 'garden-scenery-petal',
+        style: `left:${start}%;top:${top}%;--sz:${size}px;--dur:${dur}s;--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg;--phase:${(-i * 1.9).toFixed(2)}s`,
       }))
     }
   }
@@ -572,7 +1036,6 @@ export function gardenScenery(part: number, region: number): HTMLElement {
     dark = next
     draw()
   })
-  // The walking view dispatches this event when it leaves a clearing.
   layer.addEventListener('garden:dispose', () => {
     observer.disconnect()
     densityQuery?.removeEventListener('change', watchDensity)
