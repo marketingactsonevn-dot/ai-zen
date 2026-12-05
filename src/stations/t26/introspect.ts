@@ -723,8 +723,8 @@ export function introspectScene(ctx: SceneCtx) {
     const r = rng(2650)
     for (let i = 0; i < 14; i++) blots.push([r() * W, hz + (H - hz) * r(), 40 + r() * W * 0.12])
     // words and controls: keep concept card upper-left sky (zero collision with egret or moon!)
-    const cw = land ? Math.min(360, W * 0.34) : W - 28
-    Object.assign(concept.style, { left: `${land ? clamp(W * 0.03, 18, 40) : 14}px`, top: `${land ? Math.max(10, Hs * 0.03) : 4}px`, width: `${cw}px` })
+    const cw = land ? Math.min(360, W * 0.33) : W - 28
+    Object.assign(concept.style, { left: `${land ? clamp(W * 0.03, 18, 40) : 14}px`, top: `${land ? Math.max(18, Hs * 0.048) : 10}px`, width: `${cw}px` })
     concept.classList.toggle('wide', land)
     Object.assign(egretBtn.style, { left: `${ex - et * 0.32}px`, top: `${fy - et * 0.86}px`, width: `${et * 0.62}px`, height: `${et * 0.88}px` })
     Object.assign(tip.style, { left: `${tx - 26}px`, top: `${ty - 30}px` })

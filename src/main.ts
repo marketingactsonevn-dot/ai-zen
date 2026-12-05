@@ -16,6 +16,7 @@ import '@fontsource/be-vietnam-pro/500.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/ui.css'
+import './styles/design-system.css'
 
 import { h } from './core/dom'
 import { L, partOfStation } from './core/content'

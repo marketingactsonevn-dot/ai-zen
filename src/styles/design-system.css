@@ -1,0 +1,245 @@
+/* ============================================================================
+   AI Zen — Final Design System (Canonical Part 1 Language)
+   Grounded in Part 1's serene washi paper, hairline borders, quiet elevation,
+   pill controls, and typography hierarchy. Imported right after ui.css so
+   Part 2 maps, stations, dialogs, popovers, and extras share one refined system.
+   ============================================================================ */
+
+/* ───────── 1. Canonical Washi Surfaces & Cards ───────── */
+.ds-card,
+:root[data-part='2'] .p2c-card,
+:root[data-part='2'] .p2k,
+:root[data-part='2'] .p2-source-pop.p2-source-pop,
+.insight-reader {
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+}
+
+/* Frosted floating reading cards over live paintings (Part 1 standard) */
+.ds-glass,
+:root[data-part='2'] .p2c-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--vermilion) 56%, var(--line-2));
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: blur(var(--blur-ui));
+  backdrop-filter: blur(var(--blur-ui));
+}
+
+/* Source citation popover — harmonized to Part 1 Washi card geometry */
+.p2-source-pop.p2-source-pop {
+  border-color: var(--line-2);
+  border-radius: var(--r-sm);
+  background:
+    linear-gradient(90deg, var(--vermilion) 28px, var(--line) 28px 100%) top left / 100% 2px no-repeat,
+    var(--surface-glass-strong);
+  -webkit-backdrop-filter: blur(var(--blur-ui));
+  backdrop-filter: blur(var(--blur-ui));
+  box-shadow: var(--shadow-2);
+}
+
+/* Takeaway card — Part 1 rounded Washi proportions */
+.p2k {
+  border-radius: var(--r);
+  padding: clamp(18px, 2.4vw, 24px) clamp(18px, 2.6vw, 26px) clamp(16px, 2vw, 20px);
+}
+.p2k-body {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper-2) 56%, var(--card));
+}
+
+/* Centered Takeaway Washi modal — aligned with Part 1 dialog calmness */
+.p2k-modal {
+  background: var(--surface-scrim);
+  -webkit-backdrop-filter: blur(var(--blur-ui));
+  backdrop-filter: blur(var(--blur-ui));
+}
+.p2k-modal-panel {
+  border-radius: var(--r);
+  border: 1px solid var(--line-2);
+  border-top: 2px solid color-mix(in srgb, var(--vermilion) 45%, var(--line-2));
+  background: var(--card);
+  box-shadow: var(--shadow-2);
+}
+.p2k-modal-bar {
+  padding: 12px 14px 11px 22px;
+  background: color-mix(in srgb, var(--paper-2) 48%, var(--card));
+}
+.p2k-modal-x {
+  width: 38px;
+  height: 38px;
+}
+.p2k-modal .p2k {
+  border-radius: var(--r-sm);
+}
+
+/* ───────── 2. Insight Bar, Detail Sheet & Full Reader Dialog (Part 2 → Part 1 parity) ───────── */
+:root[data-part='2'] .moon-landscape .scene-foot > .scene-insight {
+  padding: 8px 12px 4px;
+  border-radius: var(--r-md);
+}
+:root[data-part='2'] .moon-landscape .scene-foot .insight-text {
+  font-family: var(--serif);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+:root[data-part='2'] .moon-landscape .scene-foot .insight-detail {
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-2);
+  color: var(--ink-2);
+  -webkit-backdrop-filter: blur(var(--blur-ui));
+  backdrop-filter: blur(var(--blur-ui));
+}
+.insight-read-on {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-pill);
+  color: var(--ink);
+  text-decoration: none;
+  font: 500 0.8rem/1.25 var(--sans);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.insight-read-on:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+  background: var(--card);
+}
+.insight-reader {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-2);
+}
+.insight-reader-bar {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.insight-reader-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hit);
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: transparent;
+  text-decoration: none;
+  font: 500 0.84rem/1 var(--sans);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.insight-reader-close:hover {
+  border-color: var(--ink);
+  background: var(--paper-2);
+}
+
+/* ───────── 3. Map & Navigation Chrome Unification (Part 1 pill precision on Part 2 map too) ───────── */
+.walk-tools :is(.garden-browse, .garden-resource-open),
+.walk .walk-resume {
+  border-radius: var(--r-pill);
+}
+.walk-tip {
+  border-radius: var(--r-sm);
+}
+.garden :is(.garden-index, .garden-resource-sheet) {
+  border-radius: var(--r);
+}
+
+/* ───────── 4. Tabular Numerals & Calm Scrims ───────── */
+.p2c-count,
+.p2t-date,
+.p2g-count,
+.tk-count,
+.pcount,
+.station-controls .rail-caption {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────── 5. Part 2 Toolkit Page (#/do-nghe) — Part 1 Craft & Pill Controls ───────── */
+.tk-query {
+  border-radius: var(--r-pill);
+  padding-inline: 16px 8px;
+  background: var(--card);
+  border-color: var(--line-2);
+  box-shadow: 0 1px 2px rgba(24, 32, 48, 0.04);
+}
+.tk-select {
+  border-radius: var(--r-sm);
+  padding: 0.45rem 0.9rem;
+  background: var(--card);
+  border-color: var(--line-2);
+  transition: border-color 0.2s var(--ease);
+}
+.tk-select:focus-visible {
+  border-color: var(--moss);
+}
+.tk-reset {
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--moss) 36%, var(--line));
+  background: color-mix(in srgb, var(--moss-soft) 55%, transparent);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.tk-reset:hover {
+  background: var(--moss-soft);
+  border-color: var(--moss);
+}
+.tk-item .p2k {
+  border-radius: var(--r);
+}
+
+/* ───────── 6. quality='low' & Reduced Motion Guarantees ───────── */
+:root[data-quality='low'] :is(
+  .ds-glass,
+  .p2c-card,
+  .p2-source-pop.p2-source-pop,
+  .p2k-modal,
+  .moon-landscape .scene-foot .insight-detail,
+  .walk-tools .garden-browse,
+  .walk-tools .garden-resource-open,
+  .walk .walk-resume,
+  .t19p-head,
+  .t25o-choices button,
+  .t26i-concept,
+  .t28m-tag,
+  .t28m-cudasub,
+  .t31c2-read,
+  .t35d-board,
+  .t35d-bowl-label,
+  .t35d-note p,
+  .t37l-note,
+  .t37l-art .scene-insight,
+  .t38f-board
+) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-quality='low'] :is(
+  .ds-glass,
+  .p2c-card,
+  .p2-source-pop.p2-source-pop,
+  .moon-landscape .scene-foot .insight-detail,
+  .t19p-head,
+  .t26i-concept,
+  .t28m-tag,
+  .t28m-cudasub,
+  .t31c2-read,
+  .t35d-board,
+  .t37l-note,
+  .t38f-board
+) {
+  background-color: color-mix(in srgb, var(--card) 97%, transparent);
+}
+:root[data-quality='low'] .p2k-modal {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}

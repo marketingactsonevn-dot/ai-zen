@@ -189,21 +189,22 @@
 :root[data-theme='dark'] .t31c2-pad-shade { fill: rgb(0 0 0 / 0.45); }
 :root[data-theme='dark'] .t31c2-pad-tuftlit, :root[data-theme='dark'] .t31c2-pad-lit { fill: var(--moon); opacity: 0.8; }
 
-/* the reading: desk = the sky's top-right corner on a breath of mist (the insight takes its place at the end) */
+/* the reading: Part 1 frosted Washi panel in the sky's top-right corner */
 .t31c2-read {
   z-index: 4;
-  padding: 2px 0 2px 14px;
-  border-left: 2px solid var(--lantern);
+  padding: 14px 18px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-glass);
+  border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--vermilion) 56%, var(--line-2));
+  box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: blur(var(--blur-ui));
+  backdrop-filter: blur(var(--blur-ui));
 }
 .t31c2-read::before {
-  content: '';
-  position: absolute;
-  inset: -24% -16%;
-  z-index: -1;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 78%, transparent), color-mix(in srgb, var(--paper) 40%, transparent) 60%, transparent);
-  pointer-events: none;
+  content: none;
 }
-.t31c2-read > p { text-shadow: 0 0 10px var(--paper), 0 0 3px var(--paper); }
+.t31c2-read > p { text-shadow: none; }
 .t31c2-read .p2-eyebrow { margin: 6px 0 4px; }
 .t31c2-task { margin: 0 0 6px; font: 500 0.78rem/1.35 var(--sans); letter-spacing: 0.02em; color: var(--ink-3); }
 .t31c2-readp { margin: 0; font: 400 clamp(0.95rem, 1.4vw, 1.05rem) / 1.5 var(--serif); color: var(--ink); }
@@ -231,4 +232,6 @@
 .t31c2-glyph path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .t31c2-mark[data-mark='no'] .t31c2-glyph { filter: drop-shadow(0 0 1px #07080d); }
 
-.t31c2-next { pointer-events: auto; margin: .55em 0; padding: .5em .85em; min-height: 44px; font: 600 .875rem var(--sans); color: var(--paper); background: var(--ink); border: 1px solid var(--ink); border-radius: 4px; cursor: pointer; }
+.t31c2-next { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: .7em 0 .1em; padding: 0 20px; min-height: var(--hit); font: 500 .88rem/1.2 var(--sans); color: var(--on-ink); background: var(--ink); border: 1px solid var(--ink); border-radius: var(--r-pill); box-shadow: var(--shadow-1); cursor: pointer; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.2s; }
+.t31c2-next:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.t31c2-next:active { transform: translateY(1px); }

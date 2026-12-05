@@ -1056,7 +1056,7 @@ export function cardScene(ctx: SceneCtx) {
       Object.assign(read.style, { left: '14px', right: 'auto', top: `${f1(top)}px`, width: `${f1(W - 28)}px`, maxHeight: '' })
       Object.assign(take.style, { left: '10px', right: 'auto', top: `${f1(top)}px`, bottom: 'auto' })
     } else {
-      Object.assign(read.style, { left: 'auto', right: 'clamp(8px, 2.5%, 36px)', top: 'clamp(8px, 3%, 28px)', width: 'min(27rem, 36%)', maxHeight: '' })
+      Object.assign(read.style, { left: 'auto', right: 'clamp(14px, 3%, 40px)', top: 'clamp(22px, 5%, 44px)', width: 'min(26rem, 35%)', maxHeight: '' })
       Object.assign(take.style, { left: 'auto', right: '3%', top: 'auto', bottom: '4%' })
     }
     root.classList.toggle('tall', tall)

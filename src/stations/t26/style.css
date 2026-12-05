@@ -127,9 +127,9 @@
 .t26i.noticed .t26i-lift { opacity: 1; }
 .t26i-near { position: absolute; inset: 0; pointer-events: none; transition: transform 0.45s var(--ease, ease-out); }
 .t26i-near .t26i-cv { position: absolute; }
-.t26i-concept { position: absolute; z-index: 2; margin: 0; text-align: left; pointer-events: none; text-shadow: 0 0 8px var(--paper), 0 0 8px var(--paper); }
-.t26i-seal { margin: 0; font: 600 1.08rem/1.28 var(--serif); letter-spacing: 0.06em; color: var(--vermilion); }
-.t26i-cnote { margin: 3px 0 0; font: 400 13px/1.42 var(--sans); color: var(--ink-2); }
+.t26i-concept { position: absolute; z-index: 2; margin: 0; padding: 10px 14px; border-radius: var(--r-sm); background: var(--surface-glass); border: 1px solid var(--line); box-shadow: var(--shadow-1); -webkit-backdrop-filter: blur(var(--blur-ui)); backdrop-filter: blur(var(--blur-ui)); text-align: left; pointer-events: none; text-shadow: none; }
+.t26i-seal { margin: 0; font: 600 1.02rem/1.28 var(--serif); letter-spacing: 0.05em; color: var(--vermilion); }
+.t26i-cnote { margin: 4px 0 0; font: 400 12.5px/1.45 var(--sans); color: var(--ink-2); }
 @media (max-width: 720px) {
   .t26i-seal { font-size: 0.96rem; }
   .t26i-cnote { font-size: 11.5px; line-height: 1.35; }
@@ -147,17 +147,18 @@
 .t26i-lv1 .t26i-drop { width: 14px; height: 11px; --d1: var(--lantern); --d2: color-mix(in srgb, var(--lantern) 70%, var(--vermilion)); }
 .t26i-lv2 .t26i-drop { width: 19px; height: 15px; --d1: color-mix(in srgb, var(--lantern) 55%, var(--vermilion)); --d2: color-mix(in srgb, var(--vermilion) 70%, #000); }
 .t26i-lvl {
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--paper) 78%, transparent);
-  border: 1px solid color-mix(in srgb, var(--line-2) 55%, transparent);
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-1);
   font: 500 12.5px/1.2 var(--sans);
   letter-spacing: 0.01em;
   color: var(--ink);
-  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 :root[data-theme='dark'] .t26i-lvl {
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  background: var(--surface-glass-strong);
   color: var(--ink);
 }
 .t26i-lv:hover .t26i-drop, .t26i-lv:focus-visible .t26i-drop { transform: translateY(-1px) scale(1.12); }

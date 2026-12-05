@@ -1,14 +1,5 @@
 /* The picture and the reading margin are separate surfaces. The landscape reaches the
-   window edges; only type and navigation have an inset. */
-:root[data-garden][data-theme='light'][data-part='2'] {
-  --paper:#eceae1; --paper-2:#e0e2da; --card:#f8f5ec;
-  --ink:#1d2830; --ink-2:#3c4a52; --ink-3:#546268;
-  --mist:#d5dce2; --rock-hi:#ecece4; --rock-mid:#b4bcb8; --rock-lo:#7c8888;
-}
-:root[data-garden][data-theme='dark'][data-part='2'] {
-  --paper:#0a1526; --paper-2:#102038; --card:#142642;
-  --ink:#f3ebd9; --ink-2:#d5dbe2; --ink-3:#a9b8cc;
-}
+   window edges; only type and navigation have an inset. Palette tokens live solely in tokens.css. */
 :root[data-part='2'] .scene.moon-landscape {
   --dock-depth: var(--scene-nav-space);
   padding:calc(var(--top) - 8px) 0 var(--dock-depth);
