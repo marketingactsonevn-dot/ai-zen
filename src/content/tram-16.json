@@ -2,6 +2,10 @@
   "id": 16,
   "kicker": "Một ổ cắm chung để AI nối tay chân vào nhiều ứng dụng.",
   "summary": "MCP là ổ cắm chung nối AI với ứng dụng; cắm càng nhiều, càng cần cấp quyền vừa đủ.",
+  "summaryLink": {
+    "href": "#/xuong-skill",
+    "label": "Thực hành viết skill ở Xưởng Skill"
+  },
   "quiz": {
     "q": "Agent đọc thư giúp bạn và gặp một lệnh lạ giấu trong thư. Nên thế nào?",
     "options": [

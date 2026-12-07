@@ -2,6 +2,10 @@
   "id": 35,
   "kicker": "Good carvers don't remember everything — they hang each tool in its place.",
   "summary": "Save a method as a skill to reuse it; automate the repeated part and keep the steps that need your approval.",
+  "summaryLink": {
+    "href": "#/xuong-skill",
+    "label": "Open the Skill Workshop to write and install a skill"
+  },
   "takeaways": [
     "t35-skill-template",
     "t35-skill-checklist",

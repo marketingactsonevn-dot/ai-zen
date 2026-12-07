@@ -11,9 +11,10 @@
 | Tranh của các trang trong trạm | `src/ui/station-print.ts`, `src/ui/station-ink.ts` và các hàm vẽ theo nhóm trạm |
 | Chú giải, nguồn và gợi ý | `src/ui/fact.ts`, `src/ui/part2/popover.ts`, `src/ui/part2/guide.ts` |
 | Từ điển, bài thi, đồ nghề | `src/extras/` và các JSON tương ứng trong `src/content/` |
+| Xưởng Skill (`#/xuong-skill`, bàn `/1`–`/6`, kết `/7`) | `src/extras/xuong-skill/` (`index.ts` khung cửa–bàn–kết, `kit.ts` mảnh dùng chung, `b1`–`b6` mô phỏng từng bàn, `xuong-skill.css`), `src/ui/station-ink-skill.ts`, `src/content/xuong-skill(-packs).json`; `node scripts/check-zip.mts` kiểm `src/core/zip.ts` |
 | Cài đặt và âm thanh | `src/core/prefs.ts`, `src/core/progress.ts`, `src/core/store.ts`, `src/core/sound.ts` |
 
-`#/vuon` mở Vườn Ngày, `#/vuon-trang` mở Vườn Trăng. `#/tram/N` mở trang vào trạm, `#/tram/N/K` mở cảnh số K. Các trang phụ dùng `#/tu-dien`, `#/bai-thi`, `#/bai-thi-trang`, `#/do-nghe` và `#/logos`. Route giống nhau ở hai ngôn ngữ. `#/tram/99` là nơi thử thành phần Phần 2 trong bản dev.
+`#/vuon` mở Vườn Ngày, `#/vuon-trang` mở Vườn Trăng. `#/tram/N` mở trang vào trạm, `#/tram/N/K` mở cảnh số K. Các trang phụ dùng `#/tu-dien`, `#/bai-thi`, `#/bai-thi-trang`, `#/do-nghe`, `#/xuong-skill` (bàn thợ `#/xuong-skill/1`–`/6`, phần kết `/7`) và `#/logos`. Route giống nhau ở hai ngôn ngữ. `#/tram/99` là nơi thử thành phần Phần 2 trong bản dev.
 
 ## Khi sửa trạm hoặc vườn
 

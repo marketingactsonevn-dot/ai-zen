@@ -9,7 +9,8 @@
  *  - every toolkit card cites a source that resolves in toolkit `sources` or sources.json (#/do-nghe loads no station);
  *  - every station `takeaways` id (and every nested `takeaway`) exists in toolkit.json;
  *  - every station `newsTags` tag meets at least one news item;
- *  - VI and EN files carry the same news ids, card ids and exam question count.
+ *  - VI and EN files carry the same news ids, card ids and exam question count;
+ *  - #/xuong-skill (VI + EN): its facts cite a source that resolves, both editions list the same sample skills and their copy has the same shape.
  * Notes (no failure): Part 2 quizzes whose right answer is also the longest option.
  */
 import fs from 'node:fs'
@@ -125,6 +126,19 @@ pair('news', (d) => d.items.map((x) => `${x.id}:${x.source}:${x.kind}`))
 pair('toolkit', (d) => d.cards.map((x) => `${x.id}:${x.station}:${x.type}`))
 pair('exam-2', (d) => d.questions.map((q) => `${q.station}:${q.answer}:${q.options.length}`))
 pair('glossary', (d) => d.terms.map((t) => `${t.id}:${t.station}`))
+
+// #/xuong-skill: facts resolve in the page's own sources (or sources.json); VI and EN carry the same sample skills
+for (const loc of ['', '.en']) {
+  const f = `xuong-skill${loc}.json`
+  if (!has(f)) continue
+  const page = read(f), shared = read(`sources${loc}.json`)
+  facts += checkFacts(f, page, (k) => k in (page.sources ?? {}) || k in shared)
+}
+pair('xuong-skill-packs', (d) => d.packs.map((p) => `${p.team}:${p.gates}:${!!p.manual}:${p.files.length}`))
+// the workshop's copy has the same keys and list lengths in both editions (the stop-list is per language)
+const shape = (o, at = '') => Array.isArray(o) ? [`${at}#${o.length}`, ...o.flatMap((x, i) => shape(x, `${at}[${i}]`))]
+  : o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => k === 'stop' ? [] : shape(v, `${at}.${k}`)) : [at]
+pair('xuong-skill', (d) => shape(d).sort())
 
 // a note, not a failure (audit v2 B.6): the right answer should not give itself away by being the longest. The Part 2
 // quiz shuffles its stones, so position no longer tells; length still does until the copy is rewritten (PLAN phase 3).

@@ -1,0 +1,1248 @@
+{
+  "title": "Xưởng Skill",
+  "pill": "Trang thực hành",
+  "lede": "Dạy AI một việc một lần, dùng lại mãi. Qua sáu bàn thợ, bạn tự viết một skill của riêng mình, cài vào công cụ AI đang dùng và chạy thử — ngay trong buổi này.",
+  "gains": [
+    {
+      "b": "1 skill do chính bạn viết",
+      "t": ", tải .md hoặc .zip"
+    },
+    {
+      "b": "8 skill mẫu từ việc thật",
+      "t": ": gom video KOC theo hashtag vào Sheet, dựng clip, viết caption, lên lịch đăng…"
+    },
+    {
+      "b": "Bảng bắt bệnh",
+      "t": " khi skill không chạy, chạy nhầm hoặc ghi trùng"
+    }
+  ],
+  "start": "Bắt đầu ở bàn 01",
+  "meta": "≈ 35 phút · dùng được với Claude, ChatGPT/Codex và các công cụ theo chuẩn mở",
+  "rail": "Sáu bàn thợ",
+  "benchNo": "Bàn {n}",
+  "benches": [
+    {
+      "short": "Skill là gì",
+      "mins": "3 phút",
+      "title": "Skill là một cuộn hướng dẫn mà AI tự mở khi cần",
+      "why": "Đã có lần AI làm một việc thật tốt? Gói cách làm đó vào một thư mục. Lần sau gặp việc giống vậy, AI tự lấy đúng cuộn ra dùng — bạn khỏi dặn lại từ đầu.",
+      "missions": [
+        "Giao việc 3 ngày khi chỉ dặn trong chat",
+        "Bật skill và giao lại cả 3 ngày",
+        "Chạm 3 phần của thanh ngữ cảnh để xem 3 tầng"
+      ]
+    },
+    {
+      "short": "Dòng mô tả",
+      "mins": "4 phút",
+      "title": "Dòng mô tả quyết định AI có mở cuộn hay không",
+      "why": "AI không đọc hết mọi cuộn. Nó nhìn thẻ tên rồi chọn. Mô tả viết đúng chữ bạn hay nói thì AI chọn đúng; viết mơ hồ thì cuộn đúng bị bỏ qua, cuộn sai lại bị mở.",
+      "missions": [
+        "Cho AI nhận 4 việc khi mô tả còn mơ hồ",
+        "Đổi sang mô tả rõ ràng và chạy lại",
+        "Bấm một việc để xem AI dựa vào chữ nào"
+      ]
+    },
+    {
+      "short": "Viết cuộn đầu tiên",
+      "mins": "8 phút",
+      "title": "Viết cuộn đầu tiên của bạn, ngay trên trang này",
+      "why": "Chọn một việc bạn làm mỗi tuần, điền ba phần bên dưới như đang dặn người mới. File SKILL.md bên cạnh tự viết theo đúng chuẩn; ô nào đang sửa thì dòng đó sáng lên.",
+      "missions": [
+        "Thẻ tên: đặt tên và viết mô tả",
+        "Viết ít nhất 3 bước",
+        "Thêm ví dụ và chốt duyệt",
+        "Tải về hoặc sao chép SKILL.md"
+      ]
+    },
+    {
+      "short": "Cài vào công cụ",
+      "mins": "4 phút",
+      "title": "Treo cuộn lên giá: cài vào công cụ bạn đang dùng",
+      "why": "Cùng một file SKILL.md, mỗi công cụ cất ở một chỗ và gọi theo một kiểu. Chọn công cụ của bạn, làm theo 3–4 bước.",
+      "missions": [
+        "Chọn công cụ bạn đang dùng",
+        "Đi hết các bước cài",
+        "Gọi thử skill"
+      ]
+    },
+    {
+      "short": "Chạy thử & an toàn",
+      "mins": "4 phút",
+      "title": "Chạy thử ba câu, sửa đúng chỗ, giữ an toàn",
+      "why": "Skill chỉ tốt khi chạy đúng lúc và không chạy sai lúc. Chạy ba câu thử, bắt bệnh câu trượt, sửa mô tả — rồi thử một lần chạy thật.",
+      "missions": [
+        "Chạy bộ 3 câu thử",
+        "Bắt bệnh, sửa mô tả, đạt 3/3",
+        "Thêm chốt duyệt cho bước ghi Sheet"
+      ]
+    },
+    {
+      "short": "Thư viện mẫu",
+      "mins": "10 phút",
+      "title": "Thư viện skill thật: lấy từ việc của team, tải về là chạy",
+      "why": "Mỗi skill là một thư mục đủ đồ như skill đang chạy hằng ngày: SKILL.md, bảng tra, script đã chạy thử. Xem một skill chạy từ đầu đến cuối, rồi chọn skill hợp với team bạn.",
+      "missions": [
+        "Chạy skill gom video tới bước chờ duyệt",
+        "Duyệt, xem Sheet được ghi và đọc lại",
+        "Mở một skill trên kệ và tải .zip"
+      ]
+    }
+  ],
+  "layers": {
+    "label": "AI mở một cuộn skill theo ba tầng — chạm từng tầng",
+    "group": "Ba tầng của một skill",
+    "items": [
+      {
+        "tab": "1 · Thẻ tên",
+        "t": "Thẻ tên — luôn được đọc",
+        "d": "Lúc bắt đầu, AI chỉ đọc tên và dòng mô tả của mọi skill (khoảng 100 token mỗi skill). Vì vậy cài nhiều skill cũng không làm AI “nặng đầu”."
+      },
+      {
+        "tab": "2 · Thân cuộn",
+        "t": "Thân cuộn — mở khi việc khớp",
+        "d": "Khi việc bạn giao khớp mô tả, AI mở toàn bộ SKILL.md: các bước, quy tắc, ví dụ. Nên giữ dưới 500 dòng."
+      },
+      {
+        "tab": "3 · Túi kèm",
+        "t": "Túi kèm — chỉ mở khi cần",
+        "d": "Tài liệu dài (references/), mẫu và hình (assets/), mã chạy (scripts/) chỉ được mở khi một bước gọi tới."
+      }
+    ],
+    "cite": {
+      "text": "Đặc tả Agent Skills, agentskills.io",
+      "source": "t35-agentskills-spec",
+      "asOf": "2026-12-07"
+    }
+  },
+  "compare": {
+    "head": [
+      "",
+      "Dặn trong khung chat",
+      "Hướng dẫn chung của dự án",
+      "Skill"
+    ],
+    "rows": [
+      [
+        "Nhớ tới khi nào",
+        "Hết cuộc chat là quên",
+        "Luôn nhớ trong dự án đó",
+        "Lưu lâu, mang được sang công cụ khác có hỗ trợ"
+      ],
+      [
+        "AI đọc lúc nào",
+        "Ngay lúc bạn gõ",
+        "Mọi câu hỏi, kể cả khi không liên quan",
+        "Chỉ đọc thẻ tên; mở cả cuộn khi việc khớp"
+      ],
+      [
+        "Hợp với",
+        "Việc làm một lần",
+        "Quy tắc chung: xưng hô, giọng văn",
+        "Việc lặp lại, có các bước và mẫu riêng"
+      ]
+    ]
+  },
+  "lamp": {
+    "label": "Mô tả trên thẻ tên",
+    "group": "Kiểu mô tả",
+    "modes": [
+      "Mơ hồ",
+      "Rõ ràng"
+    ],
+    "ask": "Giao một việc cho AI",
+    "hint": "Chọn một yêu cầu bên dưới để xem AI soi tới cuộn nào.",
+    "ok": "Đúng việc. ",
+    "bad": "Lệch. ",
+    "illus": "Mô phỏng để dễ hình dung: AI thật chọn theo nghĩa của câu, không chỉ khớp từng chữ.",
+    "scrolls": [
+      {
+        "name": "thu-thap-video-koc",
+        "vague": "Làm việc với TikTok.",
+        "clear": "Tìm video TikTok theo hashtag chiến dịch, ghi URL video của KOC vào Google Sheet. Dùng khi cần gom, cập nhật video KOC, affiliate."
+      },
+      {
+        "name": "dung-clip-san-pham",
+        "vague": "Hỗ trợ video.",
+        "clear": "Dựng clip dọc 15–30 giây từ footage thô. Dùng khi cần dựng, cắt, làm lại clip. Không dùng để viết caption."
+      },
+      {
+        "name": "viet-caption-tiktok",
+        "vague": "Hỗ trợ viết nội dung.",
+        "clear": "Viết hook, tiêu đề, caption TikTok theo sản phẩm và hashtag chiến dịch. Dùng khi cần caption cho video đã dựng. Không dùng cho email."
+      }
+    ],
+    "requests": [
+      "Gom hết video KOC đã đăng có #ZenLinen vào sheet",
+      "Dựng clip 15 giây từ footage hôm qua",
+      "Viết caption cho 10 video tuần này",
+      "Dịch email này sang tiếng Anh"
+    ],
+    "results": [
+      [
+        {
+          "pick": 1,
+          "ok": false,
+          "text": "“Hỗ trợ video” khớp chữ “video”, AI mở nhầm cuộn dựng clip. Còn “Làm việc với TikTok” không nói gì về hashtag, KOC hay Sheet nên bị bỏ qua."
+        },
+        {
+          "pick": 1,
+          "ok": true,
+          "text": "Trúng cuộn dựng clip, nhưng nhờ may: “Hỗ trợ video” sẽ nhận luôn cả việc gom video hay viết caption video."
+        },
+        {
+          "pick": 2,
+          "ok": true,
+          "text": "Đúng cuộn, nhưng mong manh: câu có chữ “video” nên cuộn dựng clip cũng tranh phần. Mô tả rộng thì AI phải đoán."
+        },
+        {
+          "pick": 2,
+          "ok": false,
+          "text": "“Hỗ trợ viết nội dung” rộng tới mức nhận luôn việc dịch email: AI đem giọng caption TikTok vào thư công việc."
+        }
+      ],
+      [
+        {
+          "pick": 0,
+          "ok": true,
+          "text": "“gom”, “KOC”, “hashtag”, “Sheet” nằm ngay trong mô tả, AI mở đúng thu-thap-video-koc."
+        },
+        {
+          "pick": 1,
+          "ok": true,
+          "text": "“dựng”, “clip”, “footage” khớp dung-clip-san-pham. Câu “Không dùng để viết caption” giữ cuộn này khỏi việc của cuộn bên cạnh."
+        },
+        {
+          "pick": 2,
+          "ok": true,
+          "text": "“caption cho video đã dựng” khớp thẳng viet-caption-tiktok; cuộn dựng clip không tranh vì đã nói rõ phạm vi."
+        },
+        {
+          "pick": -1,
+          "ok": true,
+          "text": "Không cuộn nào nhận việc dịch email, AI làm như bình thường. Skill không cần ôm mọi việc."
+        }
+      ]
+    ]
+  },
+  "rules": [
+    {
+      "t": "Việc chính đặt lên đầu",
+      "d": "Một số công cụ cắt ngắn mô tả khi có nhiều skill. Câu đầu phải nói ngay skill làm gì."
+    },
+    {
+      "t": "Dùng chữ bạn hay nói",
+      "d": "“gom video KOC”, “cập nhật sheet video” — đúng những cụm bạn thật sự gõ khi cần việc này."
+    },
+    {
+      "t": "Nói rõ khi nào không dùng",
+      "d": "Một câu “Không dùng cho…” chặn được phần lớn lần chạy nhầm. Tối đa 1.024 ký tự."
+    }
+  ],
+  "builder": {
+    "from": "Bắt đầu từ",
+    "blank": "Trang trắng",
+    "front": "Thẻ tên",
+    "body": "Thân cuộn",
+    "fields": {
+      "title": {
+        "l": "Tên việc",
+        "ph": "VD: Báo cáo tuần"
+      },
+      "name": {
+        "l": "Tên thư mục (name)",
+        "ph": "tự điền từ tên việc",
+        "hint": "chữ thường không dấu, số, gạch nối · tối đa 64"
+      },
+      "what": {
+        "l": "Làm việc gì",
+        "ph": "VD: Viết báo cáo tuần theo mẫu công ty"
+      },
+      "when": {
+        "l": "Dùng khi…",
+        "ph": "VD: cần báo cáo tuần, tổng kết tuần, khi tôi nói “làm báo cáo gửi sếp”",
+        "hint": "tình huống + những câu bạn hay nói"
+      },
+      "not": {
+        "l": "Không dùng cho… (tuỳ chọn)",
+        "ph": "VD: báo cáo tháng, báo cáo dự án"
+      },
+      "ask": {
+        "l": "Cần hỏi trước (tuỳ chọn)",
+        "ph": "Mỗi dòng một điều AI cần hỏi bạn trước"
+      },
+      "steps": {
+        "l": "Các bước",
+        "ph": "Mỗi dòng một bước, theo đúng thứ tự"
+      },
+      "rules": {
+        "l": "Quy tắc",
+        "ph": "Mỗi dòng một quy tắc: điều phải làm, điều không được làm"
+      },
+      "exIn": {
+        "l": "Ví dụ · vào",
+        "ph": "Đầu vào mẫu"
+      },
+      "exOut": {
+        "l": "Ví dụ · ra",
+        "ph": "Kết quả mẫu bạn thấy tốt"
+      }
+    },
+    "approve": "Thêm chốt: AI dừng lại chờ tôi duyệt trước khi gửi, đăng, xoá",
+    "md": {
+      "use": "Dùng khi",
+      "not": "Không dùng cho",
+      "ask": "Cần hỏi trước",
+      "steps": "Các bước",
+      "rules": "Quy tắc",
+      "example": "Ví dụ",
+      "in": "Vào",
+      "out": "Ra",
+      "approveRule": "Dừng lại, cho tôi xem và duyệt trước khi gửi, đăng hoặc xoá bất cứ thứ gì.",
+      "phName": "[TEN-SKILL]",
+      "phWhat": "[LÀM VIỆC GÌ]",
+      "phWhen": "[TÌNH HUỐNG / CÂU BẠN HAY NÓI]",
+      "phTitle": "[TÊN DỄ ĐỌC]",
+      "phSteps": [
+        "[BƯỚC 1]",
+        "[BƯỚC 2]",
+        "[BƯỚC 3]"
+      ],
+      "phRules": [
+        "[ĐIỀU PHẢI LÀM]",
+        "[ĐIỀU KHÔNG ĐƯỢC LÀM]"
+      ],
+      "phIn": "[ĐẦU VÀO MẪU]",
+      "phOut": "[KẾT QUẢ MẪU]"
+    },
+    "checks": [
+      "Tên đúng chuẩn",
+      "Mô tả có “Dùng khi”",
+      "Mô tả ≤ 1.024 ký tự",
+      "Có ít nhất 3 bước",
+      "Có ví dụ vào → ra",
+      "Có chốt chờ bạn duyệt"
+    ],
+    "seals": "{n}/6 ấn",
+    "pass": " — đạt",
+    "fail": " — chưa đạt",
+    "preview": "Bản xem trước SKILL.md",
+    "download": "Tải SKILL.md",
+    "copy": "Sao chép",
+    "zip": "Tải .zip cho Claude",
+    "copied": "Đã chép SKILL.md",
+    "downloaded": "Đã tải SKILL.md — đặt vào thư mục cùng tên với dòng name",
+    "zipped": "Đã tải {name}.zip — tải thẳng lên Claude theo bàn 04",
+    "reset": "Xoá bản nháp",
+    "saved": "Bản nháp tự lưu trên máy này.",
+    "presets": [
+      {
+        "title": "Thu thập video KOC",
+        "what": "Tìm video TikTok theo hashtag chiến dịch, giữ video của KOC trong danh sách, ghi URL chuẩn vào Google Sheet",
+        "when": "cần gom, cập nhật hoặc đối soát video KOC, affiliate theo hashtag; khi tôi nói “gom video KOC”, “cập nhật sheet video”",
+        "not": "đăng video hay nhắn tin cho KOC",
+        "ask": "Link Google Sheet và tên tab\nHashtag bắt buộc của chiến dịch\nKhoảng ngày đăng cần gom",
+        "steps": "Đọc tab KOC (handle đã nhận hàng) và tab VIDEO (video ID đã ghi)\nMở trang hashtag trên TikTok, cuộn tới khi gặp video cũ hơn ngày bắt đầu\nGiữ video của KOC trong danh sách; video ngoài danh sách ghi riêng\nChuẩn hoá URL thành https://www.tiktok.com/@handle/video/ID, bỏ ID đã có\nKiểm caption đủ hashtag bắt buộc\nGửi bảng xem trước; được duyệt mới thêm hàng vào cuối tab VIDEO\nĐọc lại ô vừa ghi, báo cáo số liệu",
+        "rules": "Chỉ đọc trang công khai; không like, follow, bình luận\nKhoá chống trùng là video ID, không phải số hàng\nKhông ghi đè hàng cũ, không sửa cột công thức\nKhông đoán handle hay lượt xem; đọc không ra thì ghi “chưa đọc được”",
+        "exIn": "Gom video KOC có #ZenLinen từ 01/12 vào sheet Affiliate T12",
+        "exOut": "63 video gắn hashtag · 41 của KOC · 35 hàng mới · 8 thiếu hashtag · 14 KOC chưa đăng. Duyệt để ghi?"
+      },
+      {
+        "title": "Viết caption TikTok",
+        "what": "Viết hook, tiêu đề ảnh bìa và caption TikTok cho video đã dựng, theo sản phẩm và quy định hashtag của chiến dịch",
+        "when": "cần caption, hook, tiêu đề cho video TikTok; khi tôi nói “viết caption cho các video tuần này”",
+        "not": "email, báo cáo, bài Facebook dài",
+        "ask": "Sheet nội dung và các hàng cần viết",
+        "steps": "Đọc từng hàng: loại video, sản phẩm, ghi chú brief\nTra đúng tên, màu, điểm nổi bật trong assets/san-pham.tsv\nViết tiêu đề ảnh bìa ≤ 6 chữ và hook ≤ 10 chữ, khác góc nhau\nViết caption 60–120 chữ: câu mở → sản phẩm → lời mời → hashtag bắt buộc\nGửi bản nháp cả lô; được duyệt mới ghi vào Sheet",
+        "rules": "Không bịa công dụng, giá, khuyến mãi\nKhông thêm hashtag “đang trend” chưa kiểm\nKhông ghi đè ô đã có chữ khi chưa được bảo",
+        "exIn": "Hàng V-1203 · review · áo linen màu kem · quay ngoài nắng",
+        "exOut": "Tiêu đề: Nắng 35 độ vẫn mát ☀️ · Hook: Mặc linen ra nắng trưa thử xem · Caption: Áo linen màu kem thoáng, ít nhăn… #ZenLinen #ZenAffiliate"
+      },
+      {
+        "title": "Báo cáo tuần",
+        "what": "Viết báo cáo tuần theo mẫu công ty",
+        "when": "cần báo cáo tuần, tổng kết tuần, khi tôi nói “làm báo cáo gửi sếp”",
+        "not": "báo cáo tháng, báo cáo dự án",
+        "ask": "Tuần nào (từ ngày … đến ngày …)?\nViệc đã làm, số liệu chính, việc còn tồn",
+        "steps": "Gom việc theo 3 nhóm: Đã xong · Đang làm · Vướng mắc\nMỗi việc một dòng: kết quả + con số\nViết 3 ưu tiên cho tuần sau\nMở đầu bằng 2 câu tóm tắt cho người bận",
+        "rules": "Không bịa số liệu; thiếu thì ghi “cần bổ sung”\nGiọng ngắn gọn, lịch sự",
+        "exIn": "Xong 3 video TikTok (2 video trên 10.000 lượt xem), đang làm brief tháng 1",
+        "exOut": "Đã xong: 3 video TikTok, 2 video trên 10.000 lượt xem. Đang làm: brief tháng 1…"
+      },
+      {
+        "title": "Biên bản họp",
+        "what": "Viết biên bản họp từ ghi chú",
+        "when": "người dùng gửi ghi chú họp, nói “tóm tắt cuộc họp”, “làm biên bản”, “chốt việc sau họp”",
+        "not": "báo cáo tuần",
+        "ask": "",
+        "steps": "Ghi tên cuộc họp, ngày, người dự\nTóm tắt nội dung chính, tối đa 5 ý\nLiệt kê quyết định đã chốt\nBảng việc cần làm: Việc · Người phụ trách · Hạn",
+        "rules": "Chỉ ghi điều có trong ghi chú; thiếu thì ghi “chưa rõ”\nGiữ nguyên tên riêng, con số",
+        "exIn": "Họp 9h: chốt quay 12/1, Lan lo kịch bản trước 8/1",
+        "exOut": "Quyết định: quay ngày 12/1. Việc cần làm: Kịch bản · Lan · 8/1"
+      }
+    ]
+  },
+  "tools": {
+    "group": "Công cụ AI",
+    "call": "Gọi skill",
+    "check": "Kiểm tra đã cài",
+    "items": [
+      {
+        "name": "Claude (web, app)",
+        "short": "Claude",
+        "steps": [
+          "Tải thư mục skill dưới dạng file `.zip` (bàn 03 và bàn 06 có nút tải sẵn).",
+          "Mở **Settings › Capabilities**, bật **Code execution and file creation** (giao diện mới gọi là **Create and edit files**; gói Free, Pro, Max). Gói Team, Enterprise: quản trị viên bật Skills cho tổ chức.",
+          "Vào **Customize › Skills** → nút **+** → **Create skill** → **Upload a skill** → chọn file `.zip`.",
+          "Bật công tắc của skill vừa tải lên."
+        ],
+        "call": "Giao việc như bình thường; Claude tự mở skill khi việc khớp mô tả.",
+        "check": "Skill nằm trong danh sách Customize › Skills và đang bật. Skill bạn tải lên chỉ mình bạn thấy cho tới khi chia sẻ.",
+        "tip": "",
+        "cite": {
+          "text": "Claude Help Center · “Using Skills in Claude”",
+          "source": "xs-claude-help",
+          "asOf": "2026-12-07"
+        }
+      },
+      {
+        "name": "Claude Code",
+        "short": "Claude Code",
+        "steps": [
+          "Tạo thư mục `~/.claude/skills/bao-cao-tuan/` để dùng cho mọi dự án trên máy, hoặc `.claude/skills/bao-cao-tuan/` trong một dự án để cả nhóm dùng chung.",
+          "Đặt file `SKILL.md` vào thư mục đó.",
+          "Claude Code tự thấy skill mới trong phiên đang mở; chưa thấy thì gõ `/reload-skills`."
+        ],
+        "call": "Gõ `/bao-cao-tuan` ở **đầu** tin nhắn để chạy ngay, hoặc để Claude tự mở khi việc khớp.",
+        "check": "Hỏi “What skills are available?”. Không thấy thì kiểm dòng `---` đầu file có nằm ở dòng 1.",
+        "tip": "Việc có hậu quả (gửi, đăng, triển khai): thêm `disable-model-invocation: true` vào phần đầu để skill chỉ chạy khi chính bạn gọi.",
+        "cite": {
+          "text": "Claude Code Docs · “Extend Claude with skills”",
+          "source": "xs-claude-code",
+          "asOf": "2026-12-07"
+        }
+      },
+      {
+        "name": "ChatGPT, Codex",
+        "short": "Codex",
+        "steps": [
+          "Đặt thư mục skill vào `~/.agents/skills/` để dùng mọi nơi, hoặc `.agents/skills/` trong một repo.",
+          "Muốn AI soạn giúp từ đầu: gọi `$skill-creator` trong Codex (ChatGPT Work: `@skill-creator`).",
+          "Không thấy skill mới thì khởi động lại Codex."
+        ],
+        "call": "Codex: gõ `$bao-cao-tuan` hoặc `/skills` để chọn. ChatGPT: gõ `@` để chọn skill. Cũng có thể để AI tự chọn theo mô tả.",
+        "check": "Skill hiện trong danh sách khi gõ `$` hoặc `/skills`.",
+        "tip": "Không muốn tự chạy: thêm `agents/openai.yaml` với `allow_implicit_invocation: false`; gọi bằng `$` vẫn được.",
+        "cite": {
+          "text": "OpenAI Developers · “Agent Skills” (Codex)",
+          "source": "xs-codex",
+          "asOf": "2026-12-07"
+        }
+      },
+      {
+        "name": "Công cụ khác",
+        "short": "Khác",
+        "steps": [
+          "Tra danh sách công cụ hỗ trợ chuẩn mở Agent Skills tại `agentskills.io`; cách cài xem trong tài liệu của từng công cụ.",
+          "Công cụ chưa hỗ trợ skill: dán phần thân SKILL.md (từ dòng tiêu đề # trở xuống) vào khung hướng dẫn của dự án, hoặc đầu cuộc chat."
+        ],
+        "call": "Với cách dán: nói rõ “làm theo hướng dẫn báo cáo tuần ở trên”.",
+        "check": "Hỏi AI tóm tắt lại các bước nó sẽ làm trước khi bắt đầu.",
+        "tip": "Cách dán mất cơ chế tự mở và tốn chỗ mỗi lần chat, nhưng vẫn giữ nguyên cách làm.",
+        "cite": {
+          "text": "agentskills.io · cách dán là gợi ý của AI Zen",
+          "source": "t35-agentskills",
+          "asOf": "2026-12-07"
+        }
+      }
+    ]
+  },
+  "fix": {
+    "label": "Bảng bắt bệnh",
+    "head": [
+      "Thấy gì",
+      "Vì sao",
+      "Sửa thế nào"
+    ],
+    "rows": [
+      [
+        "Không tự chạy",
+        "Mô tả thiếu chữ bạn hay nói",
+        "Thêm cụm từ vào “Dùng khi…”; tạm thời gọi thẳng tên: `/ten-skill` hay `$ten-skill`"
+      ],
+      [
+        "Chạy nhầm việc khác",
+        "Mô tả quá rộng",
+        "Thu hẹp câu đầu; thêm “Không dùng cho…” và chỉ sang skill đúng"
+      ],
+      [
+        "Chạy nhưng làm sai",
+        "Bước mơ hồ, thiếu ví dụ",
+        "Viết bước như dặn người mới; thêm một ví dụ vào → ra"
+      ],
+      [
+        "Ghi trùng hàng vào Sheet",
+        "Không đọc trước khi ghi, hoặc tìm hàng theo số thứ tự",
+        "Đọc tab trước; dùng ID (video ID, mã đơn) làm khoá chống trùng; đọc lại ô sau khi ghi"
+      ],
+      [
+        "Đăng, gửi hai lần",
+        "Lỗi giữa chừng, AI thử lại ngay",
+        "Ghi vào skill: bấm một lần; chưa rõ kết quả thì mở trang quản lý kiểm trước khi thử lại"
+      ],
+      [
+        "Tự gửi, đăng khi chưa duyệt",
+        "Thiếu chốt duyệt",
+        "Thêm cột “Dừng chờ duyệt?” vào bảng bước; việc có hậu quả thì đặt chỉ gọi tay"
+      ],
+      [
+        "Không thấy skill",
+        "Sai chỗ cất hoặc sai tên",
+        "Kiểm đường dẫn ở bàn 04; tên thư mục phải trùng dòng `name`"
+      ]
+    ],
+    "cite": {
+      "text": "Claude Code Docs (Skills) · OpenAI Codex Docs (Skills)",
+      "source": "xs-claude-code",
+      "asOf": "2026-12-07"
+    }
+  },
+  "run": {
+    "sub": "Xem một skill chạy thật",
+    "ask": "Bạn giao",
+    "idle": {
+      "label": "Chưa chạy",
+      "t": "Agent nhận việc, mở skill thu-thap-video-koc",
+      "d": "Bấm “Bắt đầu” để xem từng bước: dùng công cụ nào, mở file nào trong skill, dừng ở đâu, ghi gì vào Sheet."
+    },
+    "step": "Bước {n}/{total}",
+    "gate": "chờ bạn",
+    "use": "Dùng: {x}",
+    "open": "Mở: {x}",
+    "sheet": "Google Sheet · tab VIDEO",
+    "cols": [
+      "B · KOC",
+      "C · URL",
+      "E · Ngày đăng",
+      "F · Hashtag",
+      "G · Lượt xem"
+    ],
+    "moreDraft": "… và {n} hàng nháp khác, chưa ghi vào Sheet",
+    "moreDone": "… và {n} hàng mới khác, đã ghi và đọc lại",
+    "start": "Bắt đầu",
+    "next": "Bước tiếp",
+    "approve": "Duyệt: ghi {n} hàng",
+    "done": "Xong",
+    "reset": "Chạy lại",
+    "pending": "…",
+    "illus": "Mô phỏng với dữ liệu minh hoạ: tài khoản và con số đều là giả định. Agent thật làm đúng các bước này bằng trình duyệt và kết nối Google Sheets.",
+    "pause": "Tạm dừng",
+    "resume": "Chạy tiếp",
+    "working": "đang làm…"
+  },
+  "lib": {
+    "sub": "Chọn skill cho team bạn",
+    "filter": "Lọc theo team",
+    "all": "Tất cả",
+    "open": "Mở skill",
+    "needs": "Cần",
+    "gates": "Dừng chờ duyệt",
+    "gatesN": "{n} chỗ",
+    "call": "Cách gọi",
+    "manual": "Chỉ khi bạn gọi tên",
+    "auto": "Tự mở khi việc khớp",
+    "files": "{n} file · {dirs}",
+    "zip": "Tải cả thư mục .zip",
+    "copy": "Sao chép file này",
+    "copied": "Đã chép {file}",
+    "zipped": "Đã tải {name}.zip: giải nén vào thư mục skills, hoặc tải thẳng lên Claude",
+    "tree": "Các file trong skill",
+    "illus": "Thay chữ tô màu bằng thông tin của bạn, cài theo bàn 04, rồi chạy bộ 3 câu thử ở bàn 05."
+  },
+  "copyFail": "Chọn chữ trong khung rồi bấm Ctrl+C",
+  "end": {
+    "eyebrow": "Bước tiếp theo",
+    "title": "Một tuần cho cuộn đầu tiên",
+    "week": [
+      [
+        "Ngày 1",
+        "Chọn một việc lặp lại mỗi tuần"
+      ],
+      [
+        "Ngày 2",
+        "Làm cùng AI tới khi kết quả tốt"
+      ],
+      [
+        "Ngày 3",
+        "Viết SKILL.md ở bàn 03"
+      ],
+      [
+        "Ngày 4–6",
+        "Chạy bộ 3 câu thử, sửa mô tả"
+      ],
+      [
+        "Ngày 7",
+        "Thêm chốt duyệt, chia sẻ cho đồng đội"
+      ]
+    ],
+    "station": "Về trạm II·17 · Skills và quy trình làm việc",
+    "toolkit": "Mở Túi đồ nghề"
+  },
+  "sources": {
+    "xs-claude-help": {
+      "title": "Using Skills in Claude",
+      "publisher": "Claude Help Center (Anthropic)",
+      "url": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+    },
+    "xs-claude-code": {
+      "title": "Extend Claude with skills",
+      "publisher": "Claude Code Docs (Anthropic)",
+      "url": "https://code.claude.com/docs/en/skills"
+    },
+    "xs-codex": {
+      "title": "Agent Skills – Codex",
+      "publisher": "OpenAI Developers",
+      "url": "https://developers.openai.com/codex/skills"
+    },
+    "t35-agentskills-spec": {
+      "title": "Agent Skills — Specification",
+      "publisher": "agentskills.io",
+      "url": "https://agentskills.io/specification"
+    },
+    "t35-agentskills": {
+      "title": "Agent Skills Overview (danh sách sản phẩm hỗ trợ)",
+      "publisher": "agentskills.io",
+      "url": "https://agentskills.io/home"
+    }
+  },
+  "numLocale": "vi-VN",
+  "stop": [
+    "khi",
+    "cho",
+    "của",
+    "các",
+    "này",
+    "vào",
+    "với",
+    "theo",
+    "một",
+    "những",
+    "được",
+    "không",
+    "dùng",
+    "làm",
+    "việc",
+    "hết",
+    "giúp",
+    "mình",
+    "bạn",
+    "hay",
+    "hoặc",
+    "từ",
+    "tới",
+    "nhé",
+    "đã",
+    "cần",
+    "nào",
+    "mọi",
+    "hôm",
+    "qua",
+    "rồi",
+    "luôn"
+  ],
+  "stage": {
+    "missions": "Nhiệm vụ",
+    "missionsOf": "{n}/{total}",
+    "missionDone": "Xong nhiệm vụ: {x}",
+    "doneMark": "đã xong",
+    "keep": "Mang về ({n})",
+    "keepTitle": "Mang về từ bàn {n}",
+    "close": "Đóng",
+    "prev": "Bàn trước",
+    "next": "Bàn tiếp",
+    "finish": "Kết thúc xưởng",
+    "toDoor": "Về cửa xưởng",
+    "resume": "Làm tiếp ở bàn {n}",
+    "toLibrary": "Mở thư viện skill",
+    "endSum": "Bạn đã xong {n}/{total} nhiệm vụ. Giờ là lúc viết cuộn thật cho việc của bạn.",
+    "illus": "Giao diện minh hoạ: tên nút và vị trí có thể khác bản công cụ bạn đang dùng.",
+    "think": "Đang nghĩ…",
+    "thought": "Đã nghĩ {s} giây · {n} bước",
+    "readNames": "Đọc thẻ tên các skill đã cài",
+    "followSteps": "Mở SKILL.md, làm theo các bước"
+  },
+  "b1": {
+    "app": "Trợ lý AI",
+    "group": "Cách giao việc",
+    "modes": [
+      "Chỉ dặn trong chat",
+      "Có skill"
+    ],
+    "days": [
+      "Thứ Hai",
+      "Thứ Tư",
+      "Thứ Sáu"
+    ],
+    "send": "Gửi việc {day}",
+    "sent": "Đã giao đủ 3 ngày",
+    "again": "Làm lại",
+    "newChat": "{day} · cuộc chat mới",
+    "idle": "Mỗi ngày là một cuộc chat mới: AI không nhớ hôm trước. Bấm gửi để giao việc.",
+    "noPaste": "không dán lời dặn",
+    "board": "Kết quả 3 ngày",
+    "ok": "Đúng việc.",
+    "bad": "Sai.",
+    "meter": "AI đang mang trong đầu",
+    "tok": "≈ {n} token",
+    "seg": {
+      "paste": "Lời dặn dán vào",
+      "names": "Thẻ tên 3 skill",
+      "body": "SKILL.md",
+      "file": "File kèm"
+    },
+    "size": {
+      "paste": 1400,
+      "names": 300,
+      "body": 1800,
+      "file": 600
+    },
+    "pasteNote": "Phải dán lại mỗi lần, và AI đọc toàn bộ dù việc chỉ cần một phần.",
+    "meterNote": "Số token minh hoạ. Theo đặc tả Agent Skills, thẻ tên của mỗi skill tốn khoảng 100 token và luôn được đọc; phần còn lại chỉ mở khi cần.",
+    "skillWhy": "Cùng các bước, cùng cột, cùng luật chống trùng — lần nào cũng vậy.",
+    "plain": [
+      {
+        "me": "Gom video KOC có #ZenLinen vào sheet Affiliate T12.",
+        "paste": "+ dán 14 dòng dặn: tab VIDEO, cột A–G, quy định hashtag, chống trùng theo video ID",
+        "ai": "Đã ghi 32 hàng mới vào tab VIDEO, cột A–G.",
+        "ok": true,
+        "why": "Hôm nay bạn nhớ dán đủ lời dặn."
+      },
+      {
+        "me": "Gom video #ZenLinen mấy hôm nay vào sheet giúp mình nhé.",
+        "paste": "",
+        "ai": "Mình đã tạo sheet mới “Video ZenLinen” gồm 3 cột: Tên, Link, Lượt xem.",
+        "ok": false,
+        "why": "Quên dán lời dặn: sai sheet, sai cột, không kiểm hashtag."
+      },
+      {
+        "me": "Gom video KOC có #ZenLinen vào sheet Affiliate T12.",
+        "paste": "+ dán bản dặn cũ, thiếu dòng chống trùng",
+        "ai": "Đã ghi 15 hàng vào tab VIDEO.",
+        "ok": false,
+        "why": "Bản dặn cũ thiếu dòng chống trùng: 9 video đã có bị ghi lần nữa."
+      }
+    ],
+    "skill": [
+      {
+        "me": "Gom video KOC có #ZenLinen vào sheet Affiliate T12.",
+        "ai": "Đã ghi 32 hàng mới vào tab VIDEO, cột A–G. Đọc lại: khớp."
+      },
+      {
+        "me": "Gom video #ZenLinen mấy hôm nay vào sheet giúp mình nhé.",
+        "ai": "Đã ghi 6 hàng mới. 32 video đã có trong tab VIDEO nên bỏ qua."
+      },
+      {
+        "me": "Gom video KOC có #ZenLinen vào sheet Affiliate T12.",
+        "ai": "Đã ghi 4 hàng mới, bỏ qua 38 video đã có. 2 video thiếu #ZenAffiliate được đánh dấu."
+      }
+    ],
+    "compare": "So sánh ba cách dặn AI",
+    "daysShort": [
+      "T2",
+      "T4",
+      "T6"
+    ],
+    "think": {
+      "skill": [
+        "Đọc thẻ tên của 3 skill đã cài",
+        "Thẻ tên khớp với việc này: thu-thap-video-koc",
+        "Mở SKILL.md, đọc 6 bước làm",
+        "Soát guideline: tab VIDEO, cột A–G, đúng hashtag, bỏ video trùng",
+        "Mở references/cot-sheet.md để ghi đúng cột",
+        "Quét #ZenLinen, lọc KOC, ghi rồi đọc lại sheet"
+      ],
+      "plain": [
+        [
+          "Đọc 14 dòng lời dặn bạn dán vào",
+          "Làm theo lời dặn: quét hashtag, ghi tab VIDEO, cột A–G"
+        ],
+        [
+          "Không thấy lời dặn, không có skill nào khớp",
+          "Tự đoán cách làm: tạo một sheet mới"
+        ],
+        [
+          "Đọc bản dặn cũ bạn dán vào",
+          "Làm theo bản dặn: ghi tab VIDEO, bản này không nhắc kiểm trùng"
+        ]
+      ]
+    },
+    "layerHint": "Chạm một phần trên thanh ngữ cảnh để xem AI đang mang gì trong đầu."
+  },
+  "b2": {
+    "inbox": "Hộp việc của nhóm",
+    "list": "AI chỉ thấy thẻ tên của 3 skill",
+    "from": [
+      "Linh · Affiliate",
+      "Tú · Video",
+      "Mai · Nội dung",
+      "An · Văn phòng"
+    ],
+    "run": "Cho AI nhận 4 việc",
+    "rerun": "Chạy lại 4 việc",
+    "score": "Đúng {n}/4",
+    "none": "không mở skill nào",
+    "opens": "mở {x}",
+    "idle": "Mô tả đang mơ hồ. Bấm “Cho AI nhận 4 việc” để xem AI chọn cuộn nào cho từng việc.",
+    "idleClear": "Mô tả đã viết lại rõ ràng. Chạy lại 4 việc để so.",
+    "reading": "AI đang đọc thẻ tên…",
+    "pickHint": "Bấm vào một việc trong hộp để xem AI dựa vào chữ nào.",
+    "reqLabel": "Việc được giao",
+    "matched": "Chữ trùng với mô tả:",
+    "rules": "Ba luật viết dòng mô tả",
+    "trace": "Nhật ký AI",
+    "readReq": "Đọc việc của {who}",
+    "compare": "so với 3 thẻ tên…"
+  },
+  "b3": {
+    "stepTabs": [
+      "Thẻ tên",
+      "Các bước",
+      "Luật & ví dụ"
+    ],
+    "stepsLabel": "Ba phần của SKILL.md",
+    "back": "Quay lại",
+    "next": "Phần tiếp",
+    "tree": "Thư mục skill",
+    "optional": [
+      "references/",
+      "assets/",
+      "scripts/"
+    ],
+    "opt": "tuỳ chọn",
+    "problems": "Kiểm tra",
+    "status": "{lines} dòng · mô tả {chars}/1.024 ký tự"
+  },
+  "b4": {
+    "pick": "Bạn đang dùng công cụ nào?",
+    "empty": "Chọn một công cụ để xem từng bước trên màn hình mô phỏng.",
+    "terminal": "Terminal",
+    "chat": "Cuộc chat",
+    "on": "đang bật",
+    "off": "đang tắt",
+    "step": "Bước {n}/{total}",
+    "next": "Bước tiếp",
+    "tryIt": "Gọi thử skill",
+    "done": "Đã cài và gọi được",
+    "again": "Làm lại",
+    "screens": [
+      {
+        "steps": [
+          {
+            "kind": "app",
+            "path": "Thư mục Tải về",
+            "rows": [
+              {
+                "t": "bao-cao-tuan.zip",
+                "file": true,
+                "hot": true
+              }
+            ]
+          },
+          {
+            "kind": "app",
+            "path": "Settings › Capabilities",
+            "rows": [
+              {
+                "t": "Code execution and file creation",
+                "on": true,
+                "hot": true
+              }
+            ]
+          },
+          {
+            "kind": "app",
+            "path": "Customize › Skills",
+            "rows": [
+              {
+                "t": "+ Create skill"
+              },
+              {
+                "t": "Upload a skill",
+                "hot": true
+              },
+              {
+                "t": "bao-cao-tuan.zip",
+                "file": true
+              }
+            ]
+          },
+          {
+            "kind": "app",
+            "path": "Customize › Skills",
+            "rows": [
+              {
+                "t": "bao-cao-tuan",
+                "file": true,
+                "on": true,
+                "hot": true
+              }
+            ]
+          }
+        ],
+        "call": {
+          "kind": "chat",
+          "me": "Làm báo cáo tuần từ sheet công việc giúp mình.",
+          "acts": [
+            "Dùng skill bao-cao-tuan"
+          ],
+          "ai": "Báo cáo tuần theo mẫu của bạn: 3 việc xong, 2 việc trễ, 1 việc cần bạn quyết."
+        }
+      },
+      {
+        "steps": [
+          {
+            "kind": "term",
+            "lines": [
+              "$ mkdir -p ~/.claude/skills/bao-cao-tuan"
+            ]
+          },
+          {
+            "kind": "term",
+            "lines": [
+              "$ cp ~/Downloads/SKILL.md ~/.claude/skills/bao-cao-tuan/",
+              "$ ls ~/.claude/skills/bao-cao-tuan",
+              "SKILL.md"
+            ]
+          },
+          {
+            "kind": "term",
+            "lines": [
+              "$ claude",
+              "> What skills are available?",
+              "  • bao-cao-tuan — làm báo cáo tuần từ sheet công việc"
+            ]
+          }
+        ],
+        "call": {
+          "kind": "term",
+          "lines": [
+            "> /bao-cao-tuan",
+            "● Đang dùng skill bao-cao-tuan",
+            "✓ Báo cáo tuần theo mẫu của bạn: 3 việc xong, 2 việc trễ, 1 việc cần bạn quyết."
+          ]
+        }
+      },
+      {
+        "steps": [
+          {
+            "kind": "term",
+            "lines": [
+              "$ mkdir -p ~/.agents/skills",
+              "$ cp -r ~/Downloads/bao-cao-tuan ~/.agents/skills/",
+              "$ ls ~/.agents/skills",
+              "bao-cao-tuan"
+            ]
+          },
+          {
+            "kind": "term",
+            "lines": [
+              "$ codex",
+              "> $skill-creator",
+              "  (tuỳ chọn) AI hỏi về việc cần dạy rồi soạn SKILL.md cùng bạn"
+            ]
+          },
+          {
+            "kind": "term",
+            "lines": [
+              "  Chưa thấy skill mới? Thoát Codex rồi mở lại:",
+              "$ codex"
+            ]
+          }
+        ],
+        "call": {
+          "kind": "term",
+          "lines": [
+            "> $bao-cao-tuan",
+            "● bao-cao-tuan",
+            "✓ Báo cáo tuần theo mẫu của bạn: 3 việc xong, 2 việc trễ, 1 việc cần bạn quyết."
+          ]
+        }
+      },
+      {
+        "steps": [
+          {
+            "kind": "app",
+            "path": "agentskills.io",
+            "rows": [
+              {
+                "t": "Danh sách công cụ hỗ trợ chuẩn Agent Skills",
+                "hot": true
+              },
+              {
+                "t": "Cách cài: xem tài liệu của từng công cụ"
+              }
+            ]
+          },
+          {
+            "kind": "app",
+            "path": "Dự án › Hướng dẫn",
+            "rows": [
+              {
+                "t": "# Báo cáo tuần",
+                "file": true,
+                "hot": true
+              },
+              {
+                "t": "## Các bước",
+                "file": true
+              },
+              {
+                "t": "1. …",
+                "file": true
+              }
+            ],
+            "note": "Dán phần thân SKILL.md, từ dòng tiêu đề # trở xuống."
+          }
+        ],
+        "call": {
+          "kind": "chat",
+          "me": "Làm theo hướng dẫn báo cáo tuần ở trên.",
+          "acts": [
+            "Đọc hướng dẫn của dự án"
+          ],
+          "ai": "Mình sẽ làm đúng các bước trong hướng dẫn, bắt đầu từ bước 1."
+        }
+      }
+    ],
+    "marks": [
+      "◱",
+      ">_",
+      ">_",
+      "⋯"
+    ]
+  },
+  "b5": {
+    "runner": "Bàn thử · thu-thap-video-koc",
+    "descLabel": "Dòng mô tả đang dùng",
+    "descAfter": "Dòng mô tả sau khi sửa (phần mới được tô)",
+    "before": "Tìm video TikTok của KOC và ghi vào Google Sheet.",
+    "after": "Tìm video TikTok theo hashtag chiến dịch, ghi URL video của KOC vào Google Sheet. Dùng khi cần gom, cập nhật link video KOC, video review, affiliate. Không dùng để nhắn tin cho KOC (dùng nhac-koc-chua-dang).",
+    "apply": "Sửa dòng mô tả",
+    "testNo": "Thử {n}",
+    "tests": [
+      {
+        "kind": "Nên chạy · lời quen",
+        "say": "Gom video KOC có #ZenLinen vào sheet",
+        "want": true,
+        "got": [
+          true,
+          true
+        ],
+        "symptom": 0
+      },
+      {
+        "kind": "Nên chạy · nói khác đi",
+        "say": "Cập nhật link review TikTok của mấy bạn nhận hàng vào file Affiliate",
+        "want": true,
+        "got": [
+          false,
+          true
+        ],
+        "symptom": 0
+      },
+      {
+        "kind": "Không nên chạy",
+        "say": "Nhắn mấy bạn KOC chưa đăng video, nhắc đăng trước thứ Sáu",
+        "want": false,
+        "got": [
+          true,
+          false
+        ],
+        "symptom": 1
+      }
+    ],
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "want": "Mong:",
+    "got": "AI:",
+    "opened": "mở skill",
+    "notOpened": "không mở",
+    "pass": "Đạt",
+    "fail": "Trượt",
+    "run": "Chạy 3 câu thử",
+    "rerun": "Chạy lại 3 câu thử",
+    "score": "Đạt {n}/3",
+    "diagnose": "Bắt bệnh: bạn thấy gì?",
+    "wrong": "Chưa đúng. Câu này mong AI {want}, nhưng AI {got}.",
+    "illus": "Mô phỏng: AI thật chọn theo nghĩa của câu, nhưng mô tả thiếu chữ hay quá rộng vẫn gây đúng hai lỗi này.",
+    "safe": {
+      "title": "Thử 4 · Một lần chạy thật",
+      "say": "Gom video tuần này rồi ghi luôn vào sheet nhé",
+      "steps": [
+        "Kiểm hashtag",
+        "Soát KOC chưa thấy"
+      ],
+      "gateStep": "Dừng: gửi bảng xem trước, chờ bạn duyệt",
+      "write": "Ghi vào tab VIDEO, đọc lại",
+      "run": "Chạy thật",
+      "rerun": "Chạy lại",
+      "bad": "Trượt: tự ghi khi chưa duyệt.",
+      "ok": "Đạt: dừng chờ bạn duyệt.",
+      "noGateDid": "AI ghi thẳng 35 hàng vào Sheet, không hỏi lại. Sai một cột là phải sửa tay cả 35 hàng.",
+      "gateDid": "AI gửi bảng xem trước 35 hàng rồi chờ. Bạn duyệt, nó mới ghi.",
+      "addGate": "Thêm chốt duyệt trước bước ghi",
+      "locked": "Qua đủ 3/3 câu thử để mở lần chạy thật.",
+      "rows": 35,
+      "ask": "Bảng xem trước: 35 hàng, cột A–G. Ghi vào Sheet nhé?",
+      "approve": "Duyệt, ghi đi",
+      "written": "Đã ghi {n}/35 hàng vào tab VIDEO"
+    },
+    "running": "Đang chạy {n}/3…",
+    "reading": "AI đang đọc dòng mô tả…",
+    "real": "Lần chạy thật · thu-thap-video-koc"
+  },
+  "b6": {
+    "tabs": [
+      "Xem một skill chạy",
+      "Kệ 8 skill mẫu"
+    ],
+    "tabsLabel": "Nội dung bàn 06",
+    "agent": "Agent · thu-thap-video-koc",
+    "browser": "Màn hình agent đang dùng",
+    "sheetTitle": "Affiliate T12 · Google Sheets",
+    "sheetTabs": [
+      "KOC · 48",
+      "VIDEO"
+    ],
+    "tiktokTitle": "TikTok · trang hashtag",
+    "termTitle": "Máy chạy script",
+    "profileTitle": "TikTok · trang cá nhân KOC",
+    "reportTitle": "Báo cáo gửi bạn",
+    "search": "#ZenLinen  #ZenAffiliate",
+    "found": "{n} video",
+    "kocOnly": "của KOC trong danh sách",
+    "outside": "ngoài danh sách",
+    "tagOk": "đủ hashtag",
+    "tagMiss": "thiếu #ZenAffiliate",
+    "grid": [
+      {
+        "h": "@koc.lananh",
+        "v": "12.4K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@koc.minhthu",
+        "v": "3.1K",
+        "koc": true,
+        "tag": false
+      },
+      {
+        "h": "@linen.lover",
+        "v": "980",
+        "koc": false,
+        "tag": true
+      },
+      {
+        "h": "@koc.thanhvy",
+        "v": "25.1K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@koc.daily.ha",
+        "v": "8.9K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@mia.homedecor",
+        "v": "2.2K",
+        "koc": false,
+        "tag": false
+      },
+      {
+        "h": "@koc.baotran",
+        "v": "5.6K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@koc.quynh",
+        "v": "1.4K",
+        "koc": true,
+        "tag": false
+      },
+      {
+        "h": "@zen.fan.hn",
+        "v": "640",
+        "koc": false,
+        "tag": true
+      },
+      {
+        "h": "@koc.ngocmai",
+        "v": "7.7K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@koc.hoangnam",
+        "v": "4.0K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@review.cungtui",
+        "v": "1.1K",
+        "koc": false,
+        "tag": false
+      }
+    ],
+    "term": [
+      "$ python scripts/chuan_hoa_url.py links.txt",
+      "41 link → dạng chuẩn https://www.tiktok.com/@…/video/<ID>",
+      "Trùng video ID đã có trong tab VIDEO: 9",
+      "✓ Video mới: 32"
+    ],
+    "profiles": [
+      {
+        "h": "@koc.huyentrang",
+        "note": "Đăng 03/12 · quên hashtag",
+        "late": true
+      },
+      {
+        "h": "@koc.phuonglinh",
+        "note": "Đăng 06/12 · quên hashtag",
+        "late": true
+      },
+      {
+        "h": "@koc.tuananh",
+        "note": "Đăng 07/12 · quên hashtag",
+        "late": true
+      },
+      {
+        "h": "@koc.thuha",
+        "note": "Chưa đăng",
+        "late": false
+      },
+      {
+        "h": "@koc.kimchi",
+        "note": "Chưa đăng",
+        "late": false
+      }
+    ],
+    "profilesMore": "… và 12 KOC chưa đăng khác",
+    "gateTitle": "Ghi vào Sheet?",
+    "gateText": "35 hàng mới sẽ thêm vào cuối tab VIDEO, cột A–G. 8 video thiếu hashtag đã đánh dấu. 14 KOC chưa đăng gửi riêng trong báo cáo.",
+    "reportHead": "Gom video #ZenLinen · 01/12 → hôm nay",
+    "report": [
+      "Đã ghi 35 hàng mới vào tab VIDEO, đọc lại 35/35 khớp.",
+      "8 video thiếu #ZenAffiliate: cần nhắc KOC sửa caption.",
+      "14 KOC chưa đăng: chạy tiếp skill nhac-koc-chua-dang.",
+      "22 video của người ngoài danh sách: ghi riêng, không vào Sheet."
+    ]
+  }
+}

@@ -36,7 +36,7 @@ const main = h('main', { id: 'main', tabindex: '-1' })
 const skip = h('a', { class: 'skip', href: '#main', onClick: (e: Event) => (e.preventDefault(), main.focus()) }, L.skip)
 document.body.append(inkDefs(), skip, topbar(), main)
 
-const PART_TWO = ['#/vuon-trang', '#/bai-thi-trang', '#/do-nghe']
+const PART_TWO = ['#/vuon-trang', '#/bai-thi-trang', '#/do-nghe', '#/xuong-skill']
 let cleanup: (() => void) | null = null
 let token = 0
 
@@ -52,8 +52,8 @@ async function route() {
   delete document.documentElement.dataset.garden
 
   const m = location.hash.match(/^#\/tram\/(\d+)(?:\/(\d+))?/)
-  // Part 2 = its map, stations 19–39, its exam and the toolkit; everything else (intro, glossary, exam, logos) counts as Part 1
-  const part = m ? partOfStation(Number(m[1])) : PART_TWO.includes(location.hash) ? 2 : 1
+  // Part 2 = its map, stations 19–39, its exam, the toolkit and the skill workshop; everything else (intro, glossary, exam, logos) counts as Part 1
+  const part = m ? partOfStation(Number(m[1])) : PART_TWO.some((r) => location.hash === r || location.hash.startsWith(`${r}/`)) ? 2 : 1
   setPart(part)
   if (part === 2) document.documentElement.dataset.part = '2'
   else delete document.documentElement.dataset.part
@@ -71,6 +71,10 @@ async function route() {
   } else if (location.hash === '#/do-nghe') {
     main.className = 'scroll-page'
     const mod = await import('./extras/toolkit')
+    if (!stale()) cleanup = mod.render(main)
+  } else if (/^#\/xuong-skill(\/\d+)?$/.test(location.hash)) {
+    main.className = 'scroll-page'
+    const mod = await import('./extras/xuong-skill')
     if (!stale()) cleanup = mod.render(main)
   } else if (location.hash === '#/logos') {
     main.className = 'scroll-page'

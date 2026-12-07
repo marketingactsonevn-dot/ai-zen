@@ -214,6 +214,61 @@
       "asOf": "2026-10-15"
     },
     {
+      "id": "xs-tree",
+      "station": 35,
+      "title": "The anatomy of a skill folder",
+      "type": "command",
+      "body": "[SKILL-NAME]/\n├── SKILL.md      ← required: name card + steps\n├── references/   ← optional: long docs (tone of voice, price list…)\n├── assets/       ← optional: templates, logos, starter files\n└── scripts/      ← optional: code for the AI to run",
+      "note": "The folder name matches the name line in SKILL.md: lowercase letters without accents, digits and hyphens.",
+      "source": "t35-agentskills-spec",
+      "topic": "Skills & workflows",
+      "asOf": "2026-12-07"
+    },
+    {
+      "id": "xs-desc",
+      "station": 35,
+      "title": "A formula for the description line",
+      "type": "prompt",
+      "body": "description: [WHAT IT DOES] for [WHO / WHAT IT PRODUCES]. Use when [SITUATION], or when the user says “[COMMON PHRASE 1]”, “[PHRASE 2]”. Do not use for [EASILY CONFUSED JOB].",
+      "note": "Example: Finds TikTok videos by campaign hashtag and writes their URLs to a Google Sheet. Use when collecting or updating creator and affiliate videos. Do not use to post videos or to message creators.",
+      "source": "t35-agentskills-spec",
+      "topic": "Skills & workflows",
+      "asOf": "2026-12-07"
+    },
+    {
+      "id": "xs-test",
+      "station": 35,
+      "title": "Three test prompts for any skill",
+      "type": "checklist",
+      "body": "[ ] Test 1 · Should run (your usual words): “[WHAT YOU USUALLY SAY WHEN YOU NEED THIS]”\n[ ] Test 2 · Should run (said differently): “[SAME JOB, DIFFERENT WORDING]”\n[ ] Test 3 · Should not run: “[A SIMILAR BUT DIFFERENT JOB]”\nAfter each test, ask the AI: “Which skill did you just use, and which steps did you follow?”",
+      "note": "It passes when tests 1 and 2 open the right skill and test 3 opens none. Fix the description, then run all three again.",
+      "source": "editorial",
+      "topic": "Skills & workflows",
+      "asOf": "2026-12-07"
+    },
+    {
+      "id": "xs-safe",
+      "station": 35,
+      "title": "Before you install someone else’s skill",
+      "type": "checklist",
+      "body": "[ ] Trusted source: you know the author or the organisation\n[ ] You have read SKILL.md and every bundled file\n[ ] Is there a scripts/ folder? Ask the AI to explain each file before you turn it on\n[ ] No command sends data to an unknown address or downloads unknown software\n[ ] Sending, deleting and paying each have a step that waits for your approval",
+      "note": "Claude Help Center: install skills only from trusted sources; a skill can contain code and instructions that make the AI connect to outside services.",
+      "source": "xs-claude-help",
+      "topic": "Skills & workflows",
+      "asOf": "2026-12-07"
+    },
+    {
+      "id": "xs-real-5",
+      "station": 35,
+      "title": "5 signs of a skill that works in real life",
+      "type": "checklist",
+      "body": "[ ] The description also says what it does NOT do, and points to the right skill: “Do not use to post videos (use schedule-tiktok-posts)”\n[ ] The step table has a “Wait for approval?” column: it stops only where stopping matters and runs the rest on its own\n[ ] It names the columns it writes and the ones it never touches, and reads the cells back after writing\n[ ] It never does a job twice: it keys on an ID (video ID, folder ID), not a row number, and checks before retrying when a result is unclear\n[ ] Precise work goes to a script; lookup tables and long rules live in references/",
+      "note": "Drawn from content-production skills that run every day: video editing, caption writing, post scheduling and Drive folder creation.",
+      "source": "editorial",
+      "topic": "Skills & workflows",
+      "asOf": "2026-12-07"
+    },
+    {
       "id": "t36-spec",
       "station": 36,
       "title": "A one-page game spec template",
@@ -315,7 +370,7 @@
       "title": "Week 3 · Save your method to reuse",
       "type": "checklist",
       "body": "[ ] Day 1: pick a task you repeat: [repeated task]\n[ ] Day 2: do it with AI until the result is good; keep the conversation\n[ ] Day 3: write the steps and how you check them as a prompt template\n[ ] Day 4: if your tool supports skills, have AI package it as a SKILL.md\n[ ] Days 5–6: try it on three new inputs; fix where the AI misunderstood\n[ ] Day 7: note the cases that still need fixing or need to ask the user, then save it in [where you keep it]",
-      "note": "Use with the cards “Prompt: have AI write a skill from one successful run” and “Checklist: turning a repeated task into a skill” (station II·17).",
+      "note": "Use with the cards “Prompt: have AI write a skill from one successful run” and “Checklist: turning a repeated task into a skill” (station II·17). The Skill Workshop page in Part 2 has a SKILL.md builder and 8 sample skills to follow step by step.",
       "topic": "Skills & workflows",
       "asOf": "2026-10-24"
     },
@@ -404,6 +459,11 @@
       "publisher": "Google DeepMind (Victoria Krakovna et al.)",
       "url": "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
       "date": "2020-04-21"
+    },
+    "xs-claude-help": {
+      "title": "Using Skills in Claude",
+      "publisher": "Claude Help Center (Anthropic)",
+      "url": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
     }
   }
 }

@@ -1,0 +1,1248 @@
+{
+  "title": "Skill Workshop",
+  "pill": "Hands-on page",
+  "lede": "Teach AI a job once and reuse it for good. Across six workbenches, you write a skill of your own, install it in the AI tool you already use and test it — all in this one session.",
+  "gains": [
+    {
+      "b": "1 skill you write yourself",
+      "t": ", download as .md or .zip"
+    },
+    {
+      "b": "8 sample skills from real work",
+      "t": ": collect creator videos by hashtag into a Sheet, edit clips, write captions, schedule posts…"
+    },
+    {
+      "b": "A troubleshooting table",
+      "t": " for when a skill won't run, runs on the wrong job or writes duplicates"
+    }
+  ],
+  "start": "Start at bench 01",
+  "meta": "≈ 35 minutes · works with Claude, ChatGPT/Codex and tools that follow the open standard",
+  "rail": "Six workbenches",
+  "benchNo": "Bench {n}",
+  "benches": [
+    {
+      "short": "What a skill is",
+      "mins": "3 min",
+      "title": "A skill is a scroll of instructions the AI opens when needed",
+      "why": "Did the AI ever do a job really well? Pack that method into a folder. Next time a similar job comes up, the AI pulls out the right scroll on its own, so you don't have to explain it all again.",
+      "missions": [
+        "Hand over the job on 3 days by instructing in the chat",
+        "Turn the skill on and hand it over on the same 3 days",
+        "Tap the 3 parts of the context bar to see the 3 layers"
+      ]
+    },
+    {
+      "short": "The description",
+      "mins": "4 min",
+      "title": "The description decides whether the AI opens the scroll",
+      "why": "The AI doesn't read every scroll. It looks at the name tags and picks. A description written in the words you actually say gets the right pick. A vague one means the right scroll is skipped and the wrong one gets opened.",
+      "missions": [
+        "Give the AI 4 jobs while the descriptions are vague",
+        "Switch to clear descriptions and run again",
+        "Tap a job to see which words the AI relied on"
+      ]
+    },
+    {
+      "short": "Write your first scroll",
+      "mins": "8 min",
+      "title": "Write your first scroll, right on this page",
+      "why": "Pick a job you do every week and fill in the three parts as if briefing a new colleague. The SKILL.md next to it writes itself to the standard; the lines of the box you're editing light up.",
+      "missions": [
+        "Name tag: name it and write the description",
+        "Write at least 3 steps",
+        "Add an example and an approval checkpoint",
+        "Download or copy SKILL.md"
+      ]
+    },
+    {
+      "short": "Install in your tool",
+      "mins": "4 min",
+      "title": "Hang the scroll on the shelf: install it in the tool you use",
+      "why": "The same SKILL.md file is stored in a different place and called in a different way by each tool. Pick your tool and follow the 3–4 steps.",
+      "missions": [
+        "Pick the tool you use",
+        "Go through every install step",
+        "Call the skill once"
+      ]
+    },
+    {
+      "short": "Test and stay safe",
+      "mins": "4 min",
+      "title": "Run three test prompts, fix the right spot, stay safe",
+      "why": "A skill is only good if it runs when it should and doesn't run when it shouldn't. Run three test prompts, diagnose the ones that fail, fix the description — then try one real run.",
+      "missions": [
+        "Run the 3 test prompts",
+        "Diagnose, fix the description, pass 3/3",
+        "Add an approval checkpoint before writing to the Sheet"
+      ]
+    },
+    {
+      "short": "Sample library",
+      "mins": "10 min",
+      "title": "A library of real skills from team work: download and go",
+      "why": "Each skill is a full folder, like the skills that run every day: SKILL.md, lookup tables and scripts that have been tested. Watch one skill run from start to finish, then pick the one that fits your team.",
+      "missions": [
+        "Run the video skill up to the approval stop",
+        "Approve, watch the Sheet get written and read back",
+        "Open a skill on the shelf and download its .zip"
+      ]
+    }
+  ],
+  "layers": {
+    "label": "The AI opens a skill scroll in three layers — tap each layer",
+    "group": "The three layers of a skill",
+    "items": [
+      {
+        "tab": "1 · Name tag",
+        "t": "Name tag — always read",
+        "d": "At the start, the AI reads only the name and description of every skill (about 100 tokens each). So installing many skills doesn't weigh the AI down."
+      },
+      {
+        "tab": "2 · Scroll body",
+        "t": "Scroll body — opened when the job matches",
+        "d": "When the job you give matches a description, the AI opens the whole SKILL.md: steps, rules, examples. Keep it under 500 lines."
+      },
+      {
+        "tab": "3 · Extra kit",
+        "t": "Extra kit — opened only when needed",
+        "d": "Long documents (references/), templates and images (assets/) and runnable code (scripts/) are opened only when a step calls for them."
+      }
+    ],
+    "cite": {
+      "text": "Agent Skills specification, agentskills.io",
+      "source": "t35-agentskills-spec",
+      "asOf": "2026-12-07"
+    }
+  },
+  "compare": {
+    "head": [
+      "",
+      "Instructions in a chat",
+      "Project-wide instructions",
+      "Skill"
+    ],
+    "rows": [
+      [
+        "How long it's remembered",
+        "Forgotten when the chat ends",
+        "Always remembered in that project",
+        "Stored long term, and portable to other tools that support it"
+      ],
+      [
+        "When the AI reads it",
+        "The moment you type it",
+        "Every question, even unrelated ones",
+        "Reads only the name tag; opens the whole scroll when the job matches"
+      ],
+      [
+        "Best for",
+        "One-off jobs",
+        "General rules: how to address people, tone of voice",
+        "Repeated jobs with their own steps and templates"
+      ]
+    ]
+  },
+  "lamp": {
+    "label": "Description on the name tag",
+    "group": "Type of description",
+    "modes": [
+      "Vague",
+      "Clear"
+    ],
+    "ask": "Give the AI a job",
+    "hint": "Pick a request below to see which scroll the AI looks at.",
+    "ok": "Right job. ",
+    "bad": "Wrong pick. ",
+    "illus": "A simulation to make the idea easy to picture: a real AI chooses by the meaning of the sentence, not just by matching words.",
+    "scrolls": [
+      {
+        "name": "collect-creator-videos",
+        "vague": "Work with TikTok.",
+        "clear": "Find TikTok videos by campaign hashtag and record each creator's video URL in a Google Sheet. Use when you need to collect or update creator or affiliate videos."
+      },
+      {
+        "name": "edit-product-clip",
+        "vague": "Help with video.",
+        "clear": "Edit a 15–30 second vertical clip from raw footage. Use when you need to edit, cut or redo a clip. Do not use for writing captions."
+      },
+      {
+        "name": "write-tiktok-captions",
+        "vague": "Help write content.",
+        "clear": "Write hooks, cover titles and TikTok captions by product and campaign hashtag. Use when you need captions for finished videos. Do not use for email."
+      }
+    ],
+    "requests": [
+      "Collect every posted creator video with #ZenLinen into the sheet",
+      "Edit a 15-second clip from yesterday's footage",
+      "Write captions for this week's 10 videos",
+      "Translate this email into English"
+    ],
+    "results": [
+      [
+        {
+          "pick": 1,
+          "ok": false,
+          "text": "“Help with video” matches the word “video”, so the AI opens the clip-editing scroll by mistake. “Work with TikTok” says nothing about hashtags, creators or a Sheet, so it gets skipped."
+        },
+        {
+          "pick": 1,
+          "ok": true,
+          "text": "It lands on the clip-editing scroll, but by luck: “Help with video” would also claim the jobs of collecting videos or writing video captions."
+        },
+        {
+          "pick": 2,
+          "ok": true,
+          "text": "Right scroll, but a shaky pick: the sentence contains “video”, so the clip-editing scroll competes for it too. When a description is broad, the AI has to guess."
+        },
+        {
+          "pick": 2,
+          "ok": false,
+          "text": "“Help write content” is so broad that it claims the email translation too: the AI brings the TikTok caption voice into a work email."
+        }
+      ],
+      [
+        {
+          "pick": 0,
+          "ok": true,
+          "text": "“collect”, “creator”, “hashtag” and “Sheet” are right there in the description, so the AI opens collect-creator-videos."
+        },
+        {
+          "pick": 1,
+          "ok": true,
+          "text": "“edit”, “clip” and “footage” match edit-product-clip. The line “Do not use for writing captions” keeps this scroll out of its neighbour's job."
+        },
+        {
+          "pick": 2,
+          "ok": true,
+          "text": "“captions for finished videos” matches write-tiktok-captions directly. The clip-editing scroll doesn't compete, because its scope is stated clearly."
+        },
+        {
+          "pick": -1,
+          "ok": true,
+          "text": "No scroll claims the email translation, so the AI just does it as usual. A skill doesn't have to take every job."
+        }
+      ]
+    ]
+  },
+  "rules": [
+    {
+      "t": "Put the main job first",
+      "d": "Some tools shorten descriptions when there are many skills. The first sentence must say right away what the skill does."
+    },
+    {
+      "t": "Use the words you actually say",
+      "d": "“collect creator videos”, “update the video sheet” — the exact phrases you really type when you need this job."
+    },
+    {
+      "t": "Say when not to use it",
+      "d": "One “Do not use for…” sentence prevents most wrong runs. Up to 1,024 characters."
+    }
+  ],
+  "builder": {
+    "from": "Start from",
+    "blank": "Blank page",
+    "front": "Name tag",
+    "body": "Scroll body",
+    "fields": {
+      "title": {
+        "l": "Job name",
+        "ph": "e.g. Weekly report"
+      },
+      "name": {
+        "l": "Folder name (name)",
+        "ph": "filled in from the job name",
+        "hint": "lowercase letters without accents, numbers, hyphens · up to 64"
+      },
+      "what": {
+        "l": "What it does",
+        "ph": "e.g. Write the weekly report using the company template"
+      },
+      "when": {
+        "l": "Use when…",
+        "ph": "e.g. a weekly report or weekly wrap-up is needed, or when I say “write the report for my boss”",
+        "hint": "the situation + phrases you often say"
+      },
+      "not": {
+        "l": "Do not use for… (optional)",
+        "ph": "e.g. monthly reports, project reports"
+      },
+      "ask": {
+        "l": "Ask first (optional)",
+        "ph": "One line per thing the AI needs to ask you first"
+      },
+      "steps": {
+        "l": "Steps",
+        "ph": "One step per line, in the right order"
+      },
+      "rules": {
+        "l": "Rules",
+        "ph": "One rule per line: what must be done, what must not"
+      },
+      "exIn": {
+        "l": "Example · in",
+        "ph": "Sample input"
+      },
+      "exOut": {
+        "l": "Example · out",
+        "ph": "A sample result you'd be happy with"
+      }
+    },
+    "approve": "Add a checkpoint: the AI stops and waits for my approval before sending, posting or deleting",
+    "md": {
+      "use": "Use when",
+      "not": "Do not use for",
+      "ask": "Ask first",
+      "steps": "Steps",
+      "rules": "Rules",
+      "example": "Example",
+      "in": "In",
+      "out": "Out",
+      "approveRule": "Stop, show me and wait for my approval before sending, posting or deleting anything.",
+      "phName": "[SKILL-NAME]",
+      "phWhat": "[WHAT IT DOES]",
+      "phWhen": "[SITUATIONS / PHRASES YOU SAY]",
+      "phTitle": "[READABLE NAME]",
+      "phSteps": [
+        "[STEP 1]",
+        "[STEP 2]",
+        "[STEP 3]"
+      ],
+      "phRules": [
+        "[WHAT MUST BE DONE]",
+        "[WHAT MUST NOT BE DONE]"
+      ],
+      "phIn": "[SAMPLE INPUT]",
+      "phOut": "[SAMPLE RESULT]"
+    },
+    "checks": [
+      "Valid name",
+      "Description has “Use when”",
+      "Description ≤ 1,024 characters",
+      "At least 3 steps",
+      "Has an in → out example",
+      "Has an approval checkpoint"
+    ],
+    "seals": "{n}/6 seals",
+    "pass": " — passed",
+    "fail": " — not yet",
+    "preview": "SKILL.md preview",
+    "download": "Download SKILL.md",
+    "copy": "Copy",
+    "zip": "Download .zip for Claude",
+    "copied": "SKILL.md copied",
+    "downloaded": "SKILL.md downloaded — put it in a folder named after the name line",
+    "zipped": "{name}.zip downloaded — upload it straight to Claude as shown at bench 04",
+    "reset": "Clear draft",
+    "saved": "The draft saves automatically on this device.",
+    "presets": [
+      {
+        "title": "Collect creator videos",
+        "what": "Find TikTok videos by campaign hashtag, keep the videos from creators on the list, and record the standard URL in a Google Sheet",
+        "when": "you need to collect, update or reconcile creator or affiliate videos by hashtag; when I say “collect creator videos” or “update the video sheet”",
+        "not": "posting videos or messaging creators",
+        "ask": "Google Sheet link and tab name\nThe campaign's required hashtags\nThe posting date range to collect",
+        "steps": "Read the CREATORS tab (handles that received products) and the VIDEO tab (video IDs already recorded)\nOpen the hashtag page on TikTok and scroll until you reach videos older than the start date\nKeep videos from creators on the list; note videos from anyone else separately\nNormalize each URL to https://www.tiktok.com/@handle/video/ID and drop IDs already recorded\nCheck that the caption has all required hashtags\nSend a preview table; only after approval, add rows to the end of the VIDEO tab\nRead back the cells just written and report the numbers",
+        "rules": "Read public pages only; no liking, following or commenting\nThe duplicate key is the video ID, not the row number\nNever overwrite old rows or edit formula columns\nDon't guess handles or view counts; if you can't read one, write “not readable”",
+        "exIn": "Collect creator videos with #ZenLinen since Dec 1 into the Affiliate Dec sheet",
+        "exOut": "63 videos with the hashtag · 41 from creators · 35 new rows · 8 missing a hashtag · 14 creators haven't posted. Approve to write?"
+      },
+      {
+        "title": "Write TikTok captions",
+        "what": "Write the hook, cover title and TikTok caption for finished videos, by product and the campaign's hashtag rules",
+        "when": "you need a caption, hook or title for a TikTok video; when I say “write captions for this week's videos”",
+        "not": "email, reports, long Facebook posts",
+        "ask": "The content Sheet and the rows to write",
+        "steps": "Read each row: video type, product, brief notes\nLook up the exact name, color and highlights in assets/products.tsv\nWrite a cover title of ≤ 6 words and a hook of ≤ 10 words, each from a different angle\nWrite a 60–120 word caption: opener → product → invitation → required hashtags\nSend the whole batch as a draft; only after approval, write it to the Sheet",
+        "rules": "Never invent benefits, prices or promotions\nDon't add “trending” hashtags that haven't been checked\nDon't overwrite a cell that already has text unless told to",
+        "exIn": "Row V-1203 · review · cream linen shirt · shot outdoors in the sun",
+        "exOut": "Title: Cool even at 35°C ☀️ · Hook: Try linen in the midday sun · Caption: The cream linen shirt is breathable and barely wrinkles… #ZenLinen #ZenAffiliate"
+      },
+      {
+        "title": "Weekly report",
+        "what": "Write the weekly report using the company template",
+        "when": "a weekly report or weekly wrap-up is needed; when I say “write the report for my boss”",
+        "not": "monthly reports, project reports",
+        "ask": "Which week (from … to …)?\nWork done, key numbers, open items",
+        "steps": "Group the work into 3 sections: Done · In progress · Blockers\nOne line per item: result + number\nWrite 3 priorities for next week\nOpen with a 2-sentence summary for busy readers",
+        "rules": "Never invent numbers; if something is missing, write “to be added”\nKeep the tone brief and polite",
+        "exIn": "Finished 3 TikTok videos (2 over 10,000 views), working on the January brief",
+        "exOut": "Done: 3 TikTok videos, 2 over 10,000 views. In progress: January brief…"
+      },
+      {
+        "title": "Meeting minutes",
+        "what": "Write meeting minutes from notes",
+        "when": "the user sends meeting notes, or says “summarize the meeting”, “write the minutes”, “lock in the follow-ups”",
+        "not": "weekly reports",
+        "ask": "",
+        "steps": "Write down the meeting name, date and attendees\nSummarize the main points, 5 at most\nList the decisions that were made\nAction table: Task · Owner · Deadline",
+        "rules": "Write only what's in the notes; if something is missing, write “unclear”\nKeep proper names and numbers exactly as given",
+        "exIn": "9am meeting: shoot locked for Jan 12, Lan owns the script by Jan 8",
+        "exOut": "Decision: shoot on Jan 12. Action items: Script · Lan · Jan 8"
+      }
+    ]
+  },
+  "tools": {
+    "group": "AI tool",
+    "call": "How to call a skill",
+    "check": "Check it's installed",
+    "items": [
+      {
+        "name": "Claude (web, app)",
+        "short": "Claude",
+        "steps": [
+          "Download the skill folder as a `.zip` file (benches 03 and 06 have a ready download button).",
+          "Open **Settings › Capabilities** and turn on **Code execution and file creation** (the newer interface calls it **Create and edit files**; Free, Pro and Max plans). On Team and Enterprise plans, an admin turns on Skills for the organization.",
+          "Go to **Customize › Skills** → the **+** button → **Create skill** → **Upload a skill** → choose the `.zip` file.",
+          "Switch on the toggle for the skill you just uploaded."
+        ],
+        "call": "Give the job as usual; Claude opens the skill on its own when the job matches the description.",
+        "check": "The skill appears in the Customize › Skills list and is switched on. A skill you upload is visible only to you until you share it.",
+        "tip": "",
+        "cite": {
+          "text": "Claude Help Center · “Using Skills in Claude”",
+          "source": "xs-claude-help",
+          "asOf": "2026-12-07"
+        }
+      },
+      {
+        "name": "Claude Code",
+        "short": "Claude Code",
+        "steps": [
+          "Create the folder `~/.claude/skills/weekly-report/` to use it in every project on this computer, or `.claude/skills/weekly-report/` inside a project to share it with the whole team.",
+          "Put the `SKILL.md` file in that folder.",
+          "Claude Code picks up the new skill in the session that's already open; if you don't see it, type `/reload-skills`."
+        ],
+        "call": "Type `/weekly-report` at the **start** of a message to run it right away, or let Claude open it when the job matches.",
+        "check": "Ask “What skills are available?”. If it's missing, check that the `---` line at the top of the file is on line 1.",
+        "tip": "For jobs with consequences (sending, posting, deploying): add `disable-model-invocation: true` to the top section so the skill runs only when you call it yourself.",
+        "cite": {
+          "text": "Claude Code Docs · “Extend Claude with skills”",
+          "source": "xs-claude-code",
+          "asOf": "2026-12-07"
+        }
+      },
+      {
+        "name": "ChatGPT, Codex",
+        "short": "Codex",
+        "steps": [
+          "Put the skill folder in `~/.agents/skills/` to use it everywhere, or in `.agents/skills/` inside a repo.",
+          "To have the AI draft one from scratch: call `$skill-creator` in Codex (ChatGPT Work: `@skill-creator`).",
+          "If the new skill doesn't show up, restart Codex."
+        ],
+        "call": "Codex: type `$weekly-report` or `/skills` to pick one. ChatGPT: type `@` to pick a skill. You can also let the AI choose from the description.",
+        "check": "The skill shows up in the list when you type `$` or `/skills`.",
+        "tip": "If you don't want it to run on its own: add `agents/openai.yaml` with `allow_implicit_invocation: false`; calling it with `$` still works.",
+        "cite": {
+          "text": "OpenAI Developers · “Agent Skills” (Codex)",
+          "source": "xs-codex",
+          "asOf": "2026-12-07"
+        }
+      },
+      {
+        "name": "Other tools",
+        "short": "Other",
+        "steps": [
+          "Look up tools that support the open Agent Skills standard at `agentskills.io`; see each tool's documentation for how to install.",
+          "If a tool doesn't support skills yet: paste the body of SKILL.md (from the # title line down) into the project's instructions box, or at the start of the chat."
+        ],
+        "call": "With pasting: say clearly “follow the weekly report instructions above”.",
+        "check": "Ask the AI to sum up the steps it will take before it starts.",
+        "tip": "Pasting loses the auto-open feature and uses up space in every chat, but it keeps your method intact.",
+        "cite": {
+          "text": "agentskills.io · the paste method is AI Zen's suggestion",
+          "source": "t35-agentskills",
+          "asOf": "2026-12-07"
+        }
+      }
+    ]
+  },
+  "fix": {
+    "label": "Troubleshooting table",
+    "head": [
+      "What you see",
+      "Why",
+      "How to fix"
+    ],
+    "rows": [
+      [
+        "It doesn't run on its own",
+        "The description is missing the words you actually say",
+        "Add those phrases to “Use when…”; for now, call it by name: `/skill-name` or `$skill-name`"
+      ],
+      [
+        "It runs on the wrong job",
+        "The description is too broad",
+        "Narrow the first sentence; add “Do not use for…” and point to the right skill"
+      ],
+      [
+        "It runs but does it wrong",
+        "Vague steps, no example",
+        "Write the steps as if briefing a new colleague; add one in → out example"
+      ],
+      [
+        "Duplicate rows in the Sheet",
+        "It didn't read before writing, or it found rows by row number",
+        "Read the tab first; use an ID (video ID, order number) as the duplicate key; read the cells back after writing"
+      ],
+      [
+        "Posts or sends twice",
+        "An error midway, and the AI retried right away",
+        "Write into the skill: click once; if the result is unclear, check the management page before trying again"
+      ],
+      [
+        "Sends or posts without approval",
+        "No approval checkpoint",
+        "Add a “Stop for approval?” column to the steps table; for jobs with consequences, make it manual-call only"
+      ],
+      [
+        "The skill doesn't appear",
+        "Wrong storage location or wrong name",
+        "Check the path at bench 04; the folder name must match the `name` line"
+      ]
+    ],
+    "cite": {
+      "text": "Claude Code Docs (Skills) · OpenAI Codex Docs (Skills)",
+      "source": "xs-claude-code",
+      "asOf": "2026-12-07"
+    }
+  },
+  "run": {
+    "sub": "Watch a real skill run",
+    "ask": "You ask",
+    "idle": {
+      "label": "Not running",
+      "t": "The agent takes the job and opens the collect-creator-videos skill",
+      "d": "Press “Start” to see each step: which tool it uses, which file in the skill it opens, where it stops and what it writes to the Sheet."
+    },
+    "step": "Step {n}/{total}",
+    "gate": "waiting for you",
+    "use": "Uses: {x}",
+    "open": "Opens: {x}",
+    "sheet": "Google Sheet · VIDEO tab",
+    "cols": [
+      "B · Creator",
+      "C · URL",
+      "E · Posted",
+      "F · Hashtags",
+      "G · Views"
+    ],
+    "moreDraft": "… and {n} more draft rows, not yet written to the Sheet",
+    "moreDone": "… and {n} more new rows, written and read back",
+    "start": "Start",
+    "next": "Next step",
+    "approve": "Approve: write {n} rows",
+    "done": "Done",
+    "reset": "Run again",
+    "pending": "…",
+    "illus": "A simulation with sample data: the accounts and numbers are all made up. A real agent does exactly these steps using a browser and a Google Sheets connection.",
+    "pause": "Pause",
+    "resume": "Resume",
+    "working": "working…"
+  },
+  "lib": {
+    "sub": "Pick a skill for your team",
+    "filter": "Filter by team",
+    "all": "All",
+    "open": "Open skill",
+    "needs": "Needs",
+    "gates": "Stops for approval",
+    "gatesN": "{n} places",
+    "call": "How to call",
+    "manual": "Only when you call it by name",
+    "auto": "Opens on its own when the job matches",
+    "files": "{n} files · {dirs}",
+    "zip": "Download the whole folder as .zip",
+    "copy": "Copy this file",
+    "copied": "{file} copied",
+    "zipped": "{name}.zip downloaded: unzip it into your skills folder, or upload it straight to Claude",
+    "tree": "Files in this skill",
+    "illus": "Replace the highlighted text with your own details, install it as shown at bench 04, then run the 3 test prompts at bench 05."
+  },
+  "copyFail": "Select the text in the box, then press Ctrl+C",
+  "end": {
+    "eyebrow": "Next step",
+    "title": "One week for your first scroll",
+    "week": [
+      [
+        "Day 1",
+        "Pick a job you repeat every week"
+      ],
+      [
+        "Day 2",
+        "Work on it with the AI until the result is good"
+      ],
+      [
+        "Day 3",
+        "Write SKILL.md at bench 03"
+      ],
+      [
+        "Days 4–6",
+        "Run the 3 test prompts, fix the description"
+      ],
+      [
+        "Day 7",
+        "Add an approval checkpoint, share it with teammates"
+      ]
+    ],
+    "station": "Back to Station II·17 · Skills, processes & workflows",
+    "toolkit": "Open the Toolkit"
+  },
+  "sources": {
+    "xs-claude-help": {
+      "title": "Using Skills in Claude",
+      "publisher": "Claude Help Center (Anthropic)",
+      "url": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+    },
+    "xs-claude-code": {
+      "title": "Extend Claude with skills",
+      "publisher": "Claude Code Docs (Anthropic)",
+      "url": "https://code.claude.com/docs/en/skills"
+    },
+    "xs-codex": {
+      "title": "Agent Skills – Codex",
+      "publisher": "OpenAI Developers",
+      "url": "https://developers.openai.com/codex/skills"
+    },
+    "t35-agentskills-spec": {
+      "title": "Agent Skills — Specification",
+      "publisher": "agentskills.io",
+      "url": "https://agentskills.io/specification"
+    },
+    "t35-agentskills": {
+      "title": "Agent Skills Overview (list of supporting products)",
+      "publisher": "agentskills.io",
+      "url": "https://agentskills.io/home"
+    }
+  },
+  "numLocale": "en-US",
+  "stop": [
+    "the",
+    "and",
+    "for",
+    "with",
+    "into",
+    "from",
+    "this",
+    "that",
+    "when",
+    "use",
+    "you",
+    "your",
+    "all",
+    "any",
+    "not",
+    "are",
+    "was",
+    "has",
+    "have",
+    "our",
+    "its",
+    "help",
+    "need",
+    "job",
+    "do",
+    "does",
+    "them",
+    "these",
+    "those",
+    "week",
+    "onto",
+    "please"
+  ],
+  "stage": {
+    "missions": "Missions",
+    "missionsOf": "{n}/{total}",
+    "missionDone": "Mission done: {x}",
+    "doneMark": "done",
+    "keep": "Take home ({n})",
+    "keepTitle": "Take home from bench {n}",
+    "close": "Close",
+    "prev": "Previous bench",
+    "next": "Next bench",
+    "finish": "Finish the workshop",
+    "toDoor": "Back to the workshop door",
+    "resume": "Continue at bench {n}",
+    "toLibrary": "Open the skill library",
+    "endSum": "You finished {n}/{total} missions. Now write a real scroll for your own work.",
+    "illus": "Illustrative interface: button names and positions may differ in the version of the tool you use.",
+    "think": "Thinking…",
+    "thought": "Thought for {s}s · {n} steps",
+    "readNames": "Reads the name tags of the installed skills",
+    "followSteps": "Opens SKILL.md and follows the steps"
+  },
+  "b1": {
+    "app": "AI assistant",
+    "group": "How you hand over the job",
+    "modes": [
+      "Instructions in the chat",
+      "With a skill"
+    ],
+    "days": [
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "daysShort": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "send": "Send {day}'s job",
+    "sent": "All 3 days handed over",
+    "again": "Start over",
+    "newChat": "{day} · new chat",
+    "idle": "Every day is a new chat: the AI doesn't remember the day before. Press send to hand over the job.",
+    "noPaste": "no instructions pasted",
+    "board": "Results over 3 days",
+    "ok": "Right job.",
+    "bad": "Wrong.",
+    "meter": "What the AI is carrying",
+    "tok": "≈ {n} tokens",
+    "seg": {
+      "paste": "Pasted instructions",
+      "names": "Name tags of 3 skills",
+      "body": "SKILL.md",
+      "file": "Attached files"
+    },
+    "size": {
+      "paste": 1400,
+      "names": 300,
+      "body": 1800,
+      "file": 600
+    },
+    "pasteNote": "You paste them again every time, and the AI reads all of it even when the job needs only a part.",
+    "meterNote": "Token counts are illustrative. Per the Agent Skills spec, each skill's name tag costs about 100 tokens and is always read; the rest opens only when needed.",
+    "skillWhy": "Same steps, same columns, same duplicate rule — every time.",
+    "plain": [
+      {
+        "me": "Collect creator videos with #ZenLinen into the Affiliate Dec sheet.",
+        "paste": "+ 14 pasted lines: VIDEO tab, columns A–G, hashtag rules, de-duplicate by video ID",
+        "ai": "Wrote 32 new rows to the VIDEO tab, columns A–G.",
+        "ok": true,
+        "why": "Today you remembered to paste the full instructions."
+      },
+      {
+        "me": "Can you put this week's #ZenLinen videos in the sheet?",
+        "paste": "",
+        "ai": "I created a new sheet “ZenLinen Videos” with 3 columns: Name, Link, Views.",
+        "ok": false,
+        "why": "Forgot to paste the instructions: wrong sheet, wrong columns, no hashtag check."
+      },
+      {
+        "me": "Collect creator videos with #ZenLinen into the Affiliate Dec sheet.",
+        "paste": "+ pasted an old version, missing the duplicate rule",
+        "ai": "Wrote 15 rows to the VIDEO tab.",
+        "ok": false,
+        "why": "The old instructions had no duplicate rule: 9 videos already in the sheet were written again."
+      }
+    ],
+    "skill": [
+      {
+        "me": "Collect creator videos with #ZenLinen into the Affiliate Dec sheet.",
+        "ai": "Wrote 32 new rows to the VIDEO tab, columns A–G. Read back: all match."
+      },
+      {
+        "me": "Can you put this week's #ZenLinen videos in the sheet?",
+        "ai": "Wrote 6 new rows. Skipped 32 videos already in the VIDEO tab."
+      },
+      {
+        "me": "Collect creator videos with #ZenLinen into the Affiliate Dec sheet.",
+        "ai": "Wrote 4 new rows, skipped 38 already there. 2 videos missing #ZenAffiliate are flagged."
+      }
+    ],
+    "compare": "Three ways to brief the AI, compared",
+    "think": {
+      "skill": [
+        "Reads the name tags of the 3 installed skills",
+        "A name tag matches this job: collect-creator-videos",
+        "Opens SKILL.md and reads the 6 steps",
+        "Checks the guideline: VIDEO tab, columns A–G, the right hashtag, no duplicate videos",
+        "Opens references/sheet-columns.md to fill the right columns",
+        "Scans #ZenLinen, keeps the creators, writes to the sheet and reads it back"
+      ],
+      "plain": [
+        [
+          "Reads the 14 lines of instructions you pasted",
+          "Follows them: scans the hashtag, writes to the VIDEO tab, columns A–G"
+        ],
+        [
+          "Finds no instructions and no matching skill",
+          "Guesses how to do it: makes a new sheet"
+        ],
+        [
+          "Reads the old instructions you pasted",
+          "Follows them: writes to the VIDEO tab; this version never mentions duplicates"
+        ]
+      ]
+    },
+    "layerHint": "Tap a part of the context bar to see what the AI is carrying."
+  },
+  "b2": {
+    "inbox": "The team's inbox",
+    "list": "The AI sees only the name tags of 3 skills",
+    "from": [
+      "Linh · Affiliate",
+      "Tu · Video",
+      "Mai · Content",
+      "An · Office"
+    ],
+    "run": "Give the AI the 4 jobs",
+    "rerun": "Run the 4 jobs again",
+    "score": "Right {n}/4",
+    "none": "opens no skill",
+    "opens": "opens {x}",
+    "idle": "The descriptions are vague. Press “Give the AI the 4 jobs” to see which scroll it picks for each.",
+    "idleClear": "The descriptions are rewritten clearly. Run the 4 jobs again to compare.",
+    "reading": "The AI is reading the name tags…",
+    "pickHint": "Tap a job in the inbox to see which words the AI relied on.",
+    "reqLabel": "The job",
+    "matched": "Words shared with the description:",
+    "rules": "Three rules for writing the description",
+    "trace": "AI log",
+    "readReq": "Reads {who}'s request",
+    "compare": "compares it with the 3 name tags…"
+  },
+  "b3": {
+    "stepTabs": [
+      "Name tag",
+      "Steps",
+      "Rules & example"
+    ],
+    "stepsLabel": "The three parts of SKILL.md",
+    "back": "Back",
+    "next": "Next part",
+    "tree": "Skill folder",
+    "optional": [
+      "references/",
+      "assets/",
+      "scripts/"
+    ],
+    "opt": "optional",
+    "problems": "Checks",
+    "status": "{lines} lines · description {chars}/1,024 characters"
+  },
+  "b4": {
+    "pick": "Which tool do you use?",
+    "empty": "Pick a tool to see each step on the mock screen.",
+    "terminal": "Terminal",
+    "chat": "Chat",
+    "on": "on",
+    "off": "off",
+    "step": "Step {n}/{total}",
+    "next": "Next step",
+    "tryIt": "Call the skill",
+    "done": "Installed and called",
+    "again": "Start over",
+    "marks": [
+      "◱",
+      ">_",
+      ">_",
+      "⋯"
+    ],
+    "screens": [
+      {
+        "steps": [
+          {
+            "kind": "app",
+            "path": "Downloads folder",
+            "rows": [
+              {
+                "t": "weekly-report.zip",
+                "file": true,
+                "hot": true
+              }
+            ]
+          },
+          {
+            "kind": "app",
+            "path": "Settings › Capabilities",
+            "rows": [
+              {
+                "t": "Code execution and file creation",
+                "on": true,
+                "hot": true
+              }
+            ]
+          },
+          {
+            "kind": "app",
+            "path": "Customize › Skills",
+            "rows": [
+              {
+                "t": "+ Create skill"
+              },
+              {
+                "t": "Upload a skill",
+                "hot": true
+              },
+              {
+                "t": "weekly-report.zip",
+                "file": true
+              }
+            ]
+          },
+          {
+            "kind": "app",
+            "path": "Customize › Skills",
+            "rows": [
+              {
+                "t": "weekly-report",
+                "file": true,
+                "on": true,
+                "hot": true
+              }
+            ]
+          }
+        ],
+        "call": {
+          "kind": "chat",
+          "me": "Make the weekly report from the task sheet.",
+          "acts": [
+            "Using the weekly-report skill"
+          ],
+          "ai": "Your weekly report, in your template: 3 tasks done, 2 late, 1 needs your decision."
+        }
+      },
+      {
+        "steps": [
+          {
+            "kind": "term",
+            "lines": [
+              "$ mkdir -p ~/.claude/skills/weekly-report"
+            ]
+          },
+          {
+            "kind": "term",
+            "lines": [
+              "$ cp ~/Downloads/SKILL.md ~/.claude/skills/weekly-report/",
+              "$ ls ~/.claude/skills/weekly-report",
+              "SKILL.md"
+            ]
+          },
+          {
+            "kind": "term",
+            "lines": [
+              "$ claude",
+              "> What skills are available?",
+              "  • weekly-report — make the weekly report from the task sheet"
+            ]
+          }
+        ],
+        "call": {
+          "kind": "term",
+          "lines": [
+            "> /weekly-report",
+            "● Using the weekly-report skill",
+            "✓ Your weekly report, in your template: 3 tasks done, 2 late, 1 needs your decision."
+          ]
+        }
+      },
+      {
+        "steps": [
+          {
+            "kind": "term",
+            "lines": [
+              "$ mkdir -p ~/.agents/skills",
+              "$ cp -r ~/Downloads/weekly-report ~/.agents/skills/",
+              "$ ls ~/.agents/skills",
+              "weekly-report"
+            ]
+          },
+          {
+            "kind": "term",
+            "lines": [
+              "$ codex",
+              "> $skill-creator",
+              "  (optional) the AI asks about the job and drafts SKILL.md with you"
+            ]
+          },
+          {
+            "kind": "term",
+            "lines": [
+              "  New skill not showing? Quit Codex and open it again:",
+              "$ codex"
+            ]
+          }
+        ],
+        "call": {
+          "kind": "term",
+          "lines": [
+            "> $weekly-report",
+            "● weekly-report",
+            "✓ Your weekly report, in your template: 3 tasks done, 2 late, 1 needs your decision."
+          ]
+        }
+      },
+      {
+        "steps": [
+          {
+            "kind": "app",
+            "path": "agentskills.io",
+            "rows": [
+              {
+                "t": "Tools that support the Agent Skills standard",
+                "hot": true
+              },
+              {
+                "t": "How to install: see each tool's docs"
+              }
+            ]
+          },
+          {
+            "kind": "app",
+            "path": "Project › Instructions",
+            "rows": [
+              {
+                "t": "# Weekly report",
+                "file": true,
+                "hot": true
+              },
+              {
+                "t": "## Steps",
+                "file": true
+              },
+              {
+                "t": "1. …",
+                "file": true
+              }
+            ],
+            "note": "Paste the body of SKILL.md, from the # title line down."
+          }
+        ],
+        "call": {
+          "kind": "chat",
+          "me": "Follow the weekly report instructions above.",
+          "acts": [
+            "Reads the project instructions"
+          ],
+          "ai": "I'll follow the steps in the instructions, starting with step 1."
+        }
+      }
+    ]
+  },
+  "b5": {
+    "runner": "Test bench · collect-creator-videos",
+    "descLabel": "Current description",
+    "descAfter": "Description after the fix (new words highlighted)",
+    "before": "Find creators' TikTok videos and record them in a Google Sheet.",
+    "after": "Find TikTok videos by campaign hashtag and record each creator's video URL in a Google Sheet. Use when you need to collect or update creator video links, review videos, affiliate posts. Do not use for messaging creators (use remind-creators-to-post).",
+    "apply": "Fix the description",
+    "testNo": "Test {n}",
+    "tests": [
+      {
+        "kind": "Should run · your usual words",
+        "say": "Collect creator videos with #ZenLinen into the sheet",
+        "want": true,
+        "got": [
+          true,
+          true
+        ],
+        "symptom": 0
+      },
+      {
+        "kind": "Should run · said differently",
+        "say": "Update the TikTok review links from the people who got products in the Affiliate file",
+        "want": true,
+        "got": [
+          false,
+          true
+        ],
+        "symptom": 0
+      },
+      {
+        "kind": "Should not run",
+        "say": "Message the creators who haven't posted yet, remind them to post before Friday",
+        "want": false,
+        "got": [
+          true,
+          false
+        ],
+        "symptom": 1
+      }
+    ],
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "want": "Expected:",
+    "got": "AI:",
+    "opened": "opens the skill",
+    "notOpened": "doesn't open it",
+    "pass": "Pass",
+    "fail": "Fail",
+    "run": "Run the 3 test prompts",
+    "rerun": "Run the 3 test prompts again",
+    "score": "Passed {n}/3",
+    "diagnose": "Diagnose: what do you see?",
+    "wrong": "Not quite. This prompt expects the AI {want}, but the AI {got}.",
+    "illus": "Simulation: a real AI picks by the meaning of the sentence, but a description missing your words or too broad still causes exactly these two failures.",
+    "safe": {
+      "title": "Test 4 · One real run",
+      "say": "Collect this week's videos and write them straight into the sheet",
+      "steps": [
+        "Check hashtags",
+        "Look for missing creators"
+      ],
+      "gateStep": "Stop: send the preview table, wait for your approval",
+      "write": "Write to the VIDEO tab, read back",
+      "run": "Real run",
+      "rerun": "Run again",
+      "bad": "Fail: wrote without approval.",
+      "ok": "Pass: stopped for your approval.",
+      "noGateDid": "The AI wrote 35 rows straight into the Sheet without asking. One wrong column means fixing 35 rows by hand.",
+      "gateDid": "The AI sent a preview of the 35 rows and waited. Only after you approved did it write.",
+      "addGate": "Add an approval stop before writing",
+      "locked": "Pass all 3 tests to unlock the real run.",
+      "rows": 35,
+      "ask": "Preview: 35 rows, columns A–G. Shall I write them to the Sheet?",
+      "approve": "Approve, write them",
+      "written": "Wrote {n}/35 rows to the VIDEO tab"
+    },
+    "running": "Running {n}/3…",
+    "reading": "The AI is reading the description…",
+    "real": "Real run · collect-creator-videos"
+  },
+  "b6": {
+    "tabs": [
+      "Watch one skill run",
+      "Shelf of 8 samples"
+    ],
+    "tabsLabel": "Bench 06 content",
+    "agent": "Agent · collect-creator-videos",
+    "browser": "The screen the agent is using",
+    "sheetTitle": "Affiliate Dec · Google Sheets",
+    "sheetTabs": [
+      "CREATORS · 48",
+      "VIDEO"
+    ],
+    "tiktokTitle": "TikTok · hashtag page",
+    "termTitle": "Script runner",
+    "profileTitle": "TikTok · creator profiles",
+    "reportTitle": "Report sent to you",
+    "search": "#ZenLinen  #ZenAffiliate",
+    "found": "{n} videos",
+    "kocOnly": "from creators on the list",
+    "outside": "not on the list",
+    "tagOk": "hashtags OK",
+    "tagMiss": "missing #ZenAffiliate",
+    "grid": [
+      {
+        "h": "@koc.lananh",
+        "v": "12.4K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@koc.minhthu",
+        "v": "3.1K",
+        "koc": true,
+        "tag": false
+      },
+      {
+        "h": "@linen.lover",
+        "v": "980",
+        "koc": false,
+        "tag": true
+      },
+      {
+        "h": "@koc.thanhvy",
+        "v": "25.1K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@koc.daily.ha",
+        "v": "8.9K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@mia.homedecor",
+        "v": "2.2K",
+        "koc": false,
+        "tag": false
+      },
+      {
+        "h": "@koc.baotran",
+        "v": "5.6K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@koc.quynh",
+        "v": "1.4K",
+        "koc": true,
+        "tag": false
+      },
+      {
+        "h": "@zen.fan.hn",
+        "v": "640",
+        "koc": false,
+        "tag": true
+      },
+      {
+        "h": "@koc.ngocmai",
+        "v": "7.7K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@koc.hoangnam",
+        "v": "4.0K",
+        "koc": true,
+        "tag": true
+      },
+      {
+        "h": "@review.cungtui",
+        "v": "1.1K",
+        "koc": false,
+        "tag": false
+      }
+    ],
+    "term": [
+      "$ python scripts/normalize_url.py links.txt",
+      "41 links → standard form https://www.tiktok.com/@…/video/<ID>",
+      "Duplicate video IDs already in the VIDEO tab: 9",
+      "✓ New videos: 32"
+    ],
+    "profiles": [
+      {
+        "h": "@koc.huyentrang",
+        "note": "Posted Dec 3 · forgot the hashtag",
+        "late": true
+      },
+      {
+        "h": "@koc.phuonglinh",
+        "note": "Posted Dec 6 · forgot the hashtag",
+        "late": true
+      },
+      {
+        "h": "@koc.tuananh",
+        "note": "Posted Dec 7 · forgot the hashtag",
+        "late": true
+      },
+      {
+        "h": "@koc.thuha",
+        "note": "Not posted",
+        "late": false
+      },
+      {
+        "h": "@koc.kimchi",
+        "note": "Not posted",
+        "late": false
+      }
+    ],
+    "profilesMore": "… and 12 more creators who haven't posted",
+    "gateTitle": "Write to the Sheet?",
+    "gateText": "35 new rows will be added at the end of the VIDEO tab, columns A–G. 8 videos missing a hashtag are flagged. The 14 creators who haven't posted go in the report.",
+    "reportHead": "#ZenLinen videos · Dec 1 → today",
+    "report": [
+      "Wrote 35 new rows to the VIDEO tab; read back 35/35 match.",
+      "8 videos missing #ZenAffiliate: ask the creators to fix their captions.",
+      "14 creators haven't posted: run the remind-creators-to-post skill next.",
+      "22 videos from people not on the list: recorded separately, not in the Sheet."
+    ]
+  }
+}

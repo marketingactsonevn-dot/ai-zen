@@ -24,6 +24,8 @@
   font: 400 clamp(1.05rem, 1.7vw, 1.25rem) / 1.55 var(--serif);
   color: var(--ink-2);
 }
+.tk-way { color: var(--ink); text-underline-offset: .22em; }
+.tk-way .icon { vertical-align: -.2em; }
 .tk-tools {
   display: grid;
   grid-template-columns: minmax(10rem, 1.4fr) repeat(2, minmax(9rem, 1fr));

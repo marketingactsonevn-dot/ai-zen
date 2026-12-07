@@ -39,6 +39,8 @@ export interface StationContent {
   kicker: string
   quiz: Quiz
   summary: string
+  /** an extra destination beside the summary, e.g. a practice page */
+  summaryLink?: { href: string; label: string }
   sources?: Record<string, Source>
 }
 

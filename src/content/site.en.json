@@ -163,6 +163,7 @@
     "stepAgain": "Lay them again",
     "code": "Code",
     "codeLine": "Line {n}",
+    "toolkitWorkshop": "Skill Workshop: write, install and download 8 sample skills",
     "toolkitLede": "Prompt templates, checklists and commands from the Moon Garden's practice stations. Copy one, replace the tinted words, use it.",
     "toolkitSearch": "Search the toolkit",
     "toolkitReset": "Clear filters",

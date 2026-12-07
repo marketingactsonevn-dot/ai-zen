@@ -77,7 +77,7 @@ export function render(root: HTMLElement): () => void {
       h('div', { class: 'wrap' },
         h('p', { class: 'eyebrow' }, PARTS[1].name),
         title,
-        h('p', { class: 'tk-lede' }, L.toolkitLede),
+        h('p', { class: 'tk-lede' }, L.toolkitLede, ' ', h('a', { class: 'tk-way', href: '#/xuong-skill' }, L.toolkitWorkshop, icon('arrowR', 'icon sm'))),
         cards.length ? h('div', { class: 'tk-tools' },
           h('div', { class: 'tk-query' }, icon('search'), q),
           gardens.length > 1 ? filterSelect(L.toolkitGardens, [[0, L.toolkitAll], ...gardens.map((g) => [g.id, g.name] as [number, string])], (v) => (garden = v)) : null,

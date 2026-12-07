@@ -214,6 +214,61 @@
       "asOf": "2026-10-15"
     },
     {
+      "id": "xs-tree",
+      "station": 35,
+      "title": "Cấu trúc một thư mục skill",
+      "type": "command",
+      "body": "[TEN-SKILL]/\n├── SKILL.md      ← bắt buộc: thẻ tên + các bước\n├── references/   ← tuỳ chọn: tài liệu dài (giọng văn, bảng giá…)\n├── assets/       ← tuỳ chọn: mẫu, logo, file khuôn\n└── scripts/      ← tuỳ chọn: mã để AI chạy",
+      "note": "Tên thư mục trùng với dòng name trong SKILL.md: chữ thường không dấu, số, gạch nối.",
+      "source": "t35-agentskills-spec",
+      "topic": "Skills & workflow",
+      "asOf": "2026-12-07"
+    },
+    {
+      "id": "xs-desc",
+      "station": 35,
+      "title": "Công thức viết dòng mô tả",
+      "type": "prompt",
+      "body": "description: [LÀM VIỆC GÌ] cho [AI / RA SẢN PHẨM GÌ]. Dùng khi [TÌNH HUỐNG], hoặc khi người dùng nói “[CỤM TỪ HAY GẶP 1]”, “[CỤM TỪ 2]”. Không dùng cho [VIỆC DỄ NHẦM].",
+      "note": "Ví dụ: Tìm video TikTok theo hashtag chiến dịch, ghi URL vào Google Sheet. Dùng khi cần gom, cập nhật video KOC, affiliate. Không dùng để đăng video hay nhắn tin cho KOC.",
+      "source": "t35-agentskills-spec",
+      "topic": "Skills & workflow",
+      "asOf": "2026-12-07"
+    },
+    {
+      "id": "xs-test",
+      "station": 35,
+      "title": "Bộ 3 câu thử cho mọi skill",
+      "type": "checklist",
+      "body": "[ ] Thử 1 · Nên chạy (lời quen): “[CÂU BẠN HAY NÓI KHI CẦN VIỆC NÀY]”\n[ ] Thử 2 · Nên chạy (nói khác đi): “[CÙNG VIỆC, CÁCH NÓI KHÁC]”\n[ ] Thử 3 · Không nên chạy: “[VIỆC GẦN GIỐNG NHƯNG KHÁC]”\nSau mỗi lần, hỏi AI: “Bạn vừa dùng skill nào, theo những bước nào?”",
+      "note": "Đạt khi: thử 1 và 2 mở đúng skill, thử 3 không mở. Sửa mô tả rồi thử lại cả ba.",
+      "source": "editorial",
+      "topic": "Skills & workflow",
+      "asOf": "2026-12-07"
+    },
+    {
+      "id": "xs-safe",
+      "station": 35,
+      "title": "Trước khi cài skill của người khác",
+      "type": "checklist",
+      "body": "[ ] Nguồn tin cậy: biết rõ tác giả hoặc tổ chức\n[ ] Đã đọc SKILL.md và mọi file kèm\n[ ] Có thư mục scripts/? Nhờ AI giải thích từng file trước khi bật\n[ ] Không có lệnh gửi dữ liệu tới địa chỉ lạ hay tải phần mềm không rõ\n[ ] Việc gửi, xoá, trả tiền có bước chờ bạn duyệt",
+      "note": "Claude Help Center: chỉ cài skill từ nguồn tin cậy; skill có thể chứa mã và chỉ dẫn AI kết nối ra ngoài.",
+      "source": "xs-claude-help",
+      "topic": "Skills & workflow",
+      "asOf": "2026-12-07"
+    },
+    {
+      "id": "xs-real-5",
+      "station": 35,
+      "title": "5 dấu hiệu của một skill dùng được thật",
+      "type": "checklist",
+      "body": "[ ] Mô tả nói cả việc KHÔNG làm, và chỉ sang skill đúng: “Không dùng để đăng video (dùng dang-lich-tiktok)”\n[ ] Bảng bước có cột “Dừng chờ duyệt?”: chỉ dừng ở chỗ đáng dừng, còn lại tự chạy\n[ ] Ghi rõ được ghi cột nào, cột nào không đụng; đọc lại ô sau khi ghi\n[ ] Chống làm hai lần: khoá bằng ID (video ID, ID thư mục), không bằng số hàng; chưa rõ kết quả thì kiểm trước khi thử lại\n[ ] Việc cần chính xác giao cho script; bảng tra, quy định dài để trong references/",
+      "note": "Rút từ các skill sản xuất nội dung đang chạy hằng ngày: dựng video, viết caption, lên lịch đăng, tạo thư mục Drive.",
+      "source": "editorial",
+      "topic": "Skills & workflow",
+      "asOf": "2026-12-07"
+    },
+    {
       "id": "t36-spec",
       "station": 36,
       "title": "Mẫu mô tả yêu cầu game trong một trang",
@@ -315,7 +370,7 @@
       "title": "Tuần 3 · Lưu cách làm để dùng lại",
       "type": "checklist",
       "body": "[ ] Ngày 1: chọn một việc lặp lại: [việc lặp lại]\n[ ] Ngày 2: làm việc đó cùng AI tới khi kết quả tốt, giữ lại cuộc trò chuyện\n[ ] Ngày 3: ghi các bước làm và cách kiểm thành một prompt mẫu\n[ ] Ngày 4: nếu công cụ hỗ trợ skill, nhờ AI đóng gói thành SKILL.md\n[ ] Ngày 5–6: thử với ba đầu vào mới, sửa chỗ AI hiểu sai\n[ ] Ngày 7: ghi các trường hợp còn phải sửa hoặc phải hỏi người dùng, rồi lưu vào [nơi lưu]",
-      "note": "Bạn có thể dùng thêm hai thẻ “Nhờ AI viết skill từ một lần làm việc thành công” và “Các bước chuẩn bị để biến công việc lặp lại thành skill” ở trạm II·17.",
+      "note": "Bạn có thể dùng thêm hai thẻ “Nhờ AI viết skill từ một lần làm việc thành công” và “Các bước chuẩn bị để biến công việc lặp lại thành skill” ở trạm II·17. The Skill Workshop page in Part 2 has a SKILL.md builder and 8 sample skills to follow step by step.",
       "topic": "Skills & workflow",
       "asOf": "2026-10-24"
     },
@@ -404,6 +459,11 @@
       "publisher": "Google DeepMind (Victoria Krakovna và cộng sự)",
       "url": "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
       "date": "2020-04-21"
+    },
+    "xs-claude-help": {
+      "title": "Using Skills in Claude",
+      "publisher": "Claude Help Center (Anthropic)",
+      "url": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
     }
   }
 }

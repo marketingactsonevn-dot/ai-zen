@@ -2,6 +2,10 @@
   "id": 16,
   "kicker": "One shared socket for AI to plug its hands into many apps.",
   "summary": "MCP is a shared socket linking AI to apps; the more you plug in, the more you need just-enough permissions.",
+  "summaryLink": {
+    "href": "#/xuong-skill",
+    "label": "Practise writing a skill in the Skill Workshop"
+  },
   "quiz": {
     "q": "Your agent is reading your mail and finds a strange command hidden in an email. What should happen?",
     "options": [

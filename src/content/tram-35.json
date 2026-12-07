@@ -2,6 +2,10 @@
   "id": 35,
   "kicker": "Nếu thường xuyên giao AI cùng một loại việc, bạn có thể lưu cách làm để dùng lại. Trạm này giúp phân biệt lời nhắc, skill, quy trình tự động và agent.",
   "summary": "Lưu quy trình đã thử thành skill khi công cụ hỗ trợ; chỉ tự động hoá phần phù hợp và giữ rõ các bước cần người duyệt.",
+  "summaryLink": {
+    "href": "#/xuong-skill",
+    "label": "Vào Xưởng Skill để tự viết và cài một skill"
+  },
   "takeaways": [
     "t35-skill-template",
     "t35-skill-checklist",

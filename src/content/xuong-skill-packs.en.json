@@ -1,0 +1,360 @@
+{
+  "teams": [
+    "Affiliate & Creators",
+    "Video & content",
+    "Operations",
+    "Office"
+  ],
+  "packs": [
+    {
+      "id": "collect-creator-videos",
+      "team": 0,
+      "title": "Collect creator videos by hashtag",
+      "gates": 1,
+      "job": "Send products to many creators, each with their own hashtag rules: the agent searches by hashtag, keeps the right creators, records standard URLs in a Google Sheet and shows who hasn't posted.",
+      "needs": "The agent's browser · Google Sheets · Python",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: collect-creator-videos\ndescription: Find TikTok videos by campaign hashtag, keep videos from creators on the list who received products, and record standard URLs in the tracking Google Sheet. Use when you need to collect, update or reconcile creator or affiliate videos by hashtag, or when the user says “collect creator videos” or “update the video sheet”. Do not use to post videos or message creators (use remind-creators-to-post).\n---\n\n# Collect creator videos by hashtag\n\nResult: new rows in the VIDEO tab of the tracking Sheet, one row per video, standard URL, no duplicates; plus a list of creators who haven't posted.\n\n## Needed before running\n- Tracking Sheet link: [SHEET LINK]. If the user hasn't given it, ask.\n- Campaign name and the posting date range to collect. Look up the hashtags in references/hashtag-rules.md.\n\n## Tools\n| Need | Use |\n|---|---|\n| Open TikTok, find and read videos | The agent's browser |\n| Read and write the Sheet | Google Sheets connection |\n| Normalize URLs, extract video IDs | scripts/normalize_url.py |\n\n## Steps\n| Step | What to do | Stop for approval? |\n|---|---|---|\n| 1 | Read the CREATORS tab (handles that received products) and the VIDEO tab (video IDs already recorded) | No |\n| 2 | For each required hashtag: open https://www.tiktok.com/tag/[HASHTAG] and scroll until you reach videos older than the start date | No |\n| 3 | Keep videos whose handle is in the CREATORS tab; note videos from outside the list separately, not in the Sheet | No |\n| 4 | Run scripts/normalize_url.py on every link; drop videos whose ID is already in the VIDEO tab | No |\n| 5 | Open each new video: read the caption, posting date and views; compare the hashtags with the rules | No |\n| 6 | For creators with no video found: open their profile and look at videos in the date range (some post but forget the hashtag) | No |\n| 7 | Send a preview table: number of new videos, duplicates, videos missing hashtags, creators who haven't posted | **Yes** |\n| 8 | Add new rows to the end of the VIDEO tab following references/sheet-columns.md; read back exactly the cells just written | No |\n| 9 | Report using assets/report-template.md | No |\n\n## Rules\n1. Read public pages only. Don't sign in for anyone; no liking, following, commenting or messaging.\n2. Go slowly, one page at a time. If you hit a captcha, a blocked page or a login wall, stop and report; don't look for a way around it.\n3. The duplicate key is the video ID, not the row number. Never overwrite or delete old rows; never edit formula columns.\n4. Don't guess handles, posting dates or views. If you can't read one, write “not readable”.\n5. Always record views together with the time you read them, because the number keeps changing.\n6. A hashtag page may not show every video; step 6 fills that gap. If some creators still couldn't be checked, say so clearly.\n\n## Example\nIn: “Collect creator videos posted with #ZenLinen from Dec 1 to today into the Affiliate Dec sheet”\nOut: “63 videos with the hashtag · 41 from creators on the list · 9 already recorded · 3 videos added from profile pages → 35 new rows, 8 missing hashtags, 14 creators haven't posted. Approve to write to the Sheet?”"
+        },
+        {
+          "path": "references/hashtag-rules.md",
+          "body": "# Hashtag rules by campaign\n\nUpdate this table whenever the team launches a new campaign. The skill reads only the row of the campaign it was told about.\n\n| Campaign | Required hashtags | Recommended hashtags | From | To |\n|---|---|---|---|---|\n| [CAMPAIGN NAME] | #[HASHTAG 1] #[HASHTAG 2] | #[EXTRA HASHTAG] | [START DATE] | [END DATE] |\n| ZenLinen Dec (example) | #ZenLinen #ZenAffiliate | #linenshirt | Dec 1, 2026 | Dec 31, 2026 |\n\n## How to score\n- Not case sensitive: #zenlinen = #ZenLinen.\n- A misspelling (#ZenLinnen) or a hashtag stuck to other words (#ZenLinenSale) counts as missing.\n- The hashtag must be in the caption; one in a comment doesn't count.\n- All required hashtags present → “OK”. Otherwise → “Missing #…”, listing every missing one."
+        },
+        {
+          "path": "references/sheet-columns.md",
+          "body": "# Columns of the tracking Sheet\n\n## CREATORS tab — read only\n| Column | Content |\n|---|---|\n| A | TikTok handle, in the form @name |\n| B | Date products received |\n| C | Products sent |\n\n## VIDEO tab — only add new rows at the end, write columns A–G\n| Column | What to write | Example |\n|---|---|---|\n| A Collected on | The date the skill ran | Dec 7, 2026 |\n| B Creator | Handle | @koc.lananh |\n| C URL | Standard URL from normalize_url.py | https://www.tiktok.com/@koc.lananh/video/7441203958216473600 |\n| D Video ID | The long number at the end of the URL, written as text so the Sheet doesn't round it | 7441203958216473600 |\n| E Posted | Read from the video | Dec 5, 2026 |\n| F Hashtags | OK, or Missing #… | Missing #ZenAffiliate |\n| G Views | Number + time read | 12.4K (Dec 7 09:30) |\n\nColumns H onward are the team's formulas: don't write to them or edit them."
+        },
+        {
+          "path": "scripts/normalize_url.py",
+          "body": "\"\"\"Normalize TikTok video links: extract the video ID and return a URL of the form https://www.tiktok.com/@handle/video/ID.\nUsage: python3 normalize_url.py <link> [<link> ...]\nPrints one line per link: URL<TAB>ID, or CANNOT_READ<TAB>LINK for a person to check by hand.\"\"\"\nimport re\nimport sys\nfrom urllib.request import Request, urlopen\n\nPATTERN = re.compile(r'tiktok\\.com/@([\\w.]+)/video/(\\d+)')\n\n\ndef normalize(link):\n    link = link.strip()\n    if re.search(r'//(vt|vm)\\.tiktok\\.com/', link):  # short link: follow the redirect to get the full link\n        link = urlopen(Request(link, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15).url\n    m = PATTERN.search(link)\n    return (f'https://www.tiktok.com/@{m[1]}/video/{m[2]}', m[2]) if m else None\n\n\nif __name__ == '__main__':\n    for a in sys.argv[1:]:\n        r = normalize(a)\n        print('\\t'.join(r) if r else f'CANNOT_READ\\t{a}')"
+        },
+        {
+          "path": "assets/report-template.md",
+          "body": "# Video collection report · [CAMPAIGN NAME] · [DATE]\n\n- Date range: [FROM DATE] – [TO DATE]\n- Videos with the hashtag found: [COUNT] · from creators on the list: [COUNT]\n- Already in the Sheet: [COUNT] · New rows written: [COUNT] (read-back matches [COUNT]/[COUNT])\n- Missing hashtags: [COUNT] videos — [LIST OF HANDLES]\n- Creators who haven't posted: [COUNT] — [LIST OF HANDLES]\n- Couldn't be checked: [REASON, E.G. PAGE REQUIRES LOGIN]\n- Sheet link: [SHEET LINK]"
+        }
+      ]
+    },
+    {
+      "id": "remind-creators-to-post",
+      "team": 0,
+      "title": "Draft reminders for creators who haven't posted",
+      "gates": 1,
+      "job": "Runs after the collection skill: finds who received products long ago but hasn't posted or is missing a hashtag, and drafts a reminder for each person for you to send.",
+      "needs": "Google Sheets",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: remind-creators-to-post\ndescription: Draft reminder messages for creators who received products but haven't posted a video, or posted without the required hashtags, based on the tracking Sheet. Use after running collect-creator-videos, or when the user says “remind creators who haven't posted” or “draft creator reminders”. Drafts only, never sends.\n---\n\n# Remind creators who haven't posted\n\n## Steps\n1. Read the CREATORS tab and the VIDEO tab: who received products more than [NUMBER OF DAYS] days ago and has no video; who has a video marked “Missing #…”.\n2. Split into two groups: Not posted · Missing hashtag.\n3. Draft a message for each person using assets/reminder-templates.md: the right name, the right product sent, the right missing hashtag.\n4. Output a table: Handle · Group · Message · Contact channel (taken from the CREATORS tab).\n5. Stop. The user sends the messages themselves.\n\n## Rules\n- Never send messages, and never open a mailbox or chat app.\n- Keep a polite tone, no blame; don't promise extra gifts, money or perks beyond the brief.\n- Skip creators who asked to postpone (noted in the CREATORS tab).\n\n## Example\nIn: “Remind the creators who haven't posted their ZenLinen video”\nOut: A table of 14 draft messages. E.g. “Hi Lan Anh, we sent you the linen shirt on Nov 28. Have you had a chance to try it on yet?…”"
+        },
+        {
+          "path": "assets/reminder-templates.md",
+          "body": "# Reminder templates\n\n## Not posted\nHi [CREATOR NAME], [BRAND NAME] sent you [PRODUCT] on [DATE SENT]. Have you had a chance to try it yet? If you've scheduled a post, could you let me know the planned date? When you post, please remember to add [REQUIRED HASHTAGS]. Thank you!\n\n## Missing hashtag\nHi [CREATOR NAME], thank you for posting your [PRODUCT] video! It's currently missing [MISSING HASHTAGS], so the campaign can't count it yet. Could you take a look? Thank you!"
+        }
+      ]
+    },
+    {
+      "id": "edit-product-clip",
+      "team": 1,
+      "title": "Edit a product clip from footage",
+      "gates": 2,
+      "job": "Hand over a footage folder and a brief: the agent scans the scenes, builds a scene table for your approval, cuts and joins them in vertical format, and adds text and music with ffmpeg.",
+      "needs": "Claude Code or Codex on your computer · ffmpeg · Python + Pillow",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: edit-product-clip\ndescription: Edit a 15–30 second vertical product clip from raw footage with ffmpeg: pick scenes, cut, join, add text and music following the brief. Use when the user hands over a footage folder and says “edit a clip”, “cut the product video” or “make a 15-second version”. Do not use to write captions (use write-tiktok-captions) or to post videos (use schedule-tiktok-posts).\n---\n\n# Edit a product clip\n\nResult: one 1080×1920 MP4 in Result/, named by [NAMING RULE], plus the table of scenes used.\n\n## Needed\n- A footage folder; a brief: product, message, length; licensed music from the team.\n- A computer with ffmpeg, ffprobe, Python 3 + Pillow. Run ffmpeg -version first; if anything is missing, report it, don't install it yourself.\n\n## Steps\n| Step | What to do | Stop for approval? |\n|---|---|---|\n| 1 | Measure each file; make a contact sheet every 2 seconds and find scene changes (references/ffmpeg-recipes.md) | No |\n| 2 | Review the contact sheets: note usable scenes (sharp, steady) and scenes to drop (blurry, shaky, flubbed lines) | No |\n| 3 | Write plan.json following assets/plan.sample.json and the structure in references/clip-formats.md | **Yes**: send the scene table |\n| 4 | Cut each scene to 1080×1920, join, draw text with scripts/text_to_png.py, overlay the text, mix in the music | No |\n| 5 | Export a preview, and send the contact sheet of the edit itself with it | **Yes**: the user reviews |\n| 6 | Fix based on feedback, export the final into Result/, report length, music and scenes used | No |\n\n## Rules\n1. Original footage is read only. Keep temporary files in Execution/; Result/ holds only final versions.\n2. Never change the product's color: no LUTs, no color filters. Only cut, zoom and crop.\n3. Never zoom in beyond the scene's original size.\n4. On-screen text says only what's in the brief; don't add benefits, prices or promotions.\n5. Music comes only from [THE TEAM'S LICENSED MUSIC LIBRARY].\n6. When redoing, overwrite the exact old file; don't create “v2” or “final-final” copies.\n\n## Example\nIn: “Edit a 15-second clip of the linen shirt from yesterday's footage, stressing that it stays cool all day”\nOut: A 5-scene table: 0–2 s close-up of flowing fabric + “Cool all day?” · 2–6 s try-on · 6–11 s two close-ups · 11–15 s product + invitation. Once approved, I'll build the preview."
+        },
+        {
+          "path": "references/clip-formats.md",
+          "body": "# Clip structure\n\n## 15 seconds · introducing one product\n| Seconds | Part | Scene | On-screen text |\n|---|---|---|---|\n| 0–2 | Hook | The best close-up detail, with movement | Hook line ≤ 8 words |\n| 2–6 | Product | Full body, or holding the product | Product name |\n| 6–11 | Highlights | 2 close-ups, 2–3 seconds each | One point per scene |\n| 11–15 | Closing | Product clearly visible, held on screen | Call to action |\n\n## 30 seconds · before and after\n[THE TEAM'S STRUCTURE]\n\n## General (suggested numbers, adjust for your channel)\n- Each scene at least 1.2 seconds; cut on the music beat when possible.\n- Text inside the safe zone: about 250 px from the top edge and about 400 px from the bottom edge, leaving room for the channel name and the platform's caption.\n- About 22 characters per line of text; split longer text into two lines."
+        },
+        {
+          "path": "references/ffmpeg-recipes.md",
+          "body": "# ffmpeg commands that have been tested (ffmpeg 7 or later)\n\nReplace the highlighted text. Keep temporary files in Execution/ and final files in Result/.\n\n## Measure a file\nffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of compact [FILE].mp4\n\n## Contact sheet: one frame every 2 seconds, 10 frames per image\nffmpeg -i [FILE].mp4 -vf \"fps=1/2,scale=320:-1,tile=5x2\" Execution/grid-%02d.jpg\n\n## Find scene changes\nffmpeg -i [FILE].mp4 -vf \"select='gt(scene,0.3)',showinfo\" -f null - 2>&1 | grep -o \"pts_time:[0-9.]*\"\n\n## Cut one scene and convert it to vertical 1080×1920\nLandscape 16:9 footage, taking the center of the frame:\nffmpeg -ss [START SECOND] -to [END SECOND] -i [FILE].mp4 -vf \"crop=ih*9/16:ih,scale=1080:1920,setsar=1\" -r 30 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -ar 48000 Execution/c01.mp4\n- If the person or product sits off-center: change to crop=ih*9/16:ih:[X]:0, where X is the left edge of the crop (in pixels).\n- Footage already shot vertically: change -vf to \"scale=1080:1920,setsar=1\".\n- Every scene must have audio (or none of them) for the join step to work.\n\n## Join the scenes (same settings, so no re-encoding)\nprintf \"file 'c01.mp4'\\nfile 'c02.mp4'\\n\" > Execution/list.txt\nffmpeg -f concat -safe 0 -i Execution/list.txt -c copy Execution/joined.mp4\n\n## On-screen text: draw it as a transparent image, then overlay it from 0.5 s to 2.5 s\npython3 scripts/text_to_png.py \"[HOOK LINE]\" Execution/text1.png --font assets/fonts/[FONT].ttf\nffmpeg -i Execution/joined.mp4 -i Execution/text1.png -filter_complex \"[0:v][1:v]overlay=0:0:enable='between(t,0.5,2.5)'\" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a copy Execution/titled.mp4\n\n## Mix in quiet music under the original audio, fading out over the last 2 seconds\nffmpeg -i Execution/titled.mp4 -i [MUSIC].m4a -filter_complex \"[1:a]volume=0.3,afade=t=out:st=[DURATION MINUS 2]:d=2[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]\" -map 0:v -map \"[a]\" -c:v copy -c:a aac Result/[FILE NAME].mp4\n\nMusic only, dropping the original audio:\nffmpeg -i Execution/titled.mp4 -i [MUSIC].m4a -filter_complex \"[1:a]afade=t=out:st=[DURATION MINUS 2]:d=2[a]\" -map 0:v -map \"[a]\" -c:v copy -c:a aac -shortest Result/[FILE NAME].mp4\n\nNote: if your ffmpeg build has the subtitles or drawtext filter, you can draw the text directly; the image + overlay method above works on every build."
+        },
+        {
+          "path": "scripts/text_to_png.py",
+          "body": "\"\"\"Draw one line of text as a transparent 1080x1920 PNG to overlay on video with ffmpeg overlay.\nUsage: python3 text_to_png.py \"Text to show\" out.png --font assets/fonts/[FONT].ttf [--size 72] [--y 1500]\"\"\"\nimport argparse\nfrom PIL import Image, ImageDraw, ImageFont\n\np = argparse.ArgumentParser()\np.add_argument('text')\np.add_argument('out')\np.add_argument('--font', required=True)\np.add_argument('--size', type=int, default=72)  # font size, pixels\np.add_argument('--y', type=int, default=1500)   # top edge of the text line; keep it inside the safe zone\na = p.parse_args()\n\nimg = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))\ndraw = ImageDraw.Draw(img)\nfont = ImageFont.truetype(a.font, a.size)\nwidth = draw.textlength(a.text, font=font)\ndraw.text(((1080 - width) / 2, a.y), a.text, font=font, fill='white', stroke_width=max(2, a.size // 14), stroke_fill=(0, 0, 0, 160))\nimg.save(a.out)"
+        },
+        {
+          "path": "assets/plan.sample.json",
+          "body": "{\n  \"file_name\": \"[FILE NAME]\",\n  \"duration\": 15,\n  \"music\": \"[MUSIC PATH]\",\n  \"scenes\": [\n    { \"file\": \"[FILE].mp4\", \"from\": 12.4, \"to\": 14.4, \"part\": \"hook\", \"text\": \"Cool all day?\" },\n    { \"file\": \"[FILE].mp4\", \"from\": 31.0, \"to\": 35.0, \"part\": \"product\", \"text\": \"Zen linen shirt\" },\n    { \"file\": \"[FILE].mp4\", \"from\": 50.2, \"to\": 52.7, \"part\": \"highlight\", \"text\": \"Breathable\" },\n    { \"file\": \"[FILE].mp4\", \"from\": 61.0, \"to\": 63.5, \"part\": \"highlight\", \"text\": \"Low-wrinkle\" },\n    { \"file\": \"[FILE].mp4\", \"from\": 80.0, \"to\": 84.0, \"part\": \"closing\", \"text\": \"See the colors in the cart\" }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "id": "write-tiktok-captions",
+      "team": 1,
+      "title": "Write TikTok captions in batches",
+      "gates": 1,
+      "job": "Reads the video rows in the Sheet, looks up the right product in the team's table, writes the title, hook and caption with the right hashtags, sends the whole batch as a draft, and only then writes.",
+      "needs": "Google Sheets",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: write-tiktok-captions\ndescription: Write cover titles, hooks and TikTok captions for finished videos, by product and the campaign's hashtag rules, then write them into the content Sheet. Use when the user says “write captions”, “fill in captions for this week's videos” or “fix the hook”. Do not use for email, reports or long Facebook posts.\n---\n\n# Write TikTok captions\n\n## Needed\n- Content Sheet: [SHEET LINK], tab [TAB NAME]. Columns to read: video code, video type, product, brief notes. Columns to write: [TITLE COLUMN], [HOOK COLUMN], [CAPTION COLUMN].\n- Product table: assets/products.tsv. Writing rules: references/writing-rules.md.\n\n## Steps\n| Step | What to do | Stop for approval? |\n|---|---|---|\n| 1 | Read the Sheet's real column headers; filter the rows whose caption is still empty | No |\n| 2 | For each row, look up the exact name, color and highlights in products.tsv | No |\n| 3 | Write the cover title, hook and caption following writing-rules.md | No |\n| 4 | Send the whole batch as a draft table: video code · title · hook · caption | **Yes** |\n| 5 | Right before writing: read the video code and target cell again. Write cell by cell, reading back after each write | No |\n| 6 | Report the number of rows filled, rows left empty and why | No |\n\n## Rules\n1. Never invent benefits, ingredients, prices or promotions. If a product isn't in products.tsv, leave it empty and ask.\n2. Don't overwrite a cell that already has text unless told to.\n3. Don't add “trending” hashtags that haven't been checked; use exactly the hashtags in the rules.\n4. The Sheet may have been re-sorted: find rows by video code, not by the old row number.\n\n## Example\nIn: Row V-1203 · review · cream linen shirt · “shot outdoors in the sun, stress staying cool”\nOut: Title: Cool even at 35°C ☀️ · Hook: Try linen in the midday sun · Caption: The cream linen shirt is breathable and barely wrinkles… #ZenLinen #ZenAffiliate"
+        },
+        {
+          "path": "references/writing-rules.md",
+          "body": "# Writing rules\n\n- Cover title: ≤ 6 words, at most one emoji, readable when the image is small.\n- Hook: the line in the first 2 seconds, ≤ 10 words, from a different angle than the title (the title states the result, the hook sparks curiosity).\n- Caption: 60–120 words. Order: opener → product and 1–2 highlights → invitation → hashtags.\n- Hashtags: all of the campaign's required hashtags, plus at most [NUMBER] extra hashtags.\n- Voice: [BRAND VOICE]. Avoid: “the best”, “No. 1”, “100% guaranteed”.\n- Sponsored or gifted videos: [HOW TO LABEL COMMERCIAL CONTENT UNDER THE TEAM'S RULES]."
+        },
+        {
+          "path": "assets/products.tsv",
+          "body": "sku\tname\tcolors\thighlights\tforbidden_claims\n[CODE]\t[PRODUCT NAME]\t[COLOR]\t[HIGHLIGHTS, SEPARATED BY ;]\t[BANNED CLAIM]\nZL-01\tZen linen shirt\tcream; moss green; white\tbreathable; low-wrinkle\tsun protection; antibacterial"
+        }
+      ]
+    },
+    {
+      "id": "schedule-tiktok-posts",
+      "team": 1,
+      "title": "Post and schedule TikTok videos from the Sheet",
+      "gates": 1,
+      "manual": true,
+      "job": "A job with consequences, so it runs only when you call it by name. Takes the video, cover and caption from an approved row, stops at the preview screen, clicks once, and writes the post link back to the Sheet.",
+      "needs": "A browser you're already signed in to · Google Sheets · Google Drive",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: schedule-tiktok-posts\ndescription: Post now or schedule a video to the TikTok channel [CHANNEL NAME] from an approved row in the content Sheet, then write the posting date and post link back to the Sheet. Use when the user calls the skill by name with a video code.\ndisable-model-invocation: true\n---\n\n# Post and schedule TikTok\n\nThis skill runs only when the user calls it by name, because a published post can't be taken back.\n\n## Choose a mode\n- Post now → part A.\n- Schedule → part A, choose the time at step 4.\n- Post already live, need its link → part B.\n\n## A · Post or schedule\n| Step | What to do | Stop for approval? |\n|---|---|---|\n| 1 | Find the row by video code; check that its status is [APPROVED STATUS] and the post link cell is still empty | No |\n| 2 | Download the video and cover from Drive to a temporary folder; open them to check the frame is 9:16 | No |\n| 3 | Open TikTok's upload page in the browser the user is already signed in to; fill in the caption from the Sheet | No |\n| 4 | Take a screenshot of the preview: video, cover, caption, posting time, who can view, commercial content label | **Yes** |\n| 5 | Click Post or Schedule **once** | No |\n| 6 | Post now: write the date and post link to the Sheet, read back. Schedule: save a screenshot of the schedule as a receipt, leave the link cell empty | No |\n\n## B · Get the link after it goes live\n1. Open the post management page and find the post by caption and posting time.\n2. Write the post link to the Sheet, read back.\n\n## Rules\n1. Don't sign in for anyone; never store passwords or cookies in the skill folder.\n2. If the post link cell already has the right link, don't post again.\n3. An error midway, and unclear whether the post went live: open the management page and check first; don't click again right away.\n4. Declare commercial content to match the real relationship with the brand and the platform's current rules.\n5. If writing to the Sheet fails, report it and log it; don't repost the video just because the Sheet write failed."
+        },
+        {
+          "path": "agents/openai.yaml",
+          "body": "interface:\n  display_name: \"Post and schedule TikTok\"\n  short_description: \"Post or schedule videos from approved rows in the Sheet\"\npolicy:\n  allow_implicit_invocation: false"
+        }
+      ]
+    },
+    {
+      "id": "create-drive-folders",
+      "team": 2,
+      "title": "Create Drive folders from the planning Sheet",
+      "gates": 1,
+      "job": "One folder per planning row in the right month / campaign / content code structure, with the link written back to the Sheet. If the schedule changes, rename instead of making copies, and never delete.",
+      "needs": "Google Drive · Google Sheets",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: create-drive-folders\ndescription: Create Google Drive folders for each row in the planning Sheet (month / campaign code / content code) and write the folder link into the result column. Use when rows are added to the plan, the schedule changes, a code changes, or when the user says “create folders for this month's plan”. Never deletes, never moves files inside.\n---\n\n# Create Drive folders from the Sheet\n\n## Needed\n- Planning Sheet: [SHEET LINK], tab [TAB NAME]. Code column: [CODE COLUMN]. Date column: [DATE COLUMN]. Link column: [LINK COLUMN].\n- Root folder: [ROOT FOLDER LINK]. Structure: references/folder-structure.md.\n\n## Steps\n| Step | What to do | Stop for approval? |\n|---|---|---|\n| 1 | Read the real column headers; take the rows that have a code where the link cell is still empty or points to the wrong place | No |\n| 2 | For each row: look for an existing folder before creating one | No |\n| 3 | Build a table: create new · already exists, only write the link · needs renaming or moving | **Yes**, when there is a rename or move |\n| 4 | Create the missing folders, write the links to the Sheet, read back | No |\n| 5 | Report the number of folders created, links written and rows still stuck | No |\n\n## Rules\n1. Never delete a folder or file. A folder that's no longer in the Sheet: just report it.\n2. Schedule or code changes: rename or move the old folder (keeping its ID and sharing permissions), don't create a copy.\n3. Track folders by Drive ID, not by name or row number.\n4. Don't edit formula columns or other people's columns in the Sheet."
+        },
+        {
+          "path": "references/folder-structure.md",
+          "body": "# Folder structure\n\n[ROOT FOLDER]/\n└── [YYYY.MM]/              ← month taken from the date column\n    └── [CAMPAIGN CODE]/\n        └── [CONTENT CODE]/  ← one folder per row\n            ├── RAW/\n            └── RESULT/\n\nNames must match the codes in the Sheet exactly, with no extra spaces at the start or end.\nExample: 2026.12 / ZENLINEN-DEC / ZL-V03 /"
+        }
+      ]
+    },
+    {
+      "id": "weekly-report",
+      "team": 3,
+      "title": "Weekly report",
+      "gates": 1,
+      "needs": "No extra tools needed",
+      "job": "An intro skill: gathers the week's work into a short report following the company template.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: weekly-report\ndescription: Write the weekly report using the template of [COMPANY NAME]. Use when a weekly report or weekly wrap-up is needed, or when the user says “write the report for my boss”. Do not use for monthly reports or project reports.\n---\n\n# Weekly report\n\n## Ask first\n- Which week (from … to …)?\n- Work done, key numbers, open items.\n\n## Steps\n1. Group the work into 3 sections: Done · In progress · Blockers.\n2. One line per item: result + number (if there is one).\n3. Write 3 priorities for next week.\n4. Open with a 2-sentence summary for busy readers.\n\n## Rules\n- Never invent numbers; if something is missing, write “to be added”.\n- Tone: [TONE OF VOICE, E.G. BRIEF, POLITE].\n- Stop and let me review before sending.\n\n## Example\nIn: Finished 3 TikTok videos (2 over 10,000 views), working on the January brief, waiting for budget approval.\nOut: Summary: this week 3 videos were completed and 2 passed 10,000 views; still waiting for budget approval…"
+        }
+      ]
+    },
+    {
+      "id": "meeting-minutes",
+      "team": 3,
+      "title": "Meeting minutes",
+      "gates": 1,
+      "needs": "No extra tools needed",
+      "job": "An intro skill: turns messy notes into decisions and an action table.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: meeting-minutes\ndescription: Write meeting minutes from notes or a transcript. Use when the user sends meeting notes, or says “summarize the meeting”, “write the minutes” or “lock in the follow-ups”.\n---\n\n# Meeting minutes\n\n## Steps\n1. Write down the meeting name, date and attendees (if they're in the notes).\n2. Summarize the main points, 5 at most.\n3. List the decisions that were made.\n4. Action table: Task · Owner · Deadline.\n5. Note the open questions.\n\n## Rules\n- Write only what's in the notes; don't guess owners or deadlines. If something is missing, write “unclear”.\n- Keep proper names and numbers exactly as given.\n- Don't send to attendees until I've approved.\n\n## Example\nIn: Team meeting 9am: shoot locked for Jan 12, Lan owns the script by Jan 8, Minh to ask about studio pricing.\nOut: Decision: shoot on Jan 12. Action items: Script · Lan · Jan 8 | Ask about studio pricing · Minh · unclear."
+        }
+      ]
+    }
+  ],
+  "run": {
+    "ask": "Collect creator videos posted with #ZenLinen from Dec 1 to today into the Affiliate Dec sheet",
+    "steps": [
+      {
+        "t": "Read the Sheet",
+        "d": "CREATORS tab: 48 people who received products. VIDEO tab: 9 videos recorded last time.",
+        "tool": "Google Sheets",
+        "file": "references/sheet-columns.md"
+      },
+      {
+        "t": "Search by hashtag",
+        "d": "Open the #ZenLinen and #ZenAffiliate pages and scroll until reaching videos posted before Dec 1: 63 videos.",
+        "tool": "Browser",
+        "file": "references/hashtag-rules.md"
+      },
+      {
+        "t": "Filter by the creator list",
+        "d": "41 videos from 31 creators on the list. 22 videos from people outside the list are noted separately and don't go into the Sheet."
+      },
+      {
+        "t": "Normalize URLs, drop duplicates",
+        "d": "Run normalize_url.py on 41 links: 9 videos are already in the VIDEO tab, leaving 32 new videos.",
+        "tool": "Script runner",
+        "file": "scripts/normalize_url.py"
+      },
+      {
+        "t": "Check hashtags",
+        "d": "Read the captions of 32 videos: 27 have all hashtags, 5 are missing #ZenAffiliate.",
+        "tool": "Browser",
+        "file": "references/hashtag-rules.md"
+      },
+      {
+        "t": "Look for missing creators",
+        "d": "17 creators have no video on the hashtag pages. Open each person's profile: 3 have posted but forgot the hashtag. The other 14 creators haven't posted.",
+        "tool": "Browser"
+      },
+      {
+        "t": "Stop for approval",
+        "d": "Preview table sent: 35 new rows, 8 videos missing hashtags, 14 creators who haven't posted. The AI has written nothing to the Sheet yet.",
+        "gate": true
+      },
+      {
+        "t": "Write to the Sheet, read back",
+        "d": "Add 35 rows to the end of the VIDEO tab, columns A–G. Read back exactly the cells just written: 35/35 match.",
+        "tool": "Google Sheets",
+        "file": "references/sheet-columns.md"
+      },
+      {
+        "t": "Report",
+        "d": "Send the report using the template, with the list of 14 creators who haven't posted so you can run the remind-creators-to-post skill next.",
+        "file": "assets/report-template.md"
+      }
+    ],
+    "stats": [
+      {
+        "label": "Received products",
+        "at": [
+          [
+            0,
+            "48"
+          ]
+        ]
+      },
+      {
+        "label": "With hashtag",
+        "at": [
+          [
+            1,
+            "63"
+          ]
+        ]
+      },
+      {
+        "label": "From creators",
+        "at": [
+          [
+            2,
+            "41"
+          ]
+        ]
+      },
+      {
+        "label": "New rows",
+        "at": [
+          [
+            3,
+            "32"
+          ],
+          [
+            5,
+            "35"
+          ]
+        ]
+      },
+      {
+        "label": "Missing hashtag",
+        "at": [
+          [
+            4,
+            "5"
+          ],
+          [
+            5,
+            "8"
+          ]
+        ]
+      },
+      {
+        "label": "Not posted",
+        "at": [
+          [
+            5,
+            "14"
+          ]
+        ]
+      }
+    ],
+    "rowsStat": 3,
+    "tagStep": 4,
+    "old": [
+      {
+        "h": "@koc.thanhvy",
+        "id": "7438810027716340001",
+        "d": "Dec 1",
+        "tag": "OK",
+        "v": "25.1K",
+        "ok": true
+      },
+      {
+        "h": "@koc.daily.ha",
+        "id": "7439120455081733122",
+        "d": "Dec 2",
+        "tag": "OK",
+        "v": "8902",
+        "ok": true
+      }
+    ],
+    "rows": [
+      {
+        "h": "@koc.lananh",
+        "id": "7441203958216473600",
+        "d": "Dec 5",
+        "tag": "OK",
+        "v": "12.4K",
+        "at": 3,
+        "ok": true
+      },
+      {
+        "h": "@koc.minhthu",
+        "id": "7441377102446939410",
+        "d": "Dec 5",
+        "tag": "Missing #ZenAffiliate",
+        "v": "3120",
+        "at": 3,
+        "ok": false
+      },
+      {
+        "h": "@koc.hoaian",
+        "id": "7442011838705610001",
+        "d": "Dec 6",
+        "tag": "OK",
+        "v": "48.9K",
+        "at": 3,
+        "ok": true
+      },
+      {
+        "h": "@koc.tuanunbox",
+        "id": "7442290356102938886",
+        "d": "Dec 6",
+        "tag": "Missing #ZenLinen #ZenAffiliate",
+        "v": "1870",
+        "at": 5,
+        "ok": false
+      },
+      {
+        "h": "@koc.bengoc",
+        "id": "7442561049935218950",
+        "d": "Dec 7",
+        "tag": "OK",
+        "v": "640",
+        "at": 3,
+        "ok": true
+      }
+    ]
+  }
+}

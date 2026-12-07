@@ -1,0 +1,360 @@
+{
+  "teams": [
+    "Affiliate & KOC",
+    "Video & nội dung",
+    "Vận hành",
+    "Văn phòng"
+  ],
+  "packs": [
+    {
+      "id": "thu-thap-video-koc",
+      "team": 0,
+      "title": "Thu thập video KOC theo hashtag",
+      "gates": 1,
+      "job": "Gửi sản phẩm cho nhiều KOC, quy định hashtag riêng: agent tìm theo hashtag, lọc đúng KOC, ghi URL chuẩn vào Google Sheet, chỉ ra ai chưa đăng.",
+      "needs": "Trình duyệt của agent · Google Sheets · Python",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: thu-thap-video-koc\ndescription: Tìm video TikTok theo hashtag chiến dịch, giữ video của KOC trong danh sách đã nhận hàng, ghi URL chuẩn vào Google Sheet theo dõi. Dùng khi cần gom, cập nhật hoặc đối soát video KOC, affiliate theo hashtag, hoặc khi người dùng nói “gom video KOC”, “cập nhật sheet video”. Không dùng để đăng video hay nhắn tin cho KOC (dùng nhac-koc-chua-dang).\n---\n\n# Thu thập video KOC theo hashtag\n\nKết quả: hàng mới trong tab VIDEO của Sheet theo dõi, mỗi video một hàng, URL chuẩn, không trùng; kèm danh sách KOC chưa đăng.\n\n## Cần có trước khi chạy\n- Link Sheet theo dõi: [LINK SHEET]. Người dùng chưa đưa thì hỏi.\n- Tên chiến dịch và khoảng ngày đăng cần gom. Hashtag tra trong references/quy-dinh-hashtag.md.\n\n## Công cụ\n| Cần | Dùng |\n|---|---|\n| Mở TikTok, tìm và đọc video | Trình duyệt của agent |\n| Đọc, ghi Sheet | Kết nối Google Sheets |\n| Chuẩn hoá URL, rút video ID | scripts/chuan_hoa_url.py |\n\n## Các bước\n| Bước | Làm gì | Dừng chờ duyệt? |\n|---|---|---|\n| 1 | Đọc tab KOC (handle đã nhận hàng) và tab VIDEO (video ID đã ghi) | Không |\n| 2 | Với mỗi hashtag bắt buộc: mở https://www.tiktok.com/tag/[HASHTAG], cuộn tới khi gặp video cũ hơn ngày bắt đầu | Không |\n| 3 | Giữ video có handle trong tab KOC; video ngoài danh sách ghi riêng, không vào Sheet | Không |\n| 4 | Chạy scripts/chuan_hoa_url.py cho mọi link; bỏ video có ID đã nằm trong tab VIDEO | Không |\n| 5 | Mở từng video mới: đọc caption, ngày đăng, lượt xem; so hashtag với quy định | Không |\n| 6 | KOC chưa thấy video nào: mở trang cá nhân của họ, xem video trong khoảng ngày (có người đăng mà quên hashtag) | Không |\n| 7 | Gửi bảng xem trước: số video mới, số trùng, số thiếu hashtag, KOC chưa đăng | **Có** |\n| 8 | Thêm hàng mới vào cuối tab VIDEO theo references/cot-sheet.md; đọc lại đúng các ô vừa ghi | Không |\n| 9 | Báo cáo theo assets/mau-bao-cao.md | Không |\n\n## Quy tắc\n1. Chỉ đọc trang công khai. Không đăng nhập hộ; không like, follow, bình luận hay nhắn tin.\n2. Đi chậm, mở từng trang. Gặp captcha, trang chặn hoặc bắt đăng nhập thì dừng và báo; không tìm cách vượt.\n3. Khoá chống trùng là video ID, không phải số hàng. Không ghi đè, không xoá hàng cũ; không sửa cột công thức.\n4. Không đoán handle, ngày đăng hay lượt xem. Đọc không ra thì ghi “chưa đọc được”.\n5. Lượt xem luôn ghi kèm giờ đọc, vì con số đổi liên tục.\n6. Trang hashtag có thể không hiện đủ mọi video; bước 6 để bù chỗ thiếu. Còn KOC chưa kiểm được thì báo rõ.\n\n## Ví dụ\nVào: “Gom video KOC đăng có #ZenLinen từ 01/12 tới hôm nay vào sheet Affiliate T12”\nRa: “63 video gắn hashtag · 41 của KOC trong danh sách · 9 đã có · 3 video thêm từ trang cá nhân → 35 hàng mới, 8 thiếu hashtag, 14 KOC chưa đăng. Duyệt để ghi vào Sheet?”"
+        },
+        {
+          "path": "references/quy-dinh-hashtag.md",
+          "body": "# Quy định hashtag theo chiến dịch\n\nCập nhật bảng này mỗi khi team ra chiến dịch mới. Skill đọc đúng dòng của chiến dịch được nhắc.\n\n| Chiến dịch | Hashtag bắt buộc | Hashtag khuyến khích | Từ ngày | Đến ngày |\n|---|---|---|---|---|\n| [TÊN CHIẾN DỊCH] | #[HASHTAG 1] #[HASHTAG 2] | #[HASHTAG PHỤ] | [DD/MM/YYYY] | [DD/MM/YYYY] |\n| ZenLinen T12 (ví dụ) | #ZenLinen #ZenAffiliate | #aolinen | 01/12/2026 | 31/12/2026 |\n\n## Cách chấm\n- Không phân biệt hoa thường: #zenlinen = #ZenLinen.\n- Sai chính tả (#ZenLinnen) hoặc dính chữ (#ZenLinenSale) tính là thiếu.\n- Hashtag phải nằm trong caption; nằm trong bình luận không tính.\n- Đủ mọi hashtag bắt buộc → “Đạt”. Thiếu → “Thiếu #…”, liệt kê đủ."
+        },
+        {
+          "path": "references/cot-sheet.md",
+          "body": "# Cột của Sheet theo dõi\n\n## Tab KOC — chỉ đọc\n| Cột | Nội dung |\n|---|---|\n| A | Handle TikTok, dạng @ten |\n| B | Ngày nhận hàng |\n| C | Sản phẩm đã gửi |\n\n## Tab VIDEO — chỉ thêm hàng mới vào cuối, ghi cột A–G\n| Cột | Ghi gì | Ví dụ |\n|---|---|---|\n| A Ngày gom | Ngày chạy skill | 07/12/2026 |\n| B KOC | Handle | @koc.lananh |\n| C URL | URL chuẩn từ chuan_hoa_url.py | https://www.tiktok.com/@koc.lananh/video/7441203958216473600 |\n| D Video ID | Dãy số cuối URL, ghi dạng văn bản để Sheet không làm tròn số dài | 7441203958216473600 |\n| E Ngày đăng | Đọc trên video | 05/12/2026 |\n| F Hashtag | Đạt, hoặc Thiếu #… | Thiếu #ZenAffiliate |\n| G Lượt xem | Số + giờ đọc | 12.4K (07/12 09:30) |\n\nCột H trở đi là công thức của team: không ghi, không sửa."
+        },
+        {
+          "path": "scripts/chuan_hoa_url.py",
+          "body": "\"\"\"Chuẩn hoá link video TikTok: rút video ID, trả URL dạng https://www.tiktok.com/@handle/video/ID.\nDùng: python3 chuan_hoa_url.py <link> [<link> ...]\nIn ra mỗi dòng: URL<TAB>ID, hoặc KHONG_DOC_DUOC<TAB>LINK để người kiểm tay.\"\"\"\nimport re\nimport sys\nfrom urllib.request import Request, urlopen\n\nMAU = re.compile(r'tiktok\\.com/@([\\w.]+)/video/(\\d+)')\n\n\ndef chuan_hoa(link):\n    link = link.strip()\n    if re.search(r'//(vt|vm)\\.tiktok\\.com/', link):  # link rút gọn: lần theo chuyển hướng để lấy link đầy đủ\n        link = urlopen(Request(link, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15).url\n    m = MAU.search(link)\n    return (f'https://www.tiktok.com/@{m[1]}/video/{m[2]}', m[2]) if m else None\n\n\nif __name__ == '__main__':\n    for a in sys.argv[1:]:\n        r = chuan_hoa(a)\n        print('\\t'.join(r) if r else f'KHONG_DOC_DUOC\\t{a}')"
+        },
+        {
+          "path": "assets/mau-bao-cao.md",
+          "body": "# Báo cáo thu thập video · [TÊN CHIẾN DỊCH] · [NGÀY]\n\n- Khoảng ngày: [TỪ NGÀY] – [ĐẾN NGÀY]\n- Video gắn hashtag tìm thấy: [SỐ] · của KOC trong danh sách: [SỐ]\n- Đã có trong Sheet: [SỐ] · Hàng mới đã ghi: [SỐ] (đọc lại khớp [SỐ]/[SỐ])\n- Thiếu hashtag: [SỐ] video — [DANH SÁCH HANDLE]\n- KOC chưa đăng: [SỐ] — [DANH SÁCH HANDLE]\n- Chưa kiểm được: [LÝ DO, VD: TRANG BẮT ĐĂNG NHẬP]\n- Link Sheet: [LINK SHEET]"
+        }
+      ]
+    },
+    {
+      "id": "nhac-koc-chua-dang",
+      "team": 0,
+      "title": "Soạn tin nhắc KOC chưa đăng",
+      "gates": 1,
+      "job": "Chạy tiếp sau cuộn thu thập: lọc ai nhận hàng lâu mà chưa đăng hoặc thiếu hashtag, soạn sẵn tin nhắc từng người để bạn gửi.",
+      "needs": "Google Sheets",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: nhac-koc-chua-dang\ndescription: Soạn tin nhắc KOC đã nhận hàng nhưng chưa đăng video, hoặc đăng thiếu hashtag, theo Sheet theo dõi. Dùng sau khi chạy thu-thap-video-koc, hoặc khi người dùng nói “nhắc KOC chưa đăng”, “soạn tin nhắc KOC”. Chỉ soạn nháp, không tự gửi.\n---\n\n# Nhắc KOC chưa đăng\n\n## Các bước\n1. Đọc tab KOC và tab VIDEO: ai đã nhận hàng quá [SỐ NGÀY] ngày mà chưa có video; ai có video “Thiếu #…”.\n2. Chia hai nhóm: Chưa đăng · Thiếu hashtag.\n3. Soạn tin cho từng người theo assets/mau-tin-nhac.md: đúng tên, đúng sản phẩm đã gửi, đúng hashtag còn thiếu.\n4. Xuất bảng: Handle · Nhóm · Tin nhắn · Kênh liên hệ (lấy từ tab KOC).\n5. Dừng. Người dùng tự gửi.\n\n## Quy tắc\n- Không tự gửi tin, không mở hộp thư hay ứng dụng chat.\n- Giọng lịch sự, không trách; không hứa thêm quà, tiền hay ưu đãi ngoài brief.\n- KOC đã báo lùi lịch (ghi chú trong tab KOC) thì bỏ qua.\n\n## Ví dụ\nVào: “Nhắc giúp các bạn KOC chưa đăng video ZenLinen”\nRa: Bảng 14 tin nháp. VD: “Chào Lan Anh, bên mình gửi áo linen hôm 28/11, không biết bạn đã kịp mặc thử chưa?…”"
+        },
+        {
+          "path": "assets/mau-tin-nhac.md",
+          "body": "# Mẫu tin nhắc\n\n## Chưa đăng\nChào [TÊN KOC], bên [TÊN THƯƠNG HIỆU] gửi [SẢN PHẨM] hôm [NGÀY GỬI], không biết bạn đã kịp trải nghiệm chưa? Nếu đã lên lịch đăng, bạn báo giúp mình ngày dự kiến nha. Khi đăng nhớ gắn [HASHTAG BẮT BUỘC]. Cảm ơn bạn!\n\n## Thiếu hashtag\nChào [TÊN KOC], cảm ơn bạn đã đăng video [SẢN PHẨM]! Video hiện chưa có [HASHTAG CÒN THIẾU] nên chiến dịch chưa ghi nhận được. Bạn xem giúp mình nha. Cảm ơn bạn!"
+        }
+      ]
+    },
+    {
+      "id": "dung-clip-san-pham",
+      "team": 1,
+      "title": "Dựng clip sản phẩm từ footage",
+      "gates": 2,
+      "job": "Đưa thư mục footage và brief: agent quét cảnh, lên bảng cảnh cho bạn duyệt, cắt ghép khung dọc, chèn chữ và nhạc bằng ffmpeg.",
+      "needs": "Claude Code hoặc Codex trên máy · ffmpeg · Python + Pillow",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: dung-clip-san-pham\ndescription: Dựng clip dọc 15–30 giây giới thiệu sản phẩm từ footage thô bằng ffmpeg: chọn cảnh, cắt, ghép, chèn chữ và nhạc theo brief. Dùng khi người dùng đưa thư mục footage và nói “dựng clip”, “cắt video sản phẩm”, “làm bản 15 giây”. Không dùng để viết caption (dùng viet-caption-tiktok) hay đăng video (dùng dang-lich-tiktok).\n---\n\n# Dựng clip sản phẩm\n\nKết quả: một file MP4 1080×1920 trong Result/, tên theo [QUY TẮC ĐẶT TÊN], kèm bảng cảnh đã dùng.\n\n## Cần có\n- Thư mục footage; brief: sản phẩm, thông điệp, thời lượng; nhạc có bản quyền của team.\n- Máy có ffmpeg, ffprobe, Python 3 + Pillow. Chạy ffmpeg -version trước; thiếu thì báo, không tự cài.\n\n## Các bước\n| Bước | Làm gì | Dừng chờ duyệt? |\n|---|---|---|\n| 1 | Đo từng file; làm ảnh lưới mỗi 2 giây, tìm điểm chuyển cảnh (references/lenh-ffmpeg.md) | Không |\n| 2 | Xem ảnh lưới: ghi cảnh dùng được (rõ nét, đứng máy) và cảnh bỏ (mờ, rung, nói hỏng) | Không |\n| 3 | Viết plan.json theo assets/plan.mau.json và cấu trúc trong references/dinh-dang.md | **Có**: gửi bảng cảnh |\n| 4 | Cắt từng cảnh sang 1080×1920, ghép, vẽ chữ bằng scripts/chu_len_hinh.py, chồng chữ, trộn nhạc | Không |\n| 5 | Xuất bản xem trước, gửi kèm ảnh lưới của chính bản dựng | **Có**: người dùng xem |\n| 6 | Sửa theo góp ý, xuất bản cuối vào Result/, báo thời lượng, nhạc, cảnh đã dùng | Không |\n\n## Quy tắc\n1. Footage gốc chỉ đọc. File tạm để trong Execution/; Result/ chỉ chứa bản cuối.\n2. Không chỉnh màu sản phẩm: không LUT, không filter màu. Chỉ cắt, phóng, cắt khung.\n3. Không phóng to quá kích thước gốc của cảnh.\n4. Chữ trên hình chỉ nói điều có trong brief; không thêm công dụng, giá, khuyến mãi.\n5. Nhạc chỉ lấy từ [THƯ VIỆN NHẠC CÓ BẢN QUYỀN CỦA TEAM].\n6. Làm lại thì ghi đè đúng file cũ; không tạo bản “v2”, “final-final”.\n\n## Ví dụ\nVào: “Dựng clip 15 giây áo linen từ footage hôm qua, nhấn ý mặc cả ngày vẫn mát”\nRa: Bảng 5 cảnh: 0–2 s cận vải bay + “Mặc cả ngày vẫn mát?” · 2–6 s mặc thử · 6–11 s hai cảnh cận · 11–15 s sản phẩm + lời mời. Duyệt thì em dựng bản xem trước."
+        },
+        {
+          "path": "references/dinh-dang.md",
+          "body": "# Cấu trúc clip\n\n## 15 giây · giới thiệu một sản phẩm\n| Giây | Phần | Cảnh | Chữ trên hình |\n|---|---|---|---|\n| 0–2 | Hook | Cận chi tiết đẹp nhất, có chuyển động | Câu hook ≤ 8 chữ |\n| 2–6 | Sản phẩm | Toàn thân hoặc cầm sản phẩm | Tên sản phẩm |\n| 6–11 | Điểm nổi bật | 2 cảnh cận, mỗi cảnh 2–3 giây | Mỗi cảnh một ý |\n| 11–15 | Kết | Sản phẩm rõ, giữ hình | Lời mời hành động |\n\n## 30 giây · trước và sau\n[CẤU TRÚC CỦA TEAM]\n\n## Chung (con số gợi ý, chỉnh theo kênh của bạn)\n- Mỗi cảnh tối thiểu 1,2 giây; cắt theo nhịp nhạc khi được.\n- Chữ trong vùng an toàn: cách mép trên khoảng 250 px, mép dưới khoảng 400 px, chừa chỗ cho tên kênh và caption của nền tảng.\n- Mỗi dòng chữ khoảng 22 ký tự; dài hơn thì tách hai dòng."
+        },
+        {
+          "path": "references/lenh-ffmpeg.md",
+          "body": "# Lệnh ffmpeg đã chạy thử (ffmpeg 7 trở lên)\n\nThay chữ tô màu. File tạm để trong Execution/, bản cuối để trong Result/.\n\n## Đo file\nffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of compact [FILE].mp4\n\n## Ảnh lưới: mỗi 2 giây một khung, 10 khung một ảnh\nffmpeg -i [FILE].mp4 -vf \"fps=1/2,scale=320:-1,tile=5x2\" Execution/luoi-%02d.jpg\n\n## Tìm điểm chuyển cảnh\nffmpeg -i [FILE].mp4 -vf \"select='gt(scene,0.3)',showinfo\" -f null - 2>&1 | grep -o \"pts_time:[0-9.]*\"\n\n## Cắt một cảnh, đưa về khung dọc 1080×1920\nFootage ngang 16:9, lấy giữa khung:\nffmpeg -ss [GIÂY BẮT ĐẦU] -to [GIÂY KẾT THÚC] -i [FILE].mp4 -vf \"crop=ih*9/16:ih,scale=1080:1920,setsar=1\" -r 30 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -ar 48000 Execution/c01.mp4\n- Người, sản phẩm lệch khung: đổi thành crop=ih*9/16:ih:[X]:0, với X là mép trái khung cắt (pixel).\n- Footage đã quay dọc: đổi -vf thành \"scale=1080:1920,setsar=1\".\n- Mọi cảnh phải cùng có tiếng (hoặc cùng không có) thì bước ghép mới chạy.\n\n## Ghép các cảnh (cùng thông số nên không mã hoá lại)\nprintf \"file 'c01.mp4'\\nfile 'c02.mp4'\\n\" > Execution/ds.txt\nffmpeg -f concat -safe 0 -i Execution/ds.txt -c copy Execution/noi.mp4\n\n## Chữ trên hình: vẽ thành ảnh trong suốt rồi chồng lên từ giây 0,5 tới 2,5\npython3 scripts/chu_len_hinh.py \"[CÂU HOOK]\" Execution/chu1.png --font assets/fonts/[FONT].ttf\nffmpeg -i Execution/noi.mp4 -i Execution/chu1.png -filter_complex \"[0:v][1:v]overlay=0:0:enable='between(t,0.5,2.5)'\" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a copy Execution/chu.mp4\n\n## Trộn nhạc nhỏ dưới tiếng gốc, tắt dần 2 giây cuối\nffmpeg -i Execution/chu.mp4 -i [NHẠC].m4a -filter_complex \"[1:a]volume=0.3,afade=t=out:st=[THỜI LƯỢNG TRỪ 2]:d=2[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]\" -map 0:v -map \"[a]\" -c:v copy -c:a aac Result/[TÊN FILE].mp4\n\nChỉ dùng nhạc, bỏ tiếng gốc:\nffmpeg -i Execution/chu.mp4 -i [NHẠC].m4a -filter_complex \"[1:a]afade=t=out:st=[THỜI LƯỢNG TRỪ 2]:d=2[a]\" -map 0:v -map \"[a]\" -c:v copy -c:a aac -shortest Result/[TÊN FILE].mp4\n\nGhi chú: bản ffmpeg có bộ lọc subtitles hoặc drawtext thì vẽ chữ thẳng được; cách ảnh + overlay ở trên chạy trên mọi bản."
+        },
+        {
+          "path": "scripts/chu_len_hinh.py",
+          "body": "\"\"\"Vẽ một dòng chữ thành PNG trong suốt 1080x1920 để chồng lên video bằng ffmpeg overlay.\nDùng: python3 chu_len_hinh.py \"Chữ cần hiện\" ra.png --font assets/fonts/[FONT].ttf [--co 72] [--y 1500]\"\"\"\nimport argparse\nfrom PIL import Image, ImageDraw, ImageFont\n\np = argparse.ArgumentParser()\np.add_argument('chu')\np.add_argument('ra')\np.add_argument('--font', required=True)\np.add_argument('--co', type=int, default=72)    # cỡ chữ, pixel\np.add_argument('--y', type=int, default=1500)   # mép trên dòng chữ; giữ trong vùng an toàn\na = p.parse_args()\n\nimg = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))\nve = ImageDraw.Draw(img)\nfont = ImageFont.truetype(a.font, a.co)\nrong = ve.textlength(a.chu, font=font)\nve.text(((1080 - rong) / 2, a.y), a.chu, font=font, fill='white', stroke_width=max(2, a.co // 14), stroke_fill=(0, 0, 0, 160))\nimg.save(a.ra)"
+        },
+        {
+          "path": "assets/plan.mau.json",
+          "body": "{\n  \"ten_file\": \"[TÊN FILE]\",\n  \"thoi_luong\": 15,\n  \"nhac\": \"[ĐƯỜNG DẪN NHẠC]\",\n  \"canh\": [\n    { \"file\": \"[FILE].mp4\", \"tu\": 12.4, \"den\": 14.4, \"phan\": \"hook\", \"chu\": \"Mặc cả ngày vẫn mát?\" },\n    { \"file\": \"[FILE].mp4\", \"tu\": 31.0, \"den\": 35.0, \"phan\": \"sản phẩm\", \"chu\": \"Áo linen Zen\" },\n    { \"file\": \"[FILE].mp4\", \"tu\": 50.2, \"den\": 52.7, \"phan\": \"nổi bật\", \"chu\": \"Thoáng\" },\n    { \"file\": \"[FILE].mp4\", \"tu\": 61.0, \"den\": 63.5, \"phan\": \"nổi bật\", \"chu\": \"Ít nhăn\" },\n    { \"file\": \"[FILE].mp4\", \"tu\": 80.0, \"den\": 84.0, \"phan\": \"kết\", \"chu\": \"Xem màu ở giỏ hàng\" }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "id": "viet-caption-tiktok",
+      "team": 1,
+      "title": "Viết caption TikTok theo lô",
+      "gates": 1,
+      "job": "Đọc các hàng video trong Sheet, tra đúng sản phẩm trong bảng của team, viết tiêu đề, hook, caption đúng hashtag, gửi bản nháp cả lô rồi mới ghi.",
+      "needs": "Google Sheets",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: viet-caption-tiktok\ndescription: Viết tiêu đề ảnh bìa, hook và caption TikTok cho các video đã dựng, theo sản phẩm và quy định hashtag của chiến dịch, rồi ghi vào Sheet nội dung. Dùng khi người dùng nói “viết caption”, “điền caption cho các video tuần này”, “sửa hook”. Không dùng cho email, báo cáo hay bài Facebook dài.\n---\n\n# Viết caption TikTok\n\n## Cần có\n- Sheet nội dung: [LINK SHEET], tab [TÊN TAB]. Cột đọc: mã video, loại video, sản phẩm, ghi chú brief. Cột ghi: [CỘT TIÊU ĐỀ], [CỘT HOOK], [CỘT CAPTION].\n- Bảng sản phẩm: assets/san-pham.tsv. Quy tắc viết: references/quy-tac-viet.md.\n\n## Các bước\n| Bước | Làm gì | Dừng chờ duyệt? |\n|---|---|---|\n| 1 | Đọc tiêu đề cột thật của Sheet; lọc các hàng còn trống caption | Không |\n| 2 | Với mỗi hàng, tra đúng tên, màu, điểm nổi bật trong san-pham.tsv | Không |\n| 3 | Viết tiêu đề ảnh bìa, hook, caption theo quy-tac-viet.md | Không |\n| 4 | Gửi bản nháp cả lô dạng bảng: mã video · tiêu đề · hook · caption | **Có** |\n| 5 | Ngay trước khi ghi: đọc lại mã video và ô đích. Ghi từng ô, đọc lại sau khi ghi | Không |\n| 6 | Báo số hàng đã điền, hàng để trống và lý do | Không |\n\n## Quy tắc\n1. Không bịa công dụng, thành phần, giá, khuyến mãi. Sản phẩm không có trong san-pham.tsv thì để trống và hỏi.\n2. Không ghi đè ô đã có chữ khi chưa được bảo.\n3. Không thêm hashtag “đang trend” chưa kiểm; dùng đúng hashtag trong quy định.\n4. Sheet có thể đã bị sắp xếp lại: tìm hàng theo mã video, không theo số hàng cũ.\n\n## Ví dụ\nVào: Hàng V-1203 · review · áo linen màu kem · “quay ngoài nắng, nhấn mát”\nRa: Tiêu đề: Nắng 35 độ vẫn mát ☀️ · Hook: Mặc linen ra nắng trưa thử xem · Caption: Áo linen màu kem thoáng, ít nhăn… #ZenLinen #ZenAffiliate"
+        },
+        {
+          "path": "references/quy-tac-viet.md",
+          "body": "# Quy tắc viết\n\n- Tiêu đề ảnh bìa: ≤ 6 chữ, tối đa một emoji, đọc được khi ảnh còn nhỏ.\n- Hook: câu ở 2 giây đầu, ≤ 10 chữ, khác góc với tiêu đề (tiêu đề nói kết quả, hook gợi tò mò).\n- Caption: 60–120 chữ. Thứ tự: câu mở → sản phẩm và 1–2 điểm nổi bật → lời mời → hashtag.\n- Hashtag: đủ hashtag bắt buộc của chiến dịch, thêm tối đa [SỐ] hashtag phụ.\n- Giọng: [GIỌNG THƯƠNG HIỆU]. Tránh: “tốt nhất”, “số 1”, “cam kết 100%”.\n- Video có tài trợ, tặng hàng: [CÁCH GHI NỘI DUNG THƯƠNG MẠI THEO QUY ĐỊNH CỦA TEAM]."
+        },
+        {
+          "path": "assets/san-pham.tsv",
+          "body": "ma_sp\tten\tmau\tdiem_noi_bat\tkhong_duoc_noi\n[MÃ]\t[TÊN SẢN PHẨM]\t[MÀU]\t[ĐIỂM NỔI BẬT, NGĂN BẰNG ;]\t[CLAIM CẤM]\nZL-01\tÁo linen Zen\tkem; xanh rêu; trắng\tthoáng; ít nhăn\tchống nắng; kháng khuẩn"
+        }
+      ]
+    },
+    {
+      "id": "dang-lich-tiktok",
+      "team": 1,
+      "title": "Đăng, lên lịch TikTok từ Sheet",
+      "gates": 1,
+      "manual": true,
+      "job": "Việc có hậu quả nên chỉ chạy khi bạn gọi tên. Lấy video, ảnh bìa, caption từ hàng đã duyệt, dừng ở màn xem trước, bấm một lần, ghi link bài về Sheet.",
+      "needs": "Trình duyệt bạn đã đăng nhập sẵn · Google Sheets · Google Drive",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: dang-lich-tiktok\ndescription: Đăng ngay hoặc lên lịch video lên kênh TikTok [TÊN KÊNH] từ hàng đã duyệt trong Sheet nội dung, rồi ghi ngày đăng và link bài vào Sheet. Dùng khi người dùng gọi tên skill kèm mã video.\ndisable-model-invocation: true\n---\n\n# Đăng, lên lịch TikTok\n\nSkill này chỉ chạy khi người dùng gọi thẳng tên, vì bài đã đăng không rút lại được.\n\n## Chọn chế độ\n- Đăng ngay → phần A.\n- Lên lịch → phần A, chọn giờ ở bước 4.\n- Bài đã lên sóng, cần lấy link → phần B.\n\n## A · Đăng hoặc lên lịch\n| Bước | Làm gì | Dừng chờ duyệt? |\n|---|---|---|\n| 1 | Tìm hàng theo mã video; kiểm trạng thái là [TRẠNG THÁI ĐÃ DUYỆT] và ô link bài còn trống | Không |\n| 2 | Tải video, ảnh bìa từ Drive về thư mục tạm; mở thử, kiểm đúng khung 9:16 | Không |\n| 3 | Mở trang tải video của TikTok trên trình duyệt người dùng đã đăng nhập; điền caption từ Sheet | Không |\n| 4 | Chụp màn hình xem trước: video, ảnh bìa, caption, giờ đăng, quyền xem, nhãn nội dung thương mại | **Có** |\n| 5 | Bấm Đăng hoặc Lên lịch **một lần** | Không |\n| 6 | Đăng ngay: ghi ngày và link bài vào Sheet, đọc lại. Lên lịch: lưu ảnh chụp lịch làm biên nhận, để trống ô link | Không |\n\n## B · Lấy link sau khi lên sóng\n1. Mở trang quản lý bài đăng, tìm bài theo caption và giờ đăng.\n2. Ghi link bài vào Sheet, đọc lại.\n\n## Quy tắc\n1. Không đăng nhập hộ; không lưu mật khẩu, cookie trong thư mục skill.\n2. Ô link bài đã có link đúng thì không đăng lại.\n3. Lỗi giữa chừng, chưa rõ bài đã lên chưa: mở trang quản lý kiểm trước, không bấm lại ngay.\n4. Khai nội dung thương mại đúng quan hệ thật với nhãn hàng và quy định hiện hành của nền tảng.\n5. Ghi Sheet lỗi thì báo và ghi lại; không đăng lại video chỉ vì lỗi ghi Sheet."
+        },
+        {
+          "path": "agents/openai.yaml",
+          "body": "interface:\n  display_name: \"Đăng, lên lịch TikTok\"\n  short_description: \"Đăng hoặc lên lịch video từ hàng đã duyệt trong Sheet\"\npolicy:\n  allow_implicit_invocation: false"
+        }
+      ]
+    },
+    {
+      "id": "tao-folder-drive",
+      "team": 2,
+      "title": "Tạo thư mục Drive theo Sheet kế hoạch",
+      "gates": 1,
+      "job": "Mỗi hàng kế hoạch một thư mục đúng cấu trúc tháng / chiến dịch / mã nội dung, link ghi ngược vào Sheet. Đổi lịch thì đổi tên, không tạo bản sao, không xoá.",
+      "needs": "Google Drive · Google Sheets",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: tao-folder-drive\ndescription: Tạo thư mục Google Drive cho từng hàng trong Sheet kế hoạch (tháng / mã chiến dịch / mã nội dung) và ghi link thư mục vào cột kết quả. Dùng khi thêm hàng vào kế hoạch, đổi lịch, đổi mã, hoặc khi người dùng nói “tạo folder cho kế hoạch tháng này”. Không xoá, không chuyển file bên trong.\n---\n\n# Tạo thư mục Drive theo Sheet\n\n## Cần có\n- Sheet kế hoạch: [LINK SHEET], tab [TÊN TAB]. Cột mã: [CỘT MÃ]. Cột ngày: [CỘT NGÀY]. Cột ghi link: [CỘT LINK].\n- Thư mục gốc: [LINK THƯ MỤC GỐC]. Cấu trúc: references/cau-truc.md.\n\n## Các bước\n| Bước | Làm gì | Dừng chờ duyệt? |\n|---|---|---|\n| 1 | Đọc tiêu đề cột thật; lấy các hàng có mã mà ô link còn trống hoặc trỏ sai chỗ | Không |\n| 2 | Với mỗi hàng: tìm thư mục đã có trước khi tạo | Không |\n| 3 | Lập bảng: tạo mới · đã có, chỉ ghi link · cần đổi tên hoặc chuyển chỗ | **Có**, khi có đổi tên hoặc chuyển chỗ |\n| 4 | Tạo thư mục còn thiếu, ghi link vào Sheet, đọc lại | Không |\n| 5 | Báo số thư mục tạo mới, số link đã ghi, các hàng còn vướng | Không |\n\n## Quy tắc\n1. Không bao giờ xoá thư mục hay file. Thư mục không còn trong Sheet: chỉ báo.\n2. Đổi lịch, đổi mã: đổi tên hoặc chuyển thư mục cũ (giữ nguyên ID và quyền chia sẻ), không tạo bản sao.\n3. Theo dõi thư mục bằng ID của Drive, không bằng tên hay số hàng.\n4. Không sửa cột công thức hay cột của người khác trong Sheet."
+        },
+        {
+          "path": "references/cau-truc.md",
+          "body": "# Cấu trúc thư mục\n\n[THƯ MỤC GỐC]/\n└── [YYYY.MM]/              ← tháng lấy từ cột ngày\n    └── [MÃ CHIẾN DỊCH]/\n        └── [MÃ NỘI DUNG]/  ← mỗi hàng một thư mục\n            ├── RAW/\n            └── RESULT/\n\nTên giữ đúng mã như trong Sheet, không dấu cách thừa ở đầu, cuối.\nVí dụ: 2026.12 / ZENLINEN-T12 / ZL-V03 /"
+        }
+      ]
+    },
+    {
+      "id": "bao-cao-tuan",
+      "team": 3,
+      "title": "Báo cáo tuần",
+      "gates": 1,
+      "needs": "Không cần công cụ thêm",
+      "job": "Cuộn nhập môn: gom việc trong tuần thành báo cáo ngắn theo mẫu công ty.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: bao-cao-tuan\ndescription: Viết báo cáo tuần theo mẫu của [TÊN CÔNG TY]. Dùng khi cần báo cáo tuần, tổng kết tuần, hoặc khi người dùng nói “làm báo cáo gửi sếp”. Không dùng cho báo cáo tháng hay báo cáo dự án.\n---\n\n# Báo cáo tuần\n\n## Cần hỏi trước\n- Tuần nào (từ ngày … đến ngày …)?\n- Việc đã làm, số liệu chính, việc còn tồn.\n\n## Các bước\n1. Gom việc theo 3 nhóm: Đã xong · Đang làm · Vướng mắc.\n2. Mỗi việc một dòng: kết quả + con số (nếu có).\n3. Viết 3 ưu tiên cho tuần sau.\n4. Mở đầu bằng 2 câu tóm tắt cho người bận.\n\n## Quy tắc\n- Không bịa số liệu; thiếu thì ghi “cần bổ sung”.\n- Giọng: [GIỌNG VĂN, VD: NGẮN GỌN, LỊCH SỰ].\n- Dừng lại cho tôi xem trước khi gửi.\n\n## Ví dụ\nVào: Xong 3 video TikTok (2 video trên 10.000 lượt xem), đang làm brief tháng 1, chờ duyệt ngân sách.\nRa: Tóm tắt: tuần này hoàn thành 3 video, 2 video vượt 10.000 lượt xem; còn chờ duyệt ngân sách…"
+        }
+      ]
+    },
+    {
+      "id": "bien-ban-hop",
+      "team": 3,
+      "title": "Biên bản họp",
+      "gates": 1,
+      "needs": "Không cần công cụ thêm",
+      "job": "Cuộn nhập môn: từ ghi chú lộn xộn ra quyết định và bảng việc cần làm.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "body": "---\nname: bien-ban-hop\ndescription: Viết biên bản họp từ ghi chú hoặc bản ghi lời nói. Dùng khi người dùng gửi ghi chú họp, hoặc nói “tóm tắt cuộc họp”, “làm biên bản”, “chốt việc sau họp”.\n---\n\n# Biên bản họp\n\n## Các bước\n1. Ghi tên cuộc họp, ngày, người dự (nếu có trong ghi chú).\n2. Tóm tắt nội dung chính, tối đa 5 ý.\n3. Liệt kê các quyết định đã chốt.\n4. Bảng việc cần làm: Việc · Người phụ trách · Hạn.\n5. Ghi các câu hỏi còn bỏ ngỏ.\n\n## Quy tắc\n- Chỉ ghi điều có trong ghi chú; không đoán người phụ trách hay hạn. Thiếu thì ghi “chưa rõ”.\n- Giữ nguyên tên riêng và con số.\n- Chưa gửi cho người dự họp khi tôi chưa duyệt.\n\n## Ví dụ\nVào: Họp team 9h: chốt quay 12/1, Lan lo kịch bản trước 8/1, Minh hỏi giá studio.\nRa: Quyết định: quay ngày 12/1. Việc cần làm: Kịch bản · Lan · 8/1 | Hỏi giá studio · Minh · chưa rõ."
+        }
+      ]
+    }
+  ],
+  "run": {
+    "ask": "Gom video KOC đăng có #ZenLinen từ 01/12 tới hôm nay vào sheet Affiliate T12",
+    "steps": [
+      {
+        "t": "Đọc Sheet",
+        "d": "Tab KOC: 48 người đã nhận hàng. Tab VIDEO: 9 video đã ghi từ lần trước.",
+        "tool": "Google Sheets",
+        "file": "references/cot-sheet.md"
+      },
+      {
+        "t": "Tìm theo hashtag",
+        "d": "Mở trang #ZenLinen và #ZenAffiliate, cuộn tới khi gặp video đăng trước 01/12: 63 video.",
+        "tool": "Trình duyệt",
+        "file": "references/quy-dinh-hashtag.md"
+      },
+      {
+        "t": "Lọc theo danh sách KOC",
+        "d": "41 video của 31 KOC trong danh sách. 22 video của người ngoài danh sách được ghi riêng, không vào Sheet."
+      },
+      {
+        "t": "Chuẩn hoá URL, bỏ trùng",
+        "d": "Chạy chuan_hoa_url.py cho 41 link: 9 video đã có trong tab VIDEO, còn 32 video mới.",
+        "tool": "Máy chạy script",
+        "file": "scripts/chuan_hoa_url.py"
+      },
+      {
+        "t": "Kiểm hashtag",
+        "d": "Đọc caption 32 video: 27 đủ hashtag, 5 thiếu #ZenAffiliate.",
+        "tool": "Trình duyệt",
+        "file": "references/quy-dinh-hashtag.md"
+      },
+      {
+        "t": "Soát KOC chưa thấy",
+        "d": "17 KOC chưa có video qua trang hashtag. Mở trang cá nhân từng người: 3 người đã đăng nhưng quên hashtag. Còn 14 KOC chưa đăng.",
+        "tool": "Trình duyệt"
+      },
+      {
+        "t": "Dừng chờ duyệt",
+        "d": "Bảng xem trước đã gửi: 35 hàng mới, 8 video thiếu hashtag, 14 KOC chưa đăng. AI chưa ghi gì vào Sheet.",
+        "gate": true
+      },
+      {
+        "t": "Ghi Sheet, đọc lại",
+        "d": "Thêm 35 hàng vào cuối tab VIDEO, cột A–G. Đọc lại đúng các ô vừa ghi: 35/35 khớp.",
+        "tool": "Google Sheets",
+        "file": "references/cot-sheet.md"
+      },
+      {
+        "t": "Báo cáo",
+        "d": "Gửi báo cáo theo mẫu, kèm danh sách 14 KOC chưa đăng để chạy tiếp cuộn nhac-koc-chua-dang.",
+        "file": "assets/mau-bao-cao.md"
+      }
+    ],
+    "stats": [
+      {
+        "label": "Đã nhận hàng",
+        "at": [
+          [
+            0,
+            "48"
+          ]
+        ]
+      },
+      {
+        "label": "Gắn hashtag",
+        "at": [
+          [
+            1,
+            "63"
+          ]
+        ]
+      },
+      {
+        "label": "Của KOC",
+        "at": [
+          [
+            2,
+            "41"
+          ]
+        ]
+      },
+      {
+        "label": "Hàng mới",
+        "at": [
+          [
+            3,
+            "32"
+          ],
+          [
+            5,
+            "35"
+          ]
+        ]
+      },
+      {
+        "label": "Thiếu hashtag",
+        "at": [
+          [
+            4,
+            "5"
+          ],
+          [
+            5,
+            "8"
+          ]
+        ]
+      },
+      {
+        "label": "Chưa đăng",
+        "at": [
+          [
+            5,
+            "14"
+          ]
+        ]
+      }
+    ],
+    "rowsStat": 3,
+    "tagStep": 4,
+    "old": [
+      {
+        "h": "@koc.thanhvy",
+        "id": "7438810027716340001",
+        "d": "01/12",
+        "tag": "Đạt",
+        "v": "25.1K",
+        "ok": true
+      },
+      {
+        "h": "@koc.daily.ha",
+        "id": "7439120455081733122",
+        "d": "02/12",
+        "tag": "Đạt",
+        "v": "8902",
+        "ok": true
+      }
+    ],
+    "rows": [
+      {
+        "h": "@koc.lananh",
+        "id": "7441203958216473600",
+        "d": "05/12",
+        "tag": "Đạt",
+        "v": "12.4K",
+        "at": 3,
+        "ok": true
+      },
+      {
+        "h": "@koc.minhthu",
+        "id": "7441377102446939410",
+        "d": "05/12",
+        "tag": "Thiếu #ZenAffiliate",
+        "v": "3120",
+        "at": 3,
+        "ok": false
+      },
+      {
+        "h": "@koc.hoaian",
+        "id": "7442011838705610001",
+        "d": "06/12",
+        "tag": "Đạt",
+        "v": "48.9K",
+        "at": 3,
+        "ok": true
+      },
+      {
+        "h": "@koc.tuanunbox",
+        "id": "7442290356102938886",
+        "d": "06/12",
+        "tag": "Thiếu #ZenLinen #ZenAffiliate",
+        "v": "1870",
+        "at": 5,
+        "ok": false
+      },
+      {
+        "h": "@koc.bengoc",
+        "id": "7442561049935218950",
+        "d": "07/12",
+        "tag": "Đạt",
+        "v": "640",
+        "at": 3,
+        "ok": true
+      }
+    ]
+  }
+}

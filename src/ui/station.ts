@@ -71,7 +71,7 @@ export async function renderStation(root: HTMLElement, id: number, start: number
   if (!demo) progress.visit(id)
 
   // the last station of a part has no next one: 18's ensō leads over the bridge to Part 2, 39's to its exam and toolkit
-  const scenes: SceneDef[] = [...mod.scenes, quizScene(id, mod.content.quiz, () => go(mod.scenes.length + 1)), summaryScene(meta.title, mod.content.summary, part, mapHref, next)]
+  const scenes: SceneDef[] = [...mod.scenes, quizScene(id, mod.content.quiz, () => go(mod.scenes.length + 1)), summaryScene(meta.title, mod.content.summary, part, mapHref, next, mod.content.summaryLink)]
   const explored = new Set<number>()
   const host = h('div', { class: 'scenes' })
   const prevBtn = h('button', { class: 'rail-btn', type: 'button', 'aria-label': L.prevScene, title: L.prevScene, onClick: () => go(cur - 1) }, icon('arrowL'))
@@ -458,7 +458,7 @@ export async function renderStation(root: HTMLElement, id: number, start: number
 }
 
 /** The final thought and its destinations sit together on the shore. */
-function summaryScene(title: string, text: string, part: number, mapHref: string, next?: (typeof ALL_STATIONS)[number]): SceneDef {
+function summaryScene(title: string, text: string, part: number, mapHref: string, next?: (typeof ALL_STATIONS)[number], link?: { href: string; label: string }): SceneDef {
   return {
     label: L.summaryEyebrow,
     mount(ctx) {
@@ -467,6 +467,7 @@ function summaryScene(title: string, text: string, part: number, mapHref: string
       const actions = h('div', { class: 'summary-actions' },
         h('a', { class: 'lesson-primary', href: destination }, nextLabel, icon('arrowR', 'icon sm')),
         !next && part === 2 ? h('a', { class: 'lesson-link', href: '#/bai-thi-trang' }, L.examTwo) : null,
+        link ? h('a', { class: 'lesson-link', href: link.href }, link.label) : null,
         h('a', { class: 'lesson-link', href: mapHref }, L.backToMap))
       const copy = h('div', { class: 'recap-reading' },
         h('div', { class: 'lesson-kicker recap-kicker' },

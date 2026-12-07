@@ -112,7 +112,7 @@ try {
       record.stations++
       if (id % 5 === 0) console.log(`${profile.name}: ${record.stations} stations, ${record.scenes} scenes`)
     }
-    for (const hash of ['#/tu-dien', '#/bai-thi', '#/bai-thi-trang', '#/do-nghe', '#/logos']) {
+    for (const hash of ['#/tu-dien', '#/bai-thi', '#/bai-thi-trang', '#/do-nghe', '#/xuong-skill', '#/logos']) {
       await page.evaluate((hash) => { location.hash = hash }, hash)
       await page.waitForTimeout(250)
       assert.ok(await page.locator('#main').innerText(), `empty extras ${hash}`)
