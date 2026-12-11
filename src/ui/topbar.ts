@@ -71,23 +71,25 @@ export function topbar(): HTMLElement {
   })
   addEventListener('hashchange', () => closeSettings())
   const count = h('span', { class: 'pcount', role: 'status' })
-  // "I · II": the two gardens, the one being viewed marked aria-current
+  // "I · II · III": the gardens, the one being viewed marked aria-current
+  const partNames = [menu.dayGarden, menu.moonGarden, menu.dawnGarden]
   const partLinks = PARTS.map((pt, i) => {
-    const partName = i === 0 ? menu.dayGarden : menu.moonGarden
-    const a = h('a', { class: 'icon-btn lang part-link', href: pt.route, 'aria-label': `${['I', 'II'][i]} · ${pt.name}`, title: pt.name }, `${['I', 'II'][i]} · ${partName}`)
+    const no = 'I'.repeat(i + 1)
+    const a = h('a', { class: 'icon-btn lang part-link', href: pt.route, 'aria-label': `${no} · ${pt.name}`, title: pt.name }, no, h('span', { class: 'part-name' }, ` · ${partNames[i]}`))
     // to the other garden: the same "trăng lên" crossing as the bridge
     a.addEventListener('click', (e) => {
       if (pt.id === part || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       e.preventDefault()
-      crossBridge(pt.route, pt.id as 1 | 2, document.activeElement === a)
+      crossBridge(pt.route, pt.id as 1 | 2 | 3, document.activeElement === a)
     })
     return a
   })
-  const partSwitch = h('nav', { class: 'part-switch', 'aria-label': L.part }, partLinks[0], h('span', { 'aria-hidden': 'true' }, '·'), partLinks[1])
+  const partSwitch = h('nav', { class: 'part-switch', 'aria-label': L.part },
+    ...partLinks.flatMap((a, i) => (i ? [h('span', { 'aria-hidden': 'true' }, '·'), a] : [a])))
 
   const syncCount = () => {
     const sts = stationsOfPart(part)
-    const progressLabel = part === 2 ? menu.visited : L.progress
+    const progressLabel = part >= 2 ? menu.visited : L.progress
     const visited = sts.filter((st) => progress.isVisited(st.id)).length
     count.textContent = fill(progressLabel, { n: visited, total: sts.length })
     count.style.setProperty('--route-progress', String(sts.length ? visited / sts.length : 0))

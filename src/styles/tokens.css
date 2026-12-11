@@ -40,6 +40,7 @@
   /* the two maps' paper, for the "trăng lên" veil between them (moon-garden.ts) */
   --veil-1: #f3efe6;
   --veil-2: #eceae1;
+  --veil-3: #f3e1db;
   --moon: #fcf6e4;
   --top: calc(64px + env(safe-area-inset-top, 0px));
   --rail: 96px;
@@ -105,6 +106,7 @@
   --glow-moss: rgba(147, 179, 130, 0.2);
   --veil-1: #0e1311;
   --veil-2: #0c1524;
+  --veil-3: #1f1829;
   --moon: #f2e4b8;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 26px rgba(0, 0, 0, 0.25);
   --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.35), 0 22px 54px rgba(0, 0, 0, 0.4);
@@ -239,4 +241,70 @@
   --mist-a: 0.13;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 26px rgba(0, 0, 0, 0.25);
   --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.35), 0 22px 54px rgba(0, 0, 0, 0.42);
+}
+
+/* Part 3 · Vườn Bình Minh: the Part 2 frame under its own sky. Light = blush washi, lilac mist, a peach sun low on the
+   horizon (akebono); dark = the plum blue hour just before sunrise. Distinct from Part 1's cream day and Part 2's indigo. */
+:root[data-theme='light'][data-part='2'][data-world='dawn'] {
+  --paper: #f5ebe6;
+  --paper-2: #eedfd8;
+  --card: #fdf6f1;
+  --ink: #2c2230;
+  --ink-2: #4e4150;
+  --ink-3: #6c5e6d;
+  --line: rgba(44, 34, 48, 0.12);
+  --line-2: rgba(44, 34, 48, 0.22);
+  --sand-line: rgba(44, 34, 48, 0.07);
+  --moss: #5b7356;
+  --moss-2: #849a7c;
+  --moss-soft: #e4e6d9;
+  --moss-a: #8b9c80;
+  --moss-b: #627658;
+  --rock-hi: #f3ebe6;
+  --rock-mid: #cdbcb8;
+  --rock-lo: #8f7f80;
+  --step-hi: #f8f0ea;
+  --step-mid: #d9c9c2;
+  --step-lo: #9c8a86;
+  --stone-text: #3a2d36;
+  --umbra: #2e2229;
+  --water: #8a8fb0;
+  --lantern: #ef9a6a;
+  --dawn: rgba(244, 170, 150, 0.45);
+  --wash: #2c2230;
+  --mist: #e6d9ea;
+  --rake: rgba(44, 34, 48, 0.14);
+  --on-ink: #fdf6f1;
+}
+:root[data-theme='dark'][data-part='2'][data-world='dawn'] {
+  --paper: #17121f;
+  --paper-2: #1f1829;
+  --card: #271f33;
+  --ink: #f4e9e4;
+  --ink-2: #d8cbd3;
+  --ink-3: #a99aab;
+  --line: rgba(244, 233, 228, 0.12);
+  --line-2: rgba(244, 233, 228, 0.24);
+  --sand-line: rgba(244, 233, 228, 0.05);
+  --moss: #a5bf98;
+  --moss-2: #7f9c74;
+  --moss-soft: #232a2a;
+  --moss-a: #4b5f52;
+  --moss-b: #34463d;
+  --moss-c: #5f7a66;
+  --rock-hi: #8a7d8c;
+  --rock-mid: #564a5c;
+  --rock-lo: #2c2333;
+  --step-hi: #cfc2cc;
+  --step-mid: #95869a;
+  --step-lo: #54475a;
+  --stone-text: #1a1320;
+  --water: #0d0a16;
+  --lantern: #f2a273;
+  --dawn: rgba(240, 150, 120, 0.2);
+  --wash: #07040b;
+  --mist: #c9a9c8;
+  --on-ink: #17121f;
+  --rake: rgba(5, 0, 10, 0.55);
+  --rake-hi: rgba(240, 200, 210, 0.1);
 }

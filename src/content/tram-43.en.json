@@ -1,0 +1,660 @@
+{
+  "id": 43,
+  "kicker": "Daybreak · Pick the hand, light the fire",
+  "crew": [
+    {
+      "name": "Apprentice",
+      "hint": "Quick hands"
+    },
+    {
+      "name": "Craftsman",
+      "hint": "Steady hands"
+    },
+    {
+      "name": "Master",
+      "hint": "The best there is"
+    }
+  ],
+  "scenes": {
+    "jar": {
+      "label": "Hiring the master to sort messages",
+      "aria": "The yard of the Sương Mai shop at daybreak: three workers standing on three mats, a rice jar with a vermilion line by the porch, and a bamboo basket holding 200 customer messages.",
+      "prompt": "Give the basket to a worker",
+      "promptAgain": "Try another worker",
+      "basket": "200 messages",
+      "jar": "Rice jar",
+      "count": "Handed over {n}/2",
+      "open": "This basket holds 200 customer messages. Sort them into three trays for me: prices, praise, complaints.",
+      "trays": "118 prices · 54 praise · 28 complaints",
+      "says": [
+        "The apprentice is done. The rice line barely moves.",
+        "The craftsman is done. The rice line drops a little.",
+        "The master is done. The rice line drops deep."
+      ],
+      "same": "The same three trays as before.",
+      "busy": "Still sorting, one moment.",
+      "done": "The results are the same; only the rice jar differs.",
+      "insight": {
+        "text": "Give a simple job to the master and the result is no better; it only costs more rice.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The apprentice, craftsman and master are Haiku 5.5, Sonnet 5.5 and Opus 5.5 in Claude Code, called haiku, sonnet and opus for short.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "There is one more, Fable 5.2, priced at twice Opus 5.5.",
+          "asOf": "2026-12-11",
+          "source": "t43-pricing",
+          "kind": "fact"
+        },
+        {
+          "text": "The identical results here are an illustration, not a measurement.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "bowl": {
+      "label": "Paid in rice",
+      "aria": "A low writing desk set out in the yard at dawn, with a customer's letter and an ink brush; the three workers' rice bowls stand in a row in front of it.",
+      "prompt": "Let them read, then write",
+      "promptSwap": "Switch worker, do it again",
+      "letter": "Customer letter",
+      "letterText": "Is the jasmine soap gentle enough for a baby? Ours is eight months old.",
+      "brush": "Write a reply",
+      "who": "At work: {name}",
+      "bowl": "{name}'s rice bowl",
+      "needRead": "I can't write a reply before I've read the letter.",
+      "full": "This bowl has both parts already. Switch worker to compare.",
+      "reads": [
+        "The apprentice reads the letter: less than one grain.",
+        "The craftsman reads the letter: 4 grains.",
+        "The master reads the letter: 8 grains, twice the craftsman."
+      ],
+      "writes": [
+        "The apprentice writes a reply: one vermilion grain more.",
+        "The craftsman writes a reply as long as the letter: 20 vermilion grains, five times the reading.",
+        "The master writes a reply: 40 vermilion grains, twice the craftsman."
+      ],
+      "done": "Same for every worker: writing costs five times reading.",
+      "insight": {
+        "text": "A worker is paid for every word read in and written out, and writing costs more than reading.",
+        "asOf": "2026-12-11",
+        "source": "t43-pricing",
+        "kind": "fact"
+      },
+      "detail": [
+        {
+          "text": "A word here is a token, the model's unit of text; see station I·04. USD per million tokens read in and written out: Haiku 5.5 is 0.10 and 0.50 up to 100,000 tokens, 0.50 and 2.50 above that; Sonnet 5.5 is 2 and 10; Opus 5.5 is 4 and 20; Fable 5.2 is 8 and 40.",
+          "asOf": "2026-12-11",
+          "source": "t43-pricing",
+          "kind": "fact"
+        },
+        {
+          "text": "All four can read up to 1 million tokens at a time.",
+          "asOf": "2026-12-11",
+          "source": "t43-pricing",
+          "kind": "fact"
+        },
+        {
+          "text": "The grains of rice illustrate the price ratios; they are not a real bill.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "steps": {
+      "label": "Step up when you need to",
+      "aria": "Three stone steps up to the shop's porch: the apprentice stands on the bottom step, the craftsman in the middle, the master at the top. A job slip lies on the bottom step.",
+      "prompt": "Start from the bottom step",
+      "promptUp": "Falls short? Step up",
+      "give": "Give it to this one",
+      "up": "Up one step",
+      "next": "Next job",
+      "count": "Job {n}/6",
+      "open": "Every job goes to the apprentice first. Step up only when it falls short.",
+      "jobs": [
+        {
+          "t": "Sort 200 customer messages into three trays",
+          "right": 0,
+          "ok": "The apprentice sorts all 200 correctly.",
+          "low": "",
+          "high": "The apprentice already does this right. Stepping up only costs more rice."
+        },
+        {
+          "t": "Write 20 product descriptions in the shop's voice",
+          "right": 1,
+          "ok": "The craftsman writes all 20, and they sound like Sương Mai.",
+          "low": "All 20 are there, but they read alike and miss the shop's voice.",
+          "high": "The master writes as well as the craftsman at twice the rice."
+        },
+        {
+          "t": "Answer a customer upset about a late delivery",
+          "right": 1,
+          "ok": "The craftsman apologises, sets a new delivery date and waives the next delivery fee.",
+          "low": "The apprentice apologises vaguely and forgets to set a new date.",
+          "high": "The master's reply is fine, but the craftsman does it for half the rice."
+        },
+        {
+          "t": "Read a distributor's contract for unfavourable terms",
+          "right": 2,
+          "ok": "The master finds the penalty for late delivery. Mai still reads it before signing.",
+          "low": "A tidy summary, but it misses the penalty for late delivery.",
+          "high": ""
+        },
+        {
+          "t": "Plan the Tết sales season",
+          "right": 2,
+          "ok": "The master plans three weeks ahead of Tết, gift sets included.",
+          "low": "The plan forgets gift sets, the best seller at Tết.",
+          "high": ""
+        },
+        {
+          "t": "Find why the order sheet is off every weekend",
+          "right": 2,
+          "ok": "The master finds it: orders after 5 pm on Sunday land in the next week.",
+          "low": "It guesses at typing mistakes and never finds the gap.",
+          "high": ""
+        }
+      ],
+      "done": "All six jobs have someone on them.",
+      "insight": {
+        "text": "Pick the smallest worker who does the job right. Step up only when the same kind of mistake keeps coming back.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "In Claude Code, switch worker mid-session with /model, pick one when starting with the --model flag, and set the default with the model key in the settings file.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "The answers here are editorial opinion. Legal and money matters still need a person to read them.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "blind": {
+      "label": "Taste before reading the label",
+      "aria": "A wooden tray on the counter with two results whose makers are covered; to the right, a bamboo blind hangs over the rice jar.",
+      "prompt": "Pick the one you prefer",
+      "promptPull": "Raise the blind",
+      "count": "Round {n}/3",
+      "sides": [
+        "the left sheet",
+        "the right sheet"
+      ],
+      "pick": "Pick {side}",
+      "hidden": "Maker still covered",
+      "picks": "Your picks",
+      "pull": "Raise the blind",
+      "open": "Two workers did the same job and I've covered their names. Which do you like better?",
+      "rounds": [
+        {
+          "task": "Describe the jasmine soap",
+          "sheets": [
+            {
+              "by": 1,
+              "t": "Jasmine soap cured in coconut oil for six weeks. A soft scent; it cleans without drying your hands."
+            },
+            {
+              "by": 2,
+              "t": "Jasmine soap cured in coconut oil for six weeks: a fine lather, a scent as soft as the garden at dawn, hands still soft after."
+            }
+          ]
+        },
+        {
+          "task": "Answer a customer asking about delivery fees",
+          "sheets": [
+            {
+              "by": 2,
+              "t": "Orders from 300,000 đồng get free delivery in the city. Smaller orders pay a 25,000 đồng fee."
+            },
+            {
+              "by": 1,
+              "t": "We deliver free in the city for orders from 300,000 đồng; below that the fee is 25,000 đồng."
+            }
+          ]
+        },
+        {
+          "task": "Find why the order sheet is off every weekend",
+          "sheets": [
+            {
+              "by": 1,
+              "t": "Staff may be typing orders wrong at weekends. Worth reviewing how orders are entered."
+            },
+            {
+              "by": 2,
+              "t": "Orders after 5 pm on Sunday carry the server's time, so they count in the next week. Switch the date column to Vietnam time and it matches."
+            }
+          ]
+        }
+      ],
+      "rice": [
+        "less than a pinch of rice",
+        "half a bowl of rice",
+        "a bowl of rice"
+      ],
+      "reveal": "In the first two jobs the craftsman's sheet matched the master's for half the rice. In the bug hunt the master's sheet found the gap; the other only guessed.",
+      "taste": "You picked the craftsman {a} times and the master {b} times. Picking differently isn't wrong: that's your taste.",
+      "insight": {
+        "text": "Try two workers on your own job before you change your usual one.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Try it at home: open two sessions on the same project, give both the same request, switch worker in one with /model, then compare the results.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "The /usage command, also /cost, estimates the session's cost at list prices.",
+          "asOf": "2026-12-11",
+          "source": "t43-costs",
+          "kind": "fact"
+        },
+        {
+          "text": "The sample sheets are illustrations. When a new worker arrives, try again on your own job.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "bridge": {
+      "label": "Hand it on, stage by stage",
+      "aria": "A small stream in front of the shop and a bridge of four planks, each a stage in making the Tết gift page: Research, Plan, Make, Check. The garden gate is across the stream.",
+      "prompt": "Pick a worker per stage",
+      "promptGo": "Send the page across",
+      "go": "Send the page across",
+      "stages": [
+        "Research",
+        "Plan",
+        "Make",
+        "Check"
+      ],
+      "empty": "No worker yet",
+      "plank": "{stage} stage: {who}. Press to change the worker.",
+      "page": "Tết gift page",
+      "open": "We make the Tết gift page in four stages. Put one worker on each plank.",
+      "needAll": "Every plank needs a worker.",
+      "why": {
+        "plan": "The apprentice sets the direction: the page goes wrong from the start and drifts off downstream.",
+        "planMid": "The plan is passable but misses the point of the Tết season. Setting the direction needs the best hand.",
+        "check": "The page reaches the gate with old prices on two items. The Check stage needs the sharpest eye.",
+        "doLow": "The apprentice on Make: everything is there, but the writing is clumsy.",
+        "doHigh": "The master on Make: as good as the craftsman at twice the rice.",
+        "find": "Research is a lot of reading: the apprentice does it right for the least rice."
+      },
+      "ok": "The page reaches the gate, on course and clean.",
+      "compare": [
+        "Staged",
+        "Master does all",
+        "Apprentice does all"
+      ],
+      "results": [
+        "A good page",
+        "A good page",
+        "Off course"
+      ],
+      "compareSay": "Splitting by stage costs less than half the rice of the master doing everything, and the page is far better than the apprentice's alone.",
+      "insight": {
+        "text": "The best hand sets the direction and checks the work, a steady hand makes it, and the apprentice does the searching.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "In Claude Code, the opusplan alias uses Opus while planning and Sonnet while doing the work.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "A dedicated worker (subagent) has a model field and its own context, and only its final report returns to the main session.",
+          "asOf": "2026-12-11",
+          "source": "t43-subagents",
+          "kind": "fact"
+        },
+        {
+          "text": "A skill has a model field in its header too, so one job always calls the right worker.",
+          "asOf": "2026-12-11",
+          "source": "t43-skills",
+          "kind": "fact"
+        },
+        {
+          "text": "The three bowls of rice are an illustration.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "cases": {
+      "label": "Three mornings, three picks",
+      "aria": "The soap shop's counter with three lanterns, Right job, Less fuss and Safe; the worker behind the counter and three cards for ways to pick a worker.",
+      "prompt": "Pick a worker for this",
+      "axes": [
+        "Right job",
+        "Less fuss",
+        "Safe"
+      ],
+      "count": "Day {n}/3",
+      "next": "Next day",
+      "done": "All three lanterns are lit.",
+      "open": "Three mornings, three jobs. Which worker do I pick?",
+      "cases": [
+        {
+          "q": "Every morning 200 new messages need sorting into three trays.",
+          "options": [
+            {
+              "t": "The apprentice sorts, with 20 pre-sorted messages to check against",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Fast, cheap, and the samples tell you it sorted right."
+            },
+            {
+              "t": "Call the master to be sure",
+              "s": [
+                3,
+                1,
+                3
+              ],
+              "say": "No better result, and every morning costs many times the rice."
+            },
+            {
+              "t": "Sort them by hand",
+              "s": [
+                3,
+                0,
+                3
+              ],
+              "say": "The whole morning gone while the workers sit idle."
+            }
+          ]
+        },
+        {
+          "q": "A customer is waiting at the counter; one sentence on the product page needs fixing now.",
+          "options": [
+            {
+              "t": "The craftsman fixes it, told exactly which sentence",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Done while the customer is still standing there."
+            },
+            {
+              "t": "Call the master and plan the whole page",
+              "s": [
+                2,
+                0,
+                3
+              ],
+              "say": "The customer leaves while you plan."
+            },
+            {
+              "t": "Fix it this afternoon",
+              "s": [
+                0,
+                2,
+                3
+              ],
+              "say": "The wrong sentence stays up all morning; customers read it and leave."
+            }
+          ]
+        },
+        {
+          "q": "The customer sheet has phone numbers and addresses. You need the repeat buyers.",
+          "options": [
+            {
+              "t": "Ask where the data goes, drop those two columns, then hand it over",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "The worker can still filter, and customers' private details stay in the shop."
+            },
+            {
+              "t": "Give the whole sheet to the best worker",
+              "s": [
+                3,
+                3,
+                0
+              ],
+              "say": "Customers' phone numbers and addresses have left the shop."
+            },
+            {
+              "t": "Switch to the apprentice to save money",
+              "s": [
+                2,
+                3,
+                0
+              ],
+              "say": "Cheaper, but the data still leaves the shop."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Pick a worker by three things: how hard the job is, how precious the time is, and how far the data may travel.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Claude Code has a fast mode, switched on with /fast: faster output at a higher price.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "To keep data on your machine, run the worker on the machine itself; see station II·14. The answers here are editorial opinion.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "rules": {
+      "label": "Who does what",
+      "aria": "Mai by the rice jar and a post where the three workers' hats hang; three seals, Sales, Content and Books, and the shop's sheet of who does what.",
+      "prompt": "Choose a seal",
+      "open": "Now I'll write the sheet of who does what for the gate.",
+      "levels": [
+        {
+          "name": "Sales",
+          "for": "Customer replies, promotions, season plans"
+        },
+        {
+          "name": "Content",
+          "for": "Descriptions, posts, research, photos"
+        },
+        {
+          "name": "Books",
+          "for": "Order sheets, reports, checking numbers"
+        }
+      ],
+      "sheetTitle": "The shop's worker sheet · {level}",
+      "rows": [
+        "Usual worker",
+        "Call the apprentice",
+        "Call the master",
+        "Before stepping up"
+      ],
+      "sheets": [
+        [
+          "The craftsman: customer replies, promotion messages.",
+          "Sorting messages, tagging orders, summarising reviews.",
+          "Planning the Tết season, reading distributor contracts.",
+          "Does it have what it needs? Can it check itself? Is the job really hard? Does the same mistake keep coming back?"
+        ],
+        [
+          "The craftsman: descriptions, posts, short video scripts.",
+          "Research, changing formats, naming photos.",
+          "Setting the direction for a season of content, checking the final copy.",
+          "Does it have what it needs? Can it check itself? Is the job really hard? Does the same mistake keep coming back?"
+        ],
+        [
+          "The craftsman: matching sheets, writing the weekly report.",
+          "Gathering numbers from many files, copying figures into a sheet.",
+          "Finding why numbers are off, checking a report before it goes out.",
+          "Does it have what it needs? Can it check itself? Is the job really hard? Does the same mistake keep coming back?"
+        ]
+      ],
+      "copy": "Copy the worker sheet",
+      "copied": "Copied",
+      "use": "Paste this into the instruction book so the worker knows whom to call for what. To set the workers for real, add the part below.",
+      "realTitle": "The real setup for Claude Code",
+      "realLead": "The usual worker goes in your personal settings file; a dedicated worker for one job is a file in the agents folder; a skill can pick its worker too. File names are examples; change them to fit your work.",
+      "files": [
+        "~/.claude/settings.json",
+        ".claude/agents/research.md",
+        ".claude/skills/check-report/SKILL.md"
+      ],
+      "templates": [
+        {
+          "lang": "json",
+          "code": "{\n  \"model\": \"sonnet\"\n}",
+          "notes": [
+            {
+              "line": 2,
+              "text": "The usual worker for every session: the craftsman."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "---\nname: research\ndescription: Finds material for an article. Use when many sources need reading and summarising.\nmodel: haiku\n---\nRead the sources you're given and note the key points with links. Don't write the article.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "The dedicated worker's name."
+            },
+            {
+              "line": 3,
+              "text": "When to call this worker."
+            },
+            {
+              "line": 4,
+              "text": "The apprentice, for wide searching."
+            },
+            {
+              "line": 6,
+              "text": "Instructions for this worker alone."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "---\nname: check-report\ndescription: Checks a numbers report before it goes out.\nmodel: opus\n---\nMatch every figure against the source sheet; note each gap and its cause.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "When to use this skill."
+            },
+            {
+              "line": 4,
+              "text": "Checking always calls the master."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Set one usual worker for most jobs, and give special jobs their own.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The usual worker for every session is set with the model key in ~/.claude/settings.json.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "A dedicated worker is a subagent: a file in .claude/agents that needs a name and a description, and can add a model.",
+          "asOf": "2026-12-11",
+          "source": "t43-subagents",
+          "kind": "fact"
+        },
+        {
+          "text": "Skills live in .claude/skills; a skill's header can name a model so that job always calls the right worker.",
+          "asOf": "2026-12-11",
+          "source": "t43-skills",
+          "kind": "fact"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "q": "Every morning 200 messages need sorting into three trays: prices, praise, complaints. Who gets the job?",
+    "options": [
+      "The apprentice, with a few sorted samples",
+      "The master, to be sure",
+      "A different worker each day",
+      "Sort them by hand"
+    ],
+    "answer": 0,
+    "explain": "A simple, repeated job: the apprentice does it right for the least rice. A few samples let you check its work."
+  },
+  "summary": "Give each job to the smallest worker who does it right, let the best hand set the direction and check the work, and try on your own job before changing your usual worker.",
+  "sources": {
+    "t43-models": {
+      "title": "Model configuration",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/model-config",
+      "date": "2026-12-11",
+      "note": "Aliases haiku, sonnet, opus, fable, opusplan; /model, --model, the model key; fast mode /fast."
+    },
+    "t43-pricing": {
+      "title": "Pricing",
+      "publisher": "Anthropic · Claude Docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "date": "2026-12-11",
+      "note": "USD per million input and output tokens; 1 million token context."
+    },
+    "t43-subagents": {
+      "title": "Create custom subagents",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "date": "2026-12-11"
+    },
+    "t43-skills": {
+      "title": "Agent Skills",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/skills",
+      "date": "2026-12-11"
+    },
+    "t43-costs": {
+      "title": "Manage costs effectively",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/costs",
+      "date": "2026-12-11"
+    }
+  }
+}

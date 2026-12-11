@@ -1,0 +1,607 @@
+{
+  "id": 41,
+  "kicker": "First light · Opening the garden gate",
+  "scenes": {
+    "mornings": {
+      "label": "Said aloud, or written down",
+      "aria": "The yard by Mai's gate early in the morning. A notebook hangs on the gate post. Mai holds three instructions; the worker waits in the yard.",
+      "prompt": "Tell the worker each rule",
+      "promptWrite": "Write each rule in the notebook",
+      "promptNight": "Let a night pass",
+      "count": "Morning {n}/3",
+      "rules": [
+        "Don't edit the original photos",
+        "Finished photos go in a drawer per day",
+        "Call customers “dear”"
+      ],
+      "speak": "Say it",
+      "write": "Write it down",
+      "night": "Night falls",
+      "book": "Instruction notebook",
+      "open": "What should I keep in mind this morning?",
+      "heard": "Got it, I'll remember.",
+      "forgot": "Good morning! I just edited the original photos directly, left the finished ones lying around, and called the customer “you”. Did you tell me anything yesterday?",
+      "read": "I read the notebook at the gate: don't edit the originals, finished photos go in a drawer per day, call customers “dear”. I got all three right.",
+      "insight": {
+        "text": "The worker remembers nothing from yesterday. Every morning it starts blank and knows only what is written in the notebook at the gate.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Each Claude Code session starts with a fresh context. CLAUDE.md files and auto memory are the two things that carry knowledge into the next session.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "When a session starts, Claude Code loads the CLAUDE.md of the folder it is opened in and of the folders above it.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "sort": {
+      "label": "Notebook or shelf",
+      "aria": "The garden gate has the notebook hanging on its post; beside it stand a shelf and a small charcoal brazier. The morning wind brings the papers one at a time.",
+      "prompt": "Put each paper in its place",
+      "count": "Sheet {n} of {total}",
+      "wrong": "Not there.",
+      "verbs": [
+        "Write it in the notebook",
+        "Put it on the shelf",
+        "Burn it"
+      ],
+      "open": "Which papers go in the notebook, which on the shelf, and which nowhere?",
+      "places": [
+        {
+          "name": "Instruction notebook",
+          "hint": "The worker reads it every morning"
+        },
+        {
+          "name": "Bookcase",
+          "hint": "Read when needed"
+        },
+        {
+          "name": "Don't write it",
+          "hint": "Useless or unsafe"
+        }
+      ],
+      "cards": [
+        {
+          "t": "Don't edit the original photos",
+          "a": 0,
+          "why": "Short, clear, needed every day: into the notebook."
+        },
+        {
+          "t": "Call customers “dear”, short sentences",
+          "a": 0,
+          "why": "The shop's voice for every post: into the notebook."
+        },
+        {
+          "t": "Finished photos: a drawer per day",
+          "a": 0,
+          "why": "Where things go, which the worker must remember each time: into the notebook."
+        },
+        {
+          "t": "Ask before overwriting an existing file",
+          "a": 0,
+          "why": "When to ask is something the worker must know beforehand: into the notebook."
+        },
+        {
+          "t": "The 30-page brand guide",
+          "a": 1,
+          "why": "Long, and only needed for design work: on the shelf, with one line in the notebook saying where."
+        },
+        {
+          "t": "Price list of 120 products",
+          "a": 1,
+          "why": "Long and often changing: on the shelf, for the worker to open when needed."
+        },
+        {
+          "t": "Please do a really good job",
+          "a": 2,
+          "why": "It doesn't say what to do differently. After reading it the worker works exactly as before."
+        },
+        {
+          "t": "The bank password",
+          "a": 2,
+          "why": "Never write a password in the notebook. Anyone who opens the folder can read it."
+        },
+        {
+          "t": "Fixed the banner yesterday",
+          "a": 2,
+          "why": "That's something that happened, not an instruction for next time."
+        }
+      ],
+      "done": "Four short lines in the notebook, the long things on the shelf, the rest thrown away.",
+      "insight": {
+        "text": "The instruction notebook keeps only the short lines the worker needs every day. Long documents stay on the shelf, with one line in the notebook saying where.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The docs suggest keeping each CLAUDE.md under 200 lines. Long files take up room in the context and the worker follows them less well.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "The notebook can point to a document on the shelf with one @path line. Imports can nest up to four levels.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "thick": {
+      "label": "A notebook too thick",
+      "aria": "The instruction notebook lies open on a writing desk with eight lines. The worker stands reading it, frowning.",
+      "prompt": "Strike the confusing lines",
+      "open": "Some lines I read and still don't know what to do. Strike them out for me, please.",
+      "count": "Confusing lines: {n}/3",
+      "lines": [
+        {
+          "t": "Don't edit the original photos. Copy them first, then edit.",
+          "bad": false,
+          "why": "This line is clear and easy to follow. Keep it."
+        },
+        {
+          "t": "Finished photos go in the Finished work shed, one drawer per day.",
+          "bad": false,
+          "why": "This line is clear and easy to follow. Keep it."
+        },
+        {
+          "t": "Make it sound nice.",
+          "bad": true,
+          "why": "“Nice” how? After reading it I still don't know what to write differently."
+        },
+        {
+          "t": "Say “we”, call customers “dear”, no sentence over 20 words.",
+          "bad": false,
+          "why": "This line is clear and easy to follow. Keep it."
+        },
+        {
+          "t": "Ask before overwriting an existing file.",
+          "bad": false,
+          "why": "This line is clear and easy to follow. Keep it."
+        },
+        {
+          "t": "Lemongrass soap price: 85,000 dong (last year's price).",
+          "bad": true,
+          "why": "That price is out of date. If I follow the notebook I'll quote the wrong price."
+        },
+        {
+          "t": "Don't ask anything, just do it fast.",
+          "bad": true,
+          "why": "This line argues with “ask before overwriting”. When two lines disagree I just have to pick one."
+        },
+        {
+          "t": "Photos for social media: portrait format, text never covers the product.",
+          "bad": false,
+          "why": "This line is clear and easy to follow. Keep it."
+        }
+      ],
+      "done": "Five lines left, and I can follow every one.",
+      "insight": {
+        "text": "Every line in the notebook should be something you can act on right away: not vague, not out of date, not arguing with another line. Read it again now and then and strike lines out.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The docs advise writing instructions concrete enough to check, for example “use 2-space indentation” instead of “format code properly”.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "When two instructions contradict each other, Claude may pick one arbitrarily. The docs advise reviewing CLAUDE.md files now and then to remove outdated or conflicting lines.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Claude reads CLAUDE.md as context, not as enforced settings, so the clearer the writing, the more reliably it is followed.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "three": {
+      "label": "Three notebooks",
+      "aria": "Three notebooks: one Mai carries with her, one hangs on the garden gate, one hangs on the Video room's door. Mai holds up one rule at a time.",
+      "prompt": "Put each rule in the right notebook",
+      "count": "Rule {n} of {total}",
+      "wrong": "Not this notebook.",
+      "walk": "Send the worker in",
+      "readGarden": "In the garden I read your notebook and the one on the gate: short answers, paper backgrounds, never touch the originals.",
+      "readVideo": "In the Video room I also read its notebook: vertical, 30 seconds at most. Outside that room I don't need to read it.",
+      "open": "Which rules are just yours, which does the whole shop follow, and which only matter in one room?",
+      "places": [
+        {
+          "name": "Your notebook",
+          "hint": "Goes with you to every garden"
+        },
+        {
+          "name": "The garden's notebook",
+          "hint": "The whole shop reads it"
+        },
+        {
+          "name": "The Video room's notebook",
+          "hint": "Read only inside that room"
+        }
+      ],
+      "cards": [
+        {
+          "t": "Answer me in short bullet points",
+          "a": 0,
+          "why": "Your own preference: your notebook, which goes with you to every garden."
+        },
+        {
+          "t": "The shop's photos always have a paper backdrop and early light",
+          "a": 1,
+          "why": "A rule the whole shop follows: the garden's notebook."
+        },
+        {
+          "t": "Don't edit the original photos",
+          "a": 1,
+          "why": "Everyone working in the garden must keep it: the garden's notebook."
+        },
+        {
+          "t": "Export videos in portrait, 30 seconds at most",
+          "a": 2,
+          "why": "Only used for video work: the Video room's own notebook, read when the worker steps into that room."
+        },
+        {
+          "t": "Remind me to drink water every hour",
+          "a": 0,
+          "why": "Your own business, which coworkers don't need to read: your notebook."
+        }
+      ],
+      "wrongTeam": "Put a private habit in the garden's notebook and the whole shop has to read it. Your coworkers will find it annoying.",
+      "done": "Each rule is in the right notebook: the worker reads enough, and nothing extra.",
+      "insight": {
+        "text": "There are three notebooks: your own, the whole garden's, and each room's. Write a rule in the narrowest notebook that still reaches everyone who needs it.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "~/.claude/CLAUDE.md is your own notebook for every project. ./CLAUDE.md is the project's notebook, shared with the team through the repository.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "A CLAUDE.md in a subfolder loads only when Claude reads or edits a file in that folder.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "./CLAUDE.local.md is your private notebook in one project. Add it to .gitignore so it stays out of the shared repository.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "cases": {
+      "label": "Three rules that didn't work",
+      "aria": "The soap shop counter with three lanterns, Worker gets it right, Less hassle, Lean notebook; the worker behind the counter and three ways to fix the notebook.",
+      "prompt": "Choose how to fix the notebook",
+      "axes": [
+        "Worker gets it right",
+        "Less hassle",
+        "Lean notebook"
+      ],
+      "count": "Day {n}/3",
+      "next": "Next day",
+      "done": "Full marks on all three sides.",
+      "open": "It's in the notebook and I still got it wrong. How will you fix the notebook?",
+      "cases": [
+        {
+          "q": "The notebook says “make it sound nice”, yet the worker's captions run on and on.",
+          "options": [
+            {
+              "t": "Change it to: captions at most 2 sentences, the first one says the benefit",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Now I know exactly how to write it."
+            },
+            {
+              "t": "Remind the worker aloud each time",
+              "s": [
+                2,
+                0,
+                3
+              ],
+              "say": "I get it right when you remind me, and forget by tomorrow."
+            },
+            {
+              "t": "Copy ten sample posts into the notebook",
+              "s": [
+                2,
+                2,
+                0
+              ],
+              "say": "I get the idea, but the notebook gets thicker, takes longer to read, and other lines get missed."
+            }
+          ]
+        },
+        {
+          "q": "For the second time the worker mixes finished photos with the originals.",
+          "options": [
+            {
+              "t": "Add a line right away: finished photos go in the Finished work shed",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "With that line there, I won't mix them up from tomorrow."
+            },
+            {
+              "t": "Tidy up yourself every evening",
+              "s": [
+                2,
+                0,
+                3
+              ],
+              "say": "The photos are tidy, but you tidy every single evening."
+            },
+            {
+              "t": "Copy the whole three-page process into the notebook",
+              "s": [
+                2,
+                2,
+                0
+              ],
+              "say": "It's written down, but the line that matters is buried in three pages."
+            }
+          ]
+        },
+        {
+          "q": "The garden's notebook says “write in English”, yours says “answer in Vietnamese”. The worker flips between them.",
+          "options": [
+            {
+              "t": "Write it clearly: answer me in Vietnamese, write posts for customers in English",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "No more arguing: I know when to use which language."
+            },
+            {
+              "t": "Leave it and let the worker guess",
+              "s": [
+                1,
+                2,
+                2
+              ],
+              "say": "When two lines disagree I just pick one."
+            },
+            {
+              "t": "Delete the English line from the garden's notebook",
+              "s": [
+                2,
+                2,
+                3
+              ],
+              "say": "I'm no longer confused, but posts for foreign customers come out in Vietnamese."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "If the worker gets it wrong even though it's in the notebook, fix that line right away: more specific, shorter, and never two lines arguing.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The /memory command lists the notebook files being loaded so you can edit them, and turns auto memory on or off.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Auto memory is on by default: Claude writes what it learns into the project's memory folder and loads its first 200 lines each session.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "sheet": {
+      "label": "A model notebook",
+      "aria": "Mai by the garden gate with the notebook hanging on its post; three seals for three kinds of work and a model notebook page.",
+      "prompt": "Pick your kind of work",
+      "open": "Every notebook answers five questions. Pick your kind of work and I'll write a sample.",
+      "levels": [
+        {
+          "name": "Content",
+          "for": "Photos, posts, captions"
+        },
+        {
+          "name": "Design",
+          "for": "Logo, banners, packaging"
+        },
+        {
+          "name": "Sales",
+          "for": "Orders, customer messages"
+        }
+      ],
+      "sheetTitle": "Instruction notebook · {level}",
+      "rows": [
+        "What this job is",
+        "What it may do",
+        "What it must not do",
+        "Naming and where things go",
+        "When to ask"
+      ],
+      "sheets": [
+        [
+          "Write captions and posts for Sương Mai handmade soap.",
+          "Read everything in References. Save drafts in Finished work.",
+          "Don't edit the original photos. Don't read the account keys.",
+          "File names: date, product, channel. One drawer per day.",
+          "Before overwriting an existing file. When the brief and the brand guide disagree."
+        ],
+        [
+          "Make banners, packaging and ad images for Sương Mai.",
+          "Use the logo, colours and purchased fonts in References. Export for print and for the web.",
+          "Don't edit the original design files. Don't use fonts or images without a licence.",
+          "File names: date, product, size. One drawer per delivery.",
+          "When colours or the logo need to change. Before sending files to the printer."
+        ],
+        [
+          "Draft replies to customers and a daily order report.",
+          "Read the order list and reply templates. Write draft replies.",
+          "Don't send messages to customers yourself. Don't read card details.",
+          "Name reports by date. Drafts go in that day's drawer.",
+          "When a customer asks for a refund. When an order looks odd."
+        ]
+      ],
+      "copy": "Copy the page",
+      "copied": "Copied",
+      "use": "Keep it short: one line, one thing to do. Wherever the worker slips, add a line right there.",
+      "realTitle": "Set it up for real",
+      "realLead": "Save this page as a CLAUDE.md file at the top of the garden folder, or type /init to have the worker draft one and then edit it. If you use several AI tools, write the notebook in AGENTS.md and leave CLAUDE.md with the single line @AGENTS.md.",
+      "templates": [
+        {
+          "lang": "text",
+          "code": "# Sương Mai · December content\n\n## What this job is\nWrite captions and posts for Sương Mai handmade soap.\n\n## What it may do\n- Read everything in references/\n- Save drafts in outputs/, one folder per day\n\n## What it must not do\n- Don't change anything in inputs/\n- Don't read .env\n\n## Naming and where things go\n- File names: date-product-channel.md, e.g. 2026-12-11-lemongrass-soap-facebook.md\n\n## When to ask\n- Before overwriting an existing file\n- When the brief and the brand guide disagree",
+          "notes": [
+            {
+              "line": 3,
+              "text": "One sentence: what the worker is working on."
+            },
+            {
+              "line": 6,
+              "text": "The References shed."
+            },
+            {
+              "line": 10,
+              "text": "The Originals shed: look only."
+            },
+            {
+              "line": 11,
+              "text": "The key file stays outside the fence."
+            },
+            {
+              "line": 17,
+              "text": "When to come back and ask."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "# Sương Mai · design\n\n## What this job is\nMake banners, packaging and ad images for Sương Mai.\n\n## What it may do\n- Use the logo, colours and fonts in references/\n- Export print and web versions to outputs/, one folder per delivery\n\n## What it must not do\n- Don't edit the original files in inputs/\n- Don't use fonts or images without a licence\n\n## Naming and where things go\n- File names: date-product-size, e.g. 2026-12-11-tet-banner-1080x1350.png\n\n## When to ask\n- When colours or the logo need to change\n- Before sending files to the printer",
+          "notes": [
+            {
+              "line": 3,
+              "text": "One sentence: what the worker is working on."
+            },
+            {
+              "line": 6,
+              "text": "The References shed."
+            },
+            {
+              "line": 10,
+              "text": "The Originals shed: look only."
+            },
+            {
+              "line": 14,
+              "text": "File names say date, product and size."
+            },
+            {
+              "line": 18,
+              "text": "Anything sent outside: always ask first."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "# Sương Mai · sales\n\n## What this job is\nDraft replies to customers and a daily order report.\n\n## What it may do\n- Read the order list in inputs/ and reply templates in references/\n- Write draft replies to outputs/<date>/\n\n## What it must not do\n- Don't send messages to customers yourself\n- Don't read .env or card details\n\n## Naming and where things go\n- Reports: report-<date>.md\n\n## When to ask\n- When a customer asks for a refund\n- When an order looks odd",
+          "notes": [
+            {
+              "line": 3,
+              "text": "One sentence: what the worker is working on."
+            },
+            {
+              "line": 8,
+              "text": "The worker only drafts; you are the one who sends."
+            },
+            {
+              "line": 10,
+              "text": "A message sent to a customer can't be taken back."
+            },
+            {
+              "line": 11,
+              "text": "The key file stays outside the fence."
+            },
+            {
+              "line": 17,
+              "text": "Money and anything odd: always ask."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "One notebook page answers five questions: what this job is, what it may do, what it must not do, how to name and where to put things, and when to ask.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The /init command has the worker read the folder and draft a first CLAUDE.md.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "AGENTS.md is read only when there is no CLAUDE.md. To use both, have CLAUDE.md import AGENTS.md with the line @AGENTS.md.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "q": "Yesterday Mai told the worker “don't edit the original photos” during their chat. This morning, in a new session, the worker edits the originals directly again. What should she do?",
+    "options": [
+      "Repeat it loudly every morning before the worker starts",
+      "Write that line in the garden's instruction notebook",
+      "Add “please do a really good job” to the notebook",
+      "Copy the whole three-page process into the notebook"
+    ],
+    "answer": 1,
+    "explain": "A new session starts blank. An instruction carries over to the next day only when it is in the notebook, and one short, clear line is enough."
+  },
+  "summary": "Every morning the worker starts blank. Write instructions in the notebook: short, actionable, never contradicting; keep long documents on the shelf; and put each rule in the right notebook: yours, the garden's or one room's.",
+  "sources": {
+    "t41-memory": {
+      "title": "Manage Claude's memory",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/memory",
+      "date": "2026-12-11",
+      "note": "New sessions start fresh; where CLAUDE.md files live; @path imports; AGENTS.md; /init, /memory; auto memory; write specifically, under 200 lines, remove conflicting lines."
+    }
+  }
+}

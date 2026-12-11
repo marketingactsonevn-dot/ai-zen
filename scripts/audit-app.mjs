@@ -75,7 +75,8 @@ try {
       }))
       record.maps++
     }
-    const ids = quick ? [1, 5, 9, 13, 18, 19, 22, 25, 31, 34, 36, 38, 39] : Array.from({ length: 39 }, (_, i) => i + 1)
+    // 42 = III·03, Part 3's sample station (the only one built so far)
+    const ids = [...(quick ? [1, 5, 9, 13, 18, 19, 22, 25, 31, 34, 36, 38, 39] : Array.from({ length: 39 }, (_, i) => i + 1)), 42]
     for (const id of ids) {
       await page.evaluate((id) => { location.hash = `#/tram/${id}` }, id)
       await page.waitForFunction((id) => location.hash === `#/tram/${id}` && document.querySelector('.chapter-skip'), id)

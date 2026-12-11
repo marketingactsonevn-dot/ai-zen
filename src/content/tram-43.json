@@ -1,0 +1,660 @@
+{
+  "id": 43,
+  "kicker": "Rạng đông · Chọn thợ, nhóm lửa",
+  "crew": [
+    {
+      "name": "Thợ phụ",
+      "hint": "Nhanh tay"
+    },
+    {
+      "name": "Thợ chính",
+      "hint": "Vững tay"
+    },
+    {
+      "name": "Thợ cả",
+      "hint": "Giỏi nhất"
+    }
+  ],
+  "scenes": {
+    "jar": {
+      "label": "Thuê thợ cả để chia tin",
+      "aria": "Sân trước tiệm Sương Mai lúc rạng đông: ba người thợ đứng trên ba chiếc chiếu, hũ gạo có vạch son bên hiên, giỏ tre đựng 200 tin nhắn khách.",
+      "prompt": "Giao giỏ thư cho thợ",
+      "promptAgain": "Thử giao cho thợ khác",
+      "basket": "200 tin nhắn",
+      "jar": "Hũ gạo",
+      "count": "Đã giao {n}/2",
+      "open": "Giỏ này có 200 tin nhắn khách. Chia giúp chị thành ba khay: hỏi giá, khen, phàn nàn.",
+      "trays": "118 hỏi giá · 54 khen · 28 phàn nàn",
+      "says": [
+        "Thợ phụ chia xong. Vạch gạo gần như đứng yên.",
+        "Thợ chính chia xong. Vạch gạo tụt một đoạn.",
+        "Thợ cả chia xong. Vạch gạo tụt sâu."
+      ],
+      "same": "Ba khay y như lần trước.",
+      "busy": "Thợ đang chia, chờ chút.",
+      "done": "Kết quả giống hệt nhau, chỉ hũ gạo là khác.",
+      "insight": {
+        "text": "Việc đơn giản mà giao thợ cả thì kết quả không hơn, chỉ tốn gạo hơn.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Thợ phụ, thợ chính, thợ cả ứng với Haiku 5.5, Sonnet 5.5 và Opus 5.5 trong Claude Code, gọi tắt là haiku, sonnet, opus.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Còn một thợ nữa là Fable 5.2, giá gấp đôi Opus 5.5.",
+          "asOf": "2026-12-11",
+          "source": "t43-pricing",
+          "kind": "fact"
+        },
+        {
+          "text": "Ba lần chia giống hệt nhau ở đây là minh họa, không phải số đo.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "bowl": {
+      "label": "Trả công bằng gạo",
+      "aria": "Bàn viết thấp kê ngoài sân lúc sớm: lá thư của khách, cây bút lông; ba cái bát gạo của ba người thợ xếp hàng phía trước bàn.",
+      "prompt": "Cho thợ đọc, rồi viết",
+      "promptSwap": "Đổi thợ, làm lại",
+      "letter": "Thư khách",
+      "letterText": "Xà phòng hoa nhài có dùng cho da em bé được không? Nhà mình có bé tám tháng.",
+      "brush": "Viết thư trả lời",
+      "who": "Đang làm: {name}",
+      "bowl": "Bát gạo của {name}",
+      "needRead": "Em chưa đọc thư thì chưa viết được.",
+      "full": "Bát này đủ cả hai phần rồi. Đổi thợ để so.",
+      "reads": [
+        "Thợ phụ đọc thư: chưa tới một hạt gạo.",
+        "Thợ chính đọc thư: 4 hạt gạo.",
+        "Thợ cả đọc thư: 8 hạt, gấp đôi thợ chính."
+      ],
+      "writes": [
+        "Thợ phụ viết thư trả lời: thêm một hạt son.",
+        "Thợ chính viết thư trả lời dài bằng thư khách: 20 hạt son, gấp năm lúc đọc.",
+        "Thợ cả viết thư trả lời: 40 hạt son, gấp đôi thợ chính."
+      ],
+      "done": "Ở thợ nào cũng vậy: viết ra đắt gấp năm đọc vào.",
+      "insight": {
+        "text": "Thợ ăn công theo từng chữ đọc vào và viết ra, mà viết ra đắt hơn đọc vào.",
+        "asOf": "2026-12-11",
+        "source": "t43-pricing",
+        "kind": "fact"
+      },
+      "detail": [
+        {
+          "text": "Chữ ở đây là token, đơn vị chữ của model, xem trạm I·04. Giá USD cho mỗi triệu token đọc vào và viết ra: Haiku 5.5 là 0,10 và 0,50 tới mức 100.000 token, trên mức đó 0,50 và 2,50; Sonnet 5.5 là 2 và 10; Opus 5.5 là 4 và 20; Fable 5.2 là 8 và 40.",
+          "asOf": "2026-12-11",
+          "source": "t43-pricing",
+          "kind": "fact"
+        },
+        {
+          "text": "Cả bốn thợ đọc được tới 1 triệu token mỗi lần.",
+          "asOf": "2026-12-11",
+          "source": "t43-pricing",
+          "kind": "fact"
+        },
+        {
+          "text": "Số hạt gạo là minh họa theo tỷ lệ giá, không phải hóa đơn thật.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "steps": {
+      "label": "Lên bậc khi cần",
+      "aria": "Ba bậc đá dẫn lên hiên tiệm: thợ phụ đứng bậc dưới, thợ chính bậc giữa, thợ cả bậc trên. Một tờ việc nằm ở bậc dưới cùng.",
+      "prompt": "Bắt đầu từ bậc thấp",
+      "promptUp": "Thấy thiếu thì lên bậc",
+      "give": "Giao thợ này",
+      "up": "Lên một bậc",
+      "next": "Việc tiếp",
+      "count": "Việc {n}/6",
+      "open": "Việc nào cũng đưa thợ phụ trước. Thấy thiếu thì mới lên bậc.",
+      "jobs": [
+        {
+          "t": "Chia 200 tin nhắn khách vào ba khay",
+          "right": 0,
+          "ok": "Thợ phụ chia đúng cả 200 tin.",
+          "low": "",
+          "high": "Thợ phụ đã làm đúng việc này. Lên bậc chỉ tốn gạo hơn."
+        },
+        {
+          "t": "Viết 20 mô tả sản phẩm đúng giọng tiệm",
+          "right": 1,
+          "ok": "Thợ chính viết đủ 20 câu, đọc lên đúng giọng Sương Mai.",
+          "low": "Đủ 20 câu nhưng câu nào cũng na ná nhau, chưa ra giọng tiệm.",
+          "high": "Thợ cả viết hay ngang thợ chính mà tốn gạo gấp đôi."
+        },
+        {
+          "t": "Trả lời một khách phàn nàn vì giao trễ",
+          "right": 1,
+          "ok": "Thợ chính xin lỗi, hẹn ngày giao mới và tặng phí giao lần sau.",
+          "low": "Thợ phụ xin lỗi chung chung, quên hẹn ngày giao mới.",
+          "high": "Thợ cả trả lời ổn, nhưng thợ chính cũng làm được với nửa số gạo."
+        },
+        {
+          "t": "Đọc hợp đồng nhà phân phối, tìm điều khoản bất lợi",
+          "right": 2,
+          "ok": "Thợ cả chỉ ra điều khoản phạt khi giao trễ. Chị Mai vẫn đọc lại trước khi ký.",
+          "low": "Bản tóm tắt gọn gàng nhưng sót điều khoản phạt khi giao trễ.",
+          "high": ""
+        },
+        {
+          "t": "Lên kế hoạch bán hàng mùa Tết",
+          "right": 2,
+          "ok": "Thợ cả lên kế hoạch ba tuần trước Tết, có cả hàng quà biếu.",
+          "low": "Kế hoạch quên hàng quà biếu, món bán chạy nhất dịp Tết.",
+          "high": ""
+        },
+        {
+          "t": "Tìm vì sao bảng đơn lệch số mỗi cuối tuần",
+          "right": 2,
+          "ok": "Thợ cả tìm ra: đơn sau 17 giờ Chủ nhật bị tính sang tuần sau.",
+          "low": "Thợ đoán là do nhập tay sai, chưa chỉ ra chỗ lệch.",
+          "high": ""
+        }
+      ],
+      "done": "Sáu việc đều đã có người làm.",
+      "insight": {
+        "text": "Chọn thợ nhỏ nhất làm đúng việc. Chỉ lên bậc khi thấy cùng một kiểu sai lặp lại.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Trong Claude Code, đổi thợ giữa chừng bằng lệnh /model, chọn thợ khi mở phiên bằng cờ --model, đặt thợ mặc định bằng khóa model trong file settings.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Lời giải ở đây là ý kiến biên tập. Việc pháp lý, tiền bạc vẫn cần người đọc lại.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "blind": {
+      "label": "Nếm mà không nhìn nhãn",
+      "aria": "Khay gỗ trên quầy với hai tờ kết quả đã che tên người làm; bên phải, tấm mành tre buông che hũ gạo.",
+      "prompt": "Chọn tờ bạn thích hơn",
+      "promptPull": "Kéo mành lên",
+      "count": "Vòng {n}/3",
+      "sides": [
+        "Tờ trái",
+        "Tờ phải"
+      ],
+      "pick": "Chọn {side}",
+      "hidden": "Tên người làm còn che",
+      "picks": "Tờ bạn chọn",
+      "pull": "Kéo mành",
+      "open": "Hai thợ làm cùng một việc, chị che tên rồi. Em thích tờ nào?",
+      "rounds": [
+        {
+          "task": "Viết mô tả cho xà phòng hoa nhài",
+          "sheets": [
+            {
+              "by": 1,
+              "t": "Xà phòng hoa nhài ủ dầu dừa sáu tuần. Mùi dịu, rửa sạch mà không khô tay."
+            },
+            {
+              "by": 2,
+              "t": "Xà phòng hoa nhài ủ dầu dừa sáu tuần: bọt mịn, thơm dịu như vườn lúc sớm, rửa xong tay vẫn mềm."
+            }
+          ]
+        },
+        {
+          "task": "Trả lời khách hỏi phí giao hàng",
+          "sheets": [
+            {
+              "by": 2,
+              "t": "Dạ, đơn từ 300 nghìn tiệm giao miễn phí trong thành phố. Đơn nhỏ hơn, phí giao 25 nghìn ạ."
+            },
+            {
+              "by": 1,
+              "t": "Dạ, tiệm miễn phí giao cho đơn từ 300 nghìn trong thành phố, đơn dưới mức đó phí 25 nghìn ạ."
+            }
+          ]
+        },
+        {
+          "task": "Tìm vì sao bảng đơn lệch số mỗi cuối tuần",
+          "sheets": [
+            {
+              "by": 1,
+              "t": "Có thể nhân viên nhập tay sai vào cuối tuần. Nên xem lại cách nhập đơn."
+            },
+            {
+              "by": 2,
+              "t": "Đơn sau 17 giờ Chủ nhật mang giờ của máy chủ nên bị tính sang tuần sau. Đổi cột ngày sang giờ Việt Nam là khớp."
+            }
+          ]
+        }
+      ],
+      "rice": [
+        "chưa tới một nhúm gạo",
+        "nửa bát gạo",
+        "một bát gạo"
+      ],
+      "reveal": "Hai việc đầu, tờ thợ chính ngang tờ thợ cả mà chỉ tốn nửa số gạo. Việc tìm lỗi, tờ thợ cả chỉ ra chỗ lệch, tờ kia chỉ đoán.",
+      "taste": "Bạn chọn thợ chính {a} lần, thợ cả {b} lần. Chọn khác cũng không sai: đó là gu của bạn.",
+      "insight": {
+        "text": "Thử hai thợ trên chính việc của mình, rồi mới đổi thợ quen.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Thử ở nhà: mở hai phiên trên cùng dự án, đưa cùng một lời nhờ, đổi thợ ở một phiên bằng lệnh /model, rồi so kết quả.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Lệnh /usage, gọi tắt /cost, ước chi phí của phiên theo giá niêm yết.",
+          "asOf": "2026-12-11",
+          "source": "t43-costs",
+          "kind": "fact"
+        },
+        {
+          "text": "Các tờ mẫu ở đây là minh họa. Khi có thợ mới, nên thử lại trên việc của bạn.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "bridge": {
+      "label": "Chuyền tay theo chặng",
+      "aria": "Con suối nhỏ trước tiệm và cây cầu bốn tấm ván, mỗi tấm là một chặng làm trang bộ quà Tết: Tìm tư liệu, Lên kế hoạch, Làm, Soát. Bên kia suối là cổng vườn.",
+      "prompt": "Chọn thợ cho từng chặng",
+      "promptGo": "Cho trang qua cầu",
+      "go": "Cho trang qua cầu",
+      "stages": [
+        "Tìm tư liệu",
+        "Lên kế hoạch",
+        "Làm",
+        "Soát"
+      ],
+      "empty": "Chưa có thợ",
+      "plank": "Chặng {stage}: {who}. Bấm để đổi thợ.",
+      "page": "Trang bộ quà Tết",
+      "open": "Làm trang bộ quà Tết qua bốn chặng. Mỗi tấm ván chị đặt một người thợ.",
+      "needAll": "Tấm ván nào cũng cần một người thợ.",
+      "why": {
+        "plan": "Thợ phụ chọn hướng: trang lệch ngay từ đầu và trôi theo dòng suối.",
+        "planMid": "Kế hoạch tạm được nhưng thiếu ý chính cho mùa Tết. Chỗ chọn hướng cần thợ giỏi nhất.",
+        "check": "Trang tới cổng còn sót giá cũ ở hai món. Chặng Soát cần mắt tinh nhất.",
+        "doLow": "Chặng Làm giao thợ phụ: trang đủ ý nhưng câu chữ còn vụng.",
+        "doHigh": "Chặng Làm giao thợ cả: đẹp ngang thợ chính mà tốn gạo gấp đôi.",
+        "find": "Tìm tư liệu là đọc nhiều: thợ phụ làm đúng mà tốn ít gạo nhất."
+      },
+      "ok": "Trang tới cổng, đúng hướng và sạch lỗi.",
+      "compare": [
+        "Chia theo chặng",
+        "Thợ cả làm hết",
+        "Thợ phụ làm hết"
+      ],
+      "results": [
+        "Trang đẹp",
+        "Trang đẹp",
+        "Trang lệch hướng"
+      ],
+      "compareSay": "Chia theo chặng tốn chưa tới nửa số gạo của thợ cả làm hết, mà trang đẹp hơn hẳn thợ phụ làm hết.",
+      "insight": {
+        "text": "Thợ giỏi lo chỗ chọn hướng và chỗ soát lỗi, thợ vừa lo phần làm, thợ phụ lo phần tìm.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Trong Claude Code, bí danh opusplan dùng Opus khi lập kế hoạch và Sonnet khi làm.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Thợ riêng (subagent) có trường model, có ngữ cảnh riêng, và chỉ gửi báo cáo cuối về phiên chính.",
+          "asOf": "2026-12-11",
+          "source": "t43-subagents",
+          "kind": "fact"
+        },
+        {
+          "text": "Skill cũng có trường model trong phần đầu file, để một việc luôn gọi đúng thợ.",
+          "asOf": "2026-12-11",
+          "source": "t43-skills",
+          "kind": "fact"
+        },
+        {
+          "text": "Ba bát gạo là minh họa.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "cases": {
+      "label": "Ba buổi sáng chọn thợ",
+      "aria": "Quầy tiệm xà phòng với ba đèn lồng Đúng việc, Đỡ phiền, An toàn; người thợ sau quầy và ba thẻ cách chọn thợ.",
+      "prompt": "Chọn thợ cho ca này",
+      "axes": [
+        "Đúng việc",
+        "Đỡ phiền",
+        "An toàn"
+      ],
+      "count": "Ngày {n}/3",
+      "next": "Ngày tiếp",
+      "done": "Cả ba mặt đều đủ.",
+      "open": "Ba buổi sáng, ba việc. Chị chọn thợ nào?",
+      "cases": [
+        {
+          "q": "Mỗi sáng có 200 tin nhắn mới cần chia vào ba khay.",
+          "options": [
+            {
+              "t": "Thợ phụ chia, kèm 20 tin chia sẵn để so lại",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Nhanh, rẻ, và có mẫu để biết thợ chia đúng."
+            },
+            {
+              "t": "Gọi thợ cả cho chắc",
+              "s": [
+                3,
+                1,
+                3
+              ],
+              "say": "Kết quả không hơn, mà sáng nào cũng tốn gạo gấp nhiều lần."
+            },
+            {
+              "t": "Tự chia tay",
+              "s": [
+                3,
+                0,
+                3
+              ],
+              "say": "Mất cả buổi sáng, còn thợ thì ngồi chơi."
+            }
+          ]
+        },
+        {
+          "q": "Khách đứng chờ ở quầy, cần sửa gấp một câu mô tả trên trang.",
+          "options": [
+            {
+              "t": "Thợ chính sửa, nói đúng một câu cần sửa",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Xong trong lúc khách còn đứng đó."
+            },
+            {
+              "t": "Gọi thợ cả rồi bàn cả kế hoạch trang",
+              "s": [
+                2,
+                0,
+                3
+              ],
+              "say": "Khách bỏ đi trong lúc chờ."
+            },
+            {
+              "t": "Để chiều rảnh rồi sửa",
+              "s": [
+                0,
+                2,
+                3
+              ],
+              "say": "Câu sai nằm trên trang cả buổi, khách đọc rồi đi."
+            }
+          ]
+        },
+        {
+          "q": "Bảng khách có số điện thoại và địa chỉ. Cần lọc ra khách mua lại.",
+          "options": [
+            {
+              "t": "Hỏi dữ liệu đi tới đâu, bỏ hai cột đó rồi mới giao",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Thợ vẫn lọc được, mà thông tin riêng của khách ở lại tiệm."
+            },
+            {
+              "t": "Giao cả bảng cho thợ giỏi nhất",
+              "s": [
+                3,
+                3,
+                0
+              ],
+              "say": "Số điện thoại và địa chỉ khách đã rời khỏi tiệm."
+            },
+            {
+              "t": "Đổi sang thợ phụ cho rẻ",
+              "s": [
+                2,
+                3,
+                0
+              ],
+              "say": "Rẻ hơn, nhưng dữ liệu vẫn rời tiệm như cũ."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Chọn thợ theo ba thứ: việc khó tới đâu, thời gian quý tới đâu, và dữ liệu được phép đi tới đâu.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Claude Code có chế độ nhanh, bật bằng /fast: viết ra nhanh hơn, giá cao hơn.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Muốn dữ liệu không rời máy thì chạy thợ ngay trên máy, xem trạm II·14. Lời giải ở đây là ý kiến biên tập.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "rules": {
+      "label": "Bảng chọn thợ",
+      "aria": "Chị Mai cạnh hũ gạo và cây cột treo ba chiếc nón của ba người thợ; ba con dấu Bán hàng, Làm nội dung, Sổ sách và tờ bảng chọn thợ của tiệm.",
+      "prompt": "Chọn một con dấu",
+      "open": "Giờ chị viết bảng chọn thợ treo ở cổng.",
+      "levels": [
+        {
+          "name": "Bán hàng",
+          "for": "Trả lời khách, tin khuyến mãi, kế hoạch mùa"
+        },
+        {
+          "name": "Làm nội dung",
+          "for": "Mô tả, bài đăng, tư liệu, ảnh"
+        },
+        {
+          "name": "Sổ sách",
+          "for": "Bảng đơn, báo cáo, đối chiếu số"
+        }
+      ],
+      "sheetTitle": "Bảng chọn thợ của tiệm · {level}",
+      "rows": [
+        "Thợ quen",
+        "Gọi thợ phụ",
+        "Gọi thợ cả",
+        "Trước khi lên bậc"
+      ],
+      "sheets": [
+        [
+          "Thợ chính: trả lời khách, viết tin khuyến mãi.",
+          "Chia tin nhắn, gắn nhãn đơn, tóm tắt đánh giá.",
+          "Lên kế hoạch mùa Tết, đọc hợp đồng nhà phân phối.",
+          "Đủ đồ chưa? Thợ tự kiểm được chưa? Việc khó thật không? Cùng kiểu sai có lặp không?"
+        ],
+        [
+          "Thợ chính: viết mô tả, bài đăng, kịch bản video ngắn.",
+          "Tìm tư liệu, đổi định dạng, đặt tên ảnh.",
+          "Chọn hướng cho cả mùa nội dung, soát bản cuối.",
+          "Đủ đồ chưa? Thợ tự kiểm được chưa? Việc khó thật không? Cùng kiểu sai có lặp không?"
+        ],
+        [
+          "Thợ chính: đối chiếu bảng, viết báo cáo tuần.",
+          "Gom số từ nhiều file, chép số liệu sang bảng.",
+          "Tìm vì sao số lệch, soát báo cáo trước khi gửi.",
+          "Đủ đồ chưa? Thợ tự kiểm được chưa? Việc khó thật không? Cùng kiểu sai có lặp không?"
+        ]
+      ],
+      "copy": "Chép bảng chọn thợ",
+      "copied": "Đã chép",
+      "use": "Dán tờ này vào sổ dặn việc để người thợ biết việc nào gọi ai. Muốn đặt thợ thật thì cài thêm phần bên dưới.",
+      "realTitle": "Cài thật cho Claude Code",
+      "realLead": "Thợ quen đặt trong file settings cá nhân; thợ riêng cho một việc là một file trong thư mục agents; skill cũng chọn được thợ. Tên file là ví dụ, đổi theo việc của bạn.",
+      "files": [
+        "~/.claude/settings.json",
+        ".claude/agents/tim-tu-lieu.md",
+        ".claude/skills/soat-bao-cao/SKILL.md"
+      ],
+      "templates": [
+        {
+          "lang": "json",
+          "code": "{\n  \"model\": \"sonnet\"\n}",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Thợ quen cho mọi phiên: thợ chính."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "---\nname: tim-tu-lieu\ndescription: Tìm tư liệu cho bài viết. Dùng khi cần đọc nhiều nguồn rồi tóm tắt.\nmodel: haiku\n---\nĐọc các nguồn được giao, ghi ý chính kèm đường dẫn. Không viết bài.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Tên của thợ riêng."
+            },
+            {
+              "line": 3,
+              "text": "Khi nào gọi thợ này."
+            },
+            {
+              "line": 4,
+              "text": "Thợ phụ cho việc tìm rộng."
+            },
+            {
+              "line": 6,
+              "text": "Lời dặn riêng cho thợ này."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "---\nname: soat-bao-cao\ndescription: Soát báo cáo số liệu trước khi gửi.\nmodel: opus\n---\nĐối chiếu từng con số với bảng gốc, ghi chỗ lệch và lý do.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Khi nào dùng skill này."
+            },
+            {
+              "line": 4,
+              "text": "Việc soát luôn gọi thợ cả."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Đặt một thợ quen cho phần lớn việc, và gắn thợ riêng cho việc đặc biệt.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Thợ quen cho mọi phiên đặt bằng khóa model trong file ~/.claude/settings.json.",
+          "asOf": "2026-12-11",
+          "source": "t43-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Thợ riêng là subagent: một file trong .claude/agents, cần name và description, có thể thêm model.",
+          "asOf": "2026-12-11",
+          "source": "t43-subagents",
+          "kind": "fact"
+        },
+        {
+          "text": "Skill đặt trong .claude/skills, phần đầu file có thể ghi model để việc đó luôn gọi đúng thợ.",
+          "asOf": "2026-12-11",
+          "source": "t43-skills",
+          "kind": "fact"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "q": "Mỗi sáng có 200 tin nhắn cần chia vào ba khay: hỏi giá, khen, phàn nàn. Giao cho ai?",
+    "options": [
+      "Thợ phụ, kèm vài tin chia mẫu",
+      "Thợ cả cho chắc",
+      "Mỗi ngày đổi một thợ",
+      "Tự chia tay"
+    ],
+    "answer": 0,
+    "explain": "Việc đơn giản và lặp lại: thợ phụ làm đúng mà tốn ít gạo nhất. Vài tin chia mẫu giúp bạn so lại."
+  },
+  "summary": "Giao việc cho thợ nhỏ nhất làm đúng, để thợ giỏi lo chỗ chọn hướng và soát lỗi, và thử trên chính việc của mình trước khi đổi thợ.",
+  "sources": {
+    "t43-models": {
+      "title": "Model configuration",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/model-config",
+      "date": "2026-12-11",
+      "note": "Bí danh haiku, sonnet, opus, fable, opusplan; /model, --model, khóa model; chế độ nhanh /fast."
+    },
+    "t43-pricing": {
+      "title": "Pricing",
+      "publisher": "Anthropic · Claude Docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "date": "2026-12-11",
+      "note": "Giá USD mỗi triệu token đọc vào và viết ra, ngữ cảnh 1 triệu token."
+    },
+    "t43-subagents": {
+      "title": "Create custom subagents",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "date": "2026-12-11"
+    },
+    "t43-skills": {
+      "title": "Agent Skills",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/skills",
+      "date": "2026-12-11"
+    },
+    "t43-costs": {
+      "title": "Manage costs effectively",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/costs",
+      "date": "2026-12-11"
+    }
+  }
+}

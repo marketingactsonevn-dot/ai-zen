@@ -1,0 +1,637 @@
+{
+  "id": 45,
+  "kicker": "Rạng đông · Chọn thợ, nhóm lửa",
+  "slots": [
+    "Làm gì",
+    "Ở đâu",
+    "Không được làm gì",
+    "Thế nào là xong",
+    "Tự kiểm bằng gì",
+    "Để kết quả ở đâu"
+  ],
+  "quiz": {
+    "q": "Chị Mai nhờ “Viết mô tả cho bộ quà Tết”. Thợ viết xong, có mô tả hứa “trị mụn”. Lời dặn thiếu viên đá nào?",
+    "options": [
+      "Không được làm gì",
+      "Để kết quả ở đâu",
+      "Ở đâu",
+      "Làm gì"
+    ],
+    "answer": 0,
+    "explain": "Chị chưa nói điều cấm, nên thợ không biết lời hứa chữa bệnh là không được."
+  },
+  "summary": "Dặn đủ sáu câu, bảo thợ vẽ kế hoạch trước việc lớn, trao cây thước để thợ tự đo, và làm thử một mẻ nhỏ trước.",
+  "sources": {
+    "t45-modes": {
+      "title": "Permission modes",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "date": "2026-12-11",
+      "note": "Chế độ plan chỉ khám phá và đề xuất kế hoạch; đổi bằng Shift+Tab hoặc claude --permission-mode plan."
+    },
+    "t45-checkpoint": {
+      "title": "Checkpointing",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/checkpointing",
+      "date": "2026-12-11",
+      "note": "/rewind hoặc Esc hai lần; không hoàn tác việc làm ngoài Claude Code."
+    },
+    "t45-memory": {
+      "title": "Manage Claude's memory",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/memory",
+      "date": "2026-12-11"
+    }
+  },
+  "scenes": {
+    "notes": {
+      "label": "Dọn kệ trưng bày",
+      "aria": "Sáng sớm trước hiên tiệm: kệ gỗ ba tầng phủ bụi, trên tầng giữa có tháp quà Tết buộc dây son; thợ mới cầm khăn đứng chờ; trên bàn thấp phía trước là ba tờ dặn chị Mai vừa viết.",
+      "prompt": "Trao thợ một tờ dặn",
+      "promptAgain": "Thử tờ dặn khác",
+      "open": "Thợ mới vào làm sáng nay. Chị viết ba tờ, đưa thợ một tờ xem sao.",
+      "task": "Dọn kệ trưng bày trước giờ mở cửa",
+      "count": "Đã thử {n}/3 tờ",
+      "working": "Thợ đọc tờ dặn rồi bắt tay vào làm.",
+      "notes": [
+        {
+          "t": "Dọn kệ.",
+          "say": "Thợ dỡ cả tháp quà, xếp thẳng hàng như mọi bánh xà phòng."
+        },
+        {
+          "t": "Dọn kệ xà phòng.",
+          "say": "Kệ sạch, nhưng tháp quà bị dồn vào góc, dây son tuột ra."
+        },
+        {
+          "t": "Lau bụi kệ xà phòng, giữ nguyên tháp quà, xong thì gọi chị.",
+          "say": "Kệ sạch, tháp quà còn nguyên, thợ đứng chờ ở cửa."
+        }
+      ],
+      "reset": "Tháp quà xếp lại như cũ.",
+      "done": "Thợ làm đúng từng chữ. Chữ nào chị không viết, thợ phải đoán.",
+      "insight": {
+        "text": "Thợ hiểu lời dặn theo nghĩa đen, điều bạn không nói thì thợ phải tự đoán.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Lúc mở phiên, Claude Code nạp file CLAUDE.md của thư mục dự án.",
+          "asOf": "2026-12-11",
+          "source": "t45-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Điều luôn đúng ở mọi việc thì ghi vào CLAUDE.md một lần, khỏi nhắc lại trong từng lời dặn.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "path": {
+      "label": "Sáu viên đá lát lối",
+      "aria": "Lối đá trên sân cát dẫn tới kệ: sáu chỗ trống, mỗi chỗ khắc một câu hỏi của lời dặn; phía trên treo các mảnh câu để chọn; thợ đứng ở đầu lối chờ đi.",
+      "prompt": "Lát từng viên đá",
+      "promptGo": "Cho thợ đi khi sẵn sàng",
+      "promptAgain": "Lát lại chỗ còn hở",
+      "kicker": "Lời nhờ vội",
+      "job": "Viết mô tả cho bộ quà Tết.",
+      "count": "Đá đã lát {n}/6",
+      "pick": "Chọn mảnh câu cho chỗ “{slot}”",
+      "go": "Cho thợ đi",
+      "cracked": "Đá nứt",
+      "empty": "Còn trống",
+      "slots": [
+        {
+          "good": "12 mô tả ngắn cho bộ quà Tết, đăng tuần sau.",
+          "vague": "Viết mô tả cho hay.",
+          "miss": "Thợ không biết viết bao nhiêu, cho dịp nào: viết ba mô tả rồi đứng hỏi lại."
+        },
+        {
+          "good": "12 ảnh trong ngăn Quà Tết; chỉ viết chữ, không đụng ảnh.",
+          "vague": "Ảnh trong máy ấy.",
+          "miss": "Thợ chỉnh luôn màu ảnh cho đẹp, ảnh gốc bị đè."
+        },
+        {
+          "good": "Không hứa chữa bệnh, không quá ba câu.",
+          "vague": "Đừng viết linh tinh.",
+          "miss": "Một mô tả hứa trị mụn."
+        },
+        {
+          "good": "Ảnh nào cũng có mô tả và ba từ khóa của tiệm.",
+          "vague": "Khi thấy ổn là được.",
+          "miss": "Thợ viết mãi không dừng, sửa đi sửa lại câu đầu."
+        },
+        {
+          "good": "So với năm mô tả mẫu đã duyệt, đếm câu.",
+          "vague": "Đọc lại cho kỹ.",
+          "miss": "Thợ báo xong, mà vẫn còn mô tả dài bốn câu."
+        },
+        {
+          "good": "Một bảng mới trong ngăn Kết quả, ghi ngày.",
+          "vague": "Gửi chị sau.",
+          "miss": "Giấy viết xong chất ngay giữa lối, chị tìm mãi."
+        }
+      ],
+      "more": "Còn {n} chỗ hở khác trên lối.",
+      "full": "Đủ sáu viên: thợ đọc giấy, gật đầu, đi một mạch.",
+      "insight": {
+        "text": "Lời dặn tốt trả lời sáu câu: làm gì, ở đâu, không được làm gì, thế nào là xong, tự kiểm bằng gì, để kết quả ở đâu.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Sáu câu là khung biên tập, nối công thức lời nhờ ở trạm I·12. Viết mất hai phút mà đỡ nhiều lần làm lại.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Với Claude Code, chỉ đường dẫn tới file thay vì dán cả nội dung, ví dụ thư mục ảnh và file giọng tiệm. Bản đầy đủ có ở trang cuối.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Phần đã có trong CLAUDE.md thì không cần nhắc lại.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "plan": {
+      "label": "Vẽ trên cát trước khi làm",
+      "aria": "Sân cát sau tiệm: một khay cát dựng trên giá, thợ cầm que vẽ năm bước của việc sắp lại kho ảnh; chị Mai cầm con dấu duyệt; hũ gạo trả công đặt cạnh.",
+      "prompt": "Sửa kế hoạch rồi duyệt",
+      "promptAgain": "Sửa kế hoạch rồi duyệt",
+      "kicker": "Việc sáng nay",
+      "job": "Sắp lại kho ảnh theo kênh đăng.",
+      "open": "Thợ vẽ kế hoạch trên cát trước, chưa đụng tới ảnh nào.",
+      "steps": [
+        "Liệt kê ảnh và kênh đã đăng",
+        "Chép một bản vào thư mục Ảnh gốc",
+        "Tạo ba ngăn: Web, Facebook, Sàn",
+        "Chuyển ảnh vào đúng ngăn",
+        "Báo lại ảnh chưa rõ kênh"
+      ],
+      "bad": 1,
+      "add": "Đếm lại ảnh, khớp số trước và sau",
+      "addSpot": "Thêm bước đếm lại",
+      "strike": "Gạch bước này",
+      "unstrike": "Bỏ gạch",
+      "stamp": "Đóng dấu duyệt",
+      "skip": "Cho làm luôn",
+      "again": "Làm lại từ kế hoạch",
+      "needBad": "Bước “Chép vào Ảnh gốc” trái sổ dặn việc: Ảnh gốc không ai được đụng.",
+      "needKeep": "Bước “{step}” cần giữ lại.",
+      "needCount": "Chưa có bước tự kiểm: thêm bước đếm lại ảnh.",
+      "working": "Thợ làm theo kế hoạch đã duyệt.",
+      "approved": "Làm một lượt là xong, số ảnh trước và sau khớp nhau.",
+      "skipped": "Làm xong mới thấy đã chép nhầm vào Ảnh gốc: dọn rồi làm lại hai lần, hũ gạo vơi gấp ba.",
+      "insight": {
+        "text": "Sửa kế hoạch rẻ hơn nhiều so với sửa kết quả, nên việc đụng tới nhiều thứ thì bảo thợ vẽ kế hoạch trước.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Chế độ plan trong Claude Code chỉ khám phá và đề xuất kế hoạch, chưa sửa gì.",
+          "asOf": "2026-12-11",
+          "source": "t45-modes",
+          "kind": "fact"
+        },
+        {
+          "text": "Đổi sang chế độ plan bằng Shift+Tab, hoặc mở phiên bằng claude --permission-mode plan.",
+          "asOf": "2026-12-11",
+          "source": "t45-modes",
+          "kind": "fact"
+        },
+        {
+          "text": "Nấc “Chỉ xem, lên kế hoạch” của then cổng ở trạm III·03 chính là chế độ này. “Gấp ba” là minh họa.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "measure": {
+      "label": "Trao cây thước",
+      "aria": "Bàn làm việc trong hiên: giá gỗ treo ba dụng cụ đo là thước tre, tờ mẫu đã duyệt và sổ gốc; trên giá vẽ dựng một tờ việc; thợ đứng cạnh chờ dụng cụ.",
+      "prompt": "Chọn thước cho việc",
+      "open": "Mỗi việc một cây thước riêng. Trao đúng thước, thợ tự đo trước khi báo.",
+      "promptAgain": "Chọn dụng cụ khác",
+      "count": "Việc {n}/4",
+      "tools": [
+        {
+          "name": "Thước tre",
+          "hint": "Đếm, đo"
+        },
+        {
+          "name": "Tờ mẫu",
+          "hint": "Bản đã duyệt"
+        },
+        {
+          "name": "Sổ gốc",
+          "hint": "Số để đối chiếu"
+        }
+      ],
+      "none": "Không trao gì",
+      "jobs": [
+        {
+          "t": "Viết mô tả sản phẩm",
+          "right": 0,
+          "ok": "Thợ đếm câu, khoanh một mô tả dài bốn câu, sửa xong mới báo."
+        },
+        {
+          "t": "Cắt ảnh vuông cho trang",
+          "right": 0,
+          "ok": "Thợ đo cạnh từng ảnh, khoanh một ảnh chưa vuông, cắt lại rồi báo."
+        },
+        {
+          "t": "Khung bài đăng Tết",
+          "right": 1,
+          "ok": "Thợ đặt cạnh tờ mẫu, khoanh dòng tựa lệch chỗ, sửa rồi báo."
+        },
+        {
+          "t": "Bảng bán hàng tuần",
+          "right": 2,
+          "ok": "Thợ cộng tổng rồi so với sổ gốc, khoanh dòng chép thiếu, sửa rồi báo."
+        }
+      ],
+      "wrong": "Thợ đo bằng {tool} mà không thấy lỗi, dụng cụ quay về giá.",
+      "bare": "Thợ báo xong ngay. Lỗi chỉ lộ ra khi chị Mai kiểm.",
+      "done": "Thợ tự đo, tự khoanh, sửa xong mới báo. Chị khỏi phải hỏi xong chưa.",
+      "insight": {
+        "text": "Đừng hỏi thợ đã xong chưa, hãy trao cây thước để thợ tự đo.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Thước tốt nhất chạy được và cho ra đúng hoặc sai, như bài kiểm thử. Thước cảm tính như “đẹp chưa” thì người tự xem.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Claude Code nạp CLAUDE.md khi mở phiên, nên lệnh kiểm ghi ở đó thì thợ tự chạy được mỗi lần.",
+          "asOf": "2026-12-11",
+          "source": "t45-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "batch": {
+      "label": "Làm thử một mẻ",
+      "aria": "Bốn mươi hộp quà xếp bậc trên hiên, mỗi hộp một tấm thiệp; cần gạt hai nấc Làm cả 40 và Làm 4 hộp đầu; bên trái là cặp thiệp trước và sau đặt cạnh nhau.",
+      "prompt": "Gạt cần chọn cách làm",
+      "open": "Bốn mươi hộp, một lời dặn. Cho thợ làm thế nào đây?",
+      "promptFind": "Dò cặp thiệp tìm chỗ lạ",
+      "promptAgain": "Gạt cần, làm thử mẻ nhỏ",
+      "kicker": "Việc trước Tết",
+      "job": "Thay thiệp cho 40 hộp quà: lời chúc mới, ký tên tiệm.",
+      "lever": [
+        "Làm cả 40",
+        "Làm 4 hộp đầu"
+      ],
+      "leverName": "Cần gạt",
+      "go": "Cho thợ làm",
+      "more": "Làm tiếp 36 hộp",
+      "before": "Thiệp cũ",
+      "after": "Thiệp mới",
+      "greet": "Xuân an khang",
+      "greetOld": "Chúc mừng năm mới",
+      "sign": "Tiệm Sương Mai",
+      "signOld": "Thân tặng",
+      "price": "120.000đ",
+      "changes": [
+        {
+          "name": "Lời chúc",
+          "say": "Lời chúc mới: chị có nhờ đổi."
+        },
+        {
+          "name": "Chữ ký",
+          "say": "Ký tên tiệm: chị có nhờ đổi."
+        },
+        {
+          "name": "Giá in",
+          "say": "Giá in trên thiệp: không ai nhờ. Chị thêm vào lời dặn: không in giá."
+        }
+      ],
+      "all": "Thợ làm một mạch cả 40 hộp. Tấm nào cũng in giá: phải gỡ cả 40.",
+      "first": "Mẻ đầu xong 4 hộp. Dò cặp thiệp trước khi làm tiếp.",
+      "leak": "Chưa dò cặp thiệp: lỗi giá lọt vào cả 40 hộp.",
+      "rest": "Chỉ 4 hộp làm lại. Lời dặn đã sửa, 36 hộp còn lại sạch.",
+      "insight": {
+        "text": "Việc lớn thì làm thử một mẻ nhỏ trước, và xem chỗ đã đổi chứ đừng chỉ nghe báo cáo.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Câu nhờ mẫu: “Trước khi làm, hỏi tôi tối đa 3 câu nếu có chỗ chưa rõ.” Với code, xem phần thay đổi bằng git diff.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Quay lại trước một lượt bằng /rewind hoặc bấm Esc hai lần.",
+          "asOf": "2026-12-11",
+          "source": "t45-checkpoint",
+          "kind": "fact"
+        },
+        {
+          "text": "Điểm lưu không hoàn tác được việc làm ngoài Claude Code, như đăng bài.",
+          "asOf": "2026-12-11",
+          "source": "t45-checkpoint",
+          "kind": "fact"
+        }
+      ]
+    },
+    "cases": {
+      "label": "Ba câu nhờ trong ngày",
+      "aria": "Quầy tiệm với ba đèn lồng Đúng việc, Đỡ phiền, An toàn treo dưới mái; thợ đứng sau quầy; ba thẻ cách giao việc ghim trước quầy.",
+      "prompt": "Chọn cách giao việc",
+      "axes": [
+        "Đúng việc",
+        "Đỡ phiền",
+        "An toàn"
+      ],
+      "count": "Lời nhờ {n}/3",
+      "next": "Lời nhờ tiếp",
+      "done": "Cả ba đèn đều sáng.",
+      "open": "Hôm nay có ba lời nhờ. Mỗi lời một cách giao.",
+      "cases": [
+        {
+          "q": "Sáng: chị Mai muốn làm lại trang của tiệm cho đẹp hơn.",
+          "options": [
+            {
+              "t": "Cho thợ hỏi trước, đưa ba trang mẫu chị thích, bảo vẽ kế hoạch rồi mới làm",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Thợ hỏi hai câu, vẽ kế hoạch, chị sửa một chỗ rồi duyệt. Làm một lần là xong."
+            },
+            {
+              "t": "Giao nguyên câu rồi đi chợ",
+              "s": [
+                1,
+                1,
+                3
+              ],
+              "say": "Thợ đoán “đẹp” theo ý mình, trang phải làm lại hai lần."
+            },
+            {
+              "t": "Đưa ba trang mẫu, bảo làm luôn",
+              "s": [
+                3,
+                1,
+                3
+              ],
+              "say": "Đúng hướng nhờ có mẫu, nhưng không có kế hoạch nên chị sửa nhiều chỗ sau."
+            }
+          ]
+        },
+        {
+          "q": "Trưa: mô tả số 7 có một lỗi chính tả.",
+          "options": [
+            {
+              "t": "Nói thẳng một câu: chữ nào, ở mô tả số 7",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Một phút là xong."
+            },
+            {
+              "t": "Viết đủ sáu dòng và bảo vẽ kế hoạch",
+              "s": [
+                3,
+                1,
+                3
+              ],
+              "say": "Đúng việc, mà chờ cả buổi cho một chữ."
+            },
+            {
+              "t": "Bảo thợ soát lại cả 12 mô tả",
+              "s": [
+                1,
+                1,
+                3
+              ],
+              "say": "Thợ sửa luôn mấy câu chị không nhờ."
+            }
+          ]
+        },
+        {
+          "q": "Chiều: cần báo cáo bán hàng tuần từ ba bảng.",
+          "options": [
+            {
+              "t": "Sáu dòng, tự kiểm bằng cộng tổng so từng bảng, để bản nháp cho chị gửi",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Số khớp từng bảng, bản nháp nằm sẵn chờ chị."
+            },
+            {
+              "t": "Nhờ thợ làm xong gửi luôn cho đối tác",
+              "s": [
+                3,
+                3,
+                1
+              ],
+              "say": "Báo cáo sai một dòng đã tới tay đối tác."
+            },
+            {
+              "t": "Sáu dòng nhưng không nói cách tự kiểm",
+              "s": [
+                2,
+                2,
+                3
+              ],
+              "say": "Thợ báo xong, tổng lệch một bảng, chị dò lại mất buổi chiều."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Lời dặn dài bằng độ rủi ro của việc: việc nhỏ một câu, việc lớn sáu dòng và một bản kế hoạch.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Lời giải ở đây là ý kiến biên tập.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Gửi cho đối tác là việc đi ra khỏi vườn, thuộc giỏ “Hỏi tôi trước” ở trạm III·03.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "rules": {
+      "label": "Sáu viên đá, ba câu dặn",
+      "aria": "Chị Mai đứng cạnh bếp tiệm, tay cầm bút; lối sáu viên đá dẫn từ sân vào hiên, thợ đứng chờ ở đầu lối; ba con dấu Viết nội dung, Chăm khách, Sổ sách đặt trên cát.",
+      "prompt": "Chọn một việc của bạn",
+      "open": "Giờ chị viết lời dặn sáu dòng cho từng loại việc.",
+      "levels": [
+        {
+          "name": "Viết nội dung",
+          "for": "Mô tả, bài đăng, lời chúc"
+        },
+        {
+          "name": "Chăm khách",
+          "for": "Trả lời tin nhắn, đổi trả"
+        },
+        {
+          "name": "Sổ sách",
+          "for": "Báo cáo, đối chiếu số"
+        }
+      ],
+      "sheetTitle": "Lời dặn sáu dòng · {level}",
+      "rows": [
+        "Làm gì",
+        "Ở đâu",
+        "Không được làm gì",
+        "Thế nào là xong",
+        "Tự kiểm bằng gì",
+        "Để kết quả ở đâu",
+        "Dặn thêm"
+      ],
+      "sheets": [
+        [
+          "12 mô tả cho bộ quà Tết, đăng tuần sau.",
+          "Ảnh trong ngăn Quà Tết; chỉ viết chữ.",
+          "Không hứa chữa bệnh, không quá ba câu.",
+          "Mỗi ảnh một mô tả, đủ ba từ khóa.",
+          "So với năm mẫu đã duyệt, đếm câu.",
+          "Bảng mới trong ngăn Kết quả, ghi ngày.",
+          "Hỏi chị trước nếu có chỗ chưa rõ. Vẽ kế hoạch trước, chờ chị duyệt. Tự kiểm bằng cách đã ghi, rồi báo kết quả kiểm."
+        ],
+        [
+          "Trả lời tin nhắn khách hỏi giá, đổi trả, giao hàng.",
+          "Hộp thư của tiệm và bảng giá mới nhất.",
+          "Không hứa giảm giá, không gửi khi chị chưa duyệt.",
+          "Mỗi tin có một bản nháp trả lời.",
+          "So giá với bảng giá, dò lời hứa.",
+          "Bản nháp trong ngăn Chờ duyệt.",
+          "Hỏi chị trước nếu có chỗ chưa rõ. Vẽ kế hoạch trước, chờ chị duyệt. Tự kiểm bằng cách đã ghi, rồi báo kết quả kiểm."
+        ],
+        [
+          "Báo cáo bán hàng tuần từ ba bảng.",
+          "Ba bảng trong ngăn Sổ, chỉ đọc.",
+          "Không sửa số trong bảng gốc, không gửi ra ngoài.",
+          "Có tổng từng kênh và tổng chung.",
+          "Cộng tổng, so với từng bảng.",
+          "Bản nháp trong ngăn Kết quả, ghi ngày.",
+          "Hỏi chị trước nếu có chỗ chưa rõ. Vẽ kế hoạch trước, chờ chị duyệt. Tự kiểm bằng cách đã ghi, rồi báo kết quả kiểm."
+        ]
+      ],
+      "copy": "Chép lời dặn",
+      "copied": "Đã chép",
+      "use": "Dán lời dặn này mỗi khi giao việc cùng loại, đổi phần chi tiết cho việc hôm đó. Bản cho Claude Code ở bên dưới.",
+      "realTitle": "Cài thật cho Claude Code",
+      "realLead": "Cùng sáu dòng, nhưng chỉ đường dẫn tới file thay vì dán nội dung. Tên thư mục là ví dụ.",
+      "files": [
+        "Lời nhờ · Viết nội dung",
+        "Lời nhờ · Chăm khách",
+        "Lời nhờ · Sổ sách"
+      ],
+      "templates": [
+        {
+          "lang": "text",
+          "code": "Mục tiêu: 12 mô tả cho bộ quà Tết, đăng tuần sau.\nPhạm vi: 12 ảnh trong inputs/qua-tet/. Chỉ viết chữ, không sửa ảnh.\nGiới hạn: giọng theo references/giong-tiem.md; không hứa chữa bệnh; tối đa 3 câu.\nXong khi: mỗi ảnh một mô tả, kèm 3 từ khóa trong references/tu-khoa.md.\nTự kiểm: so với 5 mô tả trong references/mau-da-duyet.md; đếm câu.\nKết quả: outputs/2026-12-11/mo-ta.csv, cột: file, mô tả, từ khóa.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Làm gì."
+            },
+            {
+              "line": 2,
+              "text": "Ở đâu, và phần không được đụng."
+            },
+            {
+              "line": 3,
+              "text": "Không được làm gì. Giọng tiệm chỉ bằng đường dẫn."
+            },
+            {
+              "line": 5,
+              "text": "Cây thước để thợ tự đo."
+            },
+            {
+              "line": 6,
+              "text": "Để kết quả ở đâu."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "Mục tiêu: nháp trả lời các tin nhắn khách hôm nay.\nPhạm vi: inbox/2026-12-11/. Giá lấy từ references/bang-gia.md.\nGiới hạn: không hứa giảm giá; không gửi gì, chỉ để nháp.\nXong khi: mỗi tin một bản nháp.\nTự kiểm: so từng giá với bảng giá; liệt kê câu nào có lời hứa.\nKết quả: drafts/2026-12-11/, mỗi tin một file.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Gửi đi là việc ra khỏi vườn: chỉ để nháp."
+            },
+            {
+              "line": 5,
+              "text": "Cây thước để thợ tự đo."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "Mục tiêu: báo cáo bán hàng tuần 49.\nPhạm vi: ba bảng trong data/tuan-49/, chỉ đọc.\nGiới hạn: không sửa số trong bảng gốc; không gửi ra ngoài.\nXong khi: có tổng từng kênh và tổng chung.\nTự kiểm: cộng lại từng bảng, so với tổng trong báo cáo.\nKết quả: outputs/2026-12-11/bao-cao-tuan-49.md, bản nháp.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Chỉ đọc: bảng gốc không ai được sửa."
+            },
+            {
+              "line": 5,
+              "text": "Cây thước để thợ tự đo."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Viết một lần cho đủ sáu câu, rồi dùng lại cho mọi việc cùng loại.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Một dòng cho CLAUDE.md, nạp mỗi lần mở phiên: “Việc sửa từ ba file trở lên: lập kế hoạch trước, chờ duyệt.”",
+          "asOf": "2026-12-11",
+          "source": "t45-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Lời dặn dùng lại nhiều lần thì cất thành nghề ở khu 16.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    }
+  }
+}

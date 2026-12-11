@@ -3,6 +3,8 @@ import { drawRobotInk } from './station-ink-robot'
 import { drawPracticeInk } from './station-ink-practice'
 import { drawDayInk } from './station-ink-day'
 import { drawMoonInk } from './station-ink-moon'
+import { drawDawnInk } from './station-ink-dawn'
+import { partOfStation } from '../core/content'
 
 /**
  * Paint a completely borderless, feather-soft radial ambient glow behind each station's
@@ -15,6 +17,7 @@ function paintOpenAtmosphere(
   page: InkPage,
   dark: boolean,
   moon: boolean,
+  dawn: boolean,
 ) {
   const seed = station * 37 + (page === 'entry' ? 3 : page === 'quiz' ? 11 : 23)
   g.save()
@@ -24,7 +27,11 @@ function paintOpenAtmosphere(
   g.translate(360, 232)
   g.scale(1.22, 0.88)
   const halo = g.createRadialGradient(0, 0, 12, 0, 0, 238)
-  if (dark) {
+  if (dawn) {
+    halo.addColorStop(0, dark ? 'rgba(242, 162, 115, 0.14)' : 'rgba(246, 186, 146, 0.3)')
+    halo.addColorStop(0.48, dark ? 'rgba(120, 84, 150, 0.08)' : 'rgba(206, 190, 222, 0.12)')
+    halo.addColorStop(1, dark ? 'rgba(23, 18, 31, 0)' : 'rgba(245, 235, 230, 0)')
+  } else if (dark) {
     if (moon) {
       halo.addColorStop(0, 'rgba(255, 220, 148, 0.11)')
       halo.addColorStop(0.42, 'rgba(66, 118, 184, 0.09)')
@@ -76,13 +83,15 @@ export function drawStationInk(
   context: CanvasRenderingContext2D, width: number, height: number,
   station: number, page: InkPage, dark: boolean,
 ) {
-  const moon = station > 18
-  const ink = new Ink(context, stationPalette(dark, moon))
+  const part = partOfStation(station)
+  const moon = part === 2, dawn = part === 3
+  const ink = new Ink(context, stationPalette(dark, moon, dawn))
   const scale = Math.min(width / 720, height / 480)
   context.translate((width - 720 * scale) / 2, (height - 480 * scale) / 2)
   context.scale(scale, scale)
-  paintOpenAtmosphere(context, station, page, dark, moon)
-  if (station >= 27) drawPracticeInk(ink, station, page)
+  paintOpenAtmosphere(context, station, page, dark, moon, dawn)
+  if (dawn) drawDawnInk(ink, station, page)
+  else if (station >= 27) drawPracticeInk(ink, station, page)
   else if (station === 21) drawRobotInk(ink, page)
   else if (station >= 14) drawMoonInk(ink, station, page)
   else drawDayInk(ink, station, page)

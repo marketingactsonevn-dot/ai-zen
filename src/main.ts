@@ -37,6 +37,7 @@ const skip = h('a', { class: 'skip', href: '#main', onClick: (e: Event) => (e.pr
 document.body.append(inkDefs(), skip, topbar(), main)
 
 const PART_TWO = ['#/vuon-trang', '#/bai-thi-trang', '#/do-nghe', '#/xuong-skill']
+const PART_THREE = ['#/vuon-binh-minh']
 let cleanup: (() => void) | null = null
 let token = 0
 
@@ -53,10 +54,14 @@ async function route() {
 
   const m = location.hash.match(/^#\/tram\/(\d+)(?:\/(\d+))?/)
   // Part 2 = its map, stations 19–39, its exam, the toolkit and the skill workshop; everything else (intro, glossary, exam, logos) counts as Part 1
-  const part = m ? partOfStation(Number(m[1])) : PART_TWO.some((r) => location.hash === r || location.hash.startsWith(`${r}/`)) ? 2 : 1
+  const on = (routes: string[]) => routes.some((r) => location.hash === r || location.hash.startsWith(`${r}/`))
+  const part = m ? partOfStation(Number(m[1])) : on(PART_THREE) ? 3 : on(PART_TWO) ? 2 : 1
   setPart(part)
-  if (part === 2) document.documentElement.dataset.part = '2'
+  // shortcut: Part 3 reuses the Part 2 frame and components (data-part=2) with its own dawn palette (data-world=dawn); give it its own frame keys if the two parts drift apart
+  if (part >= 2) document.documentElement.dataset.part = '2'
   else delete document.documentElement.dataset.part
+  if (part === 3) document.documentElement.dataset.world = 'dawn'
+  else delete document.documentElement.dataset.world
 
   if (m) {
     const c = await renderStation(main, Number(m[1]), Math.max(0, Number(m[2] ?? 1) - 1), stale)

@@ -1295,6 +1295,11 @@ body:has(main.scroll-page) .topbar {
   inset: -25% 0 0 0;
   background: linear-gradient(to top, var(--veil-1) 55%, color-mix(in srgb, var(--veil-1) 80%, #d8b48a) 76%, color-mix(in srgb, var(--veil-1) 60%, transparent) 86%, transparent);
 }
+.moonrise.to-3 {
+  inset: -25% 0 0 0;
+  /* the blue hour lifting: lilac above, a peach band at the leading edge */
+  background: linear-gradient(to top, var(--veil-3) 52%, color-mix(in srgb, var(--veil-3) 70%, #f0a07a) 74%, color-mix(in srgb, var(--veil-3) 60%, transparent) 86%, transparent);
+}
 .moonrise-moon {
   position: fixed;
   z-index: 91;
@@ -1308,8 +1313,13 @@ body:has(main.scroll-page) .topbar {
   box-shadow: 0 0 40px 12px color-mix(in srgb, var(--moon) 30%, transparent), inset 0 0 0 1px rgba(26, 34, 64, 0.12);
   pointer-events: none;
 }
+.moonrise-moon.is-sun {
+  top: 52%;
+  background: radial-gradient(circle at 50% 50%, #fbe3c4, #f2a273 70%, #e88a62);
+  box-shadow: 0 0 60px 22px rgba(242, 162, 115, 0.32);
+}
 
-/* the I · II switch: the garden being viewed is underlined in vermilion */
+/* the I · II · III switch: the garden being viewed is underlined in vermilion */
 .part-switch {
   display: flex;
   align-items: center;
@@ -1324,6 +1334,10 @@ body:has(main.scroll-page) .topbar {
 /* The active garden stays visible on phones; omit the decorative separator. */
 @media (max-width: 560px) {
   .part-switch > span {
+    display: none;
+  }
+  /* three gardens on a phone: the one being viewed keeps its name, the others show only their numeral */
+  .part-link:not([aria-current]) .part-name {
     display: none;
   }
 }

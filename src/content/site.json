@@ -30,7 +30,8 @@
     "motionReduced": "Đã giảm",
     "motionDevice": "Theo thiết bị",
     "language": "Ngôn ngữ",
-    "otherLanguage": "English"
+    "otherLanguage": "English",
+    "dawnGarden": "Bình minh"
   },
   "labels": {
     "garden": "Khu vườn",
@@ -178,7 +179,10 @@
     "stepWrongFirst": "Chưa đúng thứ tự. Hãy chọn việc cần làm đầu tiên.",
     "moreP2": "Chi tiết & nguồn",
     "scrollToRead": "Cuộn để đọc tiếp",
-    "readFull": "Đọc trọn lời giải thích"
+    "readFull": "Đọc trọn lời giải thích",
+    "partThree": "Vườn Bình Minh",
+    "toPartThree": "Sang Vườn Bình Minh",
+    "bridgeHintThree": "Qua cầu là Vườn Bình Minh: nhờ AI làm việc thật mỗi ngày"
   },
   "footer": {
     "note": "Danh mục model được đối chiếu ngày 21/11/2026. Số liệu trong bài có ngày và nguồn riêng. Logo và thương hiệu thuộc chủ sở hữu tương ứng.",

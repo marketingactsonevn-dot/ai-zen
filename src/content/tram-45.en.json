@@ -1,0 +1,637 @@
+{
+  "id": 45,
+  "kicker": "Dawn · Pick the hand, light the fire",
+  "slots": [
+    "What",
+    "Where",
+    "What not to do",
+    "When it is done",
+    "How to check",
+    "Where it goes"
+  ],
+  "quiz": {
+    "q": "Mai asks for “Descriptions for the Tết gift set”. One finished description promises to “cure acne”. Which stone was missing from the instruction?",
+    "options": [
+      "What not to do",
+      "Where it goes",
+      "Where",
+      "What"
+    ],
+    "answer": 0,
+    "explain": "Mai never said what was off limits, so the worker could not know that health promises were not allowed."
+  },
+  "summary": "Answer all six questions, have the worker draw a plan before a big job, hand over a ruler so the worker can measure their own work, and try a small batch first.",
+  "sources": {
+    "t45-modes": {
+      "title": "Permission modes",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "date": "2026-12-11",
+      "note": "Plan mode only explores and proposes a plan; switch with Shift+Tab or claude --permission-mode plan."
+    },
+    "t45-checkpoint": {
+      "title": "Checkpointing",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/checkpointing",
+      "date": "2026-12-11",
+      "note": "/rewind or Esc twice; it does not undo actions outside Claude Code."
+    },
+    "t45-memory": {
+      "title": "Manage Claude's memory",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/memory",
+      "date": "2026-12-11"
+    }
+  },
+  "scenes": {
+    "notes": {
+      "label": "Tidy the display shelf",
+      "aria": "Early morning by the shop: a three-tier wooden shelf under dust, a Tết gift tower tied with a red ribbon on the middle tier, a new worker waiting with a cloth, and on a low table in front, three notes Mai has just written.",
+      "prompt": "Hand the worker a note",
+      "promptAgain": "Try another note",
+      "open": "A new hand starts this morning. I wrote three notes; give them one and see.",
+      "task": "Tidy the display shelf before opening",
+      "count": "Notes tried {n}/3",
+      "working": "The worker reads the note and gets to work.",
+      "notes": [
+        {
+          "t": "Tidy the shelf.",
+          "say": "The worker takes the gift tower apart and lines the boxes up like every other bar."
+        },
+        {
+          "t": "Tidy the soap shelf.",
+          "say": "The shelf is clean, but the tower is shoved into a corner and its red ribbon slips off."
+        },
+        {
+          "t": "Dust the soap shelf, leave the gift tower as it is, and call me when you are done.",
+          "say": "A clean shelf, the tower untouched, and the worker waiting at the door."
+        }
+      ],
+      "reset": "The gift tower is stacked back as it was.",
+      "done": "The worker does exactly what the words say. Wherever I wrote nothing, they had to guess.",
+      "insight": {
+        "text": "The worker takes your words literally; whatever you leave unsaid, they have to guess.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "When a session starts, Claude Code loads the CLAUDE.md file of the project folder.",
+          "asOf": "2026-12-11",
+          "source": "t45-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Whatever holds for every job goes into CLAUDE.md once, so you need not repeat it in each instruction.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "path": {
+      "label": "Six stones for the path",
+      "aria": "A stone path across the sand to the shelf: six empty places, each carved with one question an instruction must answer; pieces of sentences hang above to choose from; the worker waits at the start of the path.",
+      "prompt": "Lay each stone",
+      "promptGo": "Send the worker when ready",
+      "promptAgain": "Fill the gaps, try again",
+      "kicker": "A quick request",
+      "job": "Write descriptions for the Tết gift set.",
+      "count": "Stones laid {n}/6",
+      "pick": "Pick a piece for “{slot}”",
+      "go": "Send the worker",
+      "cracked": "Cracked stone",
+      "empty": "Empty",
+      "slots": [
+        {
+          "good": "12 short descriptions for the Tết gift set, to post next week.",
+          "vague": "Write some nice descriptions.",
+          "miss": "The worker does not know how many or for what: three descriptions, then they come back to ask."
+        },
+        {
+          "good": "The 12 photos in the Tết gifts drawer; words only, leave the photos alone.",
+          "vague": "The photos on the computer.",
+          "miss": "The worker also touches up the photos, and the originals are overwritten."
+        },
+        {
+          "good": "No health promises, no more than three sentences.",
+          "vague": "Nothing silly.",
+          "miss": "One description promises to cure acne."
+        },
+        {
+          "good": "Every photo has a description and the shop's three keywords.",
+          "vague": "When it looks fine.",
+          "miss": "The worker never stops, rewriting the first line over and over."
+        },
+        {
+          "good": "Compare with the five approved samples and count the sentences.",
+          "vague": "Read it over carefully.",
+          "miss": "The worker reports done, with a four-sentence description still in there."
+        },
+        {
+          "good": "A new sheet in the Results drawer, dated.",
+          "vague": "Send it to me later.",
+          "miss": "The finished pages pile up in the middle of the path, and Mai hunts for them."
+        }
+      ],
+      "more": "{n} more gaps on the path.",
+      "full": "All six stones: the worker reads the note, nods, and goes straight through.",
+      "insight": {
+        "text": "A good instruction answers six questions: what, where, what not to do, when it is done, how to check, and where the result goes.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The six questions are an editorial frame that builds on the prompt formula of station I·12. They take two minutes to write and save many redos.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "With Claude Code, point to files by path instead of pasting their content, such as the photo folder and the shop-voice file. The full version is on the last page.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Whatever is already in CLAUDE.md need not be repeated.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "plan": {
+      "label": "Draw it in the sand first",
+      "aria": "The sand yard behind the shop: a sand tray on a stand where the worker has drawn the five steps for sorting the photo store, Mai holding the approval seal, and the rice jar that pays for the work beside them.",
+      "prompt": "Fix the plan, then approve",
+      "promptAgain": "Fix the plan, then approve",
+      "kicker": "This morning's job",
+      "job": "Sort the photo store by where each photo is posted.",
+      "open": "The worker draws the plan in the sand first, before touching a single photo.",
+      "steps": [
+        "List each photo and where it was posted",
+        "Copy a set into the Originals folder",
+        "Make three drawers: Web, Facebook, Marketplace",
+        "Move each photo into its drawer",
+        "Report photos with no channel"
+      ],
+      "bad": 1,
+      "add": "Recount: totals before and after must match",
+      "addSpot": "Add a recount step",
+      "strike": "Strike this step",
+      "unstrike": "Unstrike",
+      "stamp": "Stamp it approved",
+      "skip": "Just do it",
+      "again": "Start again from the plan",
+      "needBad": "The step “Copy into Originals” breaks the house notebook: nobody touches the Originals.",
+      "needKeep": "Keep the step “{step}”.",
+      "needCount": "There is no check yet: add a step to recount the photos.",
+      "working": "The worker follows the approved plan.",
+      "approved": "One pass and it is done; the counts before and after match.",
+      "skipped": "Only at the end does it show: the photos went into Originals. Clean up, redo twice, and the rice jar drops three times as far.",
+      "insight": {
+        "text": "Fixing a plan is far cheaper than fixing the result, so for a job that touches many things, have the worker draw the plan first.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Claude Code's plan mode only explores and proposes a plan; it changes nothing.",
+          "asOf": "2026-12-11",
+          "source": "t45-modes",
+          "kind": "fact"
+        },
+        {
+          "text": "Switch to plan mode with Shift+Tab, or start a session with claude --permission-mode plan.",
+          "asOf": "2026-12-11",
+          "source": "t45-modes",
+          "kind": "fact"
+        },
+        {
+          "text": "The “Look and plan only” notch of the gate bar at station III·03 is this mode. “Three times” is an illustration.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "measure": {
+      "label": "Hand over a ruler",
+      "aria": "A worktable on the veranda: a wooden rack holding three measuring tools, a bamboo ruler, an approved sample and the source ledger; a job sheet stands on an easel; the worker waits beside it for a tool.",
+      "prompt": "Pick the ruler for the job",
+      "open": "Every job has its own ruler. Hand over the right one, and the worker measures before reporting.",
+      "promptAgain": "Pick another tool",
+      "count": "Job {n}/4",
+      "tools": [
+        {
+          "name": "Bamboo ruler",
+          "hint": "Count, measure"
+        },
+        {
+          "name": "Sample",
+          "hint": "Approved copy"
+        },
+        {
+          "name": "Ledger",
+          "hint": "Figures to check"
+        }
+      ],
+      "none": "Give nothing",
+      "jobs": [
+        {
+          "t": "Product descriptions",
+          "right": 0,
+          "ok": "The worker counts sentences, circles a four-sentence description, and reports only after fixing it."
+        },
+        {
+          "t": "Square photos for the page",
+          "right": 0,
+          "ok": "The worker measures each photo, circles one that is not square, recrops it, then reports."
+        },
+        {
+          "t": "The Tết post layout",
+          "right": 1,
+          "ok": "The worker lays it beside the sample, circles the misplaced title, fixes it, then reports."
+        },
+        {
+          "t": "The weekly sales sheet",
+          "right": 2,
+          "ok": "The worker adds up the totals against the ledger, circles the row copied short, fixes it, then reports."
+        }
+      ],
+      "wrong": "The worker measures with the {tool} and finds nothing; it goes back on the rack.",
+      "bare": "The worker reports done at once. The mistake only shows when Mai checks.",
+      "done": "The worker measures, circles, fixes, and only then reports. Mai never has to ask if it is done.",
+      "insight": {
+        "text": "Do not ask the worker whether it is done; hand over a ruler so they can measure it themselves.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The best ruler runs and answers right or wrong, like a test. A matter of taste, such as “does it look good”, is for a person to judge.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Claude Code loads CLAUDE.md when a session starts, so a check command written there is one the worker can run every time.",
+          "asOf": "2026-12-11",
+          "source": "t45-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "batch": {
+      "label": "Try one small batch",
+      "aria": "Forty gift boxes stepped along the veranda, a card on each; a two-way lever, Do all 40 or Do the first 4; on the left, a card before and after, side by side.",
+      "prompt": "Set the lever, then start",
+      "open": "Forty boxes, one instruction. How should the worker go about it?",
+      "promptFind": "Find the change nobody asked",
+      "promptAgain": "Try a small batch first",
+      "kicker": "Before Tết",
+      "job": "New cards for 40 gift boxes: a new greeting, signed by the shop.",
+      "lever": [
+        "Do all 40",
+        "Do the first 4"
+      ],
+      "leverName": "Lever",
+      "go": "Start the work",
+      "more": "Do the other 36",
+      "before": "Old card",
+      "after": "New card",
+      "greet": "A peaceful spring",
+      "greetOld": "Happy new year",
+      "sign": "Suong Mai soaps",
+      "signOld": "With love",
+      "price": "120,000₫",
+      "changes": [
+        {
+          "name": "Greeting",
+          "say": "The new greeting: Mai asked for that."
+        },
+        {
+          "name": "Signature",
+          "say": "Signed by the shop: Mai asked for that."
+        },
+        {
+          "name": "Printed price",
+          "say": "A price printed on a gift card: nobody asked. Mai adds to the instruction: no prices."
+        }
+      ],
+      "all": "The worker does all 40 in one go. Every card has a price on it: all 40 must come off.",
+      "first": "The first 4 are done. Check the pair of cards before going on.",
+      "leak": "The cards were not checked: the price mistake reaches all 40 boxes.",
+      "rest": "Only 4 boxes are redone. With the instruction fixed, the other 36 come out clean.",
+      "insight": {
+        "text": "For a big job, try a small batch first, and look at what changed instead of only hearing the report.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "A sample line: “Before you start, ask me up to 3 questions if anything is unclear.” With code, see the changes with git diff.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Go back to before a turn with /rewind or by pressing Esc twice.",
+          "asOf": "2026-12-11",
+          "source": "t45-checkpoint",
+          "kind": "fact"
+        },
+        {
+          "text": "Checkpoints cannot undo actions outside Claude Code, such as publishing a post.",
+          "asOf": "2026-12-11",
+          "source": "t45-checkpoint",
+          "kind": "fact"
+        }
+      ]
+    },
+    "cases": {
+      "label": "Three requests in a day",
+      "aria": "The shop counter with three lanterns, Right job, Less fuss, Safe, under the eave; the worker behind it; three cards with ways to hand over the job pinned along the front.",
+      "prompt": "Pick how to hand it over",
+      "axes": [
+        "Right job",
+        "Less fuss",
+        "Safe"
+      ],
+      "count": "Request {n}/3",
+      "next": "Next request",
+      "done": "All three lanterns are lit.",
+      "open": "Three requests today. Each gets its own way of handing over.",
+      "cases": [
+        {
+          "q": "Morning: Mai wants the shop's page to look nicer.",
+          "options": [
+            {
+              "t": "Let the worker ask first, give three pages Mai likes, and have them plan before doing",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Two questions, a plan, one fix from Mai, then approval. Done in one go."
+            },
+            {
+              "t": "Pass on the sentence as is and go to the market",
+              "s": [
+                1,
+                1,
+                3
+              ],
+              "say": "The worker guesses what “nicer” means; the page is redone twice."
+            },
+            {
+              "t": "Give three sample pages and say start now",
+              "s": [
+                3,
+                1,
+                3
+              ],
+              "say": "The samples set the direction, but with no plan Mai fixes a lot afterwards."
+            }
+          ]
+        },
+        {
+          "q": "Noon: description no. 7 has one typo.",
+          "options": [
+            {
+              "t": "Say it in one line: which word, in description no. 7",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Done in a minute."
+            },
+            {
+              "t": "Write all six lines and ask for a plan",
+              "s": [
+                3,
+                1,
+                3
+              ],
+              "say": "The right result, after a whole morning's wait for one word."
+            },
+            {
+              "t": "Ask the worker to go over all 12 descriptions",
+              "s": [
+                1,
+                1,
+                3
+              ],
+              "say": "The worker also changes lines nobody asked about."
+            }
+          ]
+        },
+        {
+          "q": "Afternoon: the weekly sales report, from three sheets.",
+          "options": [
+            {
+              "t": "Six lines, checked by adding totals against each sheet, left as a draft for Mai to send",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "The figures match every sheet, and the draft is waiting for Mai."
+            },
+            {
+              "t": "Ask the worker to send it straight to the partner",
+              "s": [
+                3,
+                3,
+                1
+              ],
+              "say": "A report with one wrong row is already with the partner."
+            },
+            {
+              "t": "Six lines, but no way to check",
+              "s": [
+                2,
+                2,
+                3
+              ],
+              "say": "The worker reports done, one sheet's total is off, and Mai spends the afternoon finding it."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Make the instruction as long as the job is risky: a small job gets one line, a big one six lines and a plan.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The answers here are editorial opinion.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Sending to a partner is a job that leaves the garden: it belongs in the “Ask me first” basket at station III·03.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "rules": {
+      "label": "Six stones, three reminders",
+      "aria": "Mai by the shop with a brush in hand; a path of six stones leads from the yard to the veranda, the worker waiting at its head; three seals, Content, Customers, Accounts, lie on the sand.",
+      "prompt": "Pick one of your jobs",
+      "open": "Now I write a six-line instruction for each kind of job.",
+      "levels": [
+        {
+          "name": "Content",
+          "for": "Descriptions, posts, greetings"
+        },
+        {
+          "name": "Customers",
+          "for": "Replies, returns"
+        },
+        {
+          "name": "Accounts",
+          "for": "Reports, checking figures"
+        }
+      ],
+      "sheetTitle": "Six-line instruction · {level}",
+      "rows": [
+        "What",
+        "Where",
+        "What not to do",
+        "When it is done",
+        "How to check",
+        "Where it goes",
+        "Always add"
+      ],
+      "sheets": [
+        [
+          "12 descriptions for the Tết gift set, to post next week.",
+          "The photos in the Tết gifts drawer; words only.",
+          "No health promises, no more than three sentences.",
+          "One description per photo, with the three keywords.",
+          "Compare with five approved samples; count sentences.",
+          "A new sheet in the Results drawer, dated.",
+          "Ask me first if anything is unclear. Draw the plan first and wait for my approval. Check it the way written above, then report what the check found."
+        ],
+        [
+          "Reply to customers asking about prices, returns, delivery.",
+          "The shop's inbox and the latest price list.",
+          "No discount promises, nothing sent before Mai approves.",
+          "Every message has a draft reply.",
+          "Check prices against the list; look for promises.",
+          "Drafts in the Waiting for approval drawer.",
+          "Ask me first if anything is unclear. Draw the plan first and wait for my approval. Check it the way written above, then report what the check found."
+        ],
+        [
+          "The weekly sales report from three sheets.",
+          "The three sheets in the Accounts drawer, read only.",
+          "Never change a figure in the source sheets; send nothing out.",
+          "A total per channel and a grand total.",
+          "Add up the totals and compare with each sheet.",
+          "A draft in the Results drawer, dated.",
+          "Ask me first if anything is unclear. Draw the plan first and wait for my approval. Check it the way written above, then report what the check found."
+        ]
+      ],
+      "copy": "Copy the instruction",
+      "copied": "Copied",
+      "use": "Paste this whenever you hand over a job of this kind, changing the details for the day. The Claude Code version is below.",
+      "realTitle": "Set it up in Claude Code",
+      "realLead": "The same six lines, pointing to files by path instead of pasting them in. The folder names are examples.",
+      "files": [
+        "Request · Content",
+        "Request · Customers",
+        "Request · Accounts"
+      ],
+      "templates": [
+        {
+          "lang": "text",
+          "code": "Goal: 12 descriptions for the Tết gift set, to post next week.\nScope: the 12 photos in inputs/tet-gifts/. Words only, do not edit the photos.\nLimits: voice per references/shop-voice.md; no health promises; at most 3 sentences.\nDone when: one description per photo, with 3 keywords from references/keywords.md.\nCheck: compare with the 5 descriptions in references/approved-samples.md; count sentences.\nOutput: outputs/2026-12-11/descriptions.csv, columns: file, description, keywords.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "What."
+            },
+            {
+              "line": 2,
+              "text": "Where, and what not to touch."
+            },
+            {
+              "line": 3,
+              "text": "What not to do. The shop voice is a path, not pasted text."
+            },
+            {
+              "line": 5,
+              "text": "The ruler the worker measures with."
+            },
+            {
+              "line": 6,
+              "text": "Where the result goes."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "Goal: draft replies to today's customer messages.\nScope: inbox/2026-12-11/. Prices come from references/price-list.md.\nLimits: no discount promises; send nothing, drafts only.\nDone when: one draft per message.\nCheck: compare every price with the price list; list any sentence that promises something.\nOutput: drafts/2026-12-11/, one file per message.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Sending leaves the garden: drafts only."
+            },
+            {
+              "line": 5,
+              "text": "The ruler the worker measures with."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "Goal: the sales report for week 49.\nScope: the three sheets in data/week-49/, read only.\nLimits: never change a figure in the source sheets; send nothing out.\nDone when: a total per channel and a grand total.\nCheck: add up each sheet again and compare with the report's totals.\nOutput: outputs/2026-12-11/week-49-report.md, as a draft.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Read only: nobody edits the source sheets."
+            },
+            {
+              "line": 5,
+              "text": "The ruler the worker measures with."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Write all six answers once, then reuse them for every job of the same kind.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "One line for CLAUDE.md, loaded at every session start: “Any job that edits three or more files: plan first and wait for approval.”",
+          "asOf": "2026-12-11",
+          "source": "t45-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "An instruction you reuse often can be kept as a skill, in grove 16.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    }
+  }
+}

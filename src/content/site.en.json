@@ -30,7 +30,8 @@
     "motionReduced": "Reduced",
     "motionDevice": "Device setting",
     "language": "Language",
-    "otherLanguage": "Tiếng Việt"
+    "otherLanguage": "Tiếng Việt",
+    "dawnGarden": "Dawn"
   },
   "labels": {
     "garden": "Garden",
@@ -178,7 +179,10 @@
     "stepWrongFirst": "Not there: slot 1 is what you do first",
     "moreP2": "Details & sources",
     "scrollToRead": "Scroll to read more",
-    "readFull": "Read the full explanation"
+    "readFull": "Read the full explanation",
+    "partThree": "Dawn Garden",
+    "toPartThree": "On to the Dawn Garden",
+    "bridgeHintThree": "Across the bridge lies the Dawn Garden: put AI to real work every day"
   },
   "footer": {
     "note": "Model catalog checked November 21, 2026. Lesson figures have individual dates and sources. Logos and trademarks belong to their respective owners.",

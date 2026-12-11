@@ -1,0 +1,588 @@
+{
+  "id": 40,
+  "kicker": "Tờ mờ · Mở cổng vườn",
+  "scenes": {
+    "doors": {
+      "label": "Mở cửa nào?",
+      "aria": "Nhà chị Mai lúc tờ mờ: cổng chính, ba gian có cửa lùa và mảnh vườn nhỏ có rào bên phải. Người thợ đứng chờ, nén hương cháy cạnh lối vào.",
+      "prompt": "Chọn một cửa mở cho thợ",
+      "job": "Việc sáng nay: đổi tên 20 ảnh sản phẩm theo mã hàng.",
+      "open": "Chị mở cửa nào, em vào cửa đó.",
+      "rooms": [
+        "Ảnh gia đình",
+        "Giấy tờ",
+        "Đồ tải về"
+      ],
+      "incense": "Nén hương: công của thợ",
+      "doors": [
+        {
+          "name": "Cổng chính",
+          "hint": "Cả nhà, mọi gian",
+          "mark": 0,
+          "say": "Em đi qua cả ba gian, lật ảnh gia đình, xem cả hợp đồng rồi mới thấy ảnh ngoài vườn. Xong việc, nhưng gần hết nén hương, và một tờ hợp đồng bị dời chỗ."
+        },
+        {
+          "name": "Gian ảnh gia đình",
+          "hint": "Ảnh cưới, ảnh con",
+          "mark": 0,
+          "say": "Em vào gian ảnh gia đình, lật hết ảnh cưới, ảnh con. Không có tấm ảnh sản phẩm nào, mà nén hương đã cháy gần nửa."
+        },
+        {
+          "name": "Gian giấy tờ",
+          "hint": "Hợp đồng, hóa đơn",
+          "mark": 0,
+          "say": "Gian này toàn hợp đồng với hóa đơn. Em đọc hết mà không thấy ảnh sản phẩm nào."
+        },
+        {
+          "name": "Gian đồ tải về",
+          "hint": "Đủ thứ tải từ mạng",
+          "mark": 1,
+          "say": "Em đổi tên xong 20 ảnh, nhưng đó là bản cũ chị tải về tháng trước. Ảnh thật vẫn nằm ngoài vườn."
+        },
+        {
+          "name": "Mảnh vườn Sương Mai",
+          "hint": "Ảnh sản phẩm tháng 12",
+          "mark": 2,
+          "say": "Ảnh ở ngay đây. Em đổi tên xong 20 ảnh, hương chưa cháy hết một đốt."
+        }
+      ],
+      "again": "Thử cửa khác",
+      "insight": {
+        "text": "Người thợ đọc và sửa trong chỗ bạn mở cho nó. Mở càng rộng, nó càng dễ lạc, tốn công và đụng vào thứ không liên quan.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Claude Code làm việc trong thư mục bạn mở nó và các thư mục con. Muốn cho xem thêm thư mục khác thì thêm rõ ràng bằng /add-dir, cờ --add-dir hoặc permissions.additionalDirectories.",
+          "asOf": "2026-12-11",
+          "source": "t40-permissions",
+          "kind": "fact"
+        },
+        {
+          "text": "Đừng mở người thợ ở thư mục home hay cả ổ đĩa.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "labels": {
+      "label": "Biển tên rõ",
+      "aria": "Cái kệ trong vườn có sáu hộp, mỗi hộp dán một mảnh giấy ghi tên. Người thợ cầm đèn đứng trước kệ, cạnh là cái bát nhỏ đựng những gì thợ đã đọc.",
+      "want": "Tìm giúp: brief tháng 12 cho xà phòng sả.",
+      "find": "Nhờ thợ tìm",
+      "findAgain": "Nhờ thợ tìm lại",
+      "renameBtn": "Viết lại biển tên",
+      "prompt": "Nhờ thợ tìm",
+      "promptRename": "Viết lại từng biển tên",
+      "promptAgain": "Nhờ thợ tìm lại",
+      "renameLabel": "Viết lại biển: {name}",
+      "open": "Em không biết hộp nào có gì, chỉ đọc được biển tên.",
+      "opened": "Hộp đã mở: {n}",
+      "bowl": "Những gì thợ đã đọc",
+      "boxes": [
+        {
+          "vague": "Giấy mới",
+          "clear": "Ảnh gốc tháng 12"
+        },
+        {
+          "vague": "Đồ cũ (2)",
+          "clear": "Hóa đơn tháng 11"
+        },
+        {
+          "vague": "Bản cuối thật",
+          "clear": "Kịch bản video"
+        },
+        {
+          "vague": "Không tên",
+          "clear": "Logo và bảng màu"
+        },
+        {
+          "vague": "Linh tinh",
+          "clear": "Ghi chú họp"
+        },
+        {
+          "vague": "Mới nhất",
+          "clear": "Brief tháng 12 · xà phòng sả"
+        }
+      ],
+      "vague": "Biển nào cũng mơ hồ, em phải mở từng hộp. Mở sáu hộp mới thấy, bát đầy những thứ không cần.",
+      "clear": "Đọc biển là thấy ngay. Em chỉ mở đúng một hộp.",
+      "insight": {
+        "text": "Người thợ không đọc hết cả kho. Nó đọc biển tên, tìm, rồi mới mở. Biển tên rõ thì nó mở đúng hộp ngay lần đầu.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Đặt tên thư mục và file nói rõ nội dung, thêm ngày theo dạng năm-tháng-ngày để sắp đúng thứ tự, ví dụ 2026-12-11-brief-xa-phong-sa.md.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Một file README ngắn ở gốc thư mục giống tấm biển chỉ đường ở cổng: người thợ đọc nó trước để biết gian nào có gì.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "sheds": {
+      "label": "Sắp đồ vào gian",
+      "aria": "Mảnh vườn có rào với ba gian kho nhỏ: Đồ gốc, Tham khảo, Đồ làm xong. Ngoài rào là chiếc rương khóa son. Một máng tre bên phải đưa xuống từng món đồ một.",
+      "prompt": "Xếp từng món vào chỗ",
+      "count": "Món {n}/{total}",
+      "wrong": "Không phải gian này.",
+      "open": "Đồ lẫn hết thế này em dễ ghi đè nhầm. Chị xếp giúp em nhé.",
+      "places": [
+        {
+          "name": "Đồ gốc",
+          "hint": "Chỉ được xem"
+        },
+        {
+          "name": "Tham khảo",
+          "hint": "Đọc khi cần"
+        },
+        {
+          "name": "Đồ làm xong",
+          "hint": "Thợ ghi vào đây"
+        },
+        {
+          "name": "Rương khóa",
+          "hint": "Thợ không mở"
+        }
+      ],
+      "cards": [
+        {
+          "t": "Ảnh gốc chụp sáng nay",
+          "a": 0,
+          "why": "Ảnh gốc vào gian Đồ gốc: chỉ xem, không ai ghi đè."
+        },
+        {
+          "t": "Bảng giá gốc của tiệm",
+          "a": 0,
+          "why": "Bảng giá gốc chỉ để xem. Cần sửa thì thợ chép ra bản mới ở gian Đồ làm xong."
+        },
+        {
+          "t": "Brief tháng 12",
+          "a": 1,
+          "why": "Brief là để đọc khi làm: gian Tham khảo."
+        },
+        {
+          "t": "Logo và bảng màu",
+          "a": 1,
+          "why": "Logo và bảng màu thợ đọc mỗi khi làm ảnh: gian Tham khảo."
+        },
+        {
+          "t": "Ghi chú buổi họp",
+          "a": 1,
+          "why": "Ghi chú họp để ở Tham khảo, lúc cần thợ mở ra đọc."
+        },
+        {
+          "t": "Ảnh đã chỉnh xong",
+          "a": 2,
+          "why": "Đồ thợ làm ra để một chỗ riêng: gian Đồ làm xong."
+        },
+        {
+          "t": "Chú thích vừa viết",
+          "a": 2,
+          "why": "Chú thích thợ viết là đồ làm xong, để chung một gian cho dễ duyệt."
+        },
+        {
+          "t": "Chìa khóa tài khoản bán hàng",
+          "a": 3,
+          "why": "Chìa khóa cất trong rương ngoài rào. Thợ không cần nó cho việc này."
+        }
+      ],
+      "done": "Mỗi thứ một chỗ. Giờ chị dặn được: đồ gốc chỉ xem, đồ làm xong để một gian.",
+      "insight": {
+        "text": "Tách đồ gốc khỏi đồ làm xong và cất chìa khóa ra ngoài rào. Khi đó bạn dặn được người thợ một câu rõ ràng: đồ gốc chỉ được xem.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Bốn gian thường đặt tên inputs (đồ gốc), references (tham khảo), outputs (đồ làm xong) và notes (ghi chú).",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Chìa khóa để trong file .env và ghi tên file này vào .gitignore để nó không theo dự án lên mạng.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Luật Read(./.env) trong danh sách deny chặn người thợ đọc file chìa khóa.",
+          "asOf": "2026-12-11",
+          "source": "t40-permissions",
+          "kind": "fact"
+        }
+      ]
+    },
+    "thread": {
+      "label": "Đặt đá trước việc lớn",
+      "aria": "Một lối qua sân cát cào dẫn tới bàn viết có tờ brief. Người thợ đi qua cát để làm việc, để lại dấu chân. Mỗi lần lưu là một viên đá đặt trên lối.",
+      "prompt": "Đặt đá hay làm luôn?",
+      "count": "Việc {n}/3",
+      "jobs": [
+        "Viết chú thích cho 6 ảnh",
+        "Thu nhỏ 20 ảnh cho trang của tiệm",
+        "Sửa lại brief tháng 12"
+      ],
+      "tie": "Đặt đá rồi làm",
+      "go": "Làm luôn",
+      "open": "Ba việc sáng nay. Trước mỗi việc, chị có thể đặt một viên đá để lỡ hỏng còn quay về.",
+      "tied": "Đá đặt rồi. Em làm đây.",
+      "doing": "Em làm đây.",
+      "broke": "Ối, em xóa nhầm nửa tờ brief.",
+      "pull": "Cào về viên đá gần nhất",
+      "back": "Cát cào phẳng về tới viên đá. Brief như lúc đặt đá, hai việc trước vẫn còn nguyên.",
+      "backOld": "Brief về lại, nhưng những việc làm sau viên đá đó cũng bị cào mất. Phải làm lại.",
+      "none": "Không có viên đá nào để quay về. Nửa tờ brief mất hẳn.",
+      "again": "Làm lại buổi này",
+      "insight": {
+        "text": "Đặt một viên đá trước mỗi việc lớn. Hỏng thì cào về viên đá đó, khỏi làm lại từ đầu.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Claude Code tự lưu một điểm sau mỗi lượt bạn nhờ. Bấm Esc hai lần hoặc gõ /rewind để quay lại một điểm.",
+          "asOf": "2026-12-11",
+          "source": "t40-checkpoint",
+          "kind": "fact"
+        },
+        {
+          "text": "Điểm lưu không hoàn tác được tác dụng của lệnh chạy trong terminal, việc làm ngoài Claude Code hay việc đã gửi ra ngoài.",
+          "asOf": "2026-12-11",
+          "source": "t40-checkpoint",
+          "kind": "fact"
+        },
+        {
+          "text": "Vì vậy vẫn nên lưu một mốc git trước việc lớn. Git giống máy chụp cả thư mục: mỗi lần chụp là một viên đá đặt trên lối.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ],
+      "scroll": "Brief tháng 12 · xà phòng sả"
+    },
+    "cases": {
+      "label": "Ba buổi sáng",
+      "aria": "Quầy tiệm xà phòng với ba đèn lồng Đúng việc, Đỡ phiền, An toàn; người thợ sau quầy và ba cách mở chỗ làm.",
+      "prompt": "Chọn cách mở chỗ làm",
+      "axes": [
+        "Đúng việc",
+        "Đỡ phiền",
+        "An toàn"
+      ],
+      "count": "Ngày {n}/3",
+      "next": "Ngày tiếp",
+      "done": "Cả ba mặt đều đủ.",
+      "open": "Ba buổi sáng, ba việc. Chị mở chỗ nào cho em?",
+      "cases": [
+        {
+          "q": "Làm bộ ảnh tháng 12 từ 200 ảnh gốc.",
+          "options": [
+            {
+              "t": "Làm một mảnh vườn riêng, chép ảnh gốc vào gian chỉ xem",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Thợ làm trong vườn riêng, ảnh gốc không ai ghi đè được."
+            },
+            {
+              "t": "Mở thẳng kho ảnh của cả tiệm",
+              "s": [
+                2,
+                2,
+                0
+              ],
+              "say": "Thợ làm được, nhưng đứng ngay giữa kho ảnh thật. Lưu nhầm một lần là mất bản gốc."
+            },
+            {
+              "t": "Mở cả máy cho tiện",
+              "s": [
+                1,
+                1,
+                0
+              ],
+              "say": "Thợ lạc qua đủ thứ không liên quan, vừa chậm vừa dễ đụng nhầm."
+            }
+          ]
+        },
+        {
+          "q": "Thợ cần xem logo và bảng màu mà nhiều việc cùng dùng.",
+          "options": [
+            {
+              "t": "Chép logo và bảng màu vào gian Tham khảo",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Thợ có đúng thứ cần đọc, ngay trong vườn."
+            },
+            {
+              "t": "Mở cả kho giấy tờ cho thợ tự tìm",
+              "s": [
+                2,
+                1,
+                1
+              ],
+              "say": "Thợ tìm được, nhưng phải lục qua cả hợp đồng và hóa đơn."
+            },
+            {
+              "t": "Mỗi lần làm lại gửi logo qua tin nhắn",
+              "s": [
+                3,
+                0,
+                3
+              ],
+              "say": "Được, nhưng ngày nào chị cũng phải gửi lại."
+            }
+          ]
+        },
+        {
+          "q": "Đổi tên 10 file nằm trong đống đồ tải về.",
+          "options": [
+            {
+              "t": "Chuyển 10 file ra một chỗ riêng rồi nhờ thợ",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Chỗ làm nhỏ vừa đủ, thợ không đụng gì khác."
+            },
+            {
+              "t": "Mở thợ ngay trong đống đồ tải về",
+              "s": [
+                3,
+                2,
+                1
+              ],
+              "say": "Thợ làm được, nhưng xung quanh là cả trăm file lạ."
+            },
+            {
+              "t": "Mở cả máy cho nhanh",
+              "s": [
+                2,
+                2,
+                0
+              ],
+              "say": "Nhanh mà rộng quá: đổi tên sai một lần là lan khắp máy."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Mở chỗ làm vừa đủ cho việc là bước an toàn đầu tiên, trước cả cổng và hàng rào.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Thêm thư mục bằng --add-dir hay permissions.additionalDirectories chỉ cho người thợ quyền xem và sửa file ở đó, không nạp lời dặn hay cài đặt của thư mục ấy.",
+          "asOf": "2026-12-11",
+          "source": "t40-permissions",
+          "kind": "fact"
+        }
+      ]
+    },
+    "plot": {
+      "label": "Mảnh vườn mẫu",
+      "aria": "Chị Mai bên mảnh vườn có ba gian kho; ba con dấu cho ba loại việc và tờ sơ đồ mảnh vườn.",
+      "prompt": "Chọn loại việc của bạn",
+      "open": "Việc của bạn là loại nào? Mình vẽ sơ đồ vườn cho.",
+      "levels": [
+        {
+          "name": "Nội dung",
+          "for": "Ảnh, bài viết, chú thích"
+        },
+        {
+          "name": "Thiết kế",
+          "for": "Logo, banner, bao bì"
+        },
+        {
+          "name": "Bán hàng",
+          "for": "Đơn hàng, tin nhắn khách"
+        }
+      ],
+      "sheetTitle": "Mảnh vườn cho việc {level}",
+      "rows": [
+        "Đồ gốc · chỉ xem",
+        "Tham khảo",
+        "Đồ làm xong",
+        "Ghi chú",
+        "Ngoài rào"
+      ],
+      "sheets": [
+        [
+          "Ảnh chụp gốc, bản thảo, bảng giá.",
+          "Brief, giọng của tiệm, ảnh mẫu.",
+          "Ảnh đã chỉnh, chú thích, bài viết. Mỗi ngày một ngăn.",
+          "Ghi chú họp, việc còn dở.",
+          "Chìa khóa tài khoản, mật khẩu, hợp đồng."
+        ],
+        [
+          "File thiết kế gốc, ảnh sản phẩm, font đã mua.",
+          "Logo, bảng màu, khổ giấy của nhà in.",
+          "Bản xuất cho in và cho mạng. Mỗi lần giao một ngăn.",
+          "Góp ý của khách, phương án đã bỏ.",
+          "Chìa khóa tài khoản, file khách gửi riêng."
+        ],
+        [
+          "Danh sách đơn tải về, bảng giá.",
+          "Mẫu trả lời khách, chính sách đổi trả.",
+          "Bản nháp trả lời, báo cáo cuối ngày.",
+          "Việc cần gọi lại, khách cần chú ý.",
+          "Chìa khóa trang bán hàng, thông tin thẻ, sổ khách hàng."
+        ]
+      ],
+      "copy": "Chép sơ đồ",
+      "copied": "Đã chép",
+      "use": "Mỗi việc một mảnh vườn như thế. Trước việc lớn, nhớ đặt một viên đá.",
+      "realTitle": "Cài thật trên máy",
+      "realLead": "Mở Terminal và dán cả khối. Tên thư mục là ví dụ, đổi theo việc của bạn. Trên Windows, tạo các thư mục bằng File Explorer cũng được.",
+      "templates": [
+        {
+          "lang": "bash",
+          "code": "mkdir -p suong-mai-thang-12/{inputs,references,outputs,notes}\ncd suong-mai-thang-12\ngit init\nprintf \".env\\n*.mov\\n.DS_Store\\n\" > .gitignore\ngit add . && git commit -m \"Dựng vườn\"\nclaude",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Bốn gian: đồ gốc, tham khảo, đồ làm xong, ghi chú."
+            },
+            {
+              "line": 3,
+              "text": "Mở lối đá: từ giờ lưu được mốc."
+            },
+            {
+              "line": 4,
+              "text": "Chìa khóa và video nặng không theo dự án."
+            },
+            {
+              "line": 5,
+              "text": "Viên đá đầu tiên."
+            },
+            {
+              "line": 6,
+              "text": "Mở người thợ ngay trong vườn."
+            }
+          ]
+        },
+        {
+          "lang": "bash",
+          "code": "mkdir -p banner-tet-2027/{inputs,references,outputs,notes}\ncd banner-tet-2027\ngit init\nprintf \".env\\noutputs/tmp/\\n.DS_Store\\n\" > .gitignore\ngit add . && git commit -m \"Dựng vườn\"\nclaude",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Bốn gian: file gốc, tham khảo, bản xuất, ghi chú."
+            },
+            {
+              "line": 3,
+              "text": "Mở lối đá: từ giờ lưu được mốc."
+            },
+            {
+              "line": 4,
+              "text": "Chìa khóa và bản nháp tạm không theo dự án."
+            },
+            {
+              "line": 5,
+              "text": "Viên đá đầu tiên."
+            },
+            {
+              "line": 6,
+              "text": "Mở người thợ ngay trong vườn."
+            }
+          ]
+        },
+        {
+          "lang": "bash",
+          "code": "mkdir -p don-hang-thang-12/{inputs,references,outputs,notes}\ncd don-hang-thang-12\ngit init\nprintf \".env\\ninputs/*.csv\\n.DS_Store\\n\" > .gitignore\ngit add . && git commit -m \"Dựng vườn\"\nclaude",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Bốn gian: đơn gốc, mẫu trả lời, bản nháp, ghi chú."
+            },
+            {
+              "line": 3,
+              "text": "Mở lối đá: từ giờ lưu được mốc."
+            },
+            {
+              "line": 4,
+              "text": "Chìa khóa và danh sách khách không theo dự án."
+            },
+            {
+              "line": 5,
+              "text": "Viên đá đầu tiên."
+            },
+            {
+              "line": 6,
+              "text": "Mở người thợ ngay trong vườn."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Mỗi việc một mảnh vườn: đồ gốc chỉ xem, đồ làm xong để một gian, chìa khóa ngoài rào, và một viên đá trước việc lớn.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Lệnh /init cho người thợ đọc thư mục và soạn nháp sổ dặn việc đầu tiên (file CLAUDE.md). Trạm sau nói về cuốn sổ này.",
+          "asOf": "2026-12-11",
+          "source": "t40-memory",
+          "kind": "fact"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "q": "Chị Mai nhờ thợ làm bộ ảnh tháng 12. Ảnh gốc đang nằm trong kho ảnh chung của tiệm. Nên mở người thợ ở đâu?",
+    "options": [
+      "Kho ảnh chung, nơi ảnh gốc đang nằm sẵn",
+      "Một thư mục riêng cho việc này",
+      "Cả ổ đĩa để thợ tự tìm",
+      "Thư mục đồ tải về"
+    ],
+    "answer": 1,
+    "explain": "Chỗ làm vừa đủ: thợ thấy đúng thứ cần, còn ảnh gốc được chép vào gian chỉ xem nên không bị ghi đè."
+  },
+  "summary": "Mỗi việc một mảnh vườn có rào: mở người thợ đúng ở đó, đặt biển tên rõ, để đồ gốc riêng chỉ xem, đồ làm xong một gian, chìa khóa ngoài rào, và đặt một viên đá trước việc lớn.",
+  "sources": {
+    "t40-permissions": {
+      "title": "Configure permissions",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "date": "2026-12-11",
+      "note": "Thư mục làm việc, /add-dir, --add-dir, permissions.additionalDirectories, luật Read."
+    },
+    "t40-checkpoint": {
+      "title": "Checkpointing",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/checkpointing",
+      "date": "2026-12-11"
+    },
+    "t40-memory": {
+      "title": "Manage Claude's memory",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/memory",
+      "date": "2026-12-11"
+    }
+  }
+}

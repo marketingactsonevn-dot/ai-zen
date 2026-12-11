@@ -38,6 +38,20 @@ const darkMoon: Colors = {
   water: '#0d223e', waterDeep: '#061327', gleam: '#f7e1a5', leaf: '#1d404d', leafHi: '#3d6b75', petal: '#bd5244',
 }
 
+// Dawn (Part 3) = akebono: lilac sky blushing to a peach horizon, lilac ridges, a low peach sun; dark = the plum blue hour
+const dawnLight: Colors = {
+  skyTop: '#d9cfe2', skyMid: '#efd9d8', skyHor: '#f6cdb4', mist: '#f3e2dc',
+  distant: '#b9a9c0', hill: '#8f7f99', shade: '#5f5470', ground: '#eadbd3', grove: '#3a3346',
+  stroke: '#2c2230', roof: '#33283a', wood: '#7d5243', wall: '#f7eadf',
+  water: '#a59cbb', waterDeep: '#7a6f93', gleam: '#f6b98a', leaf: '#5e6d58', leafHi: '#879479', petal: '#c4584a',
+}
+const darkDawn: Colors = {
+  skyTop: '#110c1c', skyMid: '#2a1c35', skyHor: '#5a3546', mist: '#2a1d33',
+  distant: '#2d2340', hill: '#211a31', shade: '#171225', ground: '#1a1424', grove: '#120e1c',
+  stroke: '#08050d', roof: '#120d1b', wood: '#6e4a3d', wall: '#d6b391',
+  water: '#1a1428', waterDeep: '#0d0a18', gleam: '#f2a273', leaf: '#2c3a35', leafHi: '#4e6156', petal: '#c9584a',
+}
+
 // Each clearing has a distinct horizon, shoreline, and quiet architectural/natural landmark.
 const clearings = [
   { motif: 'gate', bend: .56, water: .75, hill: .26, seed: 11 },
@@ -53,6 +67,7 @@ const clearings = [
   { motif: 'pavilion', bend: .66, water: .5, hill: .45, seed: 96 },
   { motif: 'atelier', bend: .72, water: .32, hill: .5, seed: 59 },
   { motif: 'summit', bend: .61, water: .66, hill: .46, seed: 82 },
+  { motif: 'gate', bend: .62, water: .7, hill: .3, seed: 42 },
 ] as const
 const dryClearings = new Set([1, 2, 4, 6, 7, 11, 13])
 
@@ -718,7 +733,8 @@ export function touchedGround(canvas: HTMLCanvasElement, region: number, x: numb
 
 function scene(g: Context, w: number, h: number, part: number, region: number, dark: boolean) {
   const night = part === 2
-  const c = night ? dark ? darkMoon : moon : dark ? darkDay : day
+  const dawn = part === 3
+  const c = dawn ? dark ? darkDawn : dawnLight : night ? dark ? darkMoon : moon : dark ? darkDay : day
   const landmark = clearings[region - 1]
   const tall = w < 720 && h > w
   const y = h * (tall ? .46 : .49)
@@ -755,10 +771,32 @@ function scene(g: Context, w: number, h: number, part: number, region: number, d
 
   // 2. Pure celestial anchor positioned cleanly clear of both top-right buttons, subtitle & mountain peaks!
   const sunX = w * (tall ? .84 : .765)
-  const sunY = tall ? h * .292 : Math.max(154, h * .225)
-  const radius = Math.min(w, h) * (night ? .048 : .054)
+  // dawn: the sun sits on the horizon, the far ridge (drawn next) hides its lower half
+  const sunY = dawn ? y * .9 : tall ? h * .292 : Math.max(154, h * .225)
+  const radius = Math.min(w, h) * (night ? .048 : dawn ? .062 : .054)
 
-  if (night || !dark) {
+  if (dawn) {
+    // a wide warm band along the horizon, then (by light) the rising disc; the blue hour keeps only the glow
+    const band = g.createRadialGradient(sunX, sunY, radius * .2, sunX, sunY, w * .62)
+    band.addColorStop(0, rgba(c.gleam, dark ? 0.34 : 0.46))
+    band.addColorStop(0.3, rgba(c.gleam, dark ? 0.12 : 0.18))
+    band.addColorStop(1, rgba(c.gleam, 0))
+    g.fillStyle = band
+    g.fillRect(0, 0, w, y * 1.2)
+    if (!dark) {
+      const disc = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, radius)
+      disc.addColorStop(0, '#fbe6c8')
+      disc.addColorStop(0.78, '#f4b07e')
+      disc.addColorStop(1, rgba('#ec9a6c', 0.9))
+      g.save()
+      g.globalAlpha = .9
+      g.fillStyle = disc
+      g.beginPath()
+      g.arc(sunX, sunY, radius, 0, Math.PI * 2)
+      g.fill()
+      g.restore()
+    }
+  } else if (night || !dark) {
     // Soft diffused atmospheric halo
     const halo = g.createRadialGradient(sunX, sunY, radius * .15, sunX, sunY, radius * 3.8)
     halo.addColorStop(0, rgba(c.gleam, night && dark ? 0.42 : 0.34))

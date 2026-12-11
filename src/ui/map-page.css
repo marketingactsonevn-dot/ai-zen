@@ -8,6 +8,9 @@
 :root[data-part='2'] .garden.walk { --walk-ink:#182334; --walk-muted:#314056; --walk-paper:#e8eef5; --walk-accent:#b84336; --walk-line:#384d68; }
 :root[data-theme='dark'] .garden.walk { --walk-ink:#fff3d6; --walk-muted:#e2d7bc; --walk-paper:#13202a; --walk-accent:#f08862; --walk-line:#c5bc9e; }
 :root[data-theme='dark'][data-part='2'] .garden.walk { --walk-ink:#fff3d6; --walk-muted:#d8deeb; --walk-paper:#0f1d35; --walk-accent:#f29d6d; --walk-line:#c8d0df; }
+/* Part 3 · Dawn: plum ink on blush paper; the blue hour by night */
+:root[data-world='dawn'] .garden.walk { --walk-ink:#2c2230; --walk-muted:#4e4150; --walk-paper:#f5ebe6; --walk-accent:#b84336; --walk-line:#5f5470; }
+:root[data-theme='dark'][data-world='dawn'] .garden.walk { --walk-ink:#fbeee6; --walk-muted:#ddd0d8; --walk-paper:#1a1424; --walk-accent:#f29d6d; --walk-line:#d2c2cf; }
 .walk-canvas { position:relative; isolation:isolate; height:100%; min-height:590px; overflow:hidden; color:var(--walk-ink); }
 .walk-canvas > .garden-scenery { overflow:hidden; }
 .walk .walk-heading {
@@ -117,6 +120,7 @@
 }
 :root[data-part='2'] .walk-marker-body {fill:color-mix(in srgb,var(--walk-ink) 24%,var(--walk-line));}
 :root[data-theme='dark'][data-part='2'] .walk-marker-body {stroke:#d6cfb9; fill:#44516a;}
+:root[data-theme='dark'][data-world='dawn'] .walk-marker-body {stroke:#e2cfd6; fill:#4a3d55;}
 :root[data-theme='dark'] .walk-marker-light {fill:#dfb774;}
 .walk-waypoint:is(:hover,:focus-within) .walk-marker-light {fill:#ffd37c; filter:drop-shadow(0 0 5px #e4a552);}
 .walk-waypoint:is(:hover,:focus-within) .walk-marker-body {stroke:var(--walk-accent);}
@@ -222,6 +226,7 @@
 .walk-air-petal {fill:var(--walk-accent); opacity:.86;}
 :root[data-part='2'] .walk-air {fill:#d8a956;}
 :root[data-part='2'][data-theme='dark'] .walk-air {fill:#f6dd96; filter:drop-shadow(0 0 4px rgba(244, 210, 128, .65));}
+:root[data-world='dawn'] .walk-air {fill:var(--walk-line); filter:none;}
 @keyframes garden-air {
   0% {transform:translate(-14px,10px) scale(.60);opacity:0;}
   19% {opacity:.9;}

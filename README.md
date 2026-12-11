@@ -20,7 +20,7 @@ npm run preview:offline     # đóng gói hai file HTML tự chứa vào deliver
 ## Sửa đúng chỗ
 
 - `src/content/` chứa nội dung tiếng Việt, dữ kiện và nguồn. File `*.en.json` là bản tiếng Anh. Vite tự chọn bản dịch tương ứng khi build.
-- `src/stations/tNN/index.ts` khai báo cảnh tương tác của mỗi trạm. Mã trạm nội bộ chạy từ 1 đến 39. Trạm 19–39 hiển thị là II·01–II·21.
+- `src/stations/tNN/index.ts` khai báo cảnh tương tác của mỗi trạm. Mã trạm nội bộ chạy từ 1 đến 39. Trạm 19–39 hiển thị là II·01–II·21. Phần 3 (Vườn Bình Minh, `#/vuon-binh-minh`) dùng mã từ 40 và hiển thị là III·01…; đã dựng trạm 40–45 (III·01–06); trạm 46–60 còn hiện “Đang dựng” trên bản đồ.
 - `src/ui/` chứa vườn, cổng vào trạm, khung cảnh, câu hỏi, trang Tóm lại và minh họa. `src/extras/` chứa từ điển, bài thi và đồ nghề.
 - Tài liệu để tiếp tục phát triển nằm ở [Cấu trúc và quy ước](docs/guides/PROJECT-STRUCTURE.md). Tham khảo thêm [Thành phần Phần 2](src/ui/part2/README.md) và [Công cụ kiểm thử](scripts/README.md).
 

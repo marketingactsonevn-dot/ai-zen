@@ -11,6 +11,12 @@
       "name": "Phần 2 · Vườn Trăng",
       "tagline": "Hiểu cách AI hoạt động, đọc tin có căn cứ và bắt đầu thực hành",
       "route": "#/vuon-trang"
+    },
+    {
+      "id": 3,
+      "name": "Phần 3 · Vườn Bình Minh",
+      "tagline": "Một ngày mới: nhờ AI làm việc thật, đúng việc, đỡ tốn và yên tâm",
+      "route": "#/vuon-binh-minh"
     }
   ],
   "gardens": [
@@ -367,6 +373,72 @@
           "title": "Kế hoạch học AI của bạn",
           "teaser": "Chọn công cụ và xây dựng lộ trình thực hành trong bốn tuần",
           "kind": "practice"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "part": 3,
+      "name": "Mở cổng vườn",
+      "tagline": "Chỗ làm, lời dặn và cánh cổng cho người thợ AI",
+      "motif": "sand",
+      "stations": [
+        {
+          "id": 40,
+          "title": "Chỗ làm cho người thợ",
+          "teaser": "Mỗi việc một mảnh vườn có rào",
+          "kind": "practice"
+        },
+        {
+          "id": 41,
+          "title": "Sổ dặn việc",
+          "teaser": "Lời dặn người thợ đọc mỗi sáng",
+          "kind": "practice"
+        },
+        {
+          "id": 42,
+          "title": "Cho thợ làm tới đâu?",
+          "teaser": "Việc nào cứ làm, việc nào hỏi trước, việc nào đừng bao giờ",
+          "kind": "practice",
+          "prereq": [
+            33
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "part": 3,
+      "name": "Chọn thợ, nhóm lửa",
+      "tagline": "Chọn thợ vừa sức, nhóm lửa vừa món, dặn việc đủ rõ",
+      "motif": "sand",
+      "stations": [
+        {
+          "id": 43,
+          "title": "Chọn thợ cho việc",
+          "teaser": "Ba người thợ, ba mức công",
+          "kind": "practice",
+          "prereq": [
+            41
+          ]
+        },
+        {
+          "id": 44,
+          "title": "Lửa nhỏ, lửa lớn",
+          "teaser": "Món nào cần lửa lớn, món nào lửa vừa",
+          "kind": "practice",
+          "prereq": [
+            43
+          ]
+        },
+        {
+          "id": 45,
+          "title": "Giao việc cho thợ mới",
+          "teaser": "Dặn sáu dòng, vẽ kế hoạch, trao cây thước",
+          "kind": "practice",
+          "prereq": [
+            12
+          ]
         }
       ]
     }

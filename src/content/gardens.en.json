@@ -11,6 +11,12 @@
       "name": "Part 2 · Moon Garden",
       "tagline": "Look deeper inside, see wider outside, and make things with your own hands",
       "route": "#/vuon-trang"
+    },
+    {
+      "id": 3,
+      "name": "Part 3 · Dawn Garden",
+      "tagline": "A new day: let AI do real work, the right work, for less, without worry",
+      "route": "#/vuon-binh-minh"
     }
   ],
   "gardens": [
@@ -367,6 +373,72 @@
           "title": "Your own garden",
           "teaser": "A toolkit and a 30-day path",
           "kind": "practice"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "part": 3,
+      "name": "Opening the garden gate",
+      "tagline": "A place to work, a word of instructions and a gate for your AI helper",
+      "motif": "sand",
+      "stations": [
+        {
+          "id": 40,
+          "title": "A place for the helper to work",
+          "teaser": "One fenced plot per job",
+          "kind": "practice"
+        },
+        {
+          "id": 41,
+          "title": "The instruction notebook",
+          "teaser": "What the helper reads every morning",
+          "kind": "practice"
+        },
+        {
+          "id": 42,
+          "title": "How far can the helper go?",
+          "teaser": "What it just does, what it asks first, what it never does",
+          "kind": "practice",
+          "prereq": [
+            33
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "part": 3,
+      "name": "Pick the hand, light the fire",
+      "tagline": "The right worker, the right fire, clear instructions",
+      "motif": "sand",
+      "stations": [
+        {
+          "id": 43,
+          "title": "Pick the worker for the job",
+          "teaser": "Three workers, three wages",
+          "kind": "practice",
+          "prereq": [
+            41
+          ]
+        },
+        {
+          "id": 44,
+          "title": "Small fire, big fire",
+          "teaser": "Which dish needs a big fire, which a medium one",
+          "kind": "practice",
+          "prereq": [
+            43
+          ]
+        },
+        {
+          "id": 45,
+          "title": "Briefing a new hand",
+          "teaser": "Six lines, a plan, and a ruler to measure by",
+          "kind": "practice",
+          "prereq": [
+            12
+          ]
         }
       ]
     }

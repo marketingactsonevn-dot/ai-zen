@@ -1,0 +1,607 @@
+{
+  "id": 41,
+  "kicker": "Tờ mờ · Mở cổng vườn",
+  "scenes": {
+    "mornings": {
+      "label": "Dặn miệng hay ghi sổ",
+      "aria": "Sân trước cổng nhà chị Mai lúc sáng sớm. Cuốn sổ treo ở cột cổng. Chị Mai cầm ba lời dặn; người thợ đứng chờ trong sân.",
+      "prompt": "Dặn thợ từng lời",
+      "promptWrite": "Ghi từng lời vào sổ",
+      "promptNight": "Cho qua một đêm",
+      "count": "Sáng {n}/3",
+      "rules": [
+        "Không sửa ảnh gốc",
+        "Ảnh xong để ngăn theo ngày",
+        "Gọi khách là “nàng”"
+      ],
+      "speak": "Dặn miệng",
+      "write": "Ghi vào sổ",
+      "night": "Qua đêm",
+      "book": "Sổ dặn việc",
+      "open": "Sáng nay chị dặn em gì ạ?",
+      "heard": "Dạ, em nhớ rồi.",
+      "forgot": "Chào chị! Em vừa sửa thẳng lên ảnh gốc, để ảnh xong lẫn ra ngoài, và gọi khách là “bạn”. Hôm qua chị có dặn gì ạ?",
+      "read": "Em đọc sổ ở cổng rồi: không sửa ảnh gốc, ảnh xong để ngăn theo ngày, gọi khách là “nàng”. Cả ba em làm đúng.",
+      "insight": {
+        "text": "Người thợ không nhớ gì từ hôm trước. Sáng nào nó cũng bắt đầu trắng, và chỉ biết những gì ghi trong sổ treo ở cổng.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Mỗi phiên Claude Code bắt đầu với ngữ cảnh trống. File CLAUDE.md và tự ghi nhớ (auto memory) là hai thứ mang kiến thức sang phiên sau.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Lúc mở phiên, Claude Code nạp CLAUDE.md của thư mục đang mở và các thư mục cha.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "sort": {
+      "label": "Sổ hay kệ",
+      "aria": "Cổng vườn có cuốn sổ dặn việc treo ở cột, bên cạnh là kệ tài liệu và một lò than nhỏ. Gió sớm đưa tới từng tờ giấy một.",
+      "prompt": "Xếp từng tờ vào chỗ",
+      "count": "Tờ {n}/{total}",
+      "wrong": "Không phải chỗ này.",
+      "verbs": [
+        "Ghi vào sổ",
+        "Để lên kệ",
+        "Đốt đi"
+      ],
+      "open": "Tờ nào ghi vào sổ, tờ nào để lên kệ, tờ nào bỏ đi?",
+      "places": [
+        {
+          "name": "Sổ dặn việc",
+          "hint": "Thợ đọc mỗi sáng"
+        },
+        {
+          "name": "Kệ tài liệu",
+          "hint": "Đọc khi cần"
+        },
+        {
+          "name": "Không ghi",
+          "hint": "Vô ích hoặc không an toàn"
+        }
+      ],
+      "cards": [
+        {
+          "t": "Không sửa ảnh gốc",
+          "a": 0,
+          "why": "Ngắn, rõ, ngày nào cũng cần: ghi vào sổ."
+        },
+        {
+          "t": "Gọi khách là “nàng”, câu ngắn",
+          "a": 0,
+          "why": "Giọng của tiệm dùng trong mọi bài: ghi vào sổ."
+        },
+        {
+          "t": "Ảnh xong để ngăn theo ngày",
+          "a": 0,
+          "why": "Chỗ để đồ thợ cần nhớ mỗi lần làm: ghi vào sổ."
+        },
+        {
+          "t": "Hỏi trước khi ghi đè file đã có",
+          "a": 0,
+          "why": "Lúc nào phải hỏi là thứ thợ cần biết trước: ghi vào sổ."
+        },
+        {
+          "t": "Hướng dẫn thương hiệu 30 trang",
+          "a": 1,
+          "why": "Dài, chỉ cần khi làm thiết kế: để lên kệ, sổ ghi một dòng chỉ chỗ."
+        },
+        {
+          "t": "Bảng giá 120 sản phẩm",
+          "a": 1,
+          "why": "Bảng giá dài và hay đổi: để lên kệ, khi cần thợ mở ra đọc."
+        },
+        {
+          "t": "Hãy làm thật tốt nhé",
+          "a": 2,
+          "why": "Câu này không nói làm gì khác đi. Thợ đọc xong vẫn làm y như cũ."
+        },
+        {
+          "t": "Mật khẩu ngân hàng",
+          "a": 2,
+          "why": "Không bao giờ ghi mật khẩu vào sổ. Ai mở thư mục cũng đọc được."
+        },
+        {
+          "t": "Hôm qua đã sửa banner",
+          "a": 2,
+          "why": "Chuyện đã qua, không phải lời dặn cho lần sau."
+        }
+      ],
+      "done": "Sổ còn bốn dòng ngắn, kệ giữ đồ dài, còn lại bỏ đi.",
+      "insight": {
+        "text": "Sổ dặn việc chỉ giữ những lời ngắn mà ngày nào thợ cũng cần. Tài liệu dài để trên kệ, sổ ghi một dòng chỉ chỗ.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Tài liệu nên giữ mỗi file CLAUDE.md dưới 200 dòng. File dài tốn chỗ trong ngữ cảnh và thợ làm theo kém hơn.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Sổ có thể trỏ tới tài liệu trên kệ bằng một dòng @đường-dẫn. Nhập lồng nhau tối đa bốn tầng.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "thick": {
+      "label": "Sổ dày quá",
+      "aria": "Cuốn sổ dặn việc mở trên bàn viết, tám dòng dặn. Người thợ đứng đọc, cau mày.",
+      "prompt": "Gạch dòng làm thợ rối",
+      "open": "Sổ có dòng em đọc mà không biết làm sao. Chị gạch giúp em nhé.",
+      "count": "Dòng gây rối: {n}/3",
+      "lines": [
+        {
+          "t": "Không sửa ảnh gốc. Chép ra bản mới rồi hãy sửa.",
+          "bad": false,
+          "why": "Dòng này rõ và làm theo được. Giữ lại nhé."
+        },
+        {
+          "t": "Ảnh làm xong để trong gian Đồ làm xong, mỗi ngày một ngăn.",
+          "bad": false,
+          "why": "Dòng này rõ và làm theo được. Giữ lại nhé."
+        },
+        {
+          "t": "Viết cho hay.",
+          "bad": true,
+          "why": "“Cho hay” là sao ạ? Em đọc xong vẫn không biết phải viết khác đi thế nào."
+        },
+        {
+          "t": "Xưng “mình”, gọi khách là “nàng”, mỗi câu không quá 20 chữ.",
+          "bad": false,
+          "why": "Dòng này rõ và làm theo được. Giữ lại nhé."
+        },
+        {
+          "t": "Hỏi trước khi ghi đè file đã có.",
+          "bad": false,
+          "why": "Dòng này rõ và làm theo được. Giữ lại nhé."
+        },
+        {
+          "t": "Giá xà phòng sả: 85.000 đồng (giá năm ngoái).",
+          "bad": true,
+          "why": "Giá này cũ rồi. Em mà theo sổ là báo sai giá cho khách."
+        },
+        {
+          "t": "Đừng hỏi gì, cứ làm cho nhanh.",
+          "bad": true,
+          "why": "Dòng này cãi dòng “hỏi trước khi ghi đè”. Hai dòng ngược nhau thì em đành chọn bừa một dòng."
+        },
+        {
+          "t": "Ảnh đăng mạng: khổ dọc, chữ không che sản phẩm.",
+          "bad": false,
+          "why": "Dòng này rõ và làm theo được. Giữ lại nhé."
+        }
+      ],
+      "done": "Sổ còn năm dòng, dòng nào em cũng làm theo được.",
+      "insight": {
+        "text": "Mỗi dòng trong sổ phải là việc làm theo được ngay, không mơ hồ, không cũ, không cãi nhau. Thỉnh thoảng đọc lại sổ và gạch bớt.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Tài liệu khuyên viết lời dặn cụ thể đến mức kiểm được, ví dụ “thụt lề 2 dấu cách” thay cho “định dạng code cho đẹp”.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Khi hai lời dặn mâu thuẫn, Claude có thể chọn bừa một. Tài liệu khuyên định kỳ xem lại các file CLAUDE.md để bỏ dòng cũ hoặc mâu thuẫn.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Claude đọc CLAUDE.md như ngữ cảnh chứ không phải cài đặt bắt buộc, nên lời viết càng rõ thì càng được làm theo đều.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "three": {
+      "label": "Ba cuốn sổ",
+      "aria": "Ba cuốn sổ: một cuốn chị Mai mang theo người, một cuốn treo ở cổng vườn, một cuốn treo ở cửa gian Video. Chị Mai đưa ra từng lời dặn một.",
+      "prompt": "Ghi lời dặn vào đúng sổ",
+      "count": "Lời dặn {n}/{total}",
+      "wrong": "Không phải cuốn này.",
+      "walk": "Cho thợ vào làm",
+      "readGarden": "Vào vườn, em đọc sổ của chị và sổ ở cổng: trả lời ngắn, ảnh nền giấy, không sửa ảnh gốc.",
+      "readVideo": "Vào gian Video, em đọc thêm sổ của gian: khổ dọc, tối đa 30 giây. Ra khỏi gian thì em không cần đọc nó.",
+      "open": "Lời dặn nào của riêng chị, lời nào cả tiệm theo, lời nào chỉ dùng trong một gian?",
+      "places": [
+        {
+          "name": "Sổ của bạn",
+          "hint": "Theo bạn sang mọi vườn"
+        },
+        {
+          "name": "Sổ của vườn",
+          "hint": "Cả tiệm cùng đọc"
+        },
+        {
+          "name": "Sổ gian Video",
+          "hint": "Chỉ đọc khi vào gian này"
+        }
+      ],
+      "cards": [
+        {
+          "t": "Trả lời mình bằng câu ngắn, gạch đầu dòng",
+          "a": 0,
+          "why": "Sở thích riêng của bạn: ghi vào sổ của bạn, nó theo bạn sang mọi vườn."
+        },
+        {
+          "t": "Ảnh của tiệm luôn nền giấy, ánh sáng sớm",
+          "a": 1,
+          "why": "Quy tắc cả tiệm theo: ghi vào sổ của vườn."
+        },
+        {
+          "t": "Không sửa ảnh gốc",
+          "a": 1,
+          "why": "Ai làm trong vườn cũng phải giữ: sổ của vườn."
+        },
+        {
+          "t": "Video xuất khổ dọc, dài tối đa 30 giây",
+          "a": 2,
+          "why": "Chỉ dùng khi làm video: sổ riêng của gian Video, thợ đọc khi bước vào gian đó."
+        },
+        {
+          "t": "Nhắc mình uống nước mỗi giờ",
+          "a": 0,
+          "why": "Chuyện riêng của bạn, đồng nghiệp không cần đọc: sổ của bạn."
+        }
+      ],
+      "wrongTeam": "Ghi chuyện riêng vào sổ của vườn thì cả tiệm phải đọc. Đồng nghiệp sẽ thấy phiền.",
+      "done": "Mỗi lời dặn nằm đúng cuốn: thợ đọc đủ mà không phải đọc thừa.",
+      "insight": {
+        "text": "Có ba cuốn sổ: của riêng bạn, của cả vườn, và của từng gian. Lời dặn ghi vào cuốn hẹp nhất mà vẫn đủ người cần đọc.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "~/.claude/CLAUDE.md là sổ của riêng bạn cho mọi dự án. ./CLAUDE.md là sổ của dự án, chia sẻ với cả nhóm qua kho mã.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "CLAUDE.md trong thư mục con chỉ nạp khi Claude đọc hoặc sửa file trong thư mục đó.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "./CLAUDE.local.md là sổ riêng của bạn trong một dự án. Thêm tên file này vào .gitignore để nó không lên kho chung.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "cases": {
+      "label": "Ba lời dặn không ăn",
+      "aria": "Quầy tiệm xà phòng với ba đèn lồng Thợ làm đúng, Đỡ phiền, Sổ gọn; người thợ sau quầy và ba cách sửa sổ.",
+      "prompt": "Chọn cách sửa sổ",
+      "axes": [
+        "Thợ làm đúng",
+        "Đỡ phiền",
+        "Sổ gọn"
+      ],
+      "count": "Ngày {n}/3",
+      "next": "Ngày tiếp",
+      "done": "Cả ba mặt đều đủ.",
+      "open": "Sổ có ghi mà em vẫn làm sai. Chị sửa sổ thế nào?",
+      "cases": [
+        {
+          "q": "Sổ ghi “viết cho hay”, mà chú thích của thợ vẫn dài lê thê.",
+          "options": [
+            {
+              "t": "Sửa thành: chú thích tối đa 2 câu, câu đầu nói cái lợi",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Giờ em biết đúng phải viết thế nào."
+            },
+            {
+              "t": "Mỗi lần thợ viết thì nhắc miệng lại",
+              "s": [
+                2,
+                0,
+                3
+              ],
+              "say": "Em làm đúng lúc chị nhắc, sáng mai lại quên."
+            },
+            {
+              "t": "Chép thêm mười bài mẫu vào sổ",
+              "s": [
+                2,
+                2,
+                0
+              ],
+              "say": "Em hiểu ý, nhưng sổ dày lên, em đọc lâu và dễ sót dòng khác."
+            }
+          ]
+        },
+        {
+          "q": "Lần thứ hai thợ để ảnh xong lẫn với ảnh gốc.",
+          "options": [
+            {
+              "t": "Thêm ngay một dòng vào sổ: ảnh xong để gian Đồ làm xong",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Có dòng đó rồi, từ mai em không lẫn nữa."
+            },
+            {
+              "t": "Tối nào cũng tự dọn lại",
+              "s": [
+                2,
+                0,
+                3
+              ],
+              "say": "Ảnh gọn, nhưng tối nào chị cũng phải dọn."
+            },
+            {
+              "t": "Chép cả quy trình ba trang vào sổ",
+              "s": [
+                2,
+                2,
+                0
+              ],
+              "say": "Có ghi, nhưng dòng cần nhớ chìm giữa ba trang."
+            }
+          ]
+        },
+        {
+          "q": "Sổ của vườn ghi “viết tiếng Anh”, sổ của chị ghi “trả lời tiếng Việt”. Thợ lúc thế này lúc thế kia.",
+          "options": [
+            {
+              "t": "Ghi rõ: trả lời chị bằng tiếng Việt, bài cho khách viết tiếng Anh",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Hết cãi nhau: em biết lúc nào dùng tiếng nào."
+            },
+            {
+              "t": "Để vậy, thợ tự đoán",
+              "s": [
+                1,
+                2,
+                2
+              ],
+              "say": "Hai dòng ngược nhau thì em đành chọn bừa."
+            },
+            {
+              "t": "Xóa dòng tiếng Anh trong sổ của vườn",
+              "s": [
+                2,
+                2,
+                3
+              ],
+              "say": "Em hết rối, nhưng bài cho khách nước ngoài thành tiếng Việt."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Thợ làm sai dù sổ có ghi thì sửa ngay dòng trong sổ: cụ thể hơn, ngắn hơn, và không để hai dòng cãi nhau.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Lệnh /memory mở danh sách các file sổ đang nạp để bạn sửa, và bật tắt tự ghi nhớ.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "Tự ghi nhớ bật sẵn: Claude tự ghi những điều học được vào thư mục memory của dự án và nạp 200 dòng đầu mỗi phiên.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    },
+    "sheet": {
+      "label": "Sổ mẫu",
+      "aria": "Chị Mai bên cổng vườn có cuốn sổ treo ở cột; ba con dấu cho ba loại việc và một trang sổ mẫu.",
+      "prompt": "Chọn loại việc của bạn",
+      "open": "Sổ nào cũng trả lời năm câu. Chọn loại việc, mình viết mẫu cho.",
+      "levels": [
+        {
+          "name": "Nội dung",
+          "for": "Ảnh, bài viết, chú thích"
+        },
+        {
+          "name": "Thiết kế",
+          "for": "Logo, banner, bao bì"
+        },
+        {
+          "name": "Bán hàng",
+          "for": "Đơn hàng, tin nhắn khách"
+        }
+      ],
+      "sheetTitle": "Sổ dặn việc · {level}",
+      "rows": [
+        "Đây là việc gì",
+        "Được làm gì",
+        "Không được làm gì",
+        "Đặt tên và để đồ",
+        "Khi nào phải hỏi"
+      ],
+      "sheets": [
+        [
+          "Viết chú thích và bài đăng cho xà phòng thủ công Sương Mai.",
+          "Đọc mọi thứ ở gian Tham khảo. Ghi bài nháp vào gian Đồ làm xong.",
+          "Không sửa ảnh gốc. Không đọc chìa khóa tài khoản.",
+          "Tên file: ngày, tên sản phẩm, kênh đăng. Mỗi ngày một ngăn.",
+          "Trước khi ghi đè file đã có. Khi brief và hướng dẫn thương hiệu nói khác nhau."
+        ],
+        [
+          "Làm banner, bao bì và ảnh quảng cáo cho Sương Mai.",
+          "Dùng logo, bảng màu, font đã mua ở gian Tham khảo. Xuất bản cho in và cho mạng.",
+          "Không sửa file thiết kế gốc. Không dùng font hay ảnh chưa có bản quyền.",
+          "Tên file: ngày, sản phẩm, khổ. Mỗi lần giao một ngăn.",
+          "Khi cần đổi màu hay logo. Trước khi gửi file cho nhà in."
+        ],
+        [
+          "Soạn trả lời khách và báo cáo đơn hàng mỗi ngày.",
+          "Đọc danh sách đơn và mẫu trả lời. Viết bản nháp trả lời.",
+          "Không tự gửi tin cho khách. Không đọc thông tin thẻ.",
+          "Báo cáo đặt tên theo ngày. Bản nháp để trong ngăn của ngày đó.",
+          "Khi khách đòi hoàn tiền. Khi đơn có gì lạ."
+        ]
+      ],
+      "copy": "Chép trang sổ",
+      "copied": "Đã chép",
+      "use": "Ngắn thôi: mỗi dòng một việc làm theo được. Thợ làm sai chỗ nào, thêm một dòng ngay chỗ đó.",
+      "realTitle": "Cài thật trên máy",
+      "realLead": "Lưu trang này thành file CLAUDE.md ở gốc thư mục vườn, hoặc gõ /init để thợ soạn nháp rồi sửa lại. Nếu bạn dùng nhiều công cụ AI, viết sổ vào AGENTS.md và để CLAUDE.md chỉ một dòng @AGENTS.md.",
+      "templates": [
+        {
+          "lang": "text",
+          "code": "# Sương Mai · nội dung tháng 12\n\n## Đây là việc gì\nViết chú thích và bài đăng cho xà phòng thủ công Sương Mai.\n\n## Được làm gì\n- Đọc mọi thứ trong references/\n- Ghi bài nháp vào outputs/, mỗi ngày một thư mục\n\n## Không được làm gì\n- Không sửa gì trong inputs/\n- Không đọc .env\n\n## Đặt tên và để đồ\n- Tên file: ngày-sản-phẩm-kênh.md, ví dụ 2026-12-11-xa-phong-sa-facebook.md\n\n## Khi nào phải hỏi\n- Trước khi ghi đè file đã có\n- Khi brief và hướng dẫn thương hiệu nói khác nhau",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Một câu: thợ đang làm việc gì."
+            },
+            {
+              "line": 6,
+              "text": "Gian Tham khảo."
+            },
+            {
+              "line": 10,
+              "text": "Gian Đồ gốc: chỉ xem."
+            },
+            {
+              "line": 11,
+              "text": "File chìa khóa ngoài rào."
+            },
+            {
+              "line": 17,
+              "text": "Lúc nào phải hỏi lại chị."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "# Sương Mai · thiết kế\n\n## Đây là việc gì\nLàm banner, bao bì và ảnh quảng cáo cho Sương Mai.\n\n## Được làm gì\n- Dùng logo, bảng màu, font trong references/\n- Xuất bản in và bản mạng vào outputs/, mỗi lần giao một thư mục\n\n## Không được làm gì\n- Không sửa file gốc trong inputs/\n- Không dùng font hay ảnh chưa có bản quyền\n\n## Đặt tên và để đồ\n- Tên file: ngày-sản-phẩm-khổ, ví dụ 2026-12-11-banner-tet-1080x1350.png\n\n## Khi nào phải hỏi\n- Khi cần đổi màu hay logo\n- Trước khi gửi file cho nhà in",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Một câu: thợ đang làm việc gì."
+            },
+            {
+              "line": 6,
+              "text": "Gian Tham khảo."
+            },
+            {
+              "line": 10,
+              "text": "Gian Đồ gốc: chỉ xem."
+            },
+            {
+              "line": 14,
+              "text": "Tên file nói rõ ngày, sản phẩm, khổ."
+            },
+            {
+              "line": 18,
+              "text": "Việc gửi ra ngoài luôn hỏi trước."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "# Sương Mai · bán hàng\n\n## Đây là việc gì\nSoạn trả lời khách và báo cáo đơn hàng mỗi ngày.\n\n## Được làm gì\n- Đọc danh sách đơn trong inputs/ và mẫu trả lời trong references/\n- Viết bản nháp trả lời vào outputs/<ngày>/\n\n## Không được làm gì\n- Không tự gửi tin cho khách\n- Không đọc .env hay thông tin thẻ\n\n## Đặt tên và để đồ\n- Báo cáo: bao-cao-<ngày>.md\n\n## Khi nào phải hỏi\n- Khi khách đòi hoàn tiền\n- Khi đơn có gì lạ",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Một câu: thợ đang làm việc gì."
+            },
+            {
+              "line": 8,
+              "text": "Thợ chỉ viết nháp, chị là người gửi."
+            },
+            {
+              "line": 10,
+              "text": "Gửi tin cho khách là việc không làm lại được."
+            },
+            {
+              "line": 11,
+              "text": "File chìa khóa ngoài rào."
+            },
+            {
+              "line": 17,
+              "text": "Tiền và chuyện lạ: luôn hỏi chị."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Một trang sổ trả lời năm câu: đây là việc gì, được làm gì, không được làm gì, đặt tên và để đồ ra sao, khi nào phải hỏi.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Lệnh /init cho thợ đọc thư mục và soạn nháp CLAUDE.md đầu tiên.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        },
+        {
+          "text": "AGENTS.md chỉ được đọc khi không có CLAUDE.md. Muốn dùng cả hai, để CLAUDE.md nhập AGENTS.md bằng dòng @AGENTS.md.",
+          "asOf": "2026-12-11",
+          "source": "t41-memory",
+          "kind": "fact"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "q": "Hôm qua chị Mai dặn thợ “không sửa ảnh gốc” trong lúc trò chuyện. Sáng nay mở phiên mới, thợ lại sửa thẳng lên ảnh gốc. Nên làm gì?",
+    "options": [
+      "Nhắc lại thật to mỗi buổi sáng trước khi thợ bắt đầu",
+      "Ghi dòng đó vào sổ dặn việc của vườn",
+      "Viết thêm “hãy làm thật tốt” vào sổ",
+      "Chép cả quy trình ba trang vào sổ"
+    ],
+    "answer": 1,
+    "explain": "Phiên mới bắt đầu trắng. Lời dặn chỉ theo sang hôm sau khi nằm trong sổ, và một dòng ngắn, rõ là đủ."
+  },
+  "summary": "Sáng nào người thợ cũng bắt đầu trắng. Ghi lời dặn vào sổ: ngắn, làm theo được, không mâu thuẫn; tài liệu dài để trên kệ; mỗi lời dặn vào đúng cuốn sổ của bạn, của vườn hay của một gian.",
+  "sources": {
+    "t41-memory": {
+      "title": "Manage Claude's memory",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/memory",
+      "date": "2026-12-11",
+      "note": "Phiên mới bắt đầu trắng; vị trí các file CLAUDE.md; nhập @path; AGENTS.md; /init, /memory; tự ghi nhớ; viết cụ thể, dưới 200 dòng, bỏ dòng mâu thuẫn."
+    }
+  }
+}

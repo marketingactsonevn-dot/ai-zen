@@ -1,0 +1,623 @@
+{
+  "id": 44,
+  "kicker": "Dawn · Pick the hand, light the fire",
+  "fire": [
+    "Low",
+    "Medium",
+    "High",
+    "Very high",
+    "Full blast"
+  ],
+  "vent": "Air vent",
+  "quiz": {
+    "q": "The worker writes descriptions that say the right thing in the wrong voice for the shop. What should Mai do first?",
+    "options": [
+      "Give three sample lines in the right voice",
+      "Turn the fire up to full blast",
+      "Switch to the master",
+      "Write the instructions in capitals"
+    ],
+    "answer": 0,
+    "explain": "The dish is missing an ingredient: more fire or a better worker still has to guess the shop's voice. Three sample lines show it at once."
+  },
+  "summary": "Pick the fire the dish needs, keep the big fire for choosing the way and checking, and when a dish fails add ingredients before you turn up the fire.",
+  "sources": {
+    "t44-models": {
+      "title": "Model configuration",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/model-config",
+      "date": "2026-12-11",
+      "note": "Effort levels low, medium, high, xhigh, max; medium by default; /effort, --effort, effortLevel; max cannot be set in settings."
+    },
+    "t44-modes": {
+      "title": "Permission modes",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "date": "2026-12-11"
+    },
+    "t44-skills": {
+      "title": "Agent Skills",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/skills",
+      "date": "2026-12-11"
+    },
+    "t44-subagents": {
+      "title": "Create custom subagents",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "date": "2026-12-11"
+    }
+  },
+  "scenes": {
+    "pots": {
+      "label": "Three pots on the stove",
+      "aria": "An open-air kitchen at dawn: a long clay stove with three pots, three job slips hanging from a bamboo rack, an air vent to set the fire, the craftsman at the stove, the sun just over the hills.",
+      "prompt": "Set the vent for this pot",
+      "promptPick": "Pick a pot",
+      "promptAgain": "Change the fire, cook again",
+      "open": "Three pots, three jobs this morning. Judge the fire for each one.",
+      "count": "Cooked {n}/3",
+      "cook": "Cook",
+      "cooking": "Cooking, one moment.",
+      "cooked": "Cooked · {fire} fire",
+      "pots": [
+        {
+          "t": "Fix one typo",
+          "raw": "The line is still wrong.",
+          "burnt": "Done only when the sun is high, and the fix is the same as on a low fire.",
+          "ok": "Done at once, the line is right."
+        },
+        {
+          "t": "Rewrite 20 Tết descriptions",
+          "raw": "Bland descriptions, every one sounds alike.",
+          "burnt": "A long wait, and no better than on a medium fire.",
+          "ok": "Twenty descriptions, evenly done, right for Tết."
+        },
+        {
+          "t": "Find the weekend order-sheet bug",
+          "raw": "A quick, confident answer, and the sheet is still off.",
+          "burnt": "Found, after a longer wait than needed.",
+          "ok": "Step by step the worker finds it: weekend cancellations are counted twice."
+        }
+      ],
+      "done": "Easy dish, small fire; hard dish, big fire: all three pots are done.",
+      "insight": {
+        "text": "An easy dish does not need a big fire, and a hard one will not cook on a small one.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The five fires are Claude Code's five effort levels: low, medium, high, xhigh, max. The default is medium.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "The raw and burnt pots here are an illustration, not a measurement.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "inside": {
+      "label": "What the fire does in the pot",
+      "aria": "A clay pot cut open on its stove: inside, rings of ink, one for each round of the worker's work; the air vent below; the sun beside it measures the wait.",
+      "prompt": "Open the vent step by step",
+      "promptLid": "Lift the lid and look",
+      "task": "One dish every time: a Tết greeting for regular customers.",
+      "kicker": "{fire} fire",
+      "lid": "Lift the lid",
+      "turns": [
+        "think",
+        "re-read",
+        "try another way",
+        "check",
+        "write"
+      ],
+      "says": [
+        "Low fire: a short think, then straight to writing.",
+        "Medium fire: think, re-read the task, then write.",
+        "High fire: one more round to try another way and check, then write.",
+        "Very high fire: two rounds of trying and checking. The sun climbs much higher.",
+        "Full blast: re-read, try and check once more. The longest wait."
+      ],
+      "count": "Looked at {n}/3 fires",
+      "needLow": "Try a low fire too, to compare.",
+      "needHigh": "Try High or above, to compare.",
+      "done": "The bigger the fire, the more rings, the higher the sun.",
+      "insight": {
+        "text": "The bigger the fire, the more the worker thinks and checks before doing; in return you wait longer.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Change the effort level during a session with the /effort command, or pick it when you start with the --effort flag.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "The rings in the pot illustrate how the worker works; they are not its actual steps.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "sweet": {
+      "label": "Find the sweet spot",
+      "aria": "A clay stove with five fire mouths from low to full blast; brown smoke is the wait, moss smoke is how good the dish is; five dish slips hang on bamboo hooks.",
+      "prompt": "Pick a dish, raise the fire",
+      "promptRelease": "Let go where it is enough",
+      "legend": "Brown smoke: the wait. Moss smoke: how good it is.",
+      "stop": "Stop here",
+      "dishes": [
+        {
+          "t": "Fix a typo",
+          "best": 0
+        },
+        {
+          "t": "Write a description",
+          "best": 1
+        },
+        {
+          "t": "Answer a complaint",
+          "best": 1
+        },
+        {
+          "t": "Plan the Tết season",
+          "best": 2
+        },
+        {
+          "t": "Find the order-sheet bug",
+          "best": 3
+        }
+      ],
+      "early": "Not there yet: the dish is still raw. The red dot is where to stop.",
+      "late": "Past the sweet spot: only a longer wait, no better dish. The red dot is where to stop.",
+      "right": "Right on the sweet spot: as good as it gets, no wait wasted.",
+      "count": "Tried {n}/3 dishes",
+      "done": "Every dish has a point where the moss smoke levels off.",
+      "insight": {
+        "text": "Every dish has a sweet spot; past it you only wait longer, it gets no better.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The two smoke lines are an illustration, not a measurement. To find the sweet spot for your own work, do the same job at two levels and compare.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "In Claude Code, change the fire mid-session with the /effort command.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        }
+      ]
+    },
+    "rescue": {
+      "label": "The pot that lacks ingredients",
+      "aria": "Five failed pots on a plank; three ways to save a pot on the sand: a hat to change the worker, the air vent to change the fire, a basket of ingredients with sample lines, a price list and notes; the rice jar that pays; the worker waiting.",
+      "prompt": "Pick how to save the pot",
+      "count": "Pot {n}/5",
+      "tools": [
+        {
+          "name": "Change worker",
+          "hint": "The hat"
+        },
+        {
+          "name": "Change fire",
+          "hint": "The vent"
+        },
+        {
+          "name": "Add ingredients",
+          "hint": "Samples, prices, notes"
+        }
+      ],
+      "pots": [
+        {
+          "t": "Descriptions say the right thing in the wrong voice.",
+          "right": [
+            2
+          ],
+          "says": [
+            "The master writes better, but still doesn't know the shop's voice. I still have to guess.",
+            "A bigger fire, a longer think, and still no idea of the shop's voice. I still have to guess.",
+            "Three sample lines in the right voice: the worker follows them at once."
+          ]
+        },
+        {
+          "t": "Wrong quotes: the worker uses the old price list.",
+          "right": [
+            2
+          ],
+          "says": [
+            "The master has only the old list too. I still have to guess.",
+            "However hard I think, it is still the old price. I still have to guess.",
+            "Point to the new price list: the quotes are right at once."
+          ]
+        },
+        {
+          "t": "A thin Tết plan that forgets the gift sets.",
+          "right": [
+            1
+          ],
+          "says": [
+            "The master could do it, for several times the rice. Raise the fire first.",
+            "High fire: one more round of thinking, and the gift sets are back. Only if it is still thin, call the master.",
+            "The figures are all there; the worker just didn't think it through."
+          ]
+        },
+        {
+          "t": "With all the notes, the worker still guessed wrong three times why the sheet is off.",
+          "right": [
+            1
+          ],
+          "says": [
+            "There is still fire left to try. The master comes after that.",
+            "Very high fire: the worker traces it step by step and finds it. Only if that fails, call the master.",
+            "The notes are enough; more of them and I still guess."
+          ]
+        },
+        {
+          "t": "Sorting 200 messages is slow and costly.",
+          "right": [
+            0,
+            1
+          ],
+          "says": [
+            "Down to the apprentice: still sorted right, far less rice. Lower the fire too and it is faster.",
+            "Down to a low fire: much faster. Drop to the apprentice too and save rice.",
+            "More ingredients won't make the sorting faster."
+          ]
+        }
+      ],
+      "done": "All five pots are done. Two only lacked ingredients: no fire or worker could have saved them.",
+      "insight": {
+        "text": "Most failed dishes lack ingredients, not fire.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Ingredients are what you hand over with the job: files, sample lines, criteria. Try them in this order: add ingredients, change the fire, and only then change the worker.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Ingredients written into the house notebook from station III·02 serve every job after.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "stages": {
+      "label": "Fire by stage",
+      "aria": "Three stoves, Think, Do and Check, in a row; one pot passes over all three; each stove has its own vent; the red sun measures the wait, the pale one is the same dish on one fire all morning.",
+      "prompt": "Set each stove's fire",
+      "promptCompare": "Compare with one fire all morning",
+      "task": "Rearrange the Tết sales page.",
+      "stoves": [
+        {
+          "name": "Think",
+          "hint": "Choose the way"
+        },
+        {
+          "name": "Do",
+          "hint": "Follow the plan"
+        },
+        {
+          "name": "Check",
+          "hint": "Catch errors"
+        }
+      ],
+      "go": "Cook over all three",
+      "compare": "Compare: one fire all morning",
+      "why": {
+        "planLow": "Think on a low fire: the way is shaky and the whole page must be redone.",
+        "checkLow": "Check on a low fire: a price error slips through onto the page.",
+        "doLow": "Do on too low a fire: a few careless spots to redo.",
+        "doHigh": "A good dish, but Do took several times as long for nothing better.",
+        "ok": "A good dish, and the sun only halfway up."
+      },
+      "compareSay": "The pale sun is one very high fire all morning: the same good dish, nearly twice the wait.",
+      "insight": {
+        "text": "A big fire pays most when choosing the way and when checking; following an approved plan, a medium fire is enough.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Claude Code's plan mode only explores and proposes a plan, keeping thinking apart from doing. Switch to it with Shift+Tab.",
+          "asOf": "2026-12-11",
+          "source": "t44-modes",
+          "kind": "fact"
+        },
+        {
+          "text": "Once the plan is approved, lower the fire with /effort before doing the work.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "The three stoves' results are an illustration.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "cases": {
+      "label": "Three dishes in a day",
+      "aria": "The shop counter with three lanterns, Right job, Less fuss, Safe; the worker behind it and three cards, each naming both a worker and a fire.",
+      "prompt": "Pick the worker and the fire",
+      "axes": [
+        "Right job",
+        "Less fuss",
+        "Safe"
+      ],
+      "count": "Dish {n}/3",
+      "next": "Next dish",
+      "done": "All three sides are covered.",
+      "open": "Three dishes today. Which worker, which fire?",
+      "cases": [
+        {
+          "q": "9 a.m.: rename 300 photos by product code.",
+          "options": [
+            {
+              "t": "Craftsman, medium fire: have it make a renaming tool",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "The tool renames all 300 in one go, and it is there next time."
+            },
+            {
+              "t": "Master, full blast: rename them one by one",
+              "s": [
+                3,
+                0,
+                3
+              ],
+              "say": "One by one takes all morning and half the rice jar."
+            },
+            {
+              "t": "Apprentice, low fire, no code list",
+              "s": [
+                1,
+                2,
+                3
+              ],
+              "say": "The worker guesses the codes and many photos get the wrong name."
+            }
+          ]
+        },
+        {
+          "q": "11 a.m.: the order sheet is off, only on Monday mornings.",
+          "options": [
+            {
+              "t": "Master, very high fire, with notes on two bad Mondays",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Following the notes, the worker finds the fault."
+            },
+            {
+              "t": "Craftsman, low fire: ask it to have a look",
+              "s": [
+                0,
+                2,
+                3
+              ],
+              "say": "A low fire guesses wrong; next Monday it is off again."
+            },
+            {
+              "t": "Master, full blast, no notes",
+              "s": [
+                1,
+                1,
+                3
+              ],
+              "say": "A big fire under an empty pot: a long think, still a guess."
+            }
+          ]
+        },
+        {
+          "q": "3 p.m.: a Tết plan for Mai to approve this afternoon.",
+          "options": [
+            {
+              "t": "Master, high fire, with last Tết's sales and the budget",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "A plan built on real figures; Mai can approve it at once."
+            },
+            {
+              "t": "Full blast with no figures at all",
+              "s": [
+                1,
+                0,
+                3
+              ],
+              "say": "A big fire under an empty pot: a wait until evening, and every figure a guess."
+            },
+            {
+              "t": "Apprentice, low fire, with the figures",
+              "s": [
+                1,
+                3,
+                3
+              ],
+              "say": "Fast, but thin: the gift sets are forgotten."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "The right fire only helps when the pot already holds the ingredients.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Start a Claude Code session on its own fire with the --effort flag, for example claude --effort high.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "The answers here are editorial opinion.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "rules": {
+      "label": "The shop's fires",
+      "aria": "The clay stove with its vent and a post with three wooden hooks, Today, Every day, Special dish; Mai writes the shop's sheet of fires.",
+      "prompt": "Pick a hook for a fire",
+      "open": "Now I write the shop's fires on a sheet by the stove.",
+      "levels": [
+        {
+          "name": "Today",
+          "for": "One hard session"
+        },
+        {
+          "name": "Every day",
+          "for": "The usual fire for every session"
+        },
+        {
+          "name": "Special dish",
+          "for": "A job that always needs another fire"
+        }
+      ],
+      "sheetTitle": "The shop's fires · {level}",
+      "rows": [
+        "Fire",
+        "Good for",
+        "When a dish fails",
+        "Remember"
+      ],
+      "sheets": [
+        [
+          "Change the fire for this session only.",
+          "A hard bug: very high. A big plan: high.",
+          "Add ingredients first, then change the fire, and only then the worker.",
+          "Full blast is for one session at a time, never every day."
+        ],
+        [
+          "Medium.",
+          "Descriptions, customer replies, edits.",
+          "Add ingredients first, then change the fire, and only then the worker.",
+          "Often needing full blast is a sign to look at the ingredients."
+        ],
+        [
+          "Hang the fire on that one job.",
+          "Renaming photos: low. The order-sheet bug: very high. Descriptions: medium.",
+          "Add ingredients first, then change the fire, and only then the worker.",
+          "Hang it once and stop adjusting it every session."
+        ]
+      ],
+      "copy": "Copy the sheet",
+      "copied": "Copied",
+      "use": "Paste this sheet into the house notebook so the worker knows which dish takes which fire. To set the fire for real, add the part below.",
+      "realTitle": "Set it up in Claude Code",
+      "realLead": "Today's fire is picked when you start a session, or changed with /effort inside it; the everyday fire goes in your personal settings file; a special dish's fire goes at the top of a skill. The skill name is an example.",
+      "files": [
+        "Command line",
+        "~/.claude/settings.json",
+        ".claude/skills/rename-photos/SKILL.md"
+      ],
+      "templates": [
+        {
+          "lang": "text",
+          "code": "claude --effort xhigh",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Start one session on a very high fire."
+            }
+          ]
+        },
+        {
+          "lang": "json",
+          "code": "{\n  \"effortLevel\": \"medium\"\n}",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Medium for every session. max cannot be set here."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "---\nname: rename-photos\ndescription: Rename product photos by product code. Use when there is a folder of photos and a code list.\neffort: low\n---\nRead the code list, rename each photo by its code, and report any photo that does not match.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "The dish's name."
+            },
+            {
+              "line": 3,
+              "text": "When to use it."
+            },
+            {
+              "line": 4,
+              "text": "A low fire for a repetitive job."
+            },
+            {
+              "line": 6,
+              "text": "The instructions for this dish."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Medium for ordinary days; a dish that always needs another fire gets its own fire hung on it.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The everyday fire is the effortLevel key in ~/.claude/settings.json. max cannot be set in settings.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "A skill can set effort at the top of its file so that dish always gets its fire.",
+          "asOf": "2026-12-11",
+          "source": "t44-skills",
+          "kind": "fact"
+        },
+        {
+          "text": "A subagent can set effort at the top of its file too.",
+          "asOf": "2026-12-11",
+          "source": "t44-subagents",
+          "kind": "fact"
+        }
+      ]
+    }
+  }
+}

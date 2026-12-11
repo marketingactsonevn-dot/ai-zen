@@ -1,0 +1,588 @@
+{
+  "id": 40,
+  "kicker": "First light · Opening the garden gate",
+  "scenes": {
+    "doors": {
+      "label": "Which door?",
+      "aria": "Mai's house at first light: the main gate, three rooms with sliding doors and a small fenced plot on the right. The worker waits; an incense stick burns by the way in.",
+      "prompt": "Open one door for the worker",
+      "job": "This morning's job: rename 20 product photos by product code.",
+      "open": "Whichever door you open, I'll go in there.",
+      "rooms": [
+        "Family photos",
+        "Papers",
+        "Downloads"
+      ],
+      "incense": "Incense: the worker's effort",
+      "doors": [
+        {
+          "name": "Main gate",
+          "hint": "The whole house, every room",
+          "mark": 0,
+          "say": "I walked through all three rooms, leafed through family photos, even read the contract, before I found the photos out in the garden. Done, but the incense is nearly gone, and a contract page got moved."
+        },
+        {
+          "name": "Family photos room",
+          "hint": "Weddings, the children",
+          "mark": 0,
+          "say": "I went into the family photos room and leafed through the wedding pictures and the children's. Not one product photo, and half the incense is gone."
+        },
+        {
+          "name": "Papers room",
+          "hint": "Contracts, invoices",
+          "mark": 0,
+          "say": "This room is all contracts and invoices. I read everything and found no product photos."
+        },
+        {
+          "name": "Downloads room",
+          "hint": "Everything downloaded from the web",
+          "mark": 1,
+          "say": "I renamed 20 photos, but they were old copies you downloaded last month. The real photos are still out in the garden."
+        },
+        {
+          "name": "Sương Mai plot",
+          "hint": "December product photos",
+          "mark": 2,
+          "say": "The photos are right here. I renamed all 20 before the incense burned one notch."
+        }
+      ],
+      "again": "Try another door",
+      "insight": {
+        "text": "The worker reads and edits inside the place you open for it. The wider you open, the easier it gets lost, wastes effort and touches things that have nothing to do with the job.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Claude Code works in the folder you open it in and the folders below it. To let it see another folder, add it on purpose with /add-dir, the --add-dir flag or permissions.additionalDirectories.",
+          "asOf": "2026-12-11",
+          "source": "t40-permissions",
+          "kind": "fact"
+        },
+        {
+          "text": "Don't open the worker in your home folder or a whole drive.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "labels": {
+      "label": "Clear labels",
+      "aria": "A shelf in the garden with six boxes, each with a paper label. The worker holds a lantern in front of the shelf; beside it is a small bowl for whatever the worker has read.",
+      "want": "Find it for me: the December brief for the lemongrass soap.",
+      "find": "Ask the worker to look",
+      "findAgain": "Ask the worker again",
+      "renameBtn": "Rewrite the labels",
+      "prompt": "Ask the worker to look",
+      "promptRename": "Rewrite each label",
+      "promptAgain": "Ask the worker again",
+      "renameLabel": "Rewrite the label: {name}",
+      "open": "I don't know what is in each box. I can only read the labels.",
+      "opened": "Boxes opened: {n}",
+      "bowl": "What the worker has read",
+      "boxes": [
+        {
+          "vague": "New papers",
+          "clear": "December original photos"
+        },
+        {
+          "vague": "Old stuff (2)",
+          "clear": "November invoices"
+        },
+        {
+          "vague": "Final final",
+          "clear": "Video script"
+        },
+        {
+          "vague": "Untitled",
+          "clear": "Logo and colours"
+        },
+        {
+          "vague": "Misc",
+          "clear": "Meeting notes"
+        },
+        {
+          "vague": "Latest",
+          "clear": "December brief · lemongrass soap"
+        }
+      ],
+      "vague": "Every label is vague, so I had to open every box. Six boxes before I found it, and the bowl is full of things I didn't need.",
+      "clear": "One look at the labels and there it is. I opened just one box.",
+      "insight": {
+        "text": "The worker doesn't read the whole store. It reads the labels, searches, and only then opens. With clear labels it opens the right box the first time.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Name folders and files for what is in them, and add the date as year-month-day so they sort in order, for example 2026-12-11-brief-lemongrass-soap.md.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "A short README file at the top of the folder works like a signpost at the gate: the worker reads it first to learn what is in each room.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "sheds": {
+      "label": "Sort things into sheds",
+      "aria": "A fenced plot with three small sheds: Originals, References, Finished work. Outside the fence is a chest with a vermilion lock. A bamboo chute on the right brings things down one at a time.",
+      "prompt": "Put each thing in its place",
+      "count": "Thing {n} of {total}",
+      "wrong": "Not this shed.",
+      "open": "With everything mixed up I could overwrite the wrong file. Sort them for me, please.",
+      "places": [
+        {
+          "name": "Originals",
+          "hint": "Look only"
+        },
+        {
+          "name": "References",
+          "hint": "Read when needed"
+        },
+        {
+          "name": "Finished work",
+          "hint": "The worker writes here"
+        },
+        {
+          "name": "Locked chest",
+          "hint": "The worker never opens it"
+        }
+      ],
+      "cards": [
+        {
+          "t": "Photos shot this morning",
+          "a": 0,
+          "why": "Original photos go in Originals: look only, nobody overwrites them."
+        },
+        {
+          "t": "The shop's original price list",
+          "a": 0,
+          "why": "The original price list is look-only. If it needs changes, the worker copies it into a new file in Finished work."
+        },
+        {
+          "t": "December brief",
+          "a": 1,
+          "why": "A brief is for reading while you work: References."
+        },
+        {
+          "t": "Logo and colours",
+          "a": 1,
+          "why": "The worker reads the logo and colours every time it makes an image: References."
+        },
+        {
+          "t": "Meeting notes",
+          "a": 1,
+          "why": "Meeting notes go in References, for the worker to open when needed."
+        },
+        {
+          "t": "Edited photos",
+          "a": 2,
+          "why": "What the worker makes goes in a place of its own: Finished work."
+        },
+        {
+          "t": "Captions just written",
+          "a": 2,
+          "why": "The captions the worker wrote are finished work, kept together so they are easy to review."
+        },
+        {
+          "t": "Key to the shop's sales account",
+          "a": 3,
+          "why": "Keys stay in the chest outside the fence. The worker doesn't need it for this job."
+        }
+      ],
+      "done": "Everything has its place. Now you can say: originals are look-only, finished work goes in one shed.",
+      "insight": {
+        "text": "Keep originals apart from finished work and put keys outside the fence. Then you can give the worker one clear rule: originals are look-only.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The four sheds are often named inputs (originals), references, outputs (finished work) and notes.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Keep keys in a .env file and list that file in .gitignore so it never travels online with the project.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "A Read(./.env) rule in the deny list stops the worker from reading the key file.",
+          "asOf": "2026-12-11",
+          "source": "t40-permissions",
+          "kind": "fact"
+        }
+      ]
+    },
+    "thread": {
+      "label": "A stone before a big job",
+      "aria": "A path across raked sand leads to a writing desk with the brief on it. The worker crosses the sand to work and leaves footprints. Each save is a stone set on the path.",
+      "prompt": "Set a stone, or just start?",
+      "count": "Job {n}/3",
+      "jobs": [
+        "Write captions for 6 photos",
+        "Shrink 20 photos for the shop's page",
+        "Revise the December brief"
+      ],
+      "tie": "Set a stone, then work",
+      "go": "Just start",
+      "open": "Three jobs this morning. Before each one you can set a stone, so if something goes wrong we can go back.",
+      "tied": "Stone set. Starting now.",
+      "doing": "Starting now.",
+      "broke": "Oops, I deleted half the brief by mistake.",
+      "pull": "Rake back to the last stone",
+      "back": "The sand is raked smooth back to the stone. The brief is as it was, and the two earlier jobs are still there.",
+      "backOld": "The brief is back, but everything done after that stone is raked away too. It has to be redone.",
+      "none": "There is no stone to go back to. Half the brief is lost for good.",
+      "again": "Redo the morning",
+      "insight": {
+        "text": "Set a stone before every big job. If it goes wrong, rake back to that stone instead of starting over.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Claude Code saves a checkpoint after each request you make. Press Esc twice or type /rewind to go back to one.",
+          "asOf": "2026-12-11",
+          "source": "t40-checkpoint",
+          "kind": "fact"
+        },
+        {
+          "text": "Checkpoints can't undo the effects of commands run in the terminal, work done outside Claude Code, or anything already sent out.",
+          "asOf": "2026-12-11",
+          "source": "t40-checkpoint",
+          "kind": "fact"
+        },
+        {
+          "text": "So it is still worth saving a git commit before a big job. Git is like a camera for the whole folder: every snapshot is a stone set on the path.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ],
+      "scroll": "December brief · lemongrass soap"
+    },
+    "cases": {
+      "label": "Three mornings",
+      "aria": "The soap shop counter with three lanterns, Right job, Less hassle, Safe; the worker behind the counter and three ways to open a place to work.",
+      "prompt": "Choose where to open the worker",
+      "axes": [
+        "Right job",
+        "Less hassle",
+        "Safe"
+      ],
+      "count": "Day {n}/3",
+      "next": "Next day",
+      "done": "Full marks on all three sides.",
+      "open": "Three mornings, three jobs. Where will you open me?",
+      "cases": [
+        {
+          "q": "Make the December photo set from 200 original photos.",
+          "options": [
+            {
+              "t": "Make a plot of its own and copy the originals into a look-only shed",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "The worker works in its own plot, and nobody can overwrite the originals."
+            },
+            {
+              "t": "Open the shop's whole photo archive",
+              "s": [
+                2,
+                2,
+                0
+              ],
+              "say": "The worker can do it, but it stands right in the real archive. One wrong save and an original is gone."
+            },
+            {
+              "t": "Open the whole computer to make it easy",
+              "s": [
+                1,
+                1,
+                0
+              ],
+              "say": "The worker wanders through unrelated things: slow, and easy to touch the wrong thing."
+            }
+          ]
+        },
+        {
+          "q": "The worker needs the logo and colours that many jobs share.",
+          "options": [
+            {
+              "t": "Copy the logo and colours into References",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "The worker has exactly what it needs to read, right in the plot."
+            },
+            {
+              "t": "Open the whole papers store and let it search",
+              "s": [
+                2,
+                1,
+                1
+              ],
+              "say": "It will find them, but only after digging through contracts and invoices."
+            },
+            {
+              "t": "Send the logo by message every time",
+              "s": [
+                3,
+                0,
+                3
+              ],
+              "say": "It works, but you have to resend it every day."
+            }
+          ]
+        },
+        {
+          "q": "Rename 10 files sitting in a pile of downloads.",
+          "options": [
+            {
+              "t": "Move the 10 files to a place of their own, then ask",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "A place just big enough: the worker touches nothing else."
+            },
+            {
+              "t": "Open the worker right in the downloads pile",
+              "s": [
+                3,
+                2,
+                1
+              ],
+              "say": "It works, but it is surrounded by a hundred strange files."
+            },
+            {
+              "t": "Open the whole computer for speed",
+              "s": [
+                2,
+                2,
+                0
+              ],
+              "say": "Fast but far too wide: one wrong rename spreads across the machine."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Opening a place just big enough for the job is the first safety step, before any gate or fence.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Adding a folder with --add-dir or permissions.additionalDirectories only lets the worker read and edit files there. It doesn't load that folder's instructions or settings.",
+          "asOf": "2026-12-11",
+          "source": "t40-permissions",
+          "kind": "fact"
+        }
+      ]
+    },
+    "plot": {
+      "label": "A model plot",
+      "aria": "Mai beside a plot with three sheds; three seals for three kinds of work and the plan of the plot.",
+      "prompt": "Pick your kind of work",
+      "open": "What kind of work is yours? I'll draw the plot for you.",
+      "levels": [
+        {
+          "name": "Content",
+          "for": "Photos, posts, captions"
+        },
+        {
+          "name": "Design",
+          "for": "Logo, banners, packaging"
+        },
+        {
+          "name": "Sales",
+          "for": "Orders, customer messages"
+        }
+      ],
+      "sheetTitle": "A plot for {level} work",
+      "rows": [
+        "Originals · look only",
+        "References",
+        "Finished work",
+        "Notes",
+        "Outside the fence"
+      ],
+      "sheets": [
+        [
+          "Original photos, drafts, price lists.",
+          "Brief, the shop's voice, sample photos.",
+          "Edited photos, captions, posts. One drawer per day.",
+          "Meeting notes, unfinished tasks.",
+          "Account keys, passwords, contracts."
+        ],
+        [
+          "Original design files, product photos, purchased fonts.",
+          "Logo, colours, the printer's paper sizes.",
+          "Exports for print and for the web. One drawer per delivery.",
+          "Client feedback, discarded options.",
+          "Account keys, files clients sent privately."
+        ],
+        [
+          "Downloaded order lists, price lists.",
+          "Reply templates, return policy.",
+          "Draft replies, end-of-day reports.",
+          "Calls to return, customers to watch.",
+          "Shop account keys, card details, the customer book."
+        ]
+      ],
+      "copy": "Copy the plan",
+      "copied": "Copied",
+      "use": "One plot like this for each job. Before a big job, remember to set a stone.",
+      "realTitle": "Set it up for real",
+      "realLead": "Open Terminal and paste the whole block. The folder names are examples: change them to fit your work. On Windows you can also make the folders in File Explorer.",
+      "templates": [
+        {
+          "lang": "bash",
+          "code": "mkdir -p suong-mai-december/{inputs,references,outputs,notes}\ncd suong-mai-december\ngit init\nprintf \".env\\n*.mov\\n.DS_Store\\n\" > .gitignore\ngit add . && git commit -m \"Set up the plot\"\nclaude",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Four sheds: originals, references, finished work, notes."
+            },
+            {
+              "line": 3,
+              "text": "Open the stone path: from now on you can save points."
+            },
+            {
+              "line": 4,
+              "text": "Keys and heavy videos don't travel with the project."
+            },
+            {
+              "line": 5,
+              "text": "The first stone."
+            },
+            {
+              "line": 6,
+              "text": "Open the worker right in the plot."
+            }
+          ]
+        },
+        {
+          "lang": "bash",
+          "code": "mkdir -p tet-banner-2027/{inputs,references,outputs,notes}\ncd tet-banner-2027\ngit init\nprintf \".env\\noutputs/tmp/\\n.DS_Store\\n\" > .gitignore\ngit add . && git commit -m \"Set up the plot\"\nclaude",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Four sheds: source files, references, exports, notes."
+            },
+            {
+              "line": 3,
+              "text": "Open the stone path: from now on you can save points."
+            },
+            {
+              "line": 4,
+              "text": "Keys and temporary drafts don't travel with the project."
+            },
+            {
+              "line": 5,
+              "text": "The first stone."
+            },
+            {
+              "line": 6,
+              "text": "Open the worker right in the plot."
+            }
+          ]
+        },
+        {
+          "lang": "bash",
+          "code": "mkdir -p orders-december/{inputs,references,outputs,notes}\ncd orders-december\ngit init\nprintf \".env\\ninputs/*.csv\\n.DS_Store\\n\" > .gitignore\ngit add . && git commit -m \"Set up the plot\"\nclaude",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Four sheds: original orders, reply templates, drafts, notes."
+            },
+            {
+              "line": 3,
+              "text": "Open the stone path: from now on you can save points."
+            },
+            {
+              "line": 4,
+              "text": "Keys and the customer list don't travel with the project."
+            },
+            {
+              "line": 5,
+              "text": "The first stone."
+            },
+            {
+              "line": 6,
+              "text": "Open the worker right in the plot."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "One plot per job: originals look-only, finished work in one shed, keys outside the fence, and a stone before every big job.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "The /init command has the worker read the folder and draft its first instruction notebook (the CLAUDE.md file). The next station is about that notebook.",
+          "asOf": "2026-12-11",
+          "source": "t40-memory",
+          "kind": "fact"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "q": "Mai asks the worker to make the December photo set. The original photos sit in the shop's shared photo archive. Where should she open the worker?",
+    "options": [
+      "The shared archive, where the originals already are",
+      "A folder of its own for this job",
+      "The whole drive so it can search",
+      "The downloads folder"
+    ],
+    "answer": 1,
+    "explain": "A place just big enough: the worker sees exactly what it needs, and the originals are copied into a look-only shed so they can't be overwritten."
+  },
+  "summary": "One fenced plot per job: open the worker right there, label things clearly, keep originals apart and look-only, finished work in one shed, keys outside the fence, and set a stone before a big job.",
+  "sources": {
+    "t40-permissions": {
+      "title": "Configure permissions",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "date": "2026-12-11",
+      "note": "Working directory, /add-dir, --add-dir, permissions.additionalDirectories, Read rules."
+    },
+    "t40-checkpoint": {
+      "title": "Checkpointing",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/checkpointing",
+      "date": "2026-12-11"
+    },
+    "t40-memory": {
+      "title": "Manage Claude's memory",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/memory",
+      "date": "2026-12-11"
+    }
+  }
+}

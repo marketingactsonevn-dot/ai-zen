@@ -85,7 +85,7 @@ export const partOfStation = (id: number) => ALL_STATIONS.find((s) => s.id === i
 export function displayNo(id: number) {
   const p = partOfStation(id)
   const n = String(stationsOfPart(p).findIndex((s) => s.id === id) + 1).padStart(2, '0')
-  return p === 1 ? n : `II·${n}`
+  return p === 1 ? n : `${'I'.repeat(p)}·${n}`
 }
 
 const SOURCES = new Map<string, Source>(Object.entries(sharedSources as Record<string, Source>))

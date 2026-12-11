@@ -2,7 +2,7 @@
 /**
  * Part 2 content check (spec C.0, D QA). Run: node scripts/check-content.mjs  — exits 1 on any problem.
  *
- * For tram-19…39.json (and each .en.json once it exists), news, toolkit, exam-2 (VI + EN):
+ * For tram-19…39.json, Part 3's tram-40…60.json once they exist (and each .en.json once it exists), news, toolkit, exam-2 (VI + EN):
  *  - every Fact-like object ({ text } plus asOf / source / kind / claimBy / verifiedBy) has an asOf date and a
  *    source key that resolves: the station's own `sources`, shared sources.json, or news.json `sources`;
  *  - every news item has date, kind, tags and a source in news `sources` (or sources.json);
@@ -88,10 +88,10 @@ for (const loc of ['', '.en']) {
   })
 
   // stations
-  for (let id = 19; id <= 39; id++) {
+  for (let id = 19; id <= 60; id++) {
     const f = `tram-${id}${loc}.json`
     if (!has(f)) {
-      if (!loc) bad(f, '', 'missing')
+      if (!loc && id <= 39) bad(f, '', 'missing') // Part 3 (40+) is checked once its files exist
       continue
     }
     const st = read(f)

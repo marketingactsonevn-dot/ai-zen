@@ -54,7 +54,7 @@ export async function renderStation(root: HTMLElement, id: number, start: number
   }
   const loading = h('p', { class: 'player-loading' }, L.loading)
   player.append(loading)
-  const p2 = part === 2
+  const p2 = part >= 2
   let mod: StationModule
   try {
     mod = (await loader()).default
@@ -462,13 +462,13 @@ function summaryScene(title: string, text: string, part: number, mapHref: string
   return {
     label: L.summaryEyebrow,
     mount(ctx) {
-      const destination = next ? `#/tram/${next.id}` : part === 1 ? PARTS[1].route : '#/do-nghe'
-      const nextLabel = next ? `${L.next} · ${next.title}` : part === 1 ? L.toPartTwo : L.openToolkit
+      const destination = next ? `#/tram/${next.id}` : part === 1 ? PARTS[1].route : part === 2 ? '#/do-nghe' : mapHref
+      const nextLabel = next ? `${L.next} · ${next.title}` : part === 1 ? L.toPartTwo : part === 2 ? L.openToolkit : L.backToMap
       const actions = h('div', { class: 'summary-actions' },
         h('a', { class: 'lesson-primary', href: destination }, nextLabel, icon('arrowR', 'icon sm')),
         !next && part === 2 ? h('a', { class: 'lesson-link', href: '#/bai-thi-trang' }, L.examTwo) : null,
         link ? h('a', { class: 'lesson-link', href: link.href }, link.label) : null,
-        h('a', { class: 'lesson-link', href: mapHref }, L.backToMap))
+        !next && part > 2 ? null : h('a', { class: 'lesson-link', href: mapHref }, L.backToMap))
       const copy = h('div', { class: 'recap-reading' },
         h('div', { class: 'lesson-kicker recap-kicker' },
           h('span', null, L.summaryEyebrow),

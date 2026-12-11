@@ -7,6 +7,7 @@
 import { h } from '../core/dom'
 import { onPrefs, prefs } from '../core/prefs'
 import { drawWashiGrain, isDarkTheme } from './shinhanga'
+import { partOfStation } from '../core/content'
 
 interface AtmosphereMood {
   /** Subtle top-of-sheet bokashi pigment wash [r, g, b] */
@@ -96,10 +97,23 @@ const MOODS: AtmosphereMood[] = [
   },
 ]
 
+// Part 3 · Dawn: lilac-to-peach akebono by light, the plum blue hour with a warm horizon by night
+const DAWN: AtmosphereMood = {
+  topLight: [214, 204, 228],
+  auraLight: [246, 178, 138],
+  botLight: [226, 208, 200],
+  topDark: [52, 34, 66],
+  auraDark: [226, 146, 112],
+  botDark: [12, 8, 20],
+  topAlphaL: 0.24,
+  topAlphaD: 0.44,
+}
+
 const rgb = (c: [number, number, number], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`
 
 /** Map each station to a calm, balanced mood (Part II leans cooler Prussian/Moonlit). */
 function moodFor(stationId: number, sceneIndex: number): AtmosphereMood {
+  if (partOfStation(stationId) === 3) return DAWN
   const part2 = stationId > 18
   const idx = part2
     ? [1, 2, 4, 5, 0, 3][(stationId + sceneIndex) % 6]
@@ -116,13 +130,13 @@ export function paintWorldBackdrop(
   sceneIndex: number,
   dark: boolean,
 ) {
-  const part2 = stationId > 18
+  const part = partOfStation(stationId)
   const m = moodFor(stationId, sceneIndex)
 
   // 1. Calm base ground matching the garden's authentic paper/night palette
   g.fillStyle = dark
-    ? (part2 ? '#0a1526' : '#0f1922')
-    : (part2 ? '#eceee7' : '#f5f0e5')
+    ? ['#0f1922', '#0a1526', '#17121f'][part - 1]
+    : ['#f5f0e5', '#eceee7', '#f5ebe6'][part - 1]
   g.fillRect(0, 0, W, H)
 
   // 2. Hand-rubbed top bokashi pigment gradient (dissolves cleanly before the interactive zone)

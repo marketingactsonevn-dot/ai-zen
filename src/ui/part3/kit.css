@@ -1,0 +1,875 @@
+/*
+ * III·03 How far can the helper go? Every scene is one sumi-e drawing of Mai's garden at dawn, in the first garden's hand:
+ * ink in one colour on the paper, washes for mass, much empty paper, serif for every voice, hairlines instead of shadows.
+ * Vermilion only where it means something: the rising sun, "never", a slip, a seal.
+ */
+.part3 {
+  --k: 1;
+  --p3-halo: 0 0 3px var(--paper), 0 0 8px var(--paper), 0 0 14px var(--paper);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.p3-world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p3-layer { position: absolute; inset: 0; pointer-events: none; }
+.p3-layer > * { position: absolute; margin: 0; transform: translate(-50%, -50%); pointer-events: auto; }
+.p3-layer > [hidden] { display: none; }
+.part3.is-fitting .p3-layer > * { transition: none !important; }
+.part3 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ── the voice: every word of the scene in one place, high in the sky ─────── */
+.p3-voice {
+  position: absolute;
+  left: 50%;
+  /* the scene already starts under the top bar (its frame is padded by --top): only a breath of sky above the words */
+  top: clamp(14px, 3vh, 30px);
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  width: min(92%, 38rem);
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+/* a soft bank of mist behind the words, so they read clearly over a roof or a bough */
+.p3-voice::before { content: ''; position: absolute; inset: -.8em -3em; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 88%, transparent), color-mix(in srgb, var(--paper) 58%, transparent) 64%, transparent); pointer-events: none; }
+.p3-voice:not(:has(> :not(:empty)))::before { display: none; }
+/* the shop's eave rises under the voice on a short, wide screen: a flat band of mist (kasumi) crosses it, as on a painted screen */
+.p3-cases-scene:not(.is-tall) .p3-voice::before { inset: -.9em -6em -.4em; border-radius: 50%; background: color-mix(in srgb, var(--paper) 93%, transparent); filter: blur(11px); }
+.p3-voice > * { pointer-events: auto; margin: 0; }
+.p3-voice > :empty { display: none; }
+.p3-kick { font: 500 .66rem/1.2 var(--sans); letter-spacing: .15em; text-transform: uppercase; color: var(--ink-3); text-shadow: var(--p3-halo); }
+.p3-kick::before { content: ''; display: inline-block; width: .44em; height: .44em; margin-right: .55em; border-radius: 50%; background: var(--vermilion); vertical-align: .12em; }
+.p3-task { max-width: 34em; color: var(--ink-2); font: 400 max(.86rem, calc(var(--k) * 14.5px))/1.45 var(--serif); text-shadow: var(--p3-halo); text-wrap: balance; }
+.p3-line { max-width: 32em; color: var(--ink); font: 400 max(.98rem, calc(var(--k) * 17.5px))/1.45 var(--serif); text-shadow: var(--p3-halo); text-wrap: balance; }
+.p3-line.is-new { animation: p3-voice-in .45s var(--ease); }
+/* who said it: a hat for the worker, a hair bun for Mai, drawn small in ink before the words */
+.p3-line[data-who='wk']::before, .p3-line[data-who='mai']::before {
+  content: '';
+  display: inline-block;
+  width: 1.05em;
+  height: .8em;
+  margin-right: .45em;
+  vertical-align: -.04em;
+  background: var(--ink-3);
+  -webkit-mask: var(--p3-who) center / contain no-repeat;
+  mask: var(--p3-who) center / contain no-repeat;
+}
+.p3-line[data-who='wk'] { --p3-who: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'%3E%3Cpath d='M10 1 2 9.5Q10 7.5 18 9.5Z'/%3E%3Ccircle cx='10' cy='11' r='2.6'/%3E%3C/svg%3E"); }
+.p3-line[data-who='mai'] { --p3-who: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'%3E%3Ccircle cx='9' cy='9' r='4.4'/%3E%3Ccircle cx='12' cy='3.4' r='3'/%3E%3Cpath d='M12 3 18 1' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.p3-line[data-tone='no']::before { background: var(--vermilion); }
+.p3-line[data-tone='yes']::before { background: var(--moss); }
+.part3:focus { outline: none; }
+.p3-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.p3-acts .p3-next { justify-self: center; margin-top: .15rem; background: color-mix(in srgb, var(--paper) 70%, transparent); }
+@keyframes p3-voice-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* words written on a thing: no box, ink on the paper with a halo; as a button, the thing itself is pressed */
+.p3-inked { display: grid; justify-items: center; gap: .1em; padding: .2em .4em; border: 0; background: none; color: var(--ink); text-align: center; text-shadow: var(--p3-halo); pointer-events: none; }
+.p3-inked b { font: 600 max(.84rem, calc(var(--k) * 15px))/1.2 var(--serif); }
+.p3-inked span { max-width: 12em; font: 400 max(.7rem, calc(var(--k) * 12px))/1.3 var(--sans); color: var(--ink-3); }
+.p3-inked.on-cloth { color: var(--paper); text-shadow: none; }
+.p3-inked.on-cloth span { color: color-mix(in srgb, var(--paper) 78%, transparent); }
+/* sized by their words, not by the room left before the screen's edge */
+.p3-layer > .p3-inked { width: max-content; }
+.p3-spot { cursor: pointer; pointer-events: auto; border-radius: 6px; }
+.p3-spot b { text-decoration: underline 1px transparent; text-underline-offset: .3em; transition: text-decoration-color .2s; }
+.p3-spot:hover b, .p3-spot.is-ready b { text-decoration-color: currentColor; }
+.p3-spot:disabled { cursor: default; opacity: .55; }
+.part3 .p3-spot:focus-visible { outline: 1.5px dashed currentColor; outline-offset: 4px; }
+
+/* ── the garden ─────────────────────────────────────────── */
+/* ink tones: every drawing is painted from these, at the opacity its stroke carries */
+.p3-k { fill: var(--ink); }
+.p3-k2 { fill: var(--ink-2); }
+.p3-k3 { fill: var(--ink-3); }
+.p3-pp { fill: var(--paper); }
+.p3-cd { fill: var(--card); }
+.p3-moss { fill: var(--moss); }
+.p3-ink { fill: var(--ink); fill-opacity: .84; }
+.p3-sun { fill: var(--vermilion); fill-opacity: .86; }
+.p3-rake { fill: none; stroke: var(--ink); stroke-opacity: .2; stroke-width: 1.6; stroke-dasharray: .1 6.5; stroke-linecap: round; }
+.p3-ring { stroke-opacity: .3; stroke-width: 1.9; }
+.p3-fence { opacity: .44; }
+.p3-shadow { fill: var(--ink); opacity: .08; }
+.p3-signpost { fill: var(--ink); fill-opacity: .8; }
+.p3-lane { fill: var(--ink); fill-opacity: .035; }
+.p3-ridge { fill: var(--ink); fill-opacity: .1; }
+
+/* the gate: pale plank doors behind ink posts, iron bands, a ring on each door */
+.p3-door { transform-box: fill-box; transition: transform .5s var(--ease); }
+.p3-door.l { transform-origin: 0 50%; }
+.p3-door.r { transform-origin: 100% 50%; }
+.p3-door-face { fill: color-mix(in srgb, var(--ink) 5%, var(--paper)); stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.2; }
+.p3-stud { fill: var(--ink); fill-opacity: .7; }
+.p3-pull { fill: none; stroke: var(--ink); stroke-opacity: .75; stroke-width: 1.5; }
+.p3-bar { fill: var(--ink); fill-opacity: .82; transition: opacity .4s; }
+.p3-gate.is-open .p3-door { transform: scaleX(.14); }
+.p3-gate.is-open .p3-bar { opacity: 0; }
+.p3-bellg { transform-box: fill-box; transform-origin: 50% 0; }
+.p3-bellg.is-ring { animation: p3-ring .55s ease-out; }
+.p3-bell-rope { fill: none; stroke: var(--ink); stroke-opacity: .7; stroke-width: 1.4; }
+.p3-bell-body { fill: var(--ink); fill-opacity: .74; }
+.p3-bell-tongue { fill: var(--ink); }
+.p3-bell-strip { fill: var(--card); stroke: var(--ink); stroke-opacity: .45; stroke-width: .7; }
+@keyframes p3-ring { 20% { transform: rotate(18deg); } 45% { transform: rotate(-13deg); } 70% { transform: rotate(6deg); } }
+
+/* the shop: paper shōji in fine kumiko, an ink-dyed noren */
+.p3-shoji { fill: var(--card); fill-opacity: .86; }
+.p3-kumiko { fill: none; stroke: var(--ink); stroke-opacity: .14; stroke-width: 1; }
+.p3-koshi { fill: none; stroke: var(--ink); stroke-opacity: .2; stroke-width: 1; }
+.p3-lattice { fill: none; stroke: var(--ink); stroke-opacity: .42; stroke-width: 2.4; }
+.p3-engawa { fill: var(--ink); fill-opacity: .1; }
+.p3-noren-cloth { fill: var(--ink); fill-opacity: .58; filter: url(#ink-rough); }
+.p3-noren-mark { fill: none; stroke: var(--paper); stroke-width: 2.2; }
+.p3-noren-flower { fill: var(--paper); }
+
+/* people: robes in wash, a heavy stroke down the shaded side, the head a dab of ink, no faces */
+.p3-worker, .p3-mai, .p3-stranger, .p3-list { transition: transform .8s linear, opacity .5s; }
+.p3-carry { opacity: 0; transition: opacity .2s; }
+.p3-carry rect { fill: var(--card); stroke: var(--ink); stroke-opacity: .6; stroke-width: .8; }
+.p3-carry path { stroke: var(--ink); stroke-opacity: .4; stroke-width: .8; }
+.p3-worker.is-carry .p3-carry { opacity: 1; }
+.p3-wk-head { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s; }
+.p3-worker.is-asking .p3-wk-head { transform: rotate(10deg); }
+.p3-worker.is-walk .p3-wk-body { animation: p3-bob .4s ease-in-out infinite; }
+.p3-worker.is-bump .p3-wk-body { animation: p3-shake .45s; }
+.p3-worker.is-in { opacity: 0; }
+@keyframes p3-bob { 50% { transform: translateY(-3px); } }
+@keyframes p3-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.p3-mai-cup, .p3-mai-paper { fill: var(--card); stroke: var(--ink); stroke-opacity: .6; stroke-width: .8; }
+.p3-mai-paper { opacity: 0; }
+.p3-mai-head, .p3-mai-body { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .4s; }
+.p3-mai.is-tired .p3-mai-head { transform: rotate(-12deg) translateY(2px); }
+.p3-mai.is-tired .p3-mai-body { transform: scaleY(.96); }
+.p3-mai.is-writing .p3-mai-cup, .p3-mai.is-reading .p3-mai-cup { opacity: 0; }
+.p3-mai.is-writing .p3-mai-paper, .p3-mai.is-reading .p3-mai-paper { opacity: 1; }
+.p3-stranger.is-off { opacity: 0; transition-delay: .5s; }
+.p3-list-box { fill: var(--ink); fill-opacity: .78; }
+.p3-list-lines { stroke: var(--paper); stroke-width: 1.4; }
+
+/* ── paper objects laid on the drawing ─────────────────── */
+/* washi: the card tone, a fleck of fibre through it, a breath darker toward the foot */
+.part3 { --p3-washi: var(--grain-warm), linear-gradient(176deg, var(--card) 40%, color-mix(in srgb, var(--card) 93%, var(--ink))); }
+:root[data-theme='dark'] .part3 { --p3-washi: var(--grain-moon), linear-gradient(176deg, var(--card) 40%, color-mix(in srgb, var(--card) 90%, var(--ink))); }
+.p3-paper {
+  width: calc(var(--k) * 136px);
+  min-width: 100px;
+  max-width: 176px;
+  padding: .62em .72em .58em;
+  border: 1px solid var(--line);
+  border-radius: 1px 2px 1px 3px;
+  background: var(--p3-washi);
+  color: var(--ink);
+  font: 400 max(.8rem, calc(var(--k) * 14px))/1.38 var(--serif);
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 1px 1px rgba(30, 20, 10, .04), 0 12px 20px -16px rgba(30, 20, 10, .4);
+  transition: left .45s var(--ease), top .45s var(--ease), transform .25s var(--ease), opacity .3s, box-shadow .2s, border-color .2s;
+}
+.p3-paper::before { content: ''; position: absolute; left: 50%; top: -6px; width: 3px; height: 11px; margin-left: -1.5px; border-radius: 1px; background: var(--ink-2); }
+.p3-paper:hover { transform: translate(-50%, -50%) rotate(-1deg); border-color: var(--line-2); }
+.p3-paper[aria-pressed='true'] { transform: translate(-50%, -56%) rotate(-1.5deg); border-color: var(--ink); box-shadow: 0 16px 24px -16px rgba(30, 20, 10, .5); }
+.p3-paper.is-drag { transition: none; z-index: 5; cursor: grabbing; transform: translate(-50%, -50%) rotate(2.5deg) scale(1.04); box-shadow: 0 20px 30px -18px rgba(30, 20, 10, .55); }
+.p3-paper.is-wrong { animation: p3-shake-p .45s; }
+.p3-paper.is-in { transform: translate(-50%, -50%) scale(.3); opacity: 0; transition: left .35s var(--ease), top .35s var(--ease), transform .35s .1s, opacity .3s .1s; }
+.p3-paper.is-held { opacity: 0; }
+@keyframes p3-shake-p { 25% { transform: translate(-56%, -50%); } 75% { transform: translate(-44%, -50%); } }
+
+.p3-label { color: var(--ink-3); font: italic 400 max(.74rem, calc(var(--k) * 12.5px))/1.3 var(--serif); white-space: nowrap; text-shadow: var(--p3-halo); pointer-events: none; }
+
+.p3-next { justify-self: start; display: inline-flex; align-items: center; min-height: 40px; margin-top: .25rem; padding: .5em 1.1em; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--ink); font: 500 .88rem/1.2 var(--sans); cursor: pointer; transition: border-color .3s, transform .35s var(--ease); }
+.p3-next:hover { border-color: var(--ink); transform: translateY(-1px); }
+.p3-next[hidden] { display: none; }
+
+/* speech, pinned above the speaker in the serif voice (the tail stays on the speaker when the bubble shifts to fit) */
+.p3-bubble {
+  --dx: 0px;
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: .6rem .85rem;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: 400 clamp(.88rem, calc(var(--k) * 15px), 1.05rem)/1.45 var(--serif);
+  box-shadow: var(--shadow-1);
+  transform: translate(calc(-50% + var(--dx)), -100%) !important;
+  pointer-events: none;
+  z-index: 4;
+  animation: p3-pop .25s var(--ease);
+}
+.p3-bubble::after { content: ''; position: absolute; left: calc(50% - var(--dx)); bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: inherit; border: inherit; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.p3-bubble[data-tone]:not([data-tone='']) span::before { content: ''; display: inline-block; width: .42em; height: .42em; margin-right: .5em; border-radius: 50%; vertical-align: .14em; background: var(--ink-3); }
+.p3-bubble[data-tone='yes'] span::before { background: var(--moss); }
+.p3-bubble[data-tone='no'] span::before { background: var(--vermilion); }
+@keyframes p3-pop { from { opacity: 0; translate: 0 6px; } }
+
+/* ── 1 · the bell rings all morning ─────────────────────── */
+.p3-peg { stroke: var(--ink); stroke-opacity: .7; stroke-width: 1.4; }
+.p3-line-slip rect { fill: var(--card); stroke: var(--ink); stroke-opacity: .3; stroke-width: .8; transition: fill .2s, stroke .2s; }
+.p3-line-slip.is-hard rect { stroke-opacity: .85; stroke-width: 1.4; }
+.p3-line-slip.s-quiet rect { fill: color-mix(in srgb, var(--moss) 16%, var(--card)); }
+.p3-line-slip.s-read rect { fill: color-mix(in srgb, var(--ink) 16%, var(--card)); }
+.p3-line-slip.s-skim rect { stroke-dasharray: 3 2; }
+.p3-line-slip.s-caught rect { fill: color-mix(in srgb, var(--moss) 34%, var(--card)); stroke: var(--moss); stroke-opacity: 1; stroke-width: 2; }
+.p3-line-slip.s-slip rect { fill: var(--vermilion); stroke: var(--vermilion); stroke-opacity: 1; }
+.p3-sunbtn {
+  width: calc(var(--k) * 60px);
+  height: calc(var(--k) * 60px);
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--vermilion) 88%, transparent) 0 42%, color-mix(in srgb, var(--vermilion) 14%, transparent) 46%, transparent 70%);
+  cursor: grab;
+  touch-action: none;
+  transition: left .18s linear, top .18s linear;
+}
+.p3-clock { color: var(--ink-3); font: italic 400 max(.76rem, calc(var(--k) * 13px))/1.3 var(--serif); white-space: nowrap; text-shadow: var(--p3-halo); pointer-events: none; transition: left .18s linear; }
+.p3-flyer { fill: var(--card); stroke: var(--ink); stroke-opacity: .6; stroke-width: 1; }
+.p3-flyer.f3 { fill: color-mix(in srgb, var(--ink) 22%, var(--card)); }
+
+/* ── 2 · three baskets ──────────────────────────────────── */
+.p3-basket-art { transition: transform .3s; }
+.p3-basket-body { fill: var(--ink); fill-opacity: .07; }
+.p3-basket-rim { fill: var(--ink); fill-opacity: .86; }
+.p3-basket-art.is-never .p3-basket-rim { fill: var(--vermilion); fill-opacity: .92; }
+.p3-basket-art.is-catch { animation: p3-catch .4s ease-out; }
+@keyframes p3-catch { 40% { scale: 1.04 .95; } }
+.p3-in-paper { fill: var(--card); stroke: var(--ink); stroke-opacity: .4; stroke-width: .8; }
+
+/* ── 3 · never always wins ──────────────────────────────── */
+.p3-sign { transition: opacity .3s; }
+/* on a phone the two forks stand close: each sign folds its words narrow, side by side */
+.p3-baskets-scene.is-tall .p3-sign b { max-width: 6.2em; text-wrap: balance; }
+/* on a phone the three notebooks sit close: their names fold narrow */
+.p3-three-scene.is-tall .p3-spot b, .p3-three-scene.is-tall .p3-spot span { max-width: 8.4em; text-wrap: balance; }
+.p3-sign.s0 b { color: var(--vermilion); }
+.p3-sign b { text-decoration: underline 2px transparent; text-underline-offset: .28em; transition: color .3s, text-decoration-color .3s; }
+.p3-sign.is-read b { text-decoration-color: var(--ink-2); }
+.p3-sign.is-hit b { text-decoration-color: var(--vermilion); }
+.p3-sign.is-also { opacity: .55; }
+.p3-order-scene .p3-sign :is(b, span) { max-width: calc(var(--k) * 184px); }
+.p3-order-scene.is-tall .p3-sign :is(b, span) { max-width: calc(var(--k) * 280px); }
+.p3-also { transform: translate(-50%, -50%) rotate(-2deg); }
+.p3-also span { max-width: 9em; font-style: italic; }
+.p3-block { fill: var(--vermilion); opacity: 0; transition: opacity .3s; }
+.p3-block.is-on { opacity: .9; }
+
+/* ── 4 · the latch ──────────────────────────────────────── */
+.p3-latch-scene .p3-door { transform: scaleX(calc(1 - .86 * var(--open, .25))); transition: transform .3s var(--ease); }
+.p3-latch-scene:has(.p3-knob.is-drag) .p3-door { transition: none; }
+.p3-inside-sky { fill: color-mix(in srgb, var(--vermilion) 5%, var(--paper)); }
+.p3-latch-wood { fill: var(--ink); fill-opacity: .62; }
+.p3-latch-notch { stroke: var(--paper); stroke-opacity: .55; stroke-width: 2; }
+.p3-knob {
+  width: calc(var(--k) * 44px);
+  height: calc(var(--k) * 44px);
+  min-width: 40px;
+  min-height: 40px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink), 0 6px 12px -6px rgba(0, 0, 0, .45);
+  cursor: grab;
+  touch-action: none;
+  transition: left .2s var(--ease);
+}
+.p3-knob.is-drag { transition: none; cursor: grabbing; }
+
+/* ── 5 · the fence ──────────────────────────────────────── */
+.p3-hole { fill: var(--ink); fill-opacity: .18; }
+.p3-post-new .p3-pole-up { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .45s var(--ease); }
+.p3-post-new.is-up .p3-pole-up { transform: none; }
+.p3-rails-new { fill: var(--ink); fill-opacity: .7; }
+.p3-rails-new, .p3-exit { opacity: 0; transition: opacity .4s .2s; }
+.p3-rails-new.is-up, .p3-exit.is-up { opacity: 1; }
+.p3-stake-btn { width: calc(var(--k) * 10px); height: calc(var(--k) * 96px); min-width: 10px; min-height: 64px; padding: 0; border: 0; border-radius: 3px 3px 1px 1px; background: var(--ink); opacity: .8; transform: translate(-50%, -50%) rotate(64deg); cursor: grab; touch-action: none; transition: left .4s var(--ease), top .4s var(--ease); }
+.p3-stake-btn.is-drag { transition: none; transform: translate(-50%, -50%); }
+.p3-envelope::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 49%, var(--line-2) 50%, transparent 51%); pointer-events: none; }
+.p3-letter {
+  width: min(86vw, 420px);
+  padding: .95rem 1.1rem;
+  border: 1px solid var(--line);
+  border: 0;
+  background: var(--p3-washi);
+  color: var(--ink);
+  /* a deckled foot, torn off the roll; the shadow follows the tear */
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 91% 98%, 78% 95%, 63% 99%, 47% 95.5%, 31% 99%, 16% 96%, 0 99%);
+  filter: drop-shadow(0 6px 8px rgba(30, 20, 10, .22));
+  padding-bottom: 1.4rem;
+  font: 400 max(.92rem, calc(var(--k) * 15.5px))/1.6 var(--serif);
+  animation: p3-pop .3s var(--ease);
+}
+.p3-letter p { margin: 0; }
+.p3-letter .p2-eyebrow { color: var(--ink-3); margin-bottom: .35rem; }
+.p3-hidden { color: var(--card); transition: color .6s, background-color .6s; }
+.p3-hidden.is-shown { color: var(--ink); background: var(--vermilion-soft); }
+.p3-hidden-tag { margin-top: .5rem !important; font: 400 .8rem/1.45 var(--sans); color: var(--ink-3); }
+
+/* ── 6 · three days at the shop ─────────────────────────── */
+.p3-lamp-paper { fill: var(--card); stroke: var(--ink); stroke-opacity: .7; stroke-width: 1.1; transition: fill .4s; }
+.p3-lamp-ribs { stroke: var(--ink); stroke-opacity: .2; stroke-width: 1; }
+.p3-lamp-cap { fill: var(--ink); fill-opacity: .85; }
+.p3-lamp-glow { fill: url(#p3-glow); opacity: 0; transition: opacity .4s; }
+.p3-lamp[data-s='3'] .p3-lamp-paper { fill: color-mix(in srgb, var(--vermilion) 16%, var(--card)); }
+.p3-lamp[data-s='3'] .p3-lamp-glow { opacity: 1; }
+.p3-lamp[data-s='2'] .p3-lamp-paper { fill: color-mix(in srgb, var(--vermilion) 7%, var(--card)); }
+.p3-lamp[data-s='2'] .p3-lamp-glow { opacity: .45; }
+.p3-lamp[data-s='0'] .p3-lamp-paper { fill: color-mix(in srgb, var(--ink) 55%, var(--card)); }
+.p3-counter-top { fill: color-mix(in srgb, var(--ink) 16%, var(--paper)); }
+.p3-counter-front { fill: color-mix(in srgb, var(--ink) 5%, var(--paper)); stroke: var(--ink); stroke-opacity: .2; }
+.p3-soap { fill: var(--card); stroke: var(--ink); stroke-opacity: .5; }
+.p3-soap-band { fill: var(--ink-3); fill-opacity: .4; }
+.p3-prop-paper { fill: var(--card); stroke: var(--ink); stroke-opacity: .45; stroke-width: .8; }
+.p3-prop-photo { fill: color-mix(in srgb, var(--ink) 18%, var(--card)); stroke: var(--ink); stroke-opacity: .45; stroke-width: .8; }
+.p3-prop-box { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); stroke: var(--ink); stroke-opacity: .6; stroke-width: 1; }
+.p3-prop-box.odd { fill: color-mix(in srgb, var(--ink) 32%, var(--paper)); }
+.p3-prop-tape { stroke: var(--ink); stroke-opacity: .5; stroke-width: 3; }
+.p3-prop-seal { fill: var(--ink); }
+.p3-way { width: calc(var(--k) * 150px); max-width: 196px; padding-top: 1.05em; cursor: pointer; box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent); }
+/* pinned to the counter's front: a vermilion tack instead of the hanging tick */
+.p3-way::before { top: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--vermilion); }
+.p3-axis span { max-width: max(76px, calc(var(--k) * 116px)); text-wrap: balance; font-size: max(.7rem, calc(var(--k) * 12.5px)); }
+.p3-way[aria-pressed='true'] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 14px 22px -16px rgba(30, 20, 10, .5); }
+/* the ways hang from their pins along the counter: a longer one (another language, a phone) grows down, not up into the lanterns' names */
+.p3-layer > .p3-way { transform: translate(-50%, 0); }
+.p3-layer > .p3-way:hover { transform: translate(-50%, 0) rotate(-1deg); }
+.p3-layer > .p3-way[aria-pressed='true'] { transform: translate(-50%, -6px) rotate(-1.5deg); }
+.is-tall .p3-axis span { max-width: 64px; }
+.p3-cases-scene .p3-noren { display: none; }
+
+/* ── 7 · the house rules ────────────────────────────────── */
+.p3-board-face { fill: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+.p3-board-grain { fill: none; stroke: var(--ink); stroke-opacity: .08; stroke-width: 1.4; }
+.p3-pin { fill: var(--ink); fill-opacity: .8; }
+.p3-sheet {
+  display: grid;
+  gap: .5rem;
+  width: min(88vw, calc(var(--k) * 400px));
+  min-width: min(88vw, 300px);
+  max-width: 460px;
+  overflow: auto;
+  padding: 1.05rem 1.2rem 1rem;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--ink);
+  border-radius: 1px;
+  background: var(--p3-washi);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  transform: translate(-50%, 0) !important;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.p3-sheet-seal { position: absolute; right: 1rem; top: .95rem; padding: .25em .4em; border: 1.5px solid var(--vermilion); border-radius: 2px; color: var(--vermilion); font: 600 .8rem/1 var(--serif); transform: rotate(8deg); }
+.p3-sheet-title { margin: 0 6rem .2rem 0; font: 500 1.1rem/1.35 var(--serif); }
+.p3-sheet dl { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin: 0; }
+.p3-sheet dt { font: 600 .92rem/1.45 var(--serif); }
+.p3-sheet dt.is-mark { color: var(--vermilion); }
+.p3-sheet dd { margin: 0; font: 400 .92rem/1.45 var(--sans); color: var(--ink-2); }
+.p3-sheet.is-writing dt, .p3-sheet.is-writing dd { animation: p3-write .5s var(--ease) both; }
+.p3-sheet.is-writing :is(dt, dd):nth-of-type(2) { animation-delay: .35s; }
+.p3-sheet.is-writing :is(dt, dd):nth-of-type(3) { animation-delay: .7s; }
+.p3-sheet.is-writing :is(dt, dd):nth-of-type(4) { animation-delay: 1.05s; }
+.p3-sheet.is-writing :is(dt, dd):nth-of-type(5) { animation-delay: 1.4s; }
+@keyframes p3-write { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.p3-use { margin: .2rem 0 0; font: 400 .86rem/1.55 var(--sans); color: var(--ink-3); }
+.p3-real { border-top: 1px solid var(--line); }
+.p3-real summary { display: flex; align-items: center; min-height: 40px; padding: .55rem 0; cursor: pointer; font: 500 .9rem/1.3 var(--sans); }
+.p3-real-lead { margin: 0 0 .5rem; font: 400 .8rem/1.45 var(--sans); color: var(--ink-3); }
+.p3-code .p2x { margin: 0; }
+.p3-seal {
+  display: grid;
+  gap: .3rem;
+  width: calc(var(--k) * 130px);
+  min-width: 104px;
+  max-width: 174px;
+  padding: .35em .4em;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: center;
+  text-shadow: var(--p3-halo);
+  cursor: pointer;
+}
+.p3-seal b { justify-self: center; padding: .28em .5em; border: 1.5px solid var(--vermilion); border-radius: 2px; color: var(--vermilion); background: color-mix(in srgb, var(--card) 80%, transparent); font: 600 max(.92rem, calc(var(--k) * 16px))/1.1 var(--serif); text-shadow: none; transition: background-color .25s, color .25s, transform .25s var(--ease); }
+.p3-seal span { font: 400 max(.7rem, calc(var(--k) * 12px))/1.35 var(--sans); color: var(--ink-3); }
+.p3-seal:hover b { transform: rotate(-3deg); }
+.p3-seal[aria-pressed='true'] b { background: var(--vermilion); color: var(--card); transform: rotate(-4deg); }
+
+/* ── station 40 · a place for the worker ──────────────── */
+.p3-next:disabled { opacity: .4; cursor: default; transform: none; }
+/* the house: shōji slide aside; inside, a family photo tilts and a paper is moved when the worker wanders through */
+.p3-slide { transition: transform .7s var(--ease); }
+.p3-frame-face { fill: var(--card); stroke: var(--ink); stroke-opacity: .6; stroke-width: 1.5; }
+.p3-frame, .p3-loose { transform-box: fill-box; transition: transform .6s var(--ease); }
+.p3-frame { transform-origin: 50% 0; }
+.p3-frame.is-tilt { transform: rotate(-11deg); }
+.p3-loose { fill: var(--card); stroke: var(--ink); stroke-opacity: .5; stroke-width: .8; transform-origin: center; }
+.p3-loose.is-moved { transform: translate(-44px, 18px) rotate(-20deg); }
+/* the incense: what the job cost; it burns down while the worker walks */
+.p3-stick-body { fill: var(--ink-2); transform-box: fill-box; transform-origin: 50% 100%; transition: transform linear; }
+.p3-ember { fill: var(--ink); transition: transform linear; }
+/* sheds, the key chest, the bookcase */
+.p3-shed-wall { fill: color-mix(in srgb, var(--card) 88%, var(--ink)); }
+.p3-shed-door { fill: color-mix(in srgb, var(--ink) 26%, var(--card)); }
+.p3-chest-wood { fill: color-mix(in srgb, var(--ink) 20%, var(--card)); }
+.p3-lock { fill: var(--vermilion); }
+.p3-lock-loop { fill: none; stroke: var(--vermilion); stroke-width: 2; }
+.p3-shed, .p3-chest, .p3-book { transform-box: fill-box; transform-origin: 50% 100%; }
+:is(.p3-shed, .p3-chest, .p3-book).is-catch { animation: p3-catch .4s ease-out; }
+.p3-box > path { transition: transform .35s var(--ease), fill-opacity .3s, fill .3s; }
+.p3-box.is-open > path:last-child { transform: translateY(-8px); }
+.p3-box.is-open > path:first-child { fill-opacity: .34; }
+.p3-box.is-found > path:first-child { fill: var(--moss); fill-opacity: .42; }
+/* opening a box: a slip of what is inside rises above the lid */
+.p3-box-slip { fill: var(--card); stroke: var(--ink); stroke-opacity: .45; stroke-width: .8; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transition: transform .4s var(--ease), opacity .3s; }
+.p3-box.is-open .p3-box-slip { opacity: 1; transform: translateY(-26px) rotate(4deg); }
+.p3-boxtag {
+  width: calc(var(--k) * 118px);
+  min-width: 80px;
+  max-width: 150px;
+  padding: .3em .45em;
+  border: 1px solid var(--line);
+  border-radius: 1px;
+  background: var(--p3-washi);
+  color: var(--ink-2);
+  font: italic 400 max(.72rem, calc(var(--k) * 13px))/1.25 var(--serif);
+  text-align: center;
+  box-shadow: var(--shadow-1);
+  transition: transform .25s var(--ease), border-color .2s, color .2s;
+}
+.p3-boxtag:disabled { cursor: default; }
+.is-renaming .p3-boxtag:not(:disabled) { cursor: pointer; border: 1px dashed var(--ink-2); color: var(--ink); }
+.is-renaming .p3-boxtag:not(:disabled):hover { transform: translate(-50%, -50%) rotate(-1.5deg); }
+.p3-boxtag.is-clear { color: var(--ink); font-style: normal; font-weight: 600; border-color: var(--ink-2); animation: p3-write .5s var(--ease) both; }
+.p3-hand-lamp .p3-lamp-glow { opacity: .9; }
+.p3-book-cover { fill: color-mix(in srgb, var(--ink) 14%, var(--card)); }
+.p3-book-title { fill: var(--card); stroke: var(--ink); stroke-opacity: .4; stroke-width: .6; }
+/* the thread: a knot before a job; pulling back runs a bead to the last knot */
+
+/* ── station 41 · the notebook of instructions ─────────── */
+/* words said aloud hang by the worker's head; overnight the wind takes them */
+/* Mai's own lines, offered in the voice: set in the serif, like her words */
+.p3-next.p3-say { font-family: var(--serif); font-weight: 500; }
+.p3-wisp { color: var(--ink-2); font: italic 400 max(.8rem, calc(var(--k) * 14px))/1.3 var(--serif); white-space: nowrap; text-shadow: var(--p3-halo); pointer-events: none; transition: transform 1.4s var(--ease), opacity 1.2s, filter 1.2s; animation: p3-pop .4s var(--ease); }
+.p3-wisp.is-gone { transform: translate(calc(-50% + 180px), calc(-50% - 70px)) rotate(-8deg); opacity: 0; filter: blur(3px); }
+.p3-night { fill: #120e1a; opacity: 0; pointer-events: none; transition: opacity .9s; }
+.is-night .p3-night { opacity: .55; }
+/* a notebook page: each line a button; struck lines fold away */
+.p3-pline { overflow: hidden; min-height: 0; padding: .2em .3em; border: 0; border-radius: 2px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; text-decoration: line-through 2px transparent; transition: background-color .2s, text-decoration-color .3s, color .3s; }
+.p3-pline:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.p3-pline.is-cut { color: var(--ink-3); text-decoration-color: var(--vermilion); cursor: default; }
+.p3-pline.is-wrong { animation: p3-shake-l .4s; }
+@keyframes p3-shake-l { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+
+/* station 40 · doors: a noren on every room lifts when the worker goes through; names on cloth and on boards */
+.p3-doors-scene .p3-noren-cloth { fill-opacity: .82; }
+.p3-noren-panel { transform-box: fill-box; transform-origin: 50% 0; transition: transform .5s var(--ease); }
+.p3-noren.is-up .p3-noren-panel { transform: scaleY(.26); }
+.p3-noren.is-up .p3-noren-panel + .p3-noren-panel { transform: scaleY(.26) skewX(-6deg); }
+.p3-board-wood { fill: color-mix(in srgb, var(--ink) 8%, var(--card)); stroke: var(--ink); stroke-opacity: .3; stroke-width: 1; }
+.p3-inked b:empty { display: none; }
+.p3-inked.on-cloth b, .p3-inked.on-board b { font-size: max(.8rem, calc(var(--k) * 14px)); line-height: 1.15; max-width: calc(var(--k) * 112px); }
+.p3-inked.on-board { text-shadow: none; }
+.p3-spot.is-up { opacity: 0; transition: opacity .2s; }
+.is-tall .p3-inked.on-cloth b { font-size: .7rem; max-width: calc(var(--k) * 96px); }
+.p3-under span { font-style: italic; font-family: var(--serif); }
+/* a hint hangs from just under its name, so a longer one (another language, a phone) grows downward, never into the name */
+.p3-layer > .p3-under { transform: translate(-50%, 0); }
+.is-tall .p3-under span { max-width: 7.6em; text-wrap: balance; }
+
+/* station 40 · labels: dusk over the yard, a hole of light that follows the worker's lantern, then dawn */
+.p3-dusk { pointer-events: none; transition: opacity 1.6s var(--ease); }
+/* on paper the dusk is an indigo ink wash, not a grey sheet; at night it deepens to near-black */
+.p3-dusk-fill { fill: #2a2342; opacity: .4; }
+:root[data-theme='dark'] .p3-dusk-fill { fill: #0b0912; opacity: .6; }
+.p3-dusk-hole { transition: transform .8s linear; }
+.p3-labels-scene.is-dawn .p3-dusk { opacity: 0; }
+.p3-labels-scene .p3-boxtag { box-shadow: none; border-color: color-mix(in srgb, var(--ink) 18%, transparent); opacity: .7; transition: transform .25s var(--ease), border-color .2s, color .2s, opacity .4s; }
+.p3-labels-scene .p3-boxtag.is-lit, .p3-labels-scene .p3-boxtag.is-clear, .p3-labels-scene.is-renaming .p3-boxtag { opacity: 1; }
+.p3-labels-scene .p3-boxtag.is-clear { animation: p3-flip .45s var(--ease) both; }
+@keyframes p3-flip { 45% { transform: translate(-50%, -50%) rotateX(90deg); } }
+
+/* station 40 · sheds: one thing at a time slides down a bamboo chute; it flies to a shed and goes in, or bumps back */
+.p3-tray { fill: color-mix(in srgb, var(--ink) 16%, var(--card)); }
+.p3-slip {
+  width: max-content; max-width: 9.5em; padding: .45em .7em; background: var(--p3-washi); color: var(--ink);
+  font: 600 max(.8rem, calc(var(--k) * 14px))/1.25 var(--serif); text-align: center;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 18%, transparent), 0 6px 14px -8px rgb(0 0 0 / .35);
+  transform: translate(-50%, -50%) rotate(-3deg); pointer-events: none;
+}
+.p3-slip.is-chute { transform: translate(-50%, -50%) rotate(-44deg) scale(.7); opacity: 0; }
+.p3-slip.is-fly { transition: left .5s var(--ease), top .5s cubic-bezier(.3, -.4, .6, 1), transform .5s var(--ease), opacity .3s; }
+.p3-slip.is-bump { animation: p3-bump .4s ease-out; }
+.p3-slip.is-in { transform: translate(-50%, -20%) scale(.35); opacity: 0; transition: transform .35s var(--ease), opacity .35s; }
+@keyframes p3-bump { 25% { translate: -6px 0; } 50% { translate: 5px 0; } 75% { translate: -3px 0; } }
+
+/* station 40 · thread: a path across raked sand; stones set before a job, footprints as he works, a rake back */
+.p3-setstone { opacity: 0; transform: translateY(-16px); transition: opacity .35s, transform .4s var(--ease); }
+.p3-setstone.is-set { opacity: 1; transform: none; }
+.p3-print { fill: var(--ink); opacity: 0; transition: opacity .3s; }
+.p3-print.is-on { opacity: .32; }
+.p3-out { opacity: 0; transition: opacity .4s; }
+.p3-out.is-on { opacity: 1; }
+.p3-scroll-paper { fill: color-mix(in srgb, var(--card) 92%, var(--vermilion)); stroke: var(--ink); stroke-opacity: .25; stroke-width: .8; }
+.p3-scroll-low { transform-box: fill-box; transform-origin: 0 0; transition: transform .7s var(--ease), opacity .7s; }
+.p3-scroll-low.is-torn { transform: translate(18px, 46px) rotate(24deg); opacity: 0; }
+.p3-rake-tool { opacity: 0; transition: transform 1s linear; }
+.p3-rake-tool.is-on { opacity: 1; }
+.p3-scroll-name b { max-width: 8em; font-size: max(.78rem, calc(var(--k) * 13px)); }
+
+/* station 41 · sort: the wind brings one sheet at a time; the notebook takes it, the shelf rolls it, the coals burn it */
+.p3-slip.is-wind { transform: translate(-50%, -50%) rotate(-28deg) scale(.8); opacity: 0; }
+.p3-slip.is-ash { transform: translate(-50%, 0) scale(.3) rotate(10deg); opacity: 0; filter: sepia(1) brightness(.4); transition: transform .45s var(--ease), opacity .45s, filter .3s; }
+.p3-coals { fill: color-mix(in srgb, var(--ink) 72%, var(--paper)); }
+.p3-coal-dot { fill: var(--vermilion); opacity: .75; animation: p3-coal 2.6s ease-in-out infinite alternate; }
+.p3-coal-dot:nth-of-type(2n) { animation-delay: -1.3s; }
+@keyframes p3-coal { to { opacity: .35; } }
+.p3-flame { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.p3-flame-body { fill: var(--vermilion); fill-opacity: .55; }
+.p3-brazier.is-flare .p3-flame { animation: p3-flare 1s var(--ease); }
+@keyframes p3-flare { 0% { opacity: 0; transform: scaleY(.3); } 30% { opacity: 1; transform: scaleY(1.1); } 100% { opacity: 0; transform: scaleY(.6); } }
+
+/* station 41 · thick: the notebook open on a reading stand, its lines inked on the pages; struck lines fold away */
+.p3-leaf { fill: color-mix(in srgb, var(--card) 94%, var(--vermilion)); stroke: var(--ink); stroke-opacity: .22; }
+.p3-spine { stroke: var(--ink); stroke-opacity: .5; stroke-width: 2; }
+.p3-edge { fill: none; stroke: var(--ink); stroke-opacity: .35; stroke-width: 1; transition: opacity .5s; }
+.p3-stand.is-thin .is-extra { opacity: 0; }
+.p3-thick-scene .p3-pline { font: 400 max(.76rem, calc(var(--k) * 13px))/1.35 var(--serif); }
+.p3-thick-scene.is-thinning .p3-pline { transition: top .5s var(--ease), left .5s var(--ease), color .3s; }
+.p3-thick-scene.is-thinning .p3-leaf { transition: y .5s var(--ease), height .5s var(--ease); }
+
+/* station 41 · three: write each rule in the right notebook; then the notebooks the worker reads light up */
+.p3-book { transition: filter .5s; }
+.p3-book.is-read { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermilion) 70%, transparent)); }
+.p3-book.is-read .p3-book-cover { fill: color-mix(in srgb, var(--vermilion) 26%, var(--card)); }
+
+/* station 42 · bell: the chosen rule hangs under the bell as a wooden plaque; the hour is a bead on the rack */
+/* the five rules fit one row on a wide screen, so the voice stays clear of the bell */
+:is(.p3-bell-scene, .p3-jar-scene, .p3-bowl-scene, .p3-cases-scene):not(.is-tall) .p3-voice { width: min(96%, 49rem); }
+.p3-ema { width: max-content; max-width: calc(var(--k) * 120px); min-width: 70px; padding: 1.1em .6em .55em; background: color-mix(in srgb, #b98d5a 30%, var(--card)); clip-path: polygon(50% 0, 100% 20%, 100% 100%, 0 100%, 0 20%); color: var(--ink); font: 600 max(.74rem, calc(var(--k) * 13px))/1.25 var(--serif); text-align: center; pointer-events: none; animation: p3-pop .4s var(--ease); }
+.p3-next.p3-stop[aria-pressed='true'] { border-color: var(--vermilion); color: var(--vermilion); }
+.p3-sunbtn.p3-bead { width: calc(var(--k) * 26px); height: calc(var(--k) * 26px); min-width: 30px; min-height: 30px; background: radial-gradient(circle, var(--vermilion) 0 36%, color-mix(in srgb, var(--vermilion) 22%, transparent) 40%, transparent 70%); }
+
+/* station 42 · baskets: a path that forks twice; the sign at the fork the paper waits at is lit */
+.p3-sign.is-on b { color: var(--vermilion); }
+/* on a phone the two signs' words sit above their boards, close together: let each wrap to two lines */
+.is-tall .p3-sign:not(.on-board) b { max-width: calc(var(--k) * 190px); text-align: center; }
+.p3-basket-name b { font-size: max(.86rem, calc(var(--k) * 16px)); }
+.p3-basket-name.b2 b { color: var(--vermilion); }
+
+/* station 42 · latch: the notch's name inked on the sand under the gate */
+.p3-notch { width: max-content; max-width: calc(var(--k) * 420px); text-align: center; }
+.p3-notch b { font-size: max(.9rem, calc(var(--k) * 17px)); }
+.p3-layer > .p3-notch span { max-width: calc(var(--k) * 420px); }
+.p3-latch-scene:not(.is-tall) .p3-notch :is(b, span) { max-width: calc(var(--k) * 230px); }
+
+/* station 43 · the crew: three workers told apart by what they carry; straw mats, a rice jar, bowls of rice, hats */
+.p3-crew { transition: opacity .4s; }
+.p3-crew.is-away { opacity: 0; }
+.p3-tool { transition: opacity .2s; }
+.p3-crew.is-carry .p3-carry { opacity: 1; }
+.p3-crew.is-carry .p3-tool { opacity: 0; }
+.p3-crew.is-busy .p3-wk-body, .p3-crew.is-writing .p3-wk-body { animation: p3-bob .45s ease-in-out infinite; }
+.p3-crew.is-reading .p3-wk-head { transform: rotate(12deg); }
+.p3-soap { fill: color-mix(in srgb, var(--moss) 34%, var(--card)); stroke: var(--ink); stroke-opacity: .55; stroke-width: .8; }
+.p3-scroll { fill: var(--card); stroke: var(--ink); stroke-opacity: .6; stroke-width: .9; }
+.p3-mat-straw { fill: color-mix(in srgb, var(--lantern) 24%, var(--paper)); }
+.p3-jar-body { fill: color-mix(in srgb, var(--ink) 30%, var(--paper)); }
+.p3-rice { fill: color-mix(in srgb, var(--card) 78%, var(--lantern)); }
+.p3-rice-line { stroke: var(--vermilion); stroke-width: 3; }
+.p3-rice-fill { transition: transform 1.1s var(--ease); }
+.p3-jar-notch { stroke: var(--vermilion); stroke-opacity: .5; stroke-width: 1.4; animation: p3-pop .4s var(--ease); }
+.p3-bowl-in { fill: color-mix(in srgb, var(--ink) 18%, var(--paper)); }
+.p3-bowl-face { fill: color-mix(in srgb, var(--ink) 5%, var(--card)); }
+.p3-grain { fill: color-mix(in srgb, var(--card) 70%, var(--lantern)); stroke: var(--ink); stroke-opacity: .35; stroke-width: .5; opacity: 0; transform: translateY(-46px); transition: opacity .2s, transform .42s cubic-bezier(.4, 0, .7, 1); }
+.p3-grain.is-out { fill: var(--vermilion); stroke: none; }
+.p3-grain.is-in { opacity: 1; transform: none; }
+/* jar: the basket of messages is a button you carry to a mat */
+.p3-mailbasket { display: grid; justify-items: center; gap: .1em; padding: .2em .3em; border: 0; background: none; color: var(--ink); cursor: grab; touch-action: none; text-shadow: var(--p3-halo); transition: left .7s var(--ease), top .7s var(--ease); }
+.p3-mailbasket-art { width: calc(var(--k) * 112px); min-width: 70px; height: auto; overflow: visible; }
+.is-tall .p3-mailbasket-art { width: calc(var(--k) * 92px); }
+.p3-mailbasket b { font: 600 max(.8rem, calc(var(--k) * 14px))/1.2 var(--serif); }
+.p3-mailbasket span { max-width: 11em; font: 400 max(.7rem, calc(var(--k) * 12px))/1.3 var(--sans); color: var(--ink-2); text-align: center; }
+.p3-mailbasket.is-drag { cursor: grabbing; transition: none; }
+.p3-mailbasket.is-out { pointer-events: none; }
+.p3-mailbasket.is-out :is(b, span) { opacity: 0; }
+.p3-in-paper { fill: var(--card); stroke: var(--ink); stroke-opacity: .5; stroke-width: .8; }
+/* bowl: the letter on the desk; the bowl whose worker is at the desk has its name in vermilion */
+.p3-desk-letter path:first-child { fill: var(--card); stroke: var(--ink); stroke-opacity: .5; stroke-width: .8; }
+.p3-bowltag[aria-pressed='true'] b { color: var(--vermilion); text-decoration-color: currentColor; }
+/* steps: three slabs, lighter as they climb; the step holding the job has its name in vermilion */
+.p3-slab-face { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); }
+.p3-slab-face.s1 { fill: color-mix(in srgb, var(--ink) 10%, var(--paper)); }
+.p3-slab-face.s2 { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+.p3-stepname b { transition: color .2s; }
+.p3-stepname.is-on b { color: var(--vermilion); }
+.p3-miss { fill: none; stroke: var(--vermilion); stroke-width: 2.4; stroke-dasharray: 4 3; opacity: 0; transition: opacity .25s; }
+.p3-miss.is-on { opacity: .9; }
+.p3-laid-slip { fill: var(--card); stroke: var(--ink); stroke-opacity: .5; stroke-width: .7; animation: p3-pop .35s var(--ease); }
+/* blind: two covered sheets on a tray; the picks go behind a bamboo blind that rolls up at the end */
+.p3-blind-roll { transition: transform 1.2s var(--ease); }
+.p3-blind-scene.is-raised .p3-blind-roll { transform: scaleY(.07); }
+.p3-blind-shadow { fill: var(--ink); opacity: .14; animation: p3-pop .4s var(--ease); }
+.p3-taste {
+  display: grid; gap: .5em; width: calc(var(--k) * 236px); min-width: 140px; max-width: 300px; padding: .8em .9em .7em;
+  border: 1px solid var(--line); border-radius: 1px 2px 1px 3px; background: var(--p3-washi); color: var(--ink);
+  font: 400 max(.8rem, calc(var(--k) * 14.5px))/1.45 var(--serif); text-align: left; cursor: pointer;
+  box-shadow: 0 1px 1px rgba(30, 20, 10, .04), 0 12px 20px -16px rgba(30, 20, 10, .4);
+  transform: translate(-50%, -100%);
+  transition: left .6s var(--ease), top .6s var(--ease), transform .4s var(--ease), opacity .4s, border-color .2s;
+}
+/* a sheet stands on the tray: its foot is the point it is put at */
+.p3-taste p { margin: 0; }
+.p3-taste small { padding-top: .4em; border-top: 1px dashed var(--line); color: var(--ink-3); font: 400 max(.68rem, calc(var(--k) * 11.5px))/1.3 var(--sans); }
+.p3-taste:hover { border-color: var(--ink-3); }
+.p3-taste.is-picked { border-color: var(--vermilion); transform: translate(-50%, -104%) rotate(-1.2deg); }
+.p3-taste.is-left { opacity: .4; }
+.p3-taste.is-gone { opacity: 0; transform: translate(-50%, -60%) scale(.4); pointer-events: none; }
+.p3-taste:disabled { cursor: default; color: var(--ink); }
+.is-tall .p3-taste { width: calc(var(--k) * 440px); max-width: 92vw; }
+.p3-pinned { width: calc(var(--k) * 156px); min-width: 98px; padding: .35em .5em; border: 1px solid var(--line); background: var(--p3-washi); color: var(--ink); font: 600 max(.74rem, calc(var(--k) * 13px))/1.3 var(--serif); text-align: center; pointer-events: none; animation: p3-pop .4s var(--ease); }
+.p3-pinned.is-best { border-color: var(--vermilion); }
+/* bridge: a stream, four planks in a zigzag, a hat on each; the page hops across */
+.p3-stream { fill: color-mix(in srgb, var(--water) 26%, var(--paper)); }
+.p3-plank { fill: color-mix(in srgb, var(--ink) 12%, var(--card)); }
+.p3-page { transition: transform .5s var(--ease), opacity .6s; }
+.p3-page rect { fill: var(--card); stroke: var(--ink); stroke-opacity: .6; stroke-width: 1; }
+.p3-page path { fill: none; stroke: var(--ink); stroke-opacity: .4; stroke-width: 1; }
+.p3-page.is-drift { opacity: 0; transition: transform 1.6s ease-in, opacity 1.6s ease-in; }
+.p3-page.is-miss rect { stroke: var(--vermilion); stroke-opacity: 1; stroke-width: 2; }
+.p3-plankname span { color: var(--ink-2); }
+.p3-compare { opacity: 0; transition: opacity .5s; }
+.p3-bridge-scene.is-compared .p3-compare { opacity: 1; }
+.p3-stream { fill-opacity: .7; }
+/* cases: one sentence struck in vermilion, the ledger's private columns washed */
+.p3-prop-mark { stroke: var(--vermilion); stroke-width: 2; }
+.p3-prop-cols { fill: var(--vermilion); opacity: .16; }
+.p3-prop-rule { fill: none; stroke: var(--ink); stroke-opacity: .3; stroke-width: .7; }
+
+/* station 44 · fire: a clay stove with fire mouths, the vermilion flame sized by the vent, clay pots that come out cooked, raw or burnt, the sun that measures the wait */
+.p3-clay { fill: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
+/* the fire mouth and a burnt pot stay charcoal-dark in both themes */
+.part3 { --p3-char: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
+:root[data-theme='dark'] .part3 { --p3-char: color-mix(in srgb, var(--paper) 50%, #000); }
+.p3-mouth { fill: var(--p3-char); }
+.p3-fire { transition: opacity .25s; }
+.p3-fire.is-off { opacity: 0; }
+.p3-tongue { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s var(--ease); }
+.p3-flame { fill: var(--vermilion); fill-opacity: .88; }
+.p3-flame-core { fill: color-mix(in srgb, var(--lantern) 60%, var(--card)); }
+.p3-fire.is-lit .p3-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: p3-flicker .42s ease-in-out infinite alternate; }
+@keyframes p3-flicker { from { transform: scale(.94, .9) skewX(-3deg); } to { transform: scale(1.04, 1.06) skewX(3deg); } }
+.p3-pot-body { fill: color-mix(in srgb, var(--ink) 34%, var(--paper)); }
+.p3-pot-mouth { fill: color-mix(in srgb, var(--ink) 60%, var(--paper)); opacity: 0; transition: opacity .25s, fill .3s; }
+.p3-pot-grains { opacity: 0; transition: opacity .25s; }
+.p3-lid { transform-box: fill-box; transform-origin: 100% 100%; transition: transform .45s var(--ease); }
+.p3-steam { fill: var(--ink); fill-opacity: .42; opacity: 0; transition: opacity .5s; }
+.p3-smoke { fill: var(--ink); fill-opacity: .7; opacity: 0; transition: opacity .5s; }
+.p3-pot.is-cooking .p3-lid { animation: p3-rattle .3s steps(2) infinite; }
+@keyframes p3-rattle { from { transform: translateY(-1.5px) rotate(-1.5deg); } to { transform: translateY(0) rotate(1.5deg); } }
+.p3-pot.is-cooking .p3-steam { opacity: .35; }
+.p3-pot.is-ok .p3-steam { opacity: 1; animation: p3-steam 2.4s ease-in-out infinite; }
+@keyframes p3-steam { 50% { transform: translateY(-5px); opacity: .7; } }
+.p3-pot:is(.is-raw, .is-burnt, .is-empty) .p3-lid { transform: translate(34px, -6px) rotate(30deg); }
+.p3-pot:is(.is-raw, .is-burnt, .is-empty) .p3-pot-mouth { opacity: 1; }
+.p3-pot.is-raw .p3-pot-mouth { fill: var(--card); }
+.p3-pot.is-raw .p3-pot-grains { opacity: 1; }
+.p3-pot.is-burnt .p3-pot-mouth { fill: var(--p3-char); }
+.p3-pot.is-burnt .p3-smoke { opacity: 1; }
+.p3-pot.is-empty .p3-pot-mouth { fill: var(--p3-char); fill-opacity: .8; }
+.p3-tie { fill: none; stroke: var(--vermilion); stroke-width: 3; opacity: 0; transition: opacity .3s; }
+.p3-pot.is-now .p3-tie { opacity: 1; }
+.p3-tsun { transition: transform .6s var(--ease); }
+.p3-tsun-ring { fill: none; stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.p3-tsun.is-ghost { opacity: 0; transition: transform .9s var(--ease), opacity .4s; }
+.p3-tsun.is-ghost.is-shown { opacity: 1; }
+/* the air vent: a dark wooden handle in a groove that glows as it opens; the fire named under it */
+.p3-layer > .p3-vent { display: grid; justify-items: center; gap: .05rem; width: max(11rem, calc(var(--k) * 240px)); }
+.p3-layer > .p3-vent.is-wide { width: calc(var(--k) * 420px + 18px); min-width: 11rem; }
+.p3-layer > .p3-vent.is-small { width: max(6.6rem, calc(var(--k) * 150px)); }
+.p3-vent-range { height: 28px; }
+.p3-vent-range::-webkit-slider-runnable-track { height: 8px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--vermilion) 70%, var(--lantern)) var(--fill), color-mix(in srgb, var(--ink) 22%, var(--card)) var(--fill)); box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ink) 40%, transparent); }
+.p3-vent-range::-moz-range-track { height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
+.p3-vent-range::-moz-range-progress { height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--vermilion) 70%, var(--lantern)); }
+.p3-vent-range::-webkit-slider-thumb { width: 18px; height: 26px; margin-top: -9px; border-radius: 3px; background: linear-gradient(90deg, var(--ink-2), var(--ink)); border: 1px solid var(--ink); box-shadow: 0 2px 5px rgba(0, 0, 0, .25); }
+.p3-vent-range::-moz-range-thumb { width: 18px; height: 26px; border-radius: 3px; background: linear-gradient(90deg, var(--ink-2), var(--ink)); border: 1px solid var(--ink); }
+.p3-vent-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1em .45em; margin: 0; color: var(--ink); text-shadow: var(--p3-halo); }
+.p3-vent-name span { font: 400 max(.68rem, calc(var(--k) * 11.5px))/1.2 var(--sans); color: var(--ink-3); }
+.p3-vent-name b { font: 600 max(.84rem, calc(var(--k) * 15px))/1.2 var(--serif); color: var(--vermilion); }
+.p3-vent-go { margin-left: .3em; }
+/* fire by stage: each vent is named by its stove */
+.p3-vent.is-small .p3-vent-name span { font: 600 max(.8rem, calc(var(--k) * 14px))/1.2 var(--serif); color: var(--ink); }
+/* pots: the job slips hang on strings from the rack; the chosen one is inked in vermilion */
+.p3-layer > .p3-potslip { width: max(6.4rem, calc(var(--k) * 150px)); padding: .35em .5em .4em; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 2px; background: var(--card); box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 12%, transparent); text-shadow: none; }
+.p3-potslip b { font: 500 max(.74rem, calc(var(--k) * 13px))/1.3 var(--serif); text-wrap: balance; }
+.p3-potslip span { font: 400 max(.66rem, calc(var(--k) * 11px))/1.2 var(--sans); color: var(--moss); }
+.p3-potslip span:empty { display: none; }
+.p3-potslip[aria-pressed='true'] { border-color: var(--vermilion); }
+.p3-potslip[aria-pressed='true'] b { color: var(--vermilion); }
+/* inside: the cut face of the pot, rings of ink rising from the fire (the check ring in vermilion), each named beside it */
+.p3-pot-cut { fill: color-mix(in srgb, var(--ink) 6%, var(--card)); }
+.p3-biglid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .5s var(--ease); }
+.p3-biglid.is-open { transform: translate(-40px, -10px) rotate(-5deg); }
+.p3-ring { fill: var(--ink); fill-opacity: .72; animation: p3-pop .35s var(--ease) both; }
+.p3-ring.is-check { fill: var(--vermilion); fill-opacity: .9; }
+.p3-layer > .p3-turn { transform: translate(0, -50%); justify-items: start; padding-block: 0; animation: p3-pop .35s var(--ease) both; }
+.p3-turn b { font: 400 max(.68rem, calc(var(--k) * 12px))/1.15 var(--serif); color: var(--ink-2); }
+.p3-turn.is-check b { color: var(--vermilion); }
+/* sweet spot: brown smoke for the wait, moss smoke for how good; it shows as far as the vent has opened */
+.p3-smoke-wait { fill: color-mix(in srgb, var(--vermilion) 34%, var(--ink-2)); fill-opacity: .62; }
+.p3-smoke-good { fill: var(--moss); fill-opacity: .7; }
+.p3-wait-dot { fill: color-mix(in srgb, var(--vermilion) 34%, var(--ink-2)); }
+.p3-good-dot { fill: var(--moss); }
+.p3-reveal { transition: width .35s var(--ease); }
+.p3-sweet.is-hidden { display: none; }
+.p3-sweet-dot { fill: var(--vermilion); }
+.p3-sweet-ring { fill: none; stroke: var(--vermilion); stroke-width: 2; animation: p3-pop .4s var(--ease); }
+/* rescue: the way just tried is underlined; the worker shakes his head at an empty pot */
+.p3-toolname.is-tried b { text-decoration-color: currentColor; }
+.p3-crew.is-shake, g.is-shake { animation: p3-shake .5s ease-in-out 2; }
+@keyframes p3-shake { 25% { translate: -3px 0; } 75% { translate: 3px 0; } }
+/* station 45 · briefing: the gift tower in its vermilion ribbon, dust that wipes away, stones laid in a path, the plan in sand and its seal, the ruler's ring, forty cards */
+.p3-gift-box { fill: color-mix(in srgb, var(--ink) 10%, var(--card)); stroke: var(--ink); stroke-opacity: .5; stroke-width: .8; }
+.p3-gift, .p3-ribbon { transition: transform .7s var(--ease); }
+.p3-ribbon-band, .p3-ribbon-bow { fill: var(--vermilion); fill-opacity: .88; }
+.p3-ribbon-in { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s var(--ease) .35s, opacity .4s .35s; }
+/* shoved into the corner the ribbon slides askew off the boxes; taken apart it lies in a loose heap on the board */
+.p3-ribbon.is-slip .p3-ribbon-in { transform: translate(-6px, 10px) rotate(-16deg) scaleY(.82); }
+.p3-ribbon.is-off .p3-ribbon-in { transform: scale(.62, .2); opacity: .85; }
+.p3-dust { transition: opacity .9s; }
+.p3-dust.is-clean { opacity: 0; }
+.p3-cloth { fill: var(--card); stroke: var(--ink); stroke-opacity: .5; stroke-width: .8; }
+/* the three notes lie fanned on the table; one already tried carries a moss dot */
+.p3-layer > .p3-note { width: max(96px, calc(var(--k) * 150px)); min-width: 96px; max-width: none; transform: translate(-50%, -50%) rotate(var(--r)); }
+.p3-layer > .p3-note.is-long { width: max(124px, calc(var(--k) * 192px)); }
+.p3-layer > .p3-note:hover { transform: translate(-50%, -53%) rotate(var(--r)); }
+.p3-layer > .p3-note.is-drag { transform: translate(-50%, -50%) rotate(2.5deg) scale(1.04); }
+.p3-note.is-tried::after { content: ''; position: absolute; right: 7px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--moss); }
+/* the path: hollows in the sand, stones dropped into them, a crack across a vague one, the gap ringed in vermilion */
+.p3-hollow { fill: var(--ink); fill-opacity: .06; stroke: var(--ink); stroke-opacity: .34; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.p3-laid { opacity: 0; transform: translateY(-14px); transition: opacity .3s, transform .35s var(--ease); }
+.p3-sock.is-laid .p3-laid { opacity: 1; transform: none; }
+.p3-crack { fill: none; stroke: var(--ink); stroke-opacity: .8; stroke-width: 1.4; stroke-linejoin: round; opacity: 0; }
+.p3-sock.is-cracked .p3-crack { opacity: 1; }
+.p3-sock.is-gap .p3-hollow { fill: var(--vermilion); fill-opacity: .07; stroke: var(--vermilion); stroke-opacity: .9; stroke-width: 2; stroke-dasharray: none; }
+.p3-sock.is-gap .p3-laid { opacity: .5; }
+.p3-slot b { font-size: max(.76rem, calc(var(--k) * 13.5px)); color: var(--ink-3); }
+.p3-path-scene.is-tall .p3-slot b { max-width: 5.6em; line-height: 1.15; text-wrap: balance; }
+.p3-slot.is-laid b { color: var(--ink); }
+.p3-slot.is-cracked b { color: var(--ink-2); font-style: italic; }
+.p3-slot.is-gap b { color: var(--vermilion); }
+.p3-slot[aria-pressed='true'] b { text-decoration-color: currentColor; }
+.p3-layer > .p3-frag { width: max(100px, calc(var(--k) * 176px)); max-width: none; transform: translate(-50%, 0) rotate(-.6deg); transform-origin: 50% 0; }
+.p3-layer > .p3-frag:hover { transform: translate(-50%, 0) rotate(-1.4deg); }
+.p3-layer > .p3-frag[aria-pressed='true'] { transform: translate(-50%, 4px) rotate(-1.6deg); border-color: var(--ink); }
+.p3-path-scene:is(.is-walking, .is-done) .p3-frag { opacity: 0; pointer-events: none; }
+/* the plan: steps written in the sand, a struck one raked through, a new one in moss, the vermilion seal pressed on */
+.p3-sand { fill: color-mix(in srgb, var(--lantern) 10%, var(--card)); }
+:root[data-theme='dark'] .p3-sand { fill: color-mix(in srgb, var(--ink) 16%, var(--paper)); }
+.p3-stamp-in { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(1.7) rotate(-8deg); opacity: 0; transition: transform .32s cubic-bezier(.3, 1.5, .5, 1), opacity .18s; }
+.p3-stamp.is-on .p3-stamp-in { transform: rotate(-4deg); opacity: 1; }
+.p3-stamp-face { fill: var(--vermilion); fill-opacity: .88; }
+.p3-stamp-cut { fill: none; stroke: var(--card); stroke-width: 2.4; stroke-linecap: round; }
+.p3-layer > .p3-plan-box { transform: translate(-50%, 0); display: grid; justify-items: start; gap: .15rem; width: max(250px, calc(var(--k) * 396px)); pointer-events: auto; }
+.p3-plan { margin: 0; padding: 0 0 0 1.5em; color: var(--ink-3); font: 400 max(.8rem, calc(var(--k) * 14.5px))/1.3 var(--serif); }
+.p3-plan li::marker { font-size: .9em; }
+.p3-step { display: block; width: 100%; padding: .2em .35em; border: 0; border-radius: 3px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.p3-step:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.p3-step span { background: linear-gradient(var(--ink-2), var(--ink-2)) 0 58% / 0 1.6px no-repeat; transition: background-size .35s var(--ease), color .3s; }
+.p3-step[aria-pressed='true'] span { background-size: 100% 1.6px; color: var(--ink-3); }
+.p3-step-new .p3-step span { color: color-mix(in srgb, var(--moss) 80%, var(--ink)); }
+.p3-addstep { margin-left: 1.1em; }
+.p3-addstep b { font-size: max(.76rem, calc(var(--k) * 13px)); color: var(--ink-2); }
+.p3-addstep[hidden] { display: none; }
+/* the ruler: tools on the rack, the job's drawing on the easel, the ring drawn round a mistake */
+.p3-mtool { transition: transform .6s var(--ease); }
+.p3-ruler { fill: color-mix(in srgb, var(--moss) 30%, var(--card)); stroke: var(--ink); stroke-opacity: .6; stroke-width: .9; }
+.p3-ticks { fill: none; stroke: var(--ink); stroke-opacity: .6; stroke-width: .8; }
+.p3-okmark { fill: none; stroke: var(--moss); stroke-width: 1.8; stroke-linecap: round; }
+.p3-easel-paper { fill: var(--card); stroke: var(--ink); stroke-opacity: .4; stroke-width: 1; }
+.p3-job { opacity: 0; transition: opacity .3s; }
+.p3-job.is-on { opacity: 1; }
+.p3-photo { fill: none; stroke: var(--ink); stroke-opacity: .72; stroke-width: 1.2; }
+.p3-photo.is-fill { fill: var(--ink); fill-opacity: .12; }
+.p3-grid { fill: none; stroke: var(--ink); stroke-opacity: .42; stroke-width: .9; }
+.p3-titlebar { fill: var(--ink); fill-opacity: .62; }
+.p3-err { transform-box: fill-box; transform-origin: 50% 0; transition: opacity .4s, transform .5s var(--ease); }
+.p3-err.is-gone.is-fixed, .p3-err.is-add:not(.is-fixed) { opacity: 0; }
+.p3-err.is-squash.is-fixed { transform: scaleY(.75); }
+.p3-err.is-shift.is-fixed { transform: translateX(-28px); }
+.p3-mring { fill: none; stroke: var(--vermilion); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset .6s var(--ease), opacity .2s; }
+.p3-mring.is-on { stroke-dashoffset: 0; opacity: 1; }
+.p3-mring.is-mai { stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 3 2.6; stroke-dashoffset: 0; transition: opacity .3s; }
+.p3-jobtitle b { font-size: max(.76rem, calc(var(--k) * 13.5px)); }
+/* on a phone the three ways to save a pot stand close: long names fold onto two short lines instead of touching */
+.p3-rescue-scene.is-tall .p3-layer > .p3-toolname { transform: translate(-50%, 0); }
+.p3-rescue-scene.is-tall .p3-toolname b { max-width: 6.4em; text-wrap: balance; }
+.p3-rescue-scene.is-tall .p3-toolname span { max-width: 7.5em; text-wrap: balance; }
+/* III·06's rack: each tool's name hangs beside its rung, read from the left */
+.p3-measure-scene .p3-toolname { justify-items: start; text-align: left; }
+.p3-measure-scene .p3-layer > .p3-toolname { transform: translate(0, -50%); }
+/* forty boxes: a card on each, moss when re-carded, a vermilion dot where a price was printed */
+.p3-gcard-face { fill: var(--card); stroke: var(--ink); stroke-opacity: .5; stroke-width: .6; transition: fill .3s; }
+.p3-gcard.is-new .p3-gcard-face { fill: color-mix(in srgb, var(--moss) 42%, var(--card)); }
+.p3-gcard-price { fill: var(--vermilion); opacity: 0; transition: opacity .25s; }
+.p3-gcard.is-price .p3-gcard-price { opacity: 1; }
+.p3-gcard.is-price .p3-gcard-face { stroke: var(--vermilion); stroke-opacity: .9; stroke-width: 1.1; }
+.p3-gbox.is-batch :is(.p3-gift-box, .p3-gift-lid) { stroke-opacity: 1; stroke-width: 1.6; }
+.p3-gift-lid { fill: color-mix(in srgb, var(--ink) 22%, var(--card)); stroke: var(--ink); stroke-opacity: .55; stroke-width: .7; }
+.p3-gift-cord { fill: none; stroke: color-mix(in srgb, var(--ink) 70%, var(--moss)); stroke-opacity: .7; stroke-width: .7; }
+.p3-gift-knot { fill: none; stroke: color-mix(in srgb, var(--ink) 70%, var(--moss)); stroke-opacity: .8; stroke-width: .8; }
+.p3-layer > .p3-lever { display: grid; justify-items: center; gap: .25rem; width: max-content; }
+.p3-lever-row { display: flex; align-items: center; gap: .4rem; }
+.p3-lever-end { padding: .25em .3em; border: 0; background: none; color: var(--ink-3); font: 500 max(.78rem, calc(var(--k) * 13.5px))/1.2 var(--serif); text-shadow: var(--p3-halo); cursor: pointer; transition: color .2s; }
+.p3-lever-end.is-on { color: var(--ink); font-weight: 600; }
+.p3-lever-range { width: max(4.4rem, calc(var(--k) * 92px)); height: 28px; }
+.p3-lever-range::-webkit-slider-runnable-track { height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 22%, var(--card)); box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ink) 40%, transparent); }
+.p3-lever-range::-moz-range-track { height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
+.p3-lever-range::-webkit-slider-thumb { width: 18px; height: 26px; margin-top: -9px; border-radius: 3px; background: linear-gradient(90deg, var(--ink-2), var(--ink)); border: 1px solid var(--ink); }
+.p3-lever-range::-moz-range-thumb { width: 18px; height: 26px; border-radius: 3px; background: linear-gradient(90deg, var(--ink-2), var(--ink)); border: 1px solid var(--ink); }
+.p3-lever.is-locked { opacity: .45; pointer-events: none; }
+.p3-lever.is-done { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+.p3-layer > .p3-cardpair { display: flex; gap: max(.5rem, calc(var(--k) * 16px)); }
+.p3-layer > .p3-cardpair[hidden] { display: none; }
+.p3-batch-scene.is-tall .p3-lever.is-locked { visibility: hidden; }
+.p3-card { display: grid; justify-items: center; align-content: start; gap: .2rem; width: max(100px, calc(var(--k) * 156px)); padding: .5em .5em .6em; border: 1px solid var(--line); border-radius: 2px; background: var(--p3-washi); box-shadow: 0 12px 20px -16px rgba(30, 20, 10, .4); animation: p3-pop .3s var(--ease); }
+.p3-card small { font: 500 .62rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.p3-chg { margin: 0; padding: .12em .45em; border: 1.5px solid transparent; border-radius: 999px; background: none; color: var(--ink); font: 400 max(.8rem, calc(var(--k) * 14.5px))/1.3 var(--serif); }
+button.p3-chg { cursor: pointer; transition: border-color .2s; }
+button.p3-chg:hover { border-color: var(--line-2); }
+.p3-chg.c2 { font-size: max(.72rem, calc(var(--k) * 12.5px)); color: var(--ink-2); }
+.p3-chg.is-ok { border-color: color-mix(in srgb, var(--moss) 70%, transparent); }
+.p3-chg.is-found { border-color: var(--vermilion); color: var(--vermilion); }
+/* the take-home path: each stone's lantern glow comes up one after another */
+.p3-pglow { fill: var(--lantern); opacity: 0; transition: opacity .5s calc(var(--i) * .14s); }
+.p3-pstone.is-lit .p3-pglow { opacity: .5; }
+/* ── dark garden, reduced motion, forced colours ───────── */
+:root[data-theme='dark'] .p3-sun { fill-opacity: .7; }
+:root[data-theme='dark'] .p3-shoji { fill-opacity: .2; }
+/* ink turns light at night: timbers and strokes step back so the scene stays dim, as the first garden does */
+:root[data-theme='dark'] .p3-ink { fill-opacity: .66; }
+:root[data-theme='dark'] :is(.p3-bar, .p3-latch-wood, .p3-rails-new, .p3-signpost) { fill-opacity: .46; }
+:root[data-theme='dark'] .p3-hills { opacity: .7; }
+:root[data-theme='dark'] .p3-k { fill: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
+/* the rice stays pale and the jar's glaze dark at night (the ink token turns light, so the light-theme mixes invert) */
+:root[data-theme='dark'] .p3-jar-body { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); }
+:root[data-theme='dark'] :is(.p3-rice, .p3-grain:not(.is-out)) { fill: color-mix(in srgb, var(--ink) 72%, var(--lantern)); }
+:root[data-theme='dark'] :is(.p3-clay, .p3-pot-body) { fill: color-mix(in srgb, var(--ink) 16%, var(--paper)); }
+:root[data-theme='dark'] .p3-pot-cut { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+@media (prefers-reduced-motion: reduce) {
+  .part3 *, .part3 *::after { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  .p3-paper, .p3-seal, .p3-bubble, .p3-boxtag, .p3-slip, .p3-ema, .p3-taste, .p3-pinned, .p3-potslip, .p3-card, button.p3-chg { border: 1px solid CanvasText; }
+  .p3-hidden { color: CanvasText; }
+}

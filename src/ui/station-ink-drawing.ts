@@ -180,7 +180,11 @@ export class Ink {
   }
 }
 
-export function stationPalette(dark: boolean, moon: boolean): Palette {
+export function stationPalette(dark: boolean, moon: boolean, dawn = false): Palette {
+  // Part 3 · Dawn: plum ink, lilac washes, a peach sun
+  if (dawn) return dark
+    ? { ink: '#f4e6e0', soft: '#c2a9c4', wash: '#6a4c78', sage: '#7fa08a', indigo: '#a08ccc', vermilion: '#ec7455', gold: '#f6b989', paper: '#17121f' }
+    : { ink: '#2c2230', soft: '#7a6886', wash: '#a593b4', sage: '#5b7a62', indigo: '#5a4f86', vermilion: '#c4462e', gold: '#e48f5e', paper: '#f5ebe6' }
   if (dark) return {
     ink: '#f3e8ce', soft: moon ? '#9cb6d6' : '#9eb89e', wash: moon ? '#3b5f8c' : '#4a6b5f',
     sage: '#6fa07e', indigo: '#6c98cc', vermilion: '#e87052', gold: '#ffd682', paper: moon ? '#0d1b33' : '#112025',

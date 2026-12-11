@@ -101,12 +101,13 @@ export function renderMap(root: HTMLElement, { part, withIntro, fromRegion }: { 
   const next = stations.find(st => st.id in STATIONS && !progress.isVisited(st.id)) ?? stations[0]
   const visited = stations.filter(st => progress.isVisited(st.id)).length
   const directory = stationDirectory(part), resources = resourceMenu(part)
-  const bridge = bridgeLink(part === 1 ? 2 : 1)
+  // the path's end crosses to the next garden: Day → Moon → Dawn → Day
+  const bridge = bridgeLink(part === 1 ? 2 : part === 2 ? 3 : 1)
   const place = h('h1', { id: 'walk-title', tabindex: '-1' })
   const chapter = h('span', { class: 'walk-chapter' })
   const tagline = h('p', { class: 'walk-deck' })
   const heading = h('header', { class: 'walk-heading garden-overview' },
-    h('p', { class: 'walk-kicker' }, icon(part === 1 ? 'sun' : 'moon'), gardenName, h('i', { 'aria-hidden': 'true' }), chapter), place, tagline)
+    h('p', { class: 'walk-kicker' }, icon(['sun', 'moon', 'dawn'][part - 1]), gardenName, h('i', { 'aria-hidden': 'true' }), chapter), place, tagline)
   const tools = h('div', { class: 'walk-tools' }, directory.browse, resources.trigger)
   const nextLabel = visited === stations.length ? mapCopy.revisit : visited ? mapCopy.continue : mapCopy.start
   const enter = h('a', { class: 'garden-preview-enter garden-continue walk-resume', href: `#/tram/${next.id}`,
@@ -335,7 +336,7 @@ export function renderMap(root: HTMLElement, { part, withIntro, fromRegion }: { 
     tagline.textContent = region.tagline
     waypoints = region.stations.map(waypoint)
     stops.replaceChildren(...waypoints)
-    const destination = regions[i + 1]?.name ?? (part === 1 ? L.partTwo : L.partOne)
+    const destination = regions[i + 1]?.name ?? [L.partTwo, L.partThree, L.partOne][part - 1]
     gate.replaceChildren(trailSign(),
       h('small', null, regions[i+1] ? mapCopy.onward : mapCopy.crossing), h('strong', null, destination), icon('arrowR', 'icon sm'))
     navigation.forEach((item, n) => {
@@ -404,9 +405,9 @@ function resourceMenu(part: number) {
   const extras = part === 1
     ? h('nav', { class: 'garden-extras', 'aria-label': `${L.glossary} · ${L.exam}` },
         glossary, h('a', { class: 'gx', href: '#/bai-thi', title: L.examHint }, icon('gate'), h('span', null, L.exam)))
-    : h('nav', { class: 'garden-extras', 'aria-label': `${L.glossary} · ${L.examTwo} · ${L.toolkit}` },
+    : h('nav', { class: 'garden-extras', 'aria-label': part === 2 ? `${L.glossary} · ${L.examTwo} · ${L.toolkit}` : `${L.glossary} · ${L.toolkit}` },
         glossary,
-        h('a', { class: 'gx', href: '#/bai-thi-trang', title: L.examTwoHint }, icon('gate'), h('span', null, L.examTwo)),
+        part === 2 ? h('a', { class: 'gx', href: '#/bai-thi-trang', title: L.examTwoHint }, icon('gate'), h('span', null, L.examTwo)) : null,
         h('a', { class: 'gx', href: '#/do-nghe', title: L.toolkitHint }, icon(''), h('span', null, L.toolkit)))
   // the toolkit's mark: a hanging scroll (icons.ts has no such glyph)
   extras.querySelector('a[href="#/do-nghe"] svg')?.insertAdjacentHTML('beforeend',
@@ -506,15 +507,18 @@ function intro(garden: HTMLElement, then: () => void): () => void {
   const tag = h('p', { class: 'intro-tag' }, SITE.hero.tagline)
   const btn = h('button', { class: 'btn primary intro-btn', type: 'button' }, h('span', null, SITE.hero.enter), icon('arrowR', 'icon sm'))
 
-  const moonStations = stationsOfPart(2)
-  const moonVisited = moonStations.filter((st) => progress.isVisited(st.id)).length
-  const moonName = PARTS[1].name.split(' · ')[1] ?? L.partTwo
-  const moonAlt = h('button', { class: 'intro-alt', type: 'button' },
-    icon('moon', 'icon sm'),
-    h('span', null, moonName),
-    moonVisited ? h('span', { class: 'intro-alt-stat' }, `${moonVisited}/${moonStations.length}`) : null,
-    icon('arrowR', 'icon sm intro-alt-go'))
-  const actions = h('div', { class: 'intro-actions' }, btn, moonAlt)
+  // the other gardens, each a quiet link beside the main button: its name and, once begun, its progress
+  const altFor = (part: 2 | 3) => {
+    const sts = stationsOfPart(part)
+    const seen = sts.filter((st) => progress.isVisited(st.id)).length
+    return h('button', { class: 'intro-alt', type: 'button', 'data-part': part },
+      icon(part === 2 ? 'moon' : 'dawn', 'icon sm'),
+      h('span', null, PARTS[part - 1].name.split(' · ')[1] ?? (part === 2 ? L.partTwo : L.partThree)),
+      seen ? h('span', { class: 'intro-alt-stat' }, `${seen}/${sts.length}`) : null,
+      icon('arrowR', 'icon sm intro-alt-go'))
+  }
+  const moonAlt = altFor(2), dawnAlt = altFor(3)
+  const actions = h('div', { class: 'intro-actions' }, btn, moonAlt, dawnAlt)
 
   const hint = h('p', { class: 'intro-hint' }, SITE.hero.sandHint)
   const drop = h('span', { class: 'intro-drop', 'aria-hidden': 'true' })
@@ -764,19 +768,22 @@ function intro(garden: HTMLElement, then: () => void): () => void {
   }
 
   btn.addEventListener('click', enterDay)
-  moonAlt.addEventListener('click', () => {
+  const crossTo = (part: 2 | 3) => () => {
     if (leaving) return
     leaving = true
     settle()
+    const route = PARTS[part - 1].route
     if (prefs.reduced) {
       dispose()
       veil.remove()
-      location.hash = '#/vuon-trang'
+      location.hash = route
       return
     }
     ripple(true)
-    crossBridge('#/vuon-trang', 2, false)
-  })
+    crossBridge(route, part, false)
+  }
+  moonAlt.addEventListener('click', crossTo(2))
+  dawnAlt.addEventListener('click', crossTo(3))
 
   function finish() {
     dispose()

@@ -1,0 +1,623 @@
+{
+  "id": 44,
+  "kicker": "Rạng đông · Chọn thợ, nhóm lửa",
+  "fire": [
+    "Nhỏ",
+    "Vừa",
+    "Lớn",
+    "Rất lớn",
+    "Hết cỡ"
+  ],
+  "vent": "Cửa gió",
+  "quiz": {
+    "q": "Thợ viết mô tả đúng ý nhưng sai giọng tiệm. Chị Mai nên làm gì trước?",
+    "options": [
+      "Đưa ba câu mẫu đúng giọng",
+      "Kéo lửa lên Hết cỡ",
+      "Đổi sang thợ cả",
+      "Viết lời dặn bằng chữ in hoa"
+    ],
+    "answer": 0,
+    "explain": "Món thiếu nguyên liệu: thêm lửa hay đổi thợ thì thợ vẫn phải đoán giọng tiệm. Ba câu mẫu cho thợ thấy ngay."
+  },
+  "summary": "Chọn lửa vừa món, để lửa lớn cho lúc chọn hướng và soát lỗi, và khi món hỏng thì thêm nguyên liệu trước khi tăng lửa.",
+  "sources": {
+    "t44-models": {
+      "title": "Model configuration",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/model-config",
+      "date": "2026-12-11",
+      "note": "Mức effort low, medium, high, xhigh, max; mặc định medium; /effort, --effort, effortLevel; max không đặt được trong settings."
+    },
+    "t44-modes": {
+      "title": "Permission modes",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "date": "2026-12-11"
+    },
+    "t44-skills": {
+      "title": "Agent Skills",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/skills",
+      "date": "2026-12-11"
+    },
+    "t44-subagents": {
+      "title": "Create custom subagents",
+      "publisher": "Anthropic · Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "date": "2026-12-11"
+    }
+  },
+  "scenes": {
+    "pots": {
+      "label": "Ba nồi trên bếp",
+      "aria": "Gian bếp ngoài sân lúc rạng đông: bếp đất dài với ba nồi, trên giàn tre treo ba tờ việc; cửa gió chỉnh lửa; thợ chính đứng bếp; mặt trời vừa nhô ở chân trời.",
+      "prompt": "Kéo cửa gió cho nồi",
+      "promptPick": "Chọn một nồi",
+      "promptAgain": "Chỉnh lửa, nấu lại",
+      "open": "Sáng nay ba nồi, ba việc. Em liệu lửa cho từng nồi nhé.",
+      "count": "Chín {n}/3",
+      "cook": "Nấu",
+      "cooking": "Đang nấu, chờ chút.",
+      "cooked": "Chín · lửa {fire}",
+      "pots": [
+        {
+          "t": "Sửa một lỗi chính tả",
+          "raw": "Câu vẫn sai.",
+          "burnt": "Mặt trời lên cao mới xong, mà câu sửa y như lửa nhỏ.",
+          "ok": "Xong ngay, câu đã đúng."
+        },
+        {
+          "t": "Viết lại 20 mô tả mùa Tết",
+          "raw": "Mô tả nhạt, câu nào cũng na ná nhau.",
+          "burnt": "Chờ mãi mới xong, mà mô tả không hay hơn lửa vừa.",
+          "ok": "Hai mươi mô tả chín đều, đúng không khí Tết."
+        },
+        {
+          "t": "Tìm vì sao bảng đơn lệch mỗi cuối tuần",
+          "raw": "Thợ trả lời nhanh, chắc nịch, mà bảng đơn vẫn lệch.",
+          "burnt": "Tìm ra, mà chờ lâu hơn cần.",
+          "ok": "Thợ dò từng bước và tìm ra: đơn hủy cuối tuần bị cộng hai lần."
+        }
+      ],
+      "done": "Món dễ lửa nhỏ, món khó lửa lớn: cả ba nồi đều chín.",
+      "insight": {
+        "text": "Món dễ không cần lửa lớn, món khó không chín bằng lửa nhỏ.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Năm nấc lửa là năm mức effort trong Claude Code: low, medium, high, xhigh, max. Mặc định là medium.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Nồi sống, nồi khét ở đây là minh họa, không phải số đo.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "inside": {
+      "label": "Lửa làm gì trong nồi",
+      "aria": "Mặt cắt một nồi đất trên bếp: bên trong là các vòng mực, mỗi vòng một lượt làm của thợ; cửa gió bên dưới; mặt trời bên cạnh đo thời gian chờ.",
+      "prompt": "Kéo cửa gió lên dần",
+      "promptLid": "Mở nắp xem trong nồi",
+      "task": "Cùng một món: viết lời chúc Tết gửi khách quen.",
+      "kicker": "Lửa {fire}",
+      "lid": "Mở nắp",
+      "turns": [
+        "nghĩ",
+        "đọc lại",
+        "thử cách khác",
+        "soát",
+        "viết"
+      ],
+      "says": [
+        "Lửa nhỏ: nghĩ một chút rồi viết luôn.",
+        "Lửa vừa: nghĩ, đọc lại đề, rồi viết.",
+        "Lửa lớn: thêm vòng thử cách khác và soát lỗi rồi mới viết.",
+        "Lửa rất lớn: thử và soát hai vòng. Mặt trời lên cao hơn hẳn.",
+        "Hết cỡ: đọc lại, thử, soát thêm một lần nữa. Chờ lâu nhất."
+      ],
+      "count": "Đã xem {n}/3 nấc",
+      "needLow": "Thử cả lửa nhỏ để so.",
+      "needHigh": "Thử lửa Lớn trở lên để so.",
+      "done": "Lửa càng lớn, vòng càng nhiều, mặt trời càng lên cao.",
+      "insight": {
+        "text": "Lửa càng lớn, thợ càng nghĩ và soát kỹ trước khi làm, đổi lại bạn chờ lâu hơn.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Đổi mức effort ngay trong phiên bằng lệnh /effort, hoặc chọn khi mở phiên bằng cờ --effort.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Các vòng trong nồi là minh họa cách thợ làm, không phải từng bước thật.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "sweet": {
+      "label": "Tìm điểm chín",
+      "aria": "Bếp đất với năm miệng lửa từ nhỏ đến hết cỡ; khói nâu là thời gian chờ, khói rêu là độ ngon; năm tờ món treo trên móc tre.",
+      "prompt": "Chọn món, kéo lửa",
+      "promptRelease": "Thả ở nấc vừa đủ",
+      "legend": "Khói nâu: thời gian chờ. Khói rêu: độ ngon.",
+      "stop": "Dừng ở đây",
+      "dishes": [
+        {
+          "t": "Sửa chính tả",
+          "best": 0
+        },
+        {
+          "t": "Viết mô tả",
+          "best": 1
+        },
+        {
+          "t": "Trả lời khách phàn nàn",
+          "best": 1
+        },
+        {
+          "t": "Lên kế hoạch Tết",
+          "best": 2
+        },
+        {
+          "t": "Tìm lỗi bảng đơn",
+          "best": 3
+        }
+      ],
+      "early": "Chưa tới điểm chín: món còn sống. Chấm son là chỗ nên dừng.",
+      "late": "Qua điểm chín rồi: chỉ chờ lâu thêm, món không ngon hơn. Chấm son là chỗ nên dừng.",
+      "right": "Đúng điểm chín: ngon nhất mà không chờ thừa.",
+      "count": "Đã thử {n}/3 món",
+      "done": "Món nào cũng có một chỗ khói rêu nằm ngang.",
+      "insight": {
+        "text": "Món nào cũng có một điểm chín, vượt qua đó chỉ chờ lâu thêm mà không ngon hơn.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Hai đường khói là minh họa, không phải số đo. Muốn tìm điểm chín cho việc của mình, làm cùng một việc ở hai mức rồi so.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Trong Claude Code, đổi mức lửa giữa phiên bằng lệnh /effort.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        }
+      ]
+    },
+    "rescue": {
+      "label": "Nồi thiếu nguyên liệu",
+      "aria": "Năm nồi hỏng xếp trên tấm ván; ba cách cứu nồi trên sân: chiếc nón để đổi thợ, cửa gió để chỉnh lửa, rổ nguyên liệu có câu mẫu, bảng giá và ghi chép; hũ gạo trả công; người thợ đứng chờ.",
+      "prompt": "Chọn cách cứu nồi",
+      "count": "Nồi {n}/5",
+      "tools": [
+        {
+          "name": "Đổi thợ",
+          "hint": "Chiếc nón"
+        },
+        {
+          "name": "Chỉnh lửa",
+          "hint": "Cửa gió"
+        },
+        {
+          "name": "Thêm nguyên liệu",
+          "hint": "Câu mẫu, bảng giá, ghi chép"
+        }
+      ],
+      "pots": [
+        {
+          "t": "Mô tả đúng ý mà sai giọng tiệm.",
+          "right": [
+            2
+          ],
+          "says": [
+            "Thợ cả viết hay hơn, mà vẫn không biết giọng tiệm. Em vẫn phải đoán.",
+            "Lửa to hơn, nghĩ lâu hơn, mà vẫn không biết giọng tiệm. Em vẫn phải đoán.",
+            "Ba câu mẫu đúng giọng: thợ viết theo được ngay."
+          ]
+        },
+        {
+          "t": "Báo giá sai vì thợ dùng bảng giá cũ.",
+          "right": [
+            2
+          ],
+          "says": [
+            "Thợ cả cũng chỉ có bảng giá cũ. Em vẫn phải đoán.",
+            "Nghĩ kỹ mấy cũng ra giá cũ. Em vẫn phải đoán.",
+            "Chỉ đúng bảng giá mới: báo giá đúng ngay."
+          ]
+        },
+        {
+          "t": "Kế hoạch Tết sơ sài, quên hàng quà biếu.",
+          "right": [
+            1
+          ],
+          "says": [
+            "Thợ cả làm được, mà tốn gạo gấp mấy lần. Tăng lửa trước đã.",
+            "Lửa Lớn: thợ nghĩ thêm một vòng, nhớ ra hàng quà biếu. Vẫn sơ sài thì mới đổi thợ cả.",
+            "Số liệu đủ cả rồi, chỉ là thợ nghĩ chưa kỹ."
+          ]
+        },
+        {
+          "t": "Có đủ ghi chép mà thợ vẫn đoán sai ba lần vì sao bảng đơn lệch.",
+          "right": [
+            1
+          ],
+          "says": [
+            "Còn nấc lửa chưa thử. Đổi thợ cả là bước sau.",
+            "Lửa Rất lớn: thợ dò từng bước và tìm ra chỗ lệch. Chưa được thì mới đổi thợ cả.",
+            "Ghi chép đủ rồi, thêm nữa em vẫn đoán."
+          ]
+        },
+        {
+          "t": "Chia 200 tin nhắn mà chậm và tốn.",
+          "right": [
+            0,
+            1
+          ],
+          "says": [
+            "Hạ xuống thợ phụ: chia vẫn đúng, gạo đỡ hẳn. Hạ cả lửa nữa thì nhanh hơn.",
+            "Hạ lửa Nhỏ: chia nhanh hẳn. Hạ cả bậc thợ nữa thì đỡ gạo.",
+            "Thêm nguyên liệu không làm chia nhanh hơn."
+          ]
+        }
+      ],
+      "done": "Năm nồi đều chín. Hai nồi chỉ thiếu nguyên liệu: lửa hay thợ đều không cứu được.",
+      "insight": {
+        "text": "Phần lớn món hỏng vì thiếu nguyên liệu chứ không vì thiếu lửa.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Nguyên liệu là những gì bạn đưa kèm: file, câu mẫu, tiêu chí. Thứ tự nên thử: thêm nguyên liệu, chỉnh lửa, rồi mới đổi thợ.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        },
+        {
+          "text": "Nguyên liệu ghi vào sổ dặn việc ở trạm III·02 thì dùng được cho mọi lần sau.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "stages": {
+      "label": "Lửa theo chặng",
+      "aria": "Ba bếp Nghĩ, Làm, Soát xếp hàng; một nồi đi qua cả ba; mỗi bếp một cửa gió; mặt trời son đo thời gian chờ, mặt trời nhạt là khi để một lửa cả buổi.",
+      "prompt": "Chỉnh lửa từng bếp",
+      "promptCompare": "So với một lửa cả buổi",
+      "task": "Sắp lại trang bán hàng mùa Tết.",
+      "stoves": [
+        {
+          "name": "Nghĩ",
+          "hint": "Chọn hướng"
+        },
+        {
+          "name": "Làm",
+          "hint": "Theo kế hoạch"
+        },
+        {
+          "name": "Soát",
+          "hint": "Bắt lỗi"
+        }
+      ],
+      "go": "Nấu qua ba bếp",
+      "compare": "So với một lửa cả buổi",
+      "why": {
+        "planLow": "Bếp Nghĩ lửa nhỏ: hướng chưa chắc, cả trang phải sắp lại.",
+        "checkLow": "Bếp Soát lửa nhỏ: một lỗi giá lọt qua, nằm ngay trên trang.",
+        "doLow": "Bếp Làm lửa quá nhỏ: vài chỗ làm ẩu, phải sửa lại.",
+        "doHigh": "Món ngon, mà bếp Làm chờ lâu gấp mấy lần, món không ngon hơn.",
+        "ok": "Món ngon, mặt trời mới lên lưng chừng."
+      },
+      "compareSay": "Mặt trời nhạt là một lửa Rất lớn cả buổi: món ngon như nhau, mà chờ lâu gần gấp đôi.",
+      "insight": {
+        "text": "Lửa lớn đáng nhất lúc chọn hướng và lúc soát lỗi; lúc làm theo kế hoạch đã duyệt thì lửa vừa là đủ.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Chế độ plan trong Claude Code chỉ khám phá và đề xuất kế hoạch, tách phần nghĩ khỏi phần làm. Đổi sang chế độ này bằng Shift+Tab.",
+          "asOf": "2026-12-11",
+          "source": "t44-modes",
+          "kind": "fact"
+        },
+        {
+          "text": "Duyệt kế hoạch xong, hạ lửa bằng lệnh /effort rồi mới làm.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Kết quả ba bếp là minh họa.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "cases": {
+      "label": "Ba món trong ngày",
+      "aria": "Quầy tiệm với ba đèn lồng Đúng việc, Đỡ phiền, An toàn; người thợ sau quầy và ba thẻ, mỗi thẻ ghi cả thợ lẫn lửa.",
+      "prompt": "Chọn thợ và lửa",
+      "axes": [
+        "Đúng việc",
+        "Đỡ phiền",
+        "An toàn"
+      ],
+      "count": "Món {n}/3",
+      "next": "Món tiếp",
+      "done": "Cả ba mặt đều đủ.",
+      "open": "Ba món trong ngày. Chị giao thợ nào, lửa nào?",
+      "cases": [
+        {
+          "q": "9 giờ: đổi tên 300 ảnh theo mã hàng.",
+          "options": [
+            {
+              "t": "Thợ chính, lửa Vừa: nhờ làm một dụng cụ đổi tên",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Dụng cụ đổi hết 300 ảnh trong một lượt, lần sau dùng lại được."
+            },
+            {
+              "t": "Thợ cả, lửa Hết cỡ: đổi từng ảnh",
+              "s": [
+                3,
+                0,
+                3
+              ],
+              "say": "Đổi từng ảnh tốn cả buổi, gạo vơi nửa hũ."
+            },
+            {
+              "t": "Thợ phụ, lửa Nhỏ, không đưa bảng mã",
+              "s": [
+                1,
+                2,
+                3
+              ],
+              "say": "Thợ phải đoán mã hàng, nhiều ảnh mang tên sai."
+            }
+          ]
+        },
+        {
+          "q": "11 giờ: bảng đơn lệch số, chỉ vào sáng thứ Hai.",
+          "options": [
+            {
+              "t": "Thợ cả, lửa Rất lớn, kèm ghi chép hai lần lệch",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Thợ dò theo ghi chép và tìm ra chỗ lệch."
+            },
+            {
+              "t": "Thợ chính, lửa Nhỏ: nhờ xem thử sao lệch",
+              "s": [
+                0,
+                2,
+                3
+              ],
+              "say": "Lửa nhỏ đoán sai, thứ Hai tới vẫn lệch."
+            },
+            {
+              "t": "Thợ cả, lửa Hết cỡ, không đưa ghi chép",
+              "s": [
+                1,
+                1,
+                3
+              ],
+              "say": "Lửa to mà nồi trống: thợ nghĩ lâu rồi vẫn đoán."
+            }
+          ]
+        },
+        {
+          "q": "15 giờ: kế hoạch Tết để chị Mai duyệt chiều nay.",
+          "options": [
+            {
+              "t": "Thợ cả, lửa Lớn, kèm số bán Tết năm ngoái và ngân sách",
+              "s": [
+                3,
+                3,
+                3
+              ],
+              "say": "Kế hoạch có số thật, chị duyệt được ngay."
+            },
+            {
+              "t": "Lửa Hết cỡ mà không đưa số liệu nào",
+              "s": [
+                1,
+                0,
+                3
+              ],
+              "say": "Lửa to mà nồi trống: chờ tới tối, kế hoạch toàn số đoán."
+            },
+            {
+              "t": "Thợ phụ, lửa Nhỏ, kèm số liệu",
+              "s": [
+                1,
+                3,
+                3
+              ],
+              "say": "Nhanh, nhưng kế hoạch sơ sài, quên hàng quà biếu."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Lửa vừa món chỉ có ích khi nồi đã đủ nguyên liệu.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Mở phiên Claude Code với mức lửa riêng bằng cờ --effort, ví dụ claude --effort high.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Lời giải ở đây là ý kiến biên tập.",
+          "asOf": "2026-12-11",
+          "source": "editorial",
+          "kind": "opinion"
+        }
+      ]
+    },
+    "rules": {
+      "label": "Lửa của tiệm",
+      "aria": "Bếp đất có cửa gió và cây cột với ba móc gỗ Hôm nay, Mọi ngày, Món riêng; chị Mai viết tờ Lửa của tiệm.",
+      "prompt": "Chọn một móc treo lửa",
+      "open": "Giờ chị viết tờ lửa của tiệm, treo cạnh bếp.",
+      "levels": [
+        {
+          "name": "Hôm nay",
+          "for": "Một buổi làm việc khó"
+        },
+        {
+          "name": "Mọi ngày",
+          "for": "Lửa quen cho mọi buổi"
+        },
+        {
+          "name": "Món riêng",
+          "for": "Việc luôn cần lửa khác"
+        }
+      ],
+      "sheetTitle": "Lửa của tiệm · {level}",
+      "rows": [
+        "Lửa",
+        "Hợp với",
+        "Khi món hỏng",
+        "Nhớ"
+      ],
+      "sheets": [
+        [
+          "Đổi lửa ngay trong buổi làm, hết buổi thì thôi.",
+          "Tìm lỗi khó: Rất lớn. Kế hoạch lớn: Lớn.",
+          "Thêm nguyên liệu trước, rồi chỉnh lửa, cuối cùng mới đổi thợ.",
+          "Hết cỡ chỉ bật cho từng buổi, không treo cho mọi ngày."
+        ],
+        [
+          "Vừa.",
+          "Viết mô tả, trả lời khách, sửa bài.",
+          "Thêm nguyên liệu trước, rồi chỉnh lửa, cuối cùng mới đổi thợ.",
+          "Hay phải bật hết cỡ là dấu hiệu nên xem lại nguyên liệu."
+        ],
+        [
+          "Treo sẵn lửa vào đúng việc đó.",
+          "Đổi tên ảnh: Nhỏ. Tìm lỗi bảng đơn: Rất lớn. Viết mô tả: Vừa.",
+          "Thêm nguyên liệu trước, rồi chỉnh lửa, cuối cùng mới đổi thợ.",
+          "Treo một lần, khỏi chỉnh lại mỗi buổi."
+        ]
+      ],
+      "copy": "Chép tờ lửa",
+      "copied": "Đã chép",
+      "use": "Dán tờ này vào sổ dặn việc để thợ biết món nào lửa nào. Muốn đặt lửa thật thì cài thêm phần bên dưới.",
+      "realTitle": "Cài thật cho Claude Code",
+      "realLead": "Lửa hôm nay chọn khi mở phiên, hoặc đổi bằng /effort trong phiên; lửa mọi ngày đặt trong file settings cá nhân; lửa món riêng ghi ở phần đầu một skill. Tên skill là ví dụ.",
+      "files": [
+        "Dòng lệnh",
+        "~/.claude/settings.json",
+        ".claude/skills/doi-ten-anh/SKILL.md"
+      ],
+      "templates": [
+        {
+          "lang": "text",
+          "code": "claude --effort xhigh",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Mở một buổi làm với lửa Rất lớn."
+            }
+          ]
+        },
+        {
+          "lang": "json",
+          "code": "{\n  \"effortLevel\": \"medium\"\n}",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Lửa Vừa cho mọi buổi. Nấc max không đặt được ở đây."
+            }
+          ]
+        },
+        {
+          "lang": "text",
+          "code": "---\nname: doi-ten-anh\ndescription: Đổi tên ảnh sản phẩm theo mã hàng. Dùng khi có thư mục ảnh và bảng mã.\neffort: low\n---\nĐọc bảng mã, đổi tên từng ảnh theo mã, báo lại ảnh nào không khớp.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Tên của món."
+            },
+            {
+              "line": 3,
+              "text": "Khi nào dùng món này."
+            },
+            {
+              "line": 4,
+              "text": "Lửa Nhỏ cho việc lặp lại."
+            },
+            {
+              "line": 6,
+              "text": "Lời dặn cho món này."
+            }
+          ]
+        }
+      ],
+      "insight": {
+        "text": "Lửa Vừa cho ngày thường; món nào luôn cần lửa khác thì treo sẵn lửa cho món đó.",
+        "asOf": "2026-12-11",
+        "source": "editorial",
+        "kind": "opinion"
+      },
+      "detail": [
+        {
+          "text": "Lửa mọi ngày đặt bằng khóa effortLevel trong ~/.claude/settings.json. Mức max không đặt được trong settings.",
+          "asOf": "2026-12-11",
+          "source": "t44-models",
+          "kind": "fact"
+        },
+        {
+          "text": "Skill ghi effort ở phần đầu file để món đó luôn dùng đúng lửa.",
+          "asOf": "2026-12-11",
+          "source": "t44-skills",
+          "kind": "fact"
+        },
+        {
+          "text": "Subagent cũng ghi được effort ở phần đầu file của nó.",
+          "asOf": "2026-12-11",
+          "source": "t44-subagents",
+          "kind": "fact"
+        }
+      ]
+    }
+  }
+}

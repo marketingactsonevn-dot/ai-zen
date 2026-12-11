@@ -80,9 +80,9 @@ const TRANS = 1600 // a scene change: 0.55 s out + 0.25 s delay + 0.95 s in, plu
 const IDLE = 1000 // the new scene settling
 const ENTRY = 4200 // stable observation window before entering the station from its title page
 const pad = (n) => String(n).padStart(2, '0')
-// Part 2 stations (19–39) show as II·01… and live on the #/vuon-trang map
-const numOf = (id) => (id >= 19 ? `II·${pad(id - 18)}` : pad(id))
-const mapOf = (id) => (id >= 19 ? '#/vuon-trang' : '#/vuon')
+// Part 2 stations (19–39) show as II·01… on the #/vuon-trang map; Part 3 (40+) as III·01… on #/vuon-binh-minh
+const numOf = (id) => (id >= 40 ? `III·${pad(id - 39)}` : id >= 19 ? `II·${pad(id - 18)}` : pad(id))
+const mapOf = (id) => (id >= 40 ? '#/vuon-binh-minh' : id >= 19 ? '#/vuon-trang' : '#/vuon')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const log = (...a) => console.error(...a)
 

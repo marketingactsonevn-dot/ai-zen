@@ -1,5 +1,5 @@
 import { h, s } from '../core/dom'
-import { L } from '../core/content'
+import { L, PARTS } from '../core/content'
 import { prefs } from '../core/prefs'
 import { icon } from './icons'
 
@@ -43,17 +43,17 @@ function bridgeArt(): SVGSVGElement {
  * The taiko-bashi link. Part 1: at the end of the stone path, out to the right edge, into the Moon Garden.
  * Part 2: back to the Day Garden. The map places the link beside its itinerary.
  */
-export function bridgeLink(toPart: 1 | 2): HTMLAnchorElement {
-  const href = toPart === 2 ? '#/vuon-trang' : '#/vuon'
-  const label = toPart === 2
-    ? h('span', { class: 'bridge-label' }, L.partTwo, icon('arrowR', 'icon sm'))
-    : h('span', { class: 'bridge-label' }, icon('arrowL', 'icon sm'), L.partOne)
+export function bridgeLink(toPart: 1 | 2 | 3): HTMLAnchorElement {
+  const href = PARTS[toPart - 1].route
+  const label = toPart === 1
+    ? h('span', { class: 'bridge-label' }, icon('arrowL', 'icon sm'), L.partOne)
+    : h('span', { class: 'bridge-label' }, toPart === 2 ? L.partTwo : L.partThree, icon('arrowR', 'icon sm'))
   const a = h('a', {
     class: 'bridge',
     href,
     'data-to': toPart,
-    'aria-label': toPart === 2 ? L.toPartTwo : L.toPartOne,
-    title: toPart === 2 ? L.bridgeHint : L.toPartOne,
+    'aria-label': [L.toPartOne, L.toPartTwo, L.toPartThree][toPart - 1],
+    title: [L.toPartOne, L.bridgeHint, L.bridgeHintThree][toPart - 1],
   }, bridgeArt(), label)
   a.addEventListener('click', (e) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // new tab / window: a plain link
@@ -73,7 +73,7 @@ let crossing = false
  * Only opacity/transform, WAAPI; reduced motion: an instant swap. The router unmounts the old map before mounting
  * the new one, under the veil, so two maps are never alive at once.
  */
-export function crossBridge(href: string, toPart: 1 | 2, refocus: boolean) {
+export function crossBridge(href: string, toPart: 1 | 2 | 3, refocus: boolean) {
   if (crossing) return
   // keyboard crossing: carry focus onto the new map (unless something, e.g. the B.5 card, already took it)
   const focusNew = () => {
@@ -89,10 +89,11 @@ export function crossBridge(href: string, toPart: 1 | 2, refocus: boolean) {
   crossing = true
   const calm = prefs.calm
   const veil = h('div', { class: `moonrise to-${toPart}`, 'aria-hidden': 'true' })
-  const moon = toPart === 2 && !calm ? h('div', { class: 'moonrise-moon', 'aria-hidden': 'true' }) : null
+  // Part 2: the moon rises in the indigo wash; Part 3: a peach sun climbs out of the dawn wash
+  const moon = toPart !== 1 && !calm ? h('div', { class: toPart === 2 ? 'moonrise-moon' : 'moonrise-moon is-sun', 'aria-hidden': 'true' }) : null
   document.body.append(veil)
   if (moon) document.body.append(moon)
-  const from = toPart === 2 ? '-100%' : '100%'
+  const from = toPart === 2 ? '-100%' : '100%' // night soaks down from the top; day and dawn rise from below
   const cover = calm
     ? veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-in', fill: 'both' })
     : veil.animate([{ transform: `translateY(${from})` }, { transform: 'translateY(0)' }], { duration: 520, easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)', fill: 'both' })

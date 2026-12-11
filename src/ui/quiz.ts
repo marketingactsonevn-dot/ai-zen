@@ -13,7 +13,7 @@ export function quizScene(id: number, q: Quiz & { wrongExplain?: string[] }, ope
     label: L.quizEyebrow,
     mount(ctx) {
       const part = partOfStation(id)
-      const darkGarden = part === 2
+      const darkGarden = part >= 2
       const order = darkGarden ? shuffledIdx(q.options.length, seedOf(q.q)) : q.options.map((_, i) => i)
       const qid = nextId('question')
       const feedbackId = nextId('answer-note')
