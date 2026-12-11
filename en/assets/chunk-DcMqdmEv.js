@@ -1,0 +1,1 @@
+function e(e,t={}){let n=t.budget??8,r=0,i=!1,a=()=>{},o=new Promise(e=>a=e),s=()=>{if(r=0,i)return;let t=performance.now()+n;for(;performance.now()<t;)if(e.next().done)return a();r=requestAnimationFrame(s)};if(t.sync){for(;!e.next().done;);a()}else s();return{done:o,cancel(){i=!0,cancelAnimationFrame(r)}}}export{e as t};
